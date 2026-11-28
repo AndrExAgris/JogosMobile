@@ -47,3 +47,57 @@ otdb:7b52cf9872|4|Qual foi o primeiro filme de James Bond, lançado em 1962?|007
 otdb:d7e6852509|4|Qual destes atores NÃO está em "O Resgate do Soldado Ryan"?|Ralph Fiennes|Tom Hanks|Vin Diesel|Matt Damon
 otdb:5cda5b0be3|2|Qual filme com Bruce Willis tem a frase "Eu vejo gente morta"?|O Sexto Sentido|O Quinto Elemento|Duro de Matar|Armageddon
 otdb:e9e61f8f66|5|Em que ano Clint Eastwood estrelou "Perseguidor Implacável" (Dirty Harry)?|1971|1975|1983|1969
+
+# Lote 2
+@categoria artes
+@tema cinema
+otdb:1111071ad2|4|Quem interpretou o delegado Samuel Gerard em "O Fugitivo", de 1993?|Tommy Lee Jones|Harrison Ford|Harvey Keitel|Martin Landau
+otdb:8764d7cc4a|3|Quem faz Obi-Wan Kenobi nos episódios I a III de Star Wars?|Ewan McGregor|Alec Guinness|Hayden Christensen|Liam Neeson
+otdb:60be1dd40a|4|Em qual filme Johnny Depp estreou no cinema?|A Hora do Pesadelo|Dia dos Namorados Macabro|Halloween|Sexta-Feira 13
+otdb:0c32a62cf4|2|Quem fez o protagonista de "Edward Mãos de Tesoura", de 1990?|Johnny Depp|Clint Eastwood|Leonardo DiCaprio|Ben Stiller
+otdb:4ac3a00ab3|4|Quem destes NÃO estava em "Sete Homens e um Destino" (1960)?|Clint Eastwood|Steve McQueen|Charles Bronson|Robert Vaughn
+otdb:60cde368d5|5|Qual personagem dos filmes do Ursinho Pooh foi criado pela Disney e não existe nos livros?|O Esquilo (Gopher)|Tigrão|Os Efalantes|Coelho
+otdb:eefddfbdf3|2|Qual ator estrelou "Top Gun", "Jerry Maguire" e "Nascido em 4 de Julho"?|Tom Cruise|Kelly McGillis|John Travolta|George Clooney
+otdb:a2db9f1ea5|3|Como se chama o robô laranja e branco de "Star Wars: O Despertar da Força"?|BB-8|BB-3|C-3PO|R2-D2
+otdb:f2add783e6|3|No filme "John Wick", por que o personagem sai da aposentadoria?|Matam o seu cachorro e roubam o seu carro|Levou um soco no rosto|Foi assaltado|Precisava de dinheiro
+otdb:706440c335|3|Na famosa cena de "O Império Contra-Ataca", qual é a frase exata de Darth Vader?|"Não. Eu sou seu pai."|"Luke, eu sou seu pai."|"Você está errado. Eu sou seu pai."|"A verdade é que eu sou seu pai."
+otdb:deb0b248b5|3|Em "O Exterminador do Futuro" (1984), qual é o modelo do exterminador de Arnold Schwarzenegger?|T-800|I-950|T-888|T-1000
+otdb:cf34c8d432|5|Qual ex-ator de "Jornada nas Estrelas" dirigiu "Três Solteirões e um Bebê" (1987)?|Leonard Nimoy|William Shatner|George Takei|James Doohan
+otdb:2428d18b56|3|Qual filme a crítica costuma apontar como o melhor de todos os tempos?|Cidadão Kane|Avatar|O Poderoso Chefão II|The Room
+otdb:2b7754a689|3|No filme "V de Vingança", qual data o mascarado V pede que todos lembrem?|5 de novembro|6 de novembro|4 de novembro|5 de setembro
+otdb:b853ad5a99|4|Qual filme tem a frase "Adoro o cheiro de napalm pela manhã"?|Apocalypse Now|Platoon|O Franco Atirador|Nascido para Matar
+otdb:47f95c2ae2|3|Na versão original de "Kung Fu Panda", quem dá a voz ao Po?|Jack Black|Ben Stiller|Seth Rogen|Adam Sandler
+otdb:cc9700a3c7|4|Mark Hamill, o Luke Skywalker, é famoso por dublar qual vilão do Batman?|Coringa|Duas-Caras|Bane|Silêncio
+otdb:795100ef61|3|Em qual filme aparece um espírito gigante, parecido com um coelho, que faz árvores crescerem?|Meu Amigo Totoro|Hop|A Origem dos Guardiões|Alice no País das Maravilhas
+otdb:2fb7b5b546|5|Qual era o primeiro nome da personagem de Marilyn Monroe em "Quanto Mais Quente Melhor"?|Sugar|Honey|Caramel|Candy
+otdb:58bfb37b3e|3|Qual foi o primeiro filme de Star Wars lançado nos cinemas?|Uma Nova Esperança|A Ameaça Fantasma|O Despertar da Força|A Vingança dos Sith
+otdb:c6caff18c1|4|Quem dirigiu "O Labirinto do Fauno"?|Guillermo del Toro|Alfonso Cuarón|Alejandro González Iñárritu|Alejandro Jodorowsky
+otdb:25fff196b0|5|Em qual ilha fica o parque de "Jurassic Park"?|Isla Nublar|Isla Sorna|Isla Muerta|Isla Pena
+otdb:1d1c74270e|2|Qual é a raça do cachorro Marley em "Marley & Eu"?|Labrador|Golden retriever|Dálmata|Shiba inu
+otdb:ff80852a6d|3|Por qual filme Leonardo DiCaprio ganhou o seu primeiro Oscar de melhor ator?|O Regresso|O Lobo de Wall Street|Ilha do Medo|A Origem
+otdb:b33d3f9fa1|4|Quem dirigiu "O Regresso", de 2015?|Alejandro G. Iñárritu|Christopher Nolan|David Fincher|Wes Anderson
+otdb:b5140ff0e9|1|Quem faz o agente Ethan Hunt na série "Missão: Impossível"?|Tom Cruise|Johnny Depp|Sean Connery|Pierce Brosnan
+otdb:9354bade35|4|Quem dirigiu "A Forma da Água", de 2017?|Guillermo del Toro|Steven Spielberg|James Cameron|Martin Scorsese
+otdb:29be699c09|3|Quem fez Bruce Wayne no "Batman" de Tim Burton, de 1989?|Michael Keaton|George Clooney|Val Kilmer|Adam West
+otdb:96c1c680d4|4|Em "Jurassic World", como se chama o dinossauro híbrido criado em laboratório?|Indominus rex|Mosassauro|Pteranodonte|Tiranossauro rex
+otdb:f434b89142|4|O ator alemão Max Schreck interpreta qual monstro famoso no filme mudo de 1922?|Nosferatu|Frankenstein|O Cavaleiro sem Cabeça|Häxan
+otdb:5052bba525|4|Qual destes filmes NÃO foi dirigido por Quentin Tarantino?|Um Drink no Inferno|Jackie Brown|Pulp Fiction|Cães de Aluguel
+otdb:3baa0215cc|3|Qual filme tem a frase "Diga olá para o meu amiguinho!"?|Scarface|Cães de Aluguel|Fogo contra Fogo|Os Bons Companheiros
+otdb:f673093ebc|4|Em "As Duas Torres", para onde os orcs estão levando os hobbits?|Isengard|Valfenda|Mordor|Moria
+otdb:816e320312|3|Qual destes filmes NÃO é baseado em livro de Stephen King?|O Enigma de Outro Mundo|Carrie, a Estranha|Louca Obsessão|À Espera de um Milagre
+otdb:462181a2f7|2|Qual destes atores NUNCA fez o Homem-Aranha no cinema?|Michael Cera|Tobey Maguire|Andrew Garfield|Tom Holland
+otdb:e91f8c2077|3|Quem faz Bruce Wayne em "Batman: O Cavaleiro das Trevas", de 2008?|Christian Bale|Michael Caine|Ron Dean|Heath Ledger
+otdb:6de181e9d9|5|Qual ator teria tido a sua cena cortada de "E.T. – O Extraterrestre"?|Harrison Ford|Michael J. Fox|Andy Kaufman|Arnold Schwarzenegger
+otdb:91c2278891|3|Qual destes filmes NÃO foi lançado em 1996?|Gladiador|Independence Day|A Rocha|Missão: Impossível
+otdb:1ba20b2276|1|Quem dirigiu "E.T. – O Extraterrestre", de 1982?|Steven Spielberg|Stanley Kubrick|James Cameron|Tim Burton
+otdb:853a8d175b|3|Em que ano o filme "Titanic", de James Cameron, chegou aos cinemas?|1997|1996|1998|1999
+otdb:ddbd8fb157|4|Quem dirigiu "O Silêncio dos Inocentes", de 1991?|Jonathan Demme|Stanley Kubrick|Frank Darabont|Michael Bay
+otdb:98f26cd792|3|Quem dirigiu o filme "Alien, o Oitavo Passageiro"?|Ridley Scott|Christopher Nolan|Michael Bay|James Cameron
+otdb:2284a04041|3|No filme "Gremlins", depois de que horas não se pode alimentar o mogwai?|Meia-noite|Fim da tarde|Manhã|Meio-dia
+otdb:913b43f68a|1|Michael Keaton, Val Kilmer, George Clooney e Christian Bale já interpretaram qual super-herói?|Batman|Super-Homem|Homem de Ferro|Homem-Aranha
+otdb:2175ad1a0f|5|Qual é o nome de batismo do ator Michael Caine?|Maurice Micklewhite|Morris Coleman|Carl Myers|Martin Michaels
+otdb:c7d42bba7d|1|Daniel Radcliffe ficou famoso no mundo todo por qual série de filmes?|Harry Potter|Ted|Pequenos Espiões|Piratas do Caribe
+otdb:167b626580|3|Qual filme "Avatar" passou como maior bilheteria da história?|Titanic|Star Wars|...E o Vento Levou|Tubarão
+otdb:73ac432ab9|4|Em "Clube da Luta", qual destas NÃO é uma regra do clube?|Sempre lutar de camisa|Você não fala sobre o Clube da Luta|Só dois caras por luta|A luta dura o quanto for preciso
+otdb:9e7e793c60|4|Qual destes filmes NÃO é baseado em livro?|Cidadão Kane|O Poderoso Chefão|Forrest Gump|Jurassic Park
+otdb:4e825df523|5|O filme "Mad Max: Estrada da Fúria" usa o "Dies Irae" do réquiem de qual compositor?|Verdi|Mozart|Berlioz|Brahms
