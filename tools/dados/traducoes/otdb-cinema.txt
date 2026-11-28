@@ -1,0 +1,49 @@
+# Open Trivia Database, categoria Entertainment: Film
+@categoria artes
+@tema cinema
+otdb:72aa74a019|2|Qual é o longa-metragem mais antigo da Disney?|Branca de Neve e os Sete Anões|Pinóquio|Dumbo|Fantasia
+otdb:a70769007c|4|Em qual país africano se passa a maior parte do filme "Diamante de Sangue" (2006)?|Serra Leoa|Libéria|Burkina Faso|República Centro-Africana
+otdb:81fa73f28e|4|Em que ponto da saga Star Wars se passa "Rogue One"?|Entre os episódios 3 e 4|Depois do episódio 6|Antes do episódio 1|Entre os episódios 4 e 5
+otdb:5a3fe091bb|4|O que mostrava a primeira imagem em movimento da história?|Um cavalo galopando|Uma mulher de vestido|Um homem andando|Uma fogueira
+otdb:6e5cc9a25b|5|Em Star Wars, qual é o planeta natal de Han Solo?|Corellia|Tatooine|Naboo|Coruscant
+otdb:7eaf9dabd8|4|Quais atores formam o trio de "Três Homens em Conflito" (O Bom, o Mau e o Feio)?|Clint Eastwood, Eli Wallach e Lee Van Cleef|Sergio Leone, Ennio Morricone e Tonino Delli Colli|Yul Brynner, Steve McQueen e Charles Bronson|Aldo Giuffrè, Mario Brega e Luigi Pistilli
+otdb:3135654498|3|Quem fez o Batman em "Batman & Robin", de 1997?|George Clooney|Michael Keaton|Val Kilmer|Christian Bale
+otdb:4627f66798|4|Quem escreveu e dirigiu o filme "Platoon", de 1986?|Oliver Stone|Francis Ford Coppola|Stanley Kubrick|Michael Cimino
+otdb:1137157217|5|Qual foi o primeiro filme colorido de Alfred Hitchcock?|Festim Diabólico|Psicose|Um Corpo que Cai|Rebecca
+otdb:7c5e8d6c2e|1|Quem dirigiu os filmes "Kill Bill"?|Quentin Tarantino|Arnold Schwarzenegger|David Lean|Stanley Kubrick
+otdb:ee72f7c761|4|Qual destes clássicos da Disney foi lançado em 1970?|Aristogatas|101 Dálmatas|O Cão e a Raposa|A Pequena Sereia
+otdb:b1ba677fb8|5|Quem foi a protagonista feminina de "King Kong", de 1933?|Fay Wray|Jean Harlow|Vivien Leigh|Mae West
+otdb:6a23fe11a8|5|Qual personagem do livro ficou de fora do filme "O Senhor dos Anéis: A Sociedade do Anel"?|Tom Bombadil|Passolargo|Cevado Carrapicho|Celeborn
+otdb:0bf9fcc056|4|Em qual filme Humphrey Bogart diz a frase famosa "Here's looking at you, kid"?|Casablanca|O Falcão Maltês|O Tesouro de Sierra Madre|Cidadão Kane
+otdb:8a7bf757c9|3|Qual atriz dança twist com John Travolta em "Pulp Fiction"?|Uma Thurman|Kathy Griffin|Pam Grier|Bridget Fonda
+otdb:9f63b11466|2|Qual foi o primeiro longa-metragem todo feito em animação por computador?|Toy Story|Tron|O Rei Leão|101 Dálmatas
+otdb:474aa3836c|4|A música "A Kind of Magic", do Queen, aparece em qual filme de 1986?|Highlander|Flash Gordon|Labirinto|Howard, o Super-Herói
+otdb:9dbc898da9|2|Qual filme tem a frase "Houston, temos um problema"?|Apollo 13|Os Eleitos|Capricórnio Um|Sem Rumo no Espaço
+otdb:6ab2d3e6f5|3|Quem fez o Thanos em "Vingadores: Guerra Infinita" e "Ultimato"?|Josh Brolin|Tom Hiddleston|Adam Sandler|Sean Gunn
+otdb:8995467ec5|4|Na versão original da animação "Rio" (2011), quem dá a voz à arara Blu?|Jesse Eisenberg|Michael Cera|Jonah Hill|Zach Galifianakis
+otdb:01b0fd4545|2|Que nome Tom Hanks dá à sua bola de vôlei em "Náufrago"?|Wilson|Sexta-Feira|Jones|Billy
+otdb:66b25babca|3|Qual filme tem a frase "Ninguém deixa Baby de lado"?|Dirty Dancing|Três Solteirões e um Bebê|Curtindo a Vida Adoidado|A Garota de Rosa-Shocking
+otdb:43c13b918a|3|Qual filme de Stanley Kubrick é adaptado de um livro de Stephen King?|O Iluminado|2001: Uma Odisseia no Espaço|Dr. Fantástico|De Olhos Bem Fechados
+otdb:14a3b3958d|4|Quem fez Willy Wonka em "A Fantástica Fábrica de Chocolate", de 1971?|Gene Wilder|Shia LaBeouf|Peter Ostrum|Johnny Depp
+otdb:f19188f130|1|Quem é o protagonista de "De Volta para o Futuro", de 1985?|Marty McFly|Doc Brown|Biff Tannen|George McFly
+otdb:d3c3933db0|4|Qual atriz interpretou a doutora Grace Augustine em "Avatar"?|Sigourney Weaver|Jessica Chastain|Michelle Rodriguez|Zoe Saldaña
+otdb:01462d1c90|4|Quem compôs a trilha sonora do primeiro "Blade Runner"?|Vangelis|Kitaro|Yanni|Enya
+otdb:52680f6679|3|Quem faz a Alice nos filmes de "Resident Evil"?|Milla Jovovich|Michelle Rodriguez|Mila Kunis|Kate Beckinsale
+otdb:fe4b11c3d6|3|Quem é o principal vilão de "Batman: O Cavaleiro das Trevas Ressurge" (2012)?|Bane|Coringa|Charada|Pinguim
+otdb:ce2a02ef5b|1|Quem dirigiu "Pulp Fiction", "Cães de Aluguel" e "Django Livre"?|Quentin Tarantino|Martin Scorsese|Steven Spielberg|James Cameron
+otdb:16deff7f03|5|Qual é o sobrenome de Dorothy em "O Mágico de Oz"?|Gale|Perkins|Day|Parker
+otdb:33d7d23224|4|Brendan Fraser atuou em todos estes filmes, MENOS um. Qual?|Titanic|Monkeybone|O Homem da Califórnia|Mrs. Winterbourne
+otdb:e1cbded344|1|Quem interpretou Han Solo na saga principal de Star Wars?|Harrison Ford|Peter Cushing|Mark Hamill|Alec Guinness
+otdb:2f346272fc|4|Qual destes filmes NÃO se passa em Los Angeles?|RoboCop|Blade Runner|O Exterminador do Futuro|O Predador 2
+otdb:ea4999a878|2|Qual filme de James Bond tem a música-tema composta e cantada por Adele?|007 – Operação Skyfall|Cassino Royale|Quantum of Solace|Spectre
+otdb:7c280a5bfe|4|Em "De Volta para o Futuro 2", Marty e Doc viajam para qual data do futuro?|21 de outubro de 2015|28 de agosto de 2015|20 de julho de 2015|25 de janeiro de 2015
+otdb:49c86a5575|3|Qual filme tem a frase "Eu preciso de velocidade!"?|Top Gun|Dias de Trovão|A Cor do Dinheiro|Cocktail
+otdb:0462537d33|2|Em qual filme o personagem de Robin Williams se disfarça de mulher?|Uma Babá Quase Perfeita|Dois Caras, Algumas Fraldas|Jumanji|Tempo de Despertar
+otdb:af5c2e2b66|5|Na versão original de "Aladdin" (1992), qual comediante dá a voz ao papagaio Iago?|Gilbert Gottfried|Robin Williams|Pauly Shore|Jonathan Freeman
+otdb:da47b8183e|3|Quem dirigiu "Vingadores: Ultimato"?|Os irmãos Russo|Zack Snyder|Joss Whedon|Kevin Feige
+otdb:549be38c80|2|Quem estrelou o filme "Operação Dragão", de 1973?|Bruce Lee|Jackie Chan|Jet Li|Chow Yun-fat
+otdb:3076d54083|3|Em "De Volta para o Futuro", a que velocidade o DeLorean precisa chegar para viajar no tempo?|88 milhas por hora|77 milhas por hora|100 milhas por hora|70 milhas por hora
+otdb:7b52cf9872|4|Qual foi o primeiro filme de James Bond, lançado em 1962?|007 contra o Satânico Dr. No|Moscou contra 007|007 contra Goldfinger|007 contra a Chantagem Atômica
+otdb:d7e6852509|4|Qual destes atores NÃO está em "O Resgate do Soldado Ryan"?|Ralph Fiennes|Tom Hanks|Vin Diesel|Matt Damon
+otdb:5cda5b0be3|2|Qual filme com Bruce Willis tem a frase "Eu vejo gente morta"?|O Sexto Sentido|O Quinto Elemento|Duro de Matar|Armageddon
+otdb:e9e61f8f66|5|Em que ano Clint Eastwood estrelou "Perseguidor Implacável" (Dirty Harry)?|1971|1975|1983|1969
