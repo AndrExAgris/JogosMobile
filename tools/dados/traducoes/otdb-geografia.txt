@@ -1,0 +1,117 @@
+# Open Trivia Database, categoria Geography (capitais simples ficam com os modelos do Wikidata)
+@categoria mundo
+@tema paises
+otdb:94c796b5fa|2|Que pequeno principado fica entre a Espanha e a França?|Andorra|Liechtenstein|Mônaco|San Marino|Principado entre a Espanha e a França
+otdb:28a926335c|4|As ilhas Molucas, as famosas "Ilhas das Especiarias", pertencem a qual país?|Indonésia|Chile|Nova Zelândia|Fiji
+otdb:76771d5ff0|3|Qual destas ilhas do Mediterrâneo pertence à França?|Córsega|Maiorca|Sardenha|Malta
+otdb:b1a546eb2e|2|A Groenlândia faz parte de qual reino?|Dinamarca|Suécia|Noruega|Reino Unido
+otdb:d957b5ebc1|4|Quantos países fazem parte da ONU?|193|201|153|178
+otdb:ba6f193de5|1|O Vaticano, o menor país do mundo, fica todo dentro de qual país?|Itália|França|Espanha|Alemanha
+otdb:2e930e2c42|4|Qual destes países NÃO fez parte da Iugoslávia?|Albânia|Croácia|Sérvia|Macedônia do Norte
+otdb:9eb565d76c|3|Quantos países formam o Reino Unido?|Quatro|Dois|Três|Um
+otdb:18efb6c35e|3|Qual destes países NÃO fez parte da União Soviética?|Romênia|Turcomenistão|Belarus|Tajiquistão
+otdb:4ff01e9f0b|4|Quantos fusos horários tem a Rússia?|11|6|24|16
+otdb:b4f2bd76c8|1|Mais ou menos quantos países existem no mundo?|200|100|300|500
+otdb:3372c1d294|4|Qual país reivindica o Kosovo como parte do seu território?|Sérvia|Croácia|Albânia|Macedônia do Norte
+otdb:3b518f0fe2|2|Qual destas cidades NÃO é capital de país?|Sydney|Cairo|Moscou|Pequim
+otdb:3dbfa5b764|2|Como se chama o povo nativo da Nova Zelândia?|Maoris|Aborígines|Inuítes|Samoanos
+otdb:637d739e9e|3|Qual destes países-ilha fica no Caribe?|Barbados|Fiji|Maldivas|Seicheles
+otdb:b3dfae22a2|3|Qual país deu origem a Sérvia, Croácia, Eslovênia e outros?|Iugoslávia|Tchecoslováquia|Abecásia|Ossétia do Sul
+otdb:2e7fc59269|2|Qual destes NÃO é um país da África?|Guiana|Senegal|Libéria|Somália
+otdb:a6fde9897f|3|Qual destes NÃO é um estado ou território da Austrália?|Alberta|Nova Gales do Sul|Victoria|Queensland
+otdb:1b73299f3a|3|Como se chama a região disputada entre Paquistão, Índia e China?|Caxemira|Andorra|Gibraltar|Tibete
+otdb:f75187a8f8|2|Gibraltar, no sul da Península Ibérica, é território de qual país?|Reino Unido|Espanha|Portugal|França
+otdb:d88c3d7c64|1|Qual é o único país que faz fronteira com o Uruguai e com a Venezuela?|Brasil|México|Chile|Panamá
+otdb:0537b2e11e|5|Qual destes países é "duplamente sem saída para o mar" (só cercado por países sem litoral)?|Uzbequistão|Suíça|Bolívia|Etiópia
+otdb:6f295ff714|2|Qual destas cidades NÃO fica na Arábia Saudita?|Dubai|Riad|Meca|Medina
+otdb:57e070e87c|3|Com quantos países o México faz fronteira?|3|2|4|1
+otdb:e1fb51ff44|3|Com qual destes países a Áustria NÃO faz fronteira?|França|Eslovênia|Suíça|Eslováquia
+otdb:1836d9bfe7|4|Que país da Oceania se chama Aotearoa na língua maori?|Nova Zelândia|Austrália|Ilhas Salomão|Nova Caledônia
+otdb:2a50eb9fe7|4|Qual país fica totalmente cercado pela África do Sul?|Lesoto|Essuatíni|Botsuana|Zimbábue
+otdb:ab3c81316c|3|Belize faz fronteira com qual país?|Guatemala|Laos|Peru|Quênia
+otdb:2f03a67669|2|Qual destes países é uma ilha?|Chipre|Azerbaijão|El Salvador|Djibuti
+otdb:5446c3503a|4|O arquipélago de Svalbard pertence a qual país?|Noruega|Dinamarca|Islândia|Rússia
+otdb:02c9d46104|4|Qual destes países NÃO faz parte da Escandinávia?|Finlândia|Noruega|Suécia|Dinamarca
+otdb:19df41f5c3|4|Qual destes países da antiga Iugoslávia não tem saída para o mar?|Sérvia|Bósnia e Herzegovina|Montenegro|Croácia
+otdb:fd8c1a6b02|2|Qual destes países europeus NÃO faz parte da União Europeia?|Noruega|Lituânia|Irlanda|Tchéquia
+otdb:e663eb47f7|4|Contando todo o seu território, em quais continentes fica a Espanha?|Europa e África|Europa, África e Ásia|Só na Europa|Europa e Ásia
+otdb:8a7d01149b|2|Qual destes países NÃO fica na África?|Suriname|Burkina Faso|Moçambique|Argélia
+otdb:b5e44810d9|3|Qual país tem três capitais?|África do Sul|Somália|China|Reino Unido
+otdb:e8c02168ee|4|Qual destes NÃO é uma província da China?|Yangtzé|Fujian|Sichuan|Guangdong
+otdb:4ca26a0a0c|4|O atol de Bikini fica em qual país?|Ilhas Marshall|Fiji|Ilhas Christmas|Bahamas
+otdb:662622e323|3|Qual é o país com mais muçulmanos do mundo?|Indonésia|Paquistão|Arábia Saudita|Irã
+otdb:af81c2f47c|5|Com quantos países a Rússia faz fronteira por terra?|14|12|10|8
+otdb:414b82490a|5|Bir Tawil, uma faixa de terra que nenhum país quer, fica na fronteira de quais países?|Egito e Sudão|Israel e Jordânia|Chade e Líbia|Iraque e Arábia Saudita
+otdb:7b9565d9fd|1|Qual destes países africanos tem o português como língua oficial?|Moçambique|Botsuana|Gabão|Togo
+otdb:88c975c39a|1|Qual é o menor país do mundo?|Vaticano|Lesoto|Mônaco|Malta|Menor país do mundo
+otdb:8feeed10cd|3|Qual destas cidades NÃO fica na Índia?|Islamabad|Hyderabad|Ahmedabad|Ghaziabad
+otdb:8c5e03494b|4|Qual é o único grão-ducado que ainda existe no mundo?|Luxemburgo|Montenegro|Liechtenstein|Andorra
+otdb:4f411772f1|5|Qual destes países NÃO reconhece a Armênia como país independente?|Paquistão|Irã|Turquia|Azerbaijão
+otdb:6780588fde|4|Com quantos países Luxemburgo faz fronteira?|3|4|2|5
+otdb:addb7de569|2|Qual destas cidades NÃO fica na Inglaterra?|Edimburgo|Oxford|Manchester|Southampton
+otdb:3be212bf63|4|Quais ilhas são disputadas pelo Japão e pela Rússia?|Ilhas Curilas|Ilhas Paracel|Ilhas Chagos|Ilhas Spratly
+otdb:504be8f97b|3|Quantos estados tem a Alemanha?|16|13|32|25
+otdb:930cba91bd|2|A ilha de Santorini pertence a qual país?|Grécia|Itália|Espanha|Turquia
+otdb:2780bfa3ad|4|Tallinn é a capital de qual país?|Estônia|Finlândia|Suécia|Polônia
+otdb:b1bf25af30|2|Kuala Lumpur é a capital de qual país?|Malásia|Indonésia|Singapura|Tailândia
+otdb:417681f773|4|Uagadugu é a capital de qual país africano?|Burkina Faso|República Centro-Africana|Senegal|Zâmbia
+otdb:55e1285842|2|Qual é a capital da Escócia?|Edimburgo|Glasgow|Dundee|Londres
+otdb:3bbe1b093d|5|Qual é a capital da Groenlândia?|Nuuk|Sisimiut|Narsaq|Maniitsoq
+otdb:5eb2579d57|3|Qual destes países faz fronteira com a Polônia?|Lituânia|França|Noruega|Países Baixos
+otdb:7049cd5025|3|Quantos fusos horários a China usa oficialmente?|1|3|5|4
+otdb:bed7e6cfbe|4|Quantos estados tem a Austrália?|6|5|7|8
+@tema bandeiras
+otdb:5e1f539e11|3|Qual país africano tem um fuzil na bandeira?|Moçambique|Uganda|Etiópia|Nigéria
+otdb:0fb7517ef0|3|Qual país do Reino Unido tem um dragão na bandeira?|País de Gales|Inglaterra|Irlanda do Norte|Escócia
+otdb:ed023323eb|4|Quantas estrelas tem a bandeira da Nova Zelândia?|4|5|2|0
+otdb:d5eb211d28|4|Qual país tem na bandeira um leão amarelo segurando uma espada, sobre fundo vermelho-escuro?|Sri Lanka|Kiribati|Escócia|Butão
+otdb:211e1f025d|3|Qual país tem uma bandeira de duas faixas horizontais, vermelha e branca?|Mônaco|Bahrein|Malta|Liechtenstein
+otdb:f2effd2c7b|2|Qual é o único país com uma bandeira que não é retangular?|Nepal|Panamá|Angola|Egito
+otdb:4d0fba7e9d|3|Qual país do Reino Unido NÃO aparece na bandeira britânica, a Union Jack?|País de Gales|Escócia|Irlanda do Norte|Inglaterra
+otdb:811fe04414|1|De que cor é o círculo da bandeira do Japão?|Vermelho|Branco|Amarelo|Preto
+@tema linguas
+otdb:edfedd0026|2|Qual é a língua oficial da Costa Rica?|Espanhol|Inglês|Português|Crioulo
+otdb:33183ed0da|4|Qual é a língua nacional oficial do Paquistão?|Urdu|Híndi|Punjabi|Pashto
+otdb:ef0a87ed05|4|Qual destas línguas europeias é uma "língua isolada", sem parentes conhecidos?|Basco|Galego|Maltês|Húngaro
+otdb:e436f4693a|3|Qual é a língua oficial de Liechtenstein?|Alemão|Francês|Inglês|Italiano
+otdb:069767c1cc|4|Qual destes países africanos tem o espanhol como língua oficial?|Guiné Equatorial|Guiné|Camarões|Angola
+@tema geografia
+otdb:ed58988a8b|4|Qual é o porto mais movimentado da Europa?|Roterdã|Antuérpia|Hamburgo|Amsterdã
+otdb:d3eb1f042e|2|Em que país fica o rio Volga?|Rússia|Bulgária|Índia|Suécia
+otdb:610add7058|4|Qual destas ilhas é a maior?|Bornéu|Grã-Bretanha|Cuba|Madagascar
+otdb:ed760c9a84|2|Qual é a maior ilha do mundo (sem contar a Austrália)?|Groenlândia|Nova Guiné|Bornéu|Madagascar|Maior ilha do mundo
+otdb:41dbd90e9b|5|A passagem montanhosa de Khyber liga quais países?|Afeganistão e Paquistão|Índia e Nepal|Paquistão e Índia|Tajiquistão e Quirguistão
+otdb:d075727ab7|4|Em que o rio Jordão deságua?|Mar Morto|Mar de Aral|Mar Cáspio|Mar Vermelho
+otdb:8135a4d9ea|2|Que cordilheira marca a fronteira entre a Espanha e a França?|Pireneus|Alpes|Cárpatos|Urais
+otdb:1c4911c206|4|Qual destas ilhas NÃO fica nas Filipinas?|Java|Luzon|Mindanao|Palawan
+otdb:d56da307e5|4|Qual é a maior ilha do Japão?|Honshu|Hokkaido|Shikoku|Kyushu
+otdb:9b1e8e70af|2|Qual é o maior lago da África?|Lago Vitória|Lago Tanganica|Lago Malawi|Lago Turkana
+otdb:d1cdac9e85|4|Quantos rios permanentes tem a Arábia Saudita?|Nenhum|1|2|3
+otdb:f6a267a0d8|1|Como se chama a península onde ficam a Espanha e Portugal?|Península Ibérica|Península Europeia|Península do Peloponeso|Península Escandinava
+otdb:cfd58c55ec|4|Em que oceano fica a ilha da Reunião?|Índico|Atlântico|Pacífico Sul|Pacífico Norte
+otdb:c291aab705|1|Que estreito liga o oceano Atlântico ao mar Mediterrâneo?|Estreito de Gibraltar|Canal da Mancha|Estreito de Bósforo|Estreito de Magalhães
+otdb:8853430095|3|Qual é o rio mais longo da Europa?|Volga|Danúbio|Ural|Dniepre
+otdb:6b31e0682e|2|O que o lago Titicaca tem de especial?|É o lago navegável mais alto do mundo|É o lago mais comprido do mundo|É o lago mais fundo do mundo|Fica congelado o ano todo
+otdb:109fda62ac|1|Qual é a montanha mais alta do mundo?|Everest|K2|Kangchenjunga|Annapurna
+otdb:89d1af658d|4|Como se chama a grande península onde fica quase toda a Turquia?|Anatólia|Península Otomana|Bálcãs|Crimeia
+otdb:8f88e1e59e|1|Qual é o maior deserto quente do mundo?|Saara|Gobi|Mojave|Kalahari|Maior deserto quente do mundo
+otdb:6e464fdc94|3|Como se chama a ilha de coral em forma de anel?|Atol|Península|Istmo|Delta|Ilha de coral em forma de anel
+@tema cidades
+otdb:47a363fa31|1|O corpo da Esfinge do Egito tem a forma de qual animal?|Leão|Touro|Cavalo|Cachorro
+otdb:08f32e626d|2|Em que país ficam as Linhas de Nazca?|Peru|Brasil|Colômbia|Equador
+otdb:57b6304921|3|Onde fica a Muralha de Adriano?|Inglaterra|Itália|Egito|Irlanda
+otdb:bb21d7b7b9|3|Em que país fica a sede da Organização Mundial da Saúde?|Suíça|Reino Unido|França|Bélgica
+otdb:220d3f580e|4|Em que cidade da Índia fica o Taj Mahal?|Agra|Mumbai|Délhi|Calcutá
+otdb:00b31e449d|5|Como se chama hoje a antiga cidade alemã de Königsberg, que fica na Rússia?|Kaliningrado|Kazan|Kursk|Krasnodar
+otdb:988d7a8357|5|Em que ilha das Canárias aconteceu o pior acidente da aviação, com dois jumbos colidindo?|Tenerife|Fuerteventura|Gran Canaria|Lanzarote
+otdb:0c06e5a6ef|1|Que região do Leste Europeu é famosa por causa dos vampiros?|Transilvânia|Silésia|Macedônia|Eslováquia|Terra do conde Drácula
+otdb:f10336bc0d|3|Qual é a maior cidade do Marrocos?|Casablanca|Rabat|Fez|Marrakech
+otdb:c2ca2833f4|1|Em que país fica o Canal de Suez?|Egito|Líbia|Gana|Nigéria
+otdb:6014b37dd8|3|Onde fica a antiga cidade de Petra?|Jordânia|Egito|Israel|Itália
+otdb:a26aa00dfe|4|Em que cidade fica o Exército de Terracota?|Xian|Pequim|Xangai|Hong Kong
+otdb:d2dfe1b2c8|4|Qual cidade polonesa os alemães chamavam de Danzig?|Gdańsk|Varsóvia|Zakopane|Poznań
+otdb:ef11d8fb3b|3|Onde fica a famosa Escadaria da Praça da Espanha?|Roma|Barcelona|Berlim|Londres
+otdb:3d98ce1654|4|Em que país fica a histórica cidade de Timbuktu?|Mali|Azerbaijão|Bangladesh|Mauritânia
+otdb:6a988d3230|1|Qual cidade europeia é conhecida como "Cidade Luz"?|Paris|Roma|Londres|Madri|A Cidade Luz
+otdb:7b778d6db6|3|Qual era o nome da Cidade de Ho Chi Minh, no Vietnã, antes de 1976?|Saigon|Hanói|Dar es Salaam|Angkor
+otdb:5f4f802fd0|2|Qual é a segunda maior cidade da Rússia?|São Petersburgo|Minsk|Nizhny Novgorod|Vladivostok
