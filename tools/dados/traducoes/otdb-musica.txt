@@ -1,0 +1,75 @@
+# Open Trivia Database, categoria Entertainment: Music
+@categoria artes
+@tema musica
+otdb:b3c4189eb3|4|Quem cantou a música-tema de "007 contra GoldenEye", de 1995?|Tina Turner|Shirley Bassey|Sheryl Crow|Madonna
+otdb:8a707c1a98|4|Qual destas músicas NÃO foi lançada originalmente por Elton John?|You'll Be In My Heart|Crocodile Rock|Candle in the Wind|Your Song
+otdb:80a484f285|4|Qual grupo gravou "It's a Sin" e "West End Girls"?|Pet Shop Boys|The Human League|New Order|Ultravox
+otdb:fea35baa72|5|Antes da carreira solo, Lionel Richie fez parte de qual grupo da Motown?|The Commodores|The Temptations|The Miracles|The Supremes
+otdb:82edffa7a2|3|Quantas cordas tem um violoncelo?|4|5|6|8
+otdb:917e126e4d|5|Quem era o guitarrista da banda The Doors?|Robby Krieger|Eric Clapton|John Densmore|Jimi Hendrix
+otdb:d10d88ef35|4|Qual dupla dos anos 1980 tinha George Michael como vocalista?|Wham!|Frankie Goes to Hollywood|U2|Culture Club
+otdb:be08279442|4|Qual Beatle vai na frente na faixa de pedestres da capa de "Abbey Road"?|John|Paul|George|Ringo
+otdb:547bf69f6e|4|Qual foi o primeiro videoclipe exibido pela MTV?|Video Killed the Radio Star|Take On Me|Walk This Way|Hungry Like the Wolf
+otdb:55def3c591|3|Qual banda lançou o aclamado álbum "OK Computer"?|Radiohead|R.E.M.|Nirvana|Coldplay
+otdb:6aaa0e7492|4|Qual compositor italiano, nascido em 1678, era chamado de "Padre Ruivo"?|Vivaldi|Puccini|Verdi|Monteverdi
+otdb:6c7dfa35c6|5|De qual guitarrista é a famosa "batida de moinho" (windmill)?|Pete Townshend|Jimmy Page|Eddie Van Halen|Jimi Hendrix
+otdb:702b419861|5|Qual foi o primeiro álbum solo de George Michael, de 1987?|Faith|Songs from the Last Century|Patience|Older
+otdb:9427a68bf6|5|De onde vem o "Mac" do nome Fleetwood Mac?|John McVie|Christine McVie|Mac McAnally|Paul McCartney
+otdb:60cc15de85|4|Qual das Spice Girls era a "Ginger Spice"?|Geri Halliwell|Melanie Brown|Emma Bunton|Victoria Beckham
+otdb:70e8b80e1c|4|Em qual álbum do Led Zeppelin está "Stairway to Heaven"?|Led Zeppelin IV|Houses of the Holy|Physical Graffiti|Led Zeppelin III
+otdb:b754f03ee2|2|A tuba pertence a qual família de instrumentos?|Metais|Percussão|Cordas|Madeiras
+otdb:c8d5ba707f|4|Em que país foi inventado o piano?|Itália|Alemanha|Áustria|França
+otdb:d1f86e1478|4|Quem era o baixista do Queen?|John Deacon|Brian May|Roger Taylor|John Mayer
+otdb:8c62c7eea9|2|Qual álbum do Nirvana tem um bebê nadando pelado na capa?|Nevermind|Bleach|In Utero|Incesticide
+otdb:c349bb8cad|3|Qual música do Queen tem a linha de baixo usada em "Ice Ice Baby"?|Under Pressure|Don't Stop Me Now|Brighton Rock|Bohemian Rhapsody
+otdb:719b921fba|5|Qual foi o primeiro álbum de estúdio do Daft Punk?|Homework|Discovery|Random Access Memories|Human After All
+otdb:d93b056681|5|Em qual álbum dos Beatles está "Eleanor Rigby"?|Revolver|Help!|Rubber Soul|Abbey Road
+otdb:0bff653970|3|A música "Do They Know It's Christmas", do Band Aid, foi gravada por causa de qual problema na Etiópia?|Fome|Violações de direitos humanos|Poluição|Terrorismo
+otdb:2eece44be4|4|Quem compôs "Rhapsody in Blue"?|George Gershwin|Irving Berlin|Duke Ellington|Cole Porter
+otdb:85da4354ab|3|Qual ex-integrante de boy band lançou o sucesso "Angels", em 1997?|Robbie Williams|Justin Timberlake|Harry Styles|Gary Barlow
+otdb:8eb152482b|4|Qual banda cantava "Walk Like an Egyptian"?|The Bangles|R.E.M.|The Go-Go's|Blondie
+otdb:474216f98c|5|Qual acontecimento inspirou a música "Zombie", do The Cranberries?|Os atentados de Warrington, na Inglaterra|O 11 de Setembro|O atentado de Manchester|Os atentados de Londres em 2005
+otdb:4905b010ca|4|Sobre quem é a música "Shine On You Crazy Diamond", do Pink Floyd?|Syd Barrett|John Lennon|David Gilmour|Roger Waters
+otdb:70ef4c8569|3|Sting, vocalista do The Police, toca principalmente qual instrumento?|Baixo|Bateria|Guitarra|Teclado
+otdb:e8d4f232c4|3|Qual destes NÃO é um álbum do Pink Floyd?|Moving Pictures|The Dark Side of the Moon|Wish You Were Here|Animals
+otdb:3b725891cf|3|Quem é o vocalista do Pearl Jam?|Eddie Vedder|Ozzy Osbourne|Chris Cornell|Kurt Cobain
+otdb:8165045cc1|4|Quem lançou o álbum "Out of Time", de 1991, com "Losing My Religion"?|R.E.M.|U2|Coldplay|The Rolling Stones
+otdb:cecc451f10|4|Quem compôs "Nothing Compares 2 U", sucesso de Sinéad O'Connor?|Prince|Michael Jackson|Stevie Wonder|George Michael
+otdb:f44c4d8545|4|Em que ano foi lançada "Never Gonna Give You Up", de Rick Astley?|1987|1985|1986|1988
+otdb:2912a65b43|3|Qual banda dos anos 1980 tem Robert Smith como vocalista?|The Cure|The Smiths|Echo & the Bunnymen|New Order
+otdb:f94d0c08aa|5|Qual instrumento é chamado de "palhaço da orquestra"?|Fagote|Flautim|Tuba|Flauta
+otdb:5f4b0e7072|4|Em que ano os Beatles lançaram o primeiro LP, "Please Please Me"?|1963|1970|1960|1969
+otdb:3152a0f9a4|5|Qual capa de disco famosa mostra as ondas do pulsar CP 1919?|Unknown Pleasures|The Dark Side of the Moon|London Calling|The Velvet Underground & Nico
+otdb:8f3763f08a|3|Qual guitarrista inglês tem o apelido de "Slowhand"?|Eric Clapton|Mark Knopfler|Jeff Beck|Jimmy Page
+otdb:aaa29257fd|4|Quem compôs e gravou primeiro "Make You Feel My Love"?|Bob Dylan|Elvis Presley|Adele|Billy Joel
+otdb:b830745238|5|Qual foi o primeiro álbum lançado na internet com "pague quanto quiser"?|In Rainbows|The Help Album|Jack Ü|Blackstar
+otdb:b743338da6|4|Qual cantora inglesa aparece no sample de "Stan", de Eminem?|Dido|Adele|Lily Allen|Leona Lewis
+otdb:22e47d6a60|2|Que tipo de instrumento é o bandolim?|De cordas|De metal|De percussão|De sopro de madeira
+otdb:b882db8706|5|Qual era o nome verdadeiro do rapper The Notorious B.I.G.?|Christopher Wallace|Calvin Broadus|O'Shea Jackson|Eric Wright
+otdb:434cdffe62|2|Qual banda gravou "Californication", "Can't Stop" e "Under the Bridge"?|Red Hot Chili Peppers|Green Day|Linkin Park|Foo Fighters
+otdb:ad6358a888|3|Qual destes NÃO é um instrumento de sopro?|Viola|Oboé|Trombone|Duduk
+otdb:fa01e6dc54|1|Ringo Starr, dos Beatles, tocava principalmente qual instrumento?|Bateria|Baixo|Guitarra|Piano
+otdb:e4b89d20c6|5|Qual era o sobrenome verdadeiro de David Bowie?|Jones|Johnson|Edwards|Carter
+otdb:377c0052df|4|Quem era o mais velho dos Beatles?|Ringo Starr|John Lennon|Paul McCartney|George Harrison
+otdb:9f4911ea5c|4|Qual data aparece na música "September", do Earth, Wind & Fire?|21 de setembro|26 de setembro|23 de setembro|24 de setembro
+otdb:91c51eecc5|3|De qual boy band dos anos 1990 Justin Timberlake fez parte?|*NSYNC|Backstreet Boys|Westlife|Boyzone
+otdb:42578b7c66|4|Na orquestra, qual é o instrumento mais grave da família dos metais?|Tuba|Trombone|Contrabaixo|Fagote
+otdb:bfce0e6df9|3|Qual destas bandas é a mais antiga?|Pink Floyd|AC/DC|Metallica|Red Hot Chili Peppers
+otdb:108c223264|5|Em "Pedro e o Lobo", de Prokofiev, qual instrumento representa o lobo?|Trompas|Oboé|Clarinete|Violoncelo
+otdb:4a7be411bc|4|Quem gravou "Kung Fu Fighting", em 1974?|Carl Douglas|Bee Gees|Heatwave|Kool & the Gang
+otdb:075142f48a|5|Pamina e Papageno são personagens de qual ópera de Mozart?|A Flauta Mágica|As Bodas de Fígaro|O Empresário|O Ganso do Cairo
+otdb:cdc4b51c9b|2|De que país é a banda Rammstein?|Alemanha|Áustria|Armênia|Bélgica
+otdb:7d88ef249c|5|Quem fundou e lidera a banda Nine Inch Nails?|Trent Reznor|Marilyn Manson|Robin Finck|Josh Homme
+otdb:6647f70e3b|2|Quem é o vocalista do Guns N' Roses?|Axl Rose|Kurt Cobain|Slash|Bono
+otdb:ca8e781a43|2|Qual compositor clássico escreveu a "Sonata ao Luar"?|Beethoven|Chopin|Mozart|Brahms
+otdb:edd4412a5a|4|Em qual banda britânica Keith Moon tocou bateria até morrer, em 1978?|The Who|The Kinks|The Yardbirds|Small Faces
+otdb:5ec2dad5b9|4|Qual foi o primeiro álbum do Metallica, de 1983?|Kill 'Em All|...And Justice for All|Master of Puppets|Ride the Lightning
+otdb:151f8a544d|3|Qual banda fez sucesso com "Africa", em 1983?|Toto|Foreigner|Steely Dan|Journey
+otdb:cd4f1f3860|3|Qual música do disco "Random Access Memories", do Daft Punk, tem Pharrell Williams?|Get Lucky|Doin' It Right|Instant Crush|Lose Yourself to Dance
+otdb:7169f67846|3|Na ópera de Rossini, como se chama "O Barbeiro de Sevilha"?|Fígaro|Ângelo|Fernando|Bartolo
+otdb:01272d58eb|4|Qual música gravada por Elvis Presley o UB40 regravou em ritmo de reggae?|Can't Help Falling in Love|Jailhouse Rock|In the Ghetto|Love Me Tender
+otdb:1c8022a794|5|Qual foi o primeiro álbum do Radiohead?|Pablo Honey|The Bends|Kid A|OK Computer
+otdb:a58f45f0ef|2|Qual integrante do Foo Fighters foi baterista do Nirvana?|Dave Grohl|Taylor Hawkins|Nate Mendel|Chris Shiflett
+otdb:da3c51697b|3|Qual ator é o vocalista da banda 30 Seconds to Mars?|Jared Leto|Gerard Way|Matthew Bellamy|Mike Shinoda
+otdb:d5c103895d|4|Quantos semitons há numa oitava?|12|7|11|14
+otdb:f92047a07d|5|Como se chama o trecho que liga duas partes de uma música?|Ponte|Coda|Capo|Refrão
