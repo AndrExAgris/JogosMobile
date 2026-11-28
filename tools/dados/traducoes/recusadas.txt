@@ -49,3 +49,91 @@ otdb:34494b6a5d americana
 otdb:2ab348c571 nicho
 otdb:2a9d7c84b5 nicho
 otdb:cc8b1746d1 depende do inglês
+otdb:4f0004bfed depende do inglês
+otdb:3c9a38e5f4 nicho
+otdb:57cdce9ef6 nicho
+otdb:c0957adef8 nicho
+otdb:195cc5807f nicho
+otdb:b89f5fa9ef americana
+otdb:b266b897c0 depende do inglês
+otdb:05a73e18e4 jogo
+otdb:64ffe1cdea nicho
+otdb:2292680597 americana
+otdb:d24ef2445b jogo
+otdb:0476317aff depende do inglês
+otdb:b3eb1bee59 nicho
+otdb:3b391d6b14 nicho
+otdb:554e6727c8 desenho
+otdb:2c14bdc691 americana
+otdb:6e7e4bbba1 nicho
+otdb:4ce9be789c nicho
+otdb:5472ff3f9c nicho
+otdb:cd164f14b5 nicho
+otdb:ff2c9e0f95 nicho
+otdb:86d32b38d7 americana
+otdb:9b9df206bb fraca
+otdb:ead781a17b nicho
+otdb:c53b341c7e americana
+otdb:9c3fee9ff1 nicho
+otdb:8665826e1e jogo
+otdb:cdba85806b nicho
+otdb:19544716d4 jogo
+otdb:266b7ab855 jogo
+otdb:61980b5d7a nicho
+otdb:4ab2fc107b desenho
+otdb:4e5078d802 nicho
+otdb:a6d04e57ea depende do inglês
+otdb:8989e478de fácil demais
+otdb:8ef9998297 nicho
+otdb:e2030e0b43 jogo
+otdb:2f7b493ba0 repetida (estibordo)
+otdb:e7e7d9d244 depende do inglês
+otdb:f0a94961af nicho
+otdb:ce6dba1957 nicho
+otdb:5b7d9ec2fe americana
+otdb:97e10db8f7 nicho
+otdb:79beef291a fobias demais
+otdb:17256fed56 nicho
+otdb:95cdbc54ea duvidosa
+otdb:3dee95a5b1 americana
+otdb:48de2d50dc jogo
+otdb:443c311cc8 americana
+otdb:a164e38701 jogo
+otdb:6bdadd0d25 unidade americana
+otdb:f0a937a278 marca americana
+otdb:106d4f7dd8 marca americana
+otdb:b9aea49651 óbvia em português
+otdb:0092d36354 nicho
+otdb:55b9e98000 jogo
+otdb:3ed77509ad fácil demais
+otdb:4f071af8f3 jogo
+otdb:8be1b3418a americana
+otdb:682bfe501b data exata
+otdb:c6399de3b5 nicho
+otdb:77669036e3 técnica demais
+otdb:1ac0c091a1 jogo
+otdb:6773242ad1 nicho
+otdb:cb8a3d592b depende do inglês
+otdb:d6c43a6bce depende do inglês
+otdb:d373c57452 nicho
+otdb:0c3d9a3986 nicho
+otdb:3aa8dd0251 nicho
+otdb:146c7f40dc fácil demais
+otdb:9bbdbb78b1 jogo
+otdb:b80d786341 nicho
+otdb:89263f34b5 pegadinha
+otdb:e8288bbd40 nicho
+otdb:9a3af53f71 nicho
+otdb:7e79f8e13a depende do inglês
+otdb:60c17e7f2f repetida
+otdb:91166b5852 americana
+otdb:dd9063aae6 nicho
+otdb:c13b9c5efa depende do inglês
+otdb:5b7e24e95e desatualizada
+otdb:dba06a6755 nicho
+otdb:97dbb67b9b duvidosa
+otdb:d8deee22ac fácil e repetida
+otdb:75dde8bc87 pés, repetida
+otdb:df3b63212c jogo
+otdb:1e87a8977d nicho
+otdb:7779a2454a nicho

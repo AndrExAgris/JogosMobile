@@ -67,3 +67,174 @@ otdb:c0f8309605|2|Qual destas cores NÃO aparece no logotipo do Google?|Rosa|Ama
 otdb:ef358cfc34|2|Qual destes sites é o mais visitado do mundo?|Google|YouTube|Facebook|Wikipédia
 @tema objetos
 otdb:6b9c038799|1|A4, A3 e A5 são tamanhos de quê?|Papel|Envelopes de avião|Livros de direito|Telas de celular
+
+# Lote 2
+@categoria ciencia
+@tema natureza
+otdb:84c539987d|1|Qual destas cores NÃO faz parte do arco-íris?|Rosa|Azul|Violeta|Laranja
+otdb:358cd17e26|4|Quem planta sementes de Quercus robur vai colher o quê?|Árvores|Grãos|Legumes|Flores
+otdb:01d54c5b9e|5|Que substância aparece, em pequena quantidade, nas sementes de berinjela?|Nicotina|Mescalina|Cianeto|Psilocibina
+@tema saude
+otdb:a0d3317b90|3|Qual órgão do corpo produz a bile?|Fígado|Vesícula biliar|Pâncreas|Estômago|Órgão que produz a bile
+@tema espaco
+otdb:95c4855061|3|O cometa Halley só volta em 2061. Em que ano foi a sua última passagem perto da Terra?|1986|2001|1942|1960
+otdb:9ef567e6e2|2|Qual é o telescópio espacial mais famoso da NASA, lançado em 1990?|Hubble|Kepler|Spitzer|Chandra
+otdb:413c662164|1|Em qual galáxia fica a Terra?|Via Láctea|Andrômeda|Galáxia do Triângulo|Galáxia do Sombreiro
+@tema quimica
+otdb:db0e546b87|3|Qual elemento químico tem o símbolo Kr?|Criptônio|Cromo|Cúrio|Cobalto
+@tema cientistas
+otdb:0e5e4d2bd8|4|Linus Pauling ganhou dois Prêmios Nobel sozinho: um de Química e outro de quê?|Paz|Física|Economia|Medicina
+
+@categoria mundo
+@tema linguas
+otdb:f49b24a49f|4|Como os holandeses chamam a própria língua?|Nederlands|Dansk|Deutsch|Hollander
+otdb:965ee5d2f6|3|Depois do espanhol, qual é a língua nativa mais falada na Espanha?|Catalão|Galego|Basco|Francês
+otdb:c9deeff219|5|A que família de línguas pertence o cazaque?|Túrquica|Mongólica|Indo-europeia|Urálica
+@tema paises
+otdb:57d3a3b40e|2|Em qual destes países se dirige do lado esquerdo da rua?|Japão|Alemanha|Rússia|China
+otdb:f494d02c4d|3|Em que país fica a estação de trem de nome gigante "Llanfair­pwllgwyngyll­gogery­chwyrn­drobwll­llan­tysilio­gogo­goch"?|País de Gales|Moldávia|Tchéquia|Dinamarca
+otdb:8bb4f58a42|2|O que é a Tasmânia?|Um estado da Austrália|Um sabor de sorvete|Um transtorno psicológico|Um personagem de desenho animado
+otdb:459021df3c|3|Quantas estrelas há na bandeira da União Europeia?|12|10|14|16
+@tema geografia
+otdb:2ea96284ae|2|Qual é a montanha mais alta da África?|Kilimanjaro|Monte Quênia|Monte Stanley|Monte Toubkal|Montanha mais alta da África
+
+@categoria sociedade
+@tema religiao
+otdb:fc5188d1f2|2|Segundo o Gênesis, na Bíblia, em quantos dias Deus criou o mundo?|Seis dias|Sete dias|Um dia|Doze dias
+otdb:aaa5f767b5|3|Como se chama o Ano-Novo judaico?|Rosh Hashaná|Hanucá|Yom Kipur|Purim
+otdb:3c6bcee1f3|1|O Alcorão é o livro sagrado de qual religião?|Islamismo|Cristianismo|Judaísmo|Rastafarianismo
+@tema filosofia
+otdb:84a13878e6|3|De quem é a frase "o que não me mata me fortalece"?|Friedrich Nietzsche|Sigmund Freud|Jean-Paul Sartre|Sócrates
+@tema historia
+otdb:2a3fe9332c|4|Qual destes países NÃO lutou na Primeira Guerra Mundial?|Dinamarca|Portugal|Grécia|Romênia
+otdb:abc15d10e8|5|Em que ano nasceu a rainha Elizabeth II?|1926|1923|1929|1930
+
+@categoria artes
+@tema literatura
+otdb:ad190b14ce|2|A lenda de Robin Hood vem de qual país?|Inglaterra|França|Portugal|Escócia
+otdb:4ea526b034|3|Qual destas NÃO é uma fábula de Esopo?|O Cão e a Raposa|A Raposa e as Uvas|A Lebre e a Tartaruga|A Rã e o Boi
+@tema arquitetura
+otdb:5a55d5044c|2|Qual igreja do Vaticano teve projeto de Bramante, Michelangelo e Bernini?|Basílica de São Pedro|Catedral de Catânia|Basílica de São Marcos|Catedral de Florença
+otdb:699fc64a54|4|Qual arquiteto, morto em 2019 aos 102 anos, projetou a pirâmide de vidro do Museu do Louvre?|I. M. Pei|Oscar Niemeyer|Frank Gehry|Zaha Hadid
+otdb:b630474c0b|5|Frank Lloyd Wright é o arquiteto de qual prédio famoso?|Museu Guggenheim de Nova York|Villa Savoye|Ópera de Sydney|Space Needle
+
+@categoria esporte
+@tema jogos
+otdb:fe513663a1|4|No baralho tradicional, qual é o único rei sem bigode?|Rei de copas|Rei de espadas|Rei de ouros|Rei de paus
+otdb:af94da8652|1|Quantas cartas tem um baralho comum, sem os curingas?|52|32|40|64
+otdb:cb951ccaf0|1|Qual é a forma do brinquedo inventado pelo professor húngaro Ernő Rubik?|Cubo|Esfera|Cilindro|Pirâmide
+
+@categoria variedades
+@tema barcos
+otdb:6be57f0a45|3|Como os marinheiros chamam a parte de trás do barco?|Popa|Proa|Estibordo|Bombordo|Parte de trás do barco
+otdb:90c224f408|3|Como os marinheiros chamam a parte da frente do barco?|Proa|Popa|Bombordo|Estibordo|Parte da frente do barco
+otdb:b59317b03f|4|Como os marinheiros chamam o lado esquerdo do barco?|Bombordo|Estibordo|Proa|Popa|Lado esquerdo do barco
+@tema comida-e-bebida
+otdb:89f0eb02bb|3|Qual é o tempero mais caro do mundo, pelo peso?|Açafrão|Canela|Cardamomo|Baunilha|Tempero mais caro do mundo
+otdb:1ddd2f9f85|2|O queijo gouda é de qual país?|Países Baixos (Holanda)|Bélgica|Alemanha|França
+otdb:f466803882|3|O haggis, feito com miúdos de carneiro, é um prato típico de qual país?|Escócia|Irlanda|País de Gales|Islândia
+otdb:073d7fe206|3|Que bebida destilada é feita de melaço de cana?|Rum|Gim|Vodca|Uísque|Destilado feito de melaço
+@tema signos
+otdb:8c1d21c18b|2|Qual signo do zodíaco fica entre Virgem e Escorpião?|Libra|Gêmeos|Touro|Capricórnio
+@tema curiosidades
+otdb:3509c78b45|4|Que terapia japonesa tem um nome que quer dizer "pressão dos dedos"?|Shiatsu|Ukiyo|Majime|Ikigai
+otdb:cd05af5050|3|Sobre o que anda um funâmbulo?|Corda bamba|Cacos de vidro|Bolas|Brasas
+otdb:22155d8d4f|2|O que se vê no museu Madame Tussauds, em Londres?|Estátuas de cera|Roupas de grife|Filmes inéditos|Carros antigos
+otdb:94f8243b9c|4|O famoso chapéu-panamá é feito originalmente em qual país?|Equador|Panamá|Colômbia|Cuba
+otdb:a27ab62e43|2|Como se chama o símbolo "&"?|E comercial|Arroba|Cerquilha|Til
+otdb:edd7bcb3af|1|Como se chama o pedal a mais dos carros de câmbio manual?|Embreagem|Alavanca de câmbio|Acelerador|Freio de mão|Pedal do câmbio manual
+@tema marcas
+otdb:d082261ab7|3|Em que país foi fundada a fabricante de pneus Michelin, em 1889?|França|Reino Unido|Itália|Alemanha
+otdb:5ad40107d9|3|Qual destas empresas NÃO fabrica carros?|Ducati|Nissan|Chevrolet|Fiat
+otdb:667506f809|4|Virgin Atlantic, Virgin Trains e Virgin Racing são empresas de qual empresário famoso?|Richard Branson|Alan Sugar|Donald Trump|Bill Gates
+otdb:aa3b51a823|3|Em que ano a Apple lançou o primeiro iPod?|2001|2000|1999|1998
+otdb:05218aab09|4|Em que ano foi criado o YouTube?|2005|2003|2007|2009
+otdb:29af1beeac|4|Em que ano foi criado o WhatsApp?|2009|2007|2012|2010
+
+# Lote 3
+@categoria ciencia
+@tema quimica
+otdb:dc8c6e8c9a|2|Qual elemento químico, o número 11 da tabela periódica, tem o símbolo Na?|Sódio|Carbono|Chumbo|Nitrogênio
+otdb:b224857386|5|A goma-arábica é a seiva endurecida de qual árvore?|Acácia|Palmeira|Fícus|Eucalipto
+@tema espaco
+otdb:b3730e4f57|2|Qual planeta NÃO tem nome de um deus grego ou romano?|Terra|Júpiter|Marte|Mercúrio
+@tema natureza
+otdb:24f8fa2133|1|Tradicionalmente, quantas cores tem o arco-íris?|7|8|9|10
+@tema fisica
+otdb:20438497c1|3|Na aerodinâmica, que força empurra o avião para cima?|Sustentação|Arrasto|Peso|Tração
+@tema matematica
+otdb:ba09bad1d5|2|Como se chama a linha que forma o contorno de um círculo?|Circunferência|Diâmetro|Raio|Arco
+@tema tecnologia
+otdb:f948f2bf48|4|A Nokia, famosa pelos celulares, começou vendendo o quê?|Papel|Telefones|Computadores|Processadores
+otdb:5ac7f85ef5|4|Qual era o nome original do Google, quando ainda era um projeto da universidade?|BackRub|Googol|SearchPro|AltaVista
+
+@categoria mundo
+@tema moedas
+otdb:310feb3681|3|Qual é o nome da moeda da Índia e do Paquistão?|Rupia|Rial|Peso|Dinar|Moeda da Índia
+otdb:baeb0dece0|4|Qual é a moeda da Polônia?|Zloty|Rublo|Euro|Coroa
+@tema construcoes
+otdb:3d49715186|3|Quais são as torres gêmeas mais altas do mundo, com 452 metros?|Torres Petronas, na Malásia|Emirates Towers, nos Emirados Árabes|Torres Huaguoyuan, na China|Palm Towers, no Catar
+otdb:6c36680f99|2|Qual destes prédios é o mais alto do mundo, com 828 metros?|Burj Khalifa, em Dubai|Torre de Xangai|Lotte World Tower, em Seul|Ping An, em Shenzhen
+@tema geografia
+otdb:ea95ca539e|2|Qual canal liga o mar Mediterrâneo ao mar Vermelho?|Canal de Suez|Canal do Panamá|Canal do Sinai|Canal de Corinto
+@tema linguas
+otdb:1adf4a90a6|3|Qual é a língua mais falada na Suíça?|Alemão|Francês|Italiano|Romanche
+otdb:ec56aaf9c0|3|Qual é a língua mais falada no Hemisfério Sul?|Português|Inglês|Espanhol|Francês
+otdb:28e3c969d7|4|Qual destas línguas NÃO é indo-europeia?|Húngaro|Russo|Grego|Letão
+otdb:ead50fcea5|2|Além do espanhol, qual é a língua oficial em Barcelona?|Catalão|Galego|Francês|Basco
+@tema paises
+otdb:754cee329d|1|De que país vêm o sushi e o karaokê?|Japão|China|Coreia do Sul|Vietnã
+otdb:9c1da582af|4|O que a Catalunha, na Espanha, proibiu em 2010?|Touradas|Festas populares|Flamenco|Mariachi
+
+@categoria sociedade
+@tema historia
+otdb:916bfb77a1|5|Em que ano Gana ficou independente do Reino Unido?|1957|1947|1960|1968
+otdb:efd4650751|3|Como se chamavam os chefes militares que governaram o Japão do século XII ao XIX?|Xogum|Ninja|Samurai|Shinobi
+otdb:60fe17c033|5|Na Grécia Antiga, um "hippeus" tinha obrigatoriamente o quê?|Cavalo|Tear|Lira|Barco
+@tema personalidades
+otdb:4a1c6e49bf|2|Quem é a pessoa mais jovem a ganhar um Prêmio Nobel?|Malala Yousafzai|Lawrence Bragg|Werner Heisenberg|Yasser Arafat
+@tema filosofia
+otdb:0bca0b231f|5|Que área do conhecimento ganhou o apelido de "ciência sombria"?|Economia|Filosofia|Política|Física
+otdb:6da3d66b5b|4|Que falácia ataca a pessoa do adversário em vez dos argumentos dela?|Ad hominem|Post hoc|Tu quoque|Ad populum
+@tema religiao
+otdb:98f49ba7bb|1|Qual é o primeiro livro da Bíblia?|Gênesis|Êxodo|Levítico|Números|Primeiro livro da Bíblia
+
+@categoria artes
+@tema literatura
+otdb:8ff5a9a15b|4|Quantas sílabas tem um haicai tradicional?|17|15|10|21
+otdb:46c7ee83c1|3|Segundo Sherlock Holmes, "eliminado o impossível, o que sobra, por mais improvável, deve ser..."|A verdade|A resposta|A causa|A origem
+@tema arquitetura
+otdb:54f7df5957|4|O arquiteto Le Corbusier foi um nome importante de qual estilo?|Modernismo|Neoclássico|Barroco|Neogótico
+@tema musica
+otdb:7bbfd0cfaa|4|Quantas teclas tem um piano comum?|88|98|108|78
+@tema cultura
+otdb:9e93ff05f7|4|No começo de qual década surgiu a subcultura gótica?|Anos 1980|Anos 1990|Anos 2000|Anos 1970
+@tema cinema
+otdb:0d82e45ca4|3|Na versão original de "Shrek", quem dá a voz ao Burro?|Eddie Murphy|Chris Rock|Richard Pryor|Will Smith
+
+@categoria esporte
+@tema jogos
+otdb:4c6b147eec|2|Qual destes é um jogo de cartas com números e cores?|Uno|Twister|Imagem e Ação|Banco Imobiliário
+
+@categoria variedades
+@tema calendario
+otdb:a36dc66335|1|Qual destes meses tem mais dias?|Dezembro|Abril|Setembro|Novembro
+@tema comida-e-bebida
+otdb:a1a8732e98|2|Que condimento verde é conhecido como "raiz-forte japonesa"?|Wasabi|Shoyu|Gengibre|Missô|Raiz-forte japonesa
+otdb:64d5e0e05d|3|Como se chama a comida indiana assada no carvão, num forno de barro?|Tandoori|Biryani|Pani puri|Tikka masala
+otdb:9df12bda33|4|O chá Earl Grey é um chá preto com o aroma de quê?|Bergamota|Lavanda|Baunilha|Mel
+otdb:48e44118d2|2|O foie gras, iguaria francesa, é feito de qual parte do pato ou do ganso?|Fígado|Coração|Estômago|Intestino
+otdb:bcdf60d392|3|Qual é o máximo de estrelas Michelin que um restaurante pode receber?|Três|Quatro|Cinco|Seis
+@tema curiosidades
+otdb:4a791fe923|5|O que é a nefelococcigia?|Ver formas nas nuvens|Dormir de olhos abertos|Quebrar vidro com a voz|Nadar em água gelada
+otdb:04943122df|1|A 80 km/h, quanto tempo se leva para percorrer 80 km?|1 hora|1 hora e meia|30 minutos|50 minutos
+otdb:9aaab18981|3|Antigamente, o que um cavalheiro guardava no bolsinho do colete?|Relógio|Dinheiro|Chaves|Caderneta
+@tema fobias
+otdb:47608bcd3b|3|Tripofobia é o medo de quê?|Aglomerados de buracos|Nadar em água funda|Falar em público|Comer demais
+@tema marcas
+otdb:c9fc5177c4|2|Qual empresa é dona do Outlook?|Microsoft|Google|Apple|Yahoo
+otdb:5662b25c34|4|A Nintendo começou fabricando cartas de baralho. Em que ano foi fundada?|1889|1949|1970|1983
+otdb:94bc76690b|3|Em que ano foi lançado o Facebook?|2004|2005|2003|2006
+otdb:99c55ba50e|1|A Rolex é uma empresa especializada em quê?|Relógios|Carros|Computadores|Material esportivo
+otdb:c671370b44|2|Em que país foi fundada a Hyundai?|Coreia do Sul|Rússia|Japão|China
+otdb:1d492276d4|3|Em que ano foi fundada a Apple?|1976|1978|1980|1974
