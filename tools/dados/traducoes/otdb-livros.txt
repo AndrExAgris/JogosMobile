@@ -1,0 +1,71 @@
+# Open Trivia Database, categoria Entertainment: Books (e sobras de Computers e Sports)
+@categoria artes
+@tema literatura
+otdb:f221d57725|3|Qual livro famoso tem o subtítulo "O Prometeu Moderno"?|Frankenstein|Drácula|O Médico e o Monstro|A Lenda do Cavaleiro sem Cabeça
+otdb:89b4037541|4|Como se chama o irmão de Sherlock Holmes?|Mycroft Holmes|Mederi Holmes|Martin Holmes|Henry Holmes
+otdb:3cc202a3c8|3|Quem escreveu "Fahrenheit 451"?|Ray Bradbury|R. L. Stine|Isaac Asimov|Stephen King
+otdb:75047a9d36|4|No livro "1984", de George Orwell, como se chama o regime que controla a Oceania?|Socing (Ingsoc)|Neobolchevismo|Obliteração do Eu|Aliança Terrestre
+otdb:c79b7f029f|2|Qual livro de George Orwell é sempre lembrado quando o assunto é vigilância do governo?|1984|O Velho e o Mar|O Apanhador no Campo de Centeio|O Sol é para Todos
+otdb:5a5d90a8a0|2|Quem escreveu o romance "Moby Dick"?|Herman Melville|William Golding|William Shakespeare|J. R. R. Tolkien
+otdb:ba494058af|5|Quem escreveu o romance de terror "O Bebê de Rosemary", de 1967?|Ira Levin|Stephen King|Robert Bloch|Mary Shelley
+otdb:e145cca57d|2|Quem é o autor de "As Crônicas de Gelo e Fogo", que começa com "A Guerra dos Tronos"?|George R. R. Martin|Brandon Sanderson|J. R. R. Tolkien|Steven Erikson
+otdb:145b09bdb6|1|Quem escreveu "O Pequeno Príncipe"?|Antoine de Saint-Exupéry|Miguel de Cervantes|Jane Austen|F. Scott Fitzgerald
+otdb:d860142870|3|No "Guia do Mochileiro das Galáxias", qual é a resposta para a vida, o universo e tudo mais?|42|Amar o próximo|Chocolate|A morte
+otdb:3d2000b3c9|4|Qual autor de livros de espionagem escreveu a história infantil "O Calhambeque Mágico" (Chitty Chitty Bang Bang)?|Ian Fleming|Joseph Conrad|John Buchan|Graham Greene
+otdb:5b59b1b703|5|Qual era o pseudônimo da romancista Mary Ann Evans?|George Eliot|George Orwell|George Bernard Shaw|George Sand
+otdb:39fb64646a|4|Como se chama o protagonista de "O Apanhador no Campo de Centeio", de J. D. Salinger?|Holden Caulfield|Fletcher Christian|Jay Gatsby|Randall Flagg
+otdb:19f8ddfe7d|3|Qual destes livros NÃO é de Fiódor Dostoiévski?|Anna Kariênina|Memórias do Subsolo|Crime e Castigo|Os Irmãos Karamázov
+otdb:e329106b3d|5|No livro de Bram Stoker, em qual cidade do litoral inglês Drácula desembarca?|Whitby|Scarborough|Brighton|Portsmouth
+otdb:39366a00ea|4|Por qual nome ficou conhecido o escritor Eric Blair?|George Orwell|Aldous Huxley|Ernest Hemingway|Ray Bradbury
+otdb:f7475740db|3|Quantos livros tem a série "As Crônicas de Nárnia"?|7|6|8|5
+otdb:0c53b28474|4|Quem escreveu o romance "Jane Eyre"?|Charlotte Brontë|Emily Brontë|Jane Austen|Louisa May Alcott
+otdb:9fb7ee4086|5|Como se chama a ilha de "A Ilha Misteriosa", de Júlio Verne?|Ilha Lincoln|Ilha Vulcânia|Ilha Prometeu|Ilha Netuno
+otdb:6ade3c5c47|3|Quem escreveu o livro "A Culpa é das Estrelas"?|John Green|Stephenie Meyer|Suzanne Collins|Stephen Chbosky
+otdb:b1553fa314|5|Qual destes livros NÃO é do tcheco Karel Čapek (que criou a palavra "robô")?|Viagem ao Centro da Terra|A Guerra das Salamandras|R.U.R.|Dachenka, a Vida de uma Cachorrinha
+otdb:24883a7c4c|1|Quem escreveu "Harry Potter"?|J. K. Rowling|J. R. R. Tolkien|Terry Pratchett|Daniel Radcliffe
+otdb:6ba2ab4c35|3|Como se chama o cachorro de três cabeças em "Harry Potter e a Pedra Filosofal"?|Fofo|Canino|Bicuço|Edwiges
+otdb:a2bed3c93f|4|Qual escritor fez "A Balada do Cárcere de Reading" depois de ser preso por ser gay?|Oscar Wilde|Lord Byron|William Blake|Wilfred Owen
+otdb:3ba42fad75|5|Em "Mulherzinhas", qual das irmãs March se casa com Laurie?|Amy|Beth|Jo|Meg
+otdb:ead5dead17|4|Quem escreveu o romance "Ratos e Homens"?|John Steinbeck|George Orwell|Mark Twain|Harper Lee
+otdb:3740667fd1|5|No "Guia do Mochileiro das Galáxias", qual foi a última mensagem dos golfinhos?|"Até mais, e obrigado pelos peixes"|"A resposta é 42"|"Terra dos bravos"|"Adeus, mundo cruel"
+otdb:812232b944|2|Como se chamava o submarino do capitão Nemo em "Vinte Mil Léguas Submarinas"?|Náutilus|Netuno|Poseidon|Atlântida
+otdb:de7b106775|3|Em que posição Harry Potter joga quadribol?|Apanhador|Batedor|Artilheiro|Goleiro
+otdb:4d158ea263|3|Em qual livro de Mark Twain um mendigo e o príncipe de Gales trocam de roupa?|O Príncipe e o Mendigo|Hamlet|As Aventuras de Tom Sawyer|Um Ianque na Corte do Rei Artur
+otdb:c0fe2425b8|4|Em "O Hobbit", quem mata o dragão Smaug?|Bard|Bilbo Bolseiro|Gandalf|Frodo
+otdb:2ce5066611|5|Em "O Senhor dos Anéis", quem é o pai do anão Gimli?|Glóin|Thorin Escudo-de-Carvalho|Bombur|Dwalin
+otdb:012bc69888|3|O que quer dizer "Mein Kampf", título do livro de Hitler?|Minha Luta|Meu Ódio|Minha Tristeza|Meu Desejo
+otdb:276bac00a9|3|Quem escreveu o conto "A Pequena Vendedora de Fósforos"?|Hans Christian Andersen|Charles Dickens|Lewis Carroll|Oscar Wilde
+otdb:0cc82dffa1|4|Quem escreveu "O Senhor das Moscas", de 1954?|William Golding|Stephen King|F. Scott Fitzgerald|Aldous Huxley
+otdb:430eb24764|5|Em "Alice no País das Maravilhas", como se chama a gatinha de Alice?|Dinah|Kitty|Lili|Mimi
+otdb:c342badb3a|2|Qual escritor russo escreveu o épico "Guerra e Paz"?|Liev Tolstói|Fiódor Dostoiévski|Aleksandr Púchkin|Vladimir Nabokov
+otdb:3921456b0f|4|Com qual pseudônimo Stephen King publicou cinco romances entre 1977 e 1984?|Richard Bachman|J. D. Robb|Mark Twain|Lewis Carroll
+otdb:6928b07b13|4|Qual livro clássico começa com a frase "Chamai-me Ismael"?|Moby Dick|Um Conto de Duas Cidades|Raptado|O Morro dos Ventos Uivantes
+otdb:f58a43c672|2|Mary Shelley é a autora de qual clássico de terror?|Frankenstein|Drácula|O Médico e o Monstro|A Lenda do Cavaleiro sem Cabeça
+otdb:998e4495a8|4|Em "O Livro da Selva", de Kipling, que tipo de cobra é Kaa?|Píton|Naja|Sucuri|Víbora
+otdb:66e20f1d01|5|Qual destes escritores NÃO nasceu na Inglaterra?|Arthur Conan Doyle|Graham Greene|H. G. Wells|Arthur C. Clarke
+otdb:a0ee9f6cb8|5|Em "Oliver Twist", por qual apelido é conhecido o menino Jack Dawkins?|Raposa Esperta (Artful Dodger)|Fagin|Olho-de-Boi|Senhor Fang
+otdb:2ba3e67b66|3|Quem escreveu "Um Conto de Duas Cidades"?|Charles Dickens|Charles Darwin|Mark Twain|Roald Dahl
+otdb:7f4b3fab7e|5|Qual é o título do primeiro livro de Sherlock Holmes?|Um Estudo em Vermelho|O Signo dos Quatro|Um Caso de Identidade|O Cão dos Baskervilles
+otdb:988dd13607|4|Em "O Senhor dos Anéis", quantos anéis de poder foram dados aos homens?|9|5|11|13
+otdb:e118b1e993|1|Quantos livros tem a série principal de Harry Potter?|7|8|5|6
+otdb:d1a5d5d4f5|1|Qual peça de Shakespeare conta a história de dois jovens amantes de famílias inimigas?|Romeu e Julieta|Hamlet|A Tempestade|Rei Lear
+otdb:7437e0226e|4|Quem escreveu o "Manifesto Comunista" com Karl Marx?|Friedrich Engels|Robert Owen|Aleksandr Kerenski|Paul Lafargue
+
+@categoria sociedade
+@tema religiao
+otdb:c48292b434|4|Qual é o quarto livro do Antigo Testamento?|Números|Gênesis|Êxodo|Levítico
+
+@categoria esporte
+@tema futebol
+otdb:f5c97ed1cb|5|Qual é o nome completo de Cristiano Ronaldo?|Cristiano Ronaldo dos Santos Aveiro|Cristiano Ronaldo dos Santos Silva|Cristiano Armando Ronaldo|Cristiano Luís Ronaldo Aveiro
+otdb:f637fa7283|1|Quantos jogadores tem um time de futebol em campo?|11|10|9|8
+@tema automobilismo
+otdb:e3b9706abe|5|Em 1988, a McLaren de Senna e Prost venceu todas as corridas menos uma. Qual?|GP da Itália|GP do Japão|GP de Mônaco|GP do Brasil
+@tema outros-esportes
+otdb:f620ca3c54|4|Qual é o chamado "esporte dos reis"?|Turfe (corrida de cavalos)|Xadrez|Justa|Esgrima
+otdb:b06f2c0c11|2|Qual boxeador foi suspenso por morder a orelha de Evander Holyfield, em 1997?|Mike Tyson|Roy Jones Jr.|George Foreman|Lennox Lewis
+
+@categoria ciencia
+@tema tecnologia
+otdb:099f9e3bf9|4|Que tipo de linguagem é o HTML?|Linguagem de marcação|Linguagem de macro|Linguagem de programação|Linguagem de script
+otdb:c80c8221f6|4|Em geral, qual peça do computador consome mais energia?|Placa de vídeo|Disco rígido|Processador|Fonte
