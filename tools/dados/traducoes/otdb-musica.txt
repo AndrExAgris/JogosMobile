@@ -73,3 +73,79 @@ otdb:a58f45f0ef|2|Qual integrante do Foo Fighters foi baterista do Nirvana?|Dave
 otdb:da3c51697b|3|Qual ator é o vocalista da banda 30 Seconds to Mars?|Jared Leto|Gerard Way|Matthew Bellamy|Mike Shinoda
 otdb:d5c103895d|4|Quantos semitons há numa oitava?|12|7|11|14
 otdb:f92047a07d|5|Como se chama o trecho que liga duas partes de uma música?|Ponte|Coda|Capo|Refrão
+
+# Lote 2
+@categoria artes
+@tema musica
+otdb:00410ca090|4|Qual foi o primeiro sucesso do ABBA no Reino Unido, vencedor do Eurovision de 1974?|Waterloo|Mamma Mia|Fernando|Dancing Queen
+otdb:a4ec9000da|4|"I'm never gonna dance again, guilty feet have got no rhythm" é de qual sucesso do Wham!?|Careless Whisper|Wake Me Up Before You Go-Go|Last Christmas|Freedom
+otdb:fa1950b984|2|Qual é o álbum mais vendido de todos os tempos?|Thriller|Back in Black|Abbey Road|The Dark Side of the Moon
+otdb:5145dd68e9|5|Qual banda gravou o álbum "Parallel Lines", com "Heart of Glass"?|Blondie|Paramore|Coldplay|The Police
+otdb:9e1b6f26e5|4|Em que ano foi lançado o sucesso "Scatman's World"?|1995|1996|1994|1993
+otdb:428d1bc091|4|A música "Now and Then", lançada pelos Beatles em 2023, nasceu de uma gravação antiga de qual Beatle?|John Lennon|Paul McCartney|George Harrison|Ringo Starr
+otdb:097fce42a2|5|Qual dupla francesa fez sucesso em 1998 com "Sexy Boy" e "Kelly Watch the Stars"?|Air|Daft Punk|Justice|Cassius
+otdb:cade115cc3|2|Qual banda tinha Sting, Stewart Copeland e Andy Summers?|The Police|Def Leppard|The Cure|Bon Jovi
+otdb:e0388fc0d9|4|Quantos integrantes tinha o Nirvana na formação mais famosa?|Três|Dois|Quatro|Cinco
+otdb:44307131fc|5|Em que ano foi lançada "Money for Nothing", do Dire Straits?|1985|1973|1980|1991
+otdb:37d37444cf|3|Quem é o vocalista do Green Day?|Billie Joe Armstrong|Mike Dirnt|Dexter Holland|Tré Cool
+otdb:cd48a6a770|4|Quem destes já fez parte do Metallica?|Dave Mustaine|Kurt Cobain|Joey Belladonna|Dave Lombardo
+otdb:0f81cc1718|5|Qual destas músicas NÃO é do Men at Work?|Safety Dance|Down Under|Who Can It Be Now?|It's a Mistake
+otdb:8ba1f874d2|2|John Coltrane é ligado principalmente a qual gênero musical?|Jazz|Rock|Heavy metal|Folk
+otdb:34e3ac73be|5|"O dia em que a música morreu", queda de avião que matou Buddy Holly e outros, foi em qual década?|Anos 1950|Anos 1960|Anos 1970|Anos 1940
+otdb:c37a90536f|4|Quem tocou o solo de guitarra de "Beat It", de Michael Jackson?|Eddie Van Halen|Steve Vai|Kirk Hammett|Slash
+otdb:f42fa840af|2|Quem é o vocalista do Coldplay?|Chris Martin|Chris Isaak|Chris Cornell|Chris Brown
+otdb:b204089e6c|4|Quem era o mais novo dos Beatles?|George Harrison|Paul McCartney|John Lennon|Ringo Starr
+otdb:ab98bec753|4|Qual personagem da Disney canta "Um Sonho é um Desejo"?|Cinderela|Bela|Branca de Neve|Pocahontas
+otdb:088dc0d75c|5|Em que cidade italiana fica o teatro de ópera La Fenice?|Veneza|Milão|Roma|Nápoles
+otdb:f53e553774|5|De qual cidade inglesa é a banda Black Sabbath?|Birmingham|Manchester|Londres|Liverpool
+otdb:8d258d48db|4|"Hung Up", de Madonna, usa um trecho de qual sucesso dos anos 1970?|Gimme! Gimme! Gimme!, do ABBA|Stayin' Alive|Night Fever|The Chain
+otdb:98559ebcd2|3|Qual foi o primeiro single de Britney Spears?|...Baby One More Time|Oops!... I Did It Again|(You Drive Me) Crazy|Toxic
+otdb:5bef1300a3|4|Qual é o compasso mais comum nas músicas de rock?|4/4|3/4|6/8|2/4
+otdb:3cab5aff1f|5|Qual música de Tina Turner é o tema de "Mad Max: Além da Cúpula do Trovão"?|We Don't Need Another Hero|Let's Stay Together|What's Love Got to Do with It|The Best
+otdb:50836e9a91|4|Em que ano o Radiohead lançou "OK Computer"?|1997|1995|2000|1993
+otdb:0f6e6596d3|5|O verso "Teenage Wasteland", do The Who, aparece em qual música?|Baba O'Riley|The Seeker|Won't Get Fooled Again|Pinball Wizard
+otdb:03ee5f28e6|5|Como se chama a guitarra de Brian May, do Queen, feita por ele e o pai?|Red Special|Blue Special|Green Special|Black Special
+otdb:60926817fa|5|Quem fez sucesso em 1969 com "A Boy Named Sue"?|Johnny Cash|Bob Dylan|Willie Nelson|Elvis Presley
+otdb:ff26ef91ac|3|O flautim (piccolo) é uma versão menor de qual instrumento?|Flauta|Trompete|Harpa|Violino
+otdb:a6f16461a4|3|No VMA de 2009, Kanye West interrompeu o discurso de qual cantora?|Taylor Swift|Rihanna|Beyoncé|Lady Gaga
+otdb:114bbcb0ba|5|Em que ano Tchaikovsky compôs a "Abertura 1812"?|1880|1812|1790|1840
+otdb:e5fc51af69|4|Na capa de "Abbey Road", qual Beatle está descalço?|Paul McCartney|Ringo Starr|John Lennon|George Harrison
+otdb:7079a2a2a8|1|De que país veio a música "Gangnam Style"?|Coreia do Sul|Japão|Coreia do Norte|China
+otdb:b7493accbe|4|Quem é o vocalista do Muse?|Matt Bellamy|Dominic Howard|Thom Yorke|Jonny Greenwood
+otdb:d2bbccbe7d|5|Qual destes artistas NÃO tocou no Live Aid de Wembley, em 1985?|The Rolling Stones|Queen|Elton John|David Bowie
+otdb:f25fbc4987|4|Qual destas é uma música do Tears for Fears?|Shout|Scream|Yell|Shriek
+otdb:ee14ea0da9|4|Qual é o nome verdadeiro do rapper Drake?|Aubrey Graham|Shawn Carter|Dwayne Carter|Andre Young
+otdb:f4d19701a9|3|Qual destes NÃO é um álbum de Adele?|12|19|21|25
+otdb:6cb2c42678|4|"Caramelldansen" costuma ser confundida com uma música japonesa. Em que língua ela é cantada?|Sueco|Húngaro|Finlandês|Chinês
+otdb:6c39b93bd9|5|Onde nasceu Nicki Minaj?|Trinidad e Tobago|Haiti|Santa Lúcia|Granada
+otdb:c4652602c5|3|Qual música Elton John cantou no funeral da princesa Diana?|Candle in the Wind|I Guess That's Why They Call It the Blues|Your Song|Rocket Man
+otdb:22020c185e|4|Quem era o vocalista do R.E.M.?|Michael Stipe|Chris Martin|Thom Yorke|George Michael
+otdb:38402e4d13|3|Qual destas músicas NÃO é de Tom Jones?|Never Gonna Give You Up|It's Not Unusual|What's New Pussycat|Delilah
+otdb:987f42a799|3|De onde é Daddy Yankee, o cantor de "Gasolina"?|Porto Rico|Cuba|México|Espanha
+otdb:53defe178e|5|Quem foi o primeiro baterista dos Beatles com contrato (antes de Ringo)?|Pete Best|Ringo Starr|Stuart Sutcliffe|Tommy Moore
+otdb:4ec1a9430a|4|Qual guitarrista lançou "Electric Ladyland", seu último álbum de estúdio, antes de morrer em 1970?|Jimi Hendrix|Prince|Eric Clapton|Jimmy Page
+otdb:2c2abdee88|5|As quatro cordas do violino são sol, ré, lá e...|Mi|Dó|Si|Fá
+otdb:f6666443a1|2|Ozzy Osbourne foi vocalista de qual banda de metal?|Black Sabbath|AC/DC|Iron Maiden|Judas Priest
+otdb:bd586e65f8|5|Liam Howlett fundou qual grupo de música eletrônica, em 1990?|The Prodigy|The Chemical Brothers|The Crystal Method|Infected Mushroom
+otdb:78a1505068|5|Em qual filme aparece a música "Will You Be There", de Michael Jackson?|Free Willy|Sintonia de Amor|MIB: Homens de Preto|Bad Boys
+otdb:c0ea7ca2d4|4|O DJ holandês Armin van Buuren é famoso por qual estilo de música eletrônica?|Trance|House|Drum and bass|Dubstep
+otdb:2fe10db947|4|Quem fez os vocais de apoio em "Somebody's Watching Me", de Rockwell, em 1984?|Michael Jackson|Paul McCartney|Elton John|Prince
+otdb:48f46b1cc1|5|Qual foi o primeiro álbum de estúdio do Pink Floyd?|The Piper at the Gates of Dawn|Ummagumma|More|Atom Heart Mother
+otdb:86e10b3739|3|Como se chama o sucesso eletrônico do DJ finlandês Darude, de 1999?|Sandstorm|Dust Devil|Sirocco|Khamsin
+otdb:0fc6d7fffd|3|De qual banda são os álbuns "Back in Black" e "Ballbreaker"?|AC/DC|Iron Maiden|Black Sabbath|Metallica
+otdb:becc80f519|3|Qual destes NÃO é um álbum dos Beatles?|The Wall|Abbey Road|Magical Mystery Tour|Revolver
+otdb:3fbe78bbe1|3|"Barbie Girl", "Doctor Jones" e "Turn Back Time" foram sucessos de qual grupo?|Aqua|Vengaboys|Eiffel 65|Sash!
+otdb:87eb29d12f|4|Damon Albarn, criador do Gorillaz, também é vocalista de qual banda?|Blur|Oasis|Radiohead|Queens of the Stone Age
+otdb:a422915f24|4|Johnny Cash regravou qual música de Trent Reznor, do Nine Inch Nails?|Hurt|Closer|A Warm Place|Big Man with a Gun
+otdb:96764369a9|5|Qual banda, com Boy George nos vocais, fez sucesso nos anos 1980?|Culture Club|Eurythmics|UB40|The Police
+otdb:bae07df6b6|4|Qual destes artistas NÃO é da França?|The Chemical Brothers|Air|Justice|Daft Punk
+otdb:461c61c8fc|4|Qual banda gravou "Rio", "Girls on Film" e "The Reflex"?|Duran Duran|The Cure|New Order|Depeche Mode
+otdb:9e8a6d1727|5|Qual banda fez sucesso em 1975 com "One of These Nights" e "Lyin' Eyes"?|Eagles|Fleetwood Mac|The Doobie Brothers|Chicago
+otdb:52d3d29e09|5|Segundo a associação da indústria fonográfica americana, quem vendeu mais álbuns?|Beatles|Elvis Presley|Michael Jackson|Pink Floyd
+otdb:1ad88b6793|3|Qual álbum do Pink Floyd também virou filme?|The Wall|The Dark Side of the Moon|Wish You Were Here|Animals
+otdb:27dbcb43fc|5|Slash, do Guns N' Roses, é famoso por tocar qual guitarra?|Gibson Les Paul|Fender Stratocaster|Fender Telecaster|Gretsch Falcon
+otdb:f1094ac8c7|4|Quem é o vocalista do Arctic Monkeys?|Alex Turner|Jamie Cook|Matt Helders|Nick O'Malley
+otdb:a7f5021d12|4|Quem canta em "Wake Me Up", do DJ sueco Avicii?|Aloe Blacc|John Legend|CeeLo Green|Pharrell Williams
+otdb:66f99bf7ed|5|Qual álbum, hoje considerado um dos melhores da história, foi um fracasso de vendas no lançamento?|The Velvet Underground & Nico|Abbey Road|Led Zeppelin IV|Thriller
+otdb:22582aa2d6|3|Qual destes NÃO é um instrumento de sopro de madeira?|Trombone|Oboé|Clarinete|Fagote
+otdb:85b38114be|5|Qual estúdio fez a animação do clipe "Sledgehammer", de Peter Gabriel?|Aardman|HIT Entertainment|Illumination|Pixar
