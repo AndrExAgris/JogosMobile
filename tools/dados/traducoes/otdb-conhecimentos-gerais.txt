@@ -1,0 +1,69 @@
+# Open Trivia Database, categoria General Knowledge
+@categoria ciencia
+@tema saude
+otdb:e8ea8e8185|1|Antibióticos são usados para combater o quê?|Infecções por bactérias|Vírus|Enxaqueca|Dores musculares
+otdb:c84cc6b4c5|2|Qual componente do sangue forma o tampão que estanca um machucado?|Plaquetas|Hemácias|Glóbulos brancos|Plasma
+otdb:41ebfc609b|2|Qual é o maior órgão do corpo humano?|Pele|Coração|Intestino grosso|Fígado|Maior órgão do corpo humano
+otdb:63ce45ab8e|4|O fator Rh dos tipos sanguíneos (A+, O− etc.) tem esse nome por causa de quê?|Dos macacos rhesus|De pacientes com reumatismo|De pessoas ruivas|De rizomas de plantas
+otdb:82eb7e6e45|4|Que termo da anatomia indica a parte do rabo, a traseira do animal?|Caudal|Ventral|Proximal|Coronal
+@tema espaco
+otdb:dac90d6b90|1|Qual é o planeta mais próximo do Sol?|Mercúrio|Vênus|Marte|Terra|Planeta mais próximo do Sol
+otdb:4fb7238086|1|O Sol nasce em qual ponto cardeal?|Leste|Oeste|Norte|Sul|Onde o Sol nasce
+@tema natureza
+otdb:cf9c093c37|3|Qual é a maior espécie de pinguim que existe hoje?|Imperador|Rei|Gentoo|Adélia
+otdb:0d6ade2364|1|O que é H₂O?|Água|Oxigênio|Hidrogênio|Sal de cozinha
+@tema tecnologia
+otdb:729ef70e77|3|Qual tecnologia tem o nome de um rei da Dinamarca e da Noruega do século X?|Bluetooth|Wi-Fi|GPS|USB
+otdb:1cb41d20d7|3|O que significa a sigla RAM, a memória do computador?|Memória de acesso aleatório|Memória de apoio rápido|Registro automático de máquina|Memória de arquivo remoto
+otdb:3ddfb32a8e|4|A Medalha Fields, um dos prêmios mais importantes da matemática, é entregue a cada quantos anos?|4 anos|3 anos|5 anos|6 anos
+
+@categoria mundo
+@tema linguas
+otdb:b2a16b6e98|1|Qual é a língua oficial do Brasil?|Português|Espanhol|Inglês|Brasileiro
+otdb:473c6a0d6f|1|Qual é a língua oficial de Cuba, a mais falada no país?|Espanhol|Português|Francês|Italiano
+otdb:b2fb9e73ef|5|Qual destas línguas da Índia NÃO é da família indo-europeia?|Tâmil|Híndi|Punjabi|Urdu
+otdb:dd75f72930|2|Como se escreve o nome da Polônia em polonês?|Polska|Polszka|Polonia|Poland
+@tema economia
+otdb:4be79ad224|3|No Chile fica El Teniente, a maior mina subterrânea do mundo. De que metal?|Cobre|Ferro|Níquel|Prata
+otdb:c9e944f721|4|Que país produz cerca de 40% da baunilha do mundo?|Madagascar|Indonésia|China|México|Maior produtor de baunilha do mundo
+otdb:bb0e08694a|5|Qual é a moeda do Laos?|Kip|Rublo|Baht|Dólar
+
+@categoria sociedade
+@tema historia
+otdb:3cf2da630b|2|Que país desenvolveu o fuzil AK-47?|União Soviética|Irã|Israel|Polônia
+@tema filosofia
+otdb:4a2fb341e9|3|Quem é considerado o "pai da filosofia moderna"?|René Descartes|Platão|Albert Einstein|Antoine Lavoisier
+
+@categoria artes
+@tema cinema
+otdb:1ef8657ab3|4|Em que ano nasceu Walt Disney?|1901|1902|1903|1900
+otdb:a542e71e26|4|O animador Terry Gilliam fez parte de qual grupo de comédia britânico?|Monty Python|The Goodies|The League of Gentlemen|The Penny Dreadfuls
+@tema literatura
+otdb:3607a16ddc|3|Quem escreveu o livro "Jurassic Park"?|Michael Crichton|Peter Benchley|Stephen King|Chuck Palahniuk
+
+@categoria esporte
+@tema jogos
+otdb:cb0b443482|3|No pôquer, como se chama a mão com uma trinca e um par?|Full house|Flush|Sequência|Carta alta
+
+@categoria variedades
+@tema calendario
+otdb:4916f4d589|1|Qual é o mês mais curto do ano?|Fevereiro|Dezembro|Abril|Setembro|Mês mais curto do ano
+otdb:bec80b52f2|4|Bodas de cristal comemoram quantos anos de casamento?|15 anos|20 anos|10 anos|25 anos
+@tema signos
+otdb:e5f38de862|1|Qual signo do zodíaco é representado pelo caranguejo?|Câncer|Libra|Virgem|Sagitário
+otdb:8cfcf1e603|1|Qual signo do zodíaco é representado por uma balança?|Libra|Áries|Capricórnio|Sagitário
+otdb:3d5b199e06|2|Quem nasce em 14 de fevereiro é de qual signo?|Aquário|Peixes|Capricórnio|Escorpião
+@tema comida-e-bebida
+otdb:c39b812b82|2|Que fruta vai na tradicional torta Floresta Negra?|Cereja|Damasco|Uva-passa|Maçã|Fruta da torta Floresta Negra
+otdb:1eb81f9d35|3|Que bebida alcoólica é feita principalmente com zimbro?|Gim|Vodca|Rum|Tequila
+otdb:bd6f04305e|1|Que bebida destilada, feita de batata ou de grãos, vem da Polônia e da Rússia?|Vodca|Absinto|Rum|Saquê|Destilado russo
+@tema fobias
+otdb:5da0ddd231|4|Cinofobia é o medo de quê?|Cães|Pássaros|Voar|Germes
+otdb:d074d0dbc6|4|Astrafobia é o medo de quê?|Trovões|Chuva|Vento|Neve
+@tema marcas
+otdb:ea68f2ae68|4|Quem é um dos fundadores do Spotify?|Daniel Ek|Sean Parker|Felix Miller|Michael Breidenbruecker
+otdb:1489af649f|4|O cofundador da Apple Steve Jobs morreu em 2011 por complicações de qual câncer?|Câncer de pâncreas|Câncer nos ossos|Câncer de fígado|Câncer de estômago
+otdb:c0f8309605|2|Qual destas cores NÃO aparece no logotipo do Google?|Rosa|Amarelo|Azul|Verde
+otdb:ef358cfc34|2|Qual destes sites é o mais visitado do mundo?|Google|YouTube|Facebook|Wikipédia
+@tema objetos
+otdb:6b9c038799|1|A4, A3 e A5 são tamanhos de quê?|Papel|Envelopes de avião|Livros de direito|Telas de celular

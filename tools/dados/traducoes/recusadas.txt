@@ -1,0 +1,51 @@
+# Perguntas revisadas e deixadas de fora (um id por linha; o resto da linha é comentário)
+otdb:ff5aedcb9e depende do inglês
+otdb:a214567ef6 nicho
+otdb:940dce0c08 nicho (Disney)
+otdb:242cf9a5cc quadrinhos
+otdb:b789000dff jogo de nicho
+otdb:11b72aed84 pés, nicho
+otdb:dbabe47933 nicho
+otdb:926f2ffb28 nicho
+otdb:cba687a6dc nicho
+otdb:1a8727d132 nicho
+otdb:65193cbb59 depende do inglês
+otdb:a53495e77b depende do inglês
+otdb:a8bd3c3809 nicho
+otdb:947d4001a4 ambígua (1940 ou 1955)
+otdb:b343655670 marca americana
+otdb:6787bf14ce nicho
+otdb:1d38ee2693 depende do inglês
+otdb:5f73d1ec4d moeda americana
+otdb:571c94ff3e marca americana
+otdb:2debd8e6e9 nicho
+otdb:9d6226a636 data exata
+otdb:247a2dea19 técnica demais
+otdb:b976933397 nicho
+otdb:96b923b578 nicho
+otdb:99f8eb26a0 americana
+otdb:ef9a35ff9e nicho
+otdb:b9dc508a27 americana
+otdb:7f1958804a americana
+otdb:a5798ba728 nicho
+otdb:93b60f1a80 gíria
+otdb:4dc0ac897d nicho
+otdb:06ac79ae40 data exata
+otdb:560d427586 nicho
+otdb:6f8f129156 nicho
+otdb:a29532ad31 depende do inglês
+otdb:df95648f45 fobias demais
+otdb:ee65ce6773 nicho
+otdb:883ed4866d nicho
+otdb:52a32a4951 nicho
+otdb:0158c998c5 jogo
+otdb:188c7ef1c5 depende do inglês
+otdb:1c2b72976c nicho
+otdb:48e8ef921d nicho
+otdb:cdea774703 jogo
+otdb:2769b3b855 marca americana
+otdb:7ce17939d2 piada de filme
+otdb:34494b6a5d americana
+otdb:2ab348c571 nicho
+otdb:2a9d7c84b5 nicho
+otdb:cc8b1746d1 depende do inglês
