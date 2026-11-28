@@ -1,0 +1,190 @@
+# Open Trivia Database, categoria History
+@categoria sociedade
+@tema historia-antiga
+otdb:fa02ecf773|3|Em que ano o Vesúvio destruiu a cidade de Pompeia?|79 d.C.|62 d.C.|31 a.C.|54 a.C.
+otdb:58c424f37e|2|Quem foi Aníbal?|Um general cartaginês|Um assassino britânico|Um explorador francês|Um filósofo grego
+otdb:9878e2fbaa|2|Qual comandante atravessou os Alpes com um exército que tinha elefantes de guerra?|Aníbal|Germânico|Alexandre, o Grande|Tibério
+otdb:50a09264be|3|Quem foi o primeiro imperador de Roma?|Augusto|Júlio César|Pompeu|Cláudio|Primeiro imperador romano
+otdb:8a1c24f577|5|Qual imperador bizantino mandou construir a Basílica de Santa Sofia?|Justiniano I|Constantino IV|Arcádio|Teodósio
+otdb:3016e60568|5|Com qual imperador o Império Romano chegou à sua maior extensão?|Trajano|Júlio César|Cláudio|Constantino
+otdb:592650271c|4|Os Idos de Março, dia em que Júlio César foi morto, caem em que data?|15 de março|14 de março|31 de março|1º de março
+otdb:d125c7ac8e|4|Com quantos anos morreu o faraó Tutancâmon?|19|21|15|30
+otdb:4adad3393e|2|Qual civilização construiu a cidade de Chichén Itzá?|Maias|Astecas|Incas|Toltecas
+otdb:33dba612d3|3|Qual é considerada a civilização mais antiga conhecida?|Suméria|Babilônia|Assíria|Fenícia
+otdb:e2ce71eb48|3|Quem foi o estrategista militar chinês autor de "A Arte da Guerra"?|Sun Tzu|Lü Bu|Gengis Khan|Vlad, o Empalador
+otdb:cc3f0409a7|4|Qual era o nome verdadeiro de Gengis Khan?|Temüjin|Möngke|Ögedei|Temür
+otdb:e45b6225e9|5|Qual destas línguas antigas NÃO é semítica?|Sumério|Maltês|Acadiano|Mandeu
+@tema idade-media-e-moderna
+otdb:89157e62ee|4|Em que ano Guilherme, o Conquistador, tomou a Inglaterra?|1066|1123|1205|901
+otdb:546d718ebc|4|A Espanha nasceu do casamento de Isabel de Castela com Fernando II de qual reino?|Aragão|Galiza|Leão|Navarra
+otdb:b9661436b7|5|Qual papa coroou Carlos Magno imperador no Natal do ano 800?|Leão III|Urbano IV|Estêvão V|Gregório VII
+otdb:d5c08827de|3|Em que ano caiu o Império Bizantino, com a tomada de Constantinopla?|1453|1299|1353|1498
+otdb:5ba4b7d64c|3|Como ficaram conhecidas as guerras entre as casas de York e Lancaster, no século XV?|Guerra das Rosas|Guerra dos Lírios|Guerra dos Narcisos|Guerra das Tulipas
+otdb:82c9084a82|3|Quanto tempo durou, de fato, a Guerra dos Cem Anos?|116 anos|100 anos|90 anos|101 anos
+otdb:545454059b|3|Quem foi a primeira esposa do rei Henrique VIII?|Catarina de Aragão|Jane Seymour|Ana Bolena|Ana de Cleves
+otdb:0459a65d98|4|O rei Henrique VIII pertencia a qual casa real?|Tudor|York|Stuart|Lancaster
+otdb:340cbeb580|4|Quem se tornou o primeiro czar da Rússia, em 1547?|Ivan, o Terrível|Aleixo|Miguel Romanov|Pedro, o Grande
+otdb:9ea627bce0|3|Onde o navegador português Fernão de Magalhães foi morto, em 1521?|Filipinas|Ilhas Canárias|Guam|Argentina
+otdb:be239ac035|4|Em que ano o calendário gregoriano foi adotado pela primeira vez?|1582|1623|1501|1555
+otdb:8d123ea437|4|Em 1618, o que os protestantes de Praga fizeram com os regentes católicos, começando uma guerra?|Jogaram pela janela|Insultaram as mães deles|Prenderam no tronco|Enforcaram
+otdb:e0bae14dda|5|Qual tratado encerrou a Guerra dos Trinta Anos?|Paz de Vestfália|Tratado de Versalhes|Tratado de Paris|Paz de Praga
+otdb:4ebd8a1780|5|Contra qual país a República Holandesa lutou a Guerra dos Oitenta Anos?|Espanha|França|Inglaterra|Portugal
+otdb:9bdc8c8bf1|4|Qual inglês tentou explodir o Parlamento em 1605 e virou máscara de protestos?|Guy Fawkes|Robert Catesby|Oliver Cromwell|Thomas More
+otdb:424924b71d|4|Quais países formaram uma comunidade (união) do século XVI ao XVIII?|Polônia e Lituânia|Coreia do Norte e do Sul|Bangladesh e Butão|Ruanda e Burundi
+otdb:d1a84e5e94|4|Quem foi o primeiro europeu a chegar à Nova Zelândia?|Abel Tasman|Cristóvão Colombo|Jeanne Baré|John Cabot
+otdb:ed26cb3896|3|Qual país africano melhor resistiu à colonização europeia?|Etiópia|Costa do Marfim|Congo|Namíbia
+otdb:881e297cca|5|Qual era a origem do sultão Saladino?|Curdo|Árabe|Egípcio|Sírio
+otdb:7deb2933ed|4|Nas invasões mongóis ao Japão, o que mais deteve os barcos mongóis?|Tufões|Tornados|Uma crise econômica|Os samurais
+@tema seculo-xviii-e-xix
+otdb:3141e4ffc1|2|Quem ficou famosa pela frase "que comam brioches", embora talvez nunca a tenha dito?|Maria Antonieta|Czar Nicolau II|Elizabeth I|Henrique VIII
+otdb:be522d1dc7|2|Qual Luís ficou conhecido como o "Rei Sol" da França?|Luís XIV|Luís XIII|Luís XV|Luís XVI
+otdb:44212a51f3|2|Em que ano começou a Revolução Francesa?|1789|1799|1776|1804
+otdb:7a48d0270d|3|Quem comandou a França durante o período do Terror?|Maximilien Robespierre|Napoleão Bonaparte|Jean-Paul Marat|Luís XVI
+otdb:2ce779fa8b|3|Depois da derrota em Waterloo, Napoleão foi exilado em qual ilha?|Santa Helena|Elba|Córsega|Canárias
+otdb:1d6273bf0f|3|Onde nasceu Napoleão Bonaparte?|Córsega|Normandia|Bretanha|Paris
+otdb:0836c2a03d|4|Qual era o nome de Napoleão Bonaparte antes de afrancesá-lo?|Napoleone di Buonaparte|Naapolion van Bonijpaart|Napoleão do Boaparte|Napoleona de Buenoparte
+otdb:ad74530805|5|Os "ludistas", que quebravam máquinas no século XIX, eram trabalhadores de qual setor?|Têxtil|Agricultura|Mineração|Cerâmica
+otdb:864bc2717c|5|Qual ano ficou conhecido como o "ano sem verão"?|1816|1823|1813|1808
+otdb:4e569aa3af|5|Em que ano terminou a construção do Canal de Suez?|1869|1859|1860|1850
+otdb:999a953038|5|Quem foi o principal responsável pela construção do Canal de Suez?|Ferdinand de Lesseps|Louis-Eugène Cavaignac|John Milton|Gustave Eiffel
+otdb:d79ffdf907|3|Quem foi o primeiro chanceler da Alemanha unificada, em 1871?|Otto von Bismarck|Guilherme I|Frederico II|Robert Koch
+otdb:f104bb9f27|3|Onde estava Abraham Lincoln quando foi assassinado, em 1865?|Num teatro|Num barco|A cavalo|Na cama
+otdb:21863ad46f|5|Em que ano a Noruega se separou da Suécia?|1905|1925|1814|1834
+otdb:f275210c81|5|Quem foi o último imperador do México?|Maximiliano I|Andrés Manuel López Obrador|Napoleão III|Agustín de Iturbide
+otdb:94cf15ddf0|5|O genocídio dos hereros, na África, foi cometido por qual potência colonial?|Alemanha|Reino Unido|Bélgica|França
+@tema primeira-guerra
+otdb:6344aa0103|1|Em que ano começou a Primeira Guerra Mundial?|1914|1905|1919|1925
+otdb:4f23bec8d3|2|Em que ano terminou a Primeira Guerra Mundial?|1918|1914|1916|1912
+otdb:9dac395649|2|O assassinato de qual nobre deu início à Primeira Guerra Mundial?|Arquiduque Francisco Ferdinando|Lorde Mountbatten|Rei Carlos I|Nicolau II
+otdb:dbe23f25c3|4|Quem matou o arquiduque Francisco Ferdinando?|Gavrilo Princip|Nedeljko Čabrinović|Oskar Potiorek|Ferdinand Cohen-Blind
+otdb:2fee6b66ff|3|Qual destes países NÃO fez parte das Potências Centrais na Primeira Guerra?|Espanha|Áustria-Hungria|Turquia|Alemanha
+otdb:1a54102b08|4|Como se chamava a aliança de Alemanha, Áustria-Hungria, Império Otomano e Bulgária na Primeira Guerra?|Potências Centrais|Eixo|Tríplice Entente|Liga das Nações
+otdb:af49268d75|4|Qual foi a batalha mais longa da Primeira Guerra, com cerca de 300 dias?|Batalha de Verdun|Batalha de Passchendaele|Batalha de Amiens|Batalha de Stalingrado
+otdb:5c4405309b|3|O Império Otomano acabou depois de perder qual guerra?|Primeira Guerra Mundial|Guerra da Crimeia|Revolução Sérvia|Segunda Guerra Balcânica
+otdb:e2f1097a0e|5|Na Primeira Guerra, os monarcas de quais países eram parentes de sangue?|Reino Unido, Alemanha e Rússia|França, Rússia e Alemanha|Sérvia, Rússia e Croácia|Alemanha, Espanha e Áustria
+otdb:236414bdde|3|Qual era o apelido do aviador alemão Manfred von Richthofen?|Barão Vermelho|Ás dos Céus|Serpente Azul|Atirador Alemão
+@tema segunda-guerra
+otdb:7e35d55171|2|Que acontecimento marcou o início da Segunda Guerra Mundial?|A invasão da Polônia (1939)|A invasão da Rússia (1942)|A Batalha da Inglaterra (1940)|O desembarque na Normandia (1944)
+otdb:975a5db97b|2|Qual destes países lutou do lado dos Aliados na Segunda Guerra?|União Soviética|Itália|Alemanha|Japão
+otdb:f334afa3de|1|Qual destes países ficou neutro na Segunda Guerra Mundial?|Suíça|Reino Unido|França|Itália
+otdb:1aea8b2a25|2|Quanto tempo durou a Segunda Guerra Mundial?|6 anos|4 anos|5 anos|7 anos
+otdb:fe44fb57e1|3|Em que ano Hitler se tornou chanceler da Alemanha?|1933|1939|1929|1936
+otdb:a07d7dd697|4|Como ficou conhecida a Alemanha entre 1919 e 1933?|República de Weimar|República Democrática Alemã|República Federal da Alemanha|Áustria
+otdb:0e40a195e9|4|Qual era o nome da invasão alemã da União Soviética na Segunda Guerra?|Operação Barbarossa|Operação Kaiserschlacht|Operação Impensável|Operação Molotov
+otdb:0fe29aefc6|2|O que aconteceu em 6 de junho de 1944?|O Dia D, desembarque na Normandia|As bombas atômicas no Japão|O ataque a Pearl Harbor|A libertação de Paris
+otdb:a929f6b0e6|4|Antes de o Reino Unido retomar Hong Kong em 1945, a cidade estava ocupada por qual país?|Japão|China|Filipinas|Indochina Francesa
+otdb:c1d1a3d916|2|Quem foi o primeiro-ministro britânico durante a maior parte da Segunda Guerra?|Winston Churchill|Neville Chamberlain|Harold Macmillan|Edward Heath
+otdb:aecd663497|4|Quem era o primeiro-ministro britânico quando começou a Segunda Guerra, em 1939?|Neville Chamberlain|Stanley Baldwin|Winston Churchill|Ramsay MacDonald
+otdb:90d8f270f9|4|Qual general alemão ficou conhecido como "Raposa do Deserto"?|Erwin Rommel|Gerd von Rundstedt|Wilhelm Keitel|Heinz Guderian
+otdb:e1afa4eff2|4|Como se chamava o avião que lançou a bomba atômica sobre Hiroshima?|Enola Gay|Necessary Evil|The Great Artiste|Full House
+otdb:d681505889|1|Em qual guerra aconteceram as bombas atômicas de Hiroshima e Nagasaki?|Segunda Guerra Mundial|Primeira Guerra Mundial|Guerra Russo-Japonesa|Primeira Guerra Sino-Japonesa
+otdb:cc5c1afec1|4|Com quantos anos Adolf Hitler morreu?|56|43|65|47
+otdb:222a1d38e0|2|Qual conflito da história matou mais gente?|Segunda Guerra Mundial|Rebelião Taiping|Guerra dos Três Reinos|Conquistas mongóis
+otdb:eff1c50304|4|Qual destes físicos ajudou a Alemanha nazista a tentar fazer a bomba atômica?|Werner Heisenberg|John von Neumann|Albert Einstein|Max Planck
+otdb:4bde4ef1e1|5|Qual atirador de elite tem mais mortes confirmadas na história?|Simo Häyhä|Chris Kyle|Vasily Zaytsev|Craig Harrison
+otdb:51f2dd40dc|5|A Tsar Bomba, a bomba mais forte já testada, teve 50 megatons. Qual era a potência máxima prevista?|100 megatons|200 megatons|75 megatons|150 megatons
+@tema seculo-xx
+otdb:766552ff42|1|Quem liderou a Revolução Comunista na Rússia?|Vladimir Lênin|Josef Stálin|Vladimir Putin|Mikhail Gorbachev
+otdb:b2462596a5|2|Em que ano a União Soviética acabou?|1991|1992|1989|1990
+otdb:ac0f016c33|3|Pol Pot foi ditador de qual país?|Camboja|Laos|Coreia do Norte|Vietnã
+otdb:7fb8062282|4|Como ficaram conhecidas as disputas entre Reino Unido e Islândia por direitos de pesca no Atlântico Norte?|Guerras do Bacalhau|Guerras da Lagosta|Guerras do Linguado|Guerras da Cavala
+otdb:6b8c864476|2|Em que ano foi a quebra da Bolsa de Nova York?|1929|1932|1930|1925
+otdb:78b3a810fb|4|Em que ano começou a Guerra da Coreia?|1950|1945|1960|1912
+otdb:886e432a95|2|Durante qual guerra aconteceu a Crise dos Mísseis de Cuba?|Guerra Fria|Primeira Guerra Mundial|Segunda Guerra Mundial|Revolução Americana
+otdb:f53f3c2011|3|Qual produto químico foi jogado sobre o Vietnã durante a guerra?|Agente Laranja|Fosgênio|Gás mostarda|Cianeto
+otdb:d59ed0e783|4|Em que ano terminou a Guerra do Vietnã?|1975|1978|1967|1969
+otdb:a9daf12ebd|4|Em que ano foi fundada a República Popular da China?|1949|1947|1945|1950
+otdb:ff396f81ff|3|Quem foi o primeiro presidente da República Popular da China?|Mao Tsé-tung|Liu Shaoqi|Dong Biwu|Li Xiannian
+otdb:a2f25576f0|3|Quem foi o líder do Partido Comunista da Iugoslávia?|Josip Broz Tito|Karađorđe Petrović|Miloš Obilić|Aleksandar Petrović
+otdb:cb5ec7f325|4|Em que ano o Iraque invadiu o Kuwait?|1990|1992|1988|1986
+otdb:6af95e459f|3|Em que ano Nelson Mandela saiu da prisão?|1990|1994|1992|1980
+otdb:7e424a0b7d|3|Em que ano o Reino Unido devolveu Hong Kong à China?|1997|1999|1841|1900
+otdb:f01377bc92|4|Qual país teve uma "Revolução Laranja" em 2004 e 2005?|Ucrânia|Belarus|Letônia|Lituânia
+otdb:c6db39ba67|4|A Primavera Árabe começou em qual país?|Tunísia|Marrocos|Síria|Egito
+otdb:97127fb761|3|Em que ano foi o grande tsunami no oceano Índico, no dia seguinte ao Natal?|2004|2006|2008|2002
+otdb:cc5ed9d5c9|2|O grande acidente nuclear de 1986, na Ucrânia, aconteceu em qual usina?|Chernobyl|Ignalina|Mayak|Kursk
+otdb:dfaa821c00|4|Quem estava entre os mortos no acidente de avião de Smolensk, na Rússia, em 2010?|O presidente da Polônia|O primeiro-ministro da Rússia|O rei da Suécia|O presidente da Ucrânia
+otdb:ccb688b75b|4|Qual país entrou na União Europeia em 2013?|Croácia|Bulgária|Eslovênia|Turquia
+otdb:434bc2e373|3|Qual país é conhecido como "cemitério de impérios"?|Afeganistão|China|Iraque|Rússia
+otdb:be2c68ec2f|3|Qual destes países NÃO fez parte da União Soviética?|Afeganistão|Turcomenistão|Cazaquistão|Uzbequistão
+otdb:0a0c15fb6f|4|Que doença deixou o presidente americano Franklin Roosevelt sem andar?|Poliomielite|Câncer|Meningite|HIV
+otdb:3257b94315|5|Em que ano foi registrado o último caso natural de varíola?|1977|1982|1980|1990
+@tema transportes
+otdb:adcfdd13f6|1|Em que ano o Titanic afundou?|1912|1930|1917|1941
+otdb:b5213e0647|5|Quantos navios-irmãos o Titanic teve?|2|4|3|1
+@tema espaco
+otdb:93b58c4a7a|1|Quem foi o primeiro homem a ir ao espaço?|Yuri Gagarin|Gus Grissom|Neil Armstrong|Buzz Aldrin|Primeiro homem no espaço
+otdb:825e0496af|2|Qual foi o primeiro mamífero a entrar na órbita da Terra?|A cadela Laika|O chimpanzé Ham|A macaca Baker|A cadela Belka
+otdb:4bf07028e1|1|Em que ano Neil Armstrong e Buzz Aldrin pousaram na Lua?|1969|1965|1966|1973
+otdb:1c4dae59e5|4|Quantas missões tripuladas pousaram na Lua?|6|1|3|7
+@tema religiao
+otdb:2eb5fc7613|4|Joseph Smith fundou qual religião?|Mormonismo|Testemunhas de Jeová|Adventismo|Quakerismo
+otdb:38cb18a94a|3|Os Vedas, hinos em sânscrito, são textos sagrados de qual religião?|Hinduísmo|Judaísmo|Islamismo|Budismo
+otdb:c48f6de21c|4|O que dois jovens pastores encontraram numa caverna perto do mar Morto, nos anos 1940?|Os Manuscritos do Mar Morto|O baú do Barba Negra|Ovelhas perdidas|Uma múmia egípcia
+@tema mitologia
+otdb:bba1978be3|3|Qual era o deus grego do Sol?|Hélio|Zeus|Hades|Poseidon
+otdb:e5a4ee62b6|1|Segundo a lenda, os gregos construíram um enorme modelo de madeira de qual animal para entrar em Troia?|Cavalo|Bode|Elefante|Lobo
+@tema filosofia
+otdb:222dc2aed9|5|A quem se atribui primeiro o argumento ontológico da existência de Deus?|Anselmo de Cantuária|René Descartes|Immanuel Kant|Aristóteles
+otdb:f089367970|5|Em qual diálogo de Platão Sócrates se defende diante do tribunal de Atenas?|Apologia|Eutífron|As Leis|A República
+otdb:fd472edf98|2|Como Sócrates foi executado?|Envenenado com cicuta|Decapitado|Fuzilado|Crucificado
+
+@categoria ciencia
+@tema cientistas
+otdb:4743af3412|1|Quem descobriu a penicilina?|Alexander Fleming|Marie Curie|Alfred Nobel|Louis Pasteur|Sobrenome do descobridor da penicilina
+otdb:7e92296960|3|Por qual descoberta Albert Einstein ganhou o Nobel de 1921?|Efeito fotoelétrico|Relatividade|Dualidade onda-partícula|Energia do ponto zero
+otdb:f36bc1cd92|5|Quantas vezes Albert Einstein se casou?|Duas|Cinco|Três|Uma
+otdb:f01ef6a437|5|Qual físico previu primeiro a existência da antimatéria?|Paul Dirac|Niels Bohr|Albert Einstein|Werner Heisenberg
+
+@categoria artes
+@tema literatura
+otdb:1e4745d7b1|2|A quem se atribui a autoria da "Odisseia"?|Homero|Aristóteles|Ulisses|Sócrates
+@tema musica
+otdb:825eaac340|3|O pianista Frédéric Chopin foi compositor de qual período da música?|Romantismo|Classicismo|Barroco|Renascimento
+otdb:227127048e|5|Quantas sonatas para piano Beethoven compôs?|32|50|31|21
+otdb:a4184659ee|5|Em que ano Zamenhof publicou o primeiro livro do esperanto?|1887|1897|1905|1915
+
+@categoria esporte
+@tema curiosidades
+otdb:cfc3fc824d|3|Qual foi o primeiro esporte praticado na Lua?|Golfe|Futebol americano|Tênis|Futebol
+
+@categoria variedades
+@tema marcas
+otdb:d29ec83484|3|Em que ano foi fundado o Google?|1998|1997|1989|2000
+otdb:91b97daaec|5|Em que ano foi fundada a fabricante italiana de armas Beretta?|1526|1776|1923|1998
+@tema curiosidades
+otdb:89d6378d7e|5|O que vendiam as primeiras máquinas automáticas, nos anos 1880?|Cartões-postais|Bebida alcoólica|Cigarros|Refrigerantes
+otdb:ef40915524|3|Qual era o antigo nome do Sri Lanka?|Ceilão|Sião|Birmânia|Formosa
+
+# Lote 2
+@categoria sociedade
+@tema historia-antiga
+otdb:24de97063a|5|A região que na Antiguidade se chamava Frígia fica hoje em qual país?|Turquia|Síria|Grécia|Egito
+otdb:c627ae2392|4|Segundo a tradição, em que ano foi fundada a cidade de Roma?|753 a.C.|902 a.C.|524 a.C.|697 a.C.
+otdb:3f546d85eb|1|Como ficaram conhecidas as antigas rotas de comércio que ligavam o Oriente ao Ocidente?|Rota da Seda|Rota das Especiarias|Rota do Barro|Rota do Sal
+otdb:54c6ea4971|2|Quem foi o professor de Alexandre, o Grande?|Aristóteles|Sócrates|Platão|O rei Filipe
+@tema seculo-xviii-e-xix
+otdb:94aba2fcdc|4|Em que ano Napoleão Bonaparte foi coroado imperador dos franceses?|1804|1802|1803|1799
+otdb:3680cfc341|4|Onde foi travada a Segunda Guerra dos Bôeres, em 1899?|África do Sul|Argentina|Nepal|Bulgária
+otdb:b9ea9c15da|2|Quem formulou as ideias do socialismo científico?|Karl Marx|Vladimir Lênin|Josef Stálin|Vladimir Putin
+otdb:964029ad85|5|Qual pequeno país tem a constituição mais antiga ainda em vigor?|San Marino|Andorra|Mônaco|São Cristóvão e Névis
+otdb:65da0ea7ee|5|Além das profecias, Nostradamus publicou em 1555 um livro com uma parte sobre o quê?|Fazer geleias e doces|Ensinar papagaios a falar|Trapacear no baralho|Cavar túmulos
+@tema primeira-guerra
+otdb:9bbd0abf6f|3|Em que país aconteceu a Batalha do Somme, na Primeira Guerra?|França|Alemanha|Itália|Áustria
+otdb:e01bc31317|4|Em que ano foi a Batalha de Verdun?|1916|1917|1915|1918
+@tema segunda-guerra
+otdb:dd306c68c1|1|Em que ano terminou a Segunda Guerra Mundial?|1945|1943|1947|1950
+@tema seculo-xx
+otdb:68be42e34e|2|Em que ano caiu o Muro de Berlim?|1989|1987|1991|1993
+otdb:33242191b5|5|Em que ano foi o ataque com gás sarin no metrô de Tóquio?|1995|2001|2011|1991
+otdb:b825725228|4|Para que foi feita, originalmente, a torre no alto do Empire State Building?|Para atracar dirigíveis|Para servir de para-raios|Para ser antena|Para ser mastro de bandeira
+@tema espaco
+otdb:973b1d3500|4|Qual foi a última missão do programa Apollo?|Apollo 17|Apollo 13|Apollo 11|Apollo 15
+
+@categoria mundo
+@tema linguas
+otdb:a1b5385d0a|3|Qual destas línguas NÃO é da família indo-europeia?|Finlandês|Inglês|Híndi|Russo
+
+@categoria artes
+@tema cinema
+otdb:f603187e06|5|Em que ano foi erguido o famoso letreiro de Hollywood?|1923|1903|1913|1933
