@@ -19,6 +19,10 @@ Código, dados e recursos de terceiros usados no Jogos Abertos. Cada item vem co
 | Palavras válidas (base de `data/palavras/termo.json` e `roda.json`) | pythonprobr/palavras | MPL-2.0 | https://github.com/pythonprobr/palavras |
 | Frequência das palavras (dicionário do teclado, `pt_BR_wordlist.combined`) | The Android Open Source Project | Apache 2.0 | https://android.googlesource.com/platform/packages/inputmethods/LatinIME/ |
 | Dicas das cruzadas (`data/palavras/dicas-cc-by-sa.json`) | Colaboradores do Wikcionário, via Wiktextract/kaikki.org | CC BY-SA 4.0 | https://pt.wiktionary.org |
+| Perguntas traduzidas no banco de conhecimento (`data/conhecimento/banco.sqlite`) | Colaboradores do OpenTriviaQA (uberspot) | CC BY-SA 4.0 | https://github.com/uberspot/OpenTriviaQA |
+| Perguntas traduzidas no banco de conhecimento (`data/conhecimento/banco.sqlite`) | Colaboradores do Open Trivia Database | CC BY-SA 4.0 | https://opentdb.com |
+| Perguntas de modelo e filmes (`data/conhecimento/`) | Colaboradores do Wikidata | CC0 | https://www.wikidata.org |
+| sql.js 1.17.0 (SQLite em WebAssembly, lê o banco de conhecimento no app) | sql.js e o projeto SQLite (domínio público) | MIT | https://github.com/sql-js/sql.js |
 
 O verso das cartas (`apps/web/src/assets/verso-carta.svg`), o ícone do app (`tools/icones/icone.svg`) e as miniaturas dos jogos (`apps/web/src/jogos/Miniatura.svelte`) são desenhos próprios do projeto, sob GPL-3.0. As cartas do Quem Sou Eu (`data/quem-sou-eu/`) também foram escritas para o projeto.
 

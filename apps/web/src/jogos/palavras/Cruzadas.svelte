@@ -6,6 +6,7 @@
   import Casca from '../../lib/jogo/Casca.svelte';
   import TecladoLetras from '../../lib/jogo/TecladoLetras.svelte';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
+  import { dicasDeCruzada } from '../../lib/banco.ts';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
 
   interface Estado { letras: Record<string, string>; verificar: boolean }
@@ -24,12 +25,14 @@
     const nome = OPCOES.find((o) => o.id === id)!.titulo;
     if (DENSA[id]) {
       const [n, comuns, pretas] = DENSA[id];
-      void s.comecar(id, nome, async () => ({ quebra: await gerarNoFundo<Cruzada>('cruzadaDensa', [n, sementeNova(), 20000, comuns, pretas]), estado: { letras: {}, verificar: false } }));
+      void s.comecar(id, nome, async () => ({ quebra: await gerarNoFundo<Cruzada>('cruzadaDensa', [n, sementeNova(), 20000, comuns, pretas, await conhecimento()]), estado: { letras: {}, verificar: false } }));
       return;
     }
     const [n, lado, comuns] = PARAM[id];
-    void s.comecar(id, nome, () => ({ quebra: gerarCruzada(n, sementeNova(), comuns, lado), estado: { letras: {}, verificar: false } }));
+    void s.comecar(id, nome, async () => ({ quebra: gerarCruzada(n, sementeNova(), comuns, lado, await conhecimento()), estado: { letras: {}, verificar: false } }));
   }
+  /** Dicas de conhecimento do banco SQLite; sem o banco, a cruzada sai só com palavras comuns. */
+  const conhecimento = () => dicasDeCruzada().catch(() => []);
   const PARAM: Record<string, [number, number, number]> = { p: [8, 9, 3000], m: [14, 12, 5000], g: [20, 13, 8000] };
   const COMO = [
     'Preencha a grade com as respostas das dicas. Respostas sem acento nem cedilha.',

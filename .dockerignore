@@ -7,3 +7,4 @@ apps/web/android
 *.keystore
 *.jks
 .env
+tools/dados/.cache

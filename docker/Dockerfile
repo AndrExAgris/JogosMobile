@@ -2,15 +2,10 @@
 FROM node:22-alpine AS build
 WORKDIR /app
 RUN corepack enable
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
-COPY apps/web/package.json apps/web/
-COPY packages/contrato/package.json packages/contrato/
-COPY packages/ui/package.json packages/ui/
-COPY packages/nucleo-grade/package.json packages/nucleo-grade/
-COPY tools/icones/package.json tools/icones/
-RUN pnpm install --frozen-lockfile --filter @ja/web...
-COPY apps/web apps/web
-COPY packages packages
+# Tudo de uma vez: o app usa vários pacotes e os dados de data/, e o pnpm install monta o banco
+# de perguntas (data/conhecimento/banco.sqlite) a partir dos textos em tools/dados/.
+COPY . .
+RUN pnpm install --frozen-lockfile
 RUN pnpm --filter @ja/web build
 
 # Etapa 2: só os arquivos estáticos, servidos pelo nginx.

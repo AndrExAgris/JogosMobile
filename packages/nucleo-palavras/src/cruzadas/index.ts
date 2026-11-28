@@ -1,11 +1,11 @@
 /*
  * Palavras Cruzadas em layout livre: a primeira palavra fica no meio e cada
  * nova palavra cruza uma letra de outra já posta, sem encostar de lado em
- * nenhuma. Dicas do Wikcionário (CC BY-SA) e do banco de perguntas. Respostas sem acento nem cedilha.
+ * nenhuma. Dicas do Wikcionário (CC BY-SA) e do banco de perguntas (tabela `cruzadas` do banco SQLite,
+ * que o app lê e passa em `conhecimento`). Respostas sem acento nem cedilha.
  */
 import { criarAleatorio } from '@ja/contrato';
 import dados from '../../../../data/palavras/dicas-cc-by-sa.json';
-import conhecimento from '../../../../data/conhecimento/dicas-conhecimento.json';
 
 /**
  * Palavras comuns (ordem de frequência) com uma dica de conhecimento a cada quatro posições:
@@ -22,12 +22,21 @@ function misturar(comuns: [string, string][], extras: [string, string][]): [stri
   }
   return r.concat(extras.slice(k));
 }
-const LISTA = misturar(dados as [string, string][], conhecimento as [string, string][]);
+/** Dica de conhecimento: [resposta sem acento, dica]. */
+export type DicaConhecimento = [string, string];
+let ultima: { chave: string; lista: [string, string][] } | null = null;
+function listaCom(extras: DicaConhecimento[]): [string, string][] {
+  // Pelo worker, a lista chega como cópia nova a cada partida: compara pelo conteúdo resumido.
+  const chave = `${extras.length}:${extras[0]?.[0]}:${extras.at(-1)?.[0]}`;
+  if (ultima?.chave !== chave) ultima = { chave, lista: misturar(dados as [string, string][], extras) };
+  return ultima.lista;
+}
 
 export interface Entrada { palavra: string; dica: string; x: number; y: number; horizontal: boolean; numero: number }
 export interface Cruzada { largura: number; altura: number; entradas: Entrada[]; densa?: boolean }
 
-export function gerarCruzada(alvo: number, semente: string, comuns = 6000, maxLado = 13): Cruzada {
+export function gerarCruzada(alvo: number, semente: string, comuns = 6000, maxLado = 13, conhecimento: DicaConhecimento[] = []): Cruzada {
+  const LISTA = listaCom(conhecimento);
   const a = criarAleatorio(semente);
   const pool = a.embaralhar(LISTA.slice(0, comuns).filter(([p]) => p.length >= 3 && p.length <= 9));
   let melhor: Cruzada | null = null;
@@ -172,9 +181,9 @@ function moldeValido(n: number, preta: boolean[], final: boolean): boolean {
   return true;
 }
 
-let indice: { porTam: Map<number, number[]>; letra: Map<string, Uint32Array>; palavras: string[]; dicas: string[] } | null = null;
-function montarIndice(comuns: number) {
-  if (indice && indice.palavras.length === Math.min(comuns, LISTA.length)) return indice;
+let indice: { porTam: Map<number, number[]>; letra: Map<string, Uint32Array>; palavras: string[]; dicas: string[]; base: [string, string][] } | null = null;
+function montarIndice(comuns: number, LISTA: [string, string][]) {
+  if (indice && indice.base === LISTA && indice.palavras.length === Math.min(comuns, LISTA.length)) return indice;
   const lista = LISTA.slice(0, comuns);
   const palavras = lista.map(([p]) => p), dicas = lista.map(([, d]) => d);
   const porTam = new Map<number, number[]>();
@@ -190,13 +199,13 @@ function montarIndice(comuns: number) {
       }
     }
   }
-  indice = { porTam, letra, palavras, dicas };
+  indice = { porTam, letra, palavras, dicas, base: LISTA };
   return indice;
 }
 
-export function gerarCruzadaDensa(n: number, semente: string, prazoMs = 4000, comuns = 15000, pretas = n <= 7 ? 0.2 : 0.2): Cruzada {
+export function gerarCruzadaDensa(n: number, semente: string, prazoMs = 4000, comuns = 15000, pretas = 0.2, conhecimento: DicaConhecimento[] = []): Cruzada {
   const a = criarAleatorio(semente);
-  const ind = montarIndice(comuns);
+  const ind = montarIndice(comuns, listaCom(conhecimento));
   const inicio = Date.now();
   while (Date.now() - inicio < prazoMs) {
     const preta = sortearMolde(n, a, pretas);

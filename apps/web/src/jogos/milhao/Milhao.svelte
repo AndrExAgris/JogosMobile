@@ -7,6 +7,7 @@
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { vibrar } from '../../lib/jogo/partida.ts';
+  import { perguntasDoMilhao } from '../../lib/banco.ts';
 
   /** Prêmios em mil reais. */
   const PREMIOS = [1, 2, 3, 5, 10, 20, 30, 50, 100, 200, 300, 400, 500, 750, 1000];
@@ -50,17 +51,20 @@
   let temporizador: ReturnType<typeof setInterval> | undefined;
 
   function nova(e: Estado, semente: string): Estado {
-    const p = sortearNivel(NIVEL[Math.min(e.nivel, NIVEL.length - 1)], e.usadas, aleatorioDaRodada(semente, e.usadas.length));
+    const p = sortearNivel(banco, NIVEL[Math.min(e.nivel, NIVEL.length - 1)], e.usadas, aleatorioDaRodada(semente, e.usadas.length));
     dado = null;
     return { ...e, pergunta: p, usadas: p ? [...e.usadas, chave(p)] : e.usadas, resposta: null, eliminadas: [], plateia: null, universitarios: null, assistente: false, segundaAtiva: false };
   }
   function comecar(id: string) {
     const semente = sementeNova();
     dado = null;
-    void s.comecar(id, 'Rumo ao Milhão', () => ({
-      quebra: { semente },
-      estado: nova({ nivel: 0, usadas: [], pergunta: null, resposta: null, eliminadas: [], plateia: null, ajudas: { ...PADRAO }, ganho: 0 }, semente),
-    }));
+    void s.comecar(id, 'Rumo ao Milhão', async () => {
+      banco = await perguntasDoMilhao();
+      return {
+        quebra: { semente },
+        estado: nova({ nivel: 0, usadas: [], pergunta: null, resposta: null, eliminadas: [], plateia: null, ajudas: { ...PADRAO }, ganho: 0 }, semente),
+      };
+    });
   }
   const livre = (e: Estado) => !!e.pergunta && !e.resposta && !dado?.rolando;
   function responder(op: string) {
@@ -171,7 +175,12 @@
     if (e.fim === 'parou') return `Você parou e levou ${valor}.`;
     return `Você levou ${valor}.`;
   });
-  onMount(() => s.carregar());
+  /** Perguntas lidas do banco SQLite (tabela do Milhão), carregadas ao abrir o jogo. */
+  let banco: Pergunta[] = [];
+  onMount(async () => {
+    perguntasDoMilhao().then((l) => (banco = l)).catch(() => undefined);
+    await s.carregar();
+  });
   onDestroy(() => { clearInterval(temporizador); s.destruir(); });
 </script>
 

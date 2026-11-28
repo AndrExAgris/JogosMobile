@@ -1,8 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { CATEGORIAS, aleatorioDaRodada, chave, quantasNaCategoria, sortearNivel, sortearPergunta, type Pergunta } from './perguntas/index.ts';
-import dados from '../../../data/conhecimento/perguntas.json';
+import { readFileSync } from 'node:fs';
+import initSqlJs from 'sql.js';
+import { CATEGORIAS, aleatorioDaRodada as rodada, chave, daLinha, quantasNaCategoria as quantas, sortearNivel as nivel, sortearPergunta as sortear, type LinhaBanco, type Pergunta } from './perguntas/index.ts';
 import paises from '../../../data/paises/paises.json';
 import { FILMES, pistas, sortearFilme, sugerirFilmes } from './filme/index.ts';
+
+// O mesmo banco que o app lê: data/conhecimento/banco.sqlite (montado por tools/dados/montar.mjs).
+const SQL = await initSqlJs();
+const db = new SQL.Database(readFileSync(new URL('../../../data/conhecimento/banco.sqlite', import.meta.url)));
+const linhas = (sql: string) => { const r = db.exec(sql)[0]; return r.values.map((v) => Object.fromEntries(r.columns.map((c, i) => [c, v[i]])) as unknown as LinhaBanco); };
+const TODAS = linhas('SELECT * FROM quiz').map(daLinha);
+const MILHAO = linhas('SELECT * FROM milhao').map(daLinha);
+const aleatorioDaRodada = rodada;
+const quantasNaCategoria = (c: string) => quantas(TODAS, c);
+const sortearPergunta = (c: string, u: string[], a: ReturnType<typeof rodada>) => sortear(TODAS, c, u, a);
+const sortearNivel = (d: number, u: string[], a: ReturnType<typeof rodada>) => nivel(MILHAO, d, u, a);
 
 describe('perguntas', () => {
   it('toda categoria tem perguntas e as opções incluem a resposta', () => {
@@ -20,8 +32,19 @@ describe('perguntas', () => {
   });
 });
 
+describe('banco SQLite', () => {
+  it('tem as tabelas por uso, com a fonte de cada pergunta', () => {
+    const n = (t: string) => db.exec(`SELECT count(*) FROM ${t}`)[0].values[0][0] as number;
+    expect(n('quiz')).toBeGreaterThan(3000);
+    expect(n('milhao')).toBeGreaterThan(3000);
+    expect(n('cruzadas')).toBeGreaterThan(100);
+    expect(db.exec('SELECT count(*) FROM perguntas WHERE fonte NOT IN (SELECT id FROM fontes)')[0].values[0][0]).toBe(0);
+    for (const [r] of db.exec('SELECT resposta FROM cruzadas')[0].values) expect(r as string).toMatch(/^[a-z]{3,12}$/);
+  });
+});
+
 describe('banco variado', () => {
-  const todas = dados as Pergunta[];
+  const todas: Pergunta[] = TODAS;
   it('cada categoria tem vários tipos de pergunta e o sorteio passa por muitos deles', () => {
     for (const c of CATEGORIAS) {
       const tipos = new Set(todas.filter((q) => q.c === c).map((q) => q.t));

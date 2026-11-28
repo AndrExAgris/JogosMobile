@@ -3,7 +3,7 @@
 //  - perguntas escritas à mão em tools/dados/curadas/*.txt
 //  - perguntas com imagem (bandeira e contorno dos países mais conhecidos)
 // e gera, a partir delas, dicas para as palavras cruzadas (respostas de uma palavra).
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -14,29 +14,60 @@ const ARQUIVOS = {
   ciencia: 'Ciência e Tecnologia', esporte: 'Esporte e Lazer', variedades: 'Variedades',
 };
 
+/** Lê um arquivo de perguntas em texto (curadas ou traduções), com `@tema` e, nas traduções, `@fonte`. */
+function lerArquivo(arq, categoria, comId, aoPergunta, aoDica) {
+  let tema = 'geral';
+  readFileSync(arq, 'utf8').split('\n').forEach((linha, n) => {
+    linha = linha.trim();
+    if (!linha || linha.startsWith('#')) return;
+    if (linha.startsWith('@tema ')) { tema = linha.slice(6).trim(); return; }
+    if (linha.startsWith('@categoria ')) { categoria = ARQUIVOS[linha.slice(11).trim()]; if (!categoria) throw new Error(`${arq}:${n + 1}: categoria desconhecida`); return; }
+    let partes = linha.split('|').map((s) => s.trim());
+    let id;
+    if (comId) [id, ...partes] = partes;
+    const onde = `${arq.split('/').slice(-2).join('/')}:${n + 1}`;
+    if (partes.length < 6 || partes.length > 7) throw new Error(`${onde}: esperava ${comId ? 7 : 6} ou ${comId ? 8 : 7} campos, veio ${partes.length + (comId ? 1 : 0)}`);
+    if (!categoria) throw new Error(`${onde}: falta @categoria`);
+    const [nota, p, r, ...resto] = partes;
+    const e = resto.slice(0, 3);
+    const d = Number(nota);
+    if (!(d >= 1 && d <= 5)) throw new Error(`${onde}: nota inválida`);
+    if (new Set([r, ...e]).size !== 4 || e.some((x) => !x)) throw new Error(`${onde}: opções repetidas ou vazias`);
+    aoPergunta({ ...(id ? { id } : {}), c: categoria, p, r, e, d, tema });
+    if (resto[3]) aoDica([r, resto[3]]);
+  });
+}
+
 /** Lê as perguntas escritas à mão. Cada linha: nota|pergunta|certa|errada|errada|errada|dica de cruzada (opcional). */
 export function lerCuradas() {
   const pasta = join(raiz, 'tools', 'dados', 'curadas');
   const perguntas = [];
   const dicas = [];
   for (const arq of readdirSync(pasta).filter((a) => a.endsWith('.txt')).sort()) {
-    const categoria = ARQUIVOS[arq.replace('.txt', '')];
+    const nome = arq.replace('.txt', '');
+    const categoria = ARQUIVOS[nome];
     if (!categoria) throw new Error(`Arquivo sem categoria: ${arq}`);
-    let tema = 'geral';
-    readFileSync(join(pasta, arq), 'utf8').split('\n').forEach((linha, n) => {
-      linha = linha.trim();
-      if (!linha || linha.startsWith('#')) return;
-      if (linha.startsWith('@tema ')) { tema = linha.slice(6).trim(); return; }
-      const partes = linha.split('|').map((s) => s.trim());
-      if (partes.length < 6 || partes.length > 7) throw new Error(`${arq}:${n + 1}: esperava 6 ou 7 campos, veio ${partes.length}`);
-      const [nota, p, r, ...resto] = partes;
-      const e = resto.slice(0, 3);
-      const d = Number(nota);
-      if (!(d >= 1 && d <= 5)) throw new Error(`${arq}:${n + 1}: nota inválida`);
-      if (new Set([r, ...e]).size !== 4) throw new Error(`${arq}:${n + 1}: opções repetidas`);
-      perguntas.push({ c: categoria, p, r, e, d, t: `${arq.replace('.txt', '')}:${tema}` });
-      if (resto[3]) dicas.push([r, resto[3]]);
-    });
+    lerArquivo(join(pasta, arq), categoria, false, ({ tema, ...q }) => perguntas.push({ ...q, t: `${nome}:${tema}` }), (d) => dicas.push(d));
+  }
+  return { perguntas, dicas };
+}
+
+/**
+ * Lê as perguntas traduzidas (CC BY-SA 4.0). Cada arquivo começa com `@categoria <mundo|artes|...>` (pode mudar
+ * no meio) e `@tema`. Cada linha: id da original|nota|pergunta|certa|errada|errada|errada|dica de cruzada (opcional).
+ * O id ("otqa:..." ou "otdb:...") diz a fonte. As recusadas (ids sem tradução) ficam em `recusadas.txt`.
+ */
+export function lerTraducoes() {
+  const pasta = join(raiz, 'tools', 'dados', 'traducoes');
+  const perguntas = [];
+  const dicas = [];
+  if (!existsSync(pasta)) return { perguntas, dicas };
+  for (const arq of readdirSync(pasta).filter((a) => a.endsWith('.txt') && a !== 'recusadas.txt').sort()) {
+    lerArquivo(join(pasta, arq), undefined, true, ({ tema, ...q }) => {
+      const fonte = q.id.split(':')[0];
+      if (fonte !== 'otqa' && fonte !== 'otdb') throw new Error(`${arq}: id sem fonte conhecida: ${q.id}`);
+      perguntas.push({ ...q, t: `${Object.keys(ARQUIVOS).find((k) => ARQUIVOS[k] === q.c)}:${tema}`, fonte });
+    }, (d) => dicas.push(d));
   }
   return { perguntas, dicas };
 }
@@ -117,10 +148,10 @@ export function dicasDoBanco(modelos, curadas) {
 }
 
 /** Junta tudo, tira repetidas (mesmo texto de pergunta) e confere as opções. */
-export function juntar(modelos, curadas, imagens) {
+export function juntar(modelos, curadas, imagens, traducoes = []) {
   const vistas = new Set();
   const r = [];
-  for (const q of [...curadas, ...imagens, ...modelos]) {
+  for (const q of [...curadas, ...imagens, ...traducoes, ...modelos]) {
     const chave = q.img ? `${q.p}#${q.img.pais}` : q.p;
     if (vistas.has(chave)) continue;
     if (new Set([q.r, ...q.e]).size !== 4) continue;

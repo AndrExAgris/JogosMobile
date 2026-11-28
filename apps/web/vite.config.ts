@@ -82,10 +82,11 @@ export default defineConfig({
       },
       workbox: {
         // Tudo em cache: o app tem que abrir sem internet.
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest,json,txt}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest,json,txt,wasm,sqlite}'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
-        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+        // O banco de perguntas (SQLite) pode chegar a algumas dezenas de MB.
+        maximumFileSizeToCacheInBytes: 60 * 1024 * 1024,
       },
     }),
   ],

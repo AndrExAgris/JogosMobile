@@ -1,10 +1,10 @@
 // Consulta o Wikidata (CC0) para montar os bancos de conhecimento:
 //  - data/conhecimento/filmes.json: filmes famosos com ano, gênero, país, direção, elenco e prêmios
-//  - data/conhecimento/perguntas.json: perguntas de múltipla escolha por categoria
+//  - tools/dados/gerado/wikidata.json: perguntas de modelo, que montar.mjs junta no banco SQLite
 // Uso: node tools/dados/wikidata.mjs
 import { mkdir, writeFile } from 'node:fs/promises';
 import { anotar } from './dificuldade.mjs';
-import { dicasDoBanco, juntar, lerCuradas, perguntasComImagem } from './banco.mjs';
+import { montar as montarBanco } from './montar.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -251,12 +251,10 @@ if (existsSync(arqFilmes) && !process.argv.includes('--filmes')) {
 }
 console.log(listaFilmes.length, 'filmes completos');
 const modelos = anotar(await perguntas(listaFilmes));
-const curadas = lerCuradas();
-const lista = juntar(modelos, curadas.perguntas, perguntasComImagem());
-await writeFile(join(saida, 'perguntas.json'), JSON.stringify(lista));
-const dicas = dicasDoBanco(modelos, curadas.dicas);
-await writeFile(join(saida, 'dicas-conhecimento.json'), JSON.stringify(dicas));
-const porCat = {}, porTipo = {};
-for (const q of lista) { porCat[q.c] = (porCat[q.c] ?? 0) + 1; porTipo[q.t] = (porTipo[q.t] ?? 0) + 1; }
-console.log(lista.length, 'perguntas no banco:', porCat);
-console.log(Object.keys(porTipo).length, 'tipos;', dicas.length, 'dicas para cruzadas');
+// Os modelos ficam guardados no repositório: o banco pode ser remontado (montar.mjs) sem consultar o Wikidata.
+await mkdir(join(raiz, 'tools', 'dados', 'gerado'), { recursive: true });
+await writeFile(join(raiz, 'tools', 'dados', 'gerado', 'wikidata.json'), JSON.stringify(modelos));
+const porTipo = {};
+for (const q of modelos) porTipo[q.t] = (porTipo[q.t] ?? 0) + 1;
+console.log(modelos.length, 'perguntas de modelo em', Object.keys(porTipo).length, 'tipos');
+await montarBanco();

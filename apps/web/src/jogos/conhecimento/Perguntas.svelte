@@ -9,6 +9,7 @@
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { vibrar } from '../../lib/jogo/partida.ts';
   import { avisar } from '../../lib/aviso.svelte.ts';
+  import { perguntasDoQuiz } from '../../lib/banco.ts';
 
   const VIDAS = 3;
   interface Config { semente: string; jogadores: number }
@@ -31,7 +32,7 @@
   const COMO = [
     'Escolha uma categoria e responda. Cada acerto vale 1 ponto. Com três erros, o jogo acaba.',
     'Com dois ou mais jogadores, cada um joga na sua vez, passando o aparelho. Quem erra três vezes sai; quando todos saem, ganha quem fez mais pontos.',
-    'As perguntas misturam modelos com dados do Wikidata e um banco escrito à mão, com temas variados; algumas mostram uma bandeira ou o contorno de um país. Variedades também traz perguntas fáceis das outras categorias.',
+    'As perguntas misturam modelos com dados do Wikidata, um banco escrito à mão e perguntas traduzidas de bancos abertos (OpenTriviaQA e Open Trivia Database), com temas variados; algumas mostram uma bandeira ou o contorno de um país. Variedades também traz perguntas fáceis das outras categorias.',
   ];
   const ICONES: Record<string, string> = {
     Mundo: 'world', 'Artes e Entretenimento': 'movie', Sociedade: 'users', 'Ciência e Tecnologia': 'flask', 'Esporte e Lazer': 'ball-football', Variedades: 'sparkles',
@@ -48,7 +49,8 @@
 
   function escolherCategoria(c: string) {
     if (!s.estado || !s.quebra) return;
-    const q = sortearPergunta(c, s.estado.usadas, aleatorioDaRodada(s.quebra.semente, s.estado.usadas.length));
+    if (!banco) { avisar('O banco de perguntas ainda está carregando.'); return; }
+    const q = sortearPergunta(banco, c, s.estado.usadas, aleatorioDaRodada(s.quebra.semente, s.estado.usadas.length));
     if (!q) { avisar('As perguntas dessa categoria acabaram. Escolha outra.'); return; }
     s.mudar({ ...s.estado, categoria: c, pergunta: q, usadas: [...s.estado.usadas, chave(q)] }, false);
   }
@@ -76,7 +78,12 @@
       estado: { pontos: Array(n).fill(0), erros: Array(n).fill(0), vez: 0, usadas: [], categoria: null, pergunta: null, resposta: null },
     }));
   }
-  onMount(() => s.carregar());
+  /** Perguntas lidas do banco SQLite (carrega uma vez, ao abrir o jogo). */
+  let banco: Pergunta[] | null = null;
+  onMount(async () => {
+    perguntasDoQuiz().then((l) => (banco = l)).catch(() => avisar('Não deu para abrir o banco de perguntas.'));
+    await s.carregar();
+  });
   onDestroy(() => s.destruir());
 </script>
 

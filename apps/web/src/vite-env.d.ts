@@ -22,3 +22,9 @@ interface Window {
     fecharDialogo(id: string | HTMLElement, valor?: string): void;
   };
 }
+
+// Versão do sql.js para o navegador (sem os módulos do Node); os tipos são os do pacote principal.
+declare module 'sql.js/dist/sql-wasm.js' {
+  import initSqlJs from 'sql.js';
+  export default initSqlJs;
+}

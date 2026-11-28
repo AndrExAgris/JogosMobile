@@ -34,3 +34,4 @@ docker-data/
 .DS_Store
 Thumbs.db
 tools/dados/.cache/
+data/conhecimento/banco.sqlite

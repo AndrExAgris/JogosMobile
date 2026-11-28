@@ -7,7 +7,7 @@
  * Também limpa respostas quebradas (nós anônimos do Wikidata) e padroniza
  * os nomes dos prêmios Nobel.
  *
- *   node tools/dados/dificuldade.mjs   (reescreve data/conhecimento/perguntas.json)
+ *   node tools/dados/dificuldade.mjs   (reanota tools/dados/gerado/wikidata.json; depois rode montar.mjs)
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -94,7 +94,7 @@ export function anotar(perguntas) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const arq = join(raiz, 'data', 'conhecimento', 'perguntas.json');
+  const arq = join(raiz, 'tools', 'dados', 'gerado', 'wikidata.json');
   const lista = anotar(JSON.parse(readFileSync(arq, 'utf8')));
   writeFileSync(arq, JSON.stringify(lista));
   const porNota = {};
