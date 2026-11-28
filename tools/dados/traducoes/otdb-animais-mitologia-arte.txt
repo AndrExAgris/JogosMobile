@@ -1,0 +1,113 @@
+# Open Trivia Database, categorias Animals, Mythology e Art
+@categoria ciencia
+@tema animais
+otdb:23663567ba|3|Hippocampus é o nome em latim de qual animal marinho?|Cavalo-marinho|Golfinho|Baleia|Polvo
+otdb:6f9001d7ba|1|Qual é o animal terrestre mais rápido?|Guepardo|Leão|Gazela-de-thomson|Antilocapra|Animal terrestre mais rápido
+otdb:600599abcb|5|Qual ave nasce com garras nas asas?|Cigana (hoatzin)|Biguá|Casuar|Secretário
+otdb:7b598563d9|2|Por que cobras e lagartos ficam pondo a língua para fora?|Para captar cheiros|Para provar o ar doce|Para ameaçar outros bichos|Para atrair parceiros
+otdb:d4ecb76368|4|O kakapo, um papagaio grande, noturno e que não voa, vive em qual país?|Nova Zelândia|África do Sul|Austrália|Madagascar
+otdb:08b8b239e8|3|De que país são nativos os vombates?|Austrália|Nova Zelândia|Papua-Nova Guiné|Palau
+otdb:35017b4ed9|3|A caxemira é a lã de qual animal?|Cabra|Ovelha|Camelo|Lhama
+otdb:e8c2ccab12|4|De que cor é a pele do urso-polar, por baixo dos pelos?|Preta|Branca|Rosa|Verde
+otdb:5c2f3ad2c8|5|Qual destes animais NÃO é um lagarto?|Tuatara|Dragão-de-komodo|Monstro-de-gila|Iguana-verde
+otdb:29bfe89dd5|4|Qual é a cobra venenosa mais comprida do mundo?|Naja-real|Sucuri-verde|Taipan-do-interior|Cobra-do-mar-de-barriga-amarela
+otdb:32d28d6d5b|4|Os decápodes são crustáceos de dez patas. Qual destes NÃO é decápode?|Krill|Lagosta|Camarão|Caranguejo
+otdb:942cb09830|5|Que animal é a "galinha-da-montanha" (mountain chicken) do Caribe?|Uma rã|Uma galinha|Um cavalo|Uma mosca
+otdb:fbc563eabc|2|Qual é o nome popular da encefalopatia espongiforme bovina?|Doença da vaca louca|Leptospirose|Febre do leite|Febre aftosa
+otdb:125772307f|3|Qual é o animal mais rápido do mundo?|Falcão-peregrino|Águia-real|Guepardo|Mutuca
+otdb:4f92fdd880|1|Qual é o nome científico do ser humano atual?|Homo sapiens|Homo ergaster|Homo erectus|Homo neanderthalensis
+otdb:4b485ddb4f|3|Qual raça de cachorro tem o nome de uma região da Croácia?|Dálmata|Pequinês|Chihuahua|Lulu-da-pomerânia|Raça de cão de uma região da Croácia
+otdb:fa829de003|3|O fugu, prato japonês perigoso, é feito com qual peixe?|Baiacu|Robalo|Salmão|Cavala
+otdb:9d7733ffac|5|Qual animal foi domesticado num famoso experimento russo iniciado em 1959?|Raposas|Pombos|Ursos|Jacarés
+otdb:6359939b8b|3|Qual destas cobras NÃO é venenosa?|Píton-reticulada|Krait-malaio|Cobra-do-mar|Mamba-negra
+otdb:b036e98836|5|Qual destes é uma colônia de pólipos, e não uma água-viva?|Caravela-portuguesa|Vespa-do-mar|Irukandji|Urtiga-do-mar
+otdb:18fd417019|3|Qual é o animal nacional da Índia?|Tigre|Leão|Cavalo|Camelo
+otdb:2a3779ccb2|3|De que é feito o chifre do rinoceronte?|Queratina|Osso|Marfim|Pele
+otdb:c8b19e08e0|3|Qual raça de cachorro é tradicionalmente ligada aos bombeiros?|Dálmata|Pastor-alemão|Dogue alemão|Mastim
+otdb:b4fce8d2c4|3|Qual destes animais NÃO está extinto?|Dragão-de-komodo|Leão-marinho-japonês|Tigre-da-tasmânia|Gazela-saudita
+otdb:dfd9de0990|3|Como se chama a abelha macho?|Zangão|Soldado|Operária|Rainha|Abelha macho
+otdb:ad7cbd4486|4|Onde vive um animal abissopelágico?|No fundo do oceano|No deserto|No alto das montanhas|Dentro das árvores
+otdb:851fac9b1a|3|Os tritões pertencem a qual classe de animais?|Anfíbios|Peixes|Répteis|Mamíferos
+otdb:a0c6a001d5|1|Qual destes animais NÃO existe de verdade?|Leão de Nemeia|Dragão-marinho|Diabo-da-tasmânia|Lula-gigante
+otdb:0fa16e91bb|3|Que tipo de animal é o bonobo?|Macaco (grande primata)|Felino|Papagaio|Gato-selvagem
+
+@categoria sociedade
+@tema mitologia
+otdb:d293616e34|3|Quem era o pai de Ícaro, que voou perto demais do Sol?|Dédalo|Minos|Perseu|Zeus
+otdb:0ff4c32af0|3|Qual foi o castigo de Sísifo pela sua esperteza?|Empurrar uma pedra morro acima para sempre|Ficar preso a uma rocha, bicado por aves|Ficar num lago sem poder beber a água|Cortar uma árvore que sempre crescia de novo
+otdb:93b2314b7a|2|A marca Nike tem o nome da deusa grega de quê?|Vitória|Coragem|Força|Honra
+otdb:ed32346817|5|Talos, o gigante de bronze da mitologia, protegia qual ilha?|Creta|Sardenha|Sicília|Chipre
+otdb:68e6a50e11|4|Na mitologia africana, Anansi, o contador de histórias espertalhão, tem a forma de qual animal?|Aranha|Cão selvagem|Macaco|Crocodilo
+otdb:093f17583a|4|Qual destes é filho do deus nórdico Loki?|Fenrir|Odin|Thor|Balder
+otdb:f983b11c95|5|Os corvos de Odin se chamam Hugin e Munin. O que querem dizer esses nomes?|Pensamento e memória|Poder e paz|Guerra e saber|Sono e vigília
+otdb:bc74a99c9b|4|Que deusa grega da discórdia deu nome ao planeta anão que fez Plutão deixar de ser planeta?|Éris|Caronte|Ceres|Disnomia
+otdb:c3144be879|2|Na maioria das versões, quem era a esposa de Zeus?|Hera|Afrodite|Atena|Héstia
+otdb:0599257d74|4|No mito egípcio, quem matou Osíris?|Seth|Hórus|Rá|Anhur
+otdb:7c12312e53|4|Qual destes NÃO é uma das três Moiras (Parcas) gregas?|Narciso|Cloto|Átropos|Láquesis
+otdb:a3f2fdaef7|2|Quem liderou os argonautas na busca pelo Velocino de Ouro?|Jasão|Castor|Dédalo|Ulisses
+otdb:34badb34d1|3|Qual divindade grega era ligada à estratégia de guerra (e à sabedoria)?|Atena|Ares|Ártemis|Apolo
+otdb:7eb5fb2cb0|3|Qual deus grego manteve o mesmo nome em Roma?|Apolo|Deméter|Zeus|Atena
+otdb:3e6df27435|4|Qual destes deuses romanos não tem um equivalente na mitologia grega?|Jano|Vulcano|Juno|Marte
+otdb:d7d0ce9b01|1|Qual criatura mitológica é metade homem e metade cavalo?|Centauro|Minotauro|Pégaso|Górgona|Metade homem, metade cavalo
+otdb:55ab03d9d3|5|Na mitologia nórdica, Balder foi morto com uma lança feita de qual planta?|Visco|Acônito|Espinheiro|Cicuta
+otdb:252e0c3b3a|4|O que é Yggdrasil, na mitologia nórdica?|Uma árvore gigante|Uma montanha|Um templo|Um castelo
+otdb:8548f1bfb5|3|Hera era a deusa de quê?|Casamento|Agricultura|Mar|Guerra
+otdb:3a5f7d6381|4|Com qual animal a rainha Pasífae teve o Minotauro?|Touro|Porco|Bode|Cavalo
+otdb:37399a8fda|3|Quem foi ao mundo dos mortos buscar a esposa, Eurídice?|Orfeu|Hércules|Perseu|Dédalo
+otdb:67b35ce835|3|Quem era o deus romano do fogo?|Vulcano|Apolo|Júpiter|Mercúrio
+otdb:4399c5a24b|2|Quem era o deus grego do vinho?|Dioniso|Hefesto|Deméter|Apolo
+otdb:5114847aef|2|Qual era o nome grego do deus Netuno?|Poseidon|Ares|Zeus|Apolo
+otdb:cca6ebfc6f|3|Na mitologia grega, quem matou Aquiles?|Páris|Heitor|Helena|Péricles
+otdb:2d7a5b6161|4|Quais criaturas mitológicas têm rosto de mulher e corpo de ave de rapina?|Harpias|Sereias|Ninfas|Lilith
+otdb:472357fe5f|4|O hipogrifo tem a frente de águia e a traseira de qual animal?|Cavalo|Dragão|Tigre|Leão
+otdb:21f64875a6|3|Quem era o deus grego dos ferreiros?|Hefesto|Dintos|Vulcano|Ares
+otdb:29d9f74728|1|Qual era o ponto fraco de Aquiles?|O calcanhar|O pescoço|As costas|A panturrilha
+otdb:f8f0505d4c|5|Como se chama o homem selvagem que vira amigo de Gilgamesh?|Enkidu|Ishtar|Inanna|Agga
+otdb:6eab5cefc8|1|Quem era o rei dos deuses na mitologia grega?|Zeus|Apolo|Hermes|Poseidon
+otdb:4c323a77a7|2|Qual era o deus romano da guerra?|Marte|Júpiter|Juno|Ares
+otdb:6ce7b45a0d|4|O ankh, a cruz com uma alça no alto, é o hieróglifo egípcio de quê?|Vida|Amor|Ódio|Veneno
+otdb:06ecbe6b5a|5|Qual deus nórdico tem um cavalo de oito patas chamado Sleipnir?|Odin|Thor|Frigga|Balder
+otdb:d983da7e59|5|Quem era o deus grego da morte serena?|Tânatos|Tártaro|Hades|Moros
+otdb:fd53e47671|1|Quantas cabeças tem Cérbero, o cão do mundo dos mortos?|3|2|1|5
+otdb:06f74168f6|4|Na mitologia grega, quem era a filha do rei Minos que ajudou Teseu?|Ariadne|Atena|Andrômeda|Alcmena
+otdb:b4de894df4|4|Perséfone precisa voltar ao mundo dos mortos porque comeu sementes de qual fruta?|Romã|Girassol|Laranja|Figo
+
+@categoria artes
+@tema pintura
+otdb:d615c7e7f3|5|O pintor Piet Mondrian fez parte de qual movimento?|Neoplasticismo|Precisionismo|Cubismo|Impressionismo
+otdb:0c56f5dae6|2|Qual era a nacionalidade do pintor Pablo Picasso?|Espanhola|Francesa|Italiana|Alemã
+otdb:e45105bce4|2|Quem pintou "O Grito"?|Edvard Munch|Vincent van Gogh|Pablo Picasso|Henri Matisse
+otdb:32350ca60a|1|Qual pintor ficou famoso por ter cortado a própria orelha?|Vincent van Gogh|Salvador Dalí|Rembrandt|Michelangelo
+otdb:7f79f34f42|1|Quem pintou a Mona Lisa?|Leonardo da Vinci|Pablo Picasso|Claude Monet|Vincent van Gogh
+otdb:7b3417299c|5|Quantas versões (em tinta e pastel) de "O Grito" Munch fez?|4|1|3|2
+otdb:2c8cf9b5f3|4|Qual pintor fez o quadro de um cachimbo com a frase "isto não é um cachimbo"?|René Magritte|Henri Matisse|Amedeo Modigliani|Edvard Munch
+otdb:f9bdcc4c3b|4|Para onde Paul Gauguin se mudou em 1895, onde pintou seus quadros mais famosos?|Taiti|França|Atuona|Lituânia
+otdb:5e4cf37c6a|4|Qual artista desenhou o logotipo dos pirulitos Chupa Chups?|Salvador Dalí|Pablo Picasso|Andy Warhol|Vincent van Gogh
+otdb:8ce110ecfe|3|Pablo Picasso foi um dos criadores de qual movimento artístico?|Cubismo|Futurismo|Expressionismo|Impressionismo
+otdb:4f68c4df28|3|Qual destes quadros NÃO é de Van Gogh?|A Nona Onda|Terraço do Café à Noite|O Quarto em Arles|A Noite Estrelada
+otdb:3a52843e96|2|Qual é o outro nome da "Gioconda"?|Mona Lisa|Moça com Brinco de Pérola|A Noite Estrelada|Os Girassóis
+otdb:e0170f7097|4|"A Noite Estrelada", de Van Gogh, faz parte de qual movimento?|Pós-impressionismo|Romantismo|Neoclassicismo|Impressionismo
+otdb:41406d79a8|2|Qual era a nacionalidade do pintor surrealista Salvador Dalí?|Espanhola|Italiana|Francesa|Portuguesa
+otdb:078d8ccac4|4|Quem pintou "Nighthawks" (Os Notívagos)?|Edward Hopper|Johannes Vermeer|Vincent van Gogh|Salvador Dalí
+otdb:4a050cb74c|2|Quem pintou "A Persistência da Memória", com relógios derretidos?|Salvador Dalí|Jackson Pollock|Vincent van Gogh|Edgar Degas
+otdb:efd4d3de25|3|Qual era a nacionalidade de Van Gogh?|Holandesa|Francesa|Russa|Polonesa
+otdb:3cfdb195d2|5|O que eram os "ready-mades" de Marcel Duchamp?|Objetos comuns elevados a obra de arte|Quadros sobre cor e luz|Pinturas com um quadrado quase invisível|Caixas de aço iguais presas na parede
+otdb:0894ff3b71|1|Quem pintou o teto da Capela Sistina?|Michelangelo|Leonardo da Vinci|Pablo Picasso|Rafael
+otdb:be02937985|4|O estúdio de qual artista ficou conhecido como "The Factory"?|Andy Warhol|Roy Lichtenstein|David Hockney|Peter Blake
+otdb:617beff821|5|Qual destes quadros NÃO é de Johannes Vermeer?|Baco|Moça com Brinco de Pérola|A Leiteira|A Rendeira
+otdb:570256884e|1|Quem pintou o afresco "A Criação de Adão"?|Michelangelo|Leonardo da Vinci|Caravaggio|Rembrandt
+otdb:5eef65a73b|5|Em "A Última Ceia", de Leonardo da Vinci, de que cores são as roupas de Jesus?|Vermelho e azul|Vermelho e branco|Vermelho e amarelo|Vermelho e preto
+@tema escultura
+otdb:f395e2861b|4|Qual escultor francês projetou a Estátua da Liberdade?|Frédéric Bartholdi|Jean-Léon Gérôme|Auguste Rodin|Henri Matisse
+otdb:fec4a8e2a8|2|Quem esculpiu a estátua de Davi, em Florença?|Michelangelo|Bernini|Auguste Rodin|Donatello
+otdb:52478d09d3|5|Qual escultor grego fez a estátua de Atena Partenos, dentro do Partenon?|Fídias|Escopas|Hesíodo|Praxíteles
+@tema arquitetura
+otdb:8b16cb919f|3|Qual elemento é típico da arquitetura gótica?|Arco ogival (pontudo)|Teto em caixotões|Fachada com frontão|Afrescos internos
+@tema fotografia
+otdb:dea88f2870|4|Qual foi a primeira técnica de fotografia viável e comercial?|Daguerreótipo|Colódio úmido|Sudário de Turim|Filme Kodachrome
+@tema literatura
+otdb:fd829a1504|4|Qual é a obra de ficção mais antiga que se conhece?|Epopeia de Gilgamesh|Papiro de Ani|Código de Hamurábi|Pedra de Roseta
+
+@categoria variedades
+@tema curiosidades
+otdb:36884f53ab|1|Como se chama a arte japonesa de dobrar papel em figuras?|Origami|Sumi-ê|Ukiyo-e|Haicai|Arte japonesa de dobrar papel
