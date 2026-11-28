@@ -137,3 +137,74 @@ otdb:75dde8bc87 pés, repetida
 otdb:df3b63212c jogo
 otdb:1e87a8977d nicho
 otdb:7779a2454a nicho
+otdb:d1577605ce nicho
+otdb:25c4d6db63 duvidosa
+otdb:804bef5f5f nicho
+otdb:62f8b6a4f3 técnica demais
+otdb:b40eefe3f3 nicho
+otdb:fc00b39146 técnica demais
+otdb:8f2e689589 errada (ribossomo faz proteína)
+otdb:7a08b7408e ambígua
+otdb:39397a83f4 ambígua
+otdb:fc1c16b167 nicho
+otdb:93fe929e54 técnica demais
+otdb:254e773bb7 técnica demais
+otdb:5141ba0c1c nicho
+otdb:9a06c25837 técnica demais
+otdb:3add785e68 depende do inglês
+otdb:70f1df14ea nicho
+otdb:b433c90d66 técnica demais
+otdb:9efb56926c nicho
+otdb:2375f79af6 repetida
+otdb:2f30e3afc5 técnica demais
+otdb:723a5c40c9 repetida
+otdb:30eecf9573 confusa em português
+otdb:6240050547 repetida
+otdb:9bd3183d70 repetida
+otdb:65a2dd06fe repetida
+otdb:00efd0b6e8 técnica demais
+otdb:27c3bc7192 repetida
+otdb:656a865673 depende do inglês
+otdb:1f568bd0b0 técnica demais
+otdb:2950045c85 nicho
+otdb:99102548e4 técnica demais
+otdb:b2ee064491 duvidosa
+otdb:28261e362f técnica demais
+otdb:94c582e8ba nicho
+otdb:9ee6465c52 técnica demais
+otdb:60dafa9555 desatualizada
+otdb:11573a63f2 nicho
+otdb:446f58256a depende do inglês
+otdb:fde078d31d técnica demais
+otdb:7796fe01c3 nicho
+otdb:d8117c67fa nicho
+otdb:6c1fb8d4e4 técnica demais
+otdb:645b5adb1e americana
+otdb:0508b9f490 repetida
+otdb:fca028b8f2 nicho
+otdb:356ef3130e repetida
+otdb:56533f799e confusa
+otdb:c2262c53f0 técnica demais
+otdb:5585e908ac depende do inglês
+otdb:20a747172c técnica demais
+otdb:fc81ae43ef repetida
+otdb:8f63494f66 fácil demais
+otdb:833fa387ff repetida
+otdb:d5e6ec5b3c nicho
+otdb:0e34a94b93 repetida
+otdb:3108c23b92 pouco conhecida no Brasil
+otdb:7e18622fbc nicho
+otdb:a435c3e87b nicho
+otdb:cc21c31d85 técnica demais
+otdb:87531afbda repetida
+otdb:dbd34c511f confusa em português
+otdb:04de476681 técnica demais
+otdb:9fdf44eeb8 ambígua
+otdb:582392b874 técnica demais
+otdb:5c46f79132 repetida
+otdb:c61a3af820 nicho
+otdb:cfea67841e nicho
+otdb:70319dcf51 desatualizada
+otdb:fd1e496f89 técnica demais
+otdb:0b67f1172d nicho
+otdb:91eaa5d746 nicho
