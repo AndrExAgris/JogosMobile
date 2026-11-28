@@ -33,29 +33,21 @@
 4|O que significa a sigla 5G, nas redes de celular?|Quinta geração|Cinco gigabytes|Cinco antenas|Quinta galáxia
 
 @tema tecnologia
-2|Quem fundou a Microsoft ao lado de Paul Allen?|Bill Gates|Steve Jobs|Mark Zuckerberg|Larry Page
-2|Quem fundou a Apple ao lado de Steve Wozniak?|Steve Jobs|Bill Gates|Elon Musk|Jeff Bezos
-3|Quem criou o Facebook?|Mark Zuckerberg|Jack Dorsey|Larry Page|Evan Spiegel
-3|Quem fundou a Amazon?|Jeff Bezos|Elon Musk|Bill Gates|Larry Ellison
-3|Quem fundou o Google?|Larry Page e Sergey Brin|Bill Gates e Paul Allen|Steve Jobs e Steve Wozniak|Mark Zuckerberg e Eduardo Saverin
-4|Qual brasileiro foi um dos cofundadores do Facebook?|Eduardo Saverin|Jorge Paulo Lemann|David Vélez|Marcos Galperin
-3|Qual empresa fabrica o iPhone?|Apple|Samsung|Google|Microsoft
-3|Qual empresa desenvolve o sistema Android?|Google|Apple|Microsoft|Samsung
-3|Qual empresa sul-coreana fabrica os celulares Galaxy?|Samsung|LG|Sony|Huawei
-3|Qual empresa criou o Windows?|Microsoft|Apple|IBM|Intel
-3|De qual país é a Sony?|Japão|Coreia do Sul|China|Estados Unidos
-3|De qual país é a Nokia?|Finlândia|Suécia|Japão|Alemanha
-3|Qual empresa é dona do WhatsApp e do Instagram?|Meta|Google|Microsoft|Apple
-3|Qual empresa de Elon Musk fabrica carros elétricos?|Tesla|SpaceX|Neuralink|Rivian
-3|Qual empresa de Elon Musk lança foguetes?|SpaceX|Tesla|Blue Origin|Virgin Galactic
-3|Qual rede social tinha um passarinho azul como símbolo e hoje se chama X?|Twitter|Facebook|Threads|Bluesky
-3|Qual empresa criou o ChatGPT?|OpenAI|Google|Meta|Microsoft
-3|Qual empresa chinesa é dona do TikTok?|ByteDance|Tencent|Alibaba|Huawei
-3|Qual site de vídeos foi comprado pelo Google em 2006?|YouTube|Vimeo|Netflix|Twitch
-3|Qual empresa começou alugando DVDs pelo correio e virou um serviço de streaming?|Netflix|Amazon|Disney|Spotify
-3|Qual serviço de músicas por streaming nasceu na Suécia?|Spotify|Deezer|Apple Music|Tidal
+4|Qual empresa lançou o Simon, de 1994, considerado o primeiro smartphone?|IBM|Apple|Nokia|BlackBerry
+3|Quem inventou o mouse de computador, nos anos 1960?|Douglas Engelbart|Steve Jobs|Bill Gates|Alan Turing|Sobrenome do inventor do mouse
+5|Qual empresa vendeu o primeiro computador com janelas, ícones e mouse, antes da Apple?|Xerox|IBM|Microsoft|HP
+4|Qual empresa fez a primeira ligação de um celular, em 1973?|Motorola|Nokia|Ericsson|Siemens
+4|Segundo a história famosa contada por Grace Hopper, o que deu origem ao termo "bug" para defeito de computador?|Uma mariposa presa no computador|Um engenheiro chamado Bug|Uma sigla em inglês|O barulho das válvulas
+5|Qual foi o primeiro vírus de computador para PC, criado no Paquistão em 1986?|Brain|ILOVEYOU|Melissa|Stuxnet
+5|Oficialmente, o que quer dizer o nome Wi-Fi?|Nada: é só um nome comercial|Wireless Fidelity|Wide Field|Wire Free
+4|Quem mandou o primeiro e-mail, em 1971, e escolheu a arroba para os endereços?|Ray Tomlinson|Tim Berners-Lee|Bill Gates|Vint Cerf
+4|Em que ano a internet comercial chegou ao público no Brasil?|1995|1988|2000|1991
+4|Por que o teclado QWERTY tem essa ordem de letras?|Para as hastes das máquinas de escrever não travarem|Para digitar mais rápido|Por ordem de frequência das letras|Por sorteio
+4|Qual empresa criou o primeiro processador comercial, o 4004, em 1971?|Intel|IBM|AMD|Texas Instruments
+3|O primeiro site da história, de 1991, falava sobre o quê?|O próprio projeto da World Wide Web|Uma loja de livros|Notícias do dia|Um jogo de xadrez
+4|Qual foi o primeiro vídeo publicado no YouTube, em 2005?|"Me at the zoo", num zoológico|Um gato tocando piano|Um clipe de música|Um tutorial de culinária
+3|Qual destes aparelhos foi inventado primeiro?|Telefone|Rádio|Televisão|Computador
 4|Qual empresa americana fabrica processadores e tem o nome que vem de "Integrated Electronics"?|Intel|AMD|Nvidia|Qualcomm
-4|Qual empresa brasileira fabrica aviões e é uma das maiores do mundo no setor?|Embraer|Petrobras|Vale|WEG
 4|Qual linguagem de programação tem o nome de uma cobra?|Python|Java|Ruby|C
 4|A linguagem de programação Lua foi criada em qual país?|Brasil|Japão|Estados Unidos|Portugal
 3|Qual matemático britânico ajudou a decifrar a máquina Enigma na Segunda Guerra?|Alan Turing|Charles Babbage|Isaac Newton|John Nash
@@ -77,7 +69,6 @@
 3|Qual tecla do teclado apaga o caractere à esquerda do cursor?|Backspace|Delete|Tab|Esc
 3|Qual é o atalho mais comum para copiar no computador?|Ctrl + C|Ctrl + V|Ctrl + X|Ctrl + Z
 3|Qual é o atalho mais comum para desfazer no computador?|Ctrl + Z|Ctrl + Y|Ctrl + D|Ctrl + U
-4|Qual empresa criou o jogo e o personagem Pac-Man?|Namco|Nintendo|Atari|Sega
 4|Qual foi o primeiro satélite artificial, lançado pela União Soviética em 1957?|Sputnik|Apollo|Vostok|Hubble
 
 @tema invencoes
