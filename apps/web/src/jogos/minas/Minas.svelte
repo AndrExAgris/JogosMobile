@@ -1,6 +1,6 @@
 <script lang="ts">
   import { avisar } from '../../lib/aviso.svelte.ts';
-  import { onDestroy, onMount } from 'svelte';
+  import { onDestroy, onMount, tick } from 'svelte';
   import { Icone } from '@ja/ui';
   import { sementeNova } from '@ja/contrato';
   import {
@@ -26,7 +26,7 @@
   const COMO_JOGAR = [
     'Toque para marcar bandeira, segure para abrir uma casa.',
     'Os números dizem quantas minas há nas casas vizinhas. Abra todas as casas sem mina para vencer. A primeira casa aberta nunca tem mina, e o tabuleiro sempre se resolve sem chute.',
-    'Tocar ou segurar num número que já tem as bandeiras certas em volta abre as vizinhas de uma vez. Use dois dedos, ou os botões + e −, para aproximar o tabuleiro.',
+    'Tocar ou segurar num número que já tem as bandeiras certas em volta abre as vizinhas de uma vez. Afaste ou junte dois dedos (pinça), ou use os botões, para aproximar ou afastar o tabuleiro; afastando ao máximo, ele cabe inteiro na tela.',
   ];
   const nomes: Record<Variante, string> = { facil: 'Fácil', medio: 'Médio', dificil: 'Difícil', personalizado: 'Personalizado' };
 
@@ -179,10 +179,36 @@
   }
 
   // --- Zoom: pinça com dois dedos ou botões ---
-  const CASA_MIN = 16;
   const CASA_MAX = 64;
   let area = $state<HTMLDivElement>();
   let casa = $state(32);
+  /** Menor casa: a que faz o tabuleiro inteiro caber na área (afastando ao máximo, vê-se tudo). */
+  function casaMinima(): number {
+    if (!area || !estado) return 16;
+    const st = getComputedStyle(area);
+    const larg = area.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight);
+    const alt = area.clientHeight - parseFloat(st.paddingTop) - parseFloat(st.paddingBottom);
+    const cabe = Math.min((larg + 2) / estado.largura - 2, (alt + 2) / estado.altura - 2);
+    return Math.max(5, Math.min(CASA_MAX, Math.floor(cabe)));
+  }
+  /**
+   * Muda o tamanho da casa mantendo parado o ponto (px, py) da tela (o centro da pinça ou da área):
+   * a casa que estava embaixo dos dedos continua embaixo deles.
+   */
+  function zoomEm(nova: number, px?: number, py?: number) {
+    if (!area) return;
+    const antes = casa;
+    nova = Math.round(Math.max(casaMinima(), Math.min(CASA_MAX, nova)));
+    if (nova === antes) return;
+    const r = area.getBoundingClientRect();
+    const ox = (px ?? r.left + r.width / 2) - r.left, oy = (py ?? r.top + r.height / 2) - r.top;
+    const k = (nova + 2) / (antes + 2);
+    const sx = (area.scrollLeft + ox) * k - ox, sy = (area.scrollTop + oy) * k - oy;
+    casa = nova;
+    void tick().then(() => { if (area) { area.scrollLeft = sx; area.scrollTop = sy; } });
+  }
+  const verTudo = () => zoomEm(casaMinima());
+  const vendoTudo = $derived(casa <= casaMinima());
   let pinçando = false;
   let distanciaInicial = 0;
   let casaInicialPinça = 32;
@@ -195,7 +221,7 @@
     return Math.max(minimo, Math.min(44, cabe));
   }
   function mudarZoom(fator: number) {
-    casa = Math.round(Math.max(CASA_MIN, Math.min(CASA_MAX, casa * fator)));
+    zoomEm(casa * fator);
   }
   const distanciaToques = (t: TouchList) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
 
@@ -214,7 +240,8 @@
     const mover = (e: TouchEvent) => {
       if (!pinçando || e.touches.length !== 2 || distanciaInicial <= 0) return;
       e.preventDefault();
-      casa = Math.round(Math.max(CASA_MIN, Math.min(CASA_MAX, (casaInicialPinça * distanciaToques(e.touches)) / distanciaInicial)));
+      const [a, b] = [e.touches[0], e.touches[1]];
+      zoomEm((casaInicialPinça * distanciaToques(e.touches)) / distanciaInicial, (a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
     };
     const fim = (e: TouchEvent) => {
       if (e.touches.length === 0) setTimeout(() => (pinçando = false), 80);
@@ -352,6 +379,7 @@
       <div class="ja-zoom-botoes">
         <button class="botao botao-icone" type="button" aria-label="Afastar" title="Afastar" onclick={() => mudarZoom(1 / 1.2)}><Icone nome="zoom-out" /></button>
         <button class="botao botao-icone" type="button" aria-label="Aproximar" title="Aproximar" onclick={() => mudarZoom(1.2)}><Icone nome="zoom-in" /></button>
+        {#if !vendoTudo}<button class="botao botao-icone" type="button" aria-label="Ver o tabuleiro inteiro" title="Ver o tabuleiro inteiro" onclick={verTudo}><Icone nome="arrows-minimize" /></button>{/if}
       </div>
     </div>
   {/if}

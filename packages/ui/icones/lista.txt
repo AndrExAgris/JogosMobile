@@ -9,6 +9,7 @@ arrow-down
 arrow-forward-up
 arrow-left
 arrow-right
+arrows-minimize
 arrows-move
 arrow-up
 backspace

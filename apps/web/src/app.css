@@ -102,6 +102,7 @@ body { overscroll-behavior: none; }
   box-shadow: var(--sombra-relevo);
   color: var(--texto);
   font: 700 calc(var(--ja-casa) * 0.5) / 1 var(--font-interface);
+  min-width: 0;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
