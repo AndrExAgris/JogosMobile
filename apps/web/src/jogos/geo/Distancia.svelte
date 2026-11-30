@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onDestroy, onMount } from 'svelte';
   import { sementeNova } from '@ja/contrato';
-  import { distanciaBordas, pais, sortearPais, type Pais } from '@ja/geo/paises';
+  import { cardeal, distanciaBordas, pais, rumo, seta, sortearPais, type Pais } from '@ja/geo/paises';
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import CampoPais from './CampoPais.svelte';
@@ -11,7 +11,7 @@
   const s = new Sessao<{ segredo: string }, Estado>('pais-distancia', { pontuacao: (e) => -e.palpites.length });
   const COMO = [
     'Descubra o país secreto. A cada palpite, o mapa pinta o país que você tentou: quanto mais forte a cor, mais perto ele está do segredo.',
-    'A lista mostra a distância entre as fronteiras mais próximas (0 km quer dizer que fazem fronteira).',
+    'A lista mostra a distância entre as fronteiras mais próximas (0 km quer dizer que fazem fronteira) e a direção em que fica o país secreto, pela seta e pelo ponto cardeal (do meio de um país ao meio do outro).',
   ];
   const nivel = (km: number) => (km === 0 ? 3 : km < 1000 ? 3 : km < 2500 ? 2 : km < 5000 ? 1 : 0);
   const ordenados = $derived([...(s.estado?.palpites ?? [])].sort((a, b) => a.km - b.km));
@@ -38,7 +38,7 @@
     {/if}
     <div class="ja-palpites">
       {#each ordenados as p (p.id)}
-        <div class="ja-palpite" data-certo={p.id === s.quebra.segredo || undefined}><span class="ja-palpite-nome">{pais(p.id).nome}</span><span class="ja-palpite-valor">{p.id === s.quebra.segredo ? 'é este!' : `${p.km.toLocaleString('pt-BR')} km`}</span></div>
+        <div class="ja-palpite" data-certo={p.id === s.quebra.segredo || undefined}><span class="ja-palpite-nome">{pais(p.id).nome}</span><span class="ja-palpite-valor">{p.id === s.quebra.segredo ? 'é este!' : `${p.km.toLocaleString('pt-BR')} km`}</span>{#if p.id !== s.quebra.segredo}{@const r = rumo(pais(p.id).latlon, pais(s.quebra.segredo).latlon)}<span class="ja-rumo"><span class="ja-seta" aria-hidden="true">{seta(r)}</span>{cardeal(r)}</span>{/if}</div>
       {/each}
     </div>
   {/if}

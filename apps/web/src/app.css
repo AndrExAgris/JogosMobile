@@ -5,6 +5,8 @@
 html, body { margin: 0; background: var(--fundo); }
 /* Área da barra de navegação do sistema (botões ou gestos). O Capacitor 8 também injeta --safe-area-inset-* quando o WebView não informa env(). */
 :root { --ja-seguro-baixo: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)); }
+/* Com o teclado do sistema aberto, a barra de baixo fica coberta por ele: sem margem extra. */
+:root[data-teclado] { --ja-seguro-baixo: 0px; }
 body { overscroll-behavior: none; }
 
 /* Desktop: barra superior fixa e só o conteúdo rola, como na TelaApp. */
@@ -595,6 +597,8 @@ body { overscroll-behavior: none; }
 .ja-campo-falso[data-vazio] .ja-cursor { order: -1; }
 .ja-cursor { width: 2px; height: 22px; margin-left: 1px; background: var(--primaria-texto); animation: ja-piscar 1s steps(1) infinite; }
 @keyframes ja-piscar { 50% { opacity: 0; } }
+.ja-campo-entrada { position: relative; flex: 1; min-width: 0; }
+.ja-campo-entrada .entrada { width: 100%; min-height: 48px; padding-right: 44px; font-size: 17px; box-sizing: border-box; }
 .ja-campo-limpar { position: absolute; right: 2px; top: 50%; transform: translateY(-50%); }
 .ja-sugestoes-chips { display: flex; flex-wrap: wrap; gap: var(--e-2); }
 .ja-sugestao { flex: 1 1 auto; min-height: 44px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; padding-block: 4px; text-align: left; }
@@ -603,7 +607,7 @@ body { overscroll-behavior: none; }
 .ja-mapa-zoom { touch-action: none; cursor: grab; }
 .ja-mapa-botoes { position: absolute; right: var(--e-2); bottom: var(--e-2); display: flex; flex-direction: column; gap: var(--e-1); }
 .ja-mapa-botoes .botao { background: var(--superficie-elevada); width: 36px; height: 36px; }
-.ja-mapa { display: block; width: 100%; height: auto; max-height: 46dvh; background: color-mix(in oklab, var(--info) 10%, var(--superficie)); border-radius: var(--raio-painel); border: var(--borda-fina) solid var(--borda); }
+.ja-mapa { display: block; width: 100%; height: min(calc((100vw - 2 * var(--grade-margem-compacta)) * 0.92), 54dvh, 640px); background: color-mix(in oklab, var(--info) 10%, var(--superficie)); border-radius: var(--raio-painel); border: var(--borda-fina) solid var(--borda); }
 .ja-mapa-pais { fill: var(--superficie-elevada); stroke: var(--borda-controle); stroke-width: 0.15; vector-effect: non-scaling-stroke; }
 .ja-mapa-pais.perto-0 { fill: color-mix(in oklab, var(--primaria) 18%, var(--superficie-elevada)); }
 .ja-mapa-pais.perto-1 { fill: color-mix(in oklab, var(--primaria) 38%, var(--superficie-elevada)); }
@@ -632,12 +636,16 @@ body { overscroll-behavior: none; }
 .ja-opcoes-quiz .botao { min-height: 56px; white-space: normal; text-align: center; justify-content: center; line-height: 1.2; }
 .ja-opcoes-quiz .botao[data-certa] { background: var(--sucesso-fundo); box-shadow: inset 0 0 0 2px var(--sucesso); }
 .ja-opcoes-quiz .botao[data-errada] { background: var(--erro-fundo); box-shadow: inset 0 0 0 2px var(--erro); }
-.ja-pistas { overflow-x: auto; padding-inline: var(--grade-margem-compacta); }
-.ja-pistas table { border-collapse: separate; border-spacing: 3px; font: 500 12px/16px var(--font-interface); min-width: 100%; }
-.ja-pistas th { color: var(--texto-2); font-weight: 500; text-align: left; padding: 2px 4px; }
-.ja-pistas td { background: var(--superficie); border-radius: var(--raio-indicador); padding: 6px; text-align: center; white-space: nowrap; }
-.ja-pistas td[data-certo] { background: var(--primaria-fundo); color: var(--primaria-texto); font-weight: 700; }
-.ja-pistas td.ja-pistas-nome { text-align: left; font-weight: 600; }
+.ja-pistas { list-style: none; margin: 0; padding: 0 var(--grade-margem-compacta); display: flex; flex-direction: column; gap: var(--e-2); max-width: 560px; width: 100%; margin-inline: auto; box-sizing: border-box; }
+.ja-pista-cartao { display: flex; flex-direction: column; gap: 6px; padding: var(--e-2); border: var(--borda-fina) solid var(--borda); border-radius: var(--raio-controle); background: var(--superficie); }
+.ja-pista-cartao[data-certo] { border-color: var(--primaria-texto); background: var(--primaria-fundo); }
+.ja-pista-topo { display: flex; align-items: baseline; justify-content: space-between; gap: var(--e-2); }
+.ja-pista-nome { font: 600 15px/20px var(--font-interface); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ja-pista-dist { flex: none; font: 500 13px/18px var(--font-interface); color: var(--texto-2); font-variant-numeric: tabular-nums; }
+.ja-pista-itens { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.ja-pista { display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 0; padding: 4px 2px; border-radius: var(--raio-indicador); background: var(--superficie-elevada); font: 600 12px/15px var(--font-interface); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ja-pista small { font: 400 10px/12px var(--font-interface); color: var(--texto-2); }
+.ja-pista[data-certo] { background: var(--primaria-fundo); color: var(--primaria-texto); box-shadow: inset 0 0 0 1px var(--primaria-texto); }
 
 /* Palavras */
 .ja-termo-quadros { display: grid; gap: var(--e-3); padding-inline: var(--grade-margem-compacta); justify-content: center; }

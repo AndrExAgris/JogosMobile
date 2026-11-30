@@ -42,3 +42,38 @@ export async function salvarArquivo(nome: string, conteudo: string, tipo = 'appl
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+
+/**
+ * Teclado do sistema. A altura útil da tela (`--altura-tela`, usada pela casca do app) acompanha a
+ * área visível: quando o teclado abre, a tela encolhe e o que está preso ao pé (dica e Verificar das
+ * cruzadas, campo de palpite) sobe junto, logo acima do teclado. No navegador vem do visualViewport;
+ * no APK, a janela já encolhe (plugin Keyboard com resizeOnFullScreen) e o visualViewport acompanha.
+ */
+export function ligarTeclado(): void {
+  const vv = window.visualViewport;
+  const raiz = document.documentElement;
+  let quadro = 0;
+  const medir = () => {
+    cancelAnimationFrame(quadro);
+    quadro = requestAnimationFrame(() => {
+      const altura = vv ? vv.height : window.innerHeight;
+      raiz.style.setProperty('--altura-tela', `${Math.round(altura)}px`);
+      // Teclado aberto: a área de baixo do sistema fica coberta por ele, sem margem extra.
+      const aberto = window.screen.height - altura > 180 && document.activeElement instanceof HTMLInputElement;
+      raiz.toggleAttribute('data-teclado', aberto);
+      // Alguns navegadores rolam a página inteira para mostrar o campo; aqui a casca já cuida disso.
+      if (window.scrollY) window.scrollTo(0, 0);
+    });
+  };
+  vv?.addEventListener('resize', medir);
+  window.addEventListener('resize', medir);
+  document.addEventListener('focusin', medir);
+  document.addEventListener('focusout', () => setTimeout(medir, 50));
+  medir();
+  if (nativo) {
+    void import('@capacitor/keyboard').then(({ Keyboard }) => {
+      void Keyboard.addListener('keyboardDidShow', medir);
+      void Keyboard.addListener('keyboardDidHide', medir);
+    });
+  }
+}

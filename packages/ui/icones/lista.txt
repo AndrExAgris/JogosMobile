@@ -118,6 +118,7 @@ rotate-clockwise
 route
 route-2
 school
+send
 settings
 ship
 shovel

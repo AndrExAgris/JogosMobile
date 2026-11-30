@@ -133,9 +133,9 @@
         {#each [30, 60, 90, 120] as t (t)}<button type="button" aria-pressed={segundos === t} onclick={() => (segundos = t)}>{rotuloTempo(t)}</button>{/each}
       </div>
     {/if}
-    <div class="segmentado ja-segmentado-largo" role="tablist" aria-label="Cartas">
-      <button type="button" role="tab" aria-selected={aba === 'aleatorio'} aria-pressed={aba === 'aleatorio'} onclick={() => (aba = 'aleatorio')}>Aleatório</button>
-      <button type="button" role="tab" aria-selected={aba === 'categoria'} aria-pressed={aba === 'categoria'} onclick={() => (aba = 'categoria')}>Escolher categoria</button>
+    <div class="segmentado ja-segmentado-largo" role="group" aria-label="Cartas">
+      <button type="button" aria-pressed={aba === 'aleatorio'} onclick={() => (aba = 'aleatorio')}>Aleatório</button>
+      <button type="button" aria-pressed={aba === 'categoria'} onclick={() => (aba = 'categoria')}>Escolher categoria</button>
     </div>
   {/snippet}
   {#snippet depoisDaEscolha()}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import { Icone } from '@ja/ui';
   import { PAISES, caminhoSvg } from '@ja/geo/paises';
 
@@ -14,36 +15,52 @@
   let { destaques = {}, visao = [-170, -84, 345, 145], pontos = [], zoom = true }: Props = $props();
   const caminhos = PAISES.filter((p) => p.temForma).map((p) => ({ id: p.id, d: caminhoSvg(p.id) }));
 
-  // Volta ao mapa inteiro sempre que a visão pedida muda; pode ser reescrita pelo zoom.
-  let vista = $derived<[number, number, number, number]>([...visao]);
-  const ampliado = $derived(vista[2] < visao[2] * 0.98);
-
+  /*
+   * A área do mapa é quase quadrada (maior que o mapa-múndi, que é largo): o mundo inteiro cabe na
+   * largura e, aproximando, o mapa passa a ocupar a área toda. A visão é guardada pelo centro e pela
+   * largura em graus; a altura sai da proporção da área na tela.
+   */
   let svg = $state<SVGSVGElement>();
-  const toques = new Map<number, { x: number; y: number }>();
-  let distanciaInicial = 0;
-
-  /** Unidades do mapa por pixel (preserveAspectRatio="meet"). */
-  function escala(): number {
-    const r = svg!.getBoundingClientRect();
-    return Math.max(vista[2] / r.width, vista[3] / r.height);
-  }
-  function limitar(v: [number, number, number, number]): [number, number, number, number] {
+  let proporcao = $state(0.9);
+  let cx = $state(0), cy = $state(0), w = $state(360);
+  function inteiro() {
     const [bx, by, bw, bh] = visao;
-    const w = Math.min(bw, Math.max(bw / 12, v[2]));
-    const h = (w * bh) / bw;
-    const x = Math.min(bx + bw - w, Math.max(bx, v[0]));
-    const y = Math.min(by + bh - h, Math.max(by, v[1]));
-    return [x, y, w, h];
+    // O mundo (ou a região pedida) inteiro à vista: cabe na largura ou na altura, o que vier primeiro.
+    w = Math.max(bw, bh / proporcao);
+    cx = bx + bw / 2;
+    cy = by + bh / 2;
   }
-  /** Aproxima por `f` mantendo fixo o ponto (px, py) da tela. */
+  $effect(() => { void visao; untrack(inteiro); });
+  const minimo = $derived(Math.max(visao[2], visao[3] / proporcao));
+  const ampliado = $derived(w < minimo * 0.98);
+  const vista = $derived.by((): [number, number, number, number] => {
+    const h = w * proporcao;
+    return [cx - w / 2, cy - h / 2, w, h];
+  });
+
+  function limitar() {
+    const [bx, by, bw, bh] = visao;
+    w = Math.min(minimo, Math.max(minimo / 14, w));
+    const h = w * proporcao;
+    cx = w >= bw ? bx + bw / 2 : Math.min(bx + bw - w / 2, Math.max(bx + w / 2, cx));
+    cy = h >= bh ? by + bh / 2 : Math.min(by + bh - h / 2, Math.max(by + h / 2, cy));
+  }
+  /** Aproxima por `f` mantendo fixo o ponto (px, py) da tela (o centro, sem ponto). */
   function aproximar(f: number, px?: number, py?: number) {
     const r = svg!.getBoundingClientRect();
-    const k = escala();
-    const cx = px === undefined ? vista[0] + vista[2] / 2 : vista[0] + (px - r.left - (r.width - vista[2] / k) / 2) * k;
-    const cy = py === undefined ? vista[1] + vista[3] / 2 : vista[1] + (py - r.top - (r.height - vista[3] / k) / 2) * k;
-    const w = vista[2] / f, h = vista[3] / f;
-    vista = limitar([cx - (cx - vista[0]) / f, cy - (cy - vista[1]) / f, w, h]);
+    const fx = px === undefined ? 0.5 : (px - r.left) / r.width;
+    const fy = py === undefined ? 0.5 : (py - r.top) / r.height;
+    const [vx, vy, vw, vh] = vista;
+    const mx = vx + fx * vw, my = vy + fy * vh;
+    w = Math.min(minimo, Math.max(minimo / 14, w / f));
+    const nh = w * proporcao;
+    cx = mx - fx * w + w / 2;
+    cy = my - fy * nh + nh / 2;
+    limitar();
   }
+
+  const toques = new Map<number, { x: number; y: number }>();
+  let distanciaInicial = 0;
   function aoPressionar(e: PointerEvent) {
     if (!zoom) return;
     toques.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -58,10 +75,12 @@
     if (!antes) return;
     const agora = { x: e.clientX, y: e.clientY };
     if (toques.size === 1) {
-      if (!ampliado) return;
-      const k = escala();
-      vista = limitar([vista[0] - (agora.x - antes.x) * k, vista[1] - (agora.y - antes.y) * k, vista[2], vista[3]]);
       toques.set(e.pointerId, agora);
+      if (!ampliado) return;
+      const k = w / svg!.getBoundingClientRect().width;
+      cx -= (agora.x - antes.x) * k;
+      cy -= (agora.y - antes.y) * k;
+      limitar();
     } else if (toques.size === 2) {
       toques.set(e.pointerId, agora);
       const [a, b] = [...toques.values()];
@@ -79,6 +98,18 @@
     e.preventDefault();
     aproximar(e.deltaY < 0 ? 1.25 : 1 / 1.25, e.clientX, e.clientY);
   }
+  $effect(() => {
+    if (!svg) return;
+    const ro = new ResizeObserver(() => {
+      const r = svg!.getBoundingClientRect();
+      if (!r.width) return;
+      const antes = ampliado;
+      proporcao = r.height / r.width;
+      if (antes) limitar(); else inteiro();
+    });
+    ro.observe(svg);
+    return () => ro.disconnect();
+  });
 </script>
 
 <div class="ja-mapa-area">
@@ -87,7 +118,7 @@
     class="ja-mapa"
     class:ja-mapa-zoom={zoom}
     viewBox={vista.join(' ')}
-    preserveAspectRatio="xMidYMid meet"
+    preserveAspectRatio="xMidYMid slice"
     role="img"
     aria-label="Mapa-múndi"
     onpointerdown={aoPressionar}
@@ -103,7 +134,7 @@
     <div class="ja-mapa-botoes">
       <button class="botao botao-icone" type="button" aria-label="Aproximar" title="Aproximar" onclick={() => aproximar(1.5)}><Icone nome="zoom-in" /></button>
       <button class="botao botao-icone" type="button" aria-label="Afastar" title="Afastar" onclick={() => aproximar(1 / 1.5)}><Icone nome="zoom-out" /></button>
-      {#if ampliado}<button class="botao botao-icone" type="button" aria-label="Mapa inteiro" title="Mapa inteiro" onclick={() => (vista = [...visao])}><Icone nome="zoom-reset" /></button>{/if}
+      {#if ampliado}<button class="botao botao-icone" type="button" aria-label="Mapa inteiro" title="Mapa inteiro" onclick={inteiro}><Icone nome="zoom-reset" /></button>{/if}
     </div>
   {/if}
 </div>

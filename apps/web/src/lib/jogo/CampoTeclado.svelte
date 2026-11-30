@@ -1,9 +1,12 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import { Icone } from '@ja/ui';
-  import TecladoLetras from './TecladoLetras.svelte';
 
-  /** Campo de busca com o teclado do app e sugestões em botões (o teclado do sistema nunca abre). */
+  /**
+   * Campo de busca com o teclado do sistema e sugestões em botões, preso ao pé da tela. Quando o
+   * teclado abre, a tela encolhe (ver `ligarTeclado`) e o campo fica logo acima dele. Tocar numa
+   * sugestão não tira o foco do campo, então o teclado não fecha entre um palpite e outro.
+   */
   interface Sugestao { id: string | number; titulo: string; sub?: string }
   interface Props {
     texto: string;
@@ -19,25 +22,25 @@
     extra?: Snippet;
   }
   let { texto = $bindable(''), dica, rotulo, erro = $bindable(''), sugestoes, aoEscolher, aoEnviar, desabilitado = false, extra }: Props = $props();
+  let campo = $state<HTMLInputElement>();
 
-  function tecla(t: string) {
-    if (desabilitado) return;
+  function enviar(ev: SubmitEvent) {
+    ev.preventDefault();
+    if (desabilitado || !texto.trim()) return;
     erro = '';
-    if (t === 'apagar') texto = texto.slice(0, -1);
-    else if (t === 'enviar') {
-      if (aoEnviar) aoEnviar();
-      else if (sugestoes.length === 1) aoEscolher(sugestoes[0].id);
-      else if (sugestoes.length) erro = 'Escolha uma das sugestões.';
-    } else if (t === ' ') { if (texto && !texto.endsWith(' ')) texto += ' '; }
-    else texto += t;
+    if (aoEnviar) aoEnviar();
+    else if (sugestoes.length === 1) aoEscolher(sugestoes[0].id);
+    else if (sugestoes.length) erro = 'Escolha uma das sugestões.';
   }
+  /** Mantém o foco no campo (e o teclado aberto) ao tocar num botão. */
+  const manterFoco = (ev: PointerEvent) => { if (document.activeElement === campo) ev.preventDefault(); };
 </script>
 
-<div class="ja-campo-pais">
+<form class="ja-campo-pais" onsubmit={enviar}>
   {#if sugestoes.length && texto.trim()}
     <div class="ja-sugestoes-chips" role="listbox" aria-label="Sugestões">
       {#each sugestoes as p (p.id)}
-        <button class="botao ja-sugestao" type="button" role="option" aria-selected="false" onclick={() => aoEscolher(p.id)}>
+        <button class="botao ja-sugestao" type="button" role="option" aria-selected="false" onpointerdown={manterFoco} onclick={() => aoEscolher(p.id)}>
           <span>{p.titulo}</span>{#if p.sub}<small>{p.sub}</small>{/if}
         </button>
       {/each}
@@ -47,13 +50,14 @@
   {/if}
   <div class="campo" data-estado={erro ? 'erro' : undefined}>
     <div class="ja-campo-linha">
-      <div class="ja-campo-falso" role="textbox" aria-label={rotulo} aria-readonly="true" data-vazio={!texto || undefined}>
-        {#if texto}<span class="ja-campo-falso-texto">{texto}</span>{:else}<span class="ja-campo-falso-dica">{dica}</span>{/if}<span class="ja-cursor" aria-hidden="true"></span>
-        {#if texto}<button class="botao botao-terciario botao-icone ja-campo-limpar" type="button" aria-label="Limpar" onclick={() => { texto = ''; erro = ''; }}><Icone nome="x" /></button>{/if}
+      <div class="ja-campo-entrada">
+        <input bind:this={campo} class="entrada" type="text" bind:value={texto} placeholder={dica} aria-label={rotulo} disabled={desabilitado}
+          autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="send" oninput={() => (erro = '')} />
+        {#if texto}<button class="botao botao-terciario botao-icone ja-campo-limpar" type="button" aria-label="Limpar" onpointerdown={manterFoco} onclick={() => { texto = ''; erro = ''; campo?.focus(); }}><Icone nome="x" /></button>{/if}
       </div>
+      <button class="botao botao-primario botao-icone" type="submit" aria-label="Enviar" disabled={desabilitado || !texto.trim()} onpointerdown={manterFoco}><Icone nome="send" /></button>
       {@render extra?.()}
     </div>
     {#if erro}<span class="mensagem mensagem-erro"><Icone nome="alert-triangle" pequeno />{erro}</span>{/if}
   </div>
-  <TecladoLetras aoTecla={tecla} comEspaco enviarDesabilitado={desabilitado || !texto.trim()} />
-</div>
+</form>
