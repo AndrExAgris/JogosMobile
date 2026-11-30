@@ -12,16 +12,20 @@
   const s = new Sessao<{ categoria: string; segundos: number; modo?: Modo }, Estado>('quem', { semRelogio: true, pontuacao: (e) => e.resultados.filter((r) => r.certo).length });
   const OPCOES = [
     ...CATEGORIAS_QUEM.map((c) => ({ id: c.id, titulo: c.nome, descricao: `${c.itens.length} cartas` })),
-    { id: 'todas', titulo: 'Tudo misturado', descricao: 'Cartas de todas as categorias' },
+    { id: 'todas', titulo: 'Aleatório', descricao: 'Cartas de todas as categorias' },
   ];
   const COMO = [
     'Há dois jeitos de jogar. Rápido: cartas com tempo; os outros dão dicas e você acerta ou passa o máximo que puder. Perguntas: sem tempo; você faz perguntas de sim ou não até descobrir quem (ou o que) é, e o celular passa para o próximo.',
-    'No Rápido, escolha a categoria e ponha o celular deitado na testa, com a tela para fora, depois da contagem 3, 2, 1. Os outros dão dicas (ou fazem mímica) e você tenta adivinhar o que aparece.',
+    'No Rápido, comece no Aleatório (cartas de todas as categorias) ou escolha uma categoria, e ponha o celular deitado na testa, com a tela para fora, depois da contagem 3, 2, 1. Os outros dão dicas (ou fazem mímica) e você tenta adivinhar o que aparece.',
     'Acertou: incline a tela para baixo, ou toque na metade direita. Quer pular: incline para cima, ou toque na metade esquerda.',
     'O nome aparece deitado e na posição certa, com a rotação automática da tela ligada ou desligada. No fim do tempo, aparece a lista do que você acertou.',
     'No Perguntas, o app só sorteia: depois de descobrir (toque à direita) ou desistir (toque à esquerda), passe o celular e sorteie a próxima carta. Inclinar a tela não conta, para não errar sem querer.',
   ];
   let modo = $state<Modo>('rapido');
+  /** Aba da escolha: sorteia de todas as categorias (padrão) ou mostra a lista para escolher uma. */
+  let aba = $state<'aleatorio' | 'categoria'>('aleatorio');
+  const CATEGORIAS = OPCOES.filter((o) => o.id !== 'todas');
+  const rotuloTempo = (t: number) => (t < 60 ? `${t} s` : t % 60 ? `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}` : `${t / 60} min`);
   const perguntas = $derived(s.quebra?.modo === 'perguntas');
   let segundos = $state(60);
   /** 'pronto' (antes de pôr na testa), 'contagem', 'jogando', 'fim'. */
@@ -113,7 +117,7 @@
 
 <svelte:window ondevicemotion={aoMover} onresize={medir} />
 
-<Casca sessao={s} titulo="Quem Sou Eu" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} tituloEscolha="Escolha a categoria" semRelogio semDesfazer
+<Casca sessao={s} titulo="Quem Sou Eu" comoJogar={COMO} aoEscolher={comecar} opcoes={aba === 'categoria' ? CATEGORIAS : []} tituloEscolha="Nova rodada" semRelogio semDesfazer
   tituloFim={perguntas ? `${acertos} ${acertos === 1 ? 'descoberta' : 'descobertas'}` : `${acertos} ${acertos === 1 ? 'acerto' : 'acertos'}`} textoFim={s.recorde ? 'Novo recorde nesta categoria!' : ''}>
   {#snippet antesDaEscolha()}
     <div class="ja-quem-modos" role="radiogroup" aria-label="Jeito de jogar">
@@ -126,8 +130,18 @@
     </div>
     {#if modo === 'rapido'}
       <div class="segmentado ja-segmentado-largo" role="group" aria-label="Tempo da rodada">
-        {#each [30, 60, 90, 120] as t (t)}<button type="button" aria-pressed={segundos === t} onclick={() => (segundos = t)}>{t < 60 ? `${t} s` : `${t / 60}${t % 60 ? ',5' : ''} min`}</button>{/each}
+        {#each [30, 60, 90, 120] as t (t)}<button type="button" aria-pressed={segundos === t} onclick={() => (segundos = t)}>{rotuloTempo(t)}</button>{/each}
       </div>
+    {/if}
+    <div class="segmentado ja-segmentado-largo" role="tablist" aria-label="Cartas">
+      <button type="button" role="tab" aria-selected={aba === 'aleatorio'} aria-pressed={aba === 'aleatorio'} onclick={() => (aba = 'aleatorio')}>Aleatório</button>
+      <button type="button" role="tab" aria-selected={aba === 'categoria'} aria-pressed={aba === 'categoria'} onclick={() => (aba = 'categoria')}>Escolher categoria</button>
+    </div>
+  {/snippet}
+  {#snippet depoisDaEscolha()}
+    {#if aba === 'aleatorio'}
+      <p class="ja-dica ja-sem-margem">Cartas sorteadas de todas as categorias.</p>
+      <button class="botao botao-primario ja-botao-largo" type="button" onclick={() => comecar('todas')}><Icone nome="player-play" /><span>Começar</span></button>
     {/if}
   {/snippet}
   {#snippet faixa()}{#if s.estado}<span class="ja-placar-item"><span class="ja-numero">{acertos}</span> acertos</span>{/if}{/snippet}

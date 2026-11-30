@@ -388,7 +388,7 @@
         </label>
       {/each}
     </div>
-    <button class="botao botao-principal ja-botao-largo" type="button" disabled={!marcadas.length} onclick={() => escolher('combinado')}>
+    <button class="botao botao-primario ja-botao-largo" type="button" disabled={!marcadas.length} onclick={() => escolher('combinado')}>
       <Icone nome="player-play" /><span>{marcadas.length ? `Começar com ${marcadas.length} ${marcadas.length === 1 ? 'regra' : 'regras'}` : 'Marque uma ou mais regras'}</span>
     </button>
   {/snippet}

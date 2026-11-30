@@ -17,6 +17,7 @@
 <div class="ja-escolha">
   <h2 class="ui-subtitulo ja-sem-margem">{titulo}</h2>
   {@render antes?.()}
+  {#if opcoes.length}
   <div class="lista-config">
     {#each opcoes as o (o.id)}
       <button class="linha-config" type="button" onclick={() => aoEscolher(o.id)}>
@@ -28,5 +29,6 @@
       </button>
     {/each}
   </div>
+  {/if}
   {@render depois?.()}
 </div>
