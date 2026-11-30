@@ -22,3 +22,23 @@ describe('conta certa', () => {
     }
   });
 });
+
+import { mover2048, novo2048, podeJogar, type Estado2048 } from './dois-mil/index.ts';
+describe('2048', () => {
+  const com = (vals: number[]): Estado2048 => ({ n: 4, pecas: vals.map((v, i) => ({ id: i + 1, v, i })).filter((p) => p.v), pontos: 0, jogadas: 0, proximoId: 100, semente: 's', maior: 0 });
+  it('começa com duas peças', () => {
+    expect(novo2048(4, 'x').pecas.length).toBe(2);
+  });
+  it('junta pares uma vez só por jogada', () => {
+    const e = mover2048(com([2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), 'esquerda')!;
+    const linha = e.pecas.filter((p) => p.i < 4 && !p.nova).sort((a, b) => a.i - b.i).map((p) => p.v);
+    expect(linha).toEqual([4, 4]);
+    expect(e.pontos).toBe(8);
+  });
+  it('não conta jogada que não mexe nada', () => {
+    expect(mover2048(com([2, 4, 2, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), 'esquerda')).toBeNull();
+  });
+  it('percebe o fim', () => {
+    expect(podeJogar(com([2, 4, 2, 4, 4, 2, 4, 2, 2, 4, 2, 4, 4, 2, 4, 2]))).toBe(false);
+  });
+});

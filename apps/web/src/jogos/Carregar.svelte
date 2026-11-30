@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Component } from 'svelte';
+  import { untrack, type Component } from 'svelte';
   import { acharJogo } from './registro.ts';
   import NaoEncontrada from '../telas/NaoEncontrada.svelte';
   import { inicio } from '../lib/inicio.svelte.ts';
@@ -14,7 +14,7 @@
     Comp = null;
     falhou = false;
     if (!atual?.carregar) return;
-    inicio.abriu(atual.id);
+    untrack(() => inicio.abriu(atual.id));
     atual.carregar().then((m) => (Comp = m.default)).catch(() => (falhou = true));
   });
 </script>

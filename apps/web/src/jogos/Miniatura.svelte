@@ -14,7 +14,7 @@
   const g5 = [0, 1, 2, 3, 4];
   const CONHECIDOS = new Set([
     'minas', 'sudoku', 'nonograma', 'charada', 'akari', 'tendas', 'pontes', 'rainhas', 'sumplete', 'ligue', 'luzes',
-    'conta', 'sequencia', 'resta-um', 'separe', 'rush', 'setas', 'desembaraco', 'termo', 'roda', 'cruzadas',
+    'conta', '2048', 'blocos', 'sequencia', 'resta-um', 'separe', 'rush', 'setas', 'desembaraco', 'termo', 'roda', 'cruzadas',
     'perguntas', 'milhao', 'filme', 'pais-distancia', 'capital-distancia', 'pais-contorno', 'bandeira-revelada', 'descobre-bandeiras',
     'viagem-fronteiras', 'pais-pistas', 'paciencia', 'spider', 'freecell', 'quatro', 'damas',
     'xadrez', 'reversi', 'trilha', 'naval', 'general', 'mentiroso', 'vinte-e-um', 'quem', 'go', 'ludo', 'ur',
@@ -89,6 +89,14 @@
   {:else if id === 'conta'}
     <rect x="16" y="4" width="32" height="16" rx="4" class="m-sec" /><text x="32" y="12.5" class="m-num m-sobre-t">437</text>
     {#each [[4, 28, '25'], [24, 28, '50'], [44, 28, '7'], [4, 46, '3'], [24, 46, '10'], [44, 46, '1']] as [x, y, t], k (k)}<rect x={Number(x)} y={Number(y)} width="16" height="14" rx="3" class="m-ficha" /><text x={Number(x) + 8} y={Number(y) + 7.5} class="m-num-p">{t}</text>{/each}
+  {:else if id === '2048'}
+    <rect x="4" y="4" width="56" height="56" rx="6" class="m-casa" />
+    {#each [[7, 7, '2', 1], [33, 7, '4', 2], [7, 33, '16', 4], [33, 33, '2048', 9]] as [x, y, t, k], j (j)}
+      <rect x={Number(x)} y={Number(y)} width="24" height="24" rx="4" class="m-pri" style="opacity:{0.25 + Number(k) * 0.08}" />
+      <text x={Number(x) + 12} y={Number(y) + 12.5} class={Number(t) > 1000 ? 'm-num-p' : 'm-num'}>{t}</text>
+    {/each}
+  {:else if id === 'blocos'}
+    {#each { length: 5 } as _, y (y)}{#each { length: 5 } as _, x (x)}<rect x={4 + x * 11.4} y={4 + y * 11.4} width="10.4" height="10.4" rx="2" class={[[0, 0], [1, 0], [0, 1], [3, 2], [4, 2], [4, 3], [1, 3], [1, 4], [2, 4]].some(([a, b]) => a === x && b === y) ? (x + y) % 2 ? 'm-pri' : 'm-sec' : 'm-casa'} />{/each}{/each}
   {:else if id === 'sequencia'}
     <path d="M30 30V6A24 24 0 0 0 6 30Z" class="m-suc" /><path d="M34 30V6A24 24 0 0 1 58 30Z" class="m-erro-c" />
     <path d="M30 34V58A24 24 0 0 1 6 34Z" class="m-info" /><path d="M34 34V58A24 24 0 0 0 58 34Z" class="m-aviso m-apagada" />

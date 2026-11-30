@@ -72,6 +72,7 @@ flower
 ghost
 gift
 grid-3x3
+grid-4x4
 grid-dots
 hand-finger
 hand-stop
@@ -128,6 +129,7 @@ sparkles
 spider
 square
 square-dot
+square-number-2
 star
 sum
 sun

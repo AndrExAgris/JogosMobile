@@ -44,6 +44,7 @@ export const GRUPOS: GrupoJogos[] = [
     id: 'numeros', icone: 'math-symbols', nome: 'Números', descricao: 'Sudoku, somas e contas', jogos: [
       j('sudoku', 'Sudoku', 'Clássico ou com regras combinadas', 'grid-3x3', '1', () => import('./sudoku/Sudoku.svelte')),
       j('sumplete', 'Sumplete', 'Apague números até as somas baterem', 'sum', '1', () => import('./sumplete/Sumplete.svelte')),
+      j('2048', '2048', 'Junte as peças iguais até chegar a 2048', 'square-number-2', '1', () => import('./dois-mil/DoisMil.svelte')),
       j('conta', 'Conta Certa', 'Chegue ao alvo com seis números', 'math-symbols', '1', () => import('./conta/Conta.svelte')),
     ],
   },

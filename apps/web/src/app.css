@@ -1244,3 +1244,31 @@ rect.m-cor-a, rect.m-cor-b, rect.m-cor-c, circle.m-cor-a, circle.m-cor-b, circle
 /* Campo que recebe o teclado do sistema sem aparecer (fica no lugar, para o navegador não rolar até ele). */
 .ja-entrada-oculta { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; font-size: 16px; caret-color: transparent; pointer-events: none; }
 .ja-cruz-casa { scroll-margin-block: 8px 150px; }
+
+/* 2048 */
+.ja-2048 {
+  --lado: min(calc(100vw - 2 * var(--grade-margem-compacta)), 460px, calc(100dvh - 300px));
+  --gap: calc(var(--lado) * 0.025);
+  --casa: calc((var(--lado) - var(--gap) * (var(--n) + 1)) / var(--n));
+  position: relative; width: var(--lado); height: var(--lado); border-radius: var(--raio-painel);
+  background: color-mix(in oklab, var(--texto) 12%, var(--superficie)); touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.ja-2048-casa, .ja-2048-peca {
+  position: absolute; left: 0; top: 0; width: var(--casa); height: var(--casa); border-radius: var(--raio-controle);
+  transform: translate(calc(var(--gap) + var(--x) * (var(--casa) + var(--gap))), calc(var(--gap) + var(--y) * (var(--casa) + var(--gap))));
+}
+.ja-2048-casa { background: color-mix(in oklab, var(--texto) 6%, var(--superficie-elevada)); }
+.ja-2048-peca {
+  display: grid; place-items: center; font: 700 calc(var(--casa) * 0.42) / 1 var(--font-interface); font-variant-numeric: tabular-nums;
+  background: color-mix(in oklab, var(--primaria) calc(10% + var(--k) * 8.2%), var(--superficie-elevada));
+  color: var(--texto); box-shadow: var(--sombra-relevo);
+  transition: transform 0.11s ease-out;
+}
+.ja-2048-peca[data-tom="forte"] { color: var(--primaria-sobre); }
+.ja-2048-peca[data-grande] { font-size: calc(var(--casa) * 0.32); }
+/* Acima de 2048, a cor passa para a secundária. */
+.ja-2048-peca[data-tom="alem"] { background: var(--secundaria); color: var(--secundaria-sobre); font-size: calc(var(--casa) * 0.28); }
+.ja-2048-peca[data-nova] { animation: ja-2048-nasce 0.18s ease-out 0.08s backwards; }
+.ja-2048-peca[data-junta] { animation: ja-2048-junta 0.2s ease-out 0.06s; z-index: 1; }
+@keyframes ja-2048-nasce { from { opacity: 0; scale: 0.3; } }
+@keyframes ja-2048-junta { 50% { scale: 1.14; } }
