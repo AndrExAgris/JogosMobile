@@ -301,6 +301,7 @@ Pendências para avaliar depois (pedidas pelo André, fora desta rodada):
 
 Decisões tomadas com o André:
 - Minas: 3 níveis (9×9/10, 16×16/40, 30×16/99, em pé 16×30 no celular na vertical) + personalizado (lados de 5 a 40)
+- Campo Minado fica fora do padrão de gestos: tocar põe bandeira, segurar abre (confirmado em 30/11/2026)
 - Gestos iguais nos jogos de grade: tocar faz a ação principal, segurar faz a secundária (marcar, descartar) e, sem soltar, arrastar repete a secundária nas casas por onde o dedo passa (`lib/jogo/gestos.ts`, `use:gestosGrade`). O arrasto fica preso à linha quando o normal é terminar uma linha (Nonograma, Sumplete); nos outros é livre. No Sudoku, arrastar sem dígito travado seleciona várias casas, em qualquer caminho
 - Categorias (sem forçar número par): Lógica, Números, Mover e encaixar, Palavras, Conhecimento e memória, Geografia, Cartas, Tabuleiro e dados
 - Teclado do sistema em tudo, menos no Termo e seus modos (o teclado do app pinta as letras usadas)
