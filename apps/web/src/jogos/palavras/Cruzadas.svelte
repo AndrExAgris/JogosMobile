@@ -4,7 +4,7 @@
   import { sementeNova } from '@ja/contrato';
   import { gerarCruzada, solucaoCruzada, type Cruzada, type Entrada } from '@ja/nucleo-palavras/cruzadas';
   import Casca from '../../lib/jogo/Casca.svelte';
-  import TecladoLetras from '../../lib/jogo/TecladoLetras.svelte';
+  import EntradaLetras from '../../lib/jogo/EntradaLetras.svelte';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
   import { dicasDeCruzada } from '../../lib/banco.ts';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
@@ -36,10 +36,11 @@
   const PARAM: Record<string, [number, number, number]> = { p: [8, 9, 3000], m: [14, 12, 5000], g: [20, 13, 8000] };
   const COMO = [
     'Preencha a grade com as respostas das dicas. Respostas sem acento nem cedilha.',
-    'Toque numa casa para escolher a palavra (toque de novo para trocar entre horizontal e vertical) e digite no teclado. A dica da palavra escolhida aparece acima do teclado; as setas ao lado de Verificar passam para a palavra anterior ou a próxima (em ordem de número).',
+    'Toque numa casa para escolher a palavra (toque de novo para trocar entre horizontal e vertical) e digite no teclado do celular (ele abre ao tocar numa casa). A dica da palavra escolhida aparece acima do teclado; as setas ao lado de Verificar passam para a palavra anterior ou a próxima (em ordem de número).',
     'Verificar marca as letras erradas enquanto estiver ligado (aparece "Verificando" no alto). As grades densas, no estilo de jornal, têm casas pretas e quase toda letra pertence a duas palavras. As dicas vêm do Wikcionário (CC BY-SA).',
   ];
   let sel = $state<{ x: number; y: number; horizontal: boolean } | null>(null);
+  let entrada = $state<EntradaLetras>();
   const sol = $derived(s.quebra ? solucaoCruzada(s.quebra) : new Map<string, string>());
   const entradaAtual = $derived.by((): Entrada | null => {
     if (!sel || !s.quebra) return null;
@@ -59,6 +60,8 @@
     // Ajusta a direção se só houver palavra numa.
     const e = entradaAtual;
     if (e && sel) sel = { ...sel, horizontal: e.horizontal };
+    // Abre o teclado do sistema (precisa ser no próprio toque).
+    entrada?.abrir();
   }
   function digitar(l: string) {
     if (!s.estado || !sel || s.terminou) return;
@@ -96,10 +99,22 @@
   }
   const naEntradaPos = (e: Entrada, x: number, y: number) => (e.horizontal ? y === e.y && x < e.x + e.palavra.length : x === e.x && y < e.y + e.palavra.length);
   function aoTeclado(ev: KeyboardEvent) {
-    if (ev.ctrlKey || ev.metaKey) return;
+    // Com o campo do teclado em foco, as letras chegam pelo próprio campo.
+    if (ev.ctrlKey || ev.metaKey || entrada?.focado()) return;
     if (ev.key === 'Backspace') digitar('apagar');
+    else if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') irPara(1);
+    else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') irPara(-1);
     else if (/^[a-zA-Z]$/.test(ev.key)) digitar(ev.key.toLowerCase());
   }
+  // A casa escolhida fica à vista, também quando o teclado abre e a tela encolhe.
+  function mostrarSelecionada() {
+    requestAnimationFrame(() => document.querySelector('.ja-cruz-casa[data-selecionada]')?.scrollIntoView({ block: 'nearest' }));
+  }
+  $effect(() => { void sel; mostrarSelecionada(); });
+  onMount(() => {
+    window.visualViewport?.addEventListener('resize', mostrarSelecionada);
+    return () => window.visualViewport?.removeEventListener('resize', mostrarSelecionada);
+  });
   onMount(() => s.carregar());
   onDestroy(() => s.destruir());
 </script>
@@ -119,7 +134,7 @@
             {@const k = `${x},${y}`}
             {#if sol.has(k)}
               {@const l = s.estado.letras[k]}
-              <button type="button" class="ja-grade-casa ja-cruz-casa" data-selecionada={(sel?.x === x && sel?.y === y) || undefined} data-relacionada={naEntrada(x, y) || undefined} data-erro={(s.estado.verificar && l && l !== sol.get(k)) || undefined} aria-label="Casa {x + 1}, {y + 1}{l ? `, ${l}` : ''}" onclick={() => tocar(x, y)}>
+              <button type="button" class="ja-grade-casa ja-cruz-casa" data-selecionada={(sel?.x === x && sel?.y === y) || undefined} data-relacionada={naEntrada(x, y) || undefined} data-erro={(s.estado.verificar && l && l !== sol.get(k)) || undefined} aria-label="Casa {x + 1}, {y + 1}{l ? `, ${l}` : ''}" onpointerdown={(ev) => entrada?.manterFoco(ev)} onclick={() => tocar(x, y)}>
                 {#if numeroEm.has(k)}<span class="ja-cruz-num">{numeroEm.get(k)}</span>{/if}
                 <span class="ja-cruz-letra">{(l ?? '').toUpperCase()}</span>
               </button>
@@ -131,17 +146,17 @@
       </div>
     </div>
     {#if !s.terminou}
-      <!-- Dica, botões e teclado presos juntos ao pé da tela: nada fica escondido atrás do teclado. -->
+      <!-- Dica e botões presos ao pé da tela: com o teclado do sistema aberto, a tela encolhe e eles ficam logo acima dele. -->
       <div class="ja-painel-teclado">
         <p class="ja-cruz-dica">
           {#if entradaAtual}<strong>{entradaAtual.numero} {entradaAtual.horizontal ? 'horizontal' : 'vertical'} ({entradaAtual.palavra.length}):</strong> {entradaAtual.dica}{:else}Toque numa casa para ver a dica.{/if}
         </p>
         <div class="ja-cruz-botoes">
-          <button class="botao" type="button" aria-label="Palavra anterior" onclick={() => irPara(-1)}><Icone nome="chevron-left" /></button>
-          <button class="botao ja-botao-alternar" type="button" aria-pressed={s.estado.verificar} onclick={() => s.mudar({ ...s.estado!, verificar: !s.estado!.verificar }, false)}><Icone nome={s.estado.verificar ? 'checks' : 'check'} /><span>{s.estado.verificar ? 'Verificação ligada' : 'Verificar'}</span></button>
-          <button class="botao" type="button" aria-label="Próxima palavra" onclick={() => irPara(1)}><Icone nome="chevron-right" /></button>
+          <button class="botao" type="button" aria-label="Palavra anterior" onpointerdown={(ev) => entrada?.manterFoco(ev)} onclick={() => irPara(-1)}><Icone nome="chevron-left" /></button>
+          <button class="botao ja-botao-alternar" type="button" onpointerdown={(ev) => entrada?.manterFoco(ev)} aria-pressed={s.estado.verificar} onclick={() => s.mudar({ ...s.estado!, verificar: !s.estado!.verificar }, false)}><Icone nome={s.estado.verificar ? 'checks' : 'check'} /><span>{s.estado.verificar ? 'Verificação ligada' : 'Verificar'}</span></button>
+          <button class="botao" type="button" aria-label="Próxima palavra" onpointerdown={(ev) => entrada?.manterFoco(ev)} onclick={() => irPara(1)}><Icone nome="chevron-right" /></button>
         </div>
-        <TecladoLetras aoTecla={digitar} comEnviar={false} fisico={false} />
+        <EntradaLetras bind:this={entrada} aoTecla={digitar} rotulo="Letras da palavra escolhida" />
       </div>
     {/if}
     <details class="ja-cruz-lista">

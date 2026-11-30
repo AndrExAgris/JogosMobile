@@ -1218,3 +1218,6 @@ rect.m-cor-a, rect.m-cor-b, rect.m-cor-c, circle.m-cor-a, circle.m-cor-b, circle
 .ja-pergunta-bandeira { height: 120px; width: auto; max-width: 100%; border-radius: 4px; box-shadow: 0 0 0 1px var(--borda), var(--sombra-relevo); }
 .ja-pergunta-contorno { height: 150px; width: 100%; max-width: 260px; }
 .ja-gestos { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+/* Campo que recebe o teclado do sistema sem aparecer (fica no lugar, para o navegador não rolar até ele). */
+.ja-entrada-oculta { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; font-size: 16px; caret-color: transparent; pointer-events: none; }
+.ja-cruz-casa { scroll-margin-block: 8px 150px; }
