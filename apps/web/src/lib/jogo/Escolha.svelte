@@ -2,6 +2,9 @@
   import type { Snippet } from 'svelte';
   import { Icone } from '@ja/ui';
   import type { Opcao } from './tipos.ts';
+  import { rota } from '../rotas.svelte.ts';
+  import { acharJogo, rotuloJogadores } from '../../jogos/registro.ts';
+  import Miniatura from '../../jogos/Miniatura.svelte';
   interface Props {
     titulo?: string;
     opcoes: Opcao[];
@@ -12,9 +15,19 @@
     depois?: Snippet;
   }
   let { titulo = 'Escolha a partida', opcoes, aoEscolher, antes, depois }: Props = $props();
+  const jogo = acharJogo(rota.caminho.replace(/^\/jogo\//, ''));
 </script>
 
 <div class="ja-escolha">
+  {#if jogo}
+    <div class="ja-escolha-cabeca">
+      <span class="ja-escolha-mini"><Miniatura id={jogo.id} icone={jogo.icone} /></span>
+      <span class="ja-escolha-texto">
+        <span class="ja-escolha-descricao">{jogo.descricao}</span>
+        <span class="ja-linha-jogadores"><Icone nome={jogo.jogadores === '1' ? 'user' : 'users'} pequeno />{rotuloJogadores[jogo.jogadores]}</span>
+      </span>
+    </div>
+  {/if}
   <h2 class="ui-subtitulo ja-sem-margem">{titulo}</h2>
   {@render antes?.()}
   {#if opcoes.length}

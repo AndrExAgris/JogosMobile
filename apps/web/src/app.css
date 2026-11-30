@@ -1350,3 +1350,14 @@ rect.m-cor-a, rect.m-cor-b, rect.m-cor-c, circle.m-cor-a, circle.m-cor-b, circle
 .ja-ficha-listra { fill: #fff; opacity: 0.85; }
 .ja-ficha-miolo { fill: color-mix(in oklab, var(--peca) 75%, white); stroke: #fff; stroke-width: 1.2; stroke-dasharray: 2 2; }
 .ja-ficha-valor { fill: var(--peca-sobre); font: 800 11px/1 var(--font-interface); text-anchor: middle; dominant-baseline: middle; }
+
+/* Layout comum das telas de jogo: faixa em cima, tabuleiro no meio do espaço que sobra, ações no pé. */
+.ja-jogo > .ja-centro:has(> .ja-grade, > .ja-sudoku, > .ja-nonograma, > .ja-2048, > .ja-blocos, > .ja-luzes, > .ja-sumplete, > [role="grid"], > [role="application"]) { flex: 1 0 auto; align-items: center; }
+.ja-jogo > .ja-rodape-jogo { margin-top: auto; padding-bottom: calc(var(--e-2) + var(--ja-seguro-baixo)); }
+.tela-conteudo.ja-livre:has(.ja-jogo > .ja-rodape-jogo) { padding-bottom: 0; }
+.ja-escolha-cabeca { display: flex; align-items: center; gap: var(--e-3); padding: var(--e-3); border-radius: var(--raio-painel); background: linear-gradient(135deg, color-mix(in oklab, var(--primaria) 12%, var(--superficie)), var(--superficie) 70%); border: var(--borda-fina) solid var(--borda); }
+.ja-escolha-mini { flex: none; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 16px; background: var(--superficie-elevada); color: var(--primaria-texto); box-shadow: var(--sombra-relevo); }
+.ja-escolha-mini svg { width: 60px; height: 60px; }
+.ja-escolha-texto { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ja-escolha-descricao { font: 500 15px/20px var(--font-interface); color: var(--texto); }
+.ja-escolha .lista-config .linha-config { min-height: 60px; }
