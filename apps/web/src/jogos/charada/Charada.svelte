@@ -51,6 +51,12 @@
   const descartado = (c: number, casa: number, v: number) => !!((s.estado?.desc?.[c]?.[casa] ?? 0) & (1 << v));
 
   function escolherCelula(c: number, h: number) {
+    // Tocar de novo na célula escolhida tira a seleção e volta para a lista de dicas.
+    if (sel && sel[0] === c && sel[1] === h) {
+      sel = null;
+      painel = 'lista';
+      return;
+    }
     sel = [c, h];
     painel = 'um';
   }
@@ -172,7 +178,7 @@
 <Casca sessao={s} titulo="Charada de Einstein" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Escolha a dificuldade">
   {#if q && s.estado}
     {@const e = s.estado}
-    <!-- Tabuleiro: fica sempre à vista, preso ao topo mesmo quando a lista de dicas rola. -->
+    <!-- Tabuleiro: fica sempre à vista; só a área das dicas rola (ver .ja-jogo:has(.ja-charada-painel) no app.css). -->
     <div class="ja-charada-topo">
       <div class="ja-charada-tabela" style="--n:{q.casas};--op:{q.casas <= 4 ? 2 : 3}">
         <span></span>
