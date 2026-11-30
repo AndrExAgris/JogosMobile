@@ -159,3 +159,8 @@ x
 zoom-in
 zoom-out
 zoom-reset
+users-group
+spy
+brush
+ear
+message-circle

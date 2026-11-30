@@ -1382,3 +1382,44 @@ rect.m-cor-a, rect.m-cor-b, rect.m-cor-c, circle.m-cor-a, circle.m-cor-b, circle
 .ja-escolha-texto { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .ja-escolha-descricao { font: 500 15px/20px var(--font-interface); color: var(--texto); }
 .ja-escolha .lista-config .linha-config { min-height: 60px; }
+
+/* Jogos em grupo (Stop, Impostor, Mímica e Desenho) */
+.ja-grupo-tela { display: flex; flex-direction: column; gap: var(--e-3); padding: var(--e-3) var(--grade-margem-compacta) calc(var(--e-5) + var(--ja-seguro-baixo)); max-width: 520px; width: 100%; margin-inline: auto; box-sizing: border-box; }
+.ja-grupo-linha { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); padding: var(--e-3); border: var(--borda-fina) solid var(--borda); border-radius: var(--raio-controle); background: var(--superficie); cursor: default; }
+.ja-grupo-linha > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ja-grupo-linha small { color: var(--texto-2); font: 400 13px/18px var(--font-interface); }
+.ja-contador-botoes { display: flex; align-items: center; gap: var(--e-2); }
+.ja-contador-botoes .ja-numero { min-width: 2ch; text-align: center; font: 700 22px/1 var(--font-interface); font-variant-numeric: tabular-nums; }
+.ja-temas-grupo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e-2); }
+.ja-tema-grupo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 76px; padding: var(--e-2); border: var(--borda-fina) solid var(--borda); border-radius: var(--raio-controle); background: var(--superficie); color: var(--texto); font: 500 13px/16px var(--font-interface); text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ja-tema-grupo .icone { color: var(--texto-2); }
+.ja-tema-grupo[aria-checked="true"] { border-color: var(--primaria-texto); background: var(--primaria-fundo); box-shadow: inset 0 0 0 1px var(--primaria-texto); }
+.ja-tema-grupo[aria-checked="true"] .icone { color: var(--primaria-texto); }
+.ja-centro-texto { text-align: center; }
+.ja-cartao-segredo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--e-3); min-height: 300px; padding: var(--e-5); border: var(--borda-fina) solid var(--borda); border-radius: var(--raio-painel); background: var(--superficie); box-shadow: var(--sombra-relevo); color: var(--texto); font: 500 17px/24px var(--font-interface); text-align: center; -webkit-tap-highlight-color: transparent; }
+button.ja-cartao-segredo { cursor: pointer; background: linear-gradient(160deg, color-mix(in oklab, var(--secundaria) 14%, var(--superficie)), var(--superficie) 70%); }
+button.ja-cartao-segredo:active { transform: scale(0.98); }
+.ja-cartao-segredo > .icone { width: 56px; height: 56px; color: var(--secundaria-texto); }
+.ja-cartao-segredo small { color: var(--texto-2); font: 400 14px/20px var(--font-interface); }
+.ja-cartao-segredo[data-aberto] { background: var(--primaria-fundo); border-color: var(--primaria-texto); }
+.ja-segredo-jogador { display: inline-flex; align-items: center; gap: 6px; font: 600 15px/20px var(--font-interface); color: var(--secundaria-texto); text-transform: uppercase; letter-spacing: 0.04em; }
+.ja-segredo-palavra { margin: 0; font: 800 clamp(30px, 10vw, 46px)/1.1 var(--font-interface); color: var(--texto); overflow-wrap: anywhere; }
+.ja-impostor-palavras { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-2); align-self: stretch; }
+.ja-impostor-palavras > span { display: flex; flex-direction: column; gap: 4px; padding: var(--e-3); border-radius: var(--raio-controle); background: var(--superficie); border: var(--borda-fina) solid var(--borda); }
+.ja-impostor-palavras small { color: var(--texto-2); font-size: 12px; }
+.ja-impostor-palavras strong { font-size: 20px; }
+.ja-mimica-tempo { font: 800 72px/1 var(--font-interface); font-variant-numeric: tabular-nums; color: var(--primaria-texto); }
+.ja-mimica-tempo[data-pouco] { color: var(--erro-texto); }
+.ja-stop-letra { display: grid; place-items: center; height: 180px; border-radius: var(--raio-painel); background: linear-gradient(160deg, color-mix(in oklab, var(--primaria) 18%, var(--superficie)), var(--superficie) 75%); border: var(--borda-fina) solid var(--borda); box-shadow: var(--sombra-relevo); }
+.ja-stop-letra span { font: 800 120px/1 var(--font-interface); color: var(--primaria-texto); }
+.ja-stop-letra[data-girando] span { opacity: 0.55; }
+.ja-stop-letra small { color: var(--texto-2); font-size: 15px; }
+.ja-stop-categorias > .icone:last-child { margin-left: auto; }
+.ja-stop-saidas { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ja-stop-saida { display: grid; place-items: center; width: 30px; height: 30px; border-radius: var(--raio-indicador); background: var(--superficie); border: var(--borda-fina) solid var(--borda); font: 700 15px/1 var(--font-interface); }
+.ja-stop-lista h3 { margin: var(--e-3) 0 var(--e-1); }
+.ja-stop-lista ul { margin: 0; padding-left: 20px; columns: 2; column-gap: var(--e-4); font: 400 15px/24px var(--font-interface); }
+.ja-stop-lista li { break-inside: avoid; }
+.ja-stop-alfabeto { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-block: var(--e-3); }
+.ja-stop-tecla { height: 46px; border: var(--borda-fina) solid var(--borda); border-radius: var(--raio-controle); background: var(--superficie); color: var(--texto-desabilitado); font: 700 18px/1 var(--font-interface); text-decoration: line-through; cursor: pointer; }
+.ja-stop-tecla[aria-pressed="true"] { background: var(--primaria-fundo); border-color: var(--primaria-texto); color: var(--primaria-texto); text-decoration: none; }

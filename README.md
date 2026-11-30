@@ -18,7 +18,8 @@ Código aberto sob a licença [GPL-3.0](LICENSE). Créditos de terceiros em [CRE
 | Números | Sudoku (clássico ou com regras combinadas: diagonais, anti-rei, anti-cavalo, não consecutivo, killer, Kropki, XV, par e ímpar, termômetro), Sumplete, 2048, Conta Certa |
 | Mover e encaixar | Blocos, Resta Um, Separe as Cores, Desbloqueio, Setas, Desembaraço |
 | Palavras | Termo (com Dueto e Quarteto), Roda de Letras, Palavras Cruzadas (layout livre e grade densa) |
-| Conhecimento e memória | Perguntas por Categoria, Rumo ao Milhão, Adivinhe o Filme, Quem Sou Eu, Sequência de Cores |
+| Conhecimento e memória | Perguntas por Categoria, Rumo ao Milhão, Adivinhe o Filme, Sequência de Cores |
+| Em grupo | Quem Sou Eu, Impostor, Mímica e Desenho, Stop (presenciais, passando um celular só) |
 | Geografia | País pela Distância, Capital pela Distância, País pelo Contorno, Bandeira Revelada, Descobre Bandeiras, Viagem pelas Fronteiras, País pelas Pistas |
 | Cartas | Paciência, Paciência Spider, FreeCell, Vinte e Um |
 | Tabuleiro e dados | Quatro em Linha, Damas, Xadrez, Reversi, Trilha, Go, Ludo, Jogo Real de Ur, Batalha Naval, General, Dado Mentiroso |

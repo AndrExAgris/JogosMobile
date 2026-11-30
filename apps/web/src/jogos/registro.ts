@@ -1,7 +1,7 @@
 import type { Component } from 'svelte';
 
 /** Catálogo da v1. Cada jogo é carregado só quando aberto (o app inicia leve). */
-export type Jogadores = '1' | '2' | '1-2' | '2-4' | '1-4';
+export type Jogadores = '1' | '2' | '1-2' | '2-4' | '1-4' | '2+' | '3+';
 
 export interface ItemJogo {
   id: string;
@@ -70,8 +70,15 @@ export const GRUPOS: GrupoJogos[] = [
       j('perguntas', 'Perguntas por Categoria', 'Escolha o tema e responda; três erros e acaba', 'message-question', '1-4', () => import('./conhecimento/Perguntas.svelte')),
       j('milhao', 'Rumo ao Milhão', '15 perguntas até o milhão', 'trophy', '1', () => import('./milhao/Milhao.svelte')),
       j('filme', 'Adivinhe o Filme', 'Até seis pistas para acertar', 'movie', '1', () => import('./conhecimento/Filme.svelte')),
-      j('quem', 'Quem Sou Eu', 'Adivinhe com o celular na testa', 'mood-happy', '2-4', () => import('./quem/QuemSouEu.svelte')),
       j('sequencia', 'Sequência de Cores', 'Repita a sequência que cresce', 'circles', '1', () => import('./sequencia/Sequencia.svelte')),
+    ],
+  },
+  {
+    id: 'grupo', icone: 'users-group', nome: 'Em grupo', descricao: 'Para jogar junto, passando um celular só', jogos: [
+      j('quem', 'Quem Sou Eu', 'Adivinhe com o celular na testa', 'mood-happy', '2-4', () => import('./quem/QuemSouEu.svelte')),
+      j('impostor', 'Impostor', 'Todos com a mesma palavra, menos um', 'spy', '3+', () => import('./grupo/Impostor.svelte')),
+      j('mimica', 'Mímica e Desenho', 'Desenhe, imite ou explique sem dizer a palavra', 'brush', '2+', () => import('./grupo/Mimica.svelte')),
+      j('stop', 'Stop', 'Categorias e sorteio de letra para a Adedanha', 'alphabet-latin', '2+', () => import('./grupo/Stop.svelte')),
     ],
   },
   {
@@ -125,4 +132,6 @@ export const rotuloJogadores: Record<Jogadores, string> = {
   '1-2': '1 ou 2 jogadores',
   '2-4': '2 a 4 jogadores',
   '1-4': '1 a 4 jogadores',
+  '2+': '2 ou mais jogadores',
+  '3+': '3 ou mais jogadores',
 };

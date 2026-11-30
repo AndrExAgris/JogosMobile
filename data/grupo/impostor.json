@@ -1,0 +1,1106 @@
+[
+{
+"id": "animais",
+"nome": "Animais",
+"icone": "paw",
+"pares": [
+[
+"Tubarão",
+"Baleia"
+],
+[
+"Leão",
+"Tigre"
+],
+[
+"Cavalo",
+"Zebra"
+],
+[
+"Jacaré",
+"Crocodilo"
+],
+[
+"Coelho",
+"Lebre"
+],
+[
+"Pato",
+"Ganso"
+],
+[
+"Abelha",
+"Vespa"
+],
+[
+"Borboleta",
+"Mariposa"
+],
+[
+"Lobo",
+"Raposa"
+],
+[
+"Golfinho",
+"Orca"
+],
+[
+"Sapo",
+"Rã"
+],
+[
+"Galinha",
+"Peru"
+],
+[
+"Coruja",
+"Gavião"
+],
+[
+"Urso",
+"Panda"
+],
+[
+"Macaco",
+"Gorila"
+],
+[
+"Camelo",
+"Dromedário"
+],
+[
+"Formiga",
+"Cupim"
+],
+[
+"Pinguim",
+"Foca"
+],
+[
+"Rato",
+"Hamster"
+],
+[
+"Lagarto",
+"Iguana"
+],
+[
+"Cobra",
+"Minhoca"
+],
+[
+"Polvo",
+"Lula"
+],
+[
+"Ovelha",
+"Cabra"
+],
+[
+"Vaca",
+"Búfalo"
+],
+[
+"Tartaruga",
+"Jabuti"
+],
+[
+"Papagaio",
+"Arara"
+],
+[
+"Gato",
+"Onça"
+],
+[
+"Cachorro",
+"Lobo"
+],
+[
+"Pombo",
+"Pardal"
+],
+[
+"Caranguejo",
+"Lagosta"
+],
+[
+"Mosquito",
+"Mosca"
+],
+[
+"Girafa",
+"Avestruz"
+],
+[
+"Morcego",
+"Coruja"
+],
+[
+"Elefante",
+"Rinoceronte"
+],
+[
+"Cavalo-marinho",
+"Estrela-do-mar"
+]
+]
+},
+{
+"id": "comidas",
+"nome": "Comidas e bebidas",
+"icone": "tools-kitchen-2",
+"pares": [
+[
+"Iogurte",
+"Leite"
+],
+[
+"Pizza",
+"Lasanha"
+],
+[
+"Hambúrguer",
+"Cachorro-quente"
+],
+[
+"Café",
+"Chá"
+],
+[
+"Suco",
+"Refrigerante"
+],
+[
+"Brigadeiro",
+"Beijinho"
+],
+[
+"Sorvete",
+"Picolé"
+],
+[
+"Pão",
+"Bolacha"
+],
+[
+"Arroz",
+"Macarrão"
+],
+[
+"Feijoada",
+"Churrasco"
+],
+[
+"Coxinha",
+"Pastel"
+],
+[
+"Queijo",
+"Requeijão"
+],
+[
+"Manteiga",
+"Margarina"
+],
+[
+"Bolo",
+"Torta"
+],
+[
+"Laranja",
+"Limão"
+],
+[
+"Morango",
+"Cereja"
+],
+[
+"Melancia",
+"Melão"
+],
+[
+"Banana",
+"Maçã"
+],
+[
+"Batata frita",
+"Mandioca frita"
+],
+[
+"Pipoca",
+"Amendoim"
+],
+[
+"Chocolate",
+"Paçoca"
+],
+[
+"Cerveja",
+"Vinho"
+],
+[
+"Água de coco",
+"Caldo de cana"
+],
+[
+"Ovo",
+"Omelete"
+],
+[
+"Sushi",
+"Temaki"
+],
+[
+"Tapioca",
+"Cuscuz"
+],
+[
+"Açaí",
+"Sorvete de chocolate"
+],
+[
+"Sopa",
+"Caldo"
+],
+[
+"Salada",
+"Vinagrete"
+],
+[
+"Mel",
+"Melado"
+],
+[
+"Pudim",
+"Flan"
+],
+[
+"Pão de queijo",
+"Biscoito de polvilho"
+],
+[
+"Acarajé",
+"Abará"
+],
+[
+"Guaraná",
+"Coca-Cola"
+],
+[
+"Milho",
+"Pamonha"
+],
+[
+"Panqueca",
+"Crepe"
+],
+[
+"Ketchup",
+"Mostarda"
+]
+]
+},
+{
+"id": "objetos",
+"nome": "Objetos",
+"icone": "tools",
+"pares": [
+[
+"Garfo",
+"Colher"
+],
+[
+"Cadeira",
+"Banco"
+],
+[
+"Mesa",
+"Escrivaninha"
+],
+[
+"Caneta",
+"Lápis"
+],
+[
+"Celular",
+"Tablet"
+],
+[
+"Televisão",
+"Computador"
+],
+[
+"Travesseiro",
+"Almofada"
+],
+[
+"Cama",
+"Sofá"
+],
+[
+"Toalha",
+"Lençol"
+],
+[
+"Escova de dente",
+"Pente"
+],
+[
+"Sabonete",
+"Xampu"
+],
+[
+"Óculos",
+"Lente de contato"
+],
+[
+"Relógio",
+"Pulseira"
+],
+[
+"Chave",
+"Cadeado"
+],
+[
+"Guarda-chuva",
+"Capa de chuva"
+],
+[
+"Mochila",
+"Mala"
+],
+[
+"Tesoura",
+"Faca"
+],
+[
+"Copo",
+"Xícara"
+],
+[
+"Panela",
+"Frigideira"
+],
+[
+"Geladeira",
+"Freezer"
+],
+[
+"Ventilador",
+"Ar-condicionado"
+],
+[
+"Lâmpada",
+"Vela"
+],
+[
+"Livro",
+"Revista"
+],
+[
+"Bola",
+"Balão"
+],
+[
+"Tênis",
+"Sandália"
+],
+[
+"Boné",
+"Chapéu"
+],
+[
+"Meia",
+"Luva"
+],
+[
+"Espelho",
+"Janela"
+],
+[
+"Vassoura",
+"Rodo"
+],
+[
+"Martelo",
+"Chave de fenda"
+],
+[
+"Fone de ouvido",
+"Caixa de som"
+],
+[
+"Carteira",
+"Bolsa"
+],
+[
+"Controle remoto",
+"Videogame"
+],
+[
+"Prato",
+"Tigela"
+],
+[
+"Agulha",
+"Alfinete"
+],
+[
+"Cobertor",
+"Edredom"
+]
+]
+},
+{
+"id": "lugares",
+"nome": "Lugares",
+"icone": "world",
+"pares": [
+[
+"Praia",
+"Piscina"
+],
+[
+"Escola",
+"Faculdade"
+],
+[
+"Hospital",
+"Farmácia"
+],
+[
+"Supermercado",
+"Feira"
+],
+[
+"Cinema",
+"Teatro"
+],
+[
+"Restaurante",
+"Lanchonete"
+],
+[
+"Shopping",
+"Loja"
+],
+[
+"Aeroporto",
+"Rodoviária"
+],
+[
+"Igreja",
+"Templo"
+],
+[
+"Biblioteca",
+"Livraria"
+],
+[
+"Academia",
+"Clube"
+],
+[
+"Hotel",
+"Pousada"
+],
+[
+"Padaria",
+"Confeitaria"
+],
+[
+"Zoológico",
+"Fazenda"
+],
+[
+"Museu",
+"Galeria de arte"
+],
+[
+"Parque",
+"Praça"
+],
+[
+"Estádio",
+"Ginásio"
+],
+[
+"Banco",
+"Lotérica"
+],
+[
+"Delegacia",
+"Prisão"
+],
+[
+"Cachoeira",
+"Rio"
+],
+[
+"Montanha",
+"Vulcão"
+],
+[
+"Deserto",
+"Savana"
+],
+[
+"Floresta",
+"Selva"
+],
+[
+"Ilha",
+"Península"
+],
+[
+"Parque de diversões",
+"Circo"
+],
+[
+"Salão de beleza",
+"Barbearia"
+],
+[
+"Cozinha",
+"Banheiro"
+],
+[
+"Quarto",
+"Sala"
+],
+[
+"Paris",
+"Londres"
+],
+[
+"Rio de Janeiro",
+"Salvador"
+],
+[
+"Japão",
+"China"
+],
+[
+"Lua",
+"Marte"
+],
+[
+"Metrô",
+"Trem"
+],
+[
+"Posto de gasolina",
+"Oficina"
+]
+]
+},
+{
+"id": "profissoes",
+"nome": "Profissões",
+"icone": "briefcase",
+"pares": [
+[
+"Médico",
+"Enfermeiro"
+],
+[
+"Professor",
+"Diretor de escola"
+],
+[
+"Policial",
+"Bombeiro"
+],
+[
+"Cozinheiro",
+"Garçom"
+],
+[
+"Piloto de avião",
+"Comissário de bordo"
+],
+[
+"Dentista",
+"Ortopedista"
+],
+[
+"Advogado",
+"Juiz"
+],
+[
+"Pedreiro",
+"Pintor de paredes"
+],
+[
+"Cabeleireiro",
+"Manicure"
+],
+[
+"Motorista de ônibus",
+"Taxista"
+],
+[
+"Veterinário",
+"Biólogo"
+],
+[
+"Jornalista",
+"Apresentador de TV"
+],
+[
+"Ator",
+"Cantor"
+],
+[
+"Padeiro",
+"Confeiteiro"
+],
+[
+"Engenheiro",
+"Arquiteto"
+],
+[
+"Carteiro",
+"Entregador"
+],
+[
+"Jogador de futebol",
+"Técnico de futebol"
+],
+[
+"Astronauta",
+"Astrônomo"
+],
+[
+"Programador",
+"Designer"
+],
+[
+"Fotógrafo",
+"Cinegrafista"
+],
+[
+"Mecânico",
+"Eletricista"
+],
+[
+"Agricultor",
+"Jardineiro"
+],
+[
+"Cientista",
+"Inventor"
+],
+[
+"Palhaço",
+"Mágico"
+],
+[
+"Salva-vidas",
+"Nadador"
+],
+[
+"Escritor",
+"Poeta"
+],
+[
+"Psicólogo",
+"Psiquiatra"
+],
+[
+"Farmacêutico",
+"Químico"
+],
+[
+"Bailarino",
+"Coreógrafo"
+],
+[
+"Detetive",
+"Espião"
+],
+[
+"Juiz de futebol",
+"Bandeirinha"
+],
+[
+"Soldado",
+"Marinheiro"
+]
+]
+},
+{
+"id": "esportes",
+"nome": "Esportes e brincadeiras",
+"icone": "ball-football",
+"pares": [
+[
+"Futebol",
+"Futsal"
+],
+[
+"Vôlei",
+"Vôlei de praia"
+],
+[
+"Basquete",
+"Handebol"
+],
+[
+"Tênis",
+"Pingue-pongue"
+],
+[
+"Natação",
+"Polo aquático"
+],
+[
+"Corrida",
+"Maratona"
+],
+[
+"Ciclismo",
+"Skate"
+],
+[
+"Surfe",
+"Bodyboard"
+],
+[
+"Boxe",
+"Judô"
+],
+[
+"Xadrez",
+"Damas"
+],
+[
+"Esconde-esconde",
+"Pega-pega"
+],
+[
+"Amarelinha",
+"Pular corda"
+],
+[
+"Pipa",
+"Balão"
+],
+[
+"Bolinha de gude",
+"Pião"
+],
+[
+"Dominó",
+"Baralho"
+],
+[
+"Ginástica",
+"Balé"
+],
+[
+"Golfe",
+"Minigolfe"
+],
+[
+"Beisebol",
+"Críquete"
+],
+[
+"Esqui",
+"Snowboard"
+],
+[
+"Patinação",
+"Patins"
+],
+[
+"Fórmula 1",
+"Kart"
+],
+[
+"Capoeira",
+"Caratê"
+],
+[
+"Queimada",
+"Dodgeball"
+],
+[
+"Videogame",
+"Fliperama"
+],
+[
+"Truco",
+"Pôquer"
+],
+[
+"Bingo",
+"Loteria"
+],
+[
+"Escalada",
+"Rapel"
+],
+[
+"Pesca",
+"Mergulho"
+],
+[
+"Hipismo",
+"Rodeio"
+],
+[
+"Peteca",
+"Badminton"
+]
+]
+},
+{
+"id": "filmes",
+"nome": "Filmes e personagens",
+"icone": "movie",
+"pares": [
+[
+"Batman",
+"Homem-Aranha"
+],
+[
+"Super-Homem",
+"Capitão América"
+],
+[
+"Harry Potter",
+"Senhor dos Anéis"
+],
+[
+"Star Wars",
+"Star Trek"
+],
+[
+"Mickey",
+"Pato Donald"
+],
+[
+"Shrek",
+"Burro do Shrek"
+],
+[
+"Branca de Neve",
+"Cinderela"
+],
+[
+"Frozen",
+"Enrolados"
+],
+[
+"Rei Leão",
+"Mogli"
+],
+[
+"Toy Story",
+"Carros"
+],
+[
+"Bob Esponja",
+"Patrick"
+],
+[
+"Mônica",
+"Magali"
+],
+[
+"Cebolinha",
+"Cascão"
+],
+[
+"Chaves",
+"Chapolin"
+],
+[
+"Pikachu",
+"Mario"
+],
+[
+"Sonic",
+"Pac-Man"
+],
+[
+"Titanic",
+"Avatar"
+],
+[
+"Procurando Nemo",
+"A Pequena Sereia"
+],
+[
+"Hulk",
+"Thor"
+],
+[
+"Coringa",
+"Pinguim"
+],
+[
+"Darth Vader",
+"Voldemort"
+],
+[
+"Os Simpsons",
+"Family Guy"
+],
+[
+"Tom e Jerry",
+"Pica-Pau"
+],
+[
+"Scooby-Doo",
+"Snoopy"
+],
+[
+"Minions",
+"Smurfs"
+],
+[
+"Pinóquio",
+"Peter Pan"
+],
+[
+"Jurassic Park",
+"King Kong"
+],
+[
+"Sítio do Picapau Amarelo",
+"Castelo Rá-Tim-Bum"
+],
+[
+"Turma da Mônica",
+"Turma do Chaves"
+],
+[
+"Mulher-Maravilha",
+"Mulher-Gato"
+],
+[
+"Tarzan",
+"Indiana Jones"
+],
+[
+"Bela Adormecida",
+"Rapunzel"
+]
+]
+},
+{
+"id": "famosos",
+"nome": "Famosos",
+"icone": "star",
+"pares": [
+[
+"Pelé",
+"Garrincha"
+],
+[
+"Neymar",
+"Ronaldinho"
+],
+[
+"Messi",
+"Cristiano Ronaldo"
+],
+[
+"Ayrton Senna",
+"Nelson Piquet"
+],
+[
+"Xuxa",
+"Angélica"
+],
+[
+"Faustão",
+"Silvio Santos"
+],
+[
+"Anitta",
+"Ludmilla"
+],
+[
+"Ivete Sangalo",
+"Claudia Leitte"
+],
+[
+"Roberto Carlos",
+"Erasmo Carlos"
+],
+[
+"Gisele Bündchen",
+"Adriana Lima"
+],
+[
+"Michael Jackson",
+"Elvis Presley"
+],
+[
+"Beatles",
+"Rolling Stones"
+],
+[
+"Einstein",
+"Newton"
+],
+[
+"Leonardo da Vinci",
+"Michelangelo"
+],
+[
+"Shakespeare",
+"Machado de Assis"
+],
+[
+"Napoleão",
+"Júlio César"
+],
+[
+"Gandhi",
+"Martin Luther King"
+],
+[
+"Madonna",
+"Lady Gaga"
+],
+[
+"Beyoncé",
+"Rihanna"
+],
+[
+"Brad Pitt",
+"Leonardo DiCaprio"
+],
+[
+"Usain Bolt",
+"Michael Phelps"
+],
+[
+"Marta",
+"Formiga"
+],
+[
+"Gugu",
+"Ratinho"
+],
+[
+"Tom Jobim",
+"Vinicius de Moraes"
+],
+[
+"Caetano Veloso",
+"Gilberto Gil"
+],
+[
+"Charlie Chaplin",
+"Mr. Bean"
+]
+]
+}
+]

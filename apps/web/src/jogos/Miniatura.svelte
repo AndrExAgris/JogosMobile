@@ -17,7 +17,7 @@
     'conta', '2048', 'blocos', 'sequencia', 'resta-um', 'separe', 'rush', 'setas', 'desembaraco', 'termo', 'roda', 'cruzadas',
     'perguntas', 'milhao', 'filme', 'pais-distancia', 'capital-distancia', 'pais-contorno', 'bandeira-revelada', 'descobre-bandeiras',
     'viagem-fronteiras', 'pais-pistas', 'paciencia', 'spider', 'freecell', 'quatro', 'damas',
-    'xadrez', 'reversi', 'trilha', 'naval', 'general', 'mentiroso', 'vinte-e-um', 'quem', 'go', 'ludo', 'ur',
+    'xadrez', 'reversi', 'trilha', 'naval', 'general', 'mentiroso', 'vinte-e-um', 'quem', 'go', 'ludo', 'ur', 'stop', 'impostor', 'mimica',
   ]);
 </script>
 
@@ -52,6 +52,17 @@
     {#each g4 as y (y)}{#each g4 as x (x)}<rect x={20 + x * 10} y={20 + y * 10} width="9" height="9" rx="1.5" class={[[1, 1, 0, 1], [0, 1, 1, 1], [1, 1, 1, 0], [0, 0, 1, 1]][y][x] ? 'm-cheia' : 'm-casa'} />{/each}{/each}
     <text x="24.5" y="16" class="m-mini">1</text><text x="34.5" y="16" class="m-mini">3</text><text x="44.5" y="16" class="m-mini">3</text><text x="54.5" y="16" class="m-mini">3</text>
     <text x="13" y="27" class="m-mini">2 1</text><text x="13" y="37" class="m-mini">3</text><text x="13" y="47" class="m-mini">3</text><text x="13" y="57" class="m-mini">2</text>
+  {:else if id === 'stop'}
+    <rect x="8" y="6" width="34" height="42" rx="3" class="m-carta" />
+    {#each [0, 1, 2, 3] as k (k)}<path d="M13 {16 + k * 8}h{14 + (k % 2) * 8}" class="m-traco-preto" />{/each}
+    <rect x="30" y="30" width="28" height="28" rx="6" class="m-pri" /><text x="44" y="44.5" class="m-num m-sobre-t">A</text>
+  {:else if id === 'impostor'}
+    {#each [10, 32] as x (x)}<circle cx={x + 6} cy="22" r="7" class="m-sec" /><path d="M{x - 4} 46a10 10 0 0 1 20 0Z" class="m-sec" />{/each}
+    <circle cx="48" cy="26" r="8" class="m-erro-c" /><path d="M36 52a12 12 0 0 1 24 0Z" class="m-erro-c" />
+    <path d="M42 25h12" class="m-traco-fundo" /><text x="48" y="10" class="m-num">?</text>
+  {:else if id === 'mimica'}
+    <rect x="4" y="8" width="34" height="28" rx="3" class="m-carta" /><path d="M10 28l7-9 5 6 4-4 6 7" class="m-traco-preto" /><circle cx="28" cy="16" r="3" class="m-aviso" />
+    <circle cx="46" cy="30" r="6" class="m-pri" /><path d="M46 36v12M46 40l-9-6M46 40l9-8M46 48l-6 10M46 48l6 10" class="m-traco" />
   {:else if id === 'charada'}
     <!-- Grade de dedução: categorias no topo e à esquerda, ✓ e ✗ nas casas -->
     {#each g3 as c (c)}<circle cx={24.5 + c * 15.5} cy="8.5" r="5" class={['m-pri', 'm-sec', 'm-aviso'][c]} />{/each}
