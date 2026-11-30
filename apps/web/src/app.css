@@ -1062,7 +1062,7 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
 .ja-milhao-ajudas .botao { justify-content: center; min-width: 0; padding-inline: 6px; }
 .ja-milhao-ajudas .botao { flex-direction: column; gap: 2px; height: auto; min-height: 56px; padding-block: 6px; font-size: 12px; line-height: 14px; }
 .ja-milhao-ajudas .botao[aria-pressed] { background: var(--secundaria-fundo); color: var(--secundaria-texto); box-shadow: inset 0 0 0 2px var(--secundaria); }
-.ja-milhao-rodape { display: flex; flex-direction: column; gap: var(--e-2); margin-top: auto; padding-inline: var(--grade-margem-compacta); max-width: 520px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+.ja-milhao-rodape { display: flex; flex-direction: column; gap: var(--e-2); margin-top: var(--e-2); padding-inline: var(--grade-margem-compacta); max-width: 520px; margin-inline: auto; width: 100%; box-sizing: border-box; }
 .ja-milhao-rodape .ja-milhao-ajudas { padding-inline: 0; }
 .ja-milhao-valores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e-2); padding-inline: var(--grade-margem-compacta); max-width: 520px; margin-inline: auto; width: 100%; box-sizing: border-box; }
 .ja-milhao-valores span { display: flex; flex-direction: column; align-items: center; padding: 4px; border-radius: var(--raio-indicador); background: var(--superficie); font: 600 13px/18px var(--font-interface); color: var(--texto); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -1372,8 +1372,9 @@ rect.m-cor-a, rect.m-cor-b, rect.m-cor-c, circle.m-cor-a, circle.m-cor-b, circle
 .ja-ficha-valor { fill: var(--peca-sobre); font: 800 11px/1 var(--font-interface); text-anchor: middle; dominant-baseline: middle; }
 
 /* Layout comum das telas de jogo: faixa em cima, tabuleiro no meio do espaço que sobra, ações no pé. */
-.ja-jogo > .ja-centro:has(> .ja-grade, > .ja-sudoku, > .ja-nonograma, > .ja-2048, > .ja-blocos, > .ja-luzes, > .ja-sumplete, > [role="grid"], > [role="application"]) { flex: 1 0 auto; align-items: center; }
-.ja-jogo > .ja-rodape-jogo { margin-top: auto; padding-bottom: calc(var(--e-2) + var(--ja-seguro-baixo)); }
+/* Ações (desfazer e afins) logo abaixo do tabuleiro, em todos os jogos: mais fáceis de alcançar e longe do gesto de voltar. */
+.ja-jogo > .ja-centro:has(> .ja-grade, > .ja-sudoku, > .ja-nonograma, > .ja-2048, > .ja-blocos, > .ja-luzes, > .ja-sumplete, > [role="grid"], > [role="application"]) { flex: none; align-items: center; padding-top: var(--e-2); }
+.ja-jogo > .ja-rodape-jogo { padding-bottom: calc(var(--e-4) + var(--ja-seguro-baixo)); }
 .tela-conteudo.ja-livre:has(.ja-jogo > .ja-rodape-jogo) { padding-bottom: 0; }
 .ja-escolha-cabeca { display: flex; align-items: center; gap: var(--e-3); padding: var(--e-3); border-radius: var(--raio-painel); background: linear-gradient(135deg, color-mix(in oklab, var(--primaria) 12%, var(--superficie)), var(--superficie) 70%); border: var(--borda-fina) solid var(--borda); }
 .ja-escolha-mini { flex: none; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 16px; background: var(--superficie-elevada); color: var(--primaria-texto); box-shadow: var(--sombra-relevo); }
@@ -1381,6 +1382,3 @@ rect.m-cor-a, rect.m-cor-b, rect.m-cor-c, circle.m-cor-a, circle.m-cor-b, circle
 .ja-escolha-texto { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .ja-escolha-descricao { font: 500 15px/20px var(--font-interface); color: var(--texto); }
 .ja-escolha .lista-config .linha-config { min-height: 60px; }
-/* Nonograma: tabuleiro no alto e ações logo abaixo dele (mais fáceis de alcançar, longe do gesto de voltar). */
-.ja-jogo:has(> .ja-centro > .ja-nonograma) > .ja-centro { flex: none; padding-top: var(--e-2); }
-.ja-jogo:has(> .ja-centro > .ja-nonograma) > .ja-rodape-jogo { margin-top: 0; padding-bottom: var(--e-4); }
