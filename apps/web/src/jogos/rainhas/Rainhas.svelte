@@ -6,20 +6,22 @@
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
-  import { segurar } from '../../lib/jogo/segurar.ts';
+  import { gestosGrade } from '../../lib/jogo/gestos.ts';
 
   interface Estado { coroas: number[]; marcas: number[] }
-  const s = new Sessao<QuebraRainhas, Estado>('rainhas');
+  const s = new Sessao<QuebraRainhas, Estado>('rainhas', { venceu: (q, e) => analisarRainhas(q, new Set(e.coroas)).resolvido });
   const TAMANHOS = [6, 7, 8, 9].map((n) => ({ id: String(n), titulo: `${n} × ${n}`, descricao: `${n} regiões` }));
   const COMO = [
     'Ponha uma coroa em cada linha, em cada coluna e em cada região (as áreas separadas pelas bordas grossas).',
     'Duas coroas nunca se encostam, nem na diagonal.',
-    'Toque numa casa para pôr a coroa; toque de novo para trocar por um X (lugar sem coroa); mais uma vez para limpar. Segure numa casa vazia para pôr o X direto.',
+    'Toque numa casa para pôr a coroa; toque de novo para trocar por um X (lugar sem coroa); mais uma vez para limpar. Segure numa casa para pôr o X direto (ou tirar) e, sem soltar, arraste para marcar X nas casas por onde o dedo passar.',
   ];
 
   const coroas = $derived(new Set(s.estado?.coroas ?? []));
   const marcas = $derived(new Set(s.estado?.marcas ?? []));
   const analise = $derived(s.quebra ? analisarRainhas(s.quebra, coroas) : null);
+
+  const podeMarcar = (_i: number) => true;
 
   function escolher(id: string) {
     const n = Number(id);
@@ -36,13 +38,19 @@
     else if (m.has(i)) m.delete(i);
     else c.add(i);
     s.mudar({ coroas: [...c], marcas: [...m] });
-    if (analisarRainhas(s.quebra, c).resolvido) void s.terminar('vitoria');
   }
 
-  /** Segurar numa casa marca direto que ali não tem coroa. */
-  function descartar(i: number) {
-    if (!s.quebra || s.terminou || coroas.has(i) || marcas.has(i)) return;
-    s.mudar({ coroas: [...coroas], marcas: [...marcas, i] });
+  /** Segurar marca a casa (ou tira a marca); arrastando depois, faz o mesmo nas casas por onde o dedo passa. */
+  function segurarCasa(i: number): 'marcar' | 'limpar' | null {
+    if (!s.quebra || !s.estado || s.terminou || coroas.has(i) || !podeMarcar(i)) return null;
+    const modo = marcas.has(i) ? 'limpar' : 'marcar';
+    marcarCasa(i, modo, true);
+    return modo;
+  }
+  function marcarCasa(i: number, modo: 'marcar' | 'limpar', guardar = false) {
+    if (!s.estado || s.terminou || coroas.has(i) || !podeMarcar(i) || marcas.has(i) === (modo === 'marcar')) return;
+    const m = modo === 'marcar' ? [...marcas, i] : [...marcas].filter((x) => x !== i);
+    s.mudar({ ...s.estado, marcas: m }, guardar);
   }
 
   // Linhas simples entre regiões diferentes, desenhadas por cima da grade.
@@ -67,15 +75,15 @@
   {#if s.quebra && analise}
     {@const q = s.quebra}
     <div class="ja-centro">
-      <div class="ja-grade ja-rainhas" style="--ja-colunas:{q.n}">
+      <div class="ja-grade ja-rainhas ja-gestos" style="--ja-colunas:{q.n}" use:gestosGrade={{ segurar: segurarCasa, arrastar: marcarCasa }}>
         {#each q.regioes as r, i (i)}
           <button
             type="button"
             class="ja-grade-casa ja-cor-{r}"
             data-regiao={r}
+            data-i={i}
             aria-label="Linha {Math.floor(i / q.n) + 1}, coluna {(i % q.n) + 1}, região {r + 1}{coroas.has(i) ? ', coroa' : marcas.has(i) ? ', marcada' : ''}"
             onclick={() => tocar(i)}
-            use:segurar={() => descartar(i)}
           >
             {#if coroas.has(i)}
               <span class="ja-icone-texto" class:ja-erro-icone={analise.conflitos.has(i)}><Icone nome="crown" /></span>

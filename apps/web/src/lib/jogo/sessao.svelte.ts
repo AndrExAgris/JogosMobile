@@ -35,8 +35,17 @@ export class Sessao<Q, E> {
   /** Jogo anterior que ficou sem terminar (com `guardarUltimo`): dá para voltar a ele na escolha. */
   ultimo = $state<{ nomeVariante: string; tempo: number } | null>(null);
 
-  constructor(private id: string, private opcoes: { semRelogio?: boolean; semEstatisticas?: boolean; pontuacao?: (e: E) => number; guardarUltimo?: boolean } = {}) {
+  constructor(private id: string, private opcoes: { semRelogio?: boolean; semEstatisticas?: boolean; pontuacao?: (e: E) => number; guardarUltimo?: boolean; venceu?: (q: Q, e: E) => boolean } = {}) {
     document.addEventListener('visibilitychange', this.aoEsconder);
+  }
+
+  /**
+   * Com a opção `venceu`, confere a vitória a cada mudança de estado (inclusive desfazer, refazer e
+   * ao retomar), não só na jogada: assim nenhuma solução válida fica sem terminar o jogo.
+   */
+  private conferir() {
+    if (this.terminou || this.fase !== 'jogo' || !this.quebra || !this.estado || !this.opcoes.venceu) return;
+    if (this.opcoes.venceu(this.quebra, this.estado)) void this.terminar('vitoria');
   }
 
   private get chaveUltimo() { return `${this.id}-ultimo`; }
@@ -86,6 +95,7 @@ export class Sessao<Q, E> {
     this.relogio.zerar(s.tempo);
     if (!this.opcoes.semRelogio) this.relogio.iniciar();
     this.fase = 'jogo';
+    this.conferir();
   }
 
   /** Gera (talvez no Web Worker) e começa a partida. */
@@ -126,6 +136,7 @@ export class Sessao<Q, E> {
     }
     this.estado = novo;
     void this.salvar();
+    this.conferir();
   }
 
   desfazer() {
@@ -136,6 +147,7 @@ export class Sessao<Q, E> {
     this.podeDesfazer = this.historico.length > 0;
     this.podeRefazer = this.futuro.length > 0;
     void this.salvar();
+    this.conferir();
   }
 
   refazer() {
@@ -146,6 +158,7 @@ export class Sessao<Q, E> {
     this.podeDesfazer = true;
     this.podeRefazer = this.futuro.length > 0;
     void this.salvar();
+    this.conferir();
   }
 
   async terminar(resultado: 'vitoria' | 'derrota' | 'empate') {

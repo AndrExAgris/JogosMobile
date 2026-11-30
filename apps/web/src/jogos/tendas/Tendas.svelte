@@ -7,10 +7,10 @@
   import Status from '../../lib/jogo/Status.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
-  import { segurar } from '../../lib/jogo/segurar.ts';
+  import { gestosGrade } from '../../lib/jogo/gestos.ts';
 
   interface Estado { tendas: number[]; marcas: number[] }
-  const s = new Sessao<QuebraTendas, Estado>('tendas');
+  const s = new Sessao<QuebraTendas, Estado>('tendas', { venceu: (q, e) => analisarTendas(q, new Set(e.tendas)).resolvido });
   const TAMANHOS = [
     { id: '6', titulo: 'Pequeno', descricao: '6 × 6' },
     { id: '8', titulo: 'Médio', descricao: '8 × 8' },
@@ -19,12 +19,13 @@
   const COMO = [
     'Cada árvore tem uma tenda ao lado dela (em cima, embaixo ou dos lados), uma tenda por árvore.',
     'Toda tenda fica ao lado da sua árvore (fica vermelha se não tiver nenhuma). Tendas não se encostam, nem na diagonal. Os números da borda dizem quantas tendas há em cada linha e coluna.',
-    'Toque numa casa para pôr uma tenda; de novo para marcar grama (sem tenda); mais uma vez para limpar. Segure numa casa vazia para marcar grama direto.',
+    'Toque numa casa para pôr uma tenda; de novo para marcar grama (sem tenda); mais uma vez para limpar. Segure numa casa para marcar grama direto (ou tirar) e, sem soltar, arraste para marcar as casas por onde o dedo passar.',
   ];
 
   const tendas = $derived(new Set(s.estado?.tendas ?? []));
   const marcas = $derived(new Set(s.estado?.marcas ?? []));
   const arvores = $derived(new Set(s.quebra?.arvores ?? []));
+  const podeMarcar = (i: number) => !arvores.has(i);
   const analise = $derived(s.quebra ? analisarTendas(s.quebra, tendas) : null);
   const porLinha = $derived.by(() => {
     if (!s.quebra) return [];
@@ -55,13 +56,19 @@
     else if (m.has(i)) m.delete(i);
     else t.add(i);
     s.mudar({ tendas: [...t], marcas: [...m] });
-    if (analisarTendas(s.quebra, t).resolvido) void s.terminar('vitoria');
   }
 
-  /** Segurar numa casa marca grama direto. */
-  function descartar(i: number) {
-    if (!s.quebra || s.terminou || arvores.has(i) || tendas.has(i) || marcas.has(i)) return;
-    s.mudar({ tendas: [...tendas], marcas: [...marcas, i] });
+  /** Segurar marca a casa (ou tira a marca); arrastando depois, faz o mesmo nas casas por onde o dedo passa. */
+  function segurarCasa(i: number): 'marcar' | 'limpar' | null {
+    if (!s.quebra || !s.estado || s.terminou || tendas.has(i) || !podeMarcar(i)) return null;
+    const modo = marcas.has(i) ? 'limpar' : 'marcar';
+    marcarCasa(i, modo, true);
+    return modo;
+  }
+  function marcarCasa(i: number, modo: 'marcar' | 'limpar', guardar = false) {
+    if (!s.estado || s.terminou || tendas.has(i) || !podeMarcar(i) || marcas.has(i) === (modo === 'marcar')) return;
+    const m = modo === 'marcar' ? [...marcas, i] : [...marcas].filter((x) => x !== i);
+    s.mudar({ ...s.estado, marcas: m }, guardar);
   }
 
   onMount(() => s.carregar());
@@ -73,7 +80,7 @@
     {@const w = s.quebra.largura}
     <Status texto={s.terminou ? '' : analise.semPar ? 'Os números batem, mas alguma árvore ficou sem tenda só dela: cada tenda pertence a uma árvore.' : ''} />
     <div class="ja-centro">
-      <div class="ja-grade ja-grade-bordas" style="--ja-colunas:{w + 1}">
+      <div class="ja-grade ja-grade-bordas ja-gestos" style="--ja-colunas:{w + 1}" use:gestosGrade={{ segurar: segurarCasa, arrastar: marcarCasa }}>
         <span></span>
         {#each s.quebra.colunas as n, x (x)}
           <span class="ja-borda-numero" data-erro={analise.colunasErradas.has(x) || undefined} data-ok={porColuna[x] === n || undefined}>{n}</span>
@@ -85,7 +92,7 @@
             {#if arvores.has(i)}
               <div class="ja-grade-casa ja-arvore" role="img" aria-label="Árvore"><Icone nome="tree" /></div>
             {:else}
-              <button type="button" class="ja-grade-casa" data-grama={marcas.has(i) || undefined} aria-label={tendas.has(i) ? 'Tenda' : marcas.has(i) ? 'Grama' : 'Vazia'} onclick={() => tocar(i)} use:segurar={() => descartar(i)}>
+              <button type="button" class="ja-grade-casa" data-i={i} data-grama={marcas.has(i) || undefined} aria-label={tendas.has(i) ? 'Tenda' : marcas.has(i) ? 'Grama' : 'Vazia'} onclick={() => tocar(i)}>
                 {#if tendas.has(i)}
                   <span class="ja-icone-primaria" class:ja-erro-icone={analise.coladas.has(i) || analise.semArvore.has(i)}><Icone nome="tent" /></span>
                 {:else if marcas.has(i)}

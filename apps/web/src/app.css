@@ -1209,3 +1209,4 @@ rect.m-cor-a, rect.m-cor-b, rect.m-cor-c, circle.m-cor-a, circle.m-cor-b, circle
 .ja-pergunta-imagem { display: grid; place-items: center; width: 100%; height: 150px; }
 .ja-pergunta-bandeira { height: 120px; width: auto; max-width: 100%; border-radius: 4px; box-shadow: 0 0 0 1px var(--borda), var(--sombra-relevo); }
 .ja-pergunta-contorno { height: 150px; width: 100%; max-width: 260px; }
+.ja-gestos { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
