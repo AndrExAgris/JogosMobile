@@ -1,0 +1,46 @@
+# OpenTriviaQA, categoria hobbies (CC BY-SA 4.0). Traduzido e adaptado.
+@categoria sociedade
+@tema gastronomia
+otqa:952900de02|4|Por causa do formato do fruto, os astecas chamavam qual árvore de "ahuacatl", árvore dos testículos?|Abacateiro|Mangueira|Bananeira|Pereira
+otqa:dcec5a44ae|4|Qual fruta parece nascer numa árvore, mas na verdade vem de uma erva gigante?|Banana|Manga|Mamão|Abacate
+otqa:1732a1cd21|2|Qual doce tem feniletilamina, substância ligada à sensação de estar apaixonado?|Chocolate|Mel|Goiabada|Açúcar mascavo
+otqa:f3758a6135|1|Qual bebida tem a cafeína, a droga mais consumida do mundo, como princípio ativo?|Café|Água de coco|Suco de laranja|Leite
+otqa:b983277be4|1|A tequila tem o nome de uma cidade de qual país?|México|Chile|Espanha|Peru
+otqa:725c4ad339|1|A vodca é a bebida tradicional de qual país?|Rússia|Itália|México|Escócia
+otqa:eb3f390669|5|O pastis, aperitivo de anis, é o mais popular de qual país?|França|Itália|Suíça|Alemanha
+otqa:14b3082ed5|2|A sangria, vinho com frutas e especiarias, é típica de qual país?|Espanha|Itália|Argentina|Grécia
+otqa:c3144dcce7|4|O ouzo, aguardente com anis, é a bebida típica de qual país?|Grécia|Hungria|Turquia|Itália
+otqa:9ce7459386|3|Qual alimento vem dos Andes do Peru e da Bolívia e só ficou popular na Europa no século XVIII?|Batata|Repolho|Feijão|Trigo
+otqa:cfe9ec6753|4|No Egito Antigo, qual vegetal era venerado porque suas camadas em anéis simbolizavam a eternidade?|Cebola|Cenoura|Alho|Rabanete
+otqa:20307b5fd8|5|O zongzi, bolinho de arroz embrulhado em folha de bambu, é comida típica de qual país?|China|Tailândia|Japão|Coreia
+otqa:bc6375465a|3|O coq au vin, frango cozido no vinho, é prato típico de qual país?|França|Bélgica|Itália|Portugal
+otqa:60d9ef45f5|1|A bratwurst, salsicha de porco e vitela, é típica de qual país?|Alemanha|Itália|França|Espanha
+otqa:f0d564a17d|1|A feijoada, com feijão-preto e carne de porco, é o prato mais famoso de qual país?|Brasil|Espanha|México|Argentina
+otqa:5da6a0a5d2|4|O tzatziki, molho de iogurte com pepino e alho, é típico de qual país?|Grécia|Turquia|Líbano|Itália
+otqa:7d3b2df6d2|1|As quesadillas, tortilhas dobradas com queijo, são de qual país?|México|Espanha|Peru|Chile
+otqa:a99a30cc6c|4|Que prato é servido tradicionalmente no café da manhã no Camboja, na Tailândia e no Vietnã?|Sopa|Peixe frito|Costeleta de porco|Batata frita
+otqa:801f594f38|4|Qual café da manhã reforçado, com ovos, bacon, feijão e salsicha, vem das Ilhas Britânicas?|Café da manhã inglês|Café continental|Brunch|Café colonial
+otqa:b216f0a60f|4|O muesli, mistura de cereais e frutas, foi inventado em 1900 em qual país?|Suíça|Suécia|Irlanda|Alemanha
+otqa:fc4d6e4cfe|2|Em qual país o café da manhã típico é um café com leite e um doce (cornetto)?|Itália|Inglaterra|Escócia|Camboja
+otqa:d24b9e3ffc|2|A Fanta é um produto de qual empresa?|Coca-Cola|Pepsico|Ambev|Nestlé
+otqa:36f72720e4|3|Quem abriu o primeiro restaurante McDonald's?|Os irmãos McDonald|Ray Kroc|Walt Disney|Colonel Sanders
+otqa:b391bcfde9|2|No sushi, o que é o nori que enrola o arroz?|Alga marinha|Folha de bananeira|Cogumelo|Massa de arroz
+otqa:b0959f9d81|3|A pancetta italiana é parecida com qual alimento?|Bacon|Linguiça|Queijo|Pimentão
+otqa:936cc3e128|5|O queijo Stilton, de mofo azul, é de qual país?|Inglaterra|França|Holanda|Suíça
+otqa:8e6acb6fff|3|Qual erva, chamada de "rainha das ervas", é a base do molho pesto?|Manjericão|Salsinha|Hortelã|Alecrim
+otqa:500c508fa9|5|O macis é uma especiaria tirada do fruto de qual árvore?|Noz-moscada|Cravo-da-índia|Canela|Pimenta-do-reino
+otqa:e57afef371|2|O orégano é típico de qual região da Europa?|Mediterrâneo|Báltico|Escandinávia|Leste Europeu
+otqa:bd87af3be6|4|Qual prato escocês é cozido dentro do estômago de um carneiro?|Haggis|Ratatouille|Paella|Goulash
+otqa:441c98a368|3|Qual prato mexicano é uma tortilha recheada e coberta com molho de pimenta?|Enchilada|Polenta|Bacalhoada|Paella
+otqa:ce0782737c|2|Qual bebida é feita com vinho tinto, frutas e às vezes um pouco de rum, servida bem gelada numa jarra?|Sangria|Quentão|Caipirinha|Clericot
+otqa:d5b683c16a|5|Qual coquetel clássico leva uísque de centeio, vermute tinto, angostura e uma cereja?|Manhattan|Mojito|Cosmopolitan|Margarita
+@categoria esporte
+@tema jogos-de-mesa
+otqa:bab2198d87|2|Qual jogo de tabuleiro, patenteado em 1935 por Charles Darrow, é famoso por partidas que duram horas?|Banco Imobiliário (Monopoly)|Go|Ludo|War
+otqa:a4c5626bad|3|Qual jogo de tabuleiro 8 × 8, com peças pretas e brancas que se viram, é muito popular no Japão?|Reversi (Othello)|Go|Damas|Xadrez
+otqa:c3a506dba4|2|Qual jogo de cassino veio do "vingt-et-un", jogado na França por volta de 1700?|Vinte e Um (Blackjack)|Bingo|Roleta|Pôquer
+otqa:e5684adecf|1|Que tipo de jogo é o Scrabble (Palavras Cruzadas de tabuleiro)?|Jogo de palavras|Jogo de azar|Jogo de mímica|Jogo de cartas
+otqa:e0af80d14d|2|Pong, o primeiro videogame de sucesso comercial, imita qual jogo?|Tênis de mesa|Futebol|Jogo da velha|Basquete
+otqa:9ab7d7ac79|5|No bridge, como se chama fazer todas as treze vazas?|Grand slam|Small slam|Bate|Capote
+otqa:2cb84a8cf3|4|"Beleaguered Castle" é uma variante de que tipo de jogo de cartas?|Paciência|Pôquer|Buraco|Truco
+otqa:9e45cdf6e6|5|Qual jogo de cartas inglês, inventado pelo poeta John Suckling, é marcado num tabuleiro com pinos?|Cribbage|Canastra|Bridge|Whist

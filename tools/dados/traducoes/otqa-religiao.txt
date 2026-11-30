@@ -1,0 +1,64 @@
+# OpenTriviaQA, categoria religion-faith (CC BY-SA 4.0). Traduzido e adaptado.
+@categoria mundo
+@tema religiao
+otqa:4df1ec7a64|4|Qual destes NÃO era filho de Adão e Eva?|Enoque|Caim|Abel|Sete
+otqa:2967fcff2b|3|Quais aves Noé soltou da arca para procurar terra firme?|Corvo e pomba|Corvo e falcão|Gavião e gaio|Pomba e falcão
+otqa:a0abfa0cf2|2|Que ídolo os israelitas adoraram enquanto Moisés estava no monte Sinai?|Bezerro de ouro|Touro de prata|Carneiro de bronze|Serpente de ouro
+otqa:068cc7cc2d|1|Qual anjo anunciou a Maria que ela seria mãe de Jesus?|Gabriel|Uriel|Rafael|Miguel
+otqa:4e15e15370|5|No Apocalipse, qual é o primeiro dos quatro cavaleiros a aparecer?|O do cavalo branco|O do cavalo preto|O do cavalo vermelho|O do cavalo amarelo
+otqa:8acc7b1c43|3|Complete: "Bem-aventurados os pobres de espírito, porque..."|deles é o Reino dos Céus|serão consolados|serão chamados filhos de Deus|verão a Deus
+otqa:19e016925e|3|Pela tradição, quem escreveu os cinco primeiros livros da Bíblia?|Moisés|Adão|José|Abraão
+otqa:e7d8cd19eb|5|Segundo a Bíblia, quantas esposas e concubinas teve o rei Salomão?|Mil|Duas mil|Quinhentas|Cem
+otqa:1c7f7a6d3f|3|Quem escreveu mais livros (cartas) do Novo Testamento?|Paulo|Davi|João|Pedro
+otqa:ac8b435a9b|3|Quem escreveu o Apocalipse, exilado na ilha de Patmos?|João|Paulo|Pedro|Tiago
+otqa:63a664eaa0|1|Segundo a tradição, com quantos anos Jesus foi crucificado?|33|27|40|30
+otqa:d11b6f1b5f|4|Quem pediu a Pilatos o corpo de Jesus para sepultá-lo?|José de Arimateia|Nicodemos|Maria Madalena|Pedro
+otqa:3501d28159|4|Qual era a profissão do evangelista Lucas?|Médico|Cobrador de impostos|Carpinteiro|Pescador
+otqa:46b6825dc7|1|Quem cometeu o primeiro assassinato da Bíblia?|Caim|Abel|Adão|Esaú
+otqa:626db844c7|1|Na Bíblia, quem era o pai adotivo de Jesus na Terra?|José|Joaquim|Zacarias|Davi
+otqa:cfc4e77a2a|1|Segundo os Evangelhos de Mateus e Lucas, em que cidade Jesus nasceu?|Belém|Jerusalém|Nazaré|Cafarnaum
+otqa:cfd6f5091b|4|Na passagem em que Jesus expulsa demônios de um homem, para quais animais os espíritos vão?|Porcos|Abutres|Corvos|Vacas
+otqa:4268837c2b|2|Como a Igreja Católica chama o lugar de purificação das almas antes do céu?|Purgatório|Limbo|Apocalipse|Paraíso
+otqa:9776e5ef36|4|Como se chama a parte da missa em que o padre pede a transformação do pão e do vinho no corpo e sangue de Cristo?|Consagração|Ofertório|Comunhão|Ato penitencial
+otqa:428d47de2f|4|O Grande Cisma de 1054 dividiu o cristianismo em quais igrejas?|Católica e Ortodoxa|Católica e Protestante|Católica e Anglicana|Ortodoxa e Copta
+otqa:7c3e627653|5|Na criação do mundo no Gênesis, em que dia foram criados o Sol, a Lua e as estrelas?|Quarto|Segundo|Terceiro|Quinto
+otqa:3c50da6c21|4|Na Bíblia, quem era a sogra de Rute?|Noemi|Orfa|Raquel|Sara
+otqa:3b468f7372|4|Quem acompanhou, pela margem do Nilo, o cesto com o bebê Moisés?|A irmã dele|O irmão dele|A mãe dele|O pai dele
+otqa:4ea2a16b93|3|Como se chamava o irmão de Moisés?|Aarão|Josué|Calebe|Elias
+otqa:8d0b1c39e4|5|Qual foi a nona praga do Egito?|Escuridão|Morte dos primogênitos|Piolhos|Rãs
+otqa:8a8f81339f|4|Qual é o único ser chamado de arcanjo na Bíblia?|Miguel|Gabriel|Rafael|Lúcifer
+otqa:33d7c6d1d5|4|Quem era o imperador de Roma quando Jesus morreu?|Tibério|Augusto|Calígula|Nero
+otqa:41e653b08c|2|Qual era o nome do apóstolo Paulo antes da conversão?|Saulo|Simão|Levi|Tomé
+otqa:f2d37c7f6b|4|Qual é a ordem dos cinco primeiros livros da Bíblia?|Gênesis, Êxodo, Levítico, Números, Deuteronômio|Gênesis, Levítico, Êxodo, Números, Deuteronômio|Gênesis, Êxodo, Números, Deuteronômio, Levítico|Êxodo, Gênesis, Levítico, Números, Deuteronômio
+otqa:f31c4c60ca|5|No livro de Ester, Ester toma o lugar de qual rainha desobediente?|Vasti|Rute|Jezabel|Rainha de Sabá
+otqa:e9770d3e04|5|Qual juíza de Israel levou o povo à vitória contra Sísera?|Débora|Rebeca|Lia|Sara
+otqa:2f6b6caf72|3|O rei Davi viu qual mulher se banhando e a desejou, mesmo sendo casada?|Betsabá|Abigail|Mical|Dalila
+otqa:c437cb0e9a|5|Qual mulher da Bíblia, que não conseguia ter filhos, foi mãe do profeta Samuel?|Ana|Abigail|Penina|Agar
+otqa:4bb3b673dd|3|Como se chama o Ano-Novo judaico?|Rosh Hashaná|Yom Kipur|Hanucá|Shabat
+otqa:fb104b14ef|3|Quem são os três patriarcas do judaísmo?|Abraão, Isaque e Jacó|Moisés, Davi e Abraão|Abraão, Davi e Moisés|Davi, Josué e Salomão
+otqa:d7ce16504f|3|Em qual festa judaica se come pão sem fermento (matzá)?|Pessach|Rosh Hashaná|Hanucá|Yom Kipur
+otqa:cfc8dadd73|5|Como se chama o xale de oração usado pelos judeus nas rezas da manhã?|Talit|Quipá|Mezuzá|Shofar
+otqa:d0ec9a2e3e|5|A obra de qual pensador judeu medieval influenciou Tomás de Aquino?|Maimônides|Rashi|Spinoza|Ibn Gabirol
+otqa:e1734cd783|4|Como se chamam os ensinamentos básicos de Buda sobre o sofrimento?|As Quatro Nobres Verdades|Os Dez Mandamentos|Os Cinco Pilares|As Três Joias
+otqa:22889e09c2|3|Qual era o nome de nascimento de Buda?|Sidarta Gautama|Ananda|Ashoka|Nagarjuna
+otqa:f76f1037f8|4|No budismo, qual é o caminho para acabar com o sofrimento?|O Nobre Caminho Óctuplo|Os Dez Mandamentos|A meditação transcendental|Os Cinco Pilares
+otqa:a81527e871|2|O budismo nasceu, no século V a.C., em qual país atual?|Índia|China|Tailândia|Japão
+otqa:0a2baa9596|3|Qual vertente japonesa do budismo valoriza a meditação sentada?|Zen|Tantra|Theravada|Shinto
+otqa:e777af177b|4|As mandalas de areia são tradição de qual budismo?|Tibetano|Zen|Theravada|Nichiren
+otqa:3fac3cacac|4|No budismo e no hinduísmo, como se chama o ciclo de nascimentos e mortes?|Samsara|Nirvana|Dharma|Mantra
+otqa:957840d3b0|3|Qual santo, padroeiro das crianças, inspirou o Papai Noel?|São Nicolau|Santo Antônio|São Francisco|São Jorge
+otqa:e720098f2a|4|São Bento, autor da famosa regra, é padroeiro de quem?|Dos monges|Dos músicos|Dos pescadores|Dos médicos
+otqa:243658ed2b|2|Qual santo é invocado para achar objetos perdidos?|Santo Antônio|São Judas Tadeu|São Pedro|São Jorge
+otqa:fd77b6710b|2|Qual santo é padroeiro dos animais e da natureza?|São Francisco de Assis|São Bento|São Jorge|São Lázaro
+otqa:5dcacdbe0a|5|Qual santo, que traduziu a Bíblia para o latim, é padroeiro dos bibliotecários?|São Jerônimo|São Tomás de Aquino|Santo Agostinho|São Gregório
+otqa:384b6ea893|3|A qual santa se reza pela saúde dos olhos?|Santa Luzia|Santa Rita|Santa Clara|Santa Ana
+otqa:37bcc69495|4|Quais deuses formam a trindade do hinduísmo?|Brahma, Vishnu e Shiva|Shiva, Krishna e Kali|Ganesha, Lakshmi e Shiva|Buda, Brahma e Ganesha
+otqa:c2ad2dfed5|2|Qual é o rio mais sagrado para os hindus?|Ganges|Indo|Brahmaputra|Mekong
+otqa:4cf8794ec1|5|Quem são os protagonistas da epopeia indiana "Ramayana"?|Rama e Sita|Brahma e Vishnu|Krishna e Radha|Shiva e Parvati
+otqa:a163e69ffe|2|O deus hindu Ganesha tem cabeça de qual animal?|Elefante|Cobra|Leão|Macaco
+otqa:94a698d4b5|4|Krishna é uma encarnação (avatar) de qual deus hindu?|Vishnu|Shiva|Brahma|Indra
+otqa:db5627a298|4|No sistema de castas da Índia, qual casta fica no topo?|Brâmanes (sacerdotes)|Xátrias (guerreiros)|Vaixás (comerciantes)|Sudras (servos)
+otqa:1d8d7dc6e8|4|A revolução de escravos do Haiti, que começou em 1791 com uma cerimônia vodu, terminou com a independência em que ano?|1804|1822|1789|1888
+otqa:93fab4f55d|4|Qual religião afro-americana de Cuba, parecida com o vodu do Haiti, mistura orixás e santos católicos?|Santería|Candomblé|Umbanda|Rastafári
+otqa:acc1a4638c|2|Que baralho de 78 cartas, com figuras como a Morte e o Louco, é usado para "ler a sorte"?|Tarô|Baralho cigano|Truco|Runa
+otqa:2adc1370cf|2|Como se chama a leitura da sorte pelas linhas da mão?|Quiromancia|Cartomancia|Numerologia|Astrologia

@@ -46,7 +46,7 @@ const FAMILIAS: Record<string, string> = {
 export function familia(t = 'outro'): string {
   if (FAMILIAS[t]) return FAMILIAS[t];
   const tema = t.includes(':') ? t.slice(t.indexOf(':') + 1) : t;
-  if (/historia|seculo|guerra|idade-media/.test(tema)) return 'historia';
+  if (/guerra|seculo-xx$/.test(tema)) return 'seculo-xx';
   return tema;
 }
 

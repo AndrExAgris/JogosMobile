@@ -1,0 +1,132 @@
+# OpenTriviaQA, categoria people (CC BY-SA 4.0). Traduzido e adaptado.
+@categoria sociedade
+@tema personalidades
+otqa:a3fc1dacbe|2|Qual casal de cientistas descobriu o polônio e o rádio e ganhou o Nobel de Física de 1903?|Marie e Pierre Curie|Antoine e Marie Lavoisier|Max e Marie Planck|Niels e Margrethe Bohr
+otqa:1b38993835|3|O conquistador francês pediu Josefina em casamento, e ela hesitou antes de aceitar. Quem era ele?|Napoleão Bonaparte|Luís XVI|Carlos Magno|Robespierre
+otqa:cf2fd1b434|2|Qual é o casal de assaltantes mais famoso da história, formado por Parker e Barrow?|Bonnie e Clyde|Sid e Nancy|Romeu e Julieta|Mickey e Mallory
+otqa:d2fa335864|3|Em 9 de abril de 2005, qual casal da realeza britânica se casou, depois de um romance que vinha desde 1970?|Charles e Camilla|William e Kate|Harry e Meghan|Andrew e Sarah
+otqa:d292384fe9|1|Edson Arantes do Nascimento é o nome de batismo de quem?|Pelé|Garrincha|Zico|Didi
+otqa:16ac52c538|5|Qual é o apelido do golfista Jack Nicklaus?|Urso Dourado|Águia Dourada|Tigre|Tubarão Branco
+otqa:d70f1c3da0|1|Quem fez o famoso discurso "Eu tenho um sonho"?|Martin Luther King Jr.|Malcolm X|Nelson Mandela|Barack Obama
+otqa:6ff8447a61|2|Quem foi a primeira mulher a ser primeira-ministra do Reino Unido?|Margaret Thatcher|Theresa May|Rainha Vitória|Indira Gandhi
+otqa:04c18a6563|1|Quem foi o primeiro presidente eleito democraticamente na África do Sul?|Nelson Mandela|Desmond Tutu|Thabo Mbeki|Jacob Zuma
+otqa:49c5b3d820|1|Quem liderou a luta pacífica pela independência da Índia?|Mahatma Gandhi|Jawaharlal Nehru|Indira Gandhi|Dalai Lama
+otqa:a46ea219d4|2|Qual primeiro-ministro britânico é lembrado por liderar o país na Segunda Guerra?|Winston Churchill|Neville Chamberlain|Clement Attlee|Margaret Thatcher
+otqa:898d519d2e|2|Qual título religioso significa "o desperto" ou "o iluminado"?|Buda|Messias|Dalai Lama|Profeta
+otqa:1ed660ae15|3|Qual ator foi médico na série "Plantão Médico" (ER) antes de virar astro do cinema?|George Clooney|Brad Pitt|Tom Hanks|Matt Damon
+otqa:1debb53b16|1|Quem disse "Um pequeno passo para o homem, um salto gigante para a humanidade"?|Neil Armstrong|Buzz Aldrin|Yuri Gagarin|John Glenn
+otqa:f4c46a17bb|1|Qual boxeador dizia que flutuava como uma borboleta e picava como uma abelha?|Muhammad Ali|Mike Tyson|George Foreman|Joe Frazier
+otqa:387522b8ac|3|Qual estilista disse "A moda passa, o estilo permanece"?|Coco Chanel|Yves Saint Laurent|Giorgio Armani|Donatella Versace
+otqa:cee2c55e07|5|Henry Ford dizia que qualidade é fazer certo quando...|ninguém está olhando|todos estão olhando|mandam fazer|dá vontade
+otqa:12465688ea|4|Qual escritor de terror publicou livros com o pseudônimo Richard Bachman para ver se venderiam sem o seu nome?|Stephen King|Dean Koontz|Clive Barker|Anne Rice
+otqa:f84b298428|4|Lewis Carroll, autor de "Alice no País das Maravilhas", era o pseudônimo de quem?|Charles Lutwidge Dodgson|Charles Dickens|Edward Lear|Arthur Conan Doyle
+otqa:07e3172aff|5|Qual poeta chileno trocou o nome de batismo, Neftalí Reyes, para o pai não descobrir que escrevia versos?|Pablo Neruda|Gabriela Mistral|Vicente Huidobro|Nicanor Parra
+otqa:d0768c1f31|5|Qual contista americano começou a escrever na prisão, onde foi parar por desviar dinheiro do banco em que trabalhava?|O. Henry|Mark Twain|Edgar Allan Poe|Jack London
+otqa:0a27427a88|2|O pirata Long John Silver, de "A Ilha do Tesouro", não tem qual parte do corpo?|Uma perna|Um olho|Um braço|Uma mão
+otqa:737f878f19|5|Em 1967, John Lennon comprou uma ilha chamada Dorinish. Onde ela fica?|Irlanda|Mar Mediterrâneo|Mar do Japão|Mar do Caribe
+otqa:0dbb2131e7|4|Qual era o apelido de John Simon Ritchie, baixista dos Sex Pistols?|Sid Vicious|Johnny Rotten|Joe Strummer|Billy Idol
+otqa:ede9279477|1|Qual John fundou os Quarrymen, a banda que viraria os Beatles?|John Lennon|John Travolta|John Mayer|John Legend
+otqa:f43f4d8967|2|Qual presidente americano disse "Não pergunte o que seu país pode fazer por você, pergunte o que você pode fazer por seu país"?|John F. Kennedy|Abraham Lincoln|Franklin Roosevelt|Barack Obama
+otqa:2346bfe150|4|Qual ator de "Pulp Fiction" é piloto e tem aviões próprios, até um Boeing?|John Travolta|Samuel L. Jackson|Bruce Willis|Tim Roth
+otqa:12ae114bd1|2|Qual George criou a saga "Star Wars", recusada no começo pelos grandes estúdios?|George Lucas|George Clooney|George Miller|George Romero
+otqa:13db80e10d|2|Qual ator interpretou Axel Foley, de "Um Tira da Pesada", e o Professor Aloprado?|Eddie Murphy|Will Smith|Jim Carrey|Chris Rock
+otqa:71b79c098f|2|Quem interpretou Edward Lewis, par de Julia Roberts em "Uma Linda Mulher"?|Richard Gere|Kevin Costner|Tom Hanks|Hugh Grant
+otqa:5e99de7cf9|1|Quem interpretou "Edward Mãos de Tesoura" (1990)?|Johnny Depp|Tom Cruise|Keanu Reeves|Brad Pitt
+otqa:cf7b1cac94|4|Em qual programa de TV Elvis Presley só podia ser filmado da cintura para cima?|The Ed Sullivan Show|The Tonight Show|Saturday Night Live|American Bandstand
+@categoria mundo
+@tema historia-antiga
+otqa:64b7170654|2|Depois da morte de Júlio César, Cleópatra se uniu a qual general romano?|Marco Antônio|Otávio|Pompeu|Brutus
+otqa:18310f5e88|3|Qual imperador romano se declarou deus e quis pôr a própria estátua no Templo de Jerusalém?|Calígula|Júlio César|Cláudio|Trajano
+otqa:5b01ae9e4e|5|O imperador Tibério pertencia a qual dinastia?|Júlio-Claudiana|Severa|Flaviana|Antonina
+otqa:d91ef32fa3|3|Qual rainha egípcia, famosa pelo busto de calcário, era esposa de Akhenaton?|Nefertiti|Hatshepsut|Cleópatra|Nefertari
+@tema religiao
+otqa:48d81f101f|3|Segundo os Evangelhos, como morreu João Batista?|Foi decapitado|Foi enforcado|Afogou-se|Foi crucificado
+otqa:4e6c95844f|1|Em qual país nasceu o papa João Paulo II?|Polônia|Alemanha|Espanha|Holanda
+otqa:a6e4da2e69|4|Qual papa foi o primeiro não italiano desde Adriano VI, no século XVI?|João Paulo II|João Paulo I|Bento XVI|João XXIII
+@tema idade-media
+otqa:d59684613e|3|Qual czar russo ganhou o apelido de "Grózni", por ser cruel, e matou o próprio filho num ataque de fúria?|Ivan, o Terrível|Pedro, o Grande|Alexandre I|Nicolau II
+otqa:9980eb8ca0|2|Qual príncipe da Valáquia, apelidado de "o Empalador", inspirou o vampiro Drácula?|Vlad Tepes|Matias Corvino|Estêvão, o Grande|Mircea, o Velho
+otqa:160efc0d53|5|O nome "Drácula" vem da ordem de cavalaria a que pertencia o pai de Vlad. Qual era?|Ordem do Dragão|Ordem dos Templários|Ordem de Malta|Ordem da Jarreteira
+otqa:a58e18c8c5|3|Vlad, o Empalador, passou a vida combatendo qual império?|Otomano|Russo|Austro-Húngaro|Bizantino
+otqa:167062e936|3|Qual foi o grande amor do poeta Dante Alighieri, que aparece na "Divina Comédia"?|Beatriz|Laura|Julieta|Fiammetta
+@tema historia-moderna
+otqa:6e411becc4|3|Qual conquistador espanhol derrotou os astecas, no atual México?|Hernán Cortés|Francisco Pizarro|Cristóvão Colombo|Fernão de Magalhães
+otqa:3ab052aa44|1|Qual navegador português abriu o caminho marítimo da Europa para a Índia, contornando a África?|Vasco da Gama|Pedro Álvares Cabral|Bartolomeu Dias|Fernão de Magalhães
+otqa:52ecbfd5c7|2|Qual viajante veneziano chegou à corte de Kublai Khan no século XIII?|Marco Polo|Vasco da Gama|Fernão de Magalhães|Ibn Battuta
+otqa:763758b568|1|Qual navegador chegou à América achando que tinha encontrado um novo caminho para as Índias?|Cristóvão Colombo|Américo Vespúcio|Pedro Álvares Cabral|Vasco da Gama
+otqa:558d52d69a|4|Qual corsário inglês deu a volta ao mundo entre 1577 e 1580?|Francis Drake|Walter Raleigh|James Cook|Horatio Nelson
+otqa:1534093268|2|Quais reis da Espanha financiaram a viagem de Colombo em 1492?|Fernando e Isabel|Filipe II e Maria|Carlos V e Isabel de Portugal|Afonso e Leonor
+otqa:62450f5937|3|Qual destas NÃO foi esposa do rei Henrique VIII da Inglaterra?|Anne Hathaway|Catarina de Aragão|Catarina Parr|Ana Bolena
+otqa:bb6bdd902e|2|Quem era o marido da rainha Maria Antonieta?|Luís XVI|Luís XIV|Napoleão|Luís XV
+@tema seculo-xx
+otqa:c088d6c074|2|Quem fundou o primeiro partido fascista, na Itália?|Benito Mussolini|Adolf Hitler|Francisco Franco|António Salazar
+otqa:f78b3b1cba|3|Qual ditador governou a Espanha de 1939 a 1975?|Francisco Franco|António Salazar|Benito Mussolini|Miguel Primo de Rivera
+otqa:ef7e4f09b9|2|Qual general deu o golpe de 1973 no Chile e governou como ditador até 1990?|Augusto Pinochet|Alfredo Stroessner|Jorge Videla|Fidel Castro
+otqa:17b363506d|3|Qual ditador da Romênia foi executado com a esposa, Elena, em 1989?|Nicolae Ceaușescu|Todor Jivkov|Erich Honecker|Josip Tito
+otqa:229cba6cf5|4|Qual capitão britânico morreu em 1912 voltando do Polo Sul, depois de chegar lá semanas depois de Amundsen?|Robert Scott|James Cook|Ernest Shackleton|Fernão de Magalhães
+@categoria ciencia
+@tema invencoes
+otqa:a711a4be64|2|Qual explorador dos mares ajudou a criar o equipamento de mergulho autônomo (aqualung)?|Jacques Cousteau|Ernest Shackleton|Thor Heyerdahl|Amyr Klink
+otqa:c5a432c551|5|Qual doença do sangue, que causa sensibilidade à luz, é às vezes ligada às lendas de vampiros?|Porfiria|Anemia falciforme|Hemofilia|Leucemia
+@categoria artes
+@tema literatura
+otqa:c5fa97e244|1|De qual livro de George Orwell vem a expressão "Grande Irmão"?|1984|A Revolução dos Bichos|Admirável Mundo Novo|Fahrenheit 451
+otqa:43db324910|4|Qual dramaturgo irlandês ganhou o Nobel de Literatura de 1925 e recusou o dinheiro do prêmio?|George Bernard Shaw|Oscar Wilde|James Joyce|Samuel Beckett
+otqa:9d7355920e|3|Qual autor de "As Vinhas da Ira" ganhou o Nobel de Literatura de 1962?|John Steinbeck|Ernest Hemingway|William Faulkner|John Updike
+otqa:158bc04ef5|3|Na peça "Cyrano de Bergerac", quem é o grande amor do poeta narigudo?|Roxane|Julieta|Beatriz|Dulcineia
+@categoria sociedade
+@tema mitologia
+otqa:cef7a78748|1|Na mitologia grega, quem era a esposa de Zeus?|Hera|Juno|Afrodite|Atena
+@categoria sociedade
+@tema personalidades
+otqa:a55ea80aaf|1|Qual pintor surrealista catalão, de bigode famoso, pintou "A Persistência da Memória", com relógios derretidos?|Salvador Dalí|Joan Miró|Pablo Picasso|René Magritte
+otqa:bb5e79ab04|2|Quem era o vocalista e guitarrista do Nirvana, autor de "Smells Like Teen Spirit"?|Kurt Cobain|Eddie Vedder|Chris Cornell|Dave Grohl
+otqa:d22c29de39|3|Qual atriz fazia par com David Duchovny em "Arquivo X"?|Gillian Anderson|Julianne Moore|Jodie Foster|Minnie Driver
+otqa:7cc9febfd0|2|Qual cantor, autor de "Purple Rain", era conhecido como um gênio da música?|Prince|Michael Jackson|Lionel Richie|Stevie Wonder
+otqa:02d03f9ba1|3|O ursinho de pelúcia ("teddy bear") ganhou o nome de qual presidente, que se recusou a atirar num urso numa caçada?|Theodore Roosevelt|Franklin Roosevelt|Abraham Lincoln|George Washington
+otqa:d6fbb11710|4|De quem é a frase "Assuma uma virtude, se não a tem", dita por Hamlet à mãe?|William Shakespeare|Oscar Wilde|Charles Dickens|Molière
+otqa:679c41bd70|4|Quem disse que, na medida em que as leis da matemática se referem à realidade, elas não são certas?|Albert Einstein|Isaac Newton|Aristóteles|Galileu
+otqa:7eb6cc7223|2|Qual filósofo escreveu a famosa frase "Deus está morto"?|Friedrich Nietzsche|Jean-Paul Sartre|Blaise Pascal|Karl Marx
+otqa:3625faffb0|4|Quem brincou que "as roupas fazem o homem; gente pelada tem pouca influência na sociedade"?|Mark Twain|Charles Dickens|Oscar Wilde|Voltaire
+otqa:56a83e1513|3|Quem disse "Perdoe sempre os seus inimigos; nada os irrita tanto"?|Oscar Wilde|Napoleão|Esopo|Churchill
+otqa:87ff345ba8|2|Qual ator estrelou "Sindicato de Ladrões", "Um Bonde Chamado Desejo" e "O Poderoso Chefão"?|Marlon Brando|Al Pacino|James Dean|Paul Newman
+otqa:fcc916ff42|5|Qual atriz foi agarrada pelo gorila no "King Kong" original, de 1933?|Fay Wray|Joan Crawford|Greta Garbo|Bette Davis
+otqa:62c06ce431|2|Quem foi a primeira pessoa a ganhar dois prêmios Nobel?|Marie Curie|Linus Pauling|Albert Einstein|Madre Teresa
+otqa:0179934292|5|Quem foi a primeira mulher a se formar em medicina nos Estados Unidos, em 1849?|Elizabeth Blackwell|Florence Nightingale|Marie Curie|Clara Barton
+otqa:80da7540ba|3|Em qual bairro de Londres Jack, o Estripador, atacou suas vítimas?|Whitechapel|Soho|Westminster|Notting Hill
+otqa:046025aa60|4|Os crimes de Jack, o Estripador, aconteceram em que ano?|1888|1820|1910|1945
+otqa:f8358bbe43|1|Como se chamam os filhos da princesa Diana e do rei Charles?|William e Harry|Harry e George|Charles e William|William e Andrew
+otqa:274a28edbc|4|Qual era a profissão de Diana Spencer antes de virar princesa?|Professora de educação infantil|Atriz|Estilista|Enfermeira
+otqa:827476120f|4|Quem foi a primeira mulher do mundo a ser primeira-ministra, no Sri Lanka, em 1960?|Sirimavo Bandaranaike|Indira Gandhi|Golda Meir|Margaret Thatcher
+otqa:c42bfd4fc4|4|Quem foi a primeira mulher presidente da Argentina, em 1974, depois da morte do marido?|Isabel Perón|Eva Perón|Cristina Kirchner|Michelle Bachelet
+otqa:17722ae70d|2|Quem foi primeira-ministra da Índia por 15 anos, a partir de 1966?|Indira Gandhi|Benazir Bhutto|Sonia Gandhi|Golda Meir
+otqa:fc96be4520|3|Quem foi, em 1988, a primeira mulher a chefiar o governo de um país muçulmano, o Paquistão?|Benazir Bhutto|Indira Gandhi|Malala Yousafzai|Sirimavo Bandaranaike
+otqa:3207a89214|2|Qual traficante colombiano chegou a ser um dos homens mais ricos do mundo nos anos 1980?|Pablo Escobar|Manuel Noriega|El Chapo|Carlos Lehder
+otqa:b702ed6542|4|Qual ditador do Panamá foi deposto pelos Estados Unidos em 1989 e condenado por tráfico de drogas?|Manuel Noriega|Omar Torrijos|Anastasio Somoza|Fulgencio Batista
+otqa:10f04b6283|3|Quem interpretou Mary em "Quem Vai Ficar com Mary?" (1998)?|Cameron Diaz|Renée Zellweger|Reese Witherspoon|Gwyneth Paltrow
+otqa:b30d0d56cc|2|Em qual clube David Beckham jogava antes de ir para o Real Madrid, em 2003?|Manchester United|Arsenal|Bayern de Munique|Chelsea
+otqa:935576e5d8|3|Qual tenista russa ganhou Wimbledon em 2004, aos 17 anos?|Maria Sharapova|Anna Kournikova|Svetlana Kuznetsova|Elena Dementieva
+otqa:6a32eb05b5|3|Marie Curie ganhou o Nobel em 1903 e em 1911. Em quais áreas?|Física e Química|Física e Paz|Química e Medicina|Medicina e Física
+otqa:2966a848b7|5|Qual banda sueca tinha Marie Fredriksson como vocalista?|Roxette|ABBA|Ace of Base|The Cardigans
+@categoria mundo
+@tema historia-moderna
+otqa:245ab3e929|3|Como se chama a bandeira pirata com a caveira e os ossos cruzados?|Jolly Roger|Union Jack|Black Pearl|Skull Flag
+otqa:0a7f4f3a97|5|Qual pirata do Caribe, do século XVIII, se disfarçava de homem antes de ser descoberta?|Anne Bonny|Grace O'Malley|Cheng I Sao|Mary Read
+otqa:acf36c1b79|3|A rainha Maria I da Inglaterra ganhou o apelido de "Maria Sanguinária" por perseguir qual grupo?|Protestantes|Católicos|Judeus|Muçulmanos
+otqa:0932469385|1|Qual rei da França, do século XVII, ficou conhecido como Rei Sol?|Luís XIV|Luís XVIII|Henrique IV|Carlos Magno
+otqa:d22a700d26|5|Qual rei da Inglaterra, que reinou de 1714 a 1727, não falava inglês?|Jorge I|Eduardo II|Ricardo III|Henrique VIII
+@tema historia-antiga
+otqa:7ff615e396|5|Antes de homenagear o imperador Augusto, como se chamava o mês de agosto?|Sextilis|Quintilis|Septembris|Februarius
+otqa:1db0ca6881|4|Quem virou imperador de Roma depois do assassinato de Calígula, em 41 d.C.?|Cláudio|Nero|Tibério|Vespasiano
+otqa:df4178ef27|2|O imperador Nero culpou qual grupo pelo incêndio de Roma e passou a persegui-lo?|Os cristãos|Os judeus|Os gauleses|Os egípcios
+otqa:df8de7fcb5|4|Qual imperador começou a construção do Coliseu, terminado pelo filho Tito?|Vespasiano|Marco Aurélio|Trajano|Adriano
+otqa:25d3bc010c|4|Sob qual imperador o cristianismo virou religião oficial do Império Romano, em 380?|Teodósio|Constantino|Juliano|Diocleciano
+otqa:573b488c80|2|Carlos Magno era rei de qual povo germânico?|Francos|Vikings|Godos|Saxões
+@tema seculo-xx
+otqa:29181eb2b4|2|Qual presidente americano fez o famoso discurso de Gettysburg, em 1863?|Abraham Lincoln|George Washington|Thomas Jefferson|Ulysses Grant
+@categoria artes
+@tema literatura
+otqa:0d8d5c590f|1|Qual romance gótico Mary Shelley escreveu em 1818?|Frankenstein|Drácula|O Retrato de Dorian Gray|O Médico e o Monstro
+otqa:897aae3271|3|Quem escreveu "O Último dos Moicanos"?|James Fenimore Cooper|Mark Twain|Herman Melville|Jack London
+otqa:b4f87cd3cf|5|Quem escreveu o livro infantil que deu origem ao filme "Shrek"?|William Steig|Roald Dahl|Dr. Seuss|Maurice Sendak
+otqa:b3bd13cae2|4|Qual ator interpretou o Dr. McCoy, o "Magro", na série original de "Jornada nas Estrelas"?|DeForest Kelley|Leonard Nimoy|William Shatner|James Doohan

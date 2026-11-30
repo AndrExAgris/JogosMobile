@@ -1,0 +1,67 @@
+# OpenTriviaQA, categoria world (CC BY-SA 4.0). Traduzido e adaptado.
+@categoria mundo
+@tema seculo-xx
+otqa:15be0ba6f5|4|Qual país resistiu às invasões da União Soviética na Segunda Guerra, mesmo perdendo território, e entrou na União Europeia em 1995?|Finlândia|Polônia|Tchecoslováquia|Hungria
+otqa:7610642eaa|4|Qual ex-república soviética manteve os laços mais estreitos com a Rússia depois de 1991?|Belarus|Ucrânia|Letônia|Geórgia
+otqa:f66b4a5cdf|5|Qual país, antigo centro de um império, foi ocupado pelos Aliados em 1945 e só recuperou a independência em 1955?|Áustria|Bélgica|Dinamarca|Hungria
+otqa:211052c02c|4|Derrotada em 1895, a China teve de ceder qual ilha ao Japão, recuperando-a só depois da Segunda Guerra?|Taiwan|Hainan|Hong Kong|Okinawa
+otqa:a003b94858|3|Qual país, colonizado por Portugal, foi ocupado pela Indonésia de 1975 a 1999?|Timor-Leste|Brunei|Mianmar|Filipinas
+otqa:3543c22995|3|A França conquistou qual país asiático no século XIX e só saiu de lá em 1954?|Vietnã|Tailândia|Coreia|Indonésia
+@tema historia-moderna
+otqa:1fd0b496f3|4|Entre 1772 e 1795, Rússia, Prússia e Áustria dividiram entre si qual país, que só voltou a ser independente em 1918?|Polônia|Eslováquia|Hungria|Lituânia
+otqa:751b07d634|5|Qual país do Caribe foi dominado pelo Haiti por 22 anos e só se tornou independente em 1844?|República Dominicana|Cuba|Porto Rico|Jamaica
+otqa:8451425ea8|3|Em 1666, um grande incêndio destruiu boa parte de qual capital europeia?|Londres|Roma|Paris|Viena
+otqa:dde1d76113|2|Bartolomeu Dias chamou a ponta sul da África de Cabo das Tormentas, mas o rei de Portugal mudou o nome para qual?|Cabo da Boa Esperança|Cabo Verde|Cabo Bojador|Cabo Agulhas
+otqa:45fba44501|3|Qual destes pares de navegador e lugar a que chegou está ERRADO?|Cabral e Uruguai|Cortés e México|Pizarro e Peru|Colombo e Antilhas
+@tema historia-antiga
+otqa:2a21d79123|5|A lista das Sete Maravilhas do Mundo Antigo, de Antípatro de Sídon, foi feita em que século?|II a.C.|VI a.C.|VII d.C.|III d.C.
+otqa:b3bccb540b|2|A Grande Pirâmide de Gizé, a mais antiga das Sete Maravilhas, foi construída há quanto tempo?|Uns 4.500 anos|Uns 1.000 anos|Uns 2.000 anos|Uns 10.000 anos
+otqa:ef21aef6b7|4|Segundo a lenda, para que foram feitos os Jardins Suspensos da Babilônia?|Para consolar a esposa do rei, saudosa das montanhas|Para imitar o céu|Para agradar aos deuses|Para alimentar a cidade
+otqa:f3008bac78|5|A estátua de Zeus em Olímpia, uma das Sete Maravilhas, era feita principalmente de quê?|Marfim e ouro|Bronze|Mármore|Granito
+otqa:d6c425fbb0|5|A palavra "mausoléu" vem do túmulo de Mausolo, rei da Cária. Quem mandou construí-lo?|Artemísia, irmã e esposa dele|O filho dele|Alexandre, o Grande|Os sacerdotes de Ártemis
+@tema cidades
+otqa:c39fbee787|3|Qual capital tem um nome que, em japonês, significa "capital do leste"?|Tóquio|Quioto|Osaka|Nagoya
+otqa:a61d5d5cb1|2|Qual grande cidade fica em dois continentes, Europa e Ásia?|Istambul|Cairo|Atenas|Moscou
+otqa:a18ebe536e|1|Em qual cidade fica o Portão de Brandemburgo, que marcava a divisão entre as duas Alemanhas?|Berlim|Munique|Frankfurt|Bonn
+otqa:5a9b9aa26e|1|Qual cidade italiana é famosa pelos canais e gôndolas?|Veneza|Nápoles|Florença|Milão
+otqa:d977fd73ad|4|Qual capital sul-americana, entre o deserto e o mar, era chamada de "Cidade dos Reis"?|Lima|Quito|Santiago|Caracas
+otqa:eeec5a9406|1|Em qual cidade australiana fica a famosa Ópera com teto em forma de conchas?|Sydney|Melbourne|Brisbane|Camberra
+otqa:15d871db47|4|Qual cidade, capital constitucional da Bolívia, é chamada de "cidade branca"?|Sucre|La Paz|Cochabamba|Potosí
+otqa:9a09229f0c|3|A famosa corrida de touros pelas ruas, a festa de São Firmino, acontece em qual cidade espanhola?|Pamplona|Sevilha|Barcelona|Valência
+otqa:ebdb6f7ce9|5|Qual capital do Leste Europeu, com bulevares e prédios da Belle Époque, era chamada de "Pequena Paris"?|Bucareste|Belgrado|Sófia|Budapeste
+otqa:bddf5e2c0a|1|Em qual cidade fica a Cidade Proibida?|Pequim|Xangai|Hong Kong|Cantão
+otqa:0c415f3921|3|Em qual cidade indiana fica o Taj Mahal?|Agra|Nova Délhi|Mumbai|Jaipur
+otqa:997dff1fff|5|Qual cidade indiana é conhecida como "Cidade Rosa"?|Jaipur|Agra|Calcutá|Goa
+otqa:991f348d26|2|Qual cidade italiana fica perto das ruínas de Pompeia e do Vesúvio?|Nápoles|Roma|Palermo|Florença
+otqa:1909c629c4|5|Em qual cidade vive a Kumari, menina venerada como deusa viva?|Katmandu|Lhasa|Daca|Thimphu
+otqa:2798c229ee|3|Qual capital tem um nome que significa simplesmente "capital" na língua local?|Seul|Pequim|Tóquio|Hanói
+otqa:b67d868efd|1|Em qual cidade fica a Catedral de São Basílio, com as cúpulas coloridas?|Moscou|São Petersburgo|Kiev|Varsóvia
+otqa:f70f701231|3|Qual cidade, a "Cidade Luz", se chamava Lutécia no tempo dos romanos?|Paris|Londres|Lyon|Viena
+otqa:29b19eb9a2|5|Em qual capital fica a Torre Azadi, ao pé dos montes Elburz?|Teerã|Bagdá|Cabul|Ancara
+@tema fenomenos-naturais
+otqa:efe4d9eb33|3|O vulcão Krakatoa, que teve uma das erupções mais violentas da história em 1883, fica em qual país?|Indonésia|Filipinas|Japão|Islândia
+otqa:cf5ff54643|1|Onde acontece a aurora boreal?|Perto do Polo Norte|Perto do Polo Sul|Na linha do Equador|Nos trópicos
+otqa:5c27eaf779|1|Em qual país fica a Grande Barreira de Corais?|Austrália|Indonésia|Filipinas|Nova Zelândia
+otqa:e0b947bbde|4|O Paricutín, vulcão que nasceu num milharal em 1943, fica em qual país?|México|Guatemala|Equador|Peru
+otqa:8a87140657|5|A temperatura de 58 °C medida em 1922, por muito tempo o recorde mundial, foi registrada em qual país africano?|Líbia|Marrocos|Egito|Argélia
+otqa:a44e71535e|2|Qual mar é tão salgado que quase não tem vida e faz qualquer pessoa boiar?|Mar Morto|Mar Vermelho|Mar Negro|Mar Cáspio
+@tema geografia-fisica
+otqa:2c28950ff2|2|O monte Kilimanjaro, o mais alto da África, fica em qual país?|Tanzânia|Quênia|Etiópia|Uganda
+otqa:09ebdbb478|2|Sem contar os continentes, qual é a maior ilha do mundo?|Groenlândia|Madagascar|Bornéu|Nova Guiné
+otqa:779e28a2fd|2|Qual é a cordilheira mais longa do mundo, passando por sete países?|Andes|Himalaia|Montanhas Rochosas|Alpes
+otqa:757b99ba14|3|Qual é o maior lago do mundo, mesmo sendo de água salgada?|Mar Cáspio|Mar Morto|Lago Superior|Lago Baikal
+otqa:efd755b3cb|4|Qual reino africano fica todo cercado pela África do Sul?|Lesoto|Essuatíni|Botsuana|Malaui
+otqa:77eb6cbad1|4|Qual pequeno país dentro da Itália diz ser a república mais antiga do mundo, fundada em 301?|San Marino|Vaticano|Mônaco|Andorra
+otqa:0d8fc52bcd|4|Qual país-ilha ao sul da Itália não tem rios nem montanhas?|Malta|Chipre|Córsega|Sicília
+otqa:ccb00012c2|1|Qual é o menor país do mundo?|Vaticano|Mônaco|San Marino|Liechtenstein
+@tema economia
+otqa:024b342a3e|3|Qual país tem uma máquina de venda automática para cada 23 habitantes?|Japão|China|Cingapura|Coreia do Sul
+otqa:d5ef0678c3|2|Qual é o país mais populoso da África?|Nigéria|Egito|Etiópia|África do Sul
+@categoria sociedade
+@tema costumes
+otqa:8014331ee3|4|No Reino Unido, que feriado é o dia 26 de dezembro?|Boxing Day|Dia de Reis|Candlemas|Dia de São Patrício
+otqa:bd399a1b24|4|Qual destes NÃO é nome de uma rena do Papai Noel?|Clemente|Cometa|Rudolph|Cupido
+@categoria artes
+@tema cinema
+otqa:7615835927|2|Quem interpretou o Grinch no filme "O Grinch" (2000)?|Jim Carrey|Danny DeVito|Eddie Murphy|Robin Williams
+otqa:83af9e720d|5|No filme "A Felicidade Não se Compra" (1946), como se chama o anjo da guarda de George Bailey?|Clarence|Gabriel|Miguel|Samuel

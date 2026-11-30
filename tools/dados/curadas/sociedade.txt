@@ -319,3 +319,77 @@
 3|Qual animal está na nota de 20 reais?|Mico-leão-dourado|Onça-pintada|Garoupa|Tartaruga-marinha
 3|Qual animal está na nota de 200 reais, lançada em 2020?|Lobo-guará|Onça-pintada|Tamanduá|Jabuti
 3|Qual animal está na nota de 50 reais?|Onça-pintada|Garoupa|Arara|Lobo-guará
+
+# Brasil regional (pedido do André: folclore de cada região, revoltas e fatos históricos valem em todos os jogos)
+@tema folclore-regional
+3|Qual lenda gaúcha fala de um menino escravizado que, depois de morrer, ajuda a achar coisas perdidas?|Negrinho do Pastoreio|Saci-Pererê|Curupira|Cabeça de Cuia
+4|Qual personagem do folclore do Norte é uma velha que vira pássaro e assobia à noite pedindo fumo?|Matinta Perera|Cuca|Iara|Pisadeira
+5|Qual protetora das matas do folclore nordestino, de cabelos longos, gosta de receber mingau e fumo?|Comadre Fulozinha|Matinta Perera|Iara|Mula sem cabeça
+4|A lenda do Cabeça de Cuia, que vive no encontro dos rios Poti e Parnaíba, é de qual estado?|Piauí|Maranhão|Ceará|Pará
+3|Segundo uma lenda do Paraná, qual ave planta as araucárias ao enterrar os pinhões?|Gralha-azul|Sabiá|João-de-barro|Tucano
+4|Qual figura do folclore do Sudeste é uma velha que pisa no peito de quem dorme de barriga cheia?|Pisadeira|Cuca|Comadre Fulozinha|Matinta Perera
+4|Segundo a lenda dos indígenas sateré-mawé, o guaraná nasceu dos olhos de quem?|De um menino querido da aldeia|De uma onça|De um velho pajé|De uma cobra-grande
+2|O frevo, dança com sombrinha colorida, é típico do Carnaval de qual estado?|Pernambuco|Bahia|Rio de Janeiro|Maranhão|Dança pernambucana com sombrinha
+3|O maracatu, cortejo com rei, rainha e tambores, é tradição de qual estado?|Pernambuco|Rio Grande do Sul|Amazonas|Paraná
+3|O carimbó, dança de roda com saias rodadas, é típico de qual estado?|Pará|Santa Catarina|Goiás|Espírito Santo|Dança paraense de saias rodadas
+1|O chimarrão, tomado na cuia com bomba, é típico de qual região?|Sul|Norte|Nordeste|Centro-Oeste
+2|O tacacá, servido em cuia com tucupi e jambu, é típico de qual região?|Norte|Sul|Sudeste|Centro-Oeste|Caldo do Norte com tucupi e jambu
+1|O acarajé, bolinho de feijão frito no dendê, é símbolo de qual estado?|Bahia|Minas Gerais|Pará|Paraná
+1|O pão de queijo é típico de qual estado?|Minas Gerais|Bahia|Rio Grande do Sul|Amazonas
+4|O barreado, carne cozida por horas numa panela de barro lacrada, é típico de qual estado?|Paraná|Ceará|Mato Grosso|Pará|Prato paranaense em panela de barro
+4|O arroz de cuxá, feito com vinagreira, é prato típico de qual estado?|Maranhão|Santa Catarina|Goiás|São Paulo
+3|O pequi, fruto do cerrado cozido com arroz e frango, é a cara de qual estado?|Goiás|Pernambuco|Santa Catarina|Amapá
+4|As Cavalhadas de Pirenópolis, que encenam a luta entre cristãos e mouros, acontecem em qual estado?|Goiás|Bahia|Paraná|Pará
+2|A Oktoberfest de Blumenau, uma das maiores festas alemãs fora da Alemanha, é em qual estado?|Santa Catarina|Rio Grande do Sul|Paraná|São Paulo
+1|A literatura de cordel, com folhetos pendurados em barbantes, é tradição de qual região?|Nordeste|Sul|Norte|Centro-Oeste|Folheto de poesia popular nordestina
+2|A vaquejada, em que dois vaqueiros a cavalo derrubam um boi, é tradição de qual região?|Nordeste|Sul|Sudeste|Norte
+4|A ciranda, dança de roda de mãos dadas, tem fama na ilha de Itamaracá, em qual estado?|Pernambuco|Bahia|Ceará|Rio Grande do Norte
+5|O siriri e o cururu são danças tradicionais de qual estado?|Mato Grosso|Rio Grande do Sul|Alagoas|Espírito Santo
+3|A Lavagem do Bonfim, com baianas lavando as escadarias da igreja, acontece em qual cidade?|Salvador|Recife|São Luís|Fortaleza
+3|Qual prato feito em panela de barro, sem dendê, é orgulho do Espírito Santo?|Moqueca capixaba|Feijoada|Vatapá|Arroz carreteiro
+2|O arroz carreteiro, feito com charque, nasceu com os tropeiros de qual região?|Sul|Norte|Nordeste|Sudeste
+3|O que é o "Círio de Nazaré", em Belém?|Uma grande procissão católica|Uma festa junina|Um festival de boi|Uma corrida de barcos
+
+@tema historia-revoltas
+3|A Cabanagem (1835–1840) foi uma revolta popular em qual província?|Grão-Pará|Bahia|Pernambuco|Rio Grande do Sul|Revolta popular no Grão-Pará
+4|A Balaiada (1838–1841) aconteceu principalmente em qual província?|Maranhão|Minas Gerais|Santa Catarina|São Paulo|Revolta maranhense de 1838
+4|A Sabinada (1837–1838) foi uma revolta em qual província?|Bahia|Pará|Paraná|Goiás|Revolta baiana de 1837
+4|A Revolta dos Malês, em 1835, foi um levante de africanos escravizados muçulmanos em qual cidade?|Salvador|Rio de Janeiro|Recife|São Luís
+4|A Guerra do Contestado (1912–1916) aconteceu numa região disputada entre quais estados?|Paraná e Santa Catarina|Bahia e Sergipe|Minas Gerais e São Paulo|Pará e Amazonas|Guerra entre Paraná e Santa Catarina
+3|Quem liderou a Revolta da Chibata, dos marinheiros, em 1910?|João Cândido|Antônio Conselheiro|Zumbi|Luís Carlos Prestes
+2|A Revolução Constitucionalista de 1932 foi um levante de qual estado contra Getúlio Vargas?|São Paulo|Minas Gerais|Rio Grande do Sul|Pernambuco
+5|A Revolução Praieira (1848) aconteceu em qual província?|Pernambuco|Bahia|Rio de Janeiro|Ceará
+5|A Guerra dos Emboabas (1707–1709) opôs paulistas a forasteiros pela exploração do ouro em qual região?|Minas Gerais|Bahia|Mato Grosso|Goiás
+5|A Guerra dos Mascates (1710–1711) foi uma briga entre Olinda e qual cidade?|Recife|Salvador|João Pessoa|Natal
+4|Frei Caneca foi um dos líderes de qual movimento de 1824?|Confederação do Equador|Inconfidência Mineira|Sabinada|Revolução Farroupilha
+4|A Conjuração Baiana de 1798 também ficou conhecida como...|Revolta dos Alfaiates|Revolta da Vacina|Revolta dos Malês|Guerra dos Mascates
+3|Quanto tempo durou a Revolução Farroupilha?|Cerca de dez anos|Seis meses|Dois anos|Trinta anos
+4|Anita Garibaldi, heroína da Revolução Farroupilha, nasceu em qual estado?|Santa Catarina|Rio Grande do Sul|Paraná|São Paulo
+5|A Revolta de Beckman, em 1684, contra o monopólio do comércio, aconteceu em qual capitania?|Maranhão|Bahia|Pernambuco|São Vicente
+5|Filipe dos Santos foi enforcado depois de liderar qual revolta de 1720, contra as casas de fundição?|Revolta de Vila Rica|Inconfidência Mineira|Guerra dos Emboabas|Revolta de Beckman
+5|A Revolta da Armada (1893–1894) foi um levante de qual força armada?|Marinha|Exército|Aeronáutica|Guarda Nacional
+3|Qual marcha de rebeldes percorreu cerca de 25 mil quilômetros pelo interior do Brasil entre 1925 e 1927?|Coluna Prestes|Marcha para o Oeste|Bandeira de Fernão Dias|Retirada da Laguna
+
+@tema historia-do-brasil
+2|Quais países formaram a Tríplice Aliança contra o Paraguai, em 1864–1870?|Brasil, Argentina e Uruguai|Brasil, Chile e Bolívia|Argentina, Chile e Peru|Brasil, Uruguai e Bolívia
+3|A Batalha dos Guararapes, que ajudou a expulsar os holandeses, aconteceu em qual atual estado?|Pernambuco|Bahia|Paraíba|Rio Grande do Norte
+3|Maurício de Nassau governou qual parte do Brasil holandês?|Pernambuco|Bahia|Maranhão|Rio de Janeiro|Governador do Brasil holandês
+4|A França Antártica, colônia francesa do século XVI, ficava em qual lugar?|Baía de Guanabara|Baía de Todos-os-Santos|Ilha de Marajó|Ilha de Santa Catarina
+3|Quais jesuítas participaram da fundação de São Paulo, em 1554?|José de Anchieta e Manuel da Nóbrega|Antônio Vieira e Anchieta|Frei Caneca e Nóbrega|Padre Cícero e Anchieta
+1|Qual foi a primeira capital do Brasil?|Salvador|Rio de Janeiro|Recife|São Vicente
+4|Em que ano a capital do Brasil passou de Salvador para o Rio de Janeiro?|1763|1808|1822|1700
+1|Qual presidente construiu Brasília, inaugurada em 1960?|Juscelino Kubitschek|Getúlio Vargas|João Goulart|Jânio Quadros
+3|O Quilombo dos Palmares ficava na Serra da Barriga, no atual estado de...|Alagoas|Bahia|Minas Gerais|Maranhão
+1|Lampião e Maria Bonita foram os nomes mais famosos de qual movimento do sertão?|Cangaço|Tenentismo|Coronelismo|Bandeirismo|Banditismo do sertão nordestino
+2|O Padre Cícero, figura muito venerada no Nordeste, viveu em qual cidade?|Juazeiro do Norte|Canudos|Caruaru|Campina Grande
+2|O Teatro Amazonas, em Manaus, foi construído com a riqueza de qual ciclo econômico?|Borracha|Café|Ouro|Cana-de-açúcar
+4|Por qual tratado o Brasil comprou o Acre da Bolívia, em 1903?|Tratado de Petrópolis|Tratado de Tordesilhas|Tratado de Madri|Tratado de Assunção
+4|Qual bandeirante ficou conhecido como "o caçador de esmeraldas"?|Fernão Dias|Borba Gato|Raposo Tavares|Bartolomeu Bueno
+2|A exploração de ouro em Minas Gerais teve o auge em qual século?|XVIII|XVI|XIX|XX
+3|Em que data aconteceu o Dia do Fico, quando Dom Pedro decidiu ficar no Brasil?|9 de janeiro de 1822|7 de setembro de 1822|15 de novembro de 1889|22 de abril de 1500
+1|Segundo a história oficial, onde Dom Pedro proclamou a Independência?|Às margens do Ipiranga|No Paço Imperial|Na Quinta da Boa Vista|Em Ouro Preto
+3|Getúlio Vargas implantou o Estado Novo em que ano?|1937|1930|1945|1954
+3|A CLT, que reúne as leis trabalhistas, foi criada em 1943, no governo de quem?|Getúlio Vargas|Juscelino Kubitschek|Eurico Dutra|Washington Luís
+2|Qual imperador governou o Brasil por quase 50 anos, até a Proclamação da República?|Dom Pedro II|Dom Pedro I|Dom João VI|Dom Miguel
+2|Em que ano a família real portuguesa chegou ao Brasil, fugindo de Napoleão?|1808|1822|1789|1750
+3|Qual princesa assinou a Lei Áurea?|Isabel|Leopoldina|Maria I|Teresa Cristina

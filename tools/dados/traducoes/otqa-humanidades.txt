@@ -1,0 +1,60 @@
+# OpenTriviaQA, categoria humanities (CC BY-SA 4.0). Traduzido e adaptado.
+@categoria sociedade
+@tema idiomas
+otqa:2fc670d2b6|5|"Rakastan sinua" quer dizer "eu te amo" em qual língua?|Finlandês|Búlgaro|Húngaro|Estoniano
+otqa:7773a8e6ed|2|Como se diz "eu te amo" em alemão?|Ich liebe dich|Te amo|Volim te|Je t'aime
+otqa:de365c56f7|5|Como se diz "eu te amo" em suaíle?|Nakupenda|Te quiero|Ti amo|Seni seviyorum
+otqa:dd4d2ed9eb|4|"Seni seviyorum" quer dizer "eu te amo" em qual língua?|Turco|Hebraico|Árabe|Persa
+otqa:fbaf2076d6|3|Em qual língua inventada "Mi amas vin" quer dizer "eu te amo"?|Esperanto|Latim|Klingon|Volapuque
+otqa:fee80f7550|4|Como se diz "eu te amo" em holandês?|Ik hou van jou|Ti amo|Jag älskar dig|Ich liebe dich
+otqa:f3704750a5|2|Qual língua tem mais falantes nativos no mundo?|Mandarim|Inglês|Espanhol|Hindi
+otqa:974f148c33|4|Qual língua da Europa não tem parentesco conhecido com nenhuma outra?|Basco|Húngaro|Grego|Albanês
+otqa:c3c05bb280|5|Cingapura tem quatro línguas oficiais, mas por lei o ensino é em qual delas?|Inglês|Tâmil|Malaio|Mandarim
+otqa:378951b2a1|1|Qual língua oficial é comum à Áustria, a Liechtenstein e à Suíça?|Alemão|Francês|Italiano|Inglês
+otqa:f7169654ee|5|Qual filme tem um ator falando uma língua do sul da África com estalos (cliques)?|Os Deuses Devem Estar Loucos|Diamante de Sangue|Um Grito de Liberdade|Invictus
+@tema mitologia
+otqa:d57cf2859a|5|Na mitologia dos inuítes, o amarok é que tipo de animal gigante?|Lobo|Baleia|Morsa|Urso
+otqa:8d51ce2610|4|A banshee, espírito do folclore irlandês, é famosa por fazer o quê?|Gritar e lamentar anunciando uma morte|Rir à noite|Roubar crianças|Pregar peças
+otqa:4c12c26bac|4|O hipocampo, monstro com cabeça de cavalo e corpo de peixe, puxava a carruagem de qual deus?|Poseidon|Zeus|Ares|Apolo
+otqa:bc14d51fea|2|Anúbis, o deus com cabeça de chacal que guiava os mortos, é de qual mitologia?|Egípcia|Asteca|Mesopotâmica|Nórdica
+otqa:c96f2b2d3b|3|O Kraken, monstro das lendas dos marinheiros, é descrito como o quê?|Uma lula gigante|Uma baleia|Uma água-viva gigante|Um tubarão
+otqa:81babb9b90|4|Os anões barbudos que forjam metais vêm de qual mitologia?|Nórdica|Grega|Egípcia|Asteca
+otqa:18399ae4e8|5|Osíris, deus egípcio dos mortos, corresponde a qual deus grego?|Hades|Hércules|Zeus|Hermes
+otqa:3af5ba7a18|5|A cabra Amalteia, que amamentou Zeus bebê, deu origem a qual constelação?|Capricórnio|Hidra|Áries|Virgem
+otqa:968fe5ab1b|4|Qual rainha vaidosa da mitologia grega virou constelação, posta de cabeça para baixo no céu?|Cassiopeia|Andrômeda|Medusa|Hera
+otqa:efd2b056eb|4|Qual aglomerado de estrelas, em Touro, tem o nome das sete filhas de Atlas?|Plêiades|Gêmeos|Cruzeiro do Sul|Três Marias
+otqa:7d441ea34b|3|Que instrumento Orfeu tocava tão bem que encantava feras, pedras e árvores?|Lira|Flauta|Harpa|Tambor
+otqa:7a44ae2850|2|Qual criatura lendária tem corpo de leão e cabeça e asas de águia?|Grifo|Basilisco|Quimera|Mantícora
+otqa:4c0ed8e954|4|Qual monstro grego, filho de Tifão e Equidna, cuspia fogo e misturava leão, cabra e serpente?|Quimera|Pégaso|Hidra|Quíron
+otqa:b137d8d160|3|Na mitologia grega, como se chama a criatura metade homem e metade bode?|Sátiro|Centauro|Minotauro|Ciclope
+otqa:adf3d2d3d5|3|Qual monstro grego é metade mulher, metade ave?|Harpia|Górgona|Ninfa|Titã
+otqa:fb0caec092|2|Quem governava o mundo antes de ser derrubado pelos deuses do Olimpo, liderados por Zeus?|Os titãs|Os ciclopes|Os gigantes|Os heróis
+otqa:57fb801b00|4|Na mitologia nórdica, Freya era a deusa de quê?|Do amor e da beleza|Da poesia|Das flores|Da velhice
+otqa:c5ebe14b64|4|Quais aves acompanhavam o deus nórdico Odin?|Dois corvos|Duas corujas|Dois falcões|Duas águias
+otqa:a60f2f6f08|5|O que o deus nórdico Tyr sacrificou para prender o lobo Fenrir?|A mão|Um olho|A cabeça|Uma perna
+otqa:38c6d3240d|2|Qual deus nórdico, conhecido por trapaças, mudava de forma com facilidade?|Loki|Thor|Odin|Heimdall
+otqa:56188d917d|3|Qual deusa grega era irmã gêmea de Apolo?|Ártemis|Atena|Héstia|Hera
+otqa:41b1e19317|3|Como se chama a filha da deusa Deméter, levada por Hades para o mundo dos mortos?|Perséfone|Afrodite|Héstia|Eurídice
+otqa:28f974ca1b|2|Como se chama o cão de três cabeças que guarda o mundo dos mortos?|Cérbero|Ortro|Argos|Fenrir
+otqa:a30981785b|2|Dioniso é o deus grego do vinho. Qual é o deus romano do vinho?|Baco|Marte|Saturno|Jano
+otqa:33bd4f0a0b|3|Hefesto é o deus grego do fogo e dos ferreiros. Qual é o equivalente romano?|Vulcano|Plutão|Mercúrio|Saturno
+otqa:a0cd9e3675|3|Qual é a deusa romana das flores e da primavera?|Flora|Diana|Fauna|Ceres
+otqa:db1573cf94|1|Qual é o deus romano do mar, equivalente a Poseidon?|Netuno|Marte|Saturno|Plutão
+otqa:cb2bf6a31d|3|Qual é a deusa romana da aurora, irmã de Sol e Luna?|Aurora|Diana|Vênus|Minerva
+@categoria mundo
+@tema religiao
+otqa:767124399d|5|Quais alimentos são evitados na tradição budista por "excitarem" os sentidos?|Alho e cebola|Feijão e lentilha|Berinjela e tomate|Repolho e alface
+otqa:ea3882634e|4|No Egito Antigo, os sacerdotes usavam a máscara de qual deus durante a mumificação?|Anúbis|Bastet|Hórus|Rá
+@categoria artes
+@tema pintura
+otqa:dd6f1307f6|5|Qual era o sobrenome do pintor holandês Rembrandt?|Van Rijn|Van Dyck|Vermeer|Bosch
+otqa:35d10e1eb9|3|Como se chamava o irmão de Van Gogh, com quem ele trocou centenas de cartas?|Theo|Pierre|Paul|Hans
+otqa:fed011ea14|4|Qual pintor espanhol, criador do cubismo, nunca se divorciou da primeira mulher, Olga Khokhlova?|Pablo Picasso|Salvador Dalí|Joan Miró|Juan Gris
+@tema musica
+otqa:5c151867ba|2|Quem compôs a música do balé "O Lago dos Cisnes"?|Tchaikovsky|Rimsky-Korsakov|Stravinsky|Prokofiev
+otqa:121bc6c2d7|5|Quantas palhetas tem o oboé?|Duas (palheta dupla)|Uma|Três|Nenhuma
+otqa:492e9bc603|2|Em que país nasceu o compositor e pianista Frédéric Chopin?|Polônia|França|Suíça|Áustria
+otqa:965d8cd12b|3|Yo-Yo Ma é considerado um dos maiores músicos do mundo em qual instrumento?|Violoncelo|Violão|Flauta|Violino
+otqa:8132c1c874|4|Em qual musical Eliza Doolittle canta "The Rain in Spain"?|My Fair Lady|Cats|O Fantasma da Ópera|A Noviça Rebelde
+@tema teatro-e-musicais
+otqa:588d92233e|5|Qual destes gregos NÃO foi autor de teatro?|Tirteu|Ésquilo|Sófocles|Aristófanes

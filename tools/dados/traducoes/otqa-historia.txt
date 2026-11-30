@@ -1,0 +1,87 @@
+# OpenTriviaQA, categoria history (CC BY-SA 4.0). Traduzido e adaptado.
+@categoria mundo
+@tema historia-antiga
+otqa:dc1347e576|2|As Guerras Púnicas foram três guerras entre quais potências?|Roma e Cartago|Roma e Atenas|Atenas e Esparta|Cartago e Atenas
+otqa:d252cb10e3|5|Messalina foi a terceira esposa de qual imperador romano?|Cláudio|Calígula|Tibério|Nero
+otqa:9f5f26993d|5|Yu, o Grande, foi o lendário primeiro rei de qual dinastia chinesa?|Xia|Qing|Ming|Yuan
+otqa:14607d064d|1|Aluno de Aristóteles, conquistou um império enorme antes dos 30 anos e morreu aos 32, no auge das campanhas. Quem foi?|Alexandre, o Grande|Dario|Júlio César|Augusto
+otqa:d034e4e708|2|Qual general cartaginês atravessou os Alpes com elefantes para atacar Roma?|Aníbal|Augusto|Caio Mário|Asdrúbal
+otqa:e13625ce70|1|De quem é a frase "Vim, vi e venci"?|Júlio César|Marco Antônio|Augusto|Dario
+otqa:ad3d7b410e|4|Qual chefe gaulês enfrentou Júlio César na Gália, no século I a.C.?|Vercingetórix|Odoacro|Asdrúbal|Leônidas
+otqa:b3bd6ead28|3|Qual foi o primeiro imperador romano a se converter ao cristianismo?|Constantino|Marco Aurélio|Nerva|Cômodo
+otqa:e65cd84b97|4|Qual escritor romano testemunhou e descreveu a erupção do Vesúvio em 79 d.C.?|Plínio, o Jovem|Pompeu|Plauto|Plutarco
+otqa:2dec586be2|3|Qual imperador romano escreveu as "Meditações", uma espécie de diário filosófico?|Marco Aurélio|Constantino|Adriano|Júlio César
+otqa:1304293bb0|5|Na Roma Antiga, o que eram os lares?|Espíritos protetores da casa e dos antepassados|A tropa de elite do exército|As musas|As fúrias romanas
+otqa:137f33a871|4|Qual poeta romano escreveu "A Arte de Amar" e "Metamorfoses"?|Ovídio|Catão|Plutarco|Virgílio
+otqa:94e6b2a711|4|Qual destes NÃO foi faraó do Egito?|Imhotep|Akhenaton|Seti I|Ramsés I
+otqa:0f429153f4|4|Qual foi a primeira pirâmide do Egito?|Pirâmide de Degraus de Djoser|Pirâmide Vermelha|Grande Pirâmide de Gizé|Pirâmide Curvada
+otqa:22d8005970|4|Cleópatra pertencia a uma dinastia de que origem?|Grega macedônica|Romana|Núbia|Persa
+otqa:adb9724683|5|Segundo a tradição, qual rei unificou o Alto e o Baixo Egito?|Menés|Tutmés III|Quéfren|Imhotep
+otqa:0db2c6f33f|3|Heródoto chamou qual lugar de "dádiva do Nilo"?|Egito|Etiópia|Sudão|Mesopotâmia
+otqa:c3d6692a65|4|O delta do Nilo fica em qual região?|Baixo Egito|Lago Vitória|Nascente do rio|Alto Egito
+otqa:cd8185d5d3|4|Qual faraó tentou impor o culto a um deus único, Aton?|Akhenaton|Tutancâmon|Ramsés II|Quéops
+otqa:4e988b2b12|4|A história do Egito Antigo costuma ser dividida em quantos "impérios" (Antigo, Médio e Novo)?|Três|Dois|Quatro|Cinco
+@tema idade-media
+otqa:d7112926ac|4|Filipe II da França, Ricardo Coração de Leão e Frederico Barba-Ruiva lideraram qual cruzada?|Terceira Cruzada|Cruzada das Crianças|Cruzada Albigense|Quarta Cruzada
+otqa:091948ce46|4|Qual rei franco, da dinastia merovíngia, se converteu ao cristianismo por volta do ano 500?|Clóvis|Carlos Magno|Pepino, o Breve|Carlos Martel
+otqa:8e5ee61568|3|Na lenda que deu origem ao Eldorado, o que fazia o rei dos muíscas numa cerimônia?|Cobria o corpo de pó de ouro|Bebia ouro derretido|Dava ouro a todos|Transformava em ouro o que tocava
+@tema historia-moderna
+otqa:03631d2a5e|3|Qual destas cidades já foi capital do Japão?|Quioto|Yokohama|Hiroshima|Osaka
+otqa:9ab408b08d|2|Qual antiga colônia francesa, perdida para os britânicos em 1763, ainda fala francês?|Quebec|Senegal|Haiti|Camboja
+otqa:bc7619f871|1|Em que ano começou a Revolução Francesa?|1789|1693|1724|1848
+otqa:68173ec167|3|Em que ano Napoleão Bonaparte foi coroado imperador da França?|1804|1807|1810|1799
+otqa:f26f628aee|2|Qual rei da França era chamado de Rei Sol?|Luís XIV|Luís XVI|Carlos VII|Henrique IV
+otqa:1787d2643c|3|Antes de ser colônia britânica, a Jamaica pertenceu a qual país?|Espanha|Portugal|França|Holanda
+otqa:91cbc0ac38|4|Em que ano a escravidão foi abolida em todas as colônias britânicas?|1834|1812|1888|1738
+otqa:96e2f2e7f2|4|Os famosos julgamentos das bruxas de Salém aconteceram em que século?|XVII|XV|XVIII|XIX
+@tema fenomenos-naturais
+otqa:13f5d4e4c8|3|Em agosto de 1999, que desastre matou cerca de 17 mil pessoas no noroeste da Turquia?|Terremoto|Tsunami|Avalanche|Erupção vulcânica
+@tema seculo-xx
+otqa:5ba34c1be5|3|Como ficou conhecida a anexação da Áustria pela Alemanha nazista, em 1938?|Anschluss|Blitzkrieg|Lebensraum|Kristallnacht
+otqa:8e7faafe82|2|Qual general alemão da Segunda Guerra era chamado de Raposa do Deserto?|Erwin Rommel|Hermann Göring|George Patton|Bernard Montgomery
+otqa:3a306b4196|3|Quantas praias foram usadas no desembarque da Normandia, o Dia D?|Cinco|Quatro|Seis|Três
+otqa:a48b96b4a0|4|Qual nazista foi o arquiteto preferido de Hitler e depois ministro do armamento?|Albert Speer|Rudolf Hess|Hermann Göring|Josef Mengele
+otqa:eb089a22e9|3|A retirada das tropas britânicas de qual porto francês, em 1940, se chamou Operação Dínamo?|Dunquerque|Brest|Cherbourg|Toulon
+otqa:0535fd9cd3|4|Qual marechal soviético comandou a tomada de Berlim em 1945?|Gueorgui Júkov|Lavr Kornilov|Leon Trótski|Mikhail Kutuzov
+otqa:680aad06ef|3|Quem foi o primeiro presidente da Quinta República Francesa, em 1959?|Charles de Gaulle|Albert Lebrun|Vincent Auriol|Georges Pompidou
+otqa:c3261c10f4|4|Em que ano François Mitterrand foi eleito presidente da França?|1981|1975|1969|1993
+otqa:7b785faf6a|4|Em que ano a França deixou a Indochina, depois da derrota em Dien Bien Phu?|1954|1949|1964|1975
+otqa:bb51a4bb30|4|A grande ofensiva comunista de 1968 no Vietnã recebeu o nome de qual feriado vietnamita?|Tet|Diwali|Hanami|Songkran
+otqa:81d8d073bc|3|As batalhas de Passchendaele e do Somme aconteceram em qual guerra?|Primeira Guerra Mundial|Segunda Guerra Mundial|Guerra Franco-Prussiana|Guerra da Crimeia
+otqa:2833b2ea3a|2|As batalhas de El Alamein e de Creta aconteceram em qual guerra?|Segunda Guerra Mundial|Primeira Guerra Mundial|Guerra Civil Espanhola|Guerra da Coreia
+otqa:e8e22671e4|3|A Batalha do Nilo e a Batalha de Aspern-Essling fizeram parte de quais guerras?|Guerras Napoleônicas|Guerra dos Cem Anos|Guerra dos Trinta Anos|Guerras Púnicas
+otqa:28bd386a69|4|A Batalha de Mukden, em 1905, foi uma das maiores de qual guerra?|Russo-Japonesa|Sino-Japonesa|Primeira Guerra Mundial|Guerra da Coreia
+otqa:e5246292bc|3|A batalha de Hamburger Hill aconteceu em qual guerra?|Guerra do Vietnã|Guerra da Coreia|Guerra do Golfo|Segunda Guerra Mundial
+otqa:a867223a2e|4|Quais países a Alemanha invadiu em 9 de abril de 1940?|Noruega e Dinamarca|Noruega e Reino Unido|França e Bélgica|França e Dinamarca
+otqa:b06d25e655|4|Em outubro de 1940, a Itália de Mussolini invadiu qual país, partindo da Albânia?|Grécia|Bulgária|Iugoslávia|Turquia
+otqa:42bee36cc4|4|A Operação Barbarossa, invasão da União Soviética pela Alemanha, começou em que ano?|1941|1939|1940|1943
+otqa:0cba8ec659|1|A Segunda Guerra Mundial começou quando a Alemanha invadiu qual país?|Polônia|União Soviética|Áustria|França
+otqa:d4e39eb0b8|5|Como se chamou a invasão aliada do Marrocos e da Argélia, em novembro de 1942?|Operação Tocha|Operação Overlord|Operação Barbarossa|Operação Leão-Marinho
+otqa:aeb8f22411|5|Qual batalha de maio de 1942 foi a primeira travada só entre porta-aviões, sem os navios se verem?|Mar de Coral|Midway|Leyte|Guadalcanal
+otqa:83079923c0|4|Qual foi o primeiro avião a jato a entrar em combate, na Segunda Guerra?|Messerschmitt Me 262|Spitfire|Gloster Meteor|Mustang P-51
+otqa:f0946dd343|1|Qual navio, tido como inafundável, afundou na viagem inaugural em 1912?|Titanic|Britannic|Lusitania|Queen Mary
+otqa:1add37a62f|5|Quantos anos tinha Karol Wojtyła quando foi eleito papa João Paulo II, em 1978?|58|48|68|73
+otqa:a60cfe23ac|4|O "Verão do Amor", marco do movimento hippie, foi em que ano?|1967|1959|1975|1982
+otqa:08e98c1e1d|4|Qual destes artistas NÃO tocou no festival de Woodstock, em 1969?|Bob Dylan|Jimi Hendrix|Joe Cocker|Janis Joplin
+@categoria artes
+@tema cinema
+otqa:e19c8a0359|2|Qual era o apelido do personagem de Tom Cruise em "Top Gun"?|Maverick|Goose|Iceman|Viper
+otqa:33cc417899|4|Qual filme de Oliver Stone conta a história de Ron Kovic, veterano do Vietnã que virou ativista contra a guerra?|Nascido em 4 de Julho|Platoon|Apocalypse Now|Hair
+otqa:444391d715|3|Quem dirigiu "Platoon" (1986)?|Oliver Stone|Brian De Palma|Martin Scorsese|Francis Ford Coppola
+otqa:86aaf43bcd|3|Quem dirigiu "Nascido para Matar" (Full Metal Jacket, 1987)?|Stanley Kubrick|Oliver Stone|Ridley Scott|Brian De Palma
+otqa:2acc7a0cf5|2|Quem dirigiu "Apocalypse Now" (1979)?|Francis Ford Coppola|Oliver Stone|Brian De Palma|Stanley Kubrick
+otqa:f64ff006ca|3|Qual filme de terror independente mostra três estudantes perdidos numa floresta, perseguidos por uma lenda?|A Bruxa de Blair|Atividade Paranormal|A Morte do Demônio|O Chamado
+otqa:8cf4be1963|3|Em qual desenho dos anos 90 aparecem os bebês Tommy, Angélica e Chuckie?|Os Anjinhos (Rugrats)|Animaniacs|Hey Arnold!|A Vida Moderna de Rocko
+otqa:ceb15f55f1|5|O filme "Em Busca do Ouro" (1925), de Charles Chaplin, se passa em qual corrida do ouro?|Klondike|Califórnia|Minas Gerais|Transvaal
+otqa:d3960a0f57|4|Quem cantou "Uptown Girl", em 1983?|Billy Joel|Bryan Adams|Paul Simon|Elton John
+@categoria ciencia
+@tema invencoes
+otqa:64c41c733b|3|A primeira mensagem foi enviada em 1971, mas só virou febre no fim dos anos 1990. Do que se trata?|E-mail|Bate-papo|Site|Navegador
+otqa:a9af1c5086|2|Edward Jenner deu nome a qual processo, que usa microrganismos enfraquecidos para proteger as pessoas?|Vacinação|Anestesia|Transfusão|Pasteurização|Processo que protege contra doenças com micróbios enfraquecidos
+otqa:704b3f27ec|3|Qual destes NÃO é um telégrafo óptico, que se lê pela visão?|Código Morse pelo fio elétrico|Semáforo de braços|Bandeiras de navio|Sinais de fumaça
+otqa:0d359ac0d6|4|Em 1785, Jean-Pierre Blanchard demonstrou o paraquedas saltando de onde?|De um balão|De uma árvore|De um penhasco|De uma torre
+otqa:3d78e17f17|4|Qual ponte suspensa dos Estados Unidos caiu em 1940 por causa das oscilações provocadas pelo vento?|Tacoma Narrows|Golden Gate|Brooklyn|Ponte do Rio Hudson
+@categoria sociedade
+@tema negocios
+otqa:f5fab3dbd3|3|Em 1985, qual refrigerante mudou a fórmula e, depois de meses de reclamações, voltou à receita original?|Coca-Cola|Pepsi|Guaraná Antarctica|Fanta
+otqa:0be253aaeb|2|Levi Strauss ficou rico na corrida do ouro da Califórnia vendendo qual produto?|Calça jeans|Lâmpada|Picareta|Dinamite
