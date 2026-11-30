@@ -54,6 +54,11 @@ const ROTULO = 'SERVICE wikibase:label { bd:serviceParam wikibase:language "pt-b
 /** Rótulo em português do Brasil, com o de Portugal como reserva; descarta rótulo que é só o código Q. */
 const bom = (s) => s && !/^Q\d+$/.test(s) && !/^\d+$/.test(s);
 const maiuscula = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+/** Nomes de país padronizados (rótulos oficiais ou históricos do Wikidata viram o nome comum). */
+const NOME_PAIS = { Inglaterra: 'Reino Unido', Escócia: 'Reino Unido', 'País de Gales': 'Reino Unido', 'República da Irlanda': 'Irlanda', 'República Popular da China': 'China', 'Alemanha Ocidental': 'Alemanha', 'Alemanha Oriental': 'Alemanha', 'Reino dos Países Baixos': 'Países Baixos', 'Reino da Dinamarca': 'Dinamarca', 'Reino da Noruega': 'Noruega', 'Reino da Suécia': 'Suécia', 'Reino da Espanha': 'Espanha' };
+const normPais = (p) => NOME_PAIS[p] ?? p;
+/** Erros de digitação conhecidos nos rótulos em português. */
+const corrigir = (t) => t.replace('Dolár', 'Dólar').replace(/^Croato$/, 'Croata');
 const CONTINENTES = new Set(['África', 'América do Norte', 'América do Sul', 'Ásia', 'Europa', 'Oceania']);
 
 async function filmes() {
@@ -156,7 +161,7 @@ async function perguntas(listaFilmes) {
     OPTIONAL { ?p wdt:P36 ?cap } OPTIONAL { ?p wdt:P38 ?moeda } OPTIONAL { ?p wdt:P30 ?cont } ${ROTULO} }`)).filter((l) => bom(l.pLabel));
   P.push(...montar('Mundo', paises.filter((l) => bom(l.capLabel)), (l) => `Qual é a capital deste país: ${l.pLabel}?`, 'capLabel', 'pLabel', 'capital-pais'));
   P.push(...montar('Mundo', paises.filter((l) => CONTINENTES.has(l.contLabel)), (l) => `Em que continente fica este país: ${l.pLabel}?`, 'contLabel', 'pLabel', 'continente'));
-  P.push(...montar('Sociedade', paises.filter((l) => bom(l.moedaLabel)).map((l) => ({ ...l, moeda: maiuscula(l.moedaLabel) })), (l) => `Qual é a moeda deste país: ${l.pLabel}?`, 'moeda', 'pLabel', 'moeda'));
+  P.push(...montar('Sociedade', paises.filter((l) => bom(l.moedaLabel)).map((l) => ({ ...l, moeda: corrigir(maiuscula(l.moedaLabel)) })), (l) => `Qual é a moeda deste país: ${l.pLabel}?`, 'moeda', 'pLabel', 'moeda'));
 
   console.log('Perguntas: obras e pessoas…');
   const pinturas = (await talvez('pinturas', `SELECT ?oLabel ?aLabel WHERE { ?o wdt:P31 wd:Q3305213 ; wdt:P170 ?a ; wikibase:sitelinks ?l . FILTER(?l >= 35) ${ROTULO} }`)).filter((l) => bom(l.oLabel) && bom(l.aLabel));
@@ -164,7 +169,11 @@ async function perguntas(listaFilmes) {
   // Sem os livros da Bíblia (autoria tradicional, não é pergunta de "quem escreveu").
   const BIBLICOS = new Set(['Paulo de Tarso', 'Marcos', 'Moisés', 'Lucas', 'João de Patmos', 'Salomão', 'Mateus', 'João Evangelista', 'Davi']);
   const livros = (await talvez('livros', `SELECT ?oLabel ?aLabel WHERE { ?o wdt:P31 wd:Q7725634 ; wdt:P50 ?a ; wikibase:sitelinks ?l . FILTER(?l >= 50) ${ROTULO} }`)).filter((l) => bom(l.oLabel) && bom(l.aLabel) && !BIBLICOS.has(l.aLabel));
-  P.push(...montar('Artes e Entretenimento', livros, (l) => `Quem escreveu "${l.oLabel}"?`, 'aLabel', 'oLabel', 'livro'));
+  // Opções erradas só entre autores com dois livros ou mais no banco (conhecidos); sem obras de autoria dupla famosa.
+  const vezesAutor = new Map();
+  for (const l of livros) vezesAutor.set(l.aLabel, (vezesAutor.get(l.aLabel) ?? 0) + 1);
+  P.push(...montar('Artes e Entretenimento', livros.filter((l) => !['Manifesto Comunista'].includes(l.oLabel)), (l) => `Quem escreveu "${l.oLabel}"?`, 'aLabel', 'oLabel', 'livro')
+    .map((q) => ({ ...q, pool: q.pool.filter((a) => vezesAutor.get(a) >= 2) })).filter((q) => q.pool.length >= 3));
   const filmesDir = listaFilmes.slice(0, 250).map((f) => ({ t: f.titulo, d: f.direcao[0], a: String(f.ano) }));
   P.push(...montar('Artes e Entretenimento', filmesDir, (l) => `Quem dirigiu o filme "${l.t}"?`, 'd', 't', 'diretor'));
   P.push(...montar('Artes e Entretenimento', filmesDir.slice(0, 80), (l) => `Em que ano foi lançado o filme "${l.t}"?`, 'a', 't', 'ano-filme'));
@@ -181,7 +190,9 @@ async function perguntas(listaFilmes) {
   const atletas = (await talvez('atletas', `SELECT ?pLabel ?esporteLabel ?paisLabel WHERE { VALUES ?premio { wd:Q166177 wd:Q233454 wd:Q1968 wd:Q222047 wd:Q1052387 wd:Q2665924 }
     ?p wdt:P166 ?premio ; wdt:P641 ?esporte ; wdt:P27 ?pais ; wikibase:sitelinks ?l . FILTER(?l >= 45) ${ROTULO} }`)).filter((l) => bom(l.pLabel) && bom(l.esporteLabel) && bom(l.paisLabel));
   P.push(...montar('Esporte e Lazer', atletas, (l) => `Qual esporte ${l.pLabel} pratica ou praticou?`, 'esporteLabel', 'pLabel', 'atleta-esporte'));
-  P.push(...montar('Esporte e Lazer', atletas, (l) => `De que país é ${l.pLabel}?`, 'paisLabel', 'pLabel', 'atleta-pais'));
+  // País do atleta: nome comum e opções só entre países de hoje (sem "Alemanha Oriental" e afins).
+  const atletasPais = atletas.map((l) => ({ ...l, pais: normPais(l.paisLabel) })).filter((l) => !/União Soviética|Iugoslávia|Tchecoslováquia/.test(l.pais));
+  P.push(...montar('Esporte e Lazer', atletasPais, (l) => `De que país é ${l.pLabel}?`, 'pais', 'pLabel', 'atleta-pais'));
   const copas = (await talvez('copas', `SELECT ?cLabel ?campeaoLabel WHERE { ?c wdt:P3450 wd:Q19317 ; wdt:P1346 ?campeao . ${ROTULO} }`)).filter((l) => bom(l.cLabel) && bom(l.campeaoLabel));
   P.push(...montar('Esporte e Lazer', copas.map((l) => ({ ...l, campeao: l.campeaoLabel.replace(/^seleção (masculina )?(de futebol )?d[aoe]s? /i, '').replace(/ de futebol$/i, '') })), (l) => `Quem foi campeão da ${l.cLabel}?`, 'campeao', 'cLabel', 'copa'));
   const olimpiadas = (await talvez('olimpiadas', `SELECT ?oLabel ?cidadeLabel WHERE { ?o wdt:P31 wd:Q159821 ; wdt:P276 ?cidade . ${ROTULO} }`)).filter((l) => bom(l.oLabel) && bom(l.cidadeLabel));
@@ -203,7 +214,6 @@ async function perguntas(listaFilmes) {
   P.push(...montar('Sociedade', pres, (l) => `Quem tomou posse como presidente do Brasil em ${l.ano}?`, 'p', 'ano', 'presidente'));
 
   console.log('Perguntas: música, idiomas, elenco…');
-  const normPais = (p) => ({ Inglaterra: 'Reino Unido', 'República da Irlanda': 'Irlanda', 'República Popular da China': 'China', 'Alemanha Ocidental': 'Alemanha' })[p] ?? p;
   const bandas = (await talvez('bandas', `SELECT ?bLabel ?pLabel ?l WHERE { VALUES ?t { wd:Q215380 wd:Q5741069 wd:Q9212979 wd:Q216337 wd:Q641066 wd:Q2088357 } ?b wdt:P31 ?t ; wdt:P495 ?p ; wikibase:sitelinks ?l . FILTER(?l >= 60) ${ROTULO} }`))
     .filter((l) => bom(l.bLabel) && bom(l.pLabel) && !['Lordi', 'Kara'].includes(l.bLabel)).map((l) => ({ ...l, pais: normPais(l.pLabel) }));
   const vezesPais = new Map();
@@ -225,7 +235,7 @@ async function perguntas(listaFilmes) {
     const longa = /^língua /i.test(s);
     let n = s.replace(/^língua /i, '');
     if (longa) n = n.replace(/esa$/, 'ês').replace(/ã$/, 'ão').replace(/([^t]|[^i]t)a$/, '$1o');
-    return maiuscula(({ banglo: 'bengali', bangla: 'bengali' })[n] ?? n);
+    return corrigir(maiuscula(({ banglo: 'bengali', bangla: 'bengali' })[n] ?? n));
   };
   const idiomas = (await talvez('idiomas', `SELECT ?pLabel ?idLabel ?l WHERE { ?p wdt:P31 wd:Q3624078 ; wdt:P37 ?id ; wikibase:sitelinks ?l . FILTER(?l >= 150) ${ROTULO} }`))
     .filter((l) => bom(l.pLabel) && bom(l.idLabel)).map((l) => ({ ...l, lingua: nomeLingua(l.idLabel), pais: normPais(l.pLabel) }));
