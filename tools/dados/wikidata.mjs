@@ -168,12 +168,12 @@ async function perguntas(listaFilmes) {
   P.push(...montar('Artes e Entretenimento', pinturas, (l) => `Quem pintou "${l.oLabel}"?`, 'aLabel', 'oLabel', 'pintura'));
   // Sem os livros da Bíblia (autoria tradicional, não é pergunta de "quem escreveu").
   const BIBLICOS = new Set(['Paulo de Tarso', 'Marcos', 'Moisés', 'Lucas', 'João de Patmos', 'Salomão', 'Mateus', 'João Evangelista', 'Davi']);
-  const livros = (await talvez('livros', `SELECT ?oLabel ?aLabel WHERE { ?o wdt:P31 wd:Q7725634 ; wdt:P50 ?a ; wikibase:sitelinks ?l . FILTER(?l >= 50) ${ROTULO} }`)).filter((l) => bom(l.oLabel) && bom(l.aLabel) && !BIBLICOS.has(l.aLabel));
+  const livros = (await talvez('livros', `SELECT ?oLabel ?aLabel WHERE { ?o wdt:P31 wd:Q7725634 ; wdt:P50 ?a ; wikibase:sitelinks ?l . FILTER(?l >= 50) ${ROTULO} }`)).filter((l) => bom(l.oLabel) && bom(l.aLabel) && !BIBLICOS.has(l.aLabel) && !/vários|desconhecid|anônim/i.test(l.aLabel));
   // Opções erradas só entre autores com dois livros ou mais no banco (conhecidos); sem obras de autoria dupla famosa.
   const vezesAutor = new Map();
   for (const l of livros) vezesAutor.set(l.aLabel, (vezesAutor.get(l.aLabel) ?? 0) + 1);
   P.push(...montar('Artes e Entretenimento', livros.filter((l) => !['Manifesto Comunista'].includes(l.oLabel)), (l) => `Quem escreveu "${l.oLabel}"?`, 'aLabel', 'oLabel', 'livro')
-    .map((q) => ({ ...q, pool: q.pool.filter((a) => vezesAutor.get(a) >= 2) })).filter((q) => q.pool.length >= 3));
+    .map((q) => ({ ...q, pool: q.pool.filter((a) => vezesAutor.get(a) >= 2 && !/vários|desconhecid|anônim/i.test(a)) })).filter((q) => q.pool.length >= 3));
   const filmesDir = listaFilmes.slice(0, 250).map((f) => ({ t: f.titulo, d: f.direcao[0], a: String(f.ano) }));
   P.push(...montar('Artes e Entretenimento', filmesDir, (l) => `Quem dirigiu o filme "${l.t}"?`, 'd', 't', 'diretor'));
   P.push(...montar('Artes e Entretenimento', filmesDir.slice(0, 80), (l) => `Em que ano foi lançado o filme "${l.t}"?`, 'a', 't', 'ano-filme'));
