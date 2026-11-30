@@ -19,7 +19,14 @@ async function sparql(consulta, tentativas = 3) {
       body: `query=${encodeURIComponent(consulta)}`,
       signal: AbortSignal.timeout(90000),
     }).catch((e) => ({ ok: false, status: e.name, text: async () => String(e) }));
-    if (r.ok) return (await r.json()).results.bindings.map((b) => Object.fromEntries(Object.entries(b).map(([k, v]) => [k, v.value])));
+    if (r.ok) {
+      // Às vezes o servidor corta a resposta no meio (tempo esgotado): aí tenta de novo.
+      const json = await r.json().catch(() => null);
+      if (json) return json.results.bindings.map((b) => Object.fromEntries(Object.entries(b).map(([k, v]) => [k, v.value])));
+      if (t >= tentativas) throw new Error('SPARQL: resposta cortada');
+      await new Promise((ok) => setTimeout(ok, 15000 * t));
+      continue;
+    }
     if (t >= tentativas) throw new Error(`SPARQL ${r.status}: ${(await r.text()).slice(0, 300)}`);
     await new Promise((ok) => setTimeout(ok, 5000 * t));
   }

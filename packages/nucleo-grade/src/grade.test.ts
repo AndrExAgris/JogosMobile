@@ -117,3 +117,30 @@ describe('charada', () => {
     }
   }, 60000);
 });
+
+import { LADO, VARIANTES, acabou, colocarBloco, novoBlocos, type EstadoBlocos } from './blocos/index.ts';
+describe('blocos', () => {
+  it('formas com rotações sem repetir', () => {
+    expect(VARIANTES[0].length).toBe(1);
+    expect(VARIANTES[1].length).toBe(2);
+    expect(VARIANTES[8].length).toBe(1); // quadrado 2 × 2
+  });
+  it('limpa linha e quadrado e dá pontos; mão nova quando acaba', () => {
+    const e = novoBlocos('t');
+    const grade = new Array(LADO * LADO).fill(0);
+    for (let x = 1; x < LADO; x++) grade[x] = 2; // falta a casa 0 da primeira linha
+    grade[LADO] = 2; grade[LADO + 1] = 2; grade[LADO + 2] = 2; grade[2 * LADO] = 2; grade[2 * LADO + 1] = 2; grade[2 * LADO + 2] = 2;
+    const est: EstadoBlocos = { ...e, grade, mao: [{ forma: [[0, 0]], cor: 3 }, null, null] };
+    const r = colocarBloco(est, 0, 0, 0)!;
+    expect(r.grupos).toBe(2); // a linha e o quadrado de cima à esquerda
+    expect(r.estado.grade.filter(Boolean).length).toBe(0);
+    expect(r.ganho).toBe(1 + 36 + 18);
+    expect(r.estado.mao.every(Boolean)).toBe(true);
+  });
+  it('não coloca fora nem por cima', () => {
+    const e = novoBlocos('t');
+    const est: EstadoBlocos = { ...e, mao: [{ forma: [[0, 0], [1, 0]], cor: 1 }, null, null] };
+    expect(colocarBloco(est, 0, 8, 0)).toBeNull();
+    expect(acabou({ ...est, grade: new Array(81).fill(1) })).toBe(true);
+  });
+});

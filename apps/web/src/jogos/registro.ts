@@ -50,6 +50,7 @@ export const GRUPOS: GrupoJogos[] = [
   },
   {
     id: 'encaixar', icone: 'arrows-move', nome: 'Mover e encaixar', descricao: 'Deslize, pule e arrume as peças', jogos: [
+      j('blocos', 'Blocos', 'Encaixe as peças e limpe linhas e quadrados', 'layout-grid', '1', () => import('./blocos/Blocos.svelte')),
       j('resta-um', 'Resta Um', 'Pule as peças até sobrar uma', 'circle-dot', '1', () => import('./resta-um/RestaUm.svelte')),
       j('separe', 'Separe as Cores', 'Uma cor em cada tubo', 'test-pipe', '1', () => import('./separe/Separe.svelte')),
       j('rush', 'Desbloqueio', 'Deslize os blocos e liberte a peça', 'arrows-move', '1', () => import('./rush/Rush.svelte')),
