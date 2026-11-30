@@ -10,6 +10,7 @@
   import Sobre from './telas/Sobre.svelte';
   import NaoEncontrada from './telas/NaoEncontrada.svelte';
   import Carregar from './jogos/Carregar.svelte';
+  import Categoria from './telas/Categoria.svelte';
   import Avisos from './lib/Avisos.svelte';
 
   type Area = 'jogos' | 'recordes' | 'mais';
@@ -28,8 +29,10 @@
   };
 
   const idJogo = $derived(rota.caminho.startsWith('/jogo/') ? rota.caminho.slice(6) : null);
+  const idCategoria = $derived(rota.caminho.startsWith('/categoria/') ? rota.caminho.slice(11) : null);
   const atual = $derived(
     idJogo ? { componente: NaoEncontrada as Component, area: 'jogos' as Area, subtela: true }
+    : idCategoria ? { componente: NaoEncontrada as Component, area: 'jogos' as Area, subtela: false }
     : telas[rota.caminho] ?? { componente: NaoEncontrada as Component, area: 'jogos' as Area, subtela: true },
   );
   const Componente = $derived(atual.componente);
@@ -57,12 +60,12 @@
       </div>
     </nav>
     <div class="principal ja-principal">
-      {#key rota.caminho}{#if idJogo}<Carregar id={idJogo} />{:else}<Componente />{/if}{/key}
+      {#key rota.caminho}{#if idJogo}<Carregar id={idJogo} />{:else if idCategoria}<Categoria id={idCategoria} />{:else}<Componente />{/if}{/key}
     </div>
   </div>
 {:else}
   <div class="tela-app">
-    {#key rota.caminho}{#if idJogo}<Carregar id={idJogo} />{:else}<Componente />{/if}{/key}
+    {#key rota.caminho}{#if idJogo}<Carregar id={idJogo} />{:else if idCategoria}<Categoria id={idCategoria} />{:else}<Componente />{/if}{/key}
     {#if !atual.subtela}
       <nav class="nav-inferior" aria-label="Principal">
         {#each [areas[1], areas[0], { id: 'mais' as Area, nome: 'Mais', caminho: '/mais', icone: 'dots' }] as a (a.id)}

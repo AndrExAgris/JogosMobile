@@ -1,21 +1,25 @@
-/** Estado da tela inicial que sobrevive à ida e volta de um jogo: grupos abertos e rolagem. */
-const CHAVE = 'ja-inicio-abertos';
+/** Estado da tela inicial que sobrevive à ida e volta de um jogo: jogos recentes e rolagem de cada tela. */
+const CHAVE = 'ja-recentes';
+const MAX = 6;
 
-function lerAbertos(): string[] {
+function lerRecentes(): string[] {
   try {
     const v = JSON.parse(localStorage.getItem(CHAVE) ?? 'null') as unknown;
-    return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
+    return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string').slice(0, MAX) : [];
   } catch {
     return [];
   }
 }
 
 export const inicio = $state({
-  abertos: lerAbertos(),
-  rolagem: 0,
-  salvar() {
+  recentes: lerRecentes(),
+  /** Rolagem guardada por caminho (início e telas de categoria). */
+  rolagem: {} as Record<string, number>,
+  /** Marca o jogo como aberto agora (vai para o começo dos recentes). */
+  abriu(id: string) {
+    inicio.recentes = [id, ...inicio.recentes.filter((x) => x !== id)].slice(0, MAX);
     try {
-      localStorage.setItem(CHAVE, JSON.stringify(inicio.abertos));
+      localStorage.setItem(CHAVE, JSON.stringify(inicio.recentes));
     } catch {
       /* sem armazenamento local */
     }

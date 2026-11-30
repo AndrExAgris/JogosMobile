@@ -10,11 +10,11 @@ otdb:7eaf9dabd8|4|Quais atores formam o trio de "Três Homens em Conflito" (O Bo
 otdb:3135654498|3|Quem fez o Batman em "Batman & Robin", de 1997?|George Clooney|Michael Keaton|Val Kilmer|Christian Bale
 otdb:4627f66798|4|Quem escreveu e dirigiu o filme "Platoon", de 1986?|Oliver Stone|Francis Ford Coppola|Stanley Kubrick|Michael Cimino
 otdb:1137157217|5|Qual foi o primeiro filme colorido de Alfred Hitchcock?|Festim Diabólico|Psicose|Um Corpo que Cai|Rebecca
-otdb:7c5e8d6c2e|1|Quem dirigiu os filmes "Kill Bill"?|Quentin Tarantino|Arnold Schwarzenegger|David Lean|Stanley Kubrick
+otdb:7c5e8d6c2e|2|Quem dirigiu os filmes "Kill Bill"?|Quentin Tarantino|Arnold Schwarzenegger|David Lean|Stanley Kubrick
 otdb:ee72f7c761|4|Qual destes clássicos da Disney foi lançado em 1970?|Aristogatas|101 Dálmatas|O Cão e a Raposa|A Pequena Sereia
 otdb:b1ba677fb8|5|Quem foi a protagonista feminina de "King Kong", de 1933?|Fay Wray|Jean Harlow|Vivien Leigh|Mae West
 otdb:6a23fe11a8|5|Qual personagem do livro ficou de fora do filme "O Senhor dos Anéis: A Sociedade do Anel"?|Tom Bombadil|Passolargo|Cevado Carrapicho|Celeborn
-otdb:0bf9fcc056|4|Em qual filme Humphrey Bogart diz a frase famosa "Here's looking at you, kid"?|Casablanca|O Falcão Maltês|O Tesouro de Sierra Madre|Cidadão Kane
+otdb:0bf9fcc056|3|Em qual filme Humphrey Bogart diz a frase famosa "Here's looking at you, kid"?|Casablanca|O Falcão Maltês|O Tesouro de Sierra Madre|Cidadão Kane
 otdb:8a7bf757c9|3|Qual atriz dança twist com John Travolta em "Pulp Fiction"?|Uma Thurman|Kathy Griffin|Pam Grier|Bridget Fonda
 otdb:9f63b11466|2|Qual foi o primeiro longa-metragem todo feito em animação por computador?|Toy Story|Tron|O Rei Leão|101 Dálmatas
 otdb:474aa3836c|4|A música "A Kind of Magic", do Queen, aparece em qual filme de 1986?|Highlander|Flash Gordon|Labirinto|Howard, o Super-Herói
@@ -25,24 +25,22 @@ otdb:01b0fd4545|2|Que nome Tom Hanks dá à sua bola de vôlei em "Náufrago"?|W
 otdb:66b25babca|3|Qual filme tem a frase "Ninguém deixa Baby de lado"?|Dirty Dancing|Três Solteirões e um Bebê|Curtindo a Vida Adoidado|A Garota de Rosa-Shocking
 otdb:43c13b918a|3|Qual filme de Stanley Kubrick é adaptado de um livro de Stephen King?|O Iluminado|2001: Uma Odisseia no Espaço|Dr. Fantástico|De Olhos Bem Fechados
 otdb:14a3b3958d|4|Quem fez Willy Wonka em "A Fantástica Fábrica de Chocolate", de 1971?|Gene Wilder|Shia LaBeouf|Peter Ostrum|Johnny Depp
-otdb:f19188f130|1|Quem é o protagonista de "De Volta para o Futuro", de 1985?|Marty McFly|Doc Brown|Biff Tannen|George McFly
+otdb:f19188f130|2|Quem é o protagonista de "De Volta para o Futuro", de 1985?|Marty McFly|Doc Brown|Biff Tannen|George McFly
 otdb:d3c3933db0|4|Qual atriz interpretou a doutora Grace Augustine em "Avatar"?|Sigourney Weaver|Jessica Chastain|Michelle Rodriguez|Zoe Saldaña
-otdb:01462d1c90|4|Quem compôs a trilha sonora do primeiro "Blade Runner"?|Vangelis|Kitaro|Yanni|Enya
+otdb:01462d1c90|5|Quem compôs a trilha sonora do primeiro "Blade Runner"?|Vangelis|Kitaro|Yanni|Enya
 otdb:52680f6679|3|Quem faz a Alice nos filmes de "Resident Evil"?|Milla Jovovich|Michelle Rodriguez|Mila Kunis|Kate Beckinsale
 otdb:fe4b11c3d6|3|Quem é o principal vilão de "Batman: O Cavaleiro das Trevas Ressurge" (2012)?|Bane|Coringa|Charada|Pinguim
-otdb:ce2a02ef5b|1|Quem dirigiu "Pulp Fiction", "Cães de Aluguel" e "Django Livre"?|Quentin Tarantino|Martin Scorsese|Steven Spielberg|James Cameron
+otdb:ce2a02ef5b|2|Quem dirigiu "Pulp Fiction", "Cães de Aluguel" e "Django Livre"?|Quentin Tarantino|Martin Scorsese|Steven Spielberg|James Cameron
 otdb:16deff7f03|5|Qual é o sobrenome de Dorothy em "O Mágico de Oz"?|Gale|Perkins|Day|Parker
-otdb:33d7d23224|4|Brendan Fraser atuou em todos estes filmes, MENOS um. Qual?|Titanic|Monkeybone|O Homem da Califórnia|Mrs. Winterbourne
-otdb:e1cbded344|1|Quem interpretou Han Solo na saga principal de Star Wars?|Harrison Ford|Peter Cushing|Mark Hamill|Alec Guinness
+otdb:e1cbded344|2|Quem interpretou Han Solo na saga principal de Star Wars?|Harrison Ford|Peter Cushing|Mark Hamill|Alec Guinness
 otdb:2f346272fc|4|Qual destes filmes NÃO se passa em Los Angeles?|RoboCop|Blade Runner|O Exterminador do Futuro|O Predador 2
-otdb:ea4999a878|2|Qual filme de James Bond tem a música-tema composta e cantada por Adele?|007 – Operação Skyfall|Cassino Royale|Quantum of Solace|Spectre
+otdb:ea4999a878|3|Qual filme de James Bond tem a música-tema composta e cantada por Adele?|007 – Operação Skyfall|Cassino Royale|Quantum of Solace|Spectre
 otdb:7c280a5bfe|4|Em "De Volta para o Futuro 2", Marty e Doc viajam para qual data do futuro?|21 de outubro de 2015|28 de agosto de 2015|20 de julho de 2015|25 de janeiro de 2015
 otdb:49c86a5575|3|Qual filme tem a frase "Eu preciso de velocidade!"?|Top Gun|Dias de Trovão|A Cor do Dinheiro|Cocktail
 otdb:0462537d33|2|Em qual filme o personagem de Robin Williams se disfarça de mulher?|Uma Babá Quase Perfeita|Dois Caras, Algumas Fraldas|Jumanji|Tempo de Despertar
-otdb:af5c2e2b66|5|Na versão original de "Aladdin" (1992), qual comediante dá a voz ao papagaio Iago?|Gilbert Gottfried|Robin Williams|Pauly Shore|Jonathan Freeman
 otdb:da47b8183e|3|Quem dirigiu "Vingadores: Ultimato"?|Os irmãos Russo|Zack Snyder|Joss Whedon|Kevin Feige
 otdb:549be38c80|2|Quem estrelou o filme "Operação Dragão", de 1973?|Bruce Lee|Jackie Chan|Jet Li|Chow Yun-fat
-otdb:3076d54083|3|Em "De Volta para o Futuro", a que velocidade o DeLorean precisa chegar para viajar no tempo?|88 milhas por hora|77 milhas por hora|100 milhas por hora|70 milhas por hora
+otdb:3076d54083|4|Em "De Volta para o Futuro", a que velocidade o DeLorean precisa chegar para viajar no tempo?|88 milhas por hora|77 milhas por hora|100 milhas por hora|70 milhas por hora
 otdb:7b52cf9872|4|Qual foi o primeiro filme de James Bond, lançado em 1962?|007 contra o Satânico Dr. No|Moscou contra 007|007 contra Goldfinger|007 contra a Chantagem Atômica
 otdb:d7e6852509|4|Qual destes atores NÃO está em "O Resgate do Soldado Ryan"?|Ralph Fiennes|Tom Hanks|Vin Diesel|Matt Damon
 otdb:5cda5b0be3|2|Qual filme com Bruce Willis tem a frase "Eu vejo gente morta"?|O Sexto Sentido|O Quinto Elemento|Duro de Matar|Armageddon
@@ -62,7 +60,6 @@ otdb:a2db9f1ea5|3|Como se chama o robô laranja e branco de "Star Wars: O Desper
 otdb:f2add783e6|3|No filme "John Wick", por que o personagem sai da aposentadoria?|Matam o seu cachorro e roubam o seu carro|Levou um soco no rosto|Foi assaltado|Precisava de dinheiro
 otdb:706440c335|3|Na famosa cena de "O Império Contra-Ataca", qual é a frase exata de Darth Vader?|"Não. Eu sou seu pai."|"Luke, eu sou seu pai."|"Você está errado. Eu sou seu pai."|"A verdade é que eu sou seu pai."
 otdb:deb0b248b5|3|Em "O Exterminador do Futuro" (1984), qual é o modelo do exterminador de Arnold Schwarzenegger?|T-800|I-950|T-888|T-1000
-otdb:cf34c8d432|5|Qual ex-ator de "Jornada nas Estrelas" dirigiu "Três Solteirões e um Bebê" (1987)?|Leonard Nimoy|William Shatner|George Takei|James Doohan
 otdb:2428d18b56|3|Qual filme a crítica costuma apontar como o melhor de todos os tempos?|Cidadão Kane|Avatar|O Poderoso Chefão II|The Room
 otdb:2b7754a689|3|No filme "V de Vingança", qual data o mascarado V pede que todos lembrem?|5 de novembro|6 de novembro|4 de novembro|5 de setembro
 otdb:b853ad5a99|4|Qual filme tem a frase "Adoro o cheiro de napalm pela manhã"?|Apocalypse Now|Platoon|O Franco Atirador|Nascido para Matar
@@ -71,7 +68,7 @@ otdb:cc9700a3c7|4|Mark Hamill, o Luke Skywalker, é famoso por dublar qual vilã
 otdb:795100ef61|3|Em qual filme aparece um espírito gigante, parecido com um coelho, que faz árvores crescerem?|Meu Amigo Totoro|Hop|A Origem dos Guardiões|Alice no País das Maravilhas
 otdb:2fb7b5b546|5|Qual era o primeiro nome da personagem de Marilyn Monroe em "Quanto Mais Quente Melhor"?|Sugar|Honey|Caramel|Candy
 otdb:58bfb37b3e|3|Qual foi o primeiro filme de Star Wars lançado nos cinemas?|Uma Nova Esperança|A Ameaça Fantasma|O Despertar da Força|A Vingança dos Sith
-otdb:c6caff18c1|4|Quem dirigiu "O Labirinto do Fauno"?|Guillermo del Toro|Alfonso Cuarón|Alejandro González Iñárritu|Alejandro Jodorowsky
+otdb:c6caff18c1|3|Quem dirigiu "O Labirinto do Fauno"?|Guillermo del Toro|Alfonso Cuarón|Alejandro González Iñárritu|Alejandro Jodorowsky
 otdb:25fff196b0|5|Em qual ilha fica o parque de "Jurassic Park"?|Isla Nublar|Isla Sorna|Isla Muerta|Isla Pena
 otdb:1d1c74270e|2|Qual é a raça do cachorro Marley em "Marley & Eu"?|Labrador|Golden retriever|Dálmata|Shiba inu
 otdb:ff80852a6d|3|Por qual filme Leonardo DiCaprio ganhou o seu primeiro Oscar de melhor ator?|O Regresso|O Lobo de Wall Street|Ilha do Medo|A Origem
@@ -84,16 +81,16 @@ otdb:f434b89142|4|O ator alemão Max Schreck interpreta qual monstro famoso no f
 otdb:5052bba525|4|Qual destes filmes NÃO foi dirigido por Quentin Tarantino?|Um Drink no Inferno|Jackie Brown|Pulp Fiction|Cães de Aluguel
 otdb:3baa0215cc|3|Qual filme tem a frase "Diga olá para o meu amiguinho!"?|Scarface|Cães de Aluguel|Fogo contra Fogo|Os Bons Companheiros
 otdb:f673093ebc|4|Em "As Duas Torres", para onde os orcs estão levando os hobbits?|Isengard|Valfenda|Mordor|Moria
-otdb:816e320312|3|Qual destes filmes NÃO é baseado em livro de Stephen King?|O Enigma de Outro Mundo|Carrie, a Estranha|Louca Obsessão|À Espera de um Milagre
+otdb:816e320312|4|Qual destes filmes NÃO é baseado em livro de Stephen King?|O Enigma de Outro Mundo|Carrie, a Estranha|Louca Obsessão|À Espera de um Milagre
 otdb:462181a2f7|2|Qual destes atores NUNCA fez o Homem-Aranha no cinema?|Michael Cera|Tobey Maguire|Andrew Garfield|Tom Holland
 otdb:e91f8c2077|3|Quem faz Bruce Wayne em "Batman: O Cavaleiro das Trevas", de 2008?|Christian Bale|Michael Caine|Ron Dean|Heath Ledger
 otdb:6de181e9d9|5|Qual ator teria tido a sua cena cortada de "E.T. – O Extraterrestre"?|Harrison Ford|Michael J. Fox|Andy Kaufman|Arnold Schwarzenegger
 otdb:91c2278891|3|Qual destes filmes NÃO foi lançado em 1996?|Gladiador|Independence Day|A Rocha|Missão: Impossível
-otdb:1ba20b2276|1|Quem dirigiu "E.T. – O Extraterrestre", de 1982?|Steven Spielberg|Stanley Kubrick|James Cameron|Tim Burton
-otdb:853a8d175b|3|Em que ano o filme "Titanic", de James Cameron, chegou aos cinemas?|1997|1996|1998|1999
+otdb:1ba20b2276|2|Quem dirigiu "E.T. – O Extraterrestre", de 1982?|Steven Spielberg|Stanley Kubrick|James Cameron|Tim Burton
+otdb:853a8d175b|2|Em que ano o filme "Titanic", de James Cameron, chegou aos cinemas?|1997|1996|1998|1999
 otdb:ddbd8fb157|4|Quem dirigiu "O Silêncio dos Inocentes", de 1991?|Jonathan Demme|Stanley Kubrick|Frank Darabont|Michael Bay
 otdb:98f26cd792|3|Quem dirigiu o filme "Alien, o Oitavo Passageiro"?|Ridley Scott|Christopher Nolan|Michael Bay|James Cameron
-otdb:2284a04041|3|No filme "Gremlins", depois de que horas não se pode alimentar o mogwai?|Meia-noite|Fim da tarde|Manhã|Meio-dia
+otdb:2284a04041|2|No filme "Gremlins", depois de que horas não se pode alimentar o mogwai?|Meia-noite|Fim da tarde|Manhã|Meio-dia
 otdb:913b43f68a|1|Michael Keaton, Val Kilmer, George Clooney e Christian Bale já interpretaram qual super-herói?|Batman|Super-Homem|Homem de Ferro|Homem-Aranha
 otdb:2175ad1a0f|5|Qual é o nome de batismo do ator Michael Caine?|Maurice Micklewhite|Morris Coleman|Carl Myers|Martin Michaels
 otdb:c7d42bba7d|1|Daniel Radcliffe ficou famoso no mundo todo por qual série de filmes?|Harry Potter|Ted|Pequenos Espiões|Piratas do Caribe

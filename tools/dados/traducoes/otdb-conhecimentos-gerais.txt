@@ -5,9 +5,9 @@ otdb:e8ea8e8185|1|Antibióticos são usados para combater o quê?|Infecções po
 otdb:c84cc6b4c5|2|Qual componente do sangue forma o tampão que estanca um machucado?|Plaquetas|Hemácias|Glóbulos brancos|Plasma
 otdb:41ebfc609b|2|Qual é o maior órgão do corpo humano?|Pele|Coração|Intestino grosso|Fígado|Maior órgão do corpo humano
 otdb:63ce45ab8e|4|O fator Rh dos tipos sanguíneos (A+, O− etc.) tem esse nome por causa de quê?|Dos macacos rhesus|De pacientes com reumatismo|De pessoas ruivas|De rizomas de plantas
-otdb:82eb7e6e45|4|Que termo da anatomia indica a parte do rabo, a traseira do animal?|Caudal|Ventral|Proximal|Coronal
+otdb:82eb7e6e45|5|Que termo da anatomia indica a parte do rabo, a traseira do animal?|Caudal|Ventral|Proximal|Coronal
 @tema espaco
-otdb:dac90d6b90|1|Qual é o planeta mais próximo do Sol?|Mercúrio|Vênus|Marte|Terra|Planeta mais próximo do Sol
+otdb:dac90d6b90|2|Qual é o planeta mais próximo do Sol?|Mercúrio|Vênus|Marte|Terra|Planeta mais próximo do Sol
 otdb:4fb7238086|1|O Sol nasce em qual ponto cardeal?|Leste|Oeste|Norte|Sul|Onde o Sol nasce
 @tema natureza
 otdb:cf9c093c37|3|Qual é a maior espécie de pinguim que existe hoje?|Imperador|Rei|Gentoo|Adélia
@@ -15,14 +15,14 @@ otdb:0d6ade2364|1|O que é H₂O?|Água|Oxigênio|Hidrogênio|Sal de cozinha
 @tema tecnologia
 otdb:729ef70e77|3|Qual tecnologia tem o nome de um rei da Dinamarca e da Noruega do século X?|Bluetooth|Wi-Fi|GPS|USB
 otdb:1cb41d20d7|3|O que significa a sigla RAM, a memória do computador?|Memória de acesso aleatório|Memória de apoio rápido|Registro automático de máquina|Memória de arquivo remoto
-otdb:3ddfb32a8e|4|A Medalha Fields, um dos prêmios mais importantes da matemática, é entregue a cada quantos anos?|4 anos|3 anos|5 anos|6 anos
+otdb:3ddfb32a8e|5|A Medalha Fields, um dos prêmios mais importantes da matemática, é entregue a cada quantos anos?|4 anos|3 anos|5 anos|6 anos
 
 @categoria mundo
 @tema linguas
 otdb:b2a16b6e98|1|Qual é a língua oficial do Brasil?|Português|Espanhol|Inglês|Brasileiro
 otdb:473c6a0d6f|1|Qual é a língua oficial de Cuba, a mais falada no país?|Espanhol|Português|Francês|Italiano
 otdb:b2fb9e73ef|5|Qual destas línguas da Índia NÃO é da família indo-europeia?|Tâmil|Híndi|Punjabi|Urdu
-otdb:dd75f72930|2|Como se escreve o nome da Polônia em polonês?|Polska|Polszka|Polonia|Poland
+otdb:dd75f72930|3|Como se escreve o nome da Polônia em polonês?|Polska|Polszka|Polonia|Poland
 @tema economia
 otdb:4be79ad224|3|No Chile fica El Teniente, a maior mina subterrânea do mundo. De que metal?|Cobre|Ferro|Níquel|Prata
 otdb:c9e944f721|4|Que país produz cerca de 40% da baunilha do mundo?|Madagascar|Indonésia|China|México|Maior produtor de baunilha do mundo
@@ -30,13 +30,13 @@ otdb:bb0e08694a|5|Qual é a moeda do Laos?|Kip|Rublo|Baht|Dólar
 
 @categoria sociedade
 @tema historia
-otdb:3cf2da630b|2|Que país desenvolveu o fuzil AK-47?|União Soviética|Irã|Israel|Polônia
+otdb:3cf2da630b|3|Que país desenvolveu o fuzil AK-47?|União Soviética|Irã|Israel|Polônia
 @tema filosofia
 otdb:4a2fb341e9|3|Quem é considerado o "pai da filosofia moderna"?|René Descartes|Platão|Albert Einstein|Antoine Lavoisier
 
 @categoria artes
 @tema cinema
-otdb:1ef8657ab3|4|Em que ano nasceu Walt Disney?|1901|1902|1903|1900
+otdb:1ef8657ab3|5|Em que ano nasceu Walt Disney?|1901|1902|1903|1900
 otdb:a542e71e26|4|O animador Terry Gilliam fez parte de qual grupo de comédia britânico?|Monty Python|The Goodies|The League of Gentlemen|The Penny Dreadfuls
 @tema literatura
 otdb:3607a16ddc|3|Quem escreveu o livro "Jurassic Park"?|Michael Crichton|Peter Benchley|Stephen King|Chuck Palahniuk
@@ -54,14 +54,14 @@ otdb:e5f38de862|1|Qual signo do zodíaco é representado pelo caranguejo?|Cânce
 otdb:8cfcf1e603|1|Qual signo do zodíaco é representado por uma balança?|Libra|Áries|Capricórnio|Sagitário
 otdb:3d5b199e06|2|Quem nasce em 14 de fevereiro é de qual signo?|Aquário|Peixes|Capricórnio|Escorpião
 @tema comida-e-bebida
-otdb:c39b812b82|2|Que fruta vai na tradicional torta Floresta Negra?|Cereja|Damasco|Uva-passa|Maçã|Fruta da torta Floresta Negra
+otdb:c39b812b82|3|Que fruta vai na tradicional torta Floresta Negra?|Cereja|Damasco|Uva-passa|Maçã|Fruta da torta Floresta Negra
 otdb:1eb81f9d35|3|Que bebida alcoólica é feita principalmente com zimbro?|Gim|Vodca|Rum|Tequila
-otdb:bd6f04305e|1|Que bebida destilada, feita de batata ou de grãos, vem da Polônia e da Rússia?|Vodca|Absinto|Rum|Saquê|Destilado russo
+otdb:bd6f04305e|2|Que bebida destilada, feita de batata ou de grãos, vem da Polônia e da Rússia?|Vodca|Absinto|Rum|Saquê|Destilado russo
 @tema fobias
 otdb:5da0ddd231|4|Cinofobia é o medo de quê?|Cães|Pássaros|Voar|Germes
-otdb:d074d0dbc6|4|Astrafobia é o medo de quê?|Trovões|Chuva|Vento|Neve
+otdb:d074d0dbc6|5|Astrafobia é o medo de quê?|Trovões|Chuva|Vento|Neve
 @tema marcas
-otdb:ea68f2ae68|4|Quem é um dos fundadores do Spotify?|Daniel Ek|Sean Parker|Felix Miller|Michael Breidenbruecker
+otdb:ea68f2ae68|5|Quem é um dos fundadores do Spotify?|Daniel Ek|Sean Parker|Felix Miller|Michael Breidenbruecker
 otdb:1489af649f|4|O cofundador da Apple Steve Jobs morreu em 2011 por complicações de qual câncer?|Câncer de pâncreas|Câncer nos ossos|Câncer de fígado|Câncer de estômago
 otdb:c0f8309605|2|Qual destas cores NÃO aparece no logotipo do Google?|Rosa|Amarelo|Azul|Verde
 otdb:ef358cfc34|2|Qual destes sites é o mais visitado do mundo?|Google|YouTube|Facebook|Wikipédia
@@ -71,57 +71,57 @@ otdb:6b9c038799|1|A4, A3 e A5 são tamanhos de quê?|Papel|Envelopes de avião|L
 # Lote 2
 @categoria ciencia
 @tema natureza
-otdb:84c539987d|1|Qual destas cores NÃO faz parte do arco-íris?|Rosa|Azul|Violeta|Laranja
+otdb:84c539987d|2|Qual destas cores NÃO faz parte do arco-íris?|Rosa|Azul|Violeta|Laranja
 otdb:358cd17e26|4|Quem planta sementes de Quercus robur vai colher o quê?|Árvores|Grãos|Legumes|Flores
 otdb:01d54c5b9e|5|Que substância aparece, em pequena quantidade, nas sementes de berinjela?|Nicotina|Mescalina|Cianeto|Psilocibina
 @tema saude
 otdb:a0d3317b90|3|Qual órgão do corpo produz a bile?|Fígado|Vesícula biliar|Pâncreas|Estômago|Órgão que produz a bile
 @tema espaco
-otdb:95c4855061|3|O cometa Halley só volta em 2061. Em que ano foi a sua última passagem perto da Terra?|1986|2001|1942|1960
-otdb:9ef567e6e2|2|Qual é o telescópio espacial mais famoso da NASA, lançado em 1990?|Hubble|Kepler|Spitzer|Chandra
+otdb:95c4855061|4|O cometa Halley só volta em 2061. Em que ano foi a sua última passagem perto da Terra?|1986|2001|1942|1960
+otdb:9ef567e6e2|3|Qual é o telescópio espacial mais famoso da NASA, lançado em 1990?|Hubble|Kepler|Spitzer|Chandra
 otdb:413c662164|1|Em qual galáxia fica a Terra?|Via Láctea|Andrômeda|Galáxia do Triângulo|Galáxia do Sombreiro
 @tema quimica
-otdb:db0e546b87|3|Qual elemento químico tem o símbolo Kr?|Criptônio|Cromo|Cúrio|Cobalto
+otdb:db0e546b87|4|Qual elemento químico tem o símbolo Kr?|Criptônio|Cromo|Cúrio|Cobalto
 @tema cientistas
-otdb:0e5e4d2bd8|4|Linus Pauling ganhou dois Prêmios Nobel sozinho: um de Química e outro de quê?|Paz|Física|Economia|Medicina
+otdb:0e5e4d2bd8|5|Linus Pauling ganhou dois Prêmios Nobel sozinho: um de Química e outro de quê?|Paz|Física|Economia|Medicina
 
 @categoria mundo
 @tema linguas
 otdb:f49b24a49f|4|Como os holandeses chamam a própria língua?|Nederlands|Dansk|Deutsch|Hollander
-otdb:965ee5d2f6|3|Depois do espanhol, qual é a língua nativa mais falada na Espanha?|Catalão|Galego|Basco|Francês
+otdb:965ee5d2f6|4|Depois do espanhol, qual é a língua nativa mais falada na Espanha?|Catalão|Galego|Basco|Francês
 otdb:c9deeff219|5|A que família de línguas pertence o cazaque?|Túrquica|Mongólica|Indo-europeia|Urálica
 @tema paises
-otdb:57d3a3b40e|2|Em qual destes países se dirige do lado esquerdo da rua?|Japão|Alemanha|Rússia|China
-otdb:f494d02c4d|3|Em que país fica a estação de trem de nome gigante "Llanfair­pwllgwyngyll­gogery­chwyrn­drobwll­llan­tysilio­gogo­goch"?|País de Gales|Moldávia|Tchéquia|Dinamarca
-otdb:8bb4f58a42|2|O que é a Tasmânia?|Um estado da Austrália|Um sabor de sorvete|Um transtorno psicológico|Um personagem de desenho animado
-otdb:459021df3c|3|Quantas estrelas há na bandeira da União Europeia?|12|10|14|16
+otdb:57d3a3b40e|3|Em qual destes países se dirige do lado esquerdo da rua?|Japão|Alemanha|Rússia|China
+otdb:f494d02c4d|4|Em que país fica a estação de trem de nome gigante "Llanfair­pwllgwyngyll­gogery­chwyrn­drobwll­llan­tysilio­gogo­goch"?|País de Gales|Moldávia|Tchéquia|Dinamarca
+otdb:8bb4f58a42|3|O que é a Tasmânia?|Um estado da Austrália|Um sabor de sorvete|Um transtorno psicológico|Um personagem de desenho animado
+otdb:459021df3c|4|Quantas estrelas há na bandeira da União Europeia?|12|10|14|16
 @tema geografia
-otdb:2ea96284ae|2|Qual é a montanha mais alta da África?|Kilimanjaro|Monte Quênia|Monte Stanley|Monte Toubkal|Montanha mais alta da África
+otdb:2ea96284ae|3|Qual é a montanha mais alta da África?|Kilimanjaro|Monte Quênia|Monte Stanley|Monte Toubkal|Montanha mais alta da África
 
 @categoria sociedade
 @tema religiao
 otdb:fc5188d1f2|2|Segundo o Gênesis, na Bíblia, em quantos dias Deus criou o mundo?|Seis dias|Sete dias|Um dia|Doze dias
-otdb:aaa5f767b5|3|Como se chama o Ano-Novo judaico?|Rosh Hashaná|Hanucá|Yom Kipur|Purim
+otdb:aaa5f767b5|4|Como se chama o Ano-Novo judaico?|Rosh Hashaná|Hanucá|Yom Kipur|Purim
 otdb:3c6bcee1f3|1|O Alcorão é o livro sagrado de qual religião?|Islamismo|Cristianismo|Judaísmo|Rastafarianismo
 @tema filosofia
 otdb:84a13878e6|3|De quem é a frase "o que não me mata me fortalece"?|Friedrich Nietzsche|Sigmund Freud|Jean-Paul Sartre|Sócrates
 @tema historia
-otdb:2a3fe9332c|4|Qual destes países NÃO lutou na Primeira Guerra Mundial?|Dinamarca|Portugal|Grécia|Romênia
+otdb:2a3fe9332c|5|Qual destes países NÃO lutou na Primeira Guerra Mundial?|Dinamarca|Portugal|Grécia|Romênia
 otdb:abc15d10e8|5|Em que ano nasceu a rainha Elizabeth II?|1926|1923|1929|1930
 
 @categoria artes
 @tema literatura
 otdb:ad190b14ce|2|A lenda de Robin Hood vem de qual país?|Inglaterra|França|Portugal|Escócia
-otdb:4ea526b034|3|Qual destas NÃO é uma fábula de Esopo?|O Cão e a Raposa|A Raposa e as Uvas|A Lebre e a Tartaruga|A Rã e o Boi
+otdb:4ea526b034|4|Qual destas NÃO é uma fábula de Esopo?|O Cão e a Raposa|A Raposa e as Uvas|A Lebre e a Tartaruga|A Rã e o Boi
 @tema arquitetura
-otdb:5a55d5044c|2|Qual igreja do Vaticano teve projeto de Bramante, Michelangelo e Bernini?|Basílica de São Pedro|Catedral de Catânia|Basílica de São Marcos|Catedral de Florença
-otdb:699fc64a54|4|Qual arquiteto, morto em 2019 aos 102 anos, projetou a pirâmide de vidro do Museu do Louvre?|I. M. Pei|Oscar Niemeyer|Frank Gehry|Zaha Hadid
+otdb:5a55d5044c|3|Qual igreja do Vaticano teve projeto de Bramante, Michelangelo e Bernini?|Basílica de São Pedro|Catedral de Catânia|Basílica de São Marcos|Catedral de Florença
+otdb:699fc64a54|5|Qual arquiteto, morto em 2019 aos 102 anos, projetou a pirâmide de vidro do Museu do Louvre?|I. M. Pei|Oscar Niemeyer|Frank Gehry|Zaha Hadid
 otdb:b630474c0b|5|Frank Lloyd Wright é o arquiteto de qual prédio famoso?|Museu Guggenheim de Nova York|Villa Savoye|Ópera de Sydney|Space Needle
 
 @categoria esporte
 @tema jogos
-otdb:fe513663a1|4|No baralho tradicional, qual é o único rei sem bigode?|Rei de copas|Rei de espadas|Rei de ouros|Rei de paus
-otdb:af94da8652|1|Quantas cartas tem um baralho comum, sem os curingas?|52|32|40|64
+otdb:fe513663a1|5|No baralho tradicional, qual é o único rei sem bigode?|Rei de copas|Rei de espadas|Rei de ouros|Rei de paus
+otdb:af94da8652|2|Quantas cartas tem um baralho comum, sem os curingas?|52|32|40|64
 otdb:cb951ccaf0|1|Qual é a forma do brinquedo inventado pelo professor húngaro Ernő Rubik?|Cubo|Esfera|Cilindro|Pirâmide
 
 @categoria variedades
@@ -131,23 +131,23 @@ otdb:90c224f408|3|Como os marinheiros chamam a parte da frente do barco?|Proa|Po
 otdb:b59317b03f|4|Como os marinheiros chamam o lado esquerdo do barco?|Bombordo|Estibordo|Proa|Popa|Lado esquerdo do barco
 @tema comida-e-bebida
 otdb:89f0eb02bb|3|Qual é o tempero mais caro do mundo, pelo peso?|Açafrão|Canela|Cardamomo|Baunilha|Tempero mais caro do mundo
-otdb:1ddd2f9f85|2|O queijo gouda é de qual país?|Países Baixos (Holanda)|Bélgica|Alemanha|França
-otdb:f466803882|3|O haggis, feito com miúdos de carneiro, é um prato típico de qual país?|Escócia|Irlanda|País de Gales|Islândia
+otdb:1ddd2f9f85|3|O queijo gouda é de qual país?|Países Baixos (Holanda)|Bélgica|Alemanha|França
+otdb:f466803882|4|O haggis, feito com miúdos de carneiro, é um prato típico de qual país?|Escócia|Irlanda|País de Gales|Islândia
 otdb:073d7fe206|3|Que bebida destilada é feita de melaço de cana?|Rum|Gim|Vodca|Uísque|Destilado feito de melaço
 @tema signos
-otdb:8c1d21c18b|2|Qual signo do zodíaco fica entre Virgem e Escorpião?|Libra|Gêmeos|Touro|Capricórnio
+otdb:8c1d21c18b|3|Qual signo do zodíaco fica entre Virgem e Escorpião?|Libra|Gêmeos|Touro|Capricórnio
 @tema curiosidades
 otdb:3509c78b45|4|Que terapia japonesa tem um nome que quer dizer "pressão dos dedos"?|Shiatsu|Ukiyo|Majime|Ikigai
 otdb:cd05af5050|3|Sobre o que anda um funâmbulo?|Corda bamba|Cacos de vidro|Bolas|Brasas
 otdb:22155d8d4f|2|O que se vê no museu Madame Tussauds, em Londres?|Estátuas de cera|Roupas de grife|Filmes inéditos|Carros antigos
 otdb:94f8243b9c|4|O famoso chapéu-panamá é feito originalmente em qual país?|Equador|Panamá|Colômbia|Cuba
-otdb:a27ab62e43|2|Como se chama o símbolo "&"?|E comercial|Arroba|Cerquilha|Til
+otdb:a27ab62e43|3|Como se chama o símbolo "&"?|E comercial|Arroba|Cerquilha|Til
 otdb:edd7bcb3af|1|Como se chama o pedal a mais dos carros de câmbio manual?|Embreagem|Alavanca de câmbio|Acelerador|Freio de mão|Pedal do câmbio manual
 @tema marcas
 otdb:d082261ab7|3|Em que país foi fundada a fabricante de pneus Michelin, em 1889?|França|Reino Unido|Itália|Alemanha
 otdb:5ad40107d9|3|Qual destas empresas NÃO fabrica carros?|Ducati|Nissan|Chevrolet|Fiat
 otdb:667506f809|4|Virgin Atlantic, Virgin Trains e Virgin Racing são empresas de qual empresário famoso?|Richard Branson|Alan Sugar|Donald Trump|Bill Gates
-otdb:aa3b51a823|3|Em que ano a Apple lançou o primeiro iPod?|2001|2000|1999|1998
+otdb:aa3b51a823|4|Em que ano a Apple lançou o primeiro iPod?|2001|2000|1999|1998
 otdb:05218aab09|4|Em que ano foi criado o YouTube?|2005|2003|2007|2009
 otdb:29af1beeac|4|Em que ano foi criado o WhatsApp?|2009|2007|2012|2010
 
@@ -166,22 +166,22 @@ otdb:20438497c1|3|Na aerodinâmica, que força empurra o avião para cima?|Suste
 otdb:ba09bad1d5|2|Como se chama a linha que forma o contorno de um círculo?|Circunferência|Diâmetro|Raio|Arco
 @tema tecnologia
 otdb:f948f2bf48|4|A Nokia, famosa pelos celulares, começou vendendo o quê?|Papel|Telefones|Computadores|Processadores
-otdb:5ac7f85ef5|4|Qual era o nome original do Google, quando ainda era um projeto da universidade?|BackRub|Googol|SearchPro|AltaVista
+otdb:5ac7f85ef5|5|Qual era o nome original do Google, quando ainda era um projeto da universidade?|BackRub|Googol|SearchPro|AltaVista
 
 @categoria mundo
 @tema moedas
 otdb:310feb3681|3|Qual é o nome da moeda da Índia e do Paquistão?|Rupia|Rial|Peso|Dinar|Moeda da Índia
-otdb:baeb0dece0|4|Qual é a moeda da Polônia?|Zloty|Rublo|Euro|Coroa
+otdb:baeb0dece0|5|Qual é a moeda da Polônia?|Zloty|Rublo|Euro|Coroa
 @tema construcoes
-otdb:3d49715186|3|Quais são as torres gêmeas mais altas do mundo, com 452 metros?|Torres Petronas, na Malásia|Emirates Towers, nos Emirados Árabes|Torres Huaguoyuan, na China|Palm Towers, no Catar
+otdb:3d49715186|4|Quais são as torres gêmeas mais altas do mundo, com 452 metros?|Torres Petronas, na Malásia|Emirates Towers, nos Emirados Árabes|Torres Huaguoyuan, na China|Palm Towers, no Catar
 otdb:6c36680f99|2|Qual destes prédios é o mais alto do mundo, com 828 metros?|Burj Khalifa, em Dubai|Torre de Xangai|Lotte World Tower, em Seul|Ping An, em Shenzhen
 @tema geografia
-otdb:ea95ca539e|2|Qual canal liga o mar Mediterrâneo ao mar Vermelho?|Canal de Suez|Canal do Panamá|Canal do Sinai|Canal de Corinto
+otdb:ea95ca539e|3|Qual canal liga o mar Mediterrâneo ao mar Vermelho?|Canal de Suez|Canal do Panamá|Canal do Sinai|Canal de Corinto
 @tema linguas
-otdb:1adf4a90a6|3|Qual é a língua mais falada na Suíça?|Alemão|Francês|Italiano|Romanche
+otdb:1adf4a90a6|4|Qual é a língua mais falada na Suíça?|Alemão|Francês|Italiano|Romanche
 otdb:ec56aaf9c0|3|Qual é a língua mais falada no Hemisfério Sul?|Português|Inglês|Espanhol|Francês
-otdb:28e3c969d7|4|Qual destas línguas NÃO é indo-europeia?|Húngaro|Russo|Grego|Letão
-otdb:ead50fcea5|2|Além do espanhol, qual é a língua oficial em Barcelona?|Catalão|Galego|Francês|Basco
+otdb:28e3c969d7|5|Qual destas línguas NÃO é indo-europeia?|Húngaro|Russo|Grego|Letão
+otdb:ead50fcea5|3|Além do espanhol, qual é a língua oficial em Barcelona?|Catalão|Galego|Francês|Basco
 @tema paises
 otdb:754cee329d|1|De que país vêm o sushi e o karaokê?|Japão|China|Coreia do Sul|Vietnã
 otdb:9c1da582af|4|O que a Catalunha, na Espanha, proibiu em 2010?|Touradas|Festas populares|Flamenco|Mariachi
@@ -202,11 +202,11 @@ otdb:98f49ba7bb|1|Qual é o primeiro livro da Bíblia?|Gênesis|Êxodo|Levítico
 @categoria artes
 @tema literatura
 otdb:8ff5a9a15b|4|Quantas sílabas tem um haicai tradicional?|17|15|10|21
-otdb:46c7ee83c1|3|Segundo Sherlock Holmes, "eliminado o impossível, o que sobra, por mais improvável, deve ser..."|A verdade|A resposta|A causa|A origem
+otdb:46c7ee83c1|2|Segundo Sherlock Holmes, "eliminado o impossível, o que sobra, por mais improvável, deve ser..."|A verdade|A resposta|A causa|A origem
 @tema arquitetura
 otdb:54f7df5957|4|O arquiteto Le Corbusier foi um nome importante de qual estilo?|Modernismo|Neoclássico|Barroco|Neogótico
 @tema musica
-otdb:7bbfd0cfaa|4|Quantas teclas tem um piano comum?|88|98|108|78
+otdb:7bbfd0cfaa|3|Quantas teclas tem um piano comum?|88|98|108|78
 @tema cultura
 otdb:9e93ff05f7|4|No começo de qual década surgiu a subcultura gótica?|Anos 1980|Anos 1990|Anos 2000|Anos 1970
 @tema cinema
@@ -214,27 +214,27 @@ otdb:0d82e45ca4|3|Na versão original de "Shrek", quem dá a voz ao Burro?|Eddie
 
 @categoria esporte
 @tema jogos
-otdb:4c6b147eec|2|Qual destes é um jogo de cartas com números e cores?|Uno|Twister|Imagem e Ação|Banco Imobiliário
+otdb:4c6b147eec|1|Qual destes é um jogo de cartas com números e cores?|Uno|Twister|Imagem e Ação|Banco Imobiliário
 
 @categoria variedades
 @tema calendario
 otdb:a36dc66335|1|Qual destes meses tem mais dias?|Dezembro|Abril|Setembro|Novembro
 @tema comida-e-bebida
 otdb:a1a8732e98|2|Que condimento verde é conhecido como "raiz-forte japonesa"?|Wasabi|Shoyu|Gengibre|Missô|Raiz-forte japonesa
-otdb:64d5e0e05d|3|Como se chama a comida indiana assada no carvão, num forno de barro?|Tandoori|Biryani|Pani puri|Tikka masala
+otdb:64d5e0e05d|4|Como se chama a comida indiana assada no carvão, num forno de barro?|Tandoori|Biryani|Pani puri|Tikka masala
 otdb:9df12bda33|4|O chá Earl Grey é um chá preto com o aroma de quê?|Bergamota|Lavanda|Baunilha|Mel
-otdb:48e44118d2|2|O foie gras, iguaria francesa, é feito de qual parte do pato ou do ganso?|Fígado|Coração|Estômago|Intestino
+otdb:48e44118d2|3|O foie gras, iguaria francesa, é feito de qual parte do pato ou do ganso?|Fígado|Coração|Estômago|Intestino
 otdb:bcdf60d392|3|Qual é o máximo de estrelas Michelin que um restaurante pode receber?|Três|Quatro|Cinco|Seis
 @tema curiosidades
 otdb:4a791fe923|5|O que é a nefelococcigia?|Ver formas nas nuvens|Dormir de olhos abertos|Quebrar vidro com a voz|Nadar em água gelada
 otdb:04943122df|1|A 80 km/h, quanto tempo se leva para percorrer 80 km?|1 hora|1 hora e meia|30 minutos|50 minutos
-otdb:9aaab18981|3|Antigamente, o que um cavalheiro guardava no bolsinho do colete?|Relógio|Dinheiro|Chaves|Caderneta
+otdb:9aaab18981|2|Antigamente, o que um cavalheiro guardava no bolsinho do colete?|Relógio|Dinheiro|Chaves|Caderneta
 @tema fobias
 otdb:47608bcd3b|3|Tripofobia é o medo de quê?|Aglomerados de buracos|Nadar em água funda|Falar em público|Comer demais
 @tema marcas
 otdb:c9fc5177c4|2|Qual empresa é dona do Outlook?|Microsoft|Google|Apple|Yahoo
-otdb:5662b25c34|4|A Nintendo começou fabricando cartas de baralho. Em que ano foi fundada?|1889|1949|1970|1983
+otdb:5662b25c34|5|A Nintendo começou fabricando cartas de baralho. Em que ano foi fundada?|1889|1949|1970|1983
 otdb:94bc76690b|3|Em que ano foi lançado o Facebook?|2004|2005|2003|2006
 otdb:99c55ba50e|1|A Rolex é uma empresa especializada em quê?|Relógios|Carros|Computadores|Material esportivo
 otdb:c671370b44|2|Em que país foi fundada a Hyundai?|Coreia do Sul|Rússia|Japão|China
-otdb:1d492276d4|3|Em que ano foi fundada a Apple?|1976|1978|1980|1974
+otdb:1d492276d4|4|Em que ano foi fundada a Apple?|1976|1978|1980|1974

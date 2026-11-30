@@ -4,9 +4,9 @@
 otdb:f221d57725|3|Qual livro famoso tem o subtítulo "O Prometeu Moderno"?|Frankenstein|Drácula|O Médico e o Monstro|A Lenda do Cavaleiro sem Cabeça
 otdb:89b4037541|4|Como se chama o irmão de Sherlock Holmes?|Mycroft Holmes|Mederi Holmes|Martin Holmes|Henry Holmes
 otdb:3cc202a3c8|3|Quem escreveu "Fahrenheit 451"?|Ray Bradbury|R. L. Stine|Isaac Asimov|Stephen King
-otdb:75047a9d36|4|No livro "1984", de George Orwell, como se chama o regime que controla a Oceania?|Socing (Ingsoc)|Neobolchevismo|Obliteração do Eu|Aliança Terrestre
+otdb:75047a9d36|5|No livro "1984", de George Orwell, como se chama o regime que controla a Oceania?|Socing (Ingsoc)|Neobolchevismo|Obliteração do Eu|Aliança Terrestre
 otdb:c79b7f029f|2|Qual livro de George Orwell é sempre lembrado quando o assunto é vigilância do governo?|1984|O Velho e o Mar|O Apanhador no Campo de Centeio|O Sol é para Todos
-otdb:5a5d90a8a0|2|Quem escreveu o romance "Moby Dick"?|Herman Melville|William Golding|William Shakespeare|J. R. R. Tolkien
+otdb:5a5d90a8a0|3|Quem escreveu o romance "Moby Dick"?|Herman Melville|William Golding|William Shakespeare|J. R. R. Tolkien
 otdb:ba494058af|5|Quem escreveu o romance de terror "O Bebê de Rosemary", de 1967?|Ira Levin|Stephen King|Robert Bloch|Mary Shelley
 otdb:e145cca57d|2|Quem é o autor de "As Crônicas de Gelo e Fogo", que começa com "A Guerra dos Tronos"?|George R. R. Martin|Brandon Sanderson|J. R. R. Tolkien|Steven Erikson
 otdb:145b09bdb6|1|Quem escreveu "O Pequeno Príncipe"?|Antoine de Saint-Exupéry|Miguel de Cervantes|Jane Austen|F. Scott Fitzgerald
@@ -28,7 +28,7 @@ otdb:a2bed3c93f|4|Qual escritor fez "A Balada do Cárcere de Reading" depois de 
 otdb:3ba42fad75|5|Em "Mulherzinhas", qual das irmãs March se casa com Laurie?|Amy|Beth|Jo|Meg
 otdb:ead5dead17|4|Quem escreveu o romance "Ratos e Homens"?|John Steinbeck|George Orwell|Mark Twain|Harper Lee
 otdb:3740667fd1|5|No "Guia do Mochileiro das Galáxias", qual foi a última mensagem dos golfinhos?|"Até mais, e obrigado pelos peixes"|"A resposta é 42"|"Terra dos bravos"|"Adeus, mundo cruel"
-otdb:812232b944|2|Como se chamava o submarino do capitão Nemo em "Vinte Mil Léguas Submarinas"?|Náutilus|Netuno|Poseidon|Atlântida
+otdb:812232b944|3|Como se chamava o submarino do capitão Nemo em "Vinte Mil Léguas Submarinas"?|Náutilus|Netuno|Poseidon|Atlântida
 otdb:de7b106775|3|Em que posição Harry Potter joga quadribol?|Apanhador|Batedor|Artilheiro|Goleiro
 otdb:4d158ea263|3|Em qual livro de Mark Twain um mendigo e o príncipe de Gales trocam de roupa?|O Príncipe e o Mendigo|Hamlet|As Aventuras de Tom Sawyer|Um Ianque na Corte do Rei Artur
 otdb:c0fe2425b8|4|Em "O Hobbit", quem mata o dragão Smaug?|Bard|Bilbo Bolseiro|Gandalf|Frodo
@@ -47,9 +47,9 @@ otdb:a0ee9f6cb8|5|Em "Oliver Twist", por qual apelido é conhecido o menino Jack
 otdb:2ba3e67b66|3|Quem escreveu "Um Conto de Duas Cidades"?|Charles Dickens|Charles Darwin|Mark Twain|Roald Dahl
 otdb:7f4b3fab7e|5|Qual é o título do primeiro livro de Sherlock Holmes?|Um Estudo em Vermelho|O Signo dos Quatro|Um Caso de Identidade|O Cão dos Baskervilles
 otdb:988dd13607|4|Em "O Senhor dos Anéis", quantos anéis de poder foram dados aos homens?|9|5|11|13
-otdb:e118b1e993|1|Quantos livros tem a série principal de Harry Potter?|7|8|5|6
+otdb:e118b1e993|2|Quantos livros tem a série principal de Harry Potter?|7|8|5|6
 otdb:d1a5d5d4f5|1|Qual peça de Shakespeare conta a história de dois jovens amantes de famílias inimigas?|Romeu e Julieta|Hamlet|A Tempestade|Rei Lear
-otdb:7437e0226e|4|Quem escreveu o "Manifesto Comunista" com Karl Marx?|Friedrich Engels|Robert Owen|Aleksandr Kerenski|Paul Lafargue
+otdb:7437e0226e|3|Quem escreveu o "Manifesto Comunista" com Karl Marx?|Friedrich Engels|Robert Owen|Aleksandr Kerenski|Paul Lafargue
 
 @categoria sociedade
 @tema religiao
@@ -67,5 +67,5 @@ otdb:b06f2c0c11|2|Qual boxeador foi suspenso por morder a orelha de Evander Holy
 
 @categoria ciencia
 @tema tecnologia
-otdb:099f9e3bf9|4|Que tipo de linguagem é o HTML?|Linguagem de marcação|Linguagem de macro|Linguagem de programação|Linguagem de script
+otdb:099f9e3bf9|3|Que tipo de linguagem é o HTML?|Linguagem de marcação|Linguagem de macro|Linguagem de programação|Linguagem de script
 otdb:c80c8221f6|4|Em geral, qual peça do computador consome mais energia?|Placa de vídeo|Disco rígido|Processador|Fonte

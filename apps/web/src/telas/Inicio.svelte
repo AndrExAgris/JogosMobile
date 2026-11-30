@@ -1,56 +1,48 @@
 <script lang="ts">
-  import { onMount, tick } from 'svelte';
-  import { Icone } from '@ja/ui';
+  /*
+   * Tela inicial: jogos abertos por último (atalho) e as categorias num grid de 2 colunas.
+   * Tocar numa categoria abre a tela dela, com a lista de jogos.
+   */
   import Tela from '../lib/Tela.svelte';
-  import { GRUPOS } from '../jogos/registro.ts';
+  import { GRUPOS, acharJogo } from '../jogos/registro.ts';
   import { ir } from '../lib/rotas.svelte.ts';
   import { inicio } from '../lib/inicio.svelte.ts';
+  import { lembrarRolagem } from '../lib/rolagem.ts';
   import Miniatura from '../jogos/Miniatura.svelte';
 
-  function alternar(id: string) {
-    inicio.abertos = inicio.abertos.includes(id) ? inicio.abertos.filter((g) => g !== id) : [...inicio.abertos, id];
-    inicio.salvar();
-  }
-
-  function rolavel(): HTMLElement | null {
-    return document.querySelector('.tela-conteudo');
-  }
-
-  function abrir(id: string) {
-    inicio.rolagem = rolavel()?.scrollTop ?? 0;
-    ir(`/jogo/${id}`);
-  }
-
-  onMount(async () => {
-    await tick();
-    const el = rolavel();
-    if (el) el.scrollTop = inicio.rolagem;
-  });
+  const recentes = $derived(inicio.recentes.map(acharJogo).filter((j) => j?.carregar).slice(0, 4));
 </script>
 
 <Tela titulo="Jogos">
-  {#each GRUPOS as grupo (grupo.id)}
-    {@const aberto = inicio.abertos.includes(grupo.id)}
-    <section class="ja-grupo" data-aberto={aberto || undefined}>
-      <button class="ja-grupo-cabeca" type="button" aria-expanded={aberto} aria-controls="g-{grupo.id}" onclick={() => alternar(grupo.id)}>
-        <span class="ja-grupo-icone"><Icone nome={grupo.icone} /></span>
-        <span class="ja-grupo-texto">
-          <span class="ja-grupo-nome">{grupo.nome}</span>
-          <span class="ja-grupo-conta">{grupo.jogos.length} {grupo.jogos.length === 1 ? 'jogo' : 'jogos'}</span>
-        </span>
-        <Icone nome="chevron-down" classe="ja-grupo-seta" />
-      </button>
-      {#if aberto}
-        <div class="ja-grade-jogos" id="g-{grupo.id}">
-          {#each grupo.jogos as jogo (jogo.id)}
-            <button class="ja-quadro-jogo" type="button" onclick={() => abrir(jogo.id)} disabled={!jogo.carregar}>
-              <span class="ja-quadro-icone"><Miniatura id={jogo.id} icone={jogo.icone} /></span>
-              <span class="ja-quadro-nome">{jogo.nome}</span>
-              <span class="ja-quadro-descricao">{jogo.carregar ? jogo.descricao : 'Em breve'}</span>
+  <div class="ja-inicio" use:lembrarRolagem={'/'}>
+    {#if recentes.length}
+      <section class="ja-secao" aria-labelledby="t-recentes">
+        <h2 class="ja-secao-titulo" id="t-recentes">Jogados por último</h2>
+        <div class="ja-recentes">
+          {#each recentes as jogo (jogo!.id)}
+            <button class="ja-recente" type="button" onclick={() => ir(`/jogo/${jogo!.id}`)}>
+              <span class="ja-recente-mini"><Miniatura id={jogo!.id} icone={jogo!.icone} /></span>
+              <span class="ja-recente-nome">{jogo!.nome}</span>
             </button>
           {/each}
         </div>
-      {/if}
+      </section>
+    {/if}
+    <section class="ja-secao" aria-labelledby="t-categorias">
+      <h2 class="ja-secao-titulo" id="t-categorias">Categorias</h2>
+      <div class="ja-categorias">
+        {#each GRUPOS as g (g.id)}
+          <button class="ja-categoria" type="button" onclick={() => ir(`/categoria/${g.id}`)}>
+            <span class="ja-categoria-minis" aria-hidden="true">
+              {#each g.jogos.slice(0, 4) as j (j.id)}<span class="ja-categoria-mini"><Miniatura id={j.id} icone={j.icone} /></span>{/each}
+            </span>
+            <span class="ja-categoria-texto">
+              <span class="ja-categoria-nome">{g.nome}</span>
+              <span class="ja-categoria-conta">{g.jogos.length} {g.jogos.length === 1 ? 'jogo' : 'jogos'}</span>
+            </span>
+          </button>
+        {/each}
+      </div>
     </section>
-  {/each}
+  </div>
 </Tela>

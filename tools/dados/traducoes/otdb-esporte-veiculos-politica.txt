@@ -7,90 +7,86 @@ otdb:4bda23d18f|1|Qual foi o placar de Brasil x Alemanha na Copa de 2014?|1 a 7|
 otdb:fcf70f2700|4|Qual seleção venceu a Copa América de 2015?|Chile|Argentina|Brasil|Paraguai
 otdb:32f172a452|4|Qual seleção venceu a Copa América Centenário, em 2016?|Chile|Argentina|Brasil|Colômbia
 otdb:6862fc52a7|3|Qual técnico ganhou mais títulos no comando do Manchester United?|Alex Ferguson|David Moyes|Louis van Gaal|José Mourinho
-otdb:eefc68e260|1|Quantos jogadores ficam em campo ao mesmo tempo numa partida de futebol?|22|20|24|26
+otdb:eefc68e260|2|Quantos jogadores ficam em campo ao mesmo tempo numa partida de futebol?|22|20|24|26
 otdb:448fa7558c|3|Qual time surpreendeu o mundo ao vencer o Campeonato Inglês de 2015-16?|Leicester City|Tottenham|Watford|Stoke City
-otdb:9ef1dca5f4|4|Quem é considerado o maior jogador de futebol da história da Romênia?|Gheorghe Hagi|Cristian Chivu|Nicolae Dobrin|Gheorghe Popescu
-otdb:288abeeed2|2|Como se chama o estádio do Manchester United?|Old Trafford|Anfield|Etihad|St James' Park
-otdb:1ed6de0b0c|4|Qual seleção venceu a primeira Liga das Nações da UEFA?|Portugal|Países Baixos|Inglaterra|Suíça
+otdb:9ef1dca5f4|5|Quem é considerado o maior jogador de futebol da história da Romênia?|Gheorghe Hagi|Cristian Chivu|Nicolae Dobrin|Gheorghe Popescu
+otdb:288abeeed2|3|Como se chama o estádio do Manchester United?|Old Trafford|Anfield|Etihad|St James' Park
+otdb:1ed6de0b0c|5|Qual seleção venceu a primeira Liga das Nações da UEFA?|Portugal|Países Baixos|Inglaterra|Suíça
 otdb:75639b86bb|1|Edson Arantes do Nascimento é o nome completo de qual craque?|Pelé|Romário|Zico|Ronaldinho|Apelido de Edson Arantes do Nascimento
 otdb:5c1e4e40f5|3|Por qual time Steven Gerrard ganhou a Liga dos Campeões?|Liverpool|Real Madrid|Chelsea|Manchester City
 otdb:e20f6a362a|3|Quem foi o artilheiro da Copa do Mundo de 2014?|James Rodríguez|Thomas Müller|Lionel Messi|Neymar
-otdb:149b4b2127|3|Quem marcou mais gols na história do Campeonato Inglês (Premier League)?|Alan Shearer|Wayne Rooney|Thierry Henry|Didier Drogba
+otdb:149b4b2127|5|Quem marcou mais gols na história do Campeonato Inglês (Premier League)?|Alan Shearer|Wayne Rooney|Thierry Henry|Didier Drogba
 otdb:987e930052|4|Na temporada 2003-04, o Arsenal ficou invicto no Campeonato Inglês. Quantos jogos foram?|38|51|49|22
-otdb:ef94fcb35c|4|Quem venceu a Liga dos Campeões de 1999?|Manchester United|Barcelona|Bayern de Munique|Liverpool
-otdb:fc520a6f04|5|Quem marcou o gol da vitória, nos acréscimos, na final da Liga dos Campeões de 1999?|Ole Gunnar Solskjær|Dwight Yorke|Andy Cole|David Beckham
-otdb:ab736faeb3|4|Qual jogador deu uma "voadora" num torcedor do Crystal Palace em 1995?|Eric Cantona|David Seaman|Ashley Cole|Mark Hughes
+otdb:ef94fcb35c|3|Quem venceu a Liga dos Campeões de 1999?|Manchester United|Barcelona|Bayern de Munique|Liverpool
 otdb:beae86a6d7|5|Em que ano foi disputado o primeiro jogo oficial entre seleções de futebol?|1872|1880|1863|1865
 otdb:c98ca5ab72|2|Qual país sediou a Copa do Mundo de 2006?|Alemanha|Reino Unido|Brasil|África do Sul
 otdb:7732c495a3|1|Qual país sediou a Copa do Mundo de 2022?|Catar|Uganda|Vietnã|Bolívia
-otdb:5f6128a20d|3|Qual seleção a Inglaterra venceu na final da Copa de 1966?|Alemanha Ocidental|União Soviética|Portugal|Brasil
-otdb:9ff9ef2a30|4|Quem é o jogador com mais partidas pelo Manchester United?|Ryan Giggs|David Beckham|Wayne Rooney|Eric Cantona
+otdb:5f6128a20d|4|Qual seleção a Inglaterra venceu na final da Copa de 1966?|Alemanha Ocidental|União Soviética|Portugal|Brasil
 @tema automobilismo
 otdb:1577baa13e|4|Qual piloto de Fórmula 1 tinha o apelido de "Professor"?|Alain Prost|Ayrton Senna|Niki Lauda|Emerson Fittipaldi
-otdb:48c77ab7ff|3|Quem foi o campeão mundial de Fórmula 1 de 2016?|Nico Rosberg|Lewis Hamilton|Max Verstappen|Kimi Räikkönen
+otdb:48c77ab7ff|4|Quem foi o campeão mundial de Fórmula 1 de 2016?|Nico Rosberg|Lewis Hamilton|Max Verstappen|Kimi Räikkönen
 otdb:c39015cf72|5|O "safety car virtual" da Fórmula 1 foi criado depois do acidente fatal de qual piloto?|Jules Bianchi|Ayrton Senna|Roland Ratzenberger|Gilles Villeneuve
-otdb:96ae8a7764|1|Qual destes pilotos foi sete vezes campeão mundial de Fórmula 1?|Michael Schumacher|Ayrton Senna|Fernando Alonso|Jim Clark
-otdb:5f1d9913eb|4|Por qual equipe Michael Schumacher estreou na Fórmula 1, em 1991?|Jordan|Benetton|Ferrari|Mercedes
-otdb:c6861673e3|1|A temporada de 1994 da Fórmula 1 é lembrada por qual tragédia?|A morte de Ayrton Senna|Um incêndio nos boxes|A queda de um avião da equipe|O cancelamento do campeonato
+otdb:96ae8a7764|2|Qual destes pilotos foi sete vezes campeão mundial de Fórmula 1?|Michael Schumacher|Ayrton Senna|Fernando Alonso|Jim Clark
+otdb:5f1d9913eb|5|Por qual equipe Michael Schumacher estreou na Fórmula 1, em 1991?|Jordan|Benetton|Ferrari|Mercedes
+otdb:c6861673e3|2|A temporada de 1994 da Fórmula 1 é lembrada por qual tragédia?|A morte de Ayrton Senna|Um incêndio nos boxes|A queda de um avião da equipe|O cancelamento do campeonato
 otdb:15364ba138|4|Quem venceu o GP de San Marino de 1994, a corrida em que Ayrton Senna morreu?|Michael Schumacher|Nicola Larini|Gerhard Berger|Mika Häkkinen
 @tema olimpiadas
-otdb:f1df49cb21|1|Qual país sediou os Jogos Olímpicos de 2020 (realizados em 2021)?|Japão|China|Austrália|Alemanha
+otdb:f1df49cb21|2|Qual país sediou os Jogos Olímpicos de 2020 (realizados em 2021)?|Japão|China|Austrália|Alemanha
 otdb:0fdf67abd7|4|Qual cidade europeia foi a primeira a sediar três Olimpíadas de verão?|Londres|Paris|Atenas|Roma
-otdb:8676c76697|4|Onde foram os Jogos Olímpicos de 1980?|Moscou|Barcelona|Tóquio|Los Angeles
+otdb:8676c76697|3|Onde foram os Jogos Olímpicos de 1980?|Moscou|Barcelona|Tóquio|Los Angeles
 otdb:792d1f8a26|4|Qual destas provas NÃO faz parte do decatlo masculino?|Lançamento de martelo|Salto com vara|Salto em distância|Arremesso de peso
 otdb:5274b8aa1c|1|Qual destes esportes NÃO faz parte do triatlo?|Hipismo|Ciclismo|Natação|Corrida
 @tema tenis
-otdb:7cf667a447|3|Em qual esporte se usam termos como "deuce", "love" e "voleio"?|Tênis|Críquete|Basquete|Curling
+otdb:7cf667a447|2|Em qual esporte se usam termos como "deuce", "love" e "voleio"?|Tênis|Críquete|Basquete|Curling
 otdb:87e64dd3a2|5|Quantas vezes Björn Borg venceu Roland Garros?|6|4|9|2
 otdb:5b8183c2f5|5|Quantas vezes Martina Navratilova venceu o torneio de simples de Wimbledon?|Nove|Dez|Sete|Oito
 @tema outros-esportes
 otdb:11d0e9fa88|4|O kabaddi, esporte de contato com agarrões, surgiu em qual país?|Índia|Austrália|Turquia|Camboja
 otdb:4b6035b6c6|4|No golfe, como se chama fazer um buraco com duas tacadas abaixo do par?|Eagle|Birdie|Bogey|Albatroz
 otdb:8fbff9d2af|1|Qual é a faixa mais alta do taekwondo?|Preta|Branca|Vermelha|Verde
-otdb:d37c8b2f22|4|Na sinuca (snooker), qual bola vale 3 pontos?|Verde|Amarela|Marrom|Azul
+otdb:d37c8b2f22|5|Na sinuca (snooker), qual bola vale 3 pontos?|Verde|Amarela|Marrom|Azul
 
 @categoria variedades
 @tema carros
 otdb:e1da0e58a4|3|Qual carro da Ford tem o nome de um avião de caça da Segunda Guerra?|Mustang|Explorer|Ranger|Galaxy
 otdb:e0e80cfb11|2|Como se chamam as peças cilíndricas que sobem e descem dentro do motor?|Pistões|Feixes de molas|Radiadores|Freios ABS
-otdb:477ee15e3e|2|Qual destes carros NÃO é da Ford?|Camry|Fusion|Modelo A|F-150
+otdb:477ee15e3e|3|Qual destes carros NÃO é da Ford?|Camry|Fusion|Modelo A|F-150
 otdb:0783ea0ebe|3|Qual destas marcas NÃO pertence ao grupo Volkswagen?|Opel|Porsche|Bugatti|Bentley
 otdb:e5eb289a19|3|Qual fabricante criou o Aventador?|Lamborghini|Ferrari|Pagani|Bugatti
 otdb:70680c2304|3|Qual é o carro elétrico mais vendido da Nissan?|Leaf|Kicks|Versa|March
 otdb:1da7a94583|2|Qual destas marcas NÃO pertence à General Motors?|Ford|Buick|Cadillac|Chevrolet
-otdb:54bafbad07|2|Qual empresa japonesa é a maior fabricante de motos do mundo?|Honda|Yamaha|Suzuki|Kawasaki
+otdb:54bafbad07|3|Qual empresa japonesa é a maior fabricante de motos do mundo?|Honda|Yamaha|Suzuki|Kawasaki
 otdb:acfdcef468|2|Que animal aparece no logotipo da Porsche?|Cavalo|Touro|Leão|Guepardo
-otdb:1eba23b774|1|Qual destas marcas de carro é da Suécia?|Volvo|Mercedes|Acura|Lincoln
+otdb:1eba23b774|2|Qual destas marcas de carro é da Suécia?|Volvo|Mercedes|Acura|Lincoln
 otdb:fb3c64b554|4|Que animal aparece no logotipo da Abarth, a divisão esportiva da Fiat?|Escorpião|Cobra|Touro|Cavalo
 otdb:5c68a8189b|4|Qual fabricante de superesportivos é da Suécia?|Koenigsegg|Bugatti|Lamborghini|McLaren
-otdb:b2fb1899d0|2|Qual destas empresas NÃO fabrica motos?|Toyota|Honda|Kawasaki|Yamaha
+otdb:b2fb1899d0|1|Qual destas empresas NÃO fabrica motos?|Toyota|Honda|Kawasaki|Yamaha
 otdb:e28bed8e58|4|A Audi está para a Volkswagen assim como a Infiniti está para...|Nissan|Honda|Hyundai|Subaru
 otdb:ce6bc0d03d|3|O que representam as quatro argolas do logotipo da Audi?|Quatro fábricas que se uniram|Os estados onde a Audi mais vende|As cidades mais importantes para a Audi|Os países onde a Audi mais vende
 otdb:e389303799|1|Em que país são fabricados os carros da Ferrari?|Itália|Romênia|Alemanha|Rússia
 otdb:ad6b52ddda|3|Qual foi o primeiro carro híbrido fabricado em grande escala?|Toyota Prius|Chevrolet Volt|Honda Fit|Peugeot 308 Hybrid
-otdb:298612f82e|3|Qual fabricante abriu mão da patente do cinto de segurança de três pontos para salvar vidas?|Volvo|Ferrari|Ford|Renault
-otdb:84c65fc1bf|4|Em que país era fabricado o Trabant?|Alemanha Oriental|União Soviética|Hungria|França
-otdb:d617169ac5|3|Qual destas NÃO é uma função do óleo do motor?|Fazer a combustão|Lubrificar|Resfriar|Reduzir a corrosão
+otdb:298612f82e|4|Qual fabricante abriu mão da patente do cinto de segurança de três pontos para salvar vidas?|Volvo|Ferrari|Ford|Renault
+otdb:84c65fc1bf|5|Em que país era fabricado o Trabant?|Alemanha Oriental|União Soviética|Hungria|França
+otdb:d617169ac5|2|Qual destas NÃO é uma função do óleo do motor?|Fazer a combustão|Lubrificar|Resfriar|Reduzir a corrosão
 otdb:a985205e30|5|Antes de fundar a própria empresa, Enzo Ferrari foi piloto de qual fabricante?|Alfa Romeo|Auto Union|Mercedes-Benz|Bentley
 otdb:0f14819f27|3|Em que cidade italiana fica a sede da Fiat?|Turim|Maranello|Módena|Roma
 otdb:6fe6b18dea|5|Qual destas montadoras deu nome a uma guerra?|Toyota|Honda|Ford|Volkswagen
-otdb:b2b6b633b1|5|Em que ano foi fundada a Tesla?|2003|2008|2005|2007
-otdb:165c3938ef|4|Qual fabricante de pneus é famosa pela linha "P Zero"?|Pirelli|Goodyear|Bridgestone|Michelin
+otdb:b2b6b633b1|4|Em que ano foi fundada a Tesla?|2003|2008|2005|2007
+otdb:165c3938ef|3|Qual fabricante de pneus é famosa pela linha "P Zero"?|Pirelli|Goodyear|Bridgestone|Michelin
 @tema marcas
 otdb:6ef2c33df8|4|Qual marca alemã de material esportivo tem a "Formstripe" no logotipo?|Puma|Nike|Adidas|Reebok
 
 @categoria sociedade
 @tema politica
 otdb:67918d8deb|4|Em qual cidade fica a sede do governo dos Países Baixos?|Haia|Amsterdã|Utrecht|Roterdã
-otdb:6fe70a24c2|2|De 1973 a 1990, qual país foi governado pelo ditador Augusto Pinochet?|Chile|Etiópia|Indonésia|Nicarágua
+otdb:6fe70a24c2|3|De 1973 a 1990, qual país foi governado pelo ditador Augusto Pinochet?|Chile|Etiópia|Indonésia|Nicarágua
 otdb:915907df2a|4|Qual presidente argentino foi eleito em 2015?|Mauricio Macri|Cristina Kirchner|Néstor Kirchner|Juan Domingo Perón
-otdb:768797a5e5|4|Quem é um dos dois copríncipes de Andorra?|O presidente da França|O rei do Reino Unido|O papa|Ninguém (o cargo está vago)
+otdb:768797a5e5|5|Quem é um dos dois copríncipes de Andorra?|O presidente da França|O rei do Reino Unido|O papa|Ninguém (o cargo está vago)
 otdb:fc767d41af|4|A quebra de qual banco foi uma das causas da crise financeira de 2008?|Lehman Brothers|HSBC|Barclays|Lloyds
-otdb:a27f6625a3|4|Em que ano aconteceu o escândalo de Watergate?|1972|1973|1974|1971
-otdb:9311b01921|2|Qual obra de Maquiavel ensina como um governante deve conquistar e manter o poder?|O Príncipe|Leviatã|O Contrato Social|A República
-otdb:3a272e32b4|1|Quem foi o primeiro presidente negro da África do Sul?|Nelson Mandela|Mangosuthu Buthelezi|Steve Biko|Desmond Tutu
+otdb:9311b01921|3|Qual obra de Maquiavel ensina como um governante deve conquistar e manter o poder?|O Príncipe|Leviatã|O Contrato Social|A República
+otdb:3a272e32b4|2|Quem foi o primeiro presidente negro da África do Sul?|Nelson Mandela|Mangosuthu Buthelezi|Steve Biko|Desmond Tutu
 otdb:d36e08cba8|4|Qual destes países do Pacífico é uma monarquia constitucional?|Tonga|Palau|Fiji|Kiribati
-otdb:beabfec05a|3|Quem sucedeu Stálin no comando do Partido Comunista da União Soviética?|Nikita Khrushchev|Leonid Brejnev|Mikhail Gorbachev|Boris Yeltsin
+otdb:beabfec05a|4|Quem sucedeu Stálin no comando do Partido Comunista da União Soviética?|Nikita Khrushchev|Leonid Brejnev|Mikhail Gorbachev|Boris Yeltsin
 otdb:05ea8de020|4|Por acordo com a China, Taiwan compete nos eventos esportivos internacionais com qual nome?|Taipé Chinesa|Taiwan Chinês|República de Taiwan|República de Taipé
 otdb:6e8b4d0efe|5|Qual país entrou na OTAN em 2017, como 29º membro?|Montenegro|Estônia|Andorra|Islândia
-otdb:563d147c8f|4|Quem se tornou primeira-ministra do Reino Unido em julho de 2016?|Theresa May|Boris Johnson|David Cameron|Tony Blair
+otdb:563d147c8f|3|Quem se tornou primeira-ministra do Reino Unido em julho de 2016?|Theresa May|Boris Johnson|David Cameron|Tony Blair

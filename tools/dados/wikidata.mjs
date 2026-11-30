@@ -51,12 +51,15 @@ const CONTINENTES = new Set(['África', 'América do Norte', 'América do Sul', 
 
 async function filmes() {
   console.log('Filmes famosos…');
-  const lista = await sparql(`SELECT ?f ?links ?br ?pt ?en WHERE {
+  const { existsSync: existe, readFileSync: ler, writeFileSync: gravar, mkdirSync } = await import('node:fs');
+  const cacheLista = join(raiz, 'tools', 'dados', '.cache', 'wd-filmes-lista.json');
+  const lista = existe(cacheLista) ? JSON.parse(ler(cacheLista, 'utf8')) : await sparql(`SELECT ?f ?links ?br ?pt ?en WHERE {
     ?f wdt:P31 wd:Q11424 ; wikibase:sitelinks ?links . FILTER(?links >= 45)
     OPTIONAL { ?f rdfs:label ?br FILTER(LANG(?br) = "pt-br") }
     OPTIONAL { ?f rdfs:label ?pt FILTER(LANG(?pt) = "pt") }
     OPTIONAL { ?f rdfs:label ?en FILTER(LANG(?en) = "en") }
-    FILTER(BOUND(?br) || BOUND(?pt)) }`);
+    FILTER(BOUND(?br) || BOUND(?pt)) }`, 6);
+  if (!existe(cacheLista)) { mkdirSync(dirname(cacheLista), { recursive: true }); gravar(cacheLista, JSON.stringify(lista)); }
   const porId = new Map();
   for (const l of lista) {
     const k = id(l.f);
@@ -80,8 +83,22 @@ async function filmes() {
       if (bom(l.pLabel)) d.paises.add(l.pLabel);
       if (bom(l.dLabel)) d.direcao.add(l.dLabel);
     }
-    const elenco = await sparql(`SELECT ?f ?aLabel ?al WHERE { VALUES ?f { ${valores} } ?f wdt:P161 ?a . ?a wikibase:sitelinks ?al . FILTER(?al >= 25) ${ROTULO} }`);
-    for (const l of elenco) if (bom(l.aLabel)) det.get(id(l.f)).elenco.set(l.aLabel, Number(l.al));
+    // Só quem atua: o P161 às vezes traz o autor do livro ou o diretor (2001 listava Arthur C. Clarke,
+    // Gangues de Nova York listava Martin Scorsese). Consultas simples por identificador, filtro aqui.
+    const elenco = await sparql(`SELECT ?f ?a ?aLabel ?al WHERE { VALUES ?f { ${valores} } ?f wdt:P161 ?a . ?a wikibase:sitelinks ?al . FILTER(?al >= 25) ${ROTULO} }`);
+    const pessoas = [...new Set(elenco.map((l) => id(l.a)))];
+    const atua = new Set();
+    for (let k = 0; k < pessoas.length; k += 150) {
+      const vp = pessoas.slice(k, k + 150).map((q) => `wd:${q}`).join(' ');
+      const oc = await sparql(`SELECT DISTINCT ?a WHERE { VALUES ?a { ${vp} } ?a wdt:P106 ?oc . VALUES ?oc { wd:Q33999 wd:Q10800557 wd:Q10798782 wd:Q2405480 wd:Q2259451 wd:Q948329 wd:Q4610556 wd:Q245068 } }`);
+      for (const l of oc) atua.add(id(l.a));
+    }
+    const fora = await sparql(`SELECT ?f ?p WHERE { VALUES ?f { ${valores} } { ?f wdt:P57 ?p } UNION { ?f wdt:P58 ?p } UNION { ?f wdt:P144 ?o . ?o wdt:P50 ?p } }`);
+    const naoAtua = new Set(fora.map((l) => `${id(l.f)} ${id(l.p)}`));
+    for (const l of elenco) {
+      if (!bom(l.aLabel) || !atua.has(id(l.a)) || naoAtua.has(`${id(l.f)} ${id(l.a)}`)) continue;
+      det.get(id(l.f)).elenco.set(l.aLabel, Number(l.al));
+    }
     const premios = await sparql(`SELECT ?f ?prLabel WHERE { VALUES ?f { ${valores} } ?f wdt:P166 ?pr . ${ROTULO} }`);
     for (const l of premios) if (bom(l.prLabel) && /oscar|óscar|globo de ouro|palma de ouro|leão de ouro|urso de ouro|bafta/i.test(l.prLabel)) det.get(id(l.f)).premios.add(l.prLabel);
     process.stdout.write('.');
@@ -166,7 +183,8 @@ async function perguntas(listaFilmes) {
   console.log('Perguntas: variedades e Brasil…');
   const patrimonios = (await talvez('patrimonios', `SELECT ?lLabel ?paisLabel WHERE { ?lugar wdt:P1435 wd:Q9259 ; wdt:P17 ?pais ; wikibase:sitelinks ?l . FILTER(?l >= 55) ${ROTULO} }`)).filter((l) => bom(l.lLabel) && bom(l.paisLabel));
   P.push(...montar('Mundo', patrimonios, (l) => `Em que país fica ${l.lLabel}?`, 'paisLabel', 'lLabel', 'patrimonio'));
-  const nobel = (await talvez('nobel', `SELECT ?pLabel ?premioLabel WHERE { ?premio wdt:P279 wd:Q7191 . ?p wdt:P166 ?premio ; wikibase:sitelinks ?l . FILTER(?l >= 100) ${ROTULO} }`)).filter((l) => bom(l.pLabel) && bom(l.premioLabel));
+  // Só premiados muito conhecidos (antes eram 160, quase todos escritores que ninguém lembra).
+  const nobel = (await talvez('nobel-famosos', `SELECT ?pLabel ?premioLabel WHERE { ?premio wdt:P279 wd:Q7191 . ?p wdt:P166 ?premio ; wikibase:sitelinks ?l . FILTER(?l >= 160) ${ROTULO} }`)).filter((l) => bom(l.pLabel) && bom(l.premioLabel));
   P.push(...montar('Variedades', nobel.map((l) => ({ ...l, area: l.premioLabel.replace(/^Prémio |^Prêmio /, 'Prêmio ') })), (l) => `${l.pLabel} ganhou qual prêmio?`, 'area', 'pLabel', 'nobel'));
   const estados = (await talvez('estados', `SELECT ?eLabel ?capLabel WHERE { ?e wdt:P31 wd:Q485258 ; wdt:P36 ?cap . ${ROTULO} }`)).filter((l) => bom(l.eLabel) && bom(l.capLabel));
   P.push(...montar('Mundo', estados, (l) => `Qual é a capital deste estado: ${l.eLabel}?`, 'capLabel', 'eLabel', 'capital-estado'));

@@ -7,22 +7,22 @@ otdb:f72f8ac382|3|Qual é o símbolo químico do mercúrio?|Hg|Me|Mc|Mr
 otdb:ebc86aec3d|3|Qual é o nome comum do composto "monóxido de di-hidrogênio"?|Água|Metano|Amônia|Gás hilariante
 otdb:f19a39c8db|3|Qual é a fórmula do ozônio?|O₃|O₂|N₂O|SO₄
 otdb:3773a2a445|5|Qual destes elementos é um semimetal (metaloide)?|Antimônio|Estanho|Bromo|Rubídio
-otdb:c1263095eb|2|Na tabela periódica, Au é o símbolo de qual elemento?|Ouro|Prata|Oxigênio|Níquel
+otdb:c1263095eb|3|Na tabela periódica, Au é o símbolo de qual elemento?|Ouro|Prata|Oxigênio|Níquel
 otdb:9586409060|2|O gelo seco é a forma sólida de qual substância?|Gás carbônico|Nitrogênio|Amônia|Oxigênio
 otdb:39579d37fe|5|Quantas partículas há em um mol?|6,022 × 10²³|6,002 × 10²²|6,022 × 10²²|6,002 × 10²³
-otdb:8810fca198|2|Qual é o elemento mais abundante do universo?|Hidrogênio|Hélio|Lítio|Oxigênio
+otdb:8810fca198|3|Qual é o elemento mais abundante do universo?|Hidrogênio|Hélio|Lítio|Oxigênio
 otdb:d831dfb139|1|Sob muito calor e pressão, qual elemento vira diamante?|Carbono|Nitrogênio|Oxigênio|Hidrogênio|Elemento que forma o diamante
-otdb:73bf89363a|1|Qual elemento tem o símbolo químico Fe?|Ferro|Ouro|Prata|Estanho
+otdb:73bf89363a|2|Qual elemento tem o símbolo químico Fe?|Ferro|Ouro|Prata|Estanho
 otdb:4bedf10d05|4|Qual elemento químico tem o ponto de ebulição mais baixo?|Hélio|Hidrogênio|Neônio|Nitrogênio
 otdb:9182056a46|3|Quantos prótons tem um átomo de oxigênio?|Oito|Quatro|Dois|Seis
 otdb:9e2b8b918b|4|Qual é a fórmula da glicose?|C₆H₁₂O₆|C₂H₄O₂|CO₂|CH₄
 @tema corpo-humano
 otdb:2a2880673d|4|Que parte do cérebro tem nome que vem do grego para "cavalo-marinho"?|Hipocampo|Cerebelo|Tálamo|Amígdala
 otdb:73b8c9009b|3|Quais são os menores vasos sanguíneos do corpo humano?|Capilares|Arteríolas|Vênulas|Vasos linfáticos
-otdb:ad69195de9|2|Qual elemento deixa o sangue humano vermelho?|Ferro|Cobre|Irídio|Cobalto
-otdb:3a7544ac56|2|Que parte do corpo produz a insulina?|Pâncreas|Rim|Fígado|Estômago|Órgão que produz a insulina
+otdb:ad69195de9|3|Qual elemento deixa o sangue humano vermelho?|Ferro|Cobre|Irídio|Cobalto
+otdb:3a7544ac56|3|Que parte do corpo produz a insulina?|Pâncreas|Rim|Fígado|Estômago|Órgão que produz a insulina
 otdb:6537dbb61c|3|Qual destes ossos NÃO fica na perna?|Rádio|Patela|Tíbia|Fíbula
-otdb:a6ead26341|4|Quantos lobos tem o pulmão direito?|3|4|2|1
+otdb:a6ead26341|5|Quantos lobos tem o pulmão direito?|3|4|2|1
 otdb:61a72e93fc|4|O que produz o som das batidas do coração?|O fechamento das válvulas|A contração das câmaras|A saída do sangue|O relaxamento das câmaras
 otdb:c43d4e1468|5|O que é hipernatremia?|Excesso de sódio no sangue|Falta de potássio no sangue|Excesso de glicose no sangue|Falta de ferro no sangue
 otdb:2abe1ae318|2|Em que parte do corpo fica a tíbia?|Perna|Braço|Mão|Cabeça
@@ -31,21 +31,21 @@ otdb:de0e7af4dc|3|Qual é a cor do sangue sem oxigênio, o que corre nas veias?|
 otdb:b1328d61bb|4|Quantas cópias de cada gene uma célula humana costuma ter?|2|1|4|3
 otdb:57e8f40a8c|3|Em qual articulação fica o menisco?|Joelho|Cotovelo|Tornozelo|Ombro
 otdb:2e428ccda2|2|Que parte do corpo o glaucoma afeta?|Olhos|Garganta|Estômago|Sangue
-otdb:2d0d206364|2|Qual destes ossos NÃO fica no braço?|Tíbia|Úmero|Ulna|Rádio
+otdb:2d0d206364|3|Qual destes ossos NÃO fica no braço?|Tíbia|Úmero|Ulna|Rádio
 otdb:de05405af0|1|Onde fica o músculo glúteo máximo?|Nas nádegas|No braço|Na cabeça|No peito
 otdb:3869870daf|2|Quantas câmaras (cavidades) tem o coração humano?|4|2|6|3
-otdb:32643a3d03|2|O úmero, o rádio e a ulna se encontram em qual articulação?|Cotovelo|Joelho|Ombro|Tornozelo
+otdb:32643a3d03|3|O úmero, o rádio e a ulna se encontram em qual articulação?|Cotovelo|Joelho|Ombro|Tornozelo
 otdb:516a35b4bd|4|Qual é a toxina mais potente que se conhece?|Toxina botulínica|Ricina|Cianeto|Amianto
 @tema biologia
 otdb:004cff24ba|3|Qual organela é chamada de "usina de energia" da célula?|Mitocôndria|Ribossomo|Núcleo|Complexo de Golgi|Usina de energia da célula
-otdb:7197119a81|4|Qual destas NÃO é uma fase da mitose?|Diplófase|Metáfase|Anáfase|Telófase
+otdb:7197119a81|5|Qual destas NÃO é uma fase da mitose?|Diplófase|Metáfase|Anáfase|Telófase
 otdb:722d471270|3|Em que ano nasceu a ovelha Dolly, o primeiro mamífero clonado de uma célula adulta?|1996|2009|1999|1985
 @tema natureza
 otdb:6a622ccec0|4|Qual é o mineral mais mole da escala de Mohs?|Talco|Quartzo|Diamante|Gipsita
 otdb:ecf00315de|1|O que causou a extinção da maioria dos dinossauros, há 66 milhões de anos?|A queda de um asteroide|Uma era do gelo|Uma epidemia|A falta de plantas
-otdb:67a0b0da12|3|Que tipo de rocha se forma com calor E pressão muito altos?|Metamórfica|Sedimentar|Ígnea|Vulcânica
-otdb:af155a1c97|1|71% da superfície da Terra é coberta por...|Água|Desertos|Continentes|Florestas
-otdb:e1459503e2|2|Qual gás forma cerca de 78% da atmosfera da Terra?|Nitrogênio|Oxigênio|Argônio|Gás carbônico
+otdb:67a0b0da12|4|Que tipo de rocha se forma com calor E pressão muito altos?|Metamórfica|Sedimentar|Ígnea|Vulcânica
+otdb:af155a1c97|2|71% da superfície da Terra é coberta por...|Água|Desertos|Continentes|Florestas
+otdb:e1459503e2|3|Qual gás forma cerca de 78% da atmosfera da Terra?|Nitrogênio|Oxigênio|Argônio|Gás carbônico
 @tema animais
 otdb:2f1c301f3e|4|Qual destes animais é um peixe cartilaginoso?|Tubarão-branco|Polvo|Orca|Bagre
 otdb:b88e6f9815|5|Qual destes números de pernas uma centopeia NUNCA pode ter?|100|26|50|74
@@ -54,17 +54,17 @@ otdb:f588b5ce68|3|Quantos corações tem um polvo?|Três|Um|Dois|Quatro
 @tema espaco
 otdb:522849c703|2|O que o ano-luz mede?|Distância|Tempo|Velocidade|Brilho
 otdb:4f3856d70d|1|Quantos planetas tem o Sistema Solar?|8|9|7|10
-otdb:1fc71f0744|1|Qual é o maior planeta do Sistema Solar?|Júpiter|Saturno|Terra|Marte|Maior planeta do Sistema Solar
-otdb:a7a642f518|2|Qual é o planeta mais quente do Sistema Solar?|Vênus|Júpiter|Mercúrio|Marte|Planeta mais quente do Sistema Solar
-otdb:698cc5533d|2|O Sol é feito principalmente de quais dois elementos?|Hidrogênio e hélio|Hidrogênio e nitrogênio|Carbono e nitrogênio|Carbono e hélio
+otdb:1fc71f0744|2|Qual é o maior planeta do Sistema Solar?|Júpiter|Saturno|Terra|Marte|Maior planeta do Sistema Solar
+otdb:a7a642f518|4|Qual é o planeta mais quente do Sistema Solar?|Vênus|Júpiter|Mercúrio|Marte|Planeta mais quente do Sistema Solar
+otdb:698cc5533d|3|O Sol é feito principalmente de quais dois elementos?|Hidrogênio e hélio|Hidrogênio e nitrogênio|Carbono e nitrogênio|Carbono e hélio
 otdb:3d739727f9|5|Em qual constelação fica o centro da Via Láctea?|Sagitário|Escorpião|Ofiúco|Capricórnio
-otdb:83acef931a|3|Qual é a idade do universo?|13,8 bilhões de anos|4,5 bilhões de anos|7,9 bilhões de anos|16,2 bilhões de anos
-otdb:9cd7481839|2|O que existe no centro da nossa galáxia?|Um buraco negro|Um buraco de minhoca|Uma supernova|Um quasar
-otdb:35b1d16ce5|1|Qual missão Apollo foi a primeira a pousar na Lua?|Apollo 11|Apollo 10|Apollo 9|Apollo 13
+otdb:83acef931a|4|Qual é a idade do universo?|13,8 bilhões de anos|4,5 bilhões de anos|7,9 bilhões de anos|16,2 bilhões de anos
+otdb:9cd7481839|3|O que existe no centro da nossa galáxia?|Um buraco negro|Um buraco de minhoca|Uma supernova|Um quasar
+otdb:35b1d16ce5|2|Qual missão Apollo foi a primeira a pousar na Lua?|Apollo 11|Apollo 10|Apollo 9|Apollo 13
 otdb:1f6c3d5ad4|4|Qual foi o primeiro ser vivo a ir ao espaço?|Moscas-das-frutas|Um macaco|Uma cadela|Um rato
-otdb:95a2f5dc5a|2|Qual foi o primeiro satélite artificial da Terra, lançado pela União Soviética em 1957?|Sputnik|Soyuz|Vostok|Voskhod|Primeiro satélite artificial
+otdb:95a2f5dc5a|3|Qual foi o primeiro satélite artificial da Terra, lançado pela União Soviética em 1957?|Sputnik|Soyuz|Vostok|Voskhod|Primeiro satélite artificial
 otdb:d62c2fa413|3|Qual é a estrela mais próxima do polo norte celeste?|Polaris, a Estrela Polar|Eridanus|Gamma Cephei|Sirius
-otdb:b2f8bea8f7|3|Ganimedes é a maior lua de qual planeta?|Júpiter|Urano|Netuno|Marte
+otdb:b2f8bea8f7|4|Ganimedes é a maior lua de qual planeta?|Júpiter|Urano|Netuno|Marte
 @tema fisica
 otdb:d163b0781b|5|Em que temperatura as escalas Celsius e Fahrenheit marcam o mesmo número?|−40|32|−39|0
 otdb:632629679b|1|Ao nível do mar, a que temperatura a água ferve?|100 °C|90 °C|120 °C|80 °C
@@ -72,7 +72,7 @@ otdb:758a65a687|4|100 °C equivalem a quantos graus Fahrenheit?|212|326|100|451
 otdb:dc86e883c0|3|Qual é, aproximadamente, a velocidade da luz no vácuo?|300 mil km/s|30 mil km/s|3 milhões de km/s|3 mil km/s
 otdb:786e84da91|5|Qual é a unidade do SI para a intensidade luminosa?|Candela|Lúmen|Faraday|Coulomb
 otdb:848b15290b|1|Qual é a unidade de tempo do Sistema Internacional (SI)?|Segundo|Minuto|Hora|Dia
-otdb:a40cf6393c|3|Qual é a unidade de temperatura do Sistema Internacional (SI)?|Kelvin|Fahrenheit|Celsius|Rankine
+otdb:a40cf6393c|4|Qual é a unidade de temperatura do Sistema Internacional (SI)?|Kelvin|Fahrenheit|Celsius|Rankine
 otdb:9e194e1fe9|5|Quantos tipos de quark existem no modelo padrão da física?|6|2|3|4
 otdb:d4f9494006|5|Qual destas partículas previstas pela física ainda não foi observada?|Gráviton|Bóson Z|Neutrino do tau|Glúon
 otdb:76a55ef94e|2|Que animal aparece no experimento mental mais famoso de Schrödinger?|Gato|Cachorro|Morcego|Borboleta
@@ -98,9 +98,9 @@ otdb:a986175518|4|Qual elemento tem número atômico 7?|Nitrogênio|Oxigênio|Hi
 otdb:dc3864cfc7|4|Um composto orgânico é um álcool quando tem qual grupo funcional?|Hidroxila|Carbonila|Alquila|Aldeído
 otdb:45f521d1ca|5|Qual foi o primeiro composto orgânico produzido a partir de substâncias inorgânicas?|Ureia|Propano|Etanol|Formaldeído
 otdb:4fee8aa145|5|O elemento 72, o háfnio, tem o nome de qual cidade dinamarquesa?|Copenhague|Odense|Herning|Skagen
-otdb:26d17c5ed1|3|Qual é o símbolo químico do chumbo?|Pb|Ld|Le|Pm
+otdb:26d17c5ed1|4|Qual é o símbolo químico do chumbo?|Pb|Ld|Le|Pm
 otdb:d9c3f562fb|4|Qual destes metais queima com uma chama branca e muito forte?|Magnésio|Cobre|Lítio|Chumbo
-otdb:1ca4c4a86b|4|Qual destes NÃO é um elemento químico de verdade?|Vitrânio|Praseodímio|Hássio|Lutécio
+otdb:1ca4c4a86b|3|Qual destes NÃO é um elemento químico de verdade?|Vitrânio|Praseodímio|Hássio|Lutécio
 otdb:affba3d18d|3|Qual é a fórmula da amônia?|NH₃|CO₂|NO₃|CH₄
 otdb:75cb5382ea|4|Qual é o símbolo do estanho na tabela periódica?|Sn|Ti|Ni|Na
 otdb:31b4400b4d|2|Qual é o símbolo químico do hélio?|He|H|Hg|Hs
@@ -108,30 +108,30 @@ otdb:e41ca3ac46|1|O elemento químico cúrio tem esse nome em homenagem a quem?|
 otdb:efc7848d79|4|Como é mais conhecido o ácido isobutilfenilpropanoico?|Ibuprofeno|Morfina|Cetamina|Aspirina
 @tema corpo-humano
 otdb:67851c3ab7|4|Muita gente tem um reflexo curioso ao olhar de repente para o Sol. Qual?|Espirrar|Tossir|Bocejar|Soluçar
-otdb:e92edd62d9|2|De que são feitas as unhas humanas?|Queratina|Osso|Quitina|Cálcio|Proteína das unhas e dos cabelos
-otdb:3fd1d3dcaf|1|Qual é o maior osso do corpo humano?|Fêmur|Escápula|Fíbula|Ulna|Maior osso do corpo humano
-otdb:4dd1146ceb|2|Quantos ossos tem o corpo humano adulto?|206|203|209|200
+otdb:e92edd62d9|3|De que são feitas as unhas humanas?|Queratina|Osso|Quitina|Cálcio|Proteína das unhas e dos cabelos
+otdb:3fd1d3dcaf|2|Qual é o maior osso do corpo humano?|Fêmur|Escápula|Fíbula|Ulna|Maior osso do corpo humano
+otdb:4dd1146ceb|3|Quantos ossos tem o corpo humano adulto?|206|203|209|200
 otdb:79d8caf442|3|O ritmo circadiano do corpo segue um ciclo de cerca de quantas horas?|24|8|16|32
 otdb:77ae4059cc|3|Qual é o nome científico da rótula do joelho?|Patela|Fêmur|Forame magno|Escápula
-otdb:988e308031|4|Qual destes vasos leva sangue sem oxigênio?|Artéria pulmonar|Veia pulmonar|Aorta|Artéria coronária
+otdb:988e308031|5|Qual destes vasos leva sangue sem oxigênio?|Artéria pulmonar|Veia pulmonar|Aorta|Artéria coronária
 otdb:6d133b8107|1|O mal de Alzheimer afeta principalmente qual parte do corpo?|Cérebro|Pulmões|Pele|Coração
 otdb:595069994e|3|Quantos dentes de leite tem uma criança?|20|10|15|25
 otdb:ae348676b3|3|Quantos dentes tem um adulto, contando os sisos?|32|36|20|28
 otdb:45a208d8b5|2|A rinoplastia é uma cirurgia em qual parte do corpo?|Nariz|Orelhas|Queixo|Pescoço
-otdb:b984e3ca0d|4|Qual é o outro nome do transtorno de múltiplas personalidades?|Transtorno dissociativo de identidade|Transtorno de integridade corporal|Crise de identidade|Esquizofrenia
+otdb:b984e3ca0d|3|Qual é o outro nome do transtorno de múltiplas personalidades?|Transtorno dissociativo de identidade|Transtorno de integridade corporal|Crise de identidade|Esquizofrenia
 otdb:37a443bc81|3|Qual destas doenças é causada por uma bactéria?|Cólera|Sarampo|Aids|Micose
-otdb:4be33db662|3|Quantos pares de cromossomos tem uma célula do corpo humano?|23|21|22|24
+otdb:4be33db662|4|Quantos pares de cromossomos tem uma célula do corpo humano?|23|21|22|24
 otdb:21ded1ee65|5|Em qual órgão ficam as ilhotas de Langerhans?|Pâncreas|Rim|Fígado|Cérebro
 otdb:5babe2b55a|1|Qual é a principal substância que vicia no tabaco?|Nicotina|Catinona|Efedrina|Glaucina
-otdb:699490a9c5|3|Em que parte do corpo fica a glândula pineal?|Cérebro|Virilha|Peito|Garganta
+otdb:699490a9c5|4|Em que parte do corpo fica a glândula pineal?|Cérebro|Virilha|Peito|Garganta
 otdb:853b22f01d|2|Qual é o termo médico para açúcar baixo no sangue?|Hipoglicemia|Hipotireoidismo|Hipotermia|Hipóxia
 @tema biologia
 otdb:abe981f91c|3|Um organismo heliotrópico tende a se mover em direção a quê?|Luz|Água|Árvores|Pólen
 otdb:4665a34282|4|Como se chama o estudo das células e dos tecidos de plantas e animais?|Histologia|Microbiologia|Anatomia|Bioquímica
-otdb:b90db676a5|3|Qual é a parte masculina da flor, a que produz o pólen?|Estame|Sépala|Pistilo|Pétala
+otdb:b90db676a5|4|Qual é a parte masculina da flor, a que produz o pólen?|Estame|Sépala|Pistilo|Pétala
 otdb:7ea2141bf3|1|O que dá a cor verde à maioria das folhas?|Clorofila|Refração da luz|Pigmentos vermelhos|Radiação ultravioleta|Pigmento verde das folhas
-otdb:9b78628af8|3|No DNA, qual base faz par com a guanina?|Citosina|Timina|Adenina|Uracila
-otdb:22d3158f49|3|Qual é a maior diferença entre uma célula eucarionte e uma procarionte?|Ter ou não ter núcleo|O tamanho|Ter ou não ter parede|O modo de reprodução
+otdb:9b78628af8|4|No DNA, qual base faz par com a guanina?|Citosina|Timina|Adenina|Uracila
+otdb:22d3158f49|4|Qual é a maior diferença entre uma célula eucarionte e uma procarionte?|Ter ou não ter núcleo|O tamanho|Ter ou não ter parede|O modo de reprodução
 otdb:803ab3be20|4|Pela botânica, qual destas frutas NÃO é uma baga?|Morango|Mirtilo|Banana|Uva
 @tema animais
 otdb:d7a23a2061|1|Qual é o maior animal que existe hoje?|Baleia-azul|Orca|Lula-colossal|Girafa
@@ -151,23 +151,23 @@ otdb:b215e699b3|3|Quanto tempo a luz do Sol leva para chegar à Terra?|8 minutos
 otdb:85bd4e31e7|4|Qual ônibus espacial da NASA se desintegrou na volta à atmosfera, em 2003?|Columbia|Challenger|Discovery|Endeavour
 otdb:0ac9b9f618|4|Qual é a única lua do Sistema Solar com atmosfera densa?|Titã|Europa|Miranda|Calisto
 otdb:57aac115b6|5|Como se chama a nuvem de gás em volta do núcleo de um cometa?|Coma|Esteira|Halo|Aura
-otdb:6e36c463f0|4|Quantas luas tem Plutão?|Cinco|Duas|Três|Uma
+otdb:6e36c463f0|5|Quantas luas tem Plutão?|Cinco|Duas|Três|Uma
 otdb:06dffd6fdc|2|De qual planeta a sonda Viking 1 mandou imagens da superfície, a partir de 1976?|Marte|Saturno|Júpiter|Vênus
-otdb:4d56bf5d7e|2|Qual é a idade aproximada da Terra?|4,5 bilhões de anos|3,5 bilhões de anos|2,5 bilhões de anos|5,5 bilhões de anos
-otdb:69e9cb763e|2|O cinturão de asteroides fica entre quais planetas?|Marte e Júpiter|Júpiter e Saturno|Mercúrio e Vênus|Terra e Marte
+otdb:4d56bf5d7e|3|Qual é a idade aproximada da Terra?|4,5 bilhões de anos|3,5 bilhões de anos|2,5 bilhões de anos|5,5 bilhões de anos
+otdb:69e9cb763e|3|O cinturão de asteroides fica entre quais planetas?|Marte e Júpiter|Júpiter e Saturno|Mercúrio e Vênus|Terra e Marte
 otdb:fd111a84b6|5|Quanto dura um ano em Urano?|84 anos terrestres|47 anos terrestres|62 anos terrestres|109 anos terrestres
 @tema natureza
-otdb:0f38c136d4|4|Junto com o oxigênio, qual elemento do ar é o principal responsável pelo céu azul?|Nitrogênio|Hélio|Carbono|Hidrogênio
+otdb:0f38c136d4|5|Junto com o oxigênio, qual elemento do ar é o principal responsável pelo céu azul?|Nitrogênio|Hélio|Carbono|Hidrogênio
 otdb:4cfba92475|5|O cientista Tetsuya Fujita criou a escala de qual fenômeno?|Tornados|Furacões|Terremotos|Vulcões
-otdb:52f16a01e7|1|Qual é a camada mais externa e fina da Terra?|Crosta|Exosfera|Manto|Núcleo externo|Camada mais externa da Terra
+otdb:52f16a01e7|2|Qual é a camada mais externa e fina da Terra?|Crosta|Exosfera|Manto|Núcleo externo|Camada mais externa da Terra
 otdb:6c0d97b559|3|Como se chama a camada mais baixa da atmosfera?|Troposfera|Estratosfera|Mesosfera|Termosfera
-otdb:d5ccf106ae|2|Cerca de quanto da atmosfera da Terra é oxigênio?|21%|54%|78%|7%
+otdb:d5ccf106ae|3|Cerca de quanto da atmosfera da Terra é oxigênio?|21%|54%|78%|7%
 @tema fisica
-otdb:0c9ddbb99b|3|Qual é a fórmula da lei de Ohm?|V = R × I|I = V × R|R = V × I|V = I ÷ R
+otdb:0c9ddbb99b|4|Qual é a fórmula da lei de Ohm?|V = R × I|I = V × R|R = V × I|V = I ÷ R
 otdb:c55ce160d8|2|Qual é a unidade de massa do Sistema Internacional?|Quilograma|Tonelada|Libra|Grama
 otdb:10e8df5a9f|5|Qual é a unidade da capacitância elétrica?|Farad|Gauss|Henry|Watt
 otdb:2eec8a82db|3|Qual é a unidade de corrente elétrica do Sistema Internacional?|Ampere|Volt|Ohm|Watt
-otdb:a2e1453ecf|2|Qual é a unidade de resistência elétrica?|Ohm|Mho|Tesla|Joule
+otdb:a2e1453ecf|3|Qual é a unidade de resistência elétrica?|Ohm|Mho|Tesla|Joule
 otdb:42ec0d33eb|4|Qual unidade da ciência homenageia um nobre italiano?|Volt|Pascal|Ohm|Hertz
 otdb:138e666482|5|Quantas leis da termodinâmica existem?|Quatro|Três|Duas|Cinco
 otdb:974250ab0d|4|O pósitron é a antipartícula de qual partícula?|Elétron|Nêutron|Próton|Fóton

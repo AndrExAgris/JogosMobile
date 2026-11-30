@@ -5,16 +5,16 @@ otdb:a9a77264f4|5|O domínio de internet .fm, muito usado por rádios, é na ver
 otdb:f312da95d4|4|O domínio .tv, usado por canais de vídeo, pertence a qual país?|Tuvalu|Tunísia|Trinidad e Tobago|Timor-Leste
 otdb:4334068cc6|3|O domínio de internet .at é de qual país?|Áustria|Argentina|Austrália|Angola
 otdb:fcbbc242b6|4|Qual linguagem de programação a Sun Microsystems lançou em 1995?|Java|Python|Solaris|C++
-otdb:0b6cb3b4e0|2|Qual linguagem de programação tem o nome de uma ilha da Indonésia?|Java|Python|C|Jacarta
+otdb:0b6cb3b4e0|3|Qual linguagem de programação tem o nome de uma ilha da Indonésia?|Java|Python|C|Jacarta
 otdb:7d0964f369|5|Na versão original de 1965, a lei de Moore dizia que os transistores de um chip dobrariam a cada quanto tempo?|Um ano|Quatro anos|Dois anos|Oito anos
 otdb:c97e332173|3|Qual peça do computador liga todas as outras e permite que elas se comuniquem?|Placa-mãe|Processador|Disco rígido|Memória RAM
 otdb:3c6ba027f6|4|Em qual peça do computador fica o chip da BIOS?|Placa-mãe|Disco rígido|Processador|Placa de vídeo
 otdb:6ebbed816e|2|Qual peça é chamada de "cérebro" do computador?|Processador (CPU)|Placa-mãe|Placa de vídeo|Teclado
-otdb:4ed1d43424|4|Como se chama a peça de metal entre o processador e a ventoinha?|Dissipador de calor|Respiro da CPU|Termorregulador|Grade de ventilação
-otdb:c561c3bc36|1|Quantos bits formam um byte?|8|1|2|64
+otdb:4ed1d43424|3|Como se chama a peça de metal entre o processador e a ventoinha?|Dissipador de calor|Respiro da CPU|Termorregulador|Grade de ventilação
+otdb:c561c3bc36|2|Quantos bits formam um byte?|8|1|2|64
 otdb:6f7fbeeb68|4|Quantos valores diferentes um único byte pode representar?|256|8|1|1024
 otdb:8005825282|5|Pelo Sistema Internacional de Unidades, quantos bytes tem um quilobyte?|1000|512|1024|500
-otdb:1dfa219683|3|Em hexadecimal, que cor aparece com o código #00FF00?|Verde|Vermelho|Azul|Amarelo
+otdb:1dfa219683|4|Em hexadecimal, que cor aparece com o código #00FF00?|Verde|Vermelho|Azul|Amarelo
 otdb:6bafaee378|3|Como se chama o sistema de numeração de base 16?|Hexadecimal|Binário|Duodecimal|Octal
 otdb:05f1b74be0|1|Qual sistema de numeração usa só os algarismos 0 e 1?|Binário|Decimal|Romano|Hexadecimal
 otdb:ab878b1b1f|4|Qual destas linguagens de programação é de baixo nível?|Assembly|Python|C#|Pascal
@@ -28,32 +28,32 @@ otdb:7c9595ba34|5|Quem usou primeiro a palavra "bateria" para um aparelho que gu
 otdb:d3b2da0605|3|Quem patenteou a máquina a vapor que produzia movimento giratório contínuo?|James Watt|Nikola Tesla|Albert Einstein|Alessandro Volta
 @tema fisica
 otdb:d67967f78a|2|Como se chama a máquina simples feita de uma barra rígida que gira em torno de um ponto fixo?|Alavanca|Cunha|Parafuso|Polia
-otdb:1d5a6d1168|1|Como uma centrífuga separa as partículas leves das pesadas?|Girando|Vibrando|Peneirando|Ionizando
+otdb:1d5a6d1168|2|Como uma centrífuga separa as partículas leves das pesadas?|Girando|Vibrando|Peneirando|Ionizando
 @tema matematica
 otdb:97915ae05f|4|Quem provou o Último Teorema de Fermat?|Andrew Wiles|Leonhard Euler|Carl Friedrich Gauss|Srinivasa Ramanujan
 otdb:d72312143d|1|Qual é a raiz quadrada de 49?|7|4|12|9
 otdb:16cb72be6f|4|No sistema hexadecimal, o que vem depois do 9?|A letra A|10|O zero|16
-otdb:d7d1ef4de5|3|Que forma o seno ou o cosseno fazem num gráfico?|Ondas|Uma parábola|Uma reta|Zigue-zagues
-otdb:a1acc31e2c|1|Qual matemático grego teria corrido nu pelas ruas de Siracusa gritando "Eureca!"?|Arquimedes|Euclides|Homero|Eratóstenes|Gritou "Eureca!"
-otdb:984293bc54|2|Que tipo de função é x² + 2x + 1?|Quadrática (de 2º grau)|Racional|Linear|Exponencial
+otdb:d7d1ef4de5|4|Que forma o seno ou o cosseno fazem num gráfico?|Ondas|Uma parábola|Uma reta|Zigue-zagues
+otdb:a1acc31e2c|2|Qual matemático grego teria corrido nu pelas ruas de Siracusa gritando "Eureca!"?|Arquimedes|Euclides|Homero|Eratóstenes|Gritou "Eureca!"
+otdb:984293bc54|3|Que tipo de função é x² + 2x + 1?|Quadrática (de 2º grau)|Racional|Linear|Exponencial
 otdb:795f421ab4|4|Qual é o quarto algarismo do número π (pi)?|1|2|3|4
 otdb:a32f68f792|4|Qual matemático recusou a Medalha Fields?|Grigori Perelman|Andrew Wiles|Terence Tao|Edward Witten
-otdb:e2a78a0b38|3|Qual é o valor aproximado da constante matemática e?|2,72|3,14|1,62|1,41
+otdb:e2a78a0b38|4|Qual é o valor aproximado da constante matemática e?|2,72|3,14|1,62|1,41
 otdb:d36be0c6b3|4|Qual é a fórmula do volume de uma esfera?|(4/3)πr³|4πr²|(1/3)πr²h|πr⁴
 otdb:3e512c4c22|5|Numa distribuição normal, 95% dos dados ficam a até quantos desvios-padrão da média?|2|1|3|4
-otdb:1461017207|3|A integração é o inverso de qual operação matemática?|Derivação|Divisão|Desvio padrão|Multiplicação
-otdb:2e80d80b3c|2|Quais são os seis primeiros algarismos do número π (pi)?|3,14159|3,14169|3,12423|3,25812
-otdb:966ef2d907|3|Quantos zeros tem um googol?|100|10|1.000|1.000.000
+otdb:1461017207|4|A integração é o inverso de qual operação matemática?|Derivação|Divisão|Desvio padrão|Multiplicação
+otdb:2e80d80b3c|3|Quais são os seis primeiros algarismos do número π (pi)?|3,14159|3,14169|3,12423|3,25812
+otdb:966ef2d907|4|Quantos zeros tem um googol?|100|10|1.000|1.000.000
 otdb:e42460bd0f|5|Qual é o único Problema do Milênio já resolvido?|Conjectura de Poincaré|P versus NP|Hipótese de Riemann|Conjectura de Fermat
-otdb:cc74e320f9|1|Como se chama o ângulo maior que 90°?|Obtuso|Agudo|Reto|Raso
+otdb:cc74e320f9|2|Como se chama o ângulo maior que 90°?|Obtuso|Agudo|Reto|Raso
 otdb:cbd1fcc6c2|5|O paradoxo do "conjunto de todos os conjuntos que não contêm a si mesmos" é atribuído a qual filósofo inglês?|Bertrand Russell|Francis Bacon|John Locke|Alfred North Whitehead
 otdb:bff51d5317|4|Qual destes dados NÃO tem a forma de um sólido de Platão?|Dado de 10 lados|Dado de 12 lados|Dado de 20 lados|Dado de 8 lados
 otdb:e0127e7f0b|1|Quantas faces quadradas tem um cubo?|6|4|8|10
 otdb:b354455c34|3|Quantos lados tem uma fita de Möbius?|1|2|3|4
 otdb:bfc538af2e|2|Qual é o número primo que vem depois do 19?|23|25|21|27
-otdb:3870096bbe|2|Qual letra representa a unidade imaginária dos números complexos?|i|e|n|x
+otdb:3870096bbe|3|Qual letra representa a unidade imaginária dos números complexos?|i|e|n|x
 otdb:77f53a3148|5|Quantos livros tem "Os Elementos", de Euclides?|13|8|10|17
-otdb:5625af37fd|1|Como se chama o polígono de oito lados?|Octógono|Hexágono|Eneágono|Heptágono
+otdb:5625af37fd|2|Como se chama o polígono de oito lados?|Octógono|Hexágono|Eneágono|Heptágono
 otdb:0cfd71afba|2|O que vem depois de milhão, bilhão e trilhão?|Quatrilhão|Sextilhão|Quintilhão|Septilhão
 otdb:8f3dccd01b|2|Em algarismos romanos, quanto vale XL?|40|60|15|90
 otdb:6da81b0064|2|Quantos lados tem um heptágono?|7|8|6|5
@@ -65,14 +65,14 @@ otdb:87fe125ffd|4|Qual é a derivada de sen(x)?|cos(x)|cossec(x)|−cos(x)|−se
 otdb:552bec39ed|5|Qual matemático famoso morreu num duelo aos 20 anos?|Évariste Galois|Niels Abel|Leonhard Euler|Carl Friedrich Gauss
 otdb:1637318734|4|Arredondando, quantos radianos tem uma volta completa?|6|3|4|5
 otdb:3f4186cdd0|5|Qual destes matemáticos foi um dos criadores da teoria dos jogos?|John von Neumann|Carl Friedrich Gauss|Leonhard Euler|Stefan Banach
-otdb:030dc16433|1|Qual é o menor número de lados que um polígono pode ter?|3|1|2|7
+otdb:030dc16433|2|Qual é o menor número de lados que um polígono pode ter?|3|1|2|7
 otdb:67c249b453|3|Qual é o algarismo romano para 500?|D|L|C|M
 
 @categoria variedades
 @tema marcas
-otdb:a6b8b2e973|4|Quando o Gmail foi lançado, quanto espaço oferecia para os e-mails?|1 GB|512 MB|5 GB|Ilimitado
-otdb:ab8a1f59ca|2|Qual era o limite original de caracteres de um tuíte?|140|120|160|100
-otdb:ccb0fb7d8c|2|Qual empresa foi fundada em 1º de abril de 1976 por Steve Jobs, Steve Wozniak e Ronald Wayne?|Apple|Microsoft|Atari|Commodore
+otdb:a6b8b2e973|5|Quando o Gmail foi lançado, quanto espaço oferecia para os e-mails?|1 GB|512 MB|5 GB|Ilimitado
+otdb:ab8a1f59ca|3|Qual era o limite original de caracteres de um tuíte?|140|120|160|100
+otdb:ccb0fb7d8c|3|Qual empresa foi fundada em 1º de abril de 1976 por Steve Jobs, Steve Wozniak e Ronald Wayne?|Apple|Microsoft|Atari|Commodore
 otdb:4669720bc9|4|Qual destes NÃO foi um dos fundadores da Apple?|Jony Ive|Steve Jobs|Ronald Wayne|Steve Wozniak
 otdb:7affa842dc|4|Como se chama a famosa foto de colina verde e céu azul que era o papel de parede do Windows XP?|Bliss|Azul|Deserto|Tulipas
 otdb:930bea18fb|4|Qual empresa de internet começou como uma livraria on-line chamada Cadabra?|Amazon|eBay|Mercado Livre|Shopify
@@ -81,9 +81,9 @@ otdb:c56d837f52|1|Qual videogame é da Sony?|PlayStation|Xbox|Atari|Nintendo Swi
 otdb:7482e365f7|4|Qual empresa criou o formato de fita de vídeo Betamax?|Sony|Panasonic|LG|Fujitsu
 otdb:52e1226343|1|Qual assistente virtual é da Amazon?|Alexa|Google Assistente|Siri|Cortana
 otdb:b414b572d9|4|A Siri, assistente da Apple, estreou em qual iPhone?|iPhone 4S|iPhone 6S|iPhone 3GS|iPhone 5S
-otdb:e9d0eb0896|4|Além das armas, a Remington ficou famosa por fabricar o quê?|Máquinas de escrever|Liquidificadores|Ventiladores de teto|Maçanetas
+otdb:e9d0eb0896|5|Além das armas, a Remington ficou famosa por fabricar o quê?|Máquinas de escrever|Liquidificadores|Ventiladores de teto|Maçanetas
 otdb:793f3e0a4a|3|Qual destas fabricantes de celular NÃO tem sede na Ásia?|Nokia|LG|Samsung|HTC
-otdb:1a9f5bc98f|2|Em que ano foi lançado o primeiro iPhone?|2007|2005|2006|2004
+otdb:1a9f5bc98f|3|Em que ano foi lançado o primeiro iPhone?|2007|2005|2006|2004
 otdb:c83a62b41d|4|Qual empresa criou os óculos de realidade mista HoloLens?|Microsoft|HTC|Oculus|Tobii
 otdb:6a7ed9ef55|4|Em que ano o CD começou a ser vendido?|1982|1992|1972|1962
 otdb:9030428adf|4|Em que ano foi inventado o DVD?|1995|2000|1990|1980

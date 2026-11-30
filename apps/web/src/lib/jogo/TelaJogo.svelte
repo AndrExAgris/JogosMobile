@@ -3,6 +3,8 @@
   import { Icone } from '@ja/ui';
   import Tela from '../Tela.svelte';
   import Dialogo from './Dialogo.svelte';
+  import { rota } from '../rotas.svelte.ts';
+  import { grupoDoJogo } from '../../jogos/registro.ts';
 
   interface Props {
     titulo: string;
@@ -14,9 +16,12 @@
     children: Snippet;
   }
   let { titulo, comoJogar, aoNova, ajudaAberta = $bindable(false), children }: Props = $props();
+  // Sem tela anterior (link direto), o voltar leva à categoria do jogo.
+  const grupo = grupoDoJogo(rota.caminho.replace(/^\/jogo\//, ''));
+  const voltarPara = grupo ? `/categoria/${grupo.id}` : '/';
 </script>
 
-<Tela {titulo} voltarPara="/" livre>
+<Tela {titulo} {voltarPara} livre>
   {#snippet acoes()}
     {#if aoNova}
       <button class="botao botao-terciario botao-icone" type="button" aria-label="Reiniciar partida" title="Reiniciar partida" onclick={aoNova}>

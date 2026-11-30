@@ -16,6 +16,8 @@ export interface GrupoJogos {
   id: string;
   nome: string;
   icone: string;
+  /** Uma linha curta para o cartão da categoria. */
+  descricao: string;
   jogos: ItemJogo[];
 }
 
@@ -26,28 +28,27 @@ const j = (
 
 export const GRUPOS: GrupoJogos[] = [
   {
-    id: 'grade', icone: 'puzzle', nome: 'Quebra-cabeças', jogos: [
+    id: 'logica', icone: 'puzzle', nome: 'Lógica', descricao: 'Deduza onde fica cada coisa', jogos: [
       j('minas', 'Campo Minado', 'Abra as casas sem explodir', 'bomb', '1', () => import('./minas/Minas.svelte')),
-      j('sudoku', 'Sudoku', 'Clássico ou com regras combinadas', 'grid-3x3', '1', () => import('./sudoku/Sudoku.svelte')),
       j('nonograma', 'Nonograma', 'Pinte as casas pelas pistas', 'grid-dots', '1', () => import('./nonograma/Nonograma.svelte')),
       j('charada', 'Charada de Einstein', 'Quem mora em cada casa?', 'home', '1', () => import('./charada/Charada.svelte')),
       j('akari', 'Akari', 'Ilumine a grade com lâmpadas', 'bulb', '1', () => import('./akari/Akari.svelte')),
       j('tendas', 'Tendas', 'Uma tenda ao lado de cada árvore', 'tent', '1', () => import('./tendas/Tendas.svelte')),
       j('pontes', 'Pontes', 'Ligue as ilhas com pontes', 'building-bridge-2', '1', () => import('./pontes/Pontes.svelte')),
       j('rainhas', 'Rainhas', 'Uma coroa por linha, coluna e região', 'crown', '1', () => import('./rainhas/Rainhas.svelte')),
-      j('sumplete', 'Sumplete', 'Apague números até as somas baterem', 'sum', '1', () => import('./sumplete/Sumplete.svelte')),
       j('ligue', 'Ligue os Números', 'Ligue os pares e preencha a grade', 'route', '1', () => import('./ligue/Ligue.svelte')),
       j('luzes', 'Apague as Luzes', 'Cada toque inverte uma cruz', 'bulb-off', '1', () => import('./luzes/Luzes.svelte')),
     ],
   },
   {
-    id: 'numeros', icone: 'brain', nome: 'Números e memória', jogos: [
+    id: 'numeros', icone: 'math-symbols', nome: 'Números', descricao: 'Sudoku, somas e contas', jogos: [
+      j('sudoku', 'Sudoku', 'Clássico ou com regras combinadas', 'grid-3x3', '1', () => import('./sudoku/Sudoku.svelte')),
+      j('sumplete', 'Sumplete', 'Apague números até as somas baterem', 'sum', '1', () => import('./sumplete/Sumplete.svelte')),
       j('conta', 'Conta Certa', 'Chegue ao alvo com seis números', 'math-symbols', '1', () => import('./conta/Conta.svelte')),
-      j('sequencia', 'Sequência de Cores', 'Repita a sequência que cresce', 'circles', '1', () => import('./sequencia/Sequencia.svelte')),
     ],
   },
   {
-    id: 'mover', icone: 'arrows-move', nome: 'Mover e encaixar', jogos: [
+    id: 'encaixar', icone: 'arrows-move', nome: 'Mover e encaixar', descricao: 'Deslize, pule e arrume as peças', jogos: [
       j('resta-um', 'Resta Um', 'Pule as peças até sobrar uma', 'circle-dot', '1', () => import('./resta-um/RestaUm.svelte')),
       j('separe', 'Separe as Cores', 'Uma cor em cada tubo', 'test-pipe', '1', () => import('./separe/Separe.svelte')),
       j('rush', 'Desbloqueio', 'Deslize os blocos e liberte a peça', 'arrows-move', '1', () => import('./rush/Rush.svelte')),
@@ -56,21 +57,23 @@ export const GRUPOS: GrupoJogos[] = [
     ],
   },
   {
-    id: 'palavras', icone: 'abc', nome: 'Palavras', jogos: [
+    id: 'palavras', icone: 'abc', nome: 'Palavras', descricao: 'Termo, roda e cruzadas', jogos: [
       j('termo', 'Termo', 'A palavra em seis tentativas, com Dueto e Quarteto', 'abc', '1', () => import('./palavras/Termo.svelte')),
       j('roda', 'Roda de Letras', 'Forme palavras com as letras da roda', 'letter-case', '1', () => import('./palavras/Roda.svelte')),
       j('cruzadas', 'Palavras Cruzadas', 'Grade livre ou densa, com dicas curtas', 'keyboard', '1', () => import('./palavras/Cruzadas.svelte')),
     ],
   },
   {
-    id: 'conhecimento', icone: 'message-question', nome: 'Conhecimento', jogos: [
+    id: 'conhecimento', icone: 'brain', nome: 'Conhecimento e memória', descricao: 'Perguntas, filmes e memória', jogos: [
       j('perguntas', 'Perguntas por Categoria', 'Escolha o tema e responda; três erros e acaba', 'message-question', '1-4', () => import('./conhecimento/Perguntas.svelte')),
       j('milhao', 'Rumo ao Milhão', '15 perguntas até o milhão', 'trophy', '1', () => import('./milhao/Milhao.svelte')),
       j('filme', 'Adivinhe o Filme', 'Até seis pistas para acertar', 'movie', '1', () => import('./conhecimento/Filme.svelte')),
+      j('quem', 'Quem Sou Eu', 'Adivinhe com o celular na testa', 'mood-happy', '2-4', () => import('./quem/QuemSouEu.svelte')),
+      j('sequencia', 'Sequência de Cores', 'Repita a sequência que cresce', 'circles', '1', () => import('./sequencia/Sequencia.svelte')),
     ],
   },
   {
-    id: 'geografia', icone: 'world', nome: 'Geografia', jogos: [
+    id: 'geografia', icone: 'world', nome: 'Geografia', descricao: 'Países, capitais e bandeiras', jogos: [
       j('pais-distancia', 'País pela Distância', 'Ache o país secreto pelo mapa de calor', 'world', '1', () => import('./geo/Distancia.svelte')),
       j('capital-distancia', 'Capital pela Distância', 'Ache a capital pela distância e direção', 'map-pin', '1', () => import('./geo/Capital.svelte')),
       j('pais-contorno', 'País pelo Contorno', 'Que país tem esse formato?', 'map', '1', () => import('./geo/Contorno.svelte')),
@@ -81,30 +84,32 @@ export const GRUPOS: GrupoJogos[] = [
     ],
   },
   {
-    id: 'cartas', icone: 'cards', nome: 'Paciências', jogos: [
+    id: 'cartas', icone: 'cards', nome: 'Cartas', descricao: 'Paciências e Vinte e Um', jogos: [
       j('paciencia', 'Paciência', 'A clássica, virando 1 ou 3', 'cards', '1', () => import('./cartas/Paciencia.svelte')),
       j('spider', 'Paciência Spider', 'Com 1, 2 ou 4 naipes', 'spider', '1', () => import('./cartas/Spider.svelte')),
       j('freecell', 'FreeCell', 'Todas abertas e quatro células', 'square', '1', () => import('./cartas/FreeCell.svelte')),
+      j('vinte-e-um', 'Vinte e Um', 'Chegue perto de 21 sem passar', 'spade', '1', () => import('./cartas/VinteEUm.svelte')),
     ],
   },
   {
-    id: 'tabuleiro', icone: 'users', nome: 'Jogos 2+', jogos: [
+    id: 'tabuleiro', icone: 'chess-knight', nome: 'Tabuleiro e dados', descricao: 'Para jogar a dois ou contra o computador', jogos: [
       j('quatro', 'Quatro em Linha', 'Alinhe quatro peças primeiro', 'circles', '1-2', () => import('./quatro/Quatro.svelte')),
       j('damas', 'Damas', 'Regra brasileira', 'circle-half-2', '1-2', () => import('./damas/Damas.svelte')),
       j('xadrez', 'Xadrez', 'Contra o computador ou a dois', 'chess-knight', '1-2', () => import('./xadrez/Xadrez.svelte')),
       j('reversi', 'Reversi', 'Cerque e vire as peças', 'contrast', '1-2', () => import('./reversi/Reversi.svelte')),
       j('trilha', 'Trilha', 'Forme moinhos e tire peças', 'square-dot', '1-2', () => import('./trilha/Trilha.svelte')),
-      j('naval', 'Batalha Naval', 'Afunde a frota do outro', 'ship', '1-2', () => import('./naval/Naval.svelte')),
-      j('general', 'General', 'Cinco dados, dez jogadas', 'dice-5', '1-4', () => import('./dados/General.svelte')),
-      j('mentiroso', 'Dado Mentiroso', 'Aposte e blefe com dados escondidos', 'mask', '1-4', () => import('./dados/Mentiroso.svelte')),
-      j('vinte-e-um', 'Vinte e Um', 'Chegue perto de 21 sem passar', 'spade', '1', () => import('./cartas/VinteEUm.svelte')),
-      j('quem', 'Quem Sou Eu', 'Adivinhe com o celular na testa', 'mood-happy', '2-4', () => import('./quem/QuemSouEu.svelte')),
       j('go', 'Go', '9×9, 13×13 e 19×19', 'circle-dashed', '2', () => import('./go/Go.svelte')),
       j('ludo', 'Ludo', 'De 2 a 4 jogadores', 'dice-3', '2-4', () => import('./ludo/Ludo.svelte')),
       j('ur', 'Jogo Real de Ur', 'Corrida milenar com rosetas', 'rosette', '1-2', () => import('./ur/Ur.svelte')),
+      j('naval', 'Batalha Naval', 'Afunde a frota do outro', 'ship', '1-2', () => import('./naval/Naval.svelte')),
+      j('general', 'General', 'Cinco dados, dez jogadas', 'dice-5', '1-4', () => import('./dados/General.svelte')),
+      j('mentiroso', 'Dado Mentiroso', 'Aposte e blefe com dados escondidos', 'mask', '1-4', () => import('./dados/Mentiroso.svelte')),
     ],
   },
 ];
+
+export const acharGrupo = (id: string) => GRUPOS.find((g) => g.id === id);
+export const grupoDoJogo = (id: string) => GRUPOS.find((g) => g.jogos.some((j) => j.id === id));
 
 export function acharJogo(id: string): ItemJogo | undefined {
   for (const g of GRUPOS) for (const jogo of g.jogos) if (jogo.id === id) return jogo;

@@ -2,6 +2,7 @@
   import type { Component } from 'svelte';
   import { acharJogo } from './registro.ts';
   import NaoEncontrada from '../telas/NaoEncontrada.svelte';
+  import { inicio } from '../lib/inicio.svelte.ts';
 
   let { id }: { id: string } = $props();
   const item = $derived(acharJogo(id));
@@ -13,6 +14,7 @@
     Comp = null;
     falhou = false;
     if (!atual?.carregar) return;
+    inicio.abriu(atual.id);
     atual.carregar().then((m) => (Comp = m.default)).catch(() => (falhou = true));
   });
 </script>
