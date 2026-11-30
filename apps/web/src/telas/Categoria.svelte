@@ -1,5 +1,5 @@
 <script lang="ts">
-  /** Jogos de uma categoria, em linhas grandes (desenho, nome, descrição e número de jogadores). */
+  /** Jogos de uma categoria em grid de 2 colunas (desenho, nome, descrição; indicação só nos jogos para mais de um). */
   import { Icone } from '@ja/ui';
   import Tela from '../lib/Tela.svelte';
   import { acharGrupo, rotuloJogadores } from '../jogos/registro.ts';
@@ -16,17 +16,16 @@
   <Tela titulo={grupo.nome} voltarPara="/">
     <div class="ja-categoria-tela" use:lembrarRolagem={`/categoria/${grupo.id}`}>
       <p class="ja-categoria-descricao">{grupo.descricao}</p>
-      <ul class="ja-lista-jogos">
+      <ul class="ja-grade-jogos-cat">
         {#each grupo.jogos as jogo (jogo.id)}
           <li>
-            <button class="ja-linha-jogo" type="button" disabled={!jogo.carregar} onclick={() => ir(`/jogo/${jogo.id}`)}>
-              <span class="ja-linha-mini"><Miniatura id={jogo.id} icone={jogo.icone} /></span>
-              <span class="ja-linha-texto">
-                <span class="ja-linha-nome">{jogo.nome}</span>
-                <span class="ja-linha-descricao">{jogo.carregar ? jogo.descricao : 'Em breve'}</span>
-                <span class="ja-linha-jogadores"><Icone nome={jogo.jogadores === '1' ? 'user' : 'users'} pequeno />{rotuloJogadores[jogo.jogadores]}</span>
-              </span>
-              <Icone nome="chevron-right" classe="ja-linha-seta" />
+            <button class="ja-cartao-jogo" type="button" disabled={!jogo.carregar} onclick={() => ir(`/jogo/${jogo.id}`)}>
+              <span class="ja-icone-jogo"><Miniatura id={jogo.id} icone={jogo.icone} /></span>
+              <span class="ja-cartao-nome">{jogo.nome}</span>
+              <span class="ja-cartao-descricao">{jogo.carregar ? jogo.descricao : 'Em breve'}</span>
+              {#if rotuloJogadores[jogo.jogadores]}
+                <span class="ja-selo-jogadores"><Icone nome="users" pequeno />{rotuloJogadores[jogo.jogadores]}</span>
+              {/if}
             </button>
           </li>
         {/each}

@@ -24,7 +24,7 @@
       <span class="ja-escolha-mini"><Miniatura id={jogo.id} icone={jogo.icone} /></span>
       <span class="ja-escolha-texto">
         <span class="ja-escolha-descricao">{jogo.descricao}</span>
-        <span class="ja-linha-jogadores"><Icone nome={jogo.jogadores === '1' ? 'user' : 'users'} pequeno />{rotuloJogadores[jogo.jogadores]}</span>
+        {#if rotuloJogadores[jogo.jogadores]}<span class="ja-selo-jogadores"><Icone nome="users" pequeno />{rotuloJogadores[jogo.jogadores]}</span>{/if}
       </span>
     </div>
   {/if}

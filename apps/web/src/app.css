@@ -692,8 +692,21 @@ button.ja-termo-letra { cursor: pointer; -webkit-tap-highlight-color: transparen
 .ja-cruz-letra { font: 700 calc(var(--casa) * 0.52) / 1 var(--font-interface); }
 .ja-painel-teclado { display: flex; flex-direction: column; border-top: var(--borda-fina) solid var(--borda); }
 .ja-painel-teclado > .ja-teclado-letras { padding-bottom: 0; }
-.ja-cruz-botoes { display: flex; gap: var(--e-2); justify-content: center; padding-inline: var(--grade-margem-compacta); }
-.ja-cruz-dica { margin: 0; max-height: 5.5em; overflow-y: auto; padding: var(--e-2) var(--grade-margem-compacta); font: 400 15px/22px var(--font-interface); color: var(--texto); text-align: center; }
+.ja-cruz-barra { display: flex; align-items: center; gap: var(--e-2); padding: var(--e-2) var(--grade-margem-compacta) 0; }
+.ja-cruz-barra > .botao { flex: none; }
+.ja-cruz-dica { flex: 1; min-width: 0; margin: 0; max-height: 4.2em; overflow-y: auto; font: 400 15px/21px var(--font-interface); color: var(--texto); text-align: center; }
+.ja-cruz-dica strong { color: var(--primaria-texto); margin-right: 2px; }
+.ja-cruz-verificar { justify-self: start; height: 34px; min-height: 34px; padding-inline: 10px; font-size: 13px; gap: 4px; }
+/*
+ * Teclado do sistema aberto: tudo cabe acima dele, sem rolar. Faixa com o tempo, a grade encolhida
+ * para o espaço que sobra (contêiner com tamanho) e a barra da dica; a lista de dicas some.
+ */
+:root[data-teclado] .tela-conteudo.ja-livre:has(.ja-cruzadas) { overflow: hidden; padding-top: var(--e-1); }
+:root[data-teclado] .ja-jogo:has(.ja-cruzadas) { flex: 1 1 0; min-height: 0; gap: var(--e-2); }
+:root[data-teclado] .ja-jogo:has(.ja-cruzadas) > .ja-centro { flex: 1 1 0; min-height: 0; container-type: size; align-items: center; }
+:root[data-teclado] .ja-cruzadas { --casa: min(calc((100cqw - 2 * var(--grade-margem-compacta) - var(--ja-colunas) * 1px) / var(--ja-colunas)), calc((100cqh - var(--ja-linhas) * 1px - 4px) / var(--ja-linhas)), 52px); }
+:root[data-teclado] .ja-cruz-lista { display: none; }
+:root[data-teclado] .ja-jogo:has(.ja-cruzadas) > .ja-painel-teclado { margin-top: 0; }
 .ja-cruz-lista { padding-inline: var(--grade-margem-compacta); color: var(--texto-2); font: 400 14px/20px var(--font-interface); max-width: 560px; margin-inline: auto; width: 100%; box-sizing: border-box; }
 .ja-cruz-lista summary { cursor: pointer; color: var(--texto); font-weight: 600; min-height: 44px; display: flex; align-items: center; }
 
@@ -718,6 +731,9 @@ button.ja-termo-letra { cursor: pointer; -webkit-tap-highlight-color: transparen
 .ja-retomar-icone .icone { width: 30px; height: 30px; }
 .ja-retomar-acoes { display: flex; flex-direction: column; gap: var(--e-2); align-self: stretch; }
 .ja-retomar-acoes .botao { justify-content: center; }
+/* Pergunta de continuar por cima do jogo (jogos de um modo só) */
+.ja-pergunta-fundo { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: var(--grade-margem-compacta); background: color-mix(in oklab, black 45%, transparent); animation: ja-entrar 0.2s var(--curva) both; }
+.ja-pergunta { box-shadow: var(--sombra-menu); animation: ja-saltar 0.35s cubic-bezier(.2, .9, .3, 1.25) both; }
 
 /* SVG dos tabuleiros: sem anel de foco nem destaque de toque ampliados pela escala do desenho */
 svg [tabindex]:focus, svg [tabindex]:focus-visible, svg [role="button"]:focus { outline: none; }
@@ -735,38 +751,41 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
 .ja-recente-nome { font: 500 12px/15px var(--font-interface); text-align: center; max-width: 100%; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .ja-categorias { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--e-3) * var(--fator)); }
 @media (min-width: 720px) { .ja-categorias { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } }
-.ja-categoria {
-  display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: var(--e-3); min-width: 0; padding: var(--e-3);
+.ja-categoria, .ja-cartao-jogo {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; min-width: 0; width: 100%; height: 100%;
+  padding: var(--e-3) var(--e-2); box-sizing: border-box;
   border: var(--borda-fina) solid var(--borda); border-radius: var(--raio-painel);
-  background: linear-gradient(160deg, color-mix(in oklab, var(--primaria) 9%, var(--superficie-elevada)), var(--superficie) 70%);
-  box-shadow: var(--sombra-relevo); color: var(--texto); font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  background: var(--superficie); box-shadow: var(--sombra-relevo); color: var(--texto); font: inherit; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s var(--curva);
 }
-.ja-categoria:active { box-shadow: none; background-image: linear-gradient(var(--sobreposicao-pressionado), var(--sobreposicao-pressionado)); }
-.ja-categoria:focus-visible { outline: none; box-shadow: 0 0 0 var(--anel-foco) color-mix(in oklab, var(--foco) 55%, transparent); }
-.ja-categoria-minis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
-.ja-categoria-mini { display: grid; place-items: center; aspect-ratio: 1; border-radius: 8px; background: var(--superficie-elevada); color: var(--primaria-texto); box-shadow: inset 0 0 0 var(--borda-fina) var(--borda); }
-.ja-categoria-mini svg { width: 86%; height: 86%; }
-.ja-categoria-mini .icone { width: 55%; height: 55%; }
-.ja-categoria-texto { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; text-align: left; }
-.ja-categoria-nome { display: flex; align-items: flex-start; gap: 6px; font: 600 15px/19px var(--font-interface); }
-.ja-categoria-nome .icone { flex: none; color: var(--secundaria-texto); }
+.ja-categoria:active, .ja-cartao-jogo:not(:disabled):active { transform: scale(0.97); box-shadow: none; background-image: linear-gradient(var(--sobreposicao-pressionado), var(--sobreposicao-pressionado)); }
+.ja-categoria:focus-visible, .ja-cartao-jogo:focus-visible { outline: none; box-shadow: 0 0 0 var(--anel-foco) color-mix(in oklab, var(--foco) 55%, transparent); }
+.ja-cartao-jogo:disabled { opacity: 0.5; cursor: default; }
+/* Ícone de categoria: uma "pasta" quase quadrada com os desenhos de 4 jogos. */
+.ja-categoria-pasta {
+  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 4px; flex: none;
+  width: 96px; height: 96px; padding: 6px; box-sizing: border-box; margin-bottom: 6px;
+  border-radius: 24px; background: color-mix(in oklab, var(--primaria) 14%, var(--superficie-elevada)); box-shadow: var(--sombra-relevo);
+}
+.ja-categoria-mini { display: grid; place-items: center; width: 100%; height: 100%; min-width: 0; min-height: 0; overflow: hidden; border-radius: 10px; background: var(--superficie-elevada); color: var(--primaria-texto); }
+.ja-categoria-mini svg { width: 34px; height: 34px; }
+.ja-categoria-mini .icone { width: 22px; height: 22px; }
+.ja-categoria-texto { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
+.ja-categoria-nome { font: 600 15px/19px var(--font-interface); }
 .ja-categoria-conta { font: 400 12px/16px var(--font-interface); color: var(--texto-2); }
 .ja-categoria-descricao { margin: 0; color: var(--texto-2); }
-.ja-lista-jogos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--e-2); }
-.ja-linha-jogo {
-  display: flex; align-items: center; gap: var(--e-3); width: 100%; padding: var(--e-2) var(--e-3) var(--e-2) var(--e-2);
-  border: var(--borda-fina) solid var(--borda); border-radius: var(--raio-painel); background: var(--superficie);
-  box-shadow: var(--sombra-relevo); color: var(--texto); font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent;
-}
-.ja-linha-jogo:active { box-shadow: none; background-image: linear-gradient(var(--sobreposicao-pressionado), var(--sobreposicao-pressionado)); }
-.ja-linha-jogo:disabled { opacity: 0.5; cursor: default; }
-.ja-linha-mini { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 14px; background: color-mix(in oklab, var(--primaria) 14%, var(--superficie-elevada)); color: var(--primaria-texto); }
-.ja-linha-mini svg { width: 52px; height: 52px; }
-.ja-linha-texto { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.ja-linha-nome { font: 600 16px/21px var(--font-interface); }
-.ja-linha-descricao { font: 400 13px/18px var(--font-interface); color: var(--texto-2); }
-.ja-linha-jogadores { display: inline-flex; align-items: center; gap: 4px; font: 500 12px/16px var(--font-interface); color: var(--secundaria-texto); }
-.ja-linha-seta { flex: none; color: var(--texto-2); }
+/* Jogos de uma categoria: grid de 2 colunas, ícone quase quadrado com cantos arredondados. */
+.ja-grade-jogos-cat { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--e-3) * var(--fator)); }
+@media (min-width: 720px) { .ja-grade-jogos-cat { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } }
+.ja-grade-jogos-cat > li { display: flex; min-width: 0; }
+.ja-icone-jogo { flex: none; display: grid; place-items: center; width: 76px; height: 76px; margin-bottom: 6px; border-radius: 20px; background: color-mix(in oklab, var(--primaria) 14%, var(--superficie-elevada)); box-shadow: var(--sombra-relevo); color: var(--primaria-texto); overflow: hidden; }
+.ja-icone-jogo svg { width: 60px; height: 60px; }
+.ja-icone-jogo > .icone { width: 36px; height: 36px; }
+.ja-cartao-nome { font: 600 15px/19px var(--font-interface); }
+.ja-cartao-descricao { font: 400 12px/16px var(--font-interface); color: var(--texto-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ja-selo-jogadores { display: inline-flex; align-items: center; gap: 4px; margin-top: auto; padding: 2px 8px; border-radius: var(--raio-controle); background: color-mix(in oklab, var(--secundaria) 14%, transparent); font: 600 11px/16px var(--font-interface); color: var(--secundaria-texto); white-space: nowrap; }
+.ja-cartao-jogo .ja-selo-jogadores { margin-top: auto; }
+.ja-cartao-jogo .ja-cartao-descricao { margin-bottom: 6px; }
 
 /* Sumplete */
 .ja-sumplete {
@@ -819,9 +838,9 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
 .ja-vidas { display: inline-flex; gap: 2px; color: var(--erro-texto); }
 .ja-vida[data-perdida] { color: var(--texto-desabilitado); }
 .ja-vida .icone { width: 22px; height: 22px; }
-.ja-categorias { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-2); padding-inline: var(--grade-margem-compacta); max-width: 520px; margin-inline: auto; width: 100%; box-sizing: border-box; }
-.ja-categoria { flex-direction: column; height: auto; min-height: 92px; padding: var(--e-3); gap: var(--e-2); justify-content: center; text-align: center; white-space: normal; line-height: 18px; }
-.ja-categoria .icone { width: 28px; height: 28px; color: var(--secundaria-texto); }
+.ja-temas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-2); padding-inline: var(--grade-margem-compacta); max-width: 520px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+.ja-tema { flex-direction: column; height: auto; min-height: 92px; padding: var(--e-3); gap: var(--e-2); justify-content: center; text-align: center; white-space: normal; line-height: 18px; }
+.ja-tema .icone { width: 28px; height: 28px; color: var(--secundaria-texto); }
 .ja-rumo { display: inline-flex; align-items: center; gap: 6px; font: 500 14px/20px var(--font-interface); color: var(--texto-2); white-space: nowrap; }
 .ja-aviso-jogo { margin-inline: var(--grade-margem-compacta); animation: ja-surgir 0.25s var(--curva); }
 /* Aviso durante o jogo: preso ao pé da tela, por cima do resto, sem empurrar a mesa. */
@@ -967,7 +986,7 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
 .ja-charada-zoom-info .ja-dica { margin: 0; }
 .ja-charada-zoom-titulo { display: inline-flex; align-items: center; gap: var(--e-1); font: 600 14px/1.2 var(--font-interface); }
 .ja-charada-dicas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.ja-charada-dica { display: flex; gap: var(--e-2); align-items: flex-start; width: 100%; padding: var(--e-2); border: var(--borda-fina) solid var(--borda); border-radius: var(--raio-controle); background: var(--superficie); color: var(--texto); font: 400 14px/20px var(--font-interface); text-align: left; cursor: pointer; transition: opacity 0.2s, background 0.2s; box-sizing: border-box; }
+.ja-charada-dica { display: flex; gap: var(--e-2); align-items: flex-start; width: 100%; padding: var(--e-2); border: var(--borda-fina) solid var(--borda); border-radius: var(--raio-controle); background: var(--superficie); color: var(--texto); font: 400 14px/20px var(--font-interface); text-align: left; cursor: default; transition: opacity 0.2s, background 0.2s; box-sizing: border-box; }
 .ja-charada-marca { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: var(--raio-total); background: var(--superficie-elevada); font: 600 11px/1 var(--font-interface); color: var(--texto-2); }
 .ja-charada-marca[data-ok] { box-shadow: inset 0 0 0 1.5px var(--sucesso); color: var(--sucesso-texto); }
 .ja-charada-marca[data-erro] { background: var(--erro-fundo); color: var(--erro-texto); box-shadow: none; }
@@ -1081,6 +1100,7 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
 .m-preta { fill: var(--texto); } .m-preta-fixa { fill: var(--ja-preta); } .m-branca-fixa { fill: var(--ja-branca); }
 .m-texto-c { fill: var(--texto); }
 .m-traco { stroke: var(--texto); stroke-width: 2; stroke-linecap: round; fill: none; }
+.m-x-fino { stroke: var(--erro-texto); stroke-width: 1.8; }
 .m-traco-preto { stroke: var(--ja-preta); stroke-width: 2; stroke-linecap: round; fill: none; }
 .m-traco-fundo { stroke: var(--fundo); stroke-width: 2; stroke-linecap: round; fill: none; }
 .m-traco-preto.m-traco-preto { stroke: var(--texto); }
@@ -1361,3 +1381,6 @@ rect.m-cor-a, rect.m-cor-b, rect.m-cor-c, circle.m-cor-a, circle.m-cor-b, circle
 .ja-escolha-texto { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .ja-escolha-descricao { font: 500 15px/20px var(--font-interface); color: var(--texto); }
 .ja-escolha .lista-config .linha-config { min-height: 60px; }
+/* Nonograma: tabuleiro no alto e ações logo abaixo dele (mais fáceis de alcançar, longe do gesto de voltar). */
+.ja-jogo:has(> .ja-centro > .ja-nonograma) > .ja-centro { flex: none; padding-top: var(--e-2); }
+.ja-jogo:has(> .ja-centro > .ja-nonograma) > .ja-rodape-jogo { margin-top: 0; padding-bottom: var(--e-4); }

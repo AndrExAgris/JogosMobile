@@ -13,7 +13,6 @@
   const OPCOES = [
     { id: '4', titulo: 'Clássico, 4 × 4', descricao: 'O original: chegue a 2048' },
     { id: '5', titulo: 'Folgado, 5 × 5', descricao: 'Mais espaço, partidas longas' },
-    { id: '3', titulo: 'Apertado, 3 × 3', descricao: 'Pouco espaço: dá para chegar a 256?' },
   ];
   const COMO = [
     'Deslize o dedo na grade (ou use as setas do teclado) para empurrar todas as peças para um lado.',

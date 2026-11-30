@@ -106,6 +106,25 @@ export function perguntasComImagem() {
   return [...montar(BANDEIRAS, 'bandeira', 'De que país é esta bandeira?'), ...montar(CONTORNOS, 'contorno', 'Que país tem este contorno?')];
 }
 
+/*
+ * Categoria final pela definição do jogo Quest (Grow), que deu nome às 6 categorias:
+ *  - Mundo: história geral, geografia geral, fenômenos naturais, política, economia, turismo e religião
+ *  - Sociedade: personalidades, celebridades, costumes, curiosidades, negócios, moda e gastronomia
+ *  - Variedades: todas as anteriores misturadas (o sorteio junta as outras categorias; ver nucleo-trivia)
+ * Os arquivos ficam onde estão; aqui o tipo (arquivo:tema ou modelo do Wikidata) decide para onde a pergunta vai.
+ */
+const PARA_MUNDO = new Set(['moeda', 'lingua-oficial', 'sociedade:politica', 'sociedade:religiao', 'sociedade:espaco', 'sociedade:transportes']);
+const PARA_SOCIEDADE = new Set([
+  'nobel', 'variedades:marcas', 'variedades:marcas-e-simbolos', 'variedades:marcas-de-tecnologia', 'variedades:comidas',
+  'variedades:comida-e-bebida', 'variedades:curiosidades', 'variedades:calendario',
+]);
+export function categoriaFinal(q) {
+  const t = q.t ?? '';
+  if (PARA_MUNDO.has(t) || /^sociedade:(historia|seculo|.*guerra|idade-media)/.test(t)) return 'Mundo';
+  if (PARA_SOCIEDADE.has(t)) return 'Sociedade';
+  return q.c;
+}
+
 /** Resposta como entra na cruzada: sem acento, sem cedilha, só letras. */
 export const normalizar = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z]/g, '');
 const umaPalavra = (s) => !/[\s\-.,()/0-9]/.test(s.trim());
@@ -156,7 +175,7 @@ export function juntar(modelos, curadas, imagens, traducoes = []) {
     if (vistas.has(chave)) continue;
     if (new Set([q.r, ...q.e]).size !== 4) continue;
     vistas.add(chave);
-    r.push(q);
+    r.push({ ...q, c: categoriaFinal(q) });
   }
   return r;
 }

@@ -22,7 +22,14 @@
   let texto = $state('');
   const filme = $derived(s.quebra ? FILMES[s.quebra.filme] : null);
   const reveladas = $derived(s.terminou ? MAX : Math.min(MAX, 1 + (s.estado?.palpites.length ?? 0) + (s.estado?.puladas ?? 0)));
-  const sugestoes = $derived(sugerirFilmes(texto).filter((i) => !s.estado?.palpites.includes(i)).slice(0, 5).map((i) => ({ id: i, titulo: FILMES[i].titulo, sub: String(FILMES[i].ano) })));
+  // O ano entrega demais: só aparece para separar filmes com o mesmo título (refilmagens etc.).
+  const chaveTitulo = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const repetidos = (() => {
+    const conta = new Map<string, number>();
+    for (const f of FILMES) conta.set(chaveTitulo(f.titulo), (conta.get(chaveTitulo(f.titulo)) ?? 0) + 1);
+    return new Set([...conta].filter(([, n]) => n > 1).map(([t]) => t));
+  })();
+  const sugestoes = $derived(sugerirFilmes(texto).filter((i) => !s.estado?.palpites.includes(i)).slice(0, 5).map((i) => ({ id: i, titulo: FILMES[i].titulo, sub: repetidos.has(chaveTitulo(FILMES[i].titulo)) ? String(FILMES[i].ano) : undefined })));
 
   function tentar(i: number) {
     if (!s.estado || !filme || s.terminou) return;

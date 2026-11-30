@@ -101,8 +101,8 @@
     {#if s.quebra.jogadores > 1}<Jogadores nomes={nomes} vez={e.vez} pontos={e.pontos} />{/if}
     {#if !e.pergunta}
       <p class="ja-dica">{s.quebra.jogadores > 1 ? `Jogador ${e.vez + 1}, escolha` : 'Escolha'} uma categoria:</p>
-      <div class="ja-categorias">
-        {#each CATEGORIAS as c (c)}<button class="botao ja-categoria" type="button" onclick={() => escolherCategoria(c)}><Icone nome={ICONES[c]} /><span>{c}</span></button>{/each}
+      <div class="ja-temas">
+        {#each CATEGORIAS as c (c)}<button class="botao ja-tema" type="button" onclick={() => escolherCategoria(c)}><Icone nome={ICONES[c]} /><span>{c}</span></button>{/each}
       </div>
     {:else}
       <div class="ja-pergunta">

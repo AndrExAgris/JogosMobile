@@ -24,11 +24,28 @@ function misturar(comuns: [string, string][], extras: [string, string][]): [stri
 }
 /** Dica de conhecimento: [resposta sem acento, dica]. */
 export type DicaConhecimento = [string, string];
+
+const semAcento = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const FORMA_GRAMATICAL = /pessoa do (singular|plural)|partic[ií]pio|ger[uú]ndio|plural de|feminino de|diminutivo de|aumentativo de|forma do verbo|conjuga/i;
+/**
+ * Dica que entrega a resposta: tem uma palavra com o mesmo começo ("limpeza: Ato ou efeito de limpar")
+ * ou só descreve uma forma gramatical. Essas ficam fora das cruzadas, que ficavam fáceis demais.
+ */
+export function dicaFraca(palavra: string, dica: string): boolean {
+  // "Moeda deste metal", "A semente dessa planta": falam de outra acepção que não aparece.
+  if (FORMA_GRAMATICAL.test(dica) || /\b(dess[ae]s?|dest[ae]s?)\b/i.test(dica)) return true;
+  if (palavra.length < 4) return false;
+  const raiz = palavra.slice(0, 4);
+  return semAcento(dica).split(/[^a-z]+/).some((w) => w.length >= 4 && w.startsWith(raiz));
+}
+const COMUNS = (dados as [string, string][]).filter(([p, d]) => !dicaFraca(p, d));
+/** As palavras mais básicas (as primeiras da lista de frequência): de fora, ou só como último recurso. */
+const BASICAS = new Set(COMUNS.slice(0, 250).map(([p]) => p));
 let ultima: { chave: string; lista: [string, string][] } | null = null;
 function listaCom(extras: DicaConhecimento[]): [string, string][] {
   // Pelo worker, a lista chega como cópia nova a cada partida: compara pelo conteúdo resumido.
   const chave = `${extras.length}:${extras[0]?.[0]}:${extras.at(-1)?.[0]}`;
-  if (ultima?.chave !== chave) ultima = { chave, lista: misturar(dados as [string, string][], extras) };
+  if (ultima?.chave !== chave) ultima = { chave, lista: misturar(COMUNS, extras) };
   return ultima.lista;
 }
 
@@ -38,7 +55,7 @@ export interface Cruzada { largura: number; altura: number; entradas: Entrada[];
 export function gerarCruzada(alvo: number, semente: string, comuns = 6000, maxLado = 13, conhecimento: DicaConhecimento[] = []): Cruzada {
   const LISTA = listaCom(conhecimento);
   const a = criarAleatorio(semente);
-  const pool = a.embaralhar(LISTA.slice(0, comuns).filter(([p]) => p.length >= 3 && p.length <= 9));
+  const pool = a.embaralhar(LISTA.slice(0, comuns).filter(([p]) => p.length >= 3 && p.length <= 9 && !BASICAS.has(p)));
   let melhor: Cruzada | null = null;
   for (let tentativa = 0; tentativa < 12; tentativa++) {
     const grade = new Map<string, string>();
@@ -256,8 +273,9 @@ export function gerarCruzadaDensa(n: number, semente: string, prazoMs = 4000, co
       }
       if (melhor < 0) return true;
       const e = espacos[melhor];
-      // As mais frequentes primeiro (índices menores), com um pouco de sorteio.
-      const ordem = melhores.slice(0, 60).sort((u, v) => u - v + (a.real() - 0.5) * 3000);
+      // As mais frequentes primeiro (índices menores), com bastante sorteio; as muito básicas por último.
+      const peso = (id: number) => id + (BASICAS.has(ind.palavras[id]) ? 20000 : 0) + a.real() * 6000;
+      const ordem = melhores.slice(0, 300).map((id) => [id, peso(id)] as const).sort((u, v) => u[1] - v[1]).slice(0, 60).map(([id]) => id);
       for (const id of ordem) {
         const antes = e.casas.map((c) => letras[c]);
         e.casas.forEach((c, p) => (letras[c] = ind.palavras[id][p]));

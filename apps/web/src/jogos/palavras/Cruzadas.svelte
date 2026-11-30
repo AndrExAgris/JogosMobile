@@ -20,7 +20,7 @@
     { id: 'd9', titulo: 'Densa 9 × 9', descricao: 'Grade cheia, estilo jornal (pode demorar uns segundos)' },
   ];
   // Densa: [lado, palavras comuns usadas, fração de casas pretas]
-  const DENSA: Record<string, [number, number, number]> = { d5: [5, 5000, 0.2], d7: [7, 6000, 0.22], d9: [9, 8000, 0.26] };
+  const DENSA: Record<string, [number, number, number]> = { d5: [5, 9000, 0.2], d7: [7, 10000, 0.22], d9: [9, 12000, 0.26] };
   function escolher(id: string) {
     const nome = OPCOES.find((o) => o.id === id)!.titulo;
     if (DENSA[id]) {
@@ -33,11 +33,11 @@
   }
   /** Dicas de conhecimento do banco SQLite; sem o banco, a cruzada sai só com palavras comuns. */
   const conhecimento = () => dicasDeCruzada().catch(() => []);
-  const PARAM: Record<string, [number, number, number]> = { p: [8, 9, 3000], m: [14, 12, 5000], g: [20, 13, 8000] };
+  const PARAM: Record<string, [number, number, number]> = { p: [8, 9, 6000], m: [14, 12, 9000], g: [20, 13, 12000] };
   const COMO = [
     'Preencha a grade com as respostas das dicas. Respostas sem acento nem cedilha.',
-    'Toque numa casa para escolher a palavra (toque de novo para trocar entre horizontal e vertical) e digite no teclado do celular (ele abre ao tocar numa casa). A dica da palavra escolhida aparece acima do teclado; as setas ao lado de Verificar passam para a palavra anterior ou a próxima (em ordem de número).',
-    'Verificar marca as letras erradas enquanto estiver ligado (aparece "Verificando" no alto). As grades densas, no estilo de jornal, têm casas pretas e quase toda letra pertence a duas palavras. As dicas vêm do Wikcionário (CC BY-SA).',
+    'Toque numa casa para escolher a palavra (toque de novo para trocar entre horizontal e vertical) e digite no teclado do celular (ele abre ao tocar numa casa). A dica da palavra escolhida aparece acima do teclado; as setas dos lados dela (ou o Enter do teclado) passam para a palavra anterior ou a próxima, em ordem de número.',
+    'Verificar, no alto, marca as letras erradas enquanto estiver ligado. As grades densas, no estilo de jornal, têm casas pretas e quase toda letra pertence a duas palavras. As dicas vêm do Wikcionário (CC BY-SA).',
   ];
   let sel = $state<{ x: number; y: number; horizontal: boolean } | null>(null);
   let entrada = $state<EntradaLetras>();
@@ -64,6 +64,7 @@
     entrada?.abrir();
   }
   function digitar(l: string) {
+    if (l === 'enter') { irPara(1); return; }
     if (!s.estado || !sel || s.terminou) return;
     const e = entradaAtual;
     if (!e) return;
@@ -96,12 +97,14 @@
       if (!s.estado.letras[pos]) { alvo = k; break; }
     }
     sel = { x: e.x + (e.horizontal ? alvo : 0), y: e.y + (e.horizontal ? 0 : alvo), horizontal: e.horizontal };
+    entrada?.encerrar();
   }
   const naEntradaPos = (e: Entrada, x: number, y: number) => (e.horizontal ? y === e.y && x < e.x + e.palavra.length : x === e.x && y < e.y + e.palavra.length);
   function aoTeclado(ev: KeyboardEvent) {
     // Com o campo do teclado em foco, as letras chegam pelo próprio campo.
     if (ev.ctrlKey || ev.metaKey || entrada?.focado()) return;
     if (ev.key === 'Backspace') digitar('apagar');
+    else if (ev.key === 'Enter' && sel) { ev.preventDefault(); irPara(1); }
     else if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') irPara(1);
     else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') irPara(-1);
     else if (/^[a-zA-Z]$/.test(ev.key)) digitar(ev.key.toLowerCase());
@@ -123,12 +126,14 @@
 
 <Casca sessao={s} titulo="Palavras Cruzadas" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} semDesfazer>
   {#snippet faixa()}
-    {#if s.estado?.verificar}<span class="etiqueta ja-etiqueta-verificar" data-cor="secundaria"><Icone nome="checks" pequeno />Verificando</span>{:else if s.quebra}<span class="ja-faixa-texto">{s.nomeVariante}</span>{/if}
+    {#if s.estado && !s.terminou}
+      <button class="botao botao-pequeno ja-botao-alternar ja-cruz-verificar" type="button" onpointerdown={(ev) => entrada?.manterFoco(ev)} aria-pressed={s.estado.verificar} onclick={() => s.mudar({ ...s.estado!, verificar: !s.estado!.verificar }, false)}><Icone nome={s.estado.verificar ? 'checks' : 'check'} pequeno /><span>{s.estado.verificar ? 'Verificando' : 'Verificar'}</span></button>
+    {:else if s.quebra}<span class="ja-faixa-texto">{s.nomeVariante}</span>{/if}
   {/snippet}
   {#if s.estado && s.quebra}
     {@const c = s.quebra}
     <div class="ja-centro">
-      <div class="ja-grade ja-cruzadas" style="--ja-colunas:{c.largura}">
+      <div class="ja-grade ja-cruzadas" style="--ja-colunas:{c.largura};--ja-linhas:{c.altura}">
         {#each Array(c.altura) as _, y (y)}
           {#each Array(c.largura) as __, x (x)}
             {@const k = `${x},${y}`}
@@ -146,15 +151,14 @@
       </div>
     </div>
     {#if !s.terminou}
-      <!-- Dica e botões presos ao pé da tela: com o teclado do sistema aberto, a tela encolhe e eles ficam logo acima dele. -->
+      <!-- Barra da dica presa ao pé da tela: com o teclado do sistema aberto, a tela encolhe e ela fica logo acima dele. -->
       <div class="ja-painel-teclado">
-        <p class="ja-cruz-dica">
-          {#if entradaAtual}<strong>{entradaAtual.numero} {entradaAtual.horizontal ? 'horizontal' : 'vertical'} ({entradaAtual.palavra.length}):</strong> {entradaAtual.dica}{:else}Toque numa casa para ver a dica.{/if}
-        </p>
-        <div class="ja-cruz-botoes">
-          <button class="botao" type="button" aria-label="Palavra anterior" onpointerdown={(ev) => entrada?.manterFoco(ev)} onclick={() => irPara(-1)}><Icone nome="chevron-left" /></button>
-          <button class="botao ja-botao-alternar" type="button" onpointerdown={(ev) => entrada?.manterFoco(ev)} aria-pressed={s.estado.verificar} onclick={() => s.mudar({ ...s.estado!, verificar: !s.estado!.verificar }, false)}><Icone nome={s.estado.verificar ? 'checks' : 'check'} /><span>{s.estado.verificar ? 'Verificação ligada' : 'Verificar'}</span></button>
-          <button class="botao" type="button" aria-label="Próxima palavra" onpointerdown={(ev) => entrada?.manterFoco(ev)} onclick={() => irPara(1)}><Icone nome="chevron-right" /></button>
+        <div class="ja-cruz-barra">
+          <button class="botao botao-icone" type="button" aria-label="Palavra anterior" onpointerdown={(ev) => entrada?.manterFoco(ev)} onclick={() => irPara(-1)}><Icone nome="chevron-left" /></button>
+          <p class="ja-cruz-dica">
+            {#if entradaAtual}<strong>{entradaAtual.numero}{entradaAtual.horizontal ? 'H' : 'V'} ({entradaAtual.palavra.length})</strong> {entradaAtual.dica}{:else}Toque numa casa para ver a dica.{/if}
+          </p>
+          <button class="botao botao-icone" type="button" aria-label="Próxima palavra" onpointerdown={(ev) => entrada?.manterFoco(ev)} onclick={() => irPara(1)}><Icone nome="chevron-right" /></button>
         </div>
         <EntradaLetras bind:this={entrada} aoTecla={digitar} rotulo="Letras da palavra escolhida" />
       </div>

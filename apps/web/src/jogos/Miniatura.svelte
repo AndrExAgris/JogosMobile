@@ -53,10 +53,14 @@
     <text x="24.5" y="16" class="m-mini">1</text><text x="34.5" y="16" class="m-mini">3</text><text x="44.5" y="16" class="m-mini">3</text><text x="54.5" y="16" class="m-mini">3</text>
     <text x="13" y="27" class="m-mini">2 1</text><text x="13" y="37" class="m-mini">3</text><text x="13" y="47" class="m-mini">3</text><text x="13" y="57" class="m-mini">2</text>
   {:else if id === 'charada'}
-    {#each [['m-pri', 4], ['m-sec', 24], ['m-aviso', 44]] as [c, x], k (k)}
-      <path d="M{Number(x)} 34L{Number(x) + 8} 24L{Number(x) + 16} 34V52H{Number(x)}Z" class={String(c)} /><rect x={Number(x) + 5} y="42" width="6" height="10" rx="1" class="m-fundo-escuro" />
-      <text x={Number(x) + 8} y="18" class="m-mini">{['?', '!', '?'][k]}</text>
-    {/each}
+    <!-- Grade de dedução: categorias no topo e à esquerda, ✓ e ✗ nas casas -->
+    {#each g3 as c (c)}<circle cx={24.5 + c * 15.5} cy="8.5" r="5" class={['m-pri', 'm-sec', 'm-aviso'][c]} />{/each}
+    <circle cx="8.5" cy="24" r="4.5" class="m-preta" />
+    <rect x="4" y="35" width="9" height="9" rx="1.5" class="m-preta" />
+    <path d="M8.5 50.5L13.5 59H3.5Z" class="m-preta" />
+    {#each g3 as r (r)}{#each g3 as c (c)}<rect x={17 + c * 15.5} y={17 + r * 15.5} width="14" height="14" rx="2.5" class="m-casa" />{/each}{/each}
+    {#each [[1, 0], [2, 1], [0, 2]] as [c, r] (`${c}${r}`)}<circle cx={24 + c * 15.5} cy={24 + r * 15.5} r="4.2" class="m-suc" />{/each}
+    {#each [[0, 0], [2, 0], [0, 1], [1, 2]] as [c, r] (`${c}${r}`)}<path d="M{20.5 + c * 15.5} {20.5 + r * 15.5}l7 7m0 -7l-7 7" class="m-traco m-x-fino" />{/each}
   {:else if id === 'akari'}
     {#each g4 as y (y)}{#each g4 as x (x)}<rect x={6 + x * 13} y={6 + y * 13} width="12" height="12" rx="2" class={(x === 1 && y === 2) || (x === 3 && y === 0) ? 'm-preta' : x === 1 || y === 1 ? 'm-luz' : 'm-casa'} />{/each}{/each}
     <text x="12" y="41" class="m-mini m-branca-t">1</text>

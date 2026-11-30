@@ -14,7 +14,7 @@
   const COMO = [
     'Arraste as peças de baixo para a grade. Quando as três forem encaixadas, chegam outras três.',
     'Complete uma linha, uma coluna ou um dos quadrados 3 × 3 para fazer ele sumir e ganhar pontos. Limpar vários de uma vez vale mais, e limpar em jogadas seguidas dá bônus de sequência.',
-    'A peça aparece um pouco acima do dedo, para você ver onde ela vai cair; a sombra na grade mostra o lugar, e o que vai sumir fica destacado.',
+    'A peça fica embaixo do dedo, no ponto em que você a pegou; a sombra na grade mostra o lugar, e o que vai sumir fica destacado.',
     'A partida acaba quando nenhuma das peças que sobraram cabe na grade. As peças não giram.',
   ];
   const e = $derived(s.estado);
@@ -29,8 +29,8 @@
 
   const tamanho = (f: Forma) => [Math.max(...f.map(([x]) => x)) + 1, Math.max(...f.map(([, y]) => y)) + 1];
 
-  // Arrastar: a peça segue o dedo, desenhada acima dele, e encaixa na casa mais próxima.
-  let arrasto = $state<{ k: number; x: number; y: number; id: number } | null>(null);
+  // Arrastar: a peça segue o dedo (o ponto em que foi pegada fica embaixo dele) e encaixa na casa mais próxima.
+  let arrasto = $state<{ k: number; x: number; y: number; id: number; fx: number; fy: number } | null>(null);
   let medida = $state({ esq: 0, topo: 0, passo: 0 });
   function medir() {
     const r = grade!.getBoundingClientRect();
@@ -42,7 +42,7 @@
     if (!arrasto || !forma) return null;
     const [w, h] = tamanho(forma);
     const p = medida.passo;
-    const esq = arrasto.x - (w * p) / 2, topo = arrasto.y - h * p - p * 1.1;
+    const esq = arrasto.x - arrasto.fx * w * p, topo = arrasto.y - arrasto.fy * h * p;
     return { esq, topo, cx: Math.round((esq - medida.esq) / p), cy: Math.round((topo - medida.topo) / p) };
   });
   const alvo = $derived(e && forma && posicao ? previa(e.grade, forma, posicao.cx, posicao.cy) : null);
@@ -52,7 +52,10 @@
     if (!e?.mao[k] || s.terminou || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
     ev.preventDefault();
     medir();
-    arrasto = { k, x: ev.clientX, y: ev.clientY, id: ev.pointerId };
+    // Ponto da peça (de 0 a 1) em que o dedo encostou; fora do desenho, vale o centro.
+    const r = (ev.currentTarget as HTMLElement).getBoundingClientRect();
+    const fr = (v: number) => (v >= 0 && v <= 1 ? v : 0.5);
+    arrasto = { k, x: ev.clientX, y: ev.clientY, id: ev.pointerId, fx: fr((ev.clientX - r.left) / r.width), fy: fr((ev.clientY - r.top) / r.height) };
     vibrar(8);
   }
   function mover(ev: PointerEvent) {

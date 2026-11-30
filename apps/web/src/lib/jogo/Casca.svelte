@@ -1,5 +1,5 @@
 <script lang="ts" generics="Q, E">
-  import type { Snippet } from 'svelte';
+  import { untrack, type Snippet } from 'svelte';
   import { Icone } from '@ja/ui';
   import TelaJogo from './TelaJogo.svelte';
   import Escolha from './Escolha.svelte';
@@ -39,12 +39,40 @@
     semDesfazer = false, aoDesfazer, semRelogio = false, faixa, centro, rodape, children,
   }: Props = $props();
   let ajuda = $state(false);
+
+  /*
+   * Jogo com um modo só: sem tela de escolha. Começa direto e, se houver partida guardada, ela
+   * aparece por trás de uma pergunta (Continuar ou Novo jogo), com o relógio parado até a resposta.
+   */
+  const unica = $derived(opcoes.length === 1 && !antesDaEscolha && !depoisDaEscolha);
+  let perguntar = $state(false);
+  $effect(() => {
+    if (!unica) return;
+    const fase = sessao.fase;
+    untrack(() => {
+      if (fase === 'escolha' && !sessao.erro) aoEscolher(opcoes[0].id);
+      else if (fase === 'retomar' && sessao.pendente) {
+        sessao.continuar();
+        sessao.relogio.parar();
+        perguntar = true;
+      }
+    });
+  });
+  function seguir() {
+    if (!perguntar) return;
+    perguntar = false;
+    if (!semRelogio && !sessao.terminou) sessao.relogio.iniciar();
+  }
+  function recomecar() {
+    perguntar = false;
+    sessao.nova();
+  }
 </script>
 
 <TelaJogo {titulo} {comoJogar} bind:ajudaAberta={ajuda} aoNova={sessao.fase === 'jogo' ? () => sessao.nova() : undefined}>
-  {#if sessao.fase === 'retomar' && sessao.pendente}
+  {#if sessao.fase === 'retomar' && sessao.pendente && !unica}
     <Retomar descricao={sessao.pendente.nomeVariante} tempo={semRelogio ? undefined : sessao.pendente.tempo} aoContinuar={() => sessao.continuar()} aoNova={() => sessao.nova()} />
-  {:else if sessao.fase === 'escolha'}
+  {:else if sessao.fase === 'escolha' && (!unica || sessao.erro)}
     <Escolha titulo={tituloEscolha} {opcoes} {aoEscolher} depois={depoisDaEscolha}>
       {#snippet antes()}
         {#if sessao.ultimo}
@@ -85,6 +113,20 @@
         texto={textoFim ?? (semRelogio ? undefined : `Tempo: ${formatarTempo(sessao.relogio.ms)}.`)}
         aoNova={() => sessao.nova()}
       />
+    {/if}
+    {#if perguntar}
+      <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+      <div class="ja-pergunta-fundo" onclick={(e) => e.target === e.currentTarget && seguir()}>
+        <div class="ja-retomar-cartao ja-pergunta" role="dialog" aria-modal="true" aria-labelledby="t-retomar">
+          <span class="ja-retomar-icone"><Icone nome="player-pause" /></span>
+          <h2 class="ui-subtitulo ja-sem-margem" id="t-retomar">Partida em andamento</h2>
+          {#if !semRelogio && sessao.relogio.ms}<p class="ja-dica">{formatarTempo(sessao.relogio.ms)}</p>{/if}
+          <div class="ja-retomar-acoes">
+            <button class="botao botao-primario" type="button" onclick={seguir}><Icone nome="player-play" /><span>Continuar</span></button>
+            <button class="botao" type="button" onclick={recomecar}><Icone nome="plus" /><span>Novo jogo</span></button>
+          </div>
+        </div>
+      </div>
     {/if}
   {/if}
 </TelaJogo>

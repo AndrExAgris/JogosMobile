@@ -118,10 +118,11 @@ export function acharJogo(id: string): ItemJogo | undefined {
   return undefined;
 }
 
+/** Indicação de jogadores: só nos jogos para mais de um (o resto se presume para um jogador). */
 export const rotuloJogadores: Record<Jogadores, string> = {
-  '1': '1 jogador',
+  '1': '',
   '2': '2 jogadores',
-  '1-2': '1 ou 2',
-  '2-4': '2 a 4',
-  '1-4': '1 a 4',
+  '1-2': '1 ou 2 jogadores',
+  '2-4': '2 a 4 jogadores',
+  '1-4': '1 a 4 jogadores',
 };

@@ -33,7 +33,7 @@
       <div class="ja-categorias">
         {#each GRUPOS as g (g.id)}
           <button class="ja-categoria" type="button" onclick={() => ir(`/categoria/${g.id}`)}>
-            <span class="ja-categoria-minis" aria-hidden="true">
+            <span class="ja-categoria-pasta" aria-hidden="true">
               {#each g.jogos.slice(0, 4) as j (j.id)}<span class="ja-categoria-mini"><Miniatura id={j.id} icone={j.icone} /></span>{/each}
             </span>
             <span class="ja-categoria-texto">

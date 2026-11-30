@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onDestroy, onMount } from 'svelte';
+  import { flip } from 'svelte/animate';
   import { Icone } from '@ja/ui';
   import { sementeNova } from '@ja/contrato';
   import { avaliarDica, textoDica, type Dica, type Item, type QuebraCharada } from '@ja/nucleo-grade/charada';
@@ -11,7 +12,7 @@
   import { ICONE_CATEGORIA, simbolo } from './simbolos.ts';
 
   /**
-   * atrib[c][casa] = índice do valor, ou -1. riscadas = dicas que o jogador já marcou como resolvidas.
+   * atrib[c][casa] = índice do valor, ou -1. riscadas: não é mais usado (as dicas cumpridas saem sozinhas).
    * desc[c][casa] = valores descartados naquela casa (bits).
    */
   interface Estado { atrib: number[][]; riscadas: number[]; desc?: number[][] }
@@ -25,8 +26,8 @@
   const COMO = [
     'Há casas em fila, numeradas da esquerda para a direita. Em cada casa mora uma pessoa, e cada pessoa tem um valor de cada categoria (nome, cor da casa, bicho, bebida...), sem repetir. Cada linha do tabuleiro é uma categoria, indicada pelo ícone à esquerda.',
     'Toque numa célula do tabuleiro para escolhê-la: embaixo aparece a célula ampliada, com as opções grandes. Toque numa opção para colocá-la; segure para descartá-la naquela célula (segure de novo para devolver).',
-    'Acima da célula ampliada fica uma dica por vez (só as que faltam). Deslize para o lado ou use as setas para ver outra; toque em "Resolvida" quando já tiver usado a dica, e ela sai da fila.',
-    'O botão de lista mostra todas as dicas de uma vez, as resolvidas no fim. Toque numa dica da lista para marcar ou desmarcar. Escolher uma célula de novo volta para a dica única.',
+    'Acima da célula ampliada fica uma dica por vez (só as que faltam). Deslize para o lado ou use as setas para ver outra. Quando o tabuleiro cumpre uma dica, ela sai da fila sozinha.',
+    'O botão de lista mostra todas as dicas de uma vez; as cumpridas ficam apagadas, no fim. Escolher uma célula de novo volta para a dica única.',
     'Toque no ícone de uma linha (ou no número de uma casa) para destacar as dicas que falam dela. O sinal da dica mostra se o que você preencheu cumpre (✓) ou quebra (✗) a dica.',
     'Só existe uma resposta. Começar outro jogo guarda o atual: dá para voltar a ele na tela de escolha.',
   ];
@@ -77,11 +78,6 @@
     desc[c][casa] ^= 1 << v;
     s.mudar({ ...s.estado, desc });
   }
-  function riscar(k: number) {
-    if (!s.estado) return;
-    const r = s.estado.riscadas.includes(k) ? s.estado.riscadas.filter((x) => x !== k) : [...s.estado.riscadas, k];
-    s.mudar({ ...s.estado, riscadas: r }, false);
-  }
 
   // --- Destaque das dicas de uma linha (categoria) ou de uma casa ---
   let foco = $state<{ tipo: 'cat' | 'casa'; i: number } | null>(null);
@@ -96,25 +92,17 @@
     return itens(d).some(([c, v]) => s.estado!.atrib[c][h] === v);
   }
 
-  /** Dicas que faltam, na ordem original; as resolvidas vão para o fim da lista. */
-  const pendentes = $derived.by(() => {
-    if (!q || !s.estado) return [];
-    const r = new Set(s.estado.riscadas);
-    return q.dicas.map((_, i) => i).filter((i) => !r.has(i));
+  /** Dicas que o tabuleiro já cumpre (todas as peças da dica colocadas, e certas para ela). */
+  const cumpridas = $derived.by(() => {
+    if (!q || !s.estado) return new Set<number>();
+    const atrib = s.estado.atrib;
+    return new Set(q.dicas.map((d, i) => (avaliarDica(q.casas, d, atrib) === true ? i : -1)).filter((i) => i >= 0));
   });
-  const ordemDicas = $derived.by(() => {
-    if (!q || !s.estado) return [];
-    return [...pendentes, ...q.dicas.map((_, i) => i).filter((i) => s.estado!.riscadas.includes(i))];
-  });
+  /** Dicas que faltam, na ordem original; as cumpridas vão sozinhas para o fim da lista. */
+  const pendentes = $derived(q ? q.dicas.map((_, i) => i).filter((i) => !cumpridas.has(i)) : []);
+  const ordemDicas = $derived(q ? [...pendentes, ...q.dicas.map((_, i) => i).filter((i) => cumpridas.has(i))] : []);
   const dicaAtual = $derived(pendentes.length ? pendentes[((indiceDica % pendentes.length) + pendentes.length) % pendentes.length] : -1);
   const passarDica = (passo: number) => (indiceDica += passo);
-  /** Resolver a dica atual: ela sai da fila e a próxima toma o lugar (o índice fica onde está). */
-  function resolverAtual() {
-    if (dicaAtual < 0) return;
-    const pos = pendentes.indexOf(dicaAtual);
-    riscar(dicaAtual);
-    indiceDica = pos;
-  }
 
   // Deslizar a dica para o lado.
   let inicioToque: { x: number; y: number } | null = null;
@@ -226,7 +214,7 @@
             </div>
             <button class="ja-charada-seta" type="button" aria-label="Próxima dica" disabled={pendentes.length < 2} onclick={() => passarDica(1)}><Icone nome="chevron-right" /></button>
           {:else}
-            <p class="ja-dica">Todas as dicas estão marcadas como resolvidas.</p>
+            <p class="ja-dica">O tabuleiro já cumpre todas as dicas.</p>
           {/if}
         </div>
         <!-- Célula ampliada: as mesmas opções, grandes e com o nome inteiro. -->
@@ -259,7 +247,6 @@
               <span class="ja-dica">Toque para colocar, segure para descartar.</span>
             {/if}
             <span class="ja-charada-zoom-espaco"></span>
-            <button class="botao" type="button" disabled={dicaAtual < 0} onclick={resolverAtual}><Icone nome="check" /><span>Resolvida</span></button>
             <button class="botao" type="button" onclick={() => (painel = 'lista')}><Icone nome="list-details" /><span>Todas ({pendentes.length})</span></button>
           </div>
         </div>
@@ -270,12 +257,10 @@
         <ol class="ja-charada-dicas">
           {#each ordemDicas as k (k)}
             {@const d = q.dicas[k]}
-            {@const usada = e.riscadas.includes(k)}
-            <li>
-              <button type="button" class="ja-charada-dica" data-riscada={usada || undefined} data-foco={relacionada(d) || undefined} aria-pressed={usada} onclick={() => riscar(k)}>
-                {@render marcaDica(k, d, usada)}
-                {@render textoDaDica(d)}
-              </button>
+            {@const usada = cumpridas.has(k)}
+            <li class="ja-charada-dica" animate:flip={{ duration: 250 }} data-riscada={usada || undefined} data-foco={relacionada(d) || undefined}>
+              {@render marcaDica(k, d, usada)}
+              {@render textoDaDica(d)}
             </li>
           {/each}
         </ol>

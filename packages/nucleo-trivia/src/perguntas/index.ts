@@ -26,55 +26,101 @@ export const chave = (q: Pergunta) => (q.img ? `${q.p}#${q.img.pais}` : q.p);
 
 export const quantasNaCategoria = (todas: Pergunta[], c: string) => todas.filter((q) => q.c === c).length;
 
-/**
- * Sorteia primeiro o tipo de pergunta, com peso pela raiz quadrada de quantas há de cada tipo,
- * e depois uma pergunta do tipo. Assim os modelos com centenas de perguntas (capitais, filmes)
- * não tomam conta e os temas escritos à mão aparecem bastante.
+/*
+ * Família do tipo: tipos parecidos contam juntos no sorteio (capital, continente, moeda e língua de um
+ * país são todos "países"; bandeira e contorno são "bandeiras"; os séculos e as guerras são "história").
  */
-function sortearVariado(livres: Pergunta[], a: Aleatorio): Pergunta | null {
+const FAMILIAS: Record<string, string> = {
+  continente: 'paises', 'capital-pais': 'paises', 'cidade-estado': 'paises', moeda: 'paises', 'lingua-oficial': 'paises', 'mundo:paises': 'paises',
+  'capital-estado': 'estados-do-brasil', 'estado-da-capital': 'estados-do-brasil',
+  'imagem:bandeira': 'bandeiras', 'imagem:contorno': 'bandeiras', 'mundo:bandeiras': 'bandeiras', 'mundo:bandeiras-e-simbolos': 'bandeiras',
+  'mundo:geografia': 'geografia-fisica', 'mundo:cidades': 'cidades', 'mundo:cidades-e-monumentos': 'cidades', 'mundo:construcoes': 'cidades',
+  simbolo: 'elementos', elemento: 'elementos', 'ciencia:quimica': 'elementos',
+  diretor: 'filmes', elenco: 'filmes', 'ator-filmes': 'filmes', 'ano-filme': 'filmes', 'artes:cinema': 'filmes', 'artes:atores': 'filmes', 'artes:cinema-e-tv': 'filmes',
+  livro: 'literatura', 'artes:literatura': 'literatura', 'banda-pais': 'musica', album: 'musica', 'artes:musica': 'musica',
+  pintura: 'pintura', 'artes:pintura': 'pintura', 'artes:pintura-e-escultura': 'pintura', 'artes:escultura': 'pintura',
+  'atleta-esporte': 'atletas', 'atleta-pais': 'atletas', copa: 'copas', 'esporte:copas': 'copas',
+  'variedades:marcas': 'marcas', 'variedades:marcas-e-simbolos': 'marcas', 'variedades:marcas-de-tecnologia': 'marcas',
+  'variedades:comidas': 'comida', 'variedades:comida-e-bebida': 'comida',
+};
+export function familia(t = 'outro'): string {
+  if (FAMILIAS[t]) return FAMILIAS[t];
+  const tema = t.includes(':') ? t.slice(t.indexOf(':') + 1) : t;
+  if (/historia|seculo|guerra|idade-media/.test(tema)) return 'historia';
+  return tema;
+}
+
+/**
+ * Sorteia a família, depois o tipo dentro dela e por fim a pergunta. Peso da família pelo logaritmo
+ * de quantas perguntas tem (as grandes, como países e filmes, não tomam conta) e do tipo pela raiz.
+ * `recentes`: tipos das últimas perguntas, do mais antigo ao mais novo; tipo que saiu há pouco e a
+ * família da última pergunta ficam bem menos prováveis, para não repetir o mesmo jeito de perguntar.
+ */
+function sortearVariado(livres: Pergunta[], a: Aleatorio, recentes: string[] = []): Pergunta | null {
   if (!livres.length) return null;
-  const porTipo = new Map<string, Pergunta[]>();
+  const porFamilia = new Map<string, Map<string, Pergunta[]>>();
   for (const q of livres) {
-    const t = q.t ?? 'outro';
-    if (!porTipo.has(t)) porTipo.set(t, []);
-    porTipo.get(t)!.push(q);
+    const t = q.t ?? 'outro', f = familia(t);
+    if (!porFamilia.has(f)) porFamilia.set(f, new Map());
+    const tipos = porFamilia.get(f)!;
+    if (!tipos.has(t)) tipos.set(t, []);
+    tipos.get(t)!.push(q);
   }
-  const tipos = [...porTipo.entries()];
-  const pesos = tipos.map(([, l]) => Math.sqrt(l.length));
-  let x = a.real() * pesos.reduce((s, p) => s + p, 0);
-  let k = 0;
-  while (k < tipos.length - 1 && x >= pesos[k]) { x -= pesos[k]; k++; }
-  const lista = tipos[k][1];
+  const ultimaFamilia = recentes.length ? familia(recentes[recentes.length - 1]) : null;
+  const familiasRecentes = new Set(recentes.slice(-3).map(familia));
+  const vezes = new Map<string, number>();
+  for (const t of recentes.slice(-8)) vezes.set(t, (vezes.get(t) ?? 0) + 1);
+  const escolher = <T>(itens: T[], peso: (x: T) => number): T => {
+    const pesos = itens.map(peso);
+    let x = a.real() * pesos.reduce((s, p) => s + p, 0);
+    let k = 0;
+    while (k < itens.length - 1 && x >= pesos[k]) { x -= pesos[k]; k++; }
+    return itens[k];
+  };
+  const total = (m: Map<string, Pergunta[]>) => [...m.values()].reduce((s, l) => s + l.length, 0);
+  const [, tipos] = escolher([...porFamilia.entries()], ([f, m]) =>
+    (Math.log2(total(m) + 1) + 1) * (f === ultimaFamilia ? 0.03 : familiasRecentes.has(f) ? 0.35 : 1));
+  const [, lista] = escolher([...tipos.entries()], ([t, l]) => Math.sqrt(l.length) * 0.1 ** (vezes.get(t) ?? 0));
   return lista[a.inteiro(lista.length)];
 }
 
 const comOpcoes = (q: Pergunta, a: Aleatorio) => ({ ...q, opcoes: a.embaralhar([q.r, ...q.e]) });
 
+/** Tipos das últimas perguntas já feitas (de `usadas`, em ordem) que passam no filtro. */
+function tiposRecentes(todas: Pergunta[], usadas: string[], filtro: (q: Pergunta) => boolean, n = 8): string[] {
+  if (!usadas.length) return [];
+  const porChave = new Map(todas.map((q) => [chave(q), q]));
+  const r: string[] = [];
+  for (let i = usadas.length - 1; i >= 0 && r.length < n; i--) {
+    const q = porChave.get(usadas[i]);
+    if (q && filtro(q)) r.unshift(q.t ?? 'outro');
+  }
+  return r;
+}
+
 /**
  * Sorteia uma pergunta da categoria que ainda não saiu; devolve com as opções embaralhadas.
- * Variedades mistura as suas perguntas com as fáceis (nota 1 e 2) das outras categorias.
+ * Variedades, como no Quest, junta todas as categorias: as suas perguntas e as fáceis e médias
+ * (nota até 3) das outras.
  */
 export function sortearPergunta(todas: Pergunta[], categoria: string, usadas: string[], a: Aleatorio): (Pergunta & { opcoes: string[] }) | null {
   const vistas = new Set(usadas);
   const livre = (q: Pergunta) => !vistas.has(chave(q));
-  let q: Pergunta | null;
-  if (categoria === 'Variedades') {
-    const proprias = todas.filter((x) => x.c === categoria && livre(x));
-    const populares = todas.filter((x) => x.c !== categoria && (x.d ?? 3) <= 2 && livre(x));
-    const deFora = populares.length && (!proprias.length || a.real() < 0.5);
-    q = sortearVariado(deFora ? populares : proprias, a);
-  } else {
-    q = sortearVariado(todas.filter((x) => x.c === categoria && livre(x)), a);
-  }
+  const daCategoria = categoria === 'Variedades'
+    ? (x: Pergunta) => x.c === categoria || (x.d ?? 3) <= 3
+    : (x: Pergunta) => x.c === categoria;
+  const recentes = tiposRecentes(todas, usadas, daCategoria);
+  const q = sortearVariado(todas.filter((x) => daCategoria(x) && livre(x)), a, recentes);
   return q ? comOpcoes(q, a) : null;
 }
 
 /** Sorteia uma pergunta da dificuldade pedida (ou da mais próxima que ainda tiver perguntas livres). */
 export function sortearNivel(todas: Pergunta[], dificuldade: number, usadas: string[], a: Aleatorio): (Pergunta & { opcoes: string[] }) | null {
   const vistas = new Set(usadas);
+  const recentes = tiposRecentes(todas, usadas, () => true);
   for (const desvio of [0, -1, 1, -2, 2, -3, 3, -4, 4]) {
     const d = dificuldade + desvio;
-    const q = sortearVariado(todas.filter((x) => (x.d ?? 3) === d && !vistas.has(chave(x))), a);
+    const q = sortearVariado(todas.filter((x) => (x.d ?? 3) === d && !vistas.has(chave(x))), a, recentes);
     if (q) return comOpcoes(q, a);
   }
   return null;

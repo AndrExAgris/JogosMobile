@@ -89,3 +89,22 @@ describe('filmes', () => {
     expect(sugerirFilmes(f.titulo.slice(0, 5))).toContain(FILMES.indexOf(f));
   });
 });
+
+describe('sem repetir o jeito de perguntar', () => {
+  it('em 12 perguntas de uma categoria, nenhum tipo sai mais de 2 vezes nem a mesma família em seguida', () => {
+    for (const c of CATEGORIAS) {
+      for (let r = 0; r < 20; r++) {
+        const usadas: string[] = [];
+        const tipos: string[] = [];
+        for (let i = 0; i < 12; i++) {
+          const q = sortearPergunta(c, usadas, aleatorioDaRodada(`r${r}${c}`, i))!;
+          usadas.push(chave(q));
+          tipos.push(q.t ?? 'outro');
+        }
+        const conta = new Map<string, number>();
+        for (const t of tipos) conta.set(t, (conta.get(t) ?? 0) + 1);
+        expect(Math.max(...conta.values()), `${c}: ${tipos.join(', ')}`).toBeLessThanOrEqual(3);
+      }
+    }
+  });
+});

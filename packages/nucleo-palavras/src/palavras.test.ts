@@ -38,3 +38,12 @@ describe('cruzadas', () => {
     expect(c.largura).toBeLessThanOrEqual(13);
   });
 });
+
+describe('dicas fracas nas cruzadas', () => {
+  it('reconhece dica que entrega a resposta', async () => {
+    const { dicaFraca } = await import('./cruzadas/index.ts');
+    expect(dicaFraca('negacao', 'Ato ou efeito de negar')).toBe(true);
+    expect(dicaFraca('cobre', 'Moeda deste metal')).toBe(true);
+    expect(dicaFraca('cimo', 'Ponto mais alto')).toBe(false);
+  });
+});
