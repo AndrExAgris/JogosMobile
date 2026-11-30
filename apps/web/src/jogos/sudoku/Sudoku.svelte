@@ -21,6 +21,9 @@
 
   let dificuldade = $state<Dificuldade>('medio');
   let selecionada = $state(-1);
+  /** Casas escolhidas arrastando o dedo (seleção livre). Com mais de uma, o teclado vale para todas. */
+  let grupo = $state<number[]>([]);
+  const varias = $derived(grupo.length > 1);
   /** Dígito escolhido (0 = nenhum): fica destacado no tabuleiro, tanto nos números quanto nas notas, nos dois modos. */
   let ativo = $state(0);
   let folhaNotas = $state(false);
@@ -47,10 +50,11 @@
     'Toque numa casa e depois num dígito. Com Notas ligado, o dígito vira uma anotação pequena (toque de novo para tirar). O número embaixo de cada dígito diz quantos ainda faltam.',
     'As etiquetas acima da grade são as regras extras da partida: toque numa para ver a explicação com um exemplo.',
     'Toque e segure um dígito do teclado para travá-lo: a partir daí, cada casa tocada recebe esse número (ou, com Notas ligado, ganha e perde essa nota). O dígito continua travado ao ligar ou desligar as notas. Toque de novo no dígito travado para soltar.',
+    'Sem dígito travado, arraste o dedo pela grade para escolher várias casas de uma vez (qualquer caminho). O dígito tocado vai para todas: se todas já tinham, sai de todas.',
     'Com um dígito travado, toque numa casa e arraste o dedo: todas as casas por onde passar recebem o número (ou a nota). Se a primeira casa já tinha, o arrasto apaga.',
     'Ao escolher uma casa, ficam em cinza todas as casas que não podem ter o mesmo número que ela, pelas regras da partida.',
     'O dígito escolhido fica destacado no tabuleiro, nos números e nas notas. Dígitos que quebram uma regra ficam sublinhados, e o contador de erros sobe quando um número não é o da solução.',
-    'O botão de notas preenche as anotações de todas as casas vazias: só os candidatos possíveis ou de 1 a 9.',
+    'O botão de notas preenche as anotações de todas as casas vazias: só os candidatos possíveis (pelos números da grade e pelas regras extras, como a ordem do termômetro e as somas do killer) ou de 1 a 9.',
   ]);
 
   const linha = (i: number) => Math.floor(i / 9);
@@ -59,7 +63,7 @@
   /** Casas que não podem repetir o dígito de cada casa (linha, coluna, caixa e regras extras). */
   const proibidas = $derived(q ? casasProibidas(q.regras, q).map((v) => new Set(v)) : []);
   function relacionada(i: number, casa = selecionada) {
-    if (casa < 0 || i === casa) return false;
+    if (casa < 0 || i === casa || varias) return false;
     return proibidas[casa]?.has(i) ?? (linha(i) === linha(casa) || coluna(i) === coluna(casa) || caixa(i) === caixa(casa));
   }
   const editavel = $derived(!!q && !!e && selecionada >= 0 && !q.dadas[selecionada] && !s.terminou);
@@ -70,6 +74,7 @@
     const nomeDif = DIFS.find((d) => d.id === dificuldade)!.nome;
     const nome = regras.length ? regras.map((r) => NOMES_REGRAS[r].nome).join(' + ') : 'Clássico';
     selecionada = -1;
+    grupo = [];
     ativo = 0;
     travado = 0;
     void s.comecar(`${regras.length ? regras.join('+') : 'classico'}-${dificuldade}`, `${nome}, ${nomeDif}`, async () => {
@@ -113,6 +118,37 @@
     s.mudar({ ...e, notas }, guardar);
   }
 
+  /** Dígito nas várias casas escolhidas, num passo só do desfazer: se todas já têm, tira de todas. */
+  function aplicarNoGrupo(d: number, notasModo: boolean) {
+    ativo = d;
+    if (!q || !e || s.terminou) return;
+    const casas = grupo.filter((c) => !q.dadas[c] && (!notasModo || !e.grade[c]));
+    if (!casas.length) return;
+    const grade = [...e.grade], notas = [...e.notas];
+    let erros = e.erros;
+    if (notasModo) {
+      const todas = casas.every((c) => notas[c] & (1 << d));
+      for (const c of casas) notas[c] = todas ? notas[c] & ~(1 << d) : notas[c] | (1 << d);
+    } else {
+      const todas = casas.every((c) => grade[c] === d);
+      for (const c of casas) {
+        if (todas) { grade[c] = 0; continue; }
+        if (grade[c] === d) continue;
+        grade[c] = d;
+        notas[c] = 0;
+        if (q.solucao[c] !== d) erros++;
+        for (const v of proibidas[c] ?? []) notas[v] &= ~(1 << d);
+      }
+      if (erros > e.erros) vibrar(40);
+    }
+    s.mudar({ grade, notas, erros });
+    if (grade.every((v, i) => v === q.solucao[i])) void s.terminar('vitoria');
+  }
+
+  // Arrastar sem dígito travado: escolhe as casas do caminho (seleção livre).
+  let escolhendo = false;
+  let arrastou = false;
+  let inicioEscolha = -1;
   // Arrastar com um dígito travado: aplica (ou apaga, se a primeira casa já tinha) em todas as casas do caminho.
   let arrasto: { quer: boolean; feitas: Set<number>; guardou: boolean } | null = null;
   let ignorarClique = false;
@@ -130,9 +166,16 @@
     return el ? Number(el.dataset.i) : -1;
   }
   function iniciarArrasto(ev: PointerEvent) {
-    if (!travado || !e || !q || s.terminou || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+    if (!e || !q || s.terminou || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
     const i = casaNoPonto(ev.clientX, ev.clientY);
     if (i < 0) return;
+    if (!travado) {
+      escolhendo = true;
+      arrastou = false;
+      inicioEscolha = i;
+      (ev.currentTarget as HTMLElement).setPointerCapture(ev.pointerId);
+      return;
+    }
     const tem = modoNotas ? !!(e.notas[i] & (1 << travado)) : e.grade[i] === travado;
     arrasto = { quer: !tem, feitas: new Set(), guardou: false };
     ignorarClique = true;
@@ -140,17 +183,35 @@
     aplicarTravado(i);
   }
   function moverArrasto(ev: PointerEvent) {
+    if (escolhendo) {
+      const i = casaNoPonto(ev.clientX, ev.clientY);
+      if (i < 0 || (arrastou && grupo.includes(i)) || (!arrastou && i === inicioEscolha)) return;
+      // Só vira seleção múltipla quando o dedo sai da primeira casa.
+      if (!arrastou) { arrastou = true; grupo = [inicioEscolha]; }
+      grupo = [...grupo, i];
+      selecionada = i;
+      ignorarClique = true;
+      return;
+    }
     if (!arrasto) return;
     const i = casaNoPonto(ev.clientX, ev.clientY);
     if (i >= 0) aplicarTravado(i);
   }
   function fimArrasto() {
+    escolhendo = false;
     arrasto = null;
     // O clique que vem depois do toque já foi tratado pelo arrasto.
     setTimeout(() => (ignorarClique = false), 60);
   }
 
   function apagar() {
+    if (varias && q && e && !s.terminou) {
+      const casas = grupo.filter((c) => !q.dadas[c]);
+      const grade = [...e.grade], notas = [...e.notas];
+      for (const c of casas) { grade[c] = 0; notas[c] = 0; }
+      s.mudar({ ...e, grade, notas });
+      return;
+    }
     if (!editavel || !e || (!e.grade[selecionada] && !e.notas[selecionada])) return;
     const grade = [...e.grade], notas = [...e.notas];
     grade[selecionada] = 0;
@@ -167,8 +228,9 @@
   }
 
   function tocarCasa(i: number) {
-    selecionada = i;
     if (ignorarClique) { ignorarClique = false; return; }
+    selecionada = i;
+    grupo = [i];
     if (travado) {
       if (modoNotas) anotar(travado, i);
       else escrever(travado, i);
@@ -199,12 +261,14 @@
       ativo = d;
       return;
     }
-    if (modoNotas) anotar(d);
+    if (varias) aplicarNoGrupo(d, modoNotas);
+    else if (modoNotas) anotar(d);
     else escrever(d);
   }
 
   function aoTecla(ev: KeyboardEvent) {
     if (s.fase !== 'jogo') return;
+    if (/^[1-9]$/.test(ev.key) && varias) { aplicarNoGrupo(Number(ev.key), modoNotas || ev.shiftKey || ev.altKey); return; }
     if (/^[1-9]$/.test(ev.key)) { if (ev.shiftKey || ev.altKey) anotar(Number(ev.key)); else escrever(Number(ev.key)); return; }
     if (ev.key === 'Backspace' || ev.key === 'Delete' || ev.key === '0') { apagar(); return; }
     if ((ev.ctrlKey || ev.metaKey) && ev.key === 'z') { s.desfazer(); return; }
@@ -353,7 +417,7 @@
           <button
             type="button"
             class="ja-sudoku-casa"
-            data-selecionada={selecionada === i || undefined}
+            data-selecionada={selecionada === i || (varias && grupo.includes(i)) || undefined}
             data-relacionada={relacionada(i) || undefined}
             data-i={i}
             data-mesmo={(v && ativo === v) || undefined}
@@ -409,7 +473,7 @@
     <div class="ja-sudoku-controles">
       <div class="ja-sudoku-acoes">
         <button class="ja-sudoku-acao" type="button" disabled={!s.podeDesfazer || !!s.terminou} onclick={() => s.desfazer()}><Icone nome="arrow-back-up" /><span>Desfazer</span></button>
-        <button class="ja-sudoku-acao" type="button" disabled={!editavel} onclick={apagar}><Icone nome="eraser" /><span>Apagar</span></button>
+        <button class="ja-sudoku-acao" type="button" disabled={!editavel && !varias} onclick={apagar}><Icone nome="eraser" /><span>Apagar</span></button>
         <button class="ja-sudoku-acao" type="button" aria-pressed={modoNotas} disabled={!!s.terminou} onclick={() => (modoNotas = !modoNotas)}>
           <span class="ja-sudoku-acao-icone"><Icone nome="pencil" /><span class="ja-sudoku-selo">{modoNotas ? 'Lig' : 'Desl'}</span></span><span>Notas</span>
         </button>
@@ -444,7 +508,7 @@
   <p>As notas atuais das casas vazias serão trocadas. Dá para desfazer.</p>
   <div class="lista-config">
     <button class="linha-config" type="button" onclick={() => preencherNotas(true)}>
-      <span class="linha-texto"><span class="linha-titulo">Só os candidatos possíveis</span><span class="linha-descricao">Pelos números que já estão na grade</span></span>
+      <span class="linha-texto"><span class="linha-titulo">Só os candidatos possíveis</span><span class="linha-descricao">Pelos números da grade e pelas regras extras</span></span>
       <Icone nome="chevron-right" classe="linha-seta" />
     </button>
     <button class="linha-config" type="button" onclick={() => preencherNotas(false)}>

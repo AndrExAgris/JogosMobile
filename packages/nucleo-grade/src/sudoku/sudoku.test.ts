@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { conflitos, contarSolucoes, gerarSudoku, type Regra } from './index.ts';
+import { candidatos, conflitos, contarSolucoes, gerarSudoku, type Regra } from './index.ts';
 
 function valida(regras: Regra[], q: ReturnType<typeof gerarSudoku>) {
   expect(conflitos(regras, q.solucao, q).size).toBe(0);
@@ -45,5 +45,22 @@ describe('sudoku', () => {
     const h = new Array(81).fill(0);
     h[0] = 4; h[1] = 5;
     expect(conflitos(['nao-consecutivo'], h).size).toBe(2);
+  });
+  it('candidatos respeitam o termômetro, o killer e o Kropki', () => {
+    const vazia = new Array(81).fill(0);
+    const dig = (m: number) => [1, 2, 3, 4, 5, 6, 7, 8, 9].filter((d) => m & (1 << d));
+    // Termômetro de 4 casas na primeira linha: k-ésima casa entre k e 5 + k.
+    const t = candidatos(['termometro'], vazia, { termometros: [[0, 1, 2, 3]] });
+    expect(dig(t[0])).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(dig(t[3])).toEqual([4, 5, 6, 7, 8, 9]);
+    // Gaiola de 2 casas somando 3: só 1 e 2.
+    const k = candidatos(['killer'], vazia, { gaiolas: [{ casas: [0, 1], soma: 3 }] });
+    expect(dig(k[0])).toEqual([1, 2]);
+    // Bolinha preta: sem 5, 7 e 9.
+    const p = candidatos(['kropki'], vazia, { pontos: [{ a: 0, b: 1, tipo: 'preto' }] });
+    expect(dig(p[0])).toEqual([1, 2, 3, 4, 6, 8]);
+    // Com dígito colocado, o termômetro corta pelos dois lados.
+    const g = vazia.slice(); g[1] = 5;
+    expect(dig(candidatos(['termometro'], g, { termometros: [[0, 1, 2]] })[2])).toEqual([6, 7, 8, 9]);
   });
 });

@@ -569,30 +569,58 @@ export function conflitos(regras: Regra[], grade: number[], pistasOuGaiolas: Pis
   return erro;
 }
 
-/** Candidatos (bits 1..9) de cada casa vazia, só pelo que já está na grade. */
+/**
+ * Candidatos (bits 1..9) de cada casa vazia, pelo que já está na grade e pelas regras extras:
+ * cada par (termômetro, Kropki, XV) e cada gaiola do killer corta os dígitos que não têm parceiro
+ * possível, repetindo até nada mudar. Num termômetro de N casas, a k-ésima fica entre k e 9 − N + k.
+ * Não coloca dígito nem usa técnicas de Sudoku (isso é com o jogador).
+ */
 export function candidatos(regras: Regra[], grade: number[], pistasOuGaiolas: Pistas | Gaiola[] = []): number[] {
   const pistas = normalizar(pistasOuGaiolas);
   const m = modelo(regras, pistas);
-  const res = new Array<number>(81).fill(0);
-  const gaiolaDe = new Map<number, Gaiola>();
-  for (const g of m.gaiolas) for (const c of g.casas) gaiolaDe.set(c, g);
+  const mask = new Int32Array(81);
   for (let i = 0; i < 81; i++) {
-    if (grade[i]) continue;
-    let mask = m.inicial[i];
-    for (const v of m.vizinhos[i]) if (grade[v]) mask &= ~bit(grade[v]);
-    if (m.naoConsecutivo) for (const v of ortogonais(i)) if (grade[v]) mask &= ~(bit(grade[v] - 1) | bit(grade[v] + 1));
-    for (const p of m.pares) {
-      if (p.a === i && grade[p.b]) { let ok = 0; for (let d = 1; d <= 9; d++) if (compativeis(p.tipo, d, true) & bit(grade[p.b])) ok |= bit(d); mask &= ok; }
-      if (p.b === i && grade[p.a]) mask &= compativeis(p.tipo, grade[p.a], true);
-    }
-    const g = gaiolaDe.get(i);
-    if (g) {
-      let soma = 0, vazias = 0;
-      for (const c of g.casas) { if (grade[c]) { soma += grade[c]; mask &= ~bit(grade[c]); } else vazias++; }
-      for (let d = 1; d <= 9; d++) if (soma + d > g.soma || (vazias === 1 && soma + d !== g.soma)) mask &= ~bit(d);
-    }
-    res[i] = mask & TODOS;
+    if (grade[i]) { mask[i] = bit(grade[i]); continue; }
+    let k = m.inicial[i];
+    for (const v of m.vizinhos[i]) if (grade[v]) k &= ~bit(grade[v]);
+    if (m.naoConsecutivo) for (const v of ortogonais(i)) if (grade[v]) k &= ~(bit(grade[v] - 1) | bit(grade[v] + 1));
+    mask[i] = k & TODOS;
   }
+  const corta = (i: number, nova: number): boolean => {
+    if (grade[i] || nova === mask[i]) return false;
+    mask[i] = nova;
+    return true;
+  };
+  for (let volta = 0, mudou = true; mudou && volta < 50; volta++) {
+    mudou = false;
+    for (const p of m.pares) {
+      let podeA = 0, podeB = 0;
+      for (let d = 1; d <= 9; d++) {
+        if (mask[p.a] & bit(d) && compativeis(p.tipo, d, true) & mask[p.b]) podeA |= bit(d);
+        if (mask[p.b] & bit(d) && compativeis(p.tipo, d, false) & mask[p.a]) podeB |= bit(d);
+      }
+      if (corta(p.a, mask[p.a] & podeA)) mudou = true;
+      if (corta(p.b, mask[p.b] & podeB)) mudou = true;
+    }
+    for (const g of m.gaiolas) {
+      // Para cada casa e dígito: existe um jeito de completar a gaiola sem repetir, somando certo?
+      const casas = g.casas;
+      const pode = new Int32Array(casas.length);
+      const rec = (k: number, soma: number, usados: number, escolha: number[]) => {
+        if (soma > g.soma) return;
+        if (k === casas.length) {
+          if (soma === g.soma) escolha.forEach((d, j) => (pode[j] |= bit(d)));
+          return;
+        }
+        const mk = mask[casas[k]] & ~usados;
+        for (let d = 1; d <= 9; d++) if (mk & bit(d)) { escolha.push(d); rec(k + 1, soma + d, usados | bit(d), escolha); escolha.pop(); }
+      };
+      rec(0, 0, 0, []);
+      casas.forEach((c, j) => { if (corta(c, mask[c] & pode[j])) mudou = true; });
+    }
+  }
+  const res = new Array<number>(81).fill(0);
+  for (let i = 0; i < 81; i++) if (!grade[i]) res[i] = mask[i];
   return res;
 }
 

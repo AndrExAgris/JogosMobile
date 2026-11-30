@@ -235,7 +235,7 @@ body { overscroll-behavior: none; }
 .ja-sudoku-notas span[data-ativa] { color: var(--texto); font-weight: 800; background: color-mix(in oklab, var(--secundaria) 45%, transparent); border-radius: 3px; }
 /* Na casa selecionada (fundo primário), a nota destacada fica só em preto ou branco, sem misturar as cores. */
 .ja-sudoku-casa[data-selecionada] .ja-sudoku-notas span[data-ativa] { background: none; color: var(--texto); font-weight: 900; }
-.ja-sudoku[data-travado] { touch-action: none; }
+.ja-sudoku { touch-action: none; }
 .ja-sudoku-soma { position: absolute; top: 2px; left: 3px; font: 600 calc(var(--lado) / 9 * 0.2) / 1 var(--font-interface); color: var(--texto-2); z-index: 1; pointer-events: none; }
 .ja-sudoku-sobre { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .ja-sudoku-diagonal { stroke: var(--texto-2); stroke-width: 0.03; opacity: 0.5; fill: none; }
