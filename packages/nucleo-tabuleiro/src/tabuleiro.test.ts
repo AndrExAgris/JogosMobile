@@ -7,7 +7,6 @@ import { jogarXadrez, lancesXadrez, novoXadrez, type EstadoXadrez } from './xadr
 import { jogarGo, novoGo, passarGo, pontuacaoGo } from './go/index.ts';
 import { moverLudo, movimentosLudo, novoLudo, rolar } from './ludo/index.ts';
 import { lancarUr, moverUr, novoUr, casaUr } from './ur/index.ts';
-import { arbitrar, novaSinuca, passo, tacada } from './sinuca/index.ts';
 
 describe('quatro em linha', () => {
   it('quatro na vertical vence', () => {
@@ -123,19 +122,6 @@ describe('ur', () => {
     expect(e.vez).toBe(0);
     expect(casaUr(0, 4)).toEqual([2, 0]);
     expect(casaUr(1, 5)).toEqual([1, 0]);
-  });
-});
-
-describe('sinuca', () => {
-  it('a tacada espalha e as bolas param', () => {
-    let e = tacada(novaSinuca(), 0, 6);
-    const ev = { encacapadas: [] as number[], primeiroToque: null as number | null };
-    let n = 0;
-    while (passo(e.bolas, ev) && n < 5000) n++;
-    expect(n).toBeLessThan(5000);
-    expect(ev.primeiroToque).not.toBeNull();
-    e = arbitrar(e, ev);
-    expect(e.vencedor === null || e.vencedor >= 0).toBe(true);
   });
 });
 

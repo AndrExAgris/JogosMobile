@@ -3,8 +3,6 @@ import { baralho } from './baralho/index.ts';
 import { comprar, destinoAutomatico, novaPaciencia, semSaida, venceu, type EstadoPaciencia } from './paciencia/index.ts';
 import { distribuir, moverSpider, novoSpider, movel } from './spider/index.ts';
 import { maxMovel, novoFreecell } from './freecell/index.ts';
-import { comprarPiramide, livre, novaPiramide, tirar } from './piramide/index.ts';
-import { comprarPicos, cobertasPor, livrePicos, novoPicos } from './picos/index.ts';
 import { apostar, novoVinte, parar, pontos } from './vinte-e-um/index.ts';
 
 describe('baralho', () => {
@@ -46,34 +44,6 @@ describe('freecell', () => {
     const e = novoFreecell('f');
     expect(e.colunas.map((c) => c.length)).toEqual([7, 7, 7, 7, 6, 6, 6, 6]);
     expect(maxMovel(e, false)).toBe(5);
-  });
-});
-
-describe('pirâmide', () => {
-  it('só a base está livre e o estoque passa', () => {
-    const e = novaPiramide('p');
-    expect(livre(e, 27)).toBe(true);
-    expect(livre(e, 0)).toBe(false);
-    expect(comprarPiramide(e)!.descarte.length).toBe(1);
-    const rei = e.piramide.findIndex((c, i) => c?.v === 13 && livre(e, i));
-    if (rei >= 0) expect(tirar(e, rei)).not.toBeNull();
-  });
-});
-
-describe('tripeaks e golf', () => {
-  it('coberturas do TriPeaks', () => {
-    expect(cobertasPor(0)).toEqual([3, 4]);
-    expect(cobertasPor(17)).toEqual([26, 27]);
-    expect(cobertasPor(27)).toEqual([]);
-    const e = novoPicos('t', 'tripeaks');
-    expect(livrePicos(e, 18)).toBe(true);
-    expect(livrePicos(e, 0)).toBe(false);
-    expect(comprarPicos(e)!.descarte.length).toBe(2);
-  });
-  it('golf libera a última de cada coluna', () => {
-    const e = novoPicos('g', 'golf');
-    expect(livrePicos(e, 4)).toBe(true);
-    expect(livrePicos(e, 3)).toBe(false);
   });
 });
 

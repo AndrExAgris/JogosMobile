@@ -70,7 +70,6 @@ flask
 flower
 ghost
 gift
-golf
 grid-3x3
 grid-dots
 hand-finger

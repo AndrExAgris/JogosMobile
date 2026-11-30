@@ -506,14 +506,6 @@ body { overscroll-behavior: none; }
 .ja-ludo-peao[data-pode] { stroke: var(--texto); stroke-width: 0.12; }
 .ja-ludo-num { font: 700 0.42px var(--font-interface); text-anchor: middle; dominant-baseline: middle; fill: var(--peca-sobre); pointer-events: none; }
 
-/* Sinuca */
-.ja-sinuca { width: min(calc(100vw - 2 * var(--grade-margem-compacta)), 760px); height: auto; touch-action: none; }
-.ja-sinuca[data-retrato] { width: auto; height: min(68dvh, calc((100vw - 2 * var(--grade-margem-compacta)) * 1.9)); }
-.ja-sinuca-borda { fill: color-mix(in oklab, var(--bronze) 45%, #2a1608); }
-.ja-sinuca-pano { fill: color-mix(in oklab, var(--sucesso) 38%, #0b2116); }
-.ja-sinuca-cacapa { fill: var(--ja-preta); }
-.ja-sinuca-mira { stroke: var(--texto); stroke-width: 0.4; stroke-dasharray: 1.5 1.5; opacity: 0.7; }
-.ja-sinuca-taco { stroke: var(--primaria); stroke-width: 1; stroke-linecap: round; }
 /* Bolas nas cores oficiais (1 amarela, 2 azul, 3 vermelha, 4 roxa, 5 laranja, 6 verde, 7 vinho, 8 preta), em tons sóbrios. */
 .ja-bola-c0 { --peca: var(--ja-branca); }
 .ja-bola-c1 { --peca: color-mix(in oklab, var(--aviso) 82%, black); }
@@ -572,7 +564,6 @@ body { overscroll-behavior: none; }
 .ja-carta-centro { position: absolute; right: 4px; bottom: 2px; font-size: calc(var(--carta-l) * 0.5); line-height: 1; }
 .ja-contador { font: 600 13px/1 var(--font-interface); color: var(--texto-2); align-self: center; }
 .ja-na-pilha { position: absolute; left: 0; }
-.ja-piramide { position: relative; }
 .ja-descarte { display: flex; }
 .ja-descarte > .ja-carta:not(:first-child) { margin-left: calc(var(--carta-l) * -0.7); }
 .ja-vinte-mao { display: flex; flex-direction: column; gap: var(--e-2); min-height: calc(var(--carta-a) + 28px); }
@@ -878,15 +869,6 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
 .ja-nono-casa .icone { width: 60%; height: 60%; pointer-events: none; }
 
 /* Jogo da Memória */
-.ja-memoria { --lado: min(calc((100vw - 2 * var(--grade-margem-compacta)) / var(--c)), calc((100dvh - 300px) / var(--r)), 96px); display: grid; grid-template-columns: repeat(var(--c), var(--lado)); gap: 8px; perspective: 800px; }
-.ja-memoria-carta { position: relative; height: calc(var(--lado) * 1.15); padding: 0; border: 0; background: none; cursor: pointer; transform-style: preserve-3d; transition: transform 0.32s var(--curva); -webkit-tap-highlight-color: transparent; }
-.ja-memoria-carta[data-aberta] { transform: rotateY(180deg); }
-.ja-memoria-frente, .ja-memoria-verso { position: absolute; inset: 0; display: grid; place-items: center; border-radius: var(--raio-painel); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.ja-memoria-verso { background: repeating-linear-gradient(45deg, color-mix(in oklab, var(--primaria) 70%, var(--fundo)) 0 6px, color-mix(in oklab, var(--primaria) 55%, var(--fundo)) 6px 12px); box-shadow: var(--sombra-relevo), inset 0 0 0 3px color-mix(in oklab, white 20%, transparent); }
-.ja-memoria-frente { transform: rotateY(180deg); background: var(--superficie-elevada); box-shadow: var(--sombra-relevo), inset 0 0 0 2px color-mix(in oklab, var(--cor) 60%, transparent); color: var(--cor); }
-.ja-memoria-frente .icone { width: 55%; height: 55%; }
-.ja-memoria-carta[data-achada] .ja-memoria-frente { background: color-mix(in oklab, var(--cor) 16%, var(--superficie)); animation: ja-par 0.4s var(--curva); }
-@keyframes ja-par { 50% { transform: rotateY(180deg) scale(1.08); } }
 
 /* Sequência de Cores */
 .ja-sequencia { --lado: min(calc(100vw - 2 * var(--grade-margem-compacta)), 400px, calc(100dvh - 330px)); display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: var(--lado); aspect-ratio: 1; padding: 12px; border-radius: 50%; background: var(--superficie); box-shadow: inset 0 0 0 1px var(--borda); box-sizing: border-box; }
@@ -1100,7 +1082,6 @@ rect.m-cor-a, rect.m-cor-b, rect.m-cor-c, circle.m-cor-a, circle.m-cor-b, circle
 .m-lupa { fill: none; stroke: var(--texto); stroke-width: 4; } .m-cabo { stroke: var(--texto); stroke-width: 6; stroke-linecap: round; }
 .m-pernas { stroke: var(--ja-preta); stroke-width: 1.4; stroke-linecap: round; fill: none; }
 .m-celula { fill: none; stroke: var(--borda-controle); stroke-width: 1.2; stroke-dasharray: 2 2; }
-.m-montanha { stroke: var(--texto-2); stroke-width: 2; fill: none; stroke-linejoin: round; }
 .m-casa-clara { fill: color-mix(in oklab, var(--bronze) 30%, var(--ja-branca)); } .m-casa-escura { fill: color-mix(in oklab, var(--bronze) 70%, var(--ja-preta)); }
 .m-feltro { fill: color-mix(in oklab, var(--sucesso) 38%, #0b2116); } .m-grade-feltro { stroke: color-mix(in oklab, black 35%, transparent); stroke-width: 0.8; }
 .m-linha { fill: none; stroke: var(--texto-2); stroke-width: 1.6; }
@@ -1115,8 +1096,6 @@ rect.m-cor-a, rect.m-cor-b, rect.m-cor-c, circle.m-cor-a, circle.m-cor-b, circle
 .m-madeira { fill: color-mix(in oklab, var(--bronze) 55%, #2a1608); }
 .m-grade-go { stroke: color-mix(in oklab, var(--ja-preta) 70%, transparent); stroke-width: 0.8; }
 .m-casa-ur { fill: color-mix(in oklab, var(--bronze) 35%, var(--superficie-elevada)); stroke: var(--fundo); stroke-width: 0.6; }
-.m-bola-c1 { fill: color-mix(in oklab, var(--aviso) 82%, black); } .m-bola-c2 { fill: color-mix(in oklab, var(--indigo) 70%, black); } .m-bola-c3 { fill: color-mix(in oklab, var(--erro) 78%, black); }
-.m-bola-c5 { fill: color-mix(in oklab, var(--laranja) 85%, black); } .m-bola-c6 { fill: color-mix(in oklab, var(--sucesso) 55%, black); } .m-bola-c8 { fill: var(--ja-preta); }
 .m-pri-escuro { fill: color-mix(in oklab, var(--primaria) 75%, black); }
 .ja-quadro-jogo { grid-template-rows: 1fr auto auto; padding: var(--e-3) var(--e-2) var(--e-3); gap: 6px; transition: transform 0.15s var(--curva), box-shadow 0.15s var(--curva); }
 .ja-quadro-jogo:not(:disabled):active { transform: scale(0.97); }

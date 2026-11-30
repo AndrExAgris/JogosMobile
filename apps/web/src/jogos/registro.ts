@@ -43,7 +43,6 @@ export const GRUPOS: GrupoJogos[] = [
   {
     id: 'numeros', icone: 'brain', nome: 'Números e memória', jogos: [
       j('conta', 'Conta Certa', 'Chegue ao alvo com seis números', 'math-symbols', '1', () => import('./conta/Conta.svelte')),
-      j('memoria', 'Jogo da Memória', 'Ache os pares', 'cards', '1-2', () => import('./memoria/Memoria.svelte')),
       j('sequencia', 'Sequência de Cores', 'Repita a sequência que cresce', 'circles', '1', () => import('./sequencia/Sequencia.svelte')),
     ],
   },
@@ -86,9 +85,6 @@ export const GRUPOS: GrupoJogos[] = [
       j('paciencia', 'Paciência', 'A clássica, virando 1 ou 3', 'cards', '1', () => import('./cartas/Paciencia.svelte')),
       j('spider', 'Paciência Spider', 'Com 1, 2 ou 4 naipes', 'spider', '1', () => import('./cartas/Spider.svelte')),
       j('freecell', 'FreeCell', 'Todas abertas e quatro células', 'square', '1', () => import('./cartas/FreeCell.svelte')),
-      j('piramide', 'Pirâmide', 'Pares que somam 13', 'triangle', '1', () => import('./cartas/Piramide.svelte')),
-      j('tripeaks', 'TriPeaks', 'Uma acima ou uma abaixo', 'mountain', '1', () => import('./cartas/TriPeaks.svelte')),
-      j('golf', 'Golf', 'Limpe as sete colunas', 'golf', '1', () => import('./cartas/Golf.svelte')),
     ],
   },
   {
@@ -106,7 +102,6 @@ export const GRUPOS: GrupoJogos[] = [
       j('go', 'Go', '9×9, 13×13 e 19×19', 'circle-dashed', '2', () => import('./go/Go.svelte')),
       j('ludo', 'Ludo', 'De 2 a 4 jogadores', 'dice-3', '2-4', () => import('./ludo/Ludo.svelte')),
       j('ur', 'Jogo Real de Ur', 'Corrida milenar com rosetas', 'rosette', '1-2', () => import('./ur/Ur.svelte')),
-      j('sinuca', 'Sinuca', '8 bolas: lisas contra listradas', 'ball-bowling', '2', () => import('./sinuca/Sinuca.svelte')),
     ],
   },
 ];

@@ -14,10 +14,10 @@
   const g5 = [0, 1, 2, 3, 4];
   const CONHECIDOS = new Set([
     'minas', 'sudoku', 'nonograma', 'charada', 'akari', 'tendas', 'pontes', 'rainhas', 'sumplete', 'ligue', 'luzes',
-    'conta', 'memoria', 'sequencia', 'resta-um', 'separe', 'rush', 'setas', 'desembaraco', 'termo', 'roda', 'cruzadas',
+    'conta', 'sequencia', 'resta-um', 'separe', 'rush', 'setas', 'desembaraco', 'termo', 'roda', 'cruzadas',
     'perguntas', 'milhao', 'filme', 'pais-distancia', 'capital-distancia', 'pais-contorno', 'bandeira-revelada', 'descobre-bandeiras',
-    'viagem-fronteiras', 'pais-pistas', 'paciencia', 'spider', 'freecell', 'piramide', 'tripeaks', 'golf', 'quatro', 'damas',
-    'xadrez', 'reversi', 'trilha', 'naval', 'general', 'mentiroso', 'vinte-e-um', 'quem', 'go', 'ludo', 'ur', 'sinuca',
+    'viagem-fronteiras', 'pais-pistas', 'paciencia', 'spider', 'freecell', 'quatro', 'damas',
+    'xadrez', 'reversi', 'trilha', 'naval', 'general', 'mentiroso', 'vinte-e-um', 'quem', 'go', 'ludo', 'ur',
   ]);
 </script>
 
@@ -89,11 +89,6 @@
   {:else if id === 'conta'}
     <rect x="16" y="4" width="32" height="16" rx="4" class="m-sec" /><text x="32" y="12.5" class="m-num m-sobre-t">437</text>
     {#each [[4, 28, '25'], [24, 28, '50'], [44, 28, '7'], [4, 46, '3'], [24, 46, '10'], [44, 46, '1']] as [x, y, t], k (k)}<rect x={Number(x)} y={Number(y)} width="16" height="14" rx="3" class="m-ficha" /><text x={Number(x) + 8} y={Number(y) + 7.5} class="m-num-p">{t}</text>{/each}
-  {:else if id === 'memoria'}
-    {#each [[6, 6, 'v'], [34, 6, 'a'], [6, 34, 'a'], [34, 34, 'v']] as [x, y, t], k (k)}
-      <rect x={Number(x)} y={Number(y)} width="24" height="24" rx="4" class={t === 'v' ? 'm-verso' : 'm-carta'} />
-      {#if t === 'a'}<path d="M{Number(x) + 12} {Number(y) + 5}l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z" class="m-aviso" />{/if}
-    {/each}
   {:else if id === 'sequencia'}
     <path d="M30 30V6A24 24 0 0 0 6 30Z" class="m-suc" /><path d="M34 30V6A24 24 0 0 1 58 30Z" class="m-erro-c" />
     <path d="M30 34V58A24 24 0 0 1 6 34Z" class="m-info" /><path d="M34 34V58A24 24 0 0 0 58 34Z" class="m-aviso m-apagada" />
@@ -175,15 +170,6 @@
   {:else if id === 'freecell'}
     {#each g4 as k (k)}<rect x={4 + k * 14.5} y="5" width="12" height="16" rx="2" class="m-celula" />{/each}
     {@render carta(14, 38, 0, '7', true)}{@render carta(32, 42, 0, '5', false)}{@render carta(50, 38, 0, 'A', true)}
-  {:else if id === 'piramide'}
-    {@render carta(32, 16, 0, '6', true)}{@render carta(23, 30, 0, '', false, true)}{@render carta(41, 30, 0, '7', false)}
-    {@render carta(14, 46, 0, 'K', false)}{@render carta(32, 46, 0, '4', true)}{@render carta(50, 46, 0, '9', false)}
-  {:else if id === 'tripeaks'}
-    <path d="M4 52L16 20L28 52M22 52L32 28L42 52M36 52L48 20L60 52" class="m-montanha" />
-    {@render carta(16, 22, 0, '8', true)}{@render carta(48, 22, 0, '9', false)}
-  {:else if id === 'golf'}
-    <rect x="4" y="44" width="56" height="16" rx="4" class="m-grama" />
-    {@render carta(16, 26, -6, '3', true)}{@render carta(32, 24, 0, '4', false)}{@render carta(48, 26, 6, '5', true)}
   {:else if id === 'quatro'}
     <rect x="4" y="8" width="56" height="48" rx="5" class="m-info" />
     {#each g4 as y (y)}{#each g5 as x (x)}
@@ -238,10 +224,6 @@
     {#each [0, 1, 2] as y (y)}{#each [0, 1, 2, 3, 4, 5, 6, 7] as x (x)}{#if y === 1 || (x !== 4 && x !== 5)}<rect x={2 + x * 7.6} y={21 + y * 7.6} width="7" height="7" rx="1" class="m-casa-ur" />{/if}{/each}{/each}
     {#each [[0, 0], [0, 2], [3, 1], [6, 0], [6, 2]] as [x, y], k (k)}<path d="M{5.5 + x * 7.6} {21.5 + y * 7.6}l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z" class="m-pri" />{/each}
     <circle cx="16.3" cy="28.6" r="2.4" class="m-branca-fixa" /><circle cx="47" cy="28.6" r="2.4" class="m-preta-fixa" />
-  {:else if id === 'sinuca'}
-    <rect x="2" y="8" width="60" height="48" rx="6" class="m-madeira" /><rect x="7" y="13" width="50" height="38" rx="2" class="m-feltro" />
-    {#each [[40, 32, 'c1'], [45, 29, 'c3'], [45, 35, 'c2'], [50, 26, 'c5'], [50, 32, 'c8'], [50, 38, 'c6']] as [x, y, c], k (k)}<circle cx={x} cy={y} r="2.8" class="m-bola-{c}" />{/each}
-    <circle cx="18" cy="32" r="2.8" class="m-branca-fixa" />
   {/if}
 </svg>
 {/if}
