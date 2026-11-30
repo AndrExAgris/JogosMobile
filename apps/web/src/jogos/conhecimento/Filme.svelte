@@ -54,7 +54,7 @@
       {/each}
     </div>
     {#if !s.terminou}
-      <CampoTeclado bind:texto rotulo="Título do filme" dica="Digite parte do título" {sugestoes} aoEscolher={(id) => tentar(Number(id))}>
+      <CampoTeclado bind:texto rotulo="Título do filme" dica="Título do filme" {sugestoes} aoEscolher={(id) => tentar(Number(id))}>
         {#snippet extra()}<button class="botao" type="button" onclick={pular}><Icone nome="eye" /><span>Pista</span></button>{/snippet}
       </CampoTeclado>
     {/if}

@@ -10,18 +10,18 @@ Código aberto sob a licença [GPL-3.0](LICENSE). Créditos de terceiros em [CRE
 
 ## Jogos
 
-52 jogos, em teste e ajuste:
+49 jogos, em teste e ajuste, em 8 categorias:
 
-| Grupo | Jogos |
+| Categoria | Jogos |
 | --- | --- |
-| Quebra-cabeças | Campo Minado, Sudoku (clássico ou com regras combinadas: diagonais, anti-rei, anti-cavalo, não consecutivo, killer, Kropki, XV, par e ímpar, termômetro), Nonograma, Charada de Einstein, Akari, Tendas, Pontes, Rainhas, Sumplete, Ligue os Números, Apague as Luzes |
-| Números e memória | Conta Certa, Jogo da Memória, Sequência de Cores |
-| Mover e encaixar | Resta Um, Separe as Cores, Desbloqueio, Setas, Desembaraço |
+| Lógica | Campo Minado, Nonograma, Charada de Einstein, Akari, Tendas, Pontes, Rainhas, Ligue os Números, Apague as Luzes |
+| Números | Sudoku (clássico ou com regras combinadas: diagonais, anti-rei, anti-cavalo, não consecutivo, killer, Kropki, XV, par e ímpar, termômetro), Sumplete, 2048, Conta Certa |
+| Mover e encaixar | Blocos, Resta Um, Separe as Cores, Desbloqueio, Setas, Desembaraço |
 | Palavras | Termo (com Dueto e Quarteto), Roda de Letras, Palavras Cruzadas (layout livre e grade densa) |
-| Conhecimento | Perguntas por Categoria, Rumo ao Milhão, Adivinhe o Filme |
+| Conhecimento e memória | Perguntas por Categoria, Rumo ao Milhão, Adivinhe o Filme, Quem Sou Eu, Sequência de Cores |
 | Geografia | País pela Distância, Capital pela Distância, País pelo Contorno, Bandeira Revelada, Descobre Bandeiras, Viagem pelas Fronteiras, País pelas Pistas |
-| Paciências | Paciência, Paciência Spider, FreeCell, Pirâmide, TriPeaks, Golf |
-| Jogos 2+ | Quatro em Linha, Damas, Xadrez, Reversi, Trilha, Batalha Naval, General, Dado Mentiroso, Vinte e Um, Quem Sou Eu, Go, Ludo, Jogo Real de Ur, Sinuca |
+| Cartas | Paciência, Paciência Spider, FreeCell, Vinte e Um |
+| Tabuleiro e dados | Quatro em Linha, Damas, Xadrez, Reversi, Trilha, Go, Ludo, Jogo Real de Ur, Batalha Naval, General, Dado Mentiroso |
 
 Contra o computador (fácil, médio e difícil): Quatro em Linha, Damas, Xadrez, Reversi, Trilha, Batalha Naval, General, Dado Mentiroso e Jogo Real de Ur. O computador é próprio do projeto (busca minimax com poda alfa-beta, rodando num Web Worker), sem motor externo.
 
@@ -32,7 +32,8 @@ Montados por scripts em `tools/dados/` a partir de fontes abertas; o resultado f
 ```sh
 node tools/dados/paises.mjs     # data/paises: mledoze/countries (ODbL), Wikidata, Natural Earth
 node tools/dados/palavras.mjs   # data/palavras: pythonprobr/palavras, AOSP LatinIME, Wikcionário
-node tools/dados/wikidata.mjs   # data/conhecimento: filmes e perguntas do Wikidata
+node tools/dados/wikidata.mjs   # data/conhecimento/filmes.json e tools/dados/gerado/wikidata.json (perguntas de modelo)
+node tools/dados/montar.mjs     # data/conhecimento/banco.sqlite (o pnpm install já roda)
 node tools/dados/dificuldade.mjs  # nota de dificuldade (1 a 5) das perguntas, usada no Rumo ao Milhão
 ```
 
