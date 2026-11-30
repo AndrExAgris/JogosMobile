@@ -47,6 +47,7 @@ circles
 clock
 clock-hour-4
 cloud
+coins
 color-swatch
 contrast
 corner-down-left
@@ -58,6 +59,7 @@ dice
 dice-3
 dice-5
 dog
+door-exit
 dots
 download
 eraser
@@ -112,6 +114,7 @@ plus
 point
 puzzle
 refresh
+repeat
 robot
 rocket
 rosette
