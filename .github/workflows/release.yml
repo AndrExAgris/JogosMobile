@@ -48,8 +48,8 @@ jobs:
             echo "::error::Falta o secret ANDROID_KEYSTORE_BASE64. Veja o README."
             exit 1
           fi
-          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/jogos-abertos.jks"
-          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/jogos-abertos.jks" >> "$GITHUB_ENV"
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/minijogos.jks"
+          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/minijogos.jks" >> "$GITHUB_ENV"
 
       - name: APK de release assinado
         working-directory: apps/web/android
@@ -62,11 +62,11 @@ jobs:
           ./gradlew assembleRelease \
             -PversionCode=${{ steps.versao.outputs.codigo }} \
             -PversionName=${{ steps.versao.outputs.nome }}
-          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/jogos-abertos-${GITHUB_REF_NAME}.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/minijogos-${GITHUB_REF_NAME}.apk"
 
       - name: Publicar no release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP/jogos-abertos-${GITHUB_REF_NAME}.apk" \
-            --title "Jogos Abertos $GITHUB_REF_NAME" --generate-notes
+          gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP/minijogos-${GITHUB_REF_NAME}.apk" \
+            --title "Minijogos $GITHUB_REF_NAME" --generate-notes

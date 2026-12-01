@@ -17,9 +17,9 @@
   <div class="lista-config">
     <div class="linha-config"><span class="linha-texto"><span class="linha-titulo">Versão</span></span><span class="linha-valor">{__VERSAO__}</span></div>
     <div class="linha-config"><span class="linha-texto"><span class="linha-titulo">Licença</span><span class="linha-descricao">Código aberto: você pode usar, estudar, mudar e redistribuir</span></span><span class="linha-valor">GPL-3.0</span></div>
-    <a class="linha-config" href="https://github.com/AndrExAgris/jogos-abertos" target="_blank" rel="noopener">
+    <a class="linha-config" href="https://github.com/AndrExAgris/JogosMobile" target="_blank" rel="noopener">
       <Icone nome="brand-github" />
-      <span class="linha-texto"><span class="linha-titulo">Código-fonte</span><span class="linha-descricao">github.com/AndrExAgris/jogos-abertos</span></span>
+      <span class="linha-texto"><span class="linha-titulo">Código-fonte</span><span class="linha-descricao">github.com/AndrExAgris/JogosMobile</span></span>
       <Icone nome="chevron-right" classe="linha-seta" />
     </a>
   </div>

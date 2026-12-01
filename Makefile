@@ -1,4 +1,4 @@
-# Jogos Abertos: atalhos do projeto.
+# Minijogos: atalhos do projeto.
 # A porta do site vem de PORTA (padrão 8080): make up PORTA=9000
 
 COMPOSE := docker compose

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 142" preserveAspectRatio="none">
-  <!-- Verso de carta no estilo clássico de baralho. Desenho próprio do Jogos Abertos (GPL-3.0). -->
+  <!-- Verso de carta no estilo clássico de baralho. Desenho próprio do Minijogos (GPL-3.0). -->
   <defs>
     <pattern id="t" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
       <rect width="8" height="8" fill="#a8232a"/>

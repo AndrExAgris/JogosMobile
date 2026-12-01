@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const saida = join(raiz, 'data', 'conhecimento');
-const AGENTE = { 'User-Agent': 'jogos-abertos-dados/0.1 (projeto de codigo aberto)', Accept: 'application/sparql-results+json' };
+const AGENTE = { 'User-Agent': 'minijogos-dados/0.1 (projeto de codigo aberto)', Accept: 'application/sparql-results+json' };
 
 async function sparql(consulta, tentativas = 3) {
   for (let t = 1; ; t++) {

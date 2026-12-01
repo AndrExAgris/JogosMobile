@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Ícone do Jogos Abertos: cubo mágico em vista de cima, com a camada de cima girando. Desenho próprio (GPL-3.0). -->
+  <!-- Ícone do Minijogos: cubo mágico em vista de cima, com a camada de cima girando. Desenho próprio (GPL-3.0). -->
   <rect width="512" height="512" fill="#181a1d"/>
   <ellipse cx="256" cy="440" rx="150" ry="22" fill="#000" opacity="0.35"/>
   <path d="M406.7 349.0 L356.5 378.0 L356.5 320.0 L406.7 291.0Z" fill="#111214" stroke="#111214" stroke-width="3" stroke-linejoin="round"/>

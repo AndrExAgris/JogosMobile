@@ -14,7 +14,7 @@ import { Readable } from 'node:stream';
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const cache = process.argv[2] ?? join(raiz, 'tools', 'dados', '.cache');
 const saida = join(raiz, 'data', 'palavras');
-const AGENTE = { 'User-Agent': 'jogos-abertos-dados/0.1 (projeto de codigo aberto)' };
+const AGENTE = { 'User-Agent': 'minijogos-dados/0.1 (projeto de codigo aberto)' };
 
 async function baixar(url, arquivo) {
   const destino = join(cache, arquivo);

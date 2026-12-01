@@ -1,10 +1,10 @@
-# Jogos Abertos
+# Minijogos
 
 Coleção de minijogos simples e conhecidos (Minas, Sudoku, paciência, xadrez...), em português do Brasil, com um visual único, para jogar sozinho ou a dois no mesmo aparelho. Funciona sem internet.
 
 O mesmo código vira um site (PWA, que pode ser instalado pelo navegador) e um app Android.
 
-**Jogar no navegador:** https://andrexagris.github.io/jogos-abertos/
+**Jogar no navegador:** https://andrexagris.github.io/JogosMobile/
 
 Código aberto sob a licença [GPL-3.0](LICENSE). Créditos de terceiros em [CREDITS.md](CREDITS.md).
 
@@ -43,8 +43,8 @@ As cartas do Quem Sou Eu (`data/quem-sou-eu/`) foram escritas para o projeto.
 ## Instalar no Android pelo Obtainium
 
 1. Instale o [Obtainium](https://github.com/ImranR98/Obtainium) no celular.
-2. Toque em **Adicionar app** e cole `https://github.com/AndrExAgris/jogos-abertos`.
-3. Confirme. O Obtainium baixa o `.apk` do último release (`jogos-abertos-vX.Y.Z.apk`) e avisa quando sair versão nova.
+2. Toque em **Adicionar app** e cole `https://github.com/AndrExAgris/JogosMobile`.
+3. Confirme. O Obtainium baixa o `.apk` do último release (`minijogos-vX.Y.Z.apk`) e avisa quando sair versão nova.
 
 Requer Android 7.0 ou mais novo.
 
@@ -95,7 +95,7 @@ Cada jogo tem um núcleo de lógica pura (regras, gerador, solucionador e testes
 ## Publicação
 
 - **Site:** cada push na `main` publica o app no GitHub Pages (`.github/workflows/pages.yml`).
-- **APK:** uma tag `vX.Y.Z` gera o APK assinado e anexa ao release como `jogos-abertos-vX.Y.Z.apk` (`.github/workflows/release.yml`). A chave de assinatura fica nos secrets do repositório e num backup fora dele; sem a mesma chave, o Android não aceita a atualização.
+- **APK:** uma tag `vX.Y.Z` gera o APK assinado e anexa ao release como `minijogos-vX.Y.Z.apk` (`.github/workflows/release.yml`). A chave de assinatura fica nos secrets do repositório e num backup fora dele; sem a mesma chave, o Android não aceita a atualização.
 
 ## Progresso
 

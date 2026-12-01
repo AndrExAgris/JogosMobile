@@ -64,8 +64,8 @@ export default defineConfig({
       includeAssets: ['favicon.svg', 'icones/*.png'],
       manifest: {
         id: './',
-        name: 'Jogos Abertos',
-        short_name: 'Jogos Abertos',
+        name: 'Minijogos',
+        short_name: 'Minijogos',
         description: 'Minijogos clássicos em português, para jogar sozinho ou a dois, sem internet.',
         lang: 'pt-BR',
         start_url: './',

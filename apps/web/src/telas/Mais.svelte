@@ -21,7 +21,7 @@
     try {
       const copia = await exportar();
       const data = copia.exportadoEm.slice(0, 10);
-      await salvarArquivo(`jogos-abertos-${data}.json`, JSON.stringify(copia, null, 2));
+      await salvarArquivo(`minijogos-${data}.json`, JSON.stringify(copia, null, 2));
       window.OpenDesign.toast({ tipo: 'sucesso', texto: 'Cópia do progresso exportada.' });
     } catch (e) {
       if ((e as Error)?.message?.includes('cancel')) return;

@@ -25,8 +25,8 @@ const saida = join(raiz, 'data', 'conhecimento', 'banco.sqlite');
 
 export const FONTES = [
   { id: 'wikidata', nome: 'Wikidata', licenca: 'CC0 1.0', url: 'https://www.wikidata.org' },
-  { id: 'curadas', nome: 'Jogos Abertos (escritas à mão)', licenca: 'GPL-3.0-or-later', url: 'https://github.com/AndrExAgris/jogos-abertos' },
-  { id: 'imagens', nome: 'Jogos Abertos (bandeiras e contornos)', licenca: 'GPL-3.0-or-later', url: 'https://github.com/AndrExAgris/jogos-abertos' },
+  { id: 'curadas', nome: 'Minijogos (escritas à mão)', licenca: 'GPL-3.0-or-later', url: 'https://github.com/AndrExAgris/JogosMobile' },
+  { id: 'imagens', nome: 'Minijogos (bandeiras e contornos)', licenca: 'GPL-3.0-or-later', url: 'https://github.com/AndrExAgris/JogosMobile' },
   { id: 'otqa', nome: 'OpenTriviaQA (tradução)', licenca: 'CC BY-SA 4.0', url: 'https://github.com/uberspot/OpenTriviaQA' },
   { id: 'otdb', nome: 'Open Trivia Database (tradução)', licenca: 'CC BY-SA 4.0', url: 'https://opentdb.com' },
 ];

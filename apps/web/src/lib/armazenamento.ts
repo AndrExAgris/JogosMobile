@@ -77,9 +77,9 @@ export async function exportar(): Promise<Copia> {
 
 /** Confere o arquivo antes de importar. Devolve a mensagem de erro, ou null. */
 export function validarCopia(c: unknown): string | null {
-  if (!c || typeof c !== 'object') return 'O arquivo não é uma cópia do Jogos Abertos.';
+  if (!c || typeof c !== 'object') return 'O arquivo não é uma cópia do Minijogos.';
   const x = c as Partial<Copia>;
-  if (x.app !== 'jogos-abertos') return 'O arquivo não é uma cópia do Jogos Abertos.';
+  if (x.app !== 'jogos-abertos') return 'O arquivo não é uma cópia do Minijogos.';
   if (x.formato !== 1) return 'A cópia é de uma versão mais nova do app. Atualize o app e tente de novo.';
   if (!x.dados || typeof x.dados !== 'object') return 'A cópia está incompleta.';
   return null;

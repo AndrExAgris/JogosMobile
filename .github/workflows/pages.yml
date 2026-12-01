@@ -1,6 +1,6 @@
 name: Site (GitHub Pages)
 
-# A cada push na main, publica o app web em https://andrexagris.github.io/jogos-abertos/
+# A cada push na main, publica o app web em https://andrexagris.github.io/JogosMobile/
 on:
   push:
     branches: [main]

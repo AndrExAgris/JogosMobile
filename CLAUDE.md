@@ -1,10 +1,10 @@
-# Jogos Abertos
+# Minijogos
 
 Este arquivo é a referência do projeto para o Claude Code. Leia inteiro antes de qualquer tarefa. O planejamento já foi feito: as decisões abaixo são fixas, salvo quando o André pedir outra coisa.
 
 ## O que é
 
-**Jogos Abertos** (nome temporário) é uma coleção de minijogos simples e conhecidos, em português do Brasil, com regras que todo mundo já sabe (Sudoku, Minas, paciência, xadrez...) e dificuldades interessantes. Um visual único para todos, jogável sozinho ou a dois no mesmo aparelho.
+**Minijogos** é uma coleção de minijogos simples e conhecidos, em português do Brasil, com regras que todo mundo já sabe (Sudoku, Minas, paciência, xadrez...) e dificuldades interessantes. Um visual único para todos, jogável sozinho ou a dois no mesmo aparelho.
 
 O mesmo código vira duas entregas:
 
@@ -17,8 +17,9 @@ Uso pessoal, código aberto sob GPL-3.0.
 
 | Tema | Decisão |
 | --- | --- |
-| Nome | Jogos Abertos (temporário). Repositório no GitHub: `AndrExAgris/jogos-abertos` |
-| Pasta local | `Projeto Jogo` (esta pasta é a raiz do repositório) |
+| Nome | Minijogos (antes "Jogos Abertos"). Repositório no GitHub: `AndrExAgris/JogosMobile` (antes `jogos-abertos`) |
+| IDs técnicos mantidos | `io.github.andrexagris.jogosabertos` (applicationId/appId: trocar quebraria a atualização pelo Obtainium), as chaves `jogos-abertos` do IndexedDB, da aparência (`data-od-chave`) e do arquivo de backup (trocar perderia o progresso salvo e os backups antigos), e a imagem/container Docker `jogos-abertos`. Não renomear |
+| Pasta local | `~/code/JogosMobile` (esta pasta é a raiz do repositório) |
 | Licença | GPL-3.0. Código de terceiros só se for MIT, BSD, ISC, Apache 2.0, LGPL ou GPL |
 | Idioma | Só português do Brasil (interface, textos, README, mensagens de commit podem ser em português) |
 | Stack | TypeScript + Vite + Svelte; PWA; monorepo com pnpm workspaces |
@@ -38,7 +39,7 @@ Nunca usar: cruzadas de jornal ou revista, quadros de filmes, imagens ou dados s
 Cada jogo tem um núcleo de lógica pura (regras, gerador, solucionador, testes), sem interface, separado da camada visual.
 
 ```text
-Projeto Jogo/                (raiz do repositório jogos-abertos)
+JogosMobile/                 (raiz do repositório)
   apps/
     web/                     Svelte + Vite (PWA) e projeto Capacitor (android/)
   packages/
@@ -282,7 +283,7 @@ A cada marco: testes dos núcleos passando, APK gerado no CI e um release para o
 - Catálogo inteiro implementado (53 jogos) e três rodadas de correções pedidas pelo André (releases v0.3.0 a v0.6.0, todas em 22/11/2026).
 - Infra comum em `apps/web/src/lib/jogo/`: Sessao, Casca (faixa, fim de jogo preso ao pé da tela, rodapé), Escolha, Jogadores (com "pensando"), Status (linha de aviso com altura reservada), TecladoLetras e CampoTeclado (teclado do app, colado no fundo), computador (`computador.svelte.ts`, worker `ia`), avisos curtos.
 - Regras de layout pedidas pelo André: nada interativo atrás da barra do sistema (`--ja-seguro-baixo`); teclado sempre colado no fundo; mensagens não empurram o tabuleiro (linha reservada ou cartão preso ao pé da tela).
-- Site público: https://andrexagris.github.io/jogos-abertos/ (GitHub Pages).
+- Site público: https://andrexagris.github.io/JogosMobile/ (GitHub Pages).
 - Quarta rodada de correções (28/11/2026): Mosaico removido (52 jogos); toque longo leva direto ao estado de descarte (Akari, Tendas, Rainhas, Sumplete, Nonograma; ação `use:segurar` em `lib/jogo/segurar.ts`); Sudoku com layout novo inspirado no LogicWiz; Charada com reserva de 5 jogos prontos (Difícil e Desafio, worker próprio), "jogo anterior" (`guardarUltimo` na Sessao), opções com emoji/cor na casa, dicas usadas no fim e destaque das dicas de uma linha ou casa; Tendas acusam tenda sem árvore (a verificação já era pelas regras; gerador conferido com solução única); Nonograma valida pelas pistas e fica centralizado; Pontes com folga de toque; Trilha com arraste; Cruzadas com dica, setas e Verificar presos ao teclado.
 - Quinta rodada (28/11/2026): Sudoku com o dígito escolhido valendo nos dois modos (número e notas) e destacando números e notas; Charada com tabuleiro preso no topo, ícones no lugar dos nomes das categorias, iniciais nas células, uma dica por vez com célula ampliada embaixo e botão para a lista de todas as dicas.
 - Banco de conhecimento em SQLite (decidido com o André em 28/11/2026, licença CC BY-SA 4.0 para o arquivo todo; 6 categorias mantidas): `tools/dados/montar.mjs` gera `data/conhecimento/banco.sqlite` (não vai para o git; o `pnpm install` gera, inclusive no CI e no Docker) com as tabelas `perguntas` (todas, com a fonte), `quiz`, `milhao`, `cruzadas` e `fontes`. O app lê com o sql.js (`apps/web/src/lib/banco.ts`); os núcleos recebem a lista pronta. Fontes: modelos do Wikidata (`tools/dados/gerado/wikidata.json`, refeito por `node tools/dados/wikidata.mjs`, que usa o cache em `tools/dados/.cache`), escritas à mão (`tools/dados/curadas/*.txt`, formato `nota|pergunta|certa|errada|errada|errada|dica de cruzada`, `@tema` por bloco), perguntas com imagem (`banco.mjs`) e traduções (`tools/dados/traducoes/*.txt`, formato `id|nota|pergunta|certa|errada|errada|errada|dica`, com `@categoria` e `@tema`; recusadas em `recusadas.txt`).

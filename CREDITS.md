@@ -1,6 +1,6 @@
 # Créditos
 
-Código, dados e recursos de terceiros usados no Jogos Abertos. Cada item vem com a licença original, guardada no repositório junto do arquivo.
+Código, dados e recursos de terceiros usados no Minijogos. Cada item vem com a licença original, guardada no repositório junto do arquivo.
 
 | Item | Autor | Licença | Link |
 | --- | --- | --- | --- |

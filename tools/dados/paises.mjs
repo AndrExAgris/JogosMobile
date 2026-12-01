@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const saida = join(raiz, 'data', 'paises');
-const AGENTE = { 'User-Agent': 'jogos-abertos-dados/0.1 (projeto de codigo aberto)' };
+const AGENTE = { 'User-Agent': 'minijogos-dados/0.1 (projeto de codigo aberto)' };
 
 async function json(url, opcoes = {}) {
   const r = await fetch(url, { headers: AGENTE, ...opcoes });

@@ -10,7 +10,7 @@ mkdirSync(pasta, { recursive: true });
 const saida = join(pasta, 'opentdb.json');
 const todas = existsSync(saida) ? JSON.parse(readFileSync(saida, 'utf8')) : [];
 const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
-const pedir = async (url) => (await fetch(url, { headers: { 'User-Agent': 'jogos-abertos (script de dados)' } })).json();
+const pedir = async (url) => (await fetch(url, { headers: { 'User-Agent': 'minijogos (script de dados)' } })).json();
 
 const { token } = await pedir('https://opentdb.com/api_token.php?command=request');
 const vistas = new Set(todas.map((q) => q.question));
