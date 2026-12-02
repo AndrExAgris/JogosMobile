@@ -120,6 +120,8 @@ export type MsgHost =
       acao: unknown;
       estado: unknown;
       restanteMs: number | null;
+      /** Mudou quem está em cada assento (alguém saiu no meio: membro -1). */
+      assentos?: number[];
     }
   | { t: 'pausa'; pausada: boolean; restanteMs: number | null }
   | { t: 'recusada'; acaoId: string; motivo: string }

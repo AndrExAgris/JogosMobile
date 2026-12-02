@@ -56,6 +56,12 @@ export interface JogoMulti<E = unknown, A = unknown, O extends Record<string, st
   fim(estado: E): FimPartida | null;
   /** Ações válidas desse jogador agora; usado pelos bots dos testes e, no futuro, pela IA. */
   jogadasValidas?(estado: E, jogador: number): A[];
+  /**
+   * Com 3 ou mais na partida, o assento saiu (removido ou "Sair da sala"): devolve o estado
+   * sem ele, e a partida segue (decidido com o André em 02/12/2026). Sem isso, a partida
+   * acaba sem placar.
+   */
+  retirar?(estado: E, assento: number): E;
   /** Fase com tempo: o host é o relógio e, vencido o prazo, aplica `acao` como jogador -1. */
   prazo?(estado: E): { ms: number; acao: A } | null;
 }

@@ -352,7 +352,7 @@ export class Host {
     this.cancelarPrazo();
     if (fim) {
       const tabela = (this.placar[p.jogo] ??= {});
-      for (const a of fim.vencedores) tabela[p.assentos[a]] = (tabela[p.assentos[a]] ?? 0) + 1;
+      for (const a of fim.vencedores) if (p.assentos[a] >= 0) tabela[p.assentos[a]] = (tabela[p.assentos[a]] ?? 0) + 1;
     }
     this.partida = null;
     this.transmitir({ t: 'fim-partida', fim, placar: this.placar });
@@ -361,16 +361,31 @@ export class Host {
 
   /**
    * Alguém deixou a partida (removido pelo host ou saiu). Numa partida de 2, quem fica
-   * ganha por abandono (decidido com o André em 02/12/2026); com mais gente, por
-   * enquanto, a partida acaba sem placar.
+   * ganha por abandono; com mais gente, a partida segue sem ele, se o jogo sabe tirar um
+   * assento (`retirar`), e acaba sem placar se não sabe (decidido com o André em 02/12/2026).
    */
   private abandono(x: Membro) {
     const p = this.partida;
     if (!p) return;
     const assento = p.assentos.indexOf(x.membro);
     if (assento < 0) return;
-    if (p.assentos.length === 2) this.encerrarPartida({ vencedores: [1 - assento], motivo: `${x.perfil.apelido} saiu da partida` });
-    else this.encerrarPartida(null);
+    const jogo = this.jogos[p.jogo];
+    const ficam = p.assentos.filter((a, i) => a >= 0 && i !== assento).length;
+    if (ficam === 1) {
+      this.encerrarPartida({ vencedores: [p.assentos.findIndex((a, i) => a >= 0 && i !== assento)], motivo: `${x.perfil.apelido} saiu da partida` });
+      return;
+    }
+    if (!jogo.retirar) { this.encerrarPartida(null); return; }
+    let estado;
+    try { estado = jogo.retirar(p.estado, assento); } catch { this.encerrarPartida(null); return; }
+    p.assentos = p.assentos.map((a, i) => (i === assento ? -1 : a));
+    p.estado = estado;
+    p.versao++;
+    this.prazoRestante = null;
+    this.transmitir({ t: 'atualizacao', versao: p.versao, acaoId: null, assento, acao: null, estado, restanteMs: p.restanteMs, assentos: p.assentos });
+    const fim = jogo.fim(estado);
+    if (fim) this.encerrarPartida(fim);
+    else this.armarPrazo();
   }
 
   private remover(_m: Membro, alvo: number) {
@@ -414,7 +429,7 @@ export class Host {
   private atualizarPausa() {
     const p = this.partida;
     if (!p) return;
-    const pausada = p.assentos.some((a) => !this.membros.find((x) => x.membro === a)?.conectado);
+    const pausada = p.assentos.some((a) => a >= 0 && !this.membros.find((x) => x.membro === a)?.conectado);
     if (pausada === p.pausada) return;
     p.pausada = pausada;
     if (pausada) this.cancelarPrazo(); else this.armarPrazo();

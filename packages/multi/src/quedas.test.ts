@@ -4,6 +4,8 @@ import type { Cliente } from './cliente.ts';
 import { recusar, type JogoMulti } from './contrato.ts';
 import { Host } from './host.ts';
 import { quatroMulti } from './jogos/quatro.ts';
+import { generalMulti } from './jogos/general.ts';
+import { mentirosoMulti } from './jogos/mentiroso.ts';
 import type { Canal } from './transporte.ts';
 import { TEMPOS } from './tempos.ts';
 
@@ -63,6 +65,47 @@ describe('quedas e troca de host', () => {
     rede.esvaziar();
     expect(clientes[0].ultimaPartida!.fim!.motivo).toMatch(/saiu da partida/);
     expect(clientes[0].placar.quatro[clientes[0].membro!]).toBe(1);
+  });
+
+  it('com 3 ou mais, quem sai deixa a partida seguir sem ele (Mentiroso: perde os dados)', () => {
+    const { rede, host, clientes, rnd } = comecar({ mentiroso: mentirosoMulti }, 4, 'mentiroso-sai', 'mentiroso');
+    for (let i = 0; i < 5; i++) { passoBot(mentirosoMulti, clientes, rnd); rede.esvaziar(); }
+    const saiu = clientes[2];
+    const assento = host.partidaAtual!.assentos.indexOf(saiu.membro!);
+    saiu.sair();
+    rede.esvaziar();
+    const p = host.partidaAtual!;
+    expect(p).not.toBeNull();
+    expect(p.assentos[assento]).toBe(-1);
+    expect((p.estado as { dados: number[][] }).dados[assento]).toEqual([]);
+    expect(clientes[0].partida!.assentos[assento]).toBe(-1);
+    // Segue até o fim com os três que ficaram.
+    const ficam = clientes.filter((c) => c !== saiu);
+    for (let i = 0; i < 2000 && host.partidaAtual; i++) { passoBot(mentirosoMulti, ficam, rnd); rede.esvaziar(); }
+    expect(host.partidaAtual).toBeNull();
+    expect(clientes[0].ultimaPartida!.fim!.vencedores).not.toContain(assento);
+  });
+
+  it('com 3 ou mais, quem sai no General fica com os pontos e para de jogar', () => {
+    const { rede, host, clientes, rnd } = comecar({ general: generalMulti }, 3, 'general-sai', 'general');
+    for (let i = 0; i < 12; i++) { passoBot(generalMulti, clientes, rnd); rede.esvaziar(); }
+    const saiu = clientes[1];
+    const assento = host.partidaAtual!.assentos.indexOf(saiu.membro!);
+    saiu.sair();
+    rede.esvaziar();
+    expect(host.partidaAtual!.assentos[assento]).toBe(-1);
+    const ficam = clientes.filter((c) => c !== saiu);
+    for (let i = 0; i < 3000 && host.partidaAtual; i++) { passoBot(generalMulti, ficam, rnd); rede.esvaziar(); }
+    expect(host.partidaAtual).toBeNull();
+    expect(clientes[0].ultimaPartida!.fim!.vencedores).not.toContain(assento);
+  });
+
+  it('com 3, se saem dois, o último que ficou ganha', () => {
+    const { rede, clientes } = comecar({ mentiroso: mentirosoMulti }, 3, 'dois-saem', 'mentiroso');
+    clientes[1].sair(); rede.esvaziar();
+    clientes[2].sair(); rede.esvaziar();
+    const fim = clientes[0].ultimaPartida!;
+    expect(fim.fim!.vencedores).toEqual([fim.partida.assentos.indexOf(clientes[0].membro!)]);
   });
 
   it('host cai: o sucessor assume com a partida de onde parou, e o host antigo volta como jogador no mesmo assento', () => {

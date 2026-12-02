@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@ja/contrato": "workspace:*",
+    "@ja/nucleo-dados": "workspace:*",
     "@ja/nucleo-tabuleiro": "workspace:*"
   },
   "devDependencies": {

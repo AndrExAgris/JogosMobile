@@ -251,7 +251,7 @@ export class Cliente {
         const p = this.partida;
         if (!p || m.versao <= p.versao) break;
         if (m.versao !== p.versao + 1) { this.mandar({ t: 'pedir-snapshot' }); break; }
-        this.partida = { ...p, estado: m.estado, versao: m.versao, restanteMs: m.restanteMs };
+        this.partida = { ...p, estado: m.estado, versao: m.versao, restanteMs: m.restanteMs, ...(m.assentos ? { assentos: m.assentos } : {}) };
         break;
       }
       case 'pausa':

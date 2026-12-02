@@ -1,7 +1,9 @@
 /* Jogos multiplayer registrados. Jogo novo: implementar `JogoMulti` e pôr aqui. */
 import type { QualquerJogo } from '../contrato.ts';
 import { damasMulti } from './damas.ts';
+import { generalMulti } from './general.ts';
 import { goMulti } from './go.ts';
+import { mentirosoMulti } from './mentiroso.ts';
 import { navalMulti } from './naval.ts';
 import { quatroMulti } from './quatro.ts';
 import { reversiMulti } from './reversi.ts';
@@ -9,7 +11,7 @@ import { trilhaMulti } from './trilha.ts';
 import { urMulti } from './ur.ts';
 import { xadrezMulti } from './xadrez.ts';
 
-export { damasMulti, goMulti, navalMulti, quatroMulti, reversiMulti, trilhaMulti, urMulti, xadrezMulti };
+export { damasMulti, generalMulti, goMulti, mentirosoMulti, navalMulti, quatroMulti, reversiMulti, trilhaMulti, urMulti, xadrezMulti };
 export type { AcaoQuatro } from './quatro.ts';
 export type { AcaoTrilha, EstadoTrilhaMulti } from './trilha.ts';
 export type { AcaoXadrez } from './xadrez.ts';
@@ -18,8 +20,10 @@ export type { AcaoDamas, EstadoDamasMulti } from './damas.ts';
 export type { AcaoReversi, EstadoReversiMulti } from './reversi.ts';
 export type { AcaoGo, EstadoGoMulti } from './go.ts';
 export type { AcaoUr, EstadoUrMulti } from './ur.ts';
+export type { AcaoMentiroso, EstadoMentirosoMulti } from './mentiroso.ts';
+export type { AcaoGeneral, EstadoGeneralMulti } from './general.ts';
 export { frotaValida } from './naval.ts';
 
 export const JOGOS_MULTI: Record<string, QualquerJogo> = Object.fromEntries(
-  [trilhaMulti, xadrezMulti, damasMulti, quatroMulti, reversiMulti, goMulti, urMulti, navalMulti].map((j) => [j.id, j]),
+  [trilhaMulti, xadrezMulti, damasMulti, quatroMulti, reversiMulti, goMulti, urMulti, navalMulti, mentirosoMulti, generalMulti].map((j) => [j.id, j]),
 );

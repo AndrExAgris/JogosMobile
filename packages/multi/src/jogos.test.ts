@@ -3,7 +3,7 @@ import { posicionar } from '@ja/nucleo-tabuleiro/naval';
 import { partidaComBots } from './bots.ts';
 import type { Cliente } from './cliente.ts';
 import type { Host } from './host.ts';
-import { damasMulti, frotaValida, goMulti, navalMulti, reversiMulti, trilhaMulti, urMulti, xadrezMulti, type VisaoNaval } from './jogos/index.ts';
+import { damasMulti, frotaValida, generalMulti, mentirosoMulti, goMulti, navalMulti, reversiMulti, trilhaMulti, urMulti, xadrezMulti, type VisaoNaval } from './jogos/index.ts';
 
 const iguais = (host: Host, clientes: Cliente[]) => {
   for (const c of clientes) if (c.situacao === 'conectado') expect(c.partida?.estado).toEqual(host.partidaAtual?.estado);
@@ -101,5 +101,25 @@ describe('jogos de 2 da etapa 9 com bots', () => {
     const lances = damasMulti.jogadasValidas!(e, 0);
     expect(lances.length).toBeGreaterThan(0);
     expect('erro' in damasMulti.aplicarAcao(e, 1, lances[0])).toBe(true);
+  });
+});
+
+describe('dados com bots', () => {
+  it('mentiroso: de 2 a 6 jogadores, partidas inteiras terminam; cada um só vê os próprios dados', () => {
+    for (let n = 2; n <= 6; n++) {
+      const r = partidaComBots({ jogo: mentirosoMulti, jogadores: n, semente: `m${n}`, quedas: n % 2 ? 0.05 : 0, conferir: iguais, maxPassos: 6000 });
+      expect(r.fim).not.toBeNull();
+    }
+    const e = mentirosoMulti.setup(3, { coringa: 'sim' }, 'ver');
+    const v = mentirosoMulti.visao(e, 1);
+    expect(v.dados[1]).toEqual(e.dados[1]);
+    expect(v.dados[0].every((d) => d === 0)).toBe(true);
+  });
+
+  it('general: de 2 a 4 jogadores, partidas inteiras terminam com as tabelas completas', () => {
+    for (let n = 2; n <= 4; n++) {
+      const r = partidaComBots({ jogo: generalMulti, jogadores: n, semente: `g${n}`, quedas: n % 2 ? 0.05 : 0, conferir: iguais, maxPassos: 8000 });
+      expect(r.fim).not.toBeNull();
+    }
   });
 });

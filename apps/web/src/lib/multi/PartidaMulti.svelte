@@ -22,7 +22,8 @@
   const membro = $derived(v?.membro ?? null);
   const assento = $derived(membro === null ? -1 : partida.assentos.indexOf(membro));
   const perfis = $derived(partida.assentos.map((m) => v?.saguao?.jogadores.find((j) => j.membro === m)));
-  const nomes = $derived(perfis.map((p, i) => (p?.perfil.apelido ?? `Jogador ${i + 1}`) + (i === assento ? ' (você)' : '')));
+  const nomes = $derived(perfis.map((p, i) => (partida.assentos[i] < 0 ? 'Saiu' : (p?.perfil.apelido ?? `Jogador ${i + 1}`) + (i === assento ? ' (você)' : ''))));
+  const nomesCurtos = $derived(perfis.map((p, i) => (i === assento ? 'Você' : partida.assentos[i] < 0 ? 'Saiu' : (p?.perfil.apelido ?? `Jogador ${i + 1}`))));
   const vez = $derived(terminou ? [] : jogo.vez(partida.estado));
   const minhaVez = $derived(!terminou && !partida.pausada && vez.includes(assento));
   const caidos = $derived(perfis.filter((p) => p && !p.conectado).map((p) => p!.perfil.apelido));
@@ -77,7 +78,7 @@
       <Status texto={aviso || textoVez} />
     {/if}
     {#if Tabuleiro && jogo}
-      <Tabuleiro estado={partida.estado} visao={jogo.visao(partida.estado, assento)} {assento} {minhaVez} {agir} {terminou} />
+      <Tabuleiro estado={partida.estado} visao={jogo.visao(partida.estado, assento)} {assento} {minhaVez} {agir} {terminou} nomes={nomesCurtos} />
     {/if}
     {#if resultado}
       <div class="ja-fim">

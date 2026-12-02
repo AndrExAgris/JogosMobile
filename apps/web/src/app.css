@@ -1445,6 +1445,8 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 .ja-qr svg { display: block; width: 100%; height: 100%; }
 .ja-sala-qr { display: flex; flex-direction: column; align-items: center; gap: var(--e-3); text-align: center; }
 .ja-sala-host { color: var(--primaria-texto); }
+.ja-mentiroso-mesa { display: flex; flex-wrap: wrap; gap: var(--e-2); justify-content: center; }
+.ja-general-tabelas { margin-inline: var(--grade-margem-compacta); }
 .ja-sala-opcao { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); flex-wrap: wrap; }
 .ja-placar-vitorias { margin-left: auto; color: var(--texto-2); white-space: nowrap; }
 .ja-placar-vitorias .ja-numero { color: var(--texto); font-weight: 600; }

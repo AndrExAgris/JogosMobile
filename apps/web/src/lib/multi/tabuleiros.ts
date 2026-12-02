@@ -14,6 +14,8 @@ export interface PropsTabuleiro<E = unknown, V = unknown, A = unknown> {
   agir: (acao: A) => string | null;
   /** A partida acabou (tabuleiro só para ver). */
   terminou: boolean;
+  /** Apelido de cada assento ("Você" no próprio). */
+  nomes: string[];
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -28,6 +30,8 @@ export const TABULEIROS: Record<string, Carregar> = {
   reversi: () => import('../../jogos/reversi/ReversiMulti.svelte'),
   go: () => import('../../jogos/go/GoMulti.svelte'),
   ur: () => import('../../jogos/ur/UrMulti.svelte'),
+  mentiroso: () => import('../../jogos/dados/MentirosoMulti.svelte'),
+  general: () => import('../../jogos/dados/GeneralMulti.svelte'),
 };
 
 /** Ícone de cada jogo (o mesmo do catálogo). */
