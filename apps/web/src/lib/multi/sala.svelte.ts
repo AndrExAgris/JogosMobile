@@ -19,6 +19,8 @@ import { abrirServidor, enderecosLocais, type ServidorAberto } from './nativo.ts
 import { conectarWs } from './ws.ts';
 import { RedeSala, motivo, type DadosRede } from './rede.ts';
 import { servicoHost, telaLigada } from './aparelho.ts';
+import { perguntasDoQuiz } from '../banco.ts';
+import type { Pergunta } from '@ja/nucleo-trivia/perguntas';
 
 /** Situação da reconexão, para a tela. */
 export type Reconexao =
@@ -76,6 +78,8 @@ class SalaApp {
   private tentativas: { ativo: boolean; desde: number; timer: number } | null = null;
   private sondagem = 0;
   private salvar = 0;
+  /** Banco do Quiz, carregado no host (só ele sorteia as perguntas). */
+  private bancoQuiz: Pergunta[] | null = null;
   /** Este aparelho ligou o hotspot da sala ("Criar rede"). */
   private hotspot = false;
   /** Este aparelho está amarrado à rede do app de outro host. */
@@ -142,6 +146,7 @@ class SalaApp {
     }
     const host = new Host({
       codigo, jogos: JOGOS_MULTI,
+      recursos: (jogo) => (jogo === 'quiz' ? this.bancoQuiz ?? undefined : undefined),
       continuar: continuar ? { snapshot: continuar.snapshot, meuToken: continuar.token } : undefined,
       aoSuperado: () => void this.rebaixar(),
     });
@@ -162,6 +167,7 @@ class SalaApp {
     }
     this.host = host;
     this.servidor = servidor;
+    if (!this.bancoQuiz) void perguntasDoQuiz().then((q) => { this.bancoQuiz = q; this.host?.recursosProntos(); }).catch(() => {});
     this.convite = { protocolo: PROTOCOLO, codigo, ip, porta: servidor.porta, ...(rede ? { rede: { nome: rede.nome, senha: rede.senha, ...(rede.bssid ? { bssid: rede.bssid } : {}) } } : {}) };
     this.qr = codificarConvite(this.convite);
     this.perfil = perfil;

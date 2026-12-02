@@ -32,7 +32,11 @@ export const TABULEIROS: Record<string, Carregar> = {
   ur: () => import('../../jogos/ur/UrMulti.svelte'),
   mentiroso: () => import('../../jogos/dados/MentirosoMulti.svelte'),
   general: () => import('../../jogos/dados/GeneralMulti.svelte'),
+  quiz: () => import('../../jogos/conhecimento/QuizMulti.svelte'),
 };
 
 /** Ícone de cada jogo (o mesmo do catálogo). */
-export { acharJogo } from '../../jogos/registro.ts';
+import { acharJogo as acharNoCatalogo } from '../../jogos/registro.ts';
+/** Jogos da sala com id diferente do catálogo. */
+const NO_CATALOGO: Record<string, string> = { quiz: 'perguntas' };
+export const acharJogo = (id: string) => acharNoCatalogo(NO_CATALOGO[id] ?? id);

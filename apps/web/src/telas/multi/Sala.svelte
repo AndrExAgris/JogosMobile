@@ -117,7 +117,7 @@
             {#each comuns as j (j.id)}
               {@const item = acharJogo(j.id)}
               <button class="ja-sala-jogo" type="button" role="radio" aria-checked={saguao.jogo === j.id} disabled={!cabe(j)} onclick={() => cliente?.escolher(j.id)}>
-                <span class="ja-icone-jogo"><Miniatura id={j.id} icone={item?.icone ?? 'device-gamepad-2'} /></span>
+                <span class="ja-icone-jogo"><Miniatura id={item?.id ?? j.id} icone={item?.icone ?? 'device-gamepad-2'} /></span>
                 <span class="ja-sala-jogo-nome">{j.nome}</span>
                 <span class="ja-sala-jogo-qtd">{j.min === j.max ? `${j.min} jogadores` : `${j.min} a ${j.max}`}</span>
               </button>
@@ -129,7 +129,7 @@
         {:else}
           {#if escolhido}
             <div class="ja-sala-escolhido">
-              <span class="ja-icone-jogo"><Miniatura id={escolhido.id} icone={acharJogo(escolhido.id)?.icone ?? 'device-gamepad-2'} /></span>
+              <span class="ja-icone-jogo"><Miniatura id={acharJogo(escolhido.id)?.id ?? escolhido.id} icone={acharJogo(escolhido.id)?.icone ?? 'device-gamepad-2'} /></span>
               <span class="linha-texto"><span class="linha-titulo">{escolhido.nome}</span><span class="linha-descricao">O host escolheu. Esperando começar.</span></span>
             </div>
           {:else}

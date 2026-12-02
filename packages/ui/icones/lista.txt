@@ -47,6 +47,7 @@ circle-dashed
 circle-dot
 circle-half-2
 circles
+circle-x
 clock
 clock-hour-4
 cloud

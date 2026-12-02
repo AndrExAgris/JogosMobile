@@ -152,6 +152,9 @@ importers:
       '@ja/nucleo-tabuleiro':
         specifier: workspace:*
         version: link:../nucleo-tabuleiro
+      '@ja/nucleo-trivia':
+        specifier: workspace:*
+        version: link:../nucleo-trivia
     devDependencies:
       '@types/ws':
         specifier: ^8.18.2

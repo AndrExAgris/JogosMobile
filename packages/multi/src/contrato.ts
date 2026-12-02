@@ -62,6 +62,12 @@ export interface JogoMulti<E = unknown, A = unknown, O extends Record<string, st
    * acaba sem placar.
    */
   retirar?(estado: E, assento: number): E;
+  /**
+   * Ação que o host aplica sozinho (como jogador -1) depois de cada mudança, com dados que só
+   * ele carrega (`recursos`, ex.: o banco de perguntas). Null: nada a fazer. Assim os outros
+   * aparelhos recebem só o que foi sorteado, e não o banco inteiro.
+   */
+  automatica?(estado: E, recursos: unknown): A | null;
   /** Fase com tempo: o host é o relógio e, vencido o prazo, aplica `acao` como jogador -1. */
   prazo?(estado: E): { ms: number; acao: A } | null;
 }

@@ -5,6 +5,7 @@
  *
  *   pnpm --filter @ja/multi host-teste [jogo]
  */
+import { CATEGORIAS } from '@ja/nucleo-trivia/perguntas';
 import { networkInterfaces } from 'node:os';
 import { WebSocketServer, type WebSocket } from 'ws';
 import { Cliente } from '../src/cliente.ts';
@@ -17,7 +18,10 @@ import { JOGOS_MULTI } from '../src/jogos/index.ts';
 const jogo = process.argv[2] ?? 'quatro';
 const PORTA = 8765;
 const codigo = 'teste';
-const host = new Host({ codigo, jogos: JOGOS_MULTI });
+/** Perguntas de mentira para o Quiz (o banco de verdade fica no app). */
+const BANCO_FALSO = CATEGORIAS.flatMap((c) => Array.from({ length: 40 }, (_, i) => ({ c, t: `t${i % 4}`, d: 1 + (i % 5), p: `Pergunta ${i + 1} de ${c}?`, r: 'Certa', e: ['Errada 1', 'Errada 2', 'Errada 3'] })));
+
+const host = new Host({ recursos: (j) => (j === 'quiz' ? BANCO_FALSO : undefined), codigo, jogos: JOGOS_MULTI });
 
 const ws = new WebSocketServer({ port: PORTA });
 ws.on('connection', (sock: WebSocket, req) => {

@@ -10,6 +10,8 @@ import { Host } from './host.ts';
 import { RedeMemoria, RelogioFalso } from './memoria.ts';
 
 export interface OpcoesBots {
+  /** Dados que só o host tem (ex.: banco de perguntas). */
+  recursos?: (jogo: string) => unknown;
   jogo: QualquerJogo;
   jogadores: number;
   semente: string;
@@ -31,13 +33,13 @@ export interface ResultadoBots {
 
 const ENDERECO = '10.0.0.1:8765';
 
-export function montarSala(jogos: Record<string, QualquerJogo>, jogadores: number, semente: string) {
+export function montarSala(jogos: Record<string, QualquerJogo>, jogadores: number, semente: string, recursos?: (jogo: string) => unknown) {
   const rede = new RedeMemoria();
   const relogio = new RelogioFalso();
   const rnd = criarAleatorio(semente);
   let n = 0;
   const aleatorio = () => `${semente}-${++n}-${rnd.bits31().toString(36)}`;
-  const host = new Host({ codigo: 'sala', jogos, relogio, aleatorio });
+  const host = new Host({ codigo: 'sala', jogos, relogio, aleatorio, recursos });
   rede.servir(ENDERECO, (c) => host.aceitar(c, false));
   const clientes: Cliente[] = [];
   for (let i = 0; i < jogadores; i++) {
@@ -72,7 +74,7 @@ export function passoBot(jogo: QualquerJogo, clientes: Cliente[], rnd: { inteiro
 }
 
 export function partidaComBots(o: OpcoesBots): ResultadoBots {
-  const { rede, host, clientes, rnd, reconectar } = montarSala({ [o.jogo.id]: o.jogo }, o.jogadores, o.semente);
+  const { rede, host, clientes, rnd, reconectar } = montarSala({ [o.jogo.id]: o.jogo }, o.jogadores, o.semente, o.recursos);
   clientes[0].escolher(o.jogo.id, o.opcoes);
   rede.esvaziar();
   clientes[0].iniciar();

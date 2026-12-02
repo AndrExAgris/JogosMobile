@@ -52,6 +52,8 @@ export interface OpcoesHost {
   continuar?: { snapshot: Snapshot; meuToken: string };
   /** Um aparelho chegou dizendo que já existe host com mandato maior: este host ficou para trás. */
   aoSuperado?: () => void;
+  /** Dados que só o host carrega, por jogo (ex.: banco de perguntas do Quiz), para `automatica`. */
+  recursos?: (jogo: string) => unknown;
 }
 
 export class Host {
@@ -69,6 +71,7 @@ export class Host {
   private jogo: string | null = null;
   private opcoes: Record<string, string> = {};
   private placar: Placar = {};
+  private readonly recursos?: (jogo: string) => unknown;
   private historico: ResultadoSala[] = [];
   private partida: Partida | null = null;
   private acoes: string[] = [];
@@ -89,6 +92,7 @@ export class Host {
     this.aleatorio = o.aleatorio ?? (() => aleatorioTexto());
     this.mandato = 1;
     this.aoSuperado = o.aoSuperado;
+    this.recursos = o.recursos;
     if (o.continuar) this.retomar(o.continuar.snapshot, o.continuar.meuToken);
     this.vigiar();
   }
@@ -318,6 +322,7 @@ export class Host {
     this.prazoRestante = null;
     this.armarPrazo();
     this.transmitir({ t: 'iniciar', partida: this.partidaParaEnvio()! });
+    this.automatica();
   }
 
   private acao(m: Membro, id: string, acao: unknown) {
@@ -351,7 +356,22 @@ export class Host {
     this.transmitir({ t: 'atualizacao', versao: p.versao, acaoId: id, assento, acao, estado: p.estado, restanteMs: p.restanteMs });
     const fim = jogo.fim(p.estado);
     if (fim) this.encerrarPartida(fim);
+    else this.automatica();
     return null;
+  }
+
+  /** Chegaram os recursos (ex.: o banco terminou de carregar): tenta de novo a ação automática. */
+  recursosProntos() { this.automatica(); }
+
+  /** Aplica a ação automática do jogo, se houver (sorteio com dados que só o host tem). */
+  private automatica() {
+    const p = this.partida;
+    if (!p) return;
+    const jogo = this.jogos[p.jogo];
+    if (!jogo.automatica) return;
+    let a;
+    try { a = jogo.automatica(p.estado, this.recursos?.(p.jogo)); } catch { return; }
+    if (a !== null && a !== undefined) this.aplicar(-1, a, null);
   }
 
   private encerrarPartida(fim: FimPartida | null) {
@@ -404,7 +424,7 @@ export class Host {
     this.transmitir({ t: 'atualizacao', versao: p.versao, acaoId: null, assento, acao: null, estado, restanteMs: p.restanteMs, assentos: p.assentos });
     const fim = jogo.fim(estado);
     if (fim) this.encerrarPartida(fim);
-    else this.armarPrazo();
+    else { this.armarPrazo(); this.automatica(); }
   }
 
   /** Desistir: numa partida de 2, o outro vence; com mais gente, sai e a partida segue sem ele. */
