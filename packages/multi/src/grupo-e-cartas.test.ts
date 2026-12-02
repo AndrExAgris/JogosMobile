@@ -136,3 +136,21 @@ describe('pôquer em rede', () => {
     expect(v.monte).toHaveLength(0);
   });
 });
+
+import { ludoMulti } from './jogos/ludo.ts';
+
+describe('ludo em rede', () => {
+  it('partidas de 2 a 4 terminam, inclusive com quedas', () => {
+    for (const n of [2, 3, 4]) {
+      const r = partidaComBots({ jogo: ludoMulti, jogadores: n, semente: `l${n}`, quedas: n === 4 ? 0.02 : 0, conferir: iguais, maxPassos: 20000 });
+      expect(r.fim).not.toBeNull();
+    }
+  });
+  it('quem sai tem os peões tirados e a vez pula ele; sobrou um, ele vence', () => {
+    let e = ludoMulti.setup(3, {}, 'sai');
+    e = ludoMulti.retirar!(e, 0);
+    expect(e.vez).toBe(1);
+    e = ludoMulti.retirar!(e, 2);
+    expect(ludoMulti.fim(e)?.vencedores).toEqual([1]);
+  });
+});
