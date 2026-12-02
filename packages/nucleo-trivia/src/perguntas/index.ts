@@ -1,5 +1,5 @@
 /*
- * Perguntas por Categoria: escolha a categoria e responda. Cada acerto vale
+ * Quiz: escolha a categoria e responda. Cada acerto vale
  * 1 ponto; com 3 erros o jogo acaba.
  * As perguntas vêm do banco SQLite (data/conhecimento/banco.sqlite), lido pelo app;
  * aqui ficam só as regras de sorteio, que recebem a lista pronta.

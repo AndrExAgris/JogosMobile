@@ -87,7 +87,7 @@
   onDestroy(() => s.destruir());
 </script>
 
-<Casca sessao={s} titulo="Perguntas por Categoria" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} semRelogio semDesfazer tituloFim={s.recorde ? 'Novo recorde!' : 'Fim de jogo'} {textoFim} tituloEscolha="Quantos jogadores?">
+<Casca sessao={s} titulo="Quiz" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} semRelogio semDesfazer tituloFim={s.recorde ? 'Novo recorde!' : 'Fim de jogo'} {textoFim} tituloEscolha="Quantos jogadores?">
   {#snippet faixa()}
     {#if s.estado}
       <span class="ja-vidas" aria-label="Erros: {s.estado.erros[s.estado.vez]} de {VIDAS}">

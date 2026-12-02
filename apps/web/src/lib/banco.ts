@@ -45,7 +45,7 @@ function lembrar<T>(chave: string, f: () => Promise<T>): Promise<T> {
   return cache.get(chave) as Promise<T>;
 }
 
-/** Perguntas do Perguntas por Categoria (tabela `quiz`). */
+/** Perguntas do Quiz (tabela `quiz`). */
 export const perguntasDoQuiz = () => lembrar('quiz', async () => (await consultar<LinhaBanco>('SELECT * FROM quiz')).map(daLinha) as Pergunta[]);
 /** Perguntas do Rumo ao Milhão (tabela `milhao`). */
 export const perguntasDoMilhao = () => lembrar('milhao', async () => (await consultar<LinhaBanco>('SELECT * FROM milhao')).map(daLinha) as Pergunta[]);

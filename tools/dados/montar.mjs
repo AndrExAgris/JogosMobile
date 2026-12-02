@@ -7,7 +7,7 @@
 //
 // Tabelas (dados repetidos entre elas de propósito, cada uma pronta para um uso):
 //  - perguntas: todas, com a fonte (o id das traduzidas aponta para a pergunta original)
-//  - quiz:      as do Perguntas por Categoria
+//  - quiz:      as do Quiz
 //  - milhao:    as do Rumo ao Milhão, por nota
 //  - cruzadas:  resposta de uma palavra (sem acento) e a dica curta, para as palavras cruzadas
 //  - fontes:    de onde veio cada pergunta, com a licença
