@@ -25,7 +25,8 @@
   );
   const escolhido = $derived(saguao?.jogo ? JOGOS_MULTI[saguao.jogo] : null);
   const podeIniciar = $derived(!!escolhido && disponiveis.includes(escolhido));
-  let mostrarQr = $state(true);
+  // Sozinho na sala, o QR fica aberto; com gente, recolhe (dá para abrir de novo).
+  let mostrarQr = $derived(presentes <= 1);
   let fimVisto = $state<string | null>(null);
   let dialogoSair = $state<HTMLDialogElement>();
 
@@ -34,8 +35,6 @@
   const mostrada = $derived(c?.partida ? { partida: c.partida, fim: undefined } : fim ? { partida: fim.partida, fim: fim.fim } : null);
 
   $effect(() => { if (!sala.vista) ir('/multi', true); });
-  // Com gente na sala, o QR recolhe (dá para abrir de novo).
-  $effect(() => { mostrarQr = presentes <= 1; });
 
   function pedirSair() {
     if (souHost && c?.situacao === 'conectado') dialogoSair?.showModal();
