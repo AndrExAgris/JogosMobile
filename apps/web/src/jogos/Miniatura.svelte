@@ -17,7 +17,7 @@
     'conta', '2048', 'blocos', 'sequencia', 'resta-um', 'separe', 'rush', 'setas', 'desembaraco', 'termo', 'roda', 'cruzadas',
     'perguntas', 'milhao', 'filme', 'pais-distancia', 'capital-distancia', 'pais-contorno', 'bandeira-revelada', 'descobre-bandeiras',
     'viagem-fronteiras', 'pais-pistas', 'paciencia', 'spider', 'freecell', 'quatro', 'damas',
-    'xadrez', 'reversi', 'trilha', 'naval', 'general', 'mentiroso', 'vinte-e-um', 'truco', 'quem', 'go', 'ludo', 'ur', 'stop', 'impostor', 'mimica',
+    'xadrez', 'reversi', 'trilha', 'naval', 'general', 'mentiroso', 'vinte-e-um', 'truco', 'poquer', 'quem', 'go', 'ludo', 'ur', 'stop', 'impostor', 'mimica',
   ]);
 </script>
 
@@ -235,6 +235,9 @@
   {:else if id === 'truco'}
     {@render carta(18, 36, -18, '4', false)}{@render carta(32, 31, 0, '7', true)}{@render carta(46, 36, 18, 'A', false)}
     <rect x="16" y="2" width="32" height="13" rx="4" class="m-pri" /><text x="32" y="8.8" class="m-num-p m-sobre-t">TRUCO</text>
+  {:else if id === 'poquer'}
+    {@render carta(22, 26, -10, 'A', false)}{@render carta(36, 26, 8, 'A', true)}
+    <circle cx="46" cy="48" r="11" class="m-pri" /><circle cx="46" cy="48" r="6.5" class="m-fundo-claro" /><circle cx="20" cy="50" r="9" class="m-sec" /><circle cx="20" cy="50" r="5" class="m-fundo-claro" />
   {:else if id === 'quem'}
     <circle cx="32" cy="40" r="17" class="m-pele" /><circle cx="26" cy="42" r="2" class="m-preta-fixa" /><circle cx="38" cy="42" r="2" class="m-preta-fixa" /><path d="M27 49c3 3 7 3 10 0" class="m-traco-preto" />
     <rect x="12" y="4" width="40" height="20" rx="4" class="m-celular" /><text x="32" y="14.5" class="m-num-p m-sobre-t">?</text>

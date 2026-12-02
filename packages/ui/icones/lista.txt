@@ -122,6 +122,7 @@ player-skip-forward
 plug-connected-x
 plus
 point
+poker-chip
 puzzle
 qrcode
 refresh

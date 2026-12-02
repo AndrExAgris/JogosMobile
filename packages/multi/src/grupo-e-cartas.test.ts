@@ -120,3 +120,19 @@ describe('truco em rede', () => {
     expect(v.maos[3]).toBe(3);
   });
 });
+
+import { poquerMulti } from './jogos/poquer.ts';
+
+describe('pôquer em rede', () => {
+  it('partidas de 2 a 5 terminam com um vencedor; ninguém vê as cartas dos outros', () => {
+    for (const n of [2, 3, 5]) {
+      const r = partidaComBots({ jogo: poquerMulti, jogadores: n, semente: `p${n}`, quedas: n === 3 ? 0.02 : 0, conferir: iguais, maxPassos: 30000 });
+      expect(r.fim).not.toBeNull();
+      expect(r.fim!.vencedores).toHaveLength(1);
+    }
+    const e = poquerMulti.setup(3, {}, 'ver');
+    const v = poquerMulti.visao(e, 2);
+    expect(v.cartas[0]).toBe(2);
+    expect(v.monte).toHaveLength(0);
+  });
+});
