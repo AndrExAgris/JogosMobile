@@ -132,6 +132,15 @@ importers:
         specifier: workspace:*
         version: link:../contrato
 
+  packages/multi:
+    dependencies:
+      '@ja/contrato':
+        specifier: workspace:*
+        version: link:../contrato
+      '@ja/nucleo-tabuleiro':
+        specifier: workspace:*
+        version: link:../nucleo-tabuleiro
+
   packages/nucleo-cartas:
     dependencies:
       '@ja/contrato':

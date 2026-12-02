@@ -1,0 +1,19 @@
+{
+  "name": "@ja/multi",
+  "version": "0.1.0",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./jogos": "./src/jogos/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ja/contrato": "workspace:*",
+    "@ja/nucleo-tabuleiro": "workspace:*"
+  }
+}
