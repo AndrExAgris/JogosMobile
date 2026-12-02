@@ -8,9 +8,12 @@ import { criarAleatorio } from '@ja/contrato';
 import type { FimPartida, QualquerJogo } from './contrato.ts';
 import {
   PROTOCOLO, codificar, decodificar,
-  type CodigoErro, type InfoJogador, type MsgCliente, type MsgHost, type Partida, type Perfil, type Placar, type Saguao, type Snapshot, type Sucessao,
+  type CodigoErro, type InfoJogador, type MsgCliente, type MsgHost, type Partida, type Perfil, type Placar, type ResultadoSala, type Saguao, type Snapshot, type Sucessao,
 } from './mensagens.ts';
 import { TEMPOS, type Tempos } from './tempos.ts';
+
+/** Lances (versões do estado) depois de uma recusa até poder propor empate de novo. */
+const LANCES_ENTRE_EMPATES = 2;
 import { aleatorioTexto, relogioReal, type Canal, type Relogio } from './transporte.ts';
 
 export const MAX_JOGADORES = 8;
@@ -66,6 +69,7 @@ export class Host {
   private jogo: string | null = null;
   private opcoes: Record<string, string> = {};
   private placar: Placar = {};
+  private historico: ResultadoSala[] = [];
   private partida: Partida | null = null;
   private acoes: string[] = [];
   private acoesSet = new Set<string>();
@@ -96,6 +100,7 @@ export class Host {
     this.jogo = s.saguao.jogo;
     this.opcoes = { ...s.saguao.opcoes };
     this.placar = JSON.parse(JSON.stringify(s.saguao.placar));
+    this.historico = JSON.parse(JSON.stringify(s.saguao.historico ?? []));
     for (const j of s.saguao.jogadores) {
       const token = s.tokens[j.membro];
       if (!token) continue;
@@ -262,6 +267,9 @@ export class Host {
       case 'acao': return this.acao(m, msg.id, msg.acao);
       case 'pedir-snapshot': this.enviar(m, { t: 'snapshot', snapshot: this.snapshot() }); return;
       case 'sair': return this.sair(m);
+      case 'desistir': return this.desistir(m);
+      case 'propor-empate': return this.proporEmpate(m);
+      case 'responder-empate': return this.responderEmpate(m, msg.aceita === true);
       case 'entrar': return;
     }
     // Daqui para baixo, só o host.
@@ -303,7 +311,7 @@ export class Host {
     const assentos = criarAleatorio(`${semente}:assentos`).embaralhar(presentes.map((x) => x.membro));
     const estado = jogo.setup(assentos.length, this.opcoes, semente);
     this.partida = {
-      jogo: jogo.id, versaoJogo: jogo.versao, opcoes: { ...this.opcoes }, semente, assentos, estado, versao: 0, pausada: false, restanteMs: null,
+      jogo: jogo.id, versaoJogo: jogo.versao, opcoes: { ...this.opcoes }, semente, assentos, jogaram: [...assentos], estado, versao: 0, pausada: false, restanteMs: null, empate: null,
     };
     this.acoes = [];
     this.acoesSet.clear();
@@ -354,6 +362,15 @@ export class Host {
       const tabela = (this.placar[p.jogo] ??= {});
       for (const a of fim.vencedores) if (p.assentos[a] >= 0) tabela[p.assentos[a]] = (tabela[p.assentos[a]] ?? 0) + 1;
     }
+    this.historico.push({
+      jogo: p.jogo,
+      jogadores: (p.jogaram ?? p.assentos).filter((x) => x >= 0),
+      vencedores: fim ? fim.vencedores.map((a) => p.assentos[a]).filter((x) => x >= 0) : [],
+      empate: !!fim?.empate,
+      ...(fim?.motivo ? { motivo: fim.motivo } : {}),
+      ...(fim ? {} : { semResultado: true }),
+    });
+    if (this.historico.length > 100) this.historico.shift();
     this.partida = null;
     this.transmitir({ t: 'fim-partida', fim, placar: this.placar });
     this.transmitirSaguao();
@@ -364,7 +381,7 @@ export class Host {
    * ganha por abandono; com mais gente, a partida segue sem ele, se o jogo sabe tirar um
    * assento (`retirar`), e acaba sem placar se não sabe (decidido com o André em 02/12/2026).
    */
-  private abandono(x: Membro) {
+  private abandono(x: Membro, motivo = `${x.perfil.apelido} saiu da partida`) {
     const p = this.partida;
     if (!p) return;
     const assento = p.assentos.indexOf(x.membro);
@@ -372,9 +389,11 @@ export class Host {
     const jogo = this.jogos[p.jogo];
     const ficam = p.assentos.filter((a, i) => a >= 0 && i !== assento).length;
     if (ficam === 1) {
-      this.encerrarPartida({ vencedores: [p.assentos.findIndex((a, i) => a >= 0 && i !== assento)], motivo: `${x.perfil.apelido} saiu da partida` });
+      this.encerrarPartida({ vencedores: [p.assentos.findIndex((a, i) => a >= 0 && i !== assento)], motivo });
       return;
     }
+    // Quem saiu não conta mais na proposta de empate.
+    if (p.empate) p.empate = null;
     if (!jogo.retirar) { this.encerrarPartida(null); return; }
     let estado;
     try { estado = jogo.retirar(p.estado, assento); } catch { this.encerrarPartida(null); return; }
@@ -386,6 +405,47 @@ export class Host {
     const fim = jogo.fim(estado);
     if (fim) this.encerrarPartida(fim);
     else this.armarPrazo();
+  }
+
+  /** Desistir: numa partida de 2, o outro vence; com mais gente, sai e a partida segue sem ele. */
+  private desistir(m: Membro) {
+    if (!this.partida || this.partida.assentos.indexOf(m.membro) < 0) return;
+    this.abandono(m, `${m.perfil.apelido} desistiu`);
+    this.transmitirSaguao();
+  }
+
+  /** Propor empate. Depois de uma recusa, só de novo dois lances depois. */
+  private proporEmpate(m: Membro) {
+    const p = this.partida;
+    if (!p || p.empate) return;
+    const assento = p.assentos.indexOf(m.membro);
+    if (assento < 0) return;
+    if (p.recusaEmpate !== undefined && p.versao < p.recusaEmpate + LANCES_ENTRE_EMPATES) {
+      this.enviar(m, { t: 'erro', codigo: 'invalida', texto: 'O empate acabou de ser recusado. Dá para propor de novo daqui a pouco.' });
+      return;
+    }
+    p.empate = { de: assento, aceitos: [assento] };
+    this.transmitir({ t: 'empate', proposta: p.empate });
+  }
+
+  private responderEmpate(m: Membro, aceita: boolean) {
+    const p = this.partida;
+    if (!p?.empate) return;
+    const assento = p.assentos.indexOf(m.membro);
+    if (assento < 0 || p.empate.aceitos.includes(assento)) return;
+    if (!aceita) {
+      p.empate = null;
+      p.recusaEmpate = p.versao;
+      this.transmitir({ t: 'empate', proposta: null, recusaEmpate: p.versao });
+      return;
+    }
+    p.empate = { ...p.empate, aceitos: [...p.empate.aceitos, assento] };
+    const ativos = p.assentos.map((a, i) => (a >= 0 ? i : -1)).filter((i) => i >= 0);
+    if (ativos.every((i) => p.empate!.aceitos.includes(i))) {
+      this.encerrarPartida({ vencedores: [], empate: true, motivo: 'Empate combinado' });
+      return;
+    }
+    this.transmitir({ t: 'empate', proposta: p.empate });
   }
 
   private remover(_m: Membro, alvo: number) {
@@ -487,6 +547,7 @@ export class Host {
       opcoes: this.opcoes,
       jogosComuns: this.jogosComuns(),
       placar: this.placar,
+      historico: this.historico,
     };
   }
 

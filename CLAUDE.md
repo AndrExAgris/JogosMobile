@@ -316,6 +316,12 @@ Decisões tomadas com o André:
 - Sem Pirâmide, TriPeaks, Golf, Sinuca e Jogo da Memória (saíram para focar no resto)
 - Multiplayer, partida de 2: quem fica ganha por abandono quando o host remove o outro (depois da espera pela reconexão) e quando o outro toca em "Sair da sala" no meio (decidido em 02/12/2026); conta no placar da sala. Com 3 ou mais, a partida segue sem quem saiu (gancho `retirar` do `JogoMulti`; no Mentiroso ele perde os dados e a rodada recomeça, no General fica com os pontos e para de jogar); se sobra um, ele ganha (decidido em 02/12/2026)
 - Multiplayer: Dado Mentiroso de 2 a 6 jogadores e General de 2 a 4 (decidido em 02/12/2026)
+- Pedidos de 02/12/2026 (oitava rodada): placar da sala atrás de um botão; jogos do saguão em grid de ícones; Desistir (vitória do outro; com 3 ou mais, sai e a partida segue) e Propor empate (o outro aceita ou recusa; empate não dá vitória a ninguém) em toda partida multiplayer; tela de entrada dos jogos com computador ou vários jogadores em dois passos ("Contra o computador" → dificuldade; "Mais jogadores no mesmo aparelho" → quantidade; jogos só de 2 vão direto); "Perguntas por categoria" vira "Quiz"
+- Cartas: artes do AssistenteTabuleiro (padrão CC0 de AustinGabriel; espanhol CC BY-SA 3.0 de gjenkins20, com as moedas de ouros redesenhadas), também nas paciências
+- Truco: regra paulista com o baralho espanhol de 40 cartas (sem 8 e 9): vira uma carta e a manilha é a seguinte (4 5 6 7 10 11 12 1 2 3), naipes das manilhas paus > copas > espadas > ouros; até 12 pontos; 1 contra 1 e 2 contra 2
+- Pôquer: Texas Hold'em sem limite, 2 a 8 jogadores, 1.000 fichas cada, blinds fixos 10/20, até alguém ficar com todas as fichas
+- Vinte e Um: sem multiplayer por enquanto
+- Quiz em grupo: rodadas escolhidas antes (curto 10, longo 20; em cada rodada cada jogador recebe uma pergunta na sua vez); na vez, responde ou passa; acerto +2, erro −1; passou, a pergunta vai para o próximo na ordem, que também pode responder ou passar; todos passaram, fica sem resposta; depois a vez segue normalmente
 
 Decisões provisórias, a confirmar com o André:
 - Minas sem desfazer; trocar de nível no meio descarta a partida sem contar derrota; números em cor neutra (sem as cores clássicas por número)

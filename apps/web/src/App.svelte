@@ -16,6 +16,7 @@
   import CriarSala from './telas/multi/Criar.svelte';
   import EntrarSala from './telas/multi/Entrar.svelte';
   import Sala from './telas/multi/Sala.svelte';
+  import PlacarMulti from './telas/multi/Placar.svelte';
   import Avisos from './lib/Avisos.svelte';
 
   type Area = 'multi' | 'jogos' | 'mais';
@@ -33,6 +34,7 @@
     '/multi/criar': { componente: CriarSala, area: 'multi', subtela: true },
     '/multi/entrar': { componente: EntrarSala, area: 'multi', subtela: true },
     '/multi/sala': { componente: Sala, area: 'multi', subtela: true },
+    '/multi/placar': { componente: PlacarMulti, area: 'multi', subtela: true },
     '/recordes': { componente: Recordes, area: 'mais', subtela: true },
     '/mais': { componente: Mais, area: 'mais' },
     '/mais/aparencia': { componente: Aparencia, area: 'mais', subtela: true },

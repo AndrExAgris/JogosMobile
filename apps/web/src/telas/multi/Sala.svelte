@@ -13,17 +13,18 @@
   import QrCodigo from '../../lib/multi/QrCodigo.svelte';
   import PartidaMulti from '../../lib/multi/PartidaMulti.svelte';
   import AvisoConexao from '../../lib/multi/AvisoConexao.svelte';
-  import PlacarSala from '../../lib/multi/PlacarSala.svelte';
+  import Miniatura from '../../jogos/Miniatura.svelte';
 
   const c = $derived(sala.vista);
   const saguao = $derived(c?.saguao ?? null);
   const souHost = $derived(!!c?.souHost);
   const cliente = $derived(sala.cliente);
   const presentes = $derived(saguao?.jogadores.filter((j) => j.conectado).length ?? 0);
-  /** Só os jogos que todos têm e que comportam quem está na sala. */
-  const disponiveis = $derived(
-    Object.values(JOGOS_MULTI).filter((j) => saguao?.jogosComuns.includes(j.id) && presentes >= j.min && presentes <= j.max),
-  );
+  /** Jogos que todos têm (na mesma versão); os que não comportam quem está na sala ficam apagados. */
+  const comuns = $derived(Object.values(JOGOS_MULTI).filter((j) => saguao?.jogosComuns.includes(j.id)));
+  const cabe = (j: { min: number; max: number }) => presentes >= j.min && presentes <= j.max;
+  const disponiveis = $derived(comuns.filter(cabe));
+  const partidas = $derived(saguao?.historico?.length ?? 0);
   const escolhido = $derived(saguao?.jogo ? JOGOS_MULTI[saguao.jogo] : null);
   /** Jogos que este aparelho tem e algum outro não (ou em outra versão). */
   const foraDeVersao = $derived(Object.values(JOGOS_MULTI).filter((j) => saguao && !saguao.jogosComuns.includes(j.id)).map((j) => j.nome));
@@ -100,30 +101,40 @@
           {/each}
         </div>
       </section>
-      <PlacarSala {saguao} membro={c.membro} />
+      <div class="grupo-acoes">
+        <button class="botao" type="button" onclick={() => ir('/multi/placar')}><Icone nome="trophy" /><span>Placar{partidas ? ` (${partidas} ${partidas === 1 ? 'partida' : 'partidas'})` : ''}</span></button>
+      </div>
 
       <section class="grupo-config">
         <h2 class="grupo-config-titulo">Jogo</h2>
         {#if souHost}
-          {#if disponiveis.length}
-            <div class="lista-config" role="radiogroup" aria-label="Jogo">
-              {#each disponiveis as j (j.id)}
-                {@const item = acharJogo(j.id)}
-                <button class="linha-config" type="button" role="radio" aria-checked={saguao.jogo === j.id} onclick={() => cliente?.escolher(j.id)}>
-                  <Icone nome={item?.icone ?? 'device-gamepad-2'} />
-                  <span class="linha-texto"><span class="linha-titulo">{j.nome}</span><span class="linha-descricao">{j.min === j.max ? `${j.min} jogadores` : `${j.min} a ${j.max} jogadores`}</span></span>
-                  {#if saguao.jogo === j.id}<Icone nome="check" classe="ja-sala-marcado" />{/if}
-                </button>
-              {/each}
-            </div>
-          {:else}
-            <p class="ui texto-2 ja-sem-margem">{presentes < 2 ? 'Esperando mais alguém entrar na sala.' : 'Nenhum jogo comporta esse número de jogadores ainda.'}</p>
+          {#if presentes < 2}
+            <p class="ui texto-2 ja-sem-margem">Esperando mais alguém entrar na sala.</p>
+          {:else if !disponiveis.length}
+            <p class="ui texto-2 ja-sem-margem">Nenhum jogo comporta esse número de jogadores ainda.</p>
           {/if}
+          <div class="ja-sala-jogos" role="radiogroup" aria-label="Jogo">
+            {#each comuns as j (j.id)}
+              {@const item = acharJogo(j.id)}
+              <button class="ja-sala-jogo" type="button" role="radio" aria-checked={saguao.jogo === j.id} disabled={!cabe(j)} onclick={() => cliente?.escolher(j.id)}>
+                <span class="ja-icone-jogo"><Miniatura id={j.id} icone={item?.icone ?? 'device-gamepad-2'} /></span>
+                <span class="ja-sala-jogo-nome">{j.nome}</span>
+                <span class="ja-sala-jogo-qtd">{j.min === j.max ? `${j.min} jogadores` : `${j.min} a ${j.max}`}</span>
+              </button>
+            {/each}
+          </div>
           {#if foraDeVersao.length}
             <p class="ui-pequeno texto-2 ja-sem-margem">{foraDeVersao.join(', ')} não {foraDeVersao.length === 1 ? 'aparece' : 'aparecem'} porque os aparelhos têm versões diferentes do app. Atualize o app em todos.</p>
           {/if}
         {:else}
-          <p class="ui texto-2 ja-sem-margem">{escolhido ? `O host escolheu ${escolhido.nome}. Esperando começar.` : 'O host está escolhendo o jogo.'}</p>
+          {#if escolhido}
+            <div class="ja-sala-escolhido">
+              <span class="ja-icone-jogo"><Miniatura id={escolhido.id} icone={acharJogo(escolhido.id)?.icone ?? 'device-gamepad-2'} /></span>
+              <span class="linha-texto"><span class="linha-titulo">{escolhido.nome}</span><span class="linha-descricao">O host escolheu. Esperando começar.</span></span>
+            </div>
+          {:else}
+            <p class="ui texto-2 ja-sem-margem">O host está escolhendo o jogo.</p>
+          {/if}
         {/if}
       </section>
 

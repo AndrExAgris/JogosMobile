@@ -131,6 +131,7 @@ rotate
 rotate-clockwise
 route
 route-2
+scale
 scan
 school
 send

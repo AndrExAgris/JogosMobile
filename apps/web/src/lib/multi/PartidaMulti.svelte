@@ -11,8 +11,8 @@
   import Jogadores from '../jogo/Jogadores.svelte';
   import Status from '../jogo/Status.svelte';
   import { sala } from './sala.svelte.ts';
+  import { ir } from '../rotas.svelte.ts';
   import AvisoConexao from './AvisoConexao.svelte';
-  import PlacarSala from './PlacarSala.svelte';
   import { TABULEIROS, type PropsTabuleiro } from './tabuleiros.ts';
 
   let { partida, fim, aoVoltar }: { partida: Partida; fim: FimPartida | null | undefined; aoVoltar: () => void } = $props();
@@ -35,6 +35,17 @@
   });
 
   let aviso = $state('');
+  let dialogoDesistir = $state<HTMLDialogElement>();
+  const ativos = $derived(partida.assentos.filter((a) => a >= 0).length);
+  const proposta = $derived(terminou ? null : partida.empate ?? null);
+  const souDaPartida = $derived(assento >= 0 && !terminou);
+  /** Recusado há pouco: espera dois lances para propor de novo. */
+  const podePropor = $derived(souDaPartida && !proposta && (partida.recusaEmpate === undefined || partida.versao >= partida.recusaEmpate + 2));
+  const nomeDe = (a: number) => perfis[a]?.perfil.apelido ?? `Jogador ${a + 1}`;
+  function desistir() {
+    dialogoDesistir?.close();
+    sala.cliente?.desistir();
+  }
   // Recusa do host (rara: a lógica local já barra quase tudo) aparece na linha de aviso.
   $effect(() => {
     const c = sala.cliente;
@@ -80,15 +91,48 @@
     {#if Tabuleiro && jogo}
       <Tabuleiro estado={partida.estado} visao={jogo.visao(partida.estado, assento)} {assento} {minhaVez} {agir} {terminou} nomes={nomesCurtos} />
     {/if}
+    {#if proposta}
+      {@const jaAceitei = proposta.aceitos.includes(assento)}
+      <div class="aviso" role="alert">
+        <Icone nome="scale" />
+        <div>
+          <p class="aviso-titulo">{proposta.de === assento ? 'Você propôs empate' : `${nomeDe(proposta.de)} propôs empate`}</p>
+          <p>{jaAceitei ? (ativos > 2 ? `Esperando os outros (${proposta.aceitos.length} de ${ativos} aceitaram).` : 'Esperando a resposta.') : 'Se aceitar, a partida acaba e ninguém ganha vitória.'}</p>
+        </div>
+      </div>
+      {#if !jaAceitei && souDaPartida}
+        <div class="grupo-acoes">
+          <button class="botao" type="button" onclick={() => sala.cliente?.responderEmpate(false)}><Icone nome="x" /><span>Recusar</span></button>
+          <button class="botao botao-primario" type="button" onclick={() => sala.cliente?.responderEmpate(true)}><Icone nome="check" /><span>Aceitar empate</span></button>
+        </div>
+      {/if}
+    {/if}
+    {#if souDaPartida && !proposta}
+      <div class="ja-multi-combinar">
+        <button class="botao botao-terciario" type="button" disabled={!podePropor} onclick={() => sala.cliente?.proporEmpate()}><Icone nome="scale" /><span>Propor empate</span></button>
+        <button class="botao botao-terciario" type="button" onclick={() => dialogoDesistir?.showModal()}><Icone nome="flag" /><span>Desistir</span></button>
+      </div>
+    {/if}
     {#if resultado}
       <div class="ja-fim">
         <div class="aviso" data-tipo={resultado.tipo} role="status">
           <Icone nome={resultado.tipo === 'sucesso' ? 'circle-check' : 'info-circle'} />
           <div><p class="aviso-titulo">{resultado.titulo}</p>{#if resultado.texto}<p>{resultado.texto}</p>{/if}</div>
         </div>
-        {#if v?.saguao}<PlacarSala saguao={v.saguao} jogo={partida.jogo} membro={v.membro} />{/if}
-        <div class="grupo-acoes"><button class="botao botao-primario" type="button" onclick={aoVoltar}><Icone nome="users" /><span>Voltar ao saguão</span></button></div>
+        <div class="grupo-acoes">
+          <button class="botao" type="button" onclick={() => ir('/multi/placar')}><Icone nome="trophy" /><span>Placar</span></button>
+          <button class="botao botao-primario" type="button" onclick={aoVoltar}><Icone nome="users" /><span>Voltar ao saguão</span></button>
+        </div>
       </div>
     {/if}
   </div>
 </Tela>
+
+<dialog class="dialogo" bind:this={dialogoDesistir} aria-labelledby="dd-t">
+  <h2 id="dd-t">Desistir da partida?</h2>
+  <p>{ativos > 2 ? 'Você sai desta partida e ela segue com os outros. Você continua na sala.' : 'O outro jogador ganha a partida, e ela conta no placar da sala.'}</p>
+  <div class="grupo-acoes">
+    <button class="botao botao-terciario" type="button" onclick={() => dialogoDesistir?.close()}><span>Continuar jogando</span></button>
+    <button class="botao botao-destrutivo" type="button" onclick={desistir}><Icone nome="flag" /><span>Desistir</span></button>
+  </div>
+</dialog>

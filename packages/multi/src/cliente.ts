@@ -167,6 +167,9 @@ export class Cliente {
   escolher(jogo: string | null, opcoes?: Record<string, string>) { this.mandar({ t: 'escolher', jogo, opcoes }); }
   iniciar() { this.mandar({ t: 'iniciar' }); }
   encerrarPartida() { this.mandar({ t: 'encerrar-partida' }); }
+  desistir() { this.mandar({ t: 'desistir' }); }
+  proporEmpate() { this.mandar({ t: 'propor-empate' }); }
+  responderEmpate(aceita: boolean) { this.mandar({ t: 'responder-empate', aceita }); }
   remover(membro: number) { this.mandar({ t: 'remover', membro }); }
   /** Host: dá mais uma espera para quem caiu. */
   esperar(membro: number) { this.mandar({ t: 'esperar', membro }); }
@@ -254,6 +257,9 @@ export class Cliente {
         this.partida = { ...p, estado: m.estado, versao: m.versao, restanteMs: m.restanteMs, ...(m.assentos ? { assentos: m.assentos } : {}) };
         break;
       }
+      case 'empate':
+        if (this.partida) this.partida = { ...this.partida, empate: m.proposta, ...(m.recusaEmpate !== undefined ? { recusaEmpate: m.recusaEmpate } : {}) };
+        break;
       case 'pausa':
         if (this.partida) this.partida = { ...this.partida, pausada: m.pausada, restanteMs: m.restanteMs };
         break;

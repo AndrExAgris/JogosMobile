@@ -32,6 +32,21 @@ export interface InfoJogador {
 /** Vitórias por jogo e por membro, enquanto a sala existir. */
 export type Placar = Record<string, Record<number, number>>;
 
+/** Uma partida terminada na sala (para a página do placar). */
+export interface ResultadoSala {
+  jogo: string;
+  /** Membros que jogaram e os que venceram. */
+  jogadores: number[];
+  vencedores: number[];
+  empate: boolean;
+  motivo?: string;
+  /** Acabou sem resultado (encerrada pelo host ou por saída). */
+  semResultado?: boolean;
+}
+
+/** Proposta de empate em andamento: quem propôs e quem já aceitou (assentos). */
+export interface PropostaEmpate { de: number; aceitos: number[] }
+
 export interface Saguao {
   mandato: number;
   hostMembro: number;
@@ -42,6 +57,8 @@ export interface Saguao {
   /** Jogos que todos os aparelhos têm na mesma versão. */
   jogosComuns: string[];
   placar: Placar;
+  /** Partidas terminadas nesta sala, da mais antiga à mais nova (no máximo 100). */
+  historico?: ResultadoSala[];
 }
 
 export interface Partida {
@@ -58,6 +75,12 @@ export interface Partida {
   pausada: boolean;
   /** Tempo restante da fase com prazo, se houver. O host manda durações, nunca horários. */
   restanteMs: number | null;
+  /** Membro em cada assento no começo (os que saíram no meio continuam aqui). */
+  jogaram?: number[];
+  /** Proposta de empate esperando resposta. */
+  empate?: PropostaEmpate | null;
+  /** Versão do estado em que a última proposta foi recusada (nova proposta só alguns lances depois). */
+  recusaEmpate?: number;
 }
 
 export interface Snapshot {
@@ -106,7 +129,10 @@ export type MsgCliente =
   | { t: 'remover'; membro: number }
   | { t: 'esperar'; membro: number }
   | { t: 'sair' }
-  | { t: 'pedir-snapshot' };
+  | { t: 'pedir-snapshot' }
+  | { t: 'desistir' }
+  | { t: 'propor-empate' }
+  | { t: 'responder-empate'; aceita: boolean };
 
 export type MsgHost =
   | { t: 'boas-vindas'; membro: number; token: string; mandato: number }
@@ -123,6 +149,7 @@ export type MsgHost =
       /** Mudou quem está em cada assento (alguém saiu no meio: membro -1). */
       assentos?: number[];
     }
+  | { t: 'empate'; proposta: PropostaEmpate | null; recusaEmpate?: number }
   | { t: 'pausa'; pausada: boolean; restanteMs: number | null }
   | { t: 'recusada'; acaoId: string; motivo: string }
   | { t: 'fim-partida'; fim: import('./contrato.ts').FimPartida | null; placar: Placar }
