@@ -1,16 +1,30 @@
 /**
  * A sala multiplayer do app: no máximo uma por vez, viva enquanto o app estiver aberto
  * (independente da tela). No aparelho do host roda o `Host` e o servidor nativo; em
- * todos, um `Cliente`. As telas leem daqui; `tique` muda a cada novidade do cliente.
+ * todos, um `Cliente`. As telas leem `vista` (um retrato novo a cada novidade).
+ *
+ * Quedas: o cliente que perde a conexão tenta voltar sozinho, pelo token. Se o host não
+ * volta em `hostAusente`, o sucessor (primeiro do ranking) recebe "Criar nova sala?" e os
+ * outros procuram por ele no IP que já conhecem. O estado da sala fica salvo no aparelho
+ * para voltar mesmo se o app for fechado.
  */
 import {
   Cliente, Host, PROTOCOLO, TEMPOS, aleatorioTexto, codificarConvite, ipDoWifi, parLocal,
-  type Convite, type Perfil,
+  type Convite, type Perfil, type Snapshot,
 } from '@ja/multi';
 import { JOGOS_MULTI } from '@ja/multi/jogos';
+import { apagar, gravar, ler } from '../armazenamento.ts';
 import { nativo } from '../plataforma.ts';
-import { abrirServidor, type ServidorAberto } from './nativo.ts';
+import { abrirServidor, enderecosLocais, type ServidorAberto } from './nativo.ts';
 import { conectarWs } from './ws.ts';
+
+/** Situação da reconexão, para a tela. */
+export type Reconexao =
+  | { fase: 'tentando' }
+  /** Este aparelho é o sucessor: pode criar a sala nova. */
+  | { fase: 'sucessor'; eraHost?: boolean }
+  /** Esperando o sucessor criar a sala nova. */
+  | { fase: 'esperando'; nome: string };
 
 /** Retrato do cliente para as telas: um objeto novo a cada novidade (o Svelte vê a troca). */
 export interface VistaSala {
@@ -23,46 +37,72 @@ export interface VistaSala {
   erro: Cliente['erro'];
   encerradaPor: string | null;
   ultimaRecusa: string | null;
+  reconexao: Reconexao | null;
 }
 
+interface SalaSalva {
+  convite: Convite;
+  perfil: Perfil;
+  token: string;
+  membro: number;
+  mandato: number;
+  souHost: boolean;
+  snapshot: Snapshot;
+  salvaEm: number;
+}
+
+const CHAVE = 'multi:sala';
+/** Sala salva mais velha que isso não é oferecida de volta. */
+const VALIDADE_SALVA = 3 * 60 * 60 * 1000;
+const PORTAS = [8765, 8766, 8767];
+
 class SalaApp {
-  /** Muda a cada novidade da sala. */
   tique = $state(0);
   vista = $state.raw<VistaSala | null>(null);
+  /** Texto do QR (o convite da sala atual). */
+  qr = $state<string | null>(null);
+  /** Há uma sala salva no aparelho (o app foi fechado com ela aberta). */
+  salva = $state<SalaSalva | null>(null);
+
   private _cliente: Cliente | null = null;
   private host: Host | null = null;
   private servidor: ServidorAberto | null = null;
   private desligar: (() => void) | null = null;
-  /** Texto do QR (só existe no aparelho do host). */
-  qr = $state<string | null>(null);
-  convite: Convite | null = null;
+  private convite: Convite | null = null;
+  private perfil: Perfil | null = null;
+  private reconexao: Reconexao | null = null;
+  private tentativas: { ativo: boolean; desde: number; timer: number } | null = null;
+  private sondagem = 0;
+  private salvar = 0;
+
+  constructor() {
+    void ler<SalaSalva>('preferencias', CHAVE).then((s) => {
+      if (s && Date.now() - s.salvaEm < VALIDADE_SALVA) this.salva = s;
+      else if (s) void apagar('preferencias', CHAVE);
+    });
+  }
 
   get cliente(): Cliente | null { void this.tique; return this._cliente; }
   get ativa(): boolean { const v = this.vista; return !!v && v.situacao !== 'encerrada' && v.situacao !== 'recusado'; }
   get souHost(): boolean { void this.tique; return !!this.host; }
 
-  private ligar(c: Cliente) {
-    this.desligar?.();
-    this._cliente = c;
-    this.desligar = c.ouvir(() => this.atualizar());
-    this.atualizar();
-  }
-
-  private atualizar() {
-    const c = this._cliente;
-    this.vista = c ? {
-      situacao: c.situacao, membro: c.membro, souHost: c.souHost, saguao: c.saguao, partida: c.partida,
-      ultimaPartida: c.ultimaPartida, erro: c.erro, encerradaPor: c.encerradaPor, ultimaRecusa: c.ultimaRecusa,
-    } : null;
-    this.tique++;
-  }
+  // ---------- criar e entrar ----------
 
   /** Cria a sala na rede Wi-Fi atual. Devolve o motivo, se não deu. */
   async criarNestaRede(perfil: Perfil): Promise<string | null> {
     if (!nativo) return 'O multiplayer funciona no app Android.';
     await this.sair();
     const codigo = aleatorioTexto(10);
-    const host = new Host({ codigo, jogos: JOGOS_MULTI });
+    return this.virarHost(perfil, codigo, null);
+  }
+
+  /** Sobe host e servidor neste aparelho; com `continuar`, assume uma sala que já existia. */
+  private async virarHost(perfil: Perfil, codigo: string, continuar: { snapshot: Snapshot; token: string; membro: number } | null): Promise<string | null> {
+    const host = new Host({
+      codigo, jogos: JOGOS_MULTI,
+      continuar: continuar ? { snapshot: continuar.snapshot, meuToken: continuar.token } : undefined,
+      aoSuperado: () => void this.rebaixar(),
+    });
     let servidor: ServidorAberto;
     try {
       servidor = await abrirServidor((c) => host.aceitar(c));
@@ -80,11 +120,13 @@ class SalaApp {
     this.servidor = servidor;
     this.convite = { protocolo: PROTOCOLO, codigo, ip, porta: servidor.porta };
     this.qr = codificarConvite(this.convite);
-    const cliente = new Cliente({ codigo, perfil: $state.snapshot(perfil), jogos: JOGOS_MULTI, endereco: ip });
+    this.perfil = perfil;
+    const cliente = this._cliente && continuar ? this._cliente : this.novoCliente(perfil, codigo, ip);
     const [a, b] = parLocal();
     host.aceitar(b, true);
     this.ligar(cliente);
     cliente.conectar(a);
+    this.vigiarHost();
     return null;
   }
 
@@ -105,22 +147,226 @@ class SalaApp {
     }
     this.convite = convite;
     this.qr = codificarConvite(convite);
-    const cliente = new Cliente({ codigo: convite.codigo, perfil: $state.snapshot(perfil), jogos: JOGOS_MULTI });
+    this.perfil = perfil;
+    let ip: string | undefined;
+    if (nativo) try { ip = ipDoWifi(await enderecosLocais()) ?? undefined; } catch { /* sem IP: não pode virar host */ }
+    const cliente = this.novoCliente(perfil, convite.codigo, ip);
     this.ligar(cliente);
     cliente.conectar(canal);
     return null;
   }
 
+  private novoCliente(perfil: Perfil, codigo: string, endereco?: string, token?: string) {
+    return new Cliente({ codigo, perfil: $state.snapshot(perfil), jogos: JOGOS_MULTI, endereco, token });
+  }
+
+  /** Volta para a sala salva (o app tinha sido fechado com ela aberta). */
+  async voltarParaSalva(): Promise<void> {
+    const s = this.salva;
+    if (!s) return;
+    this.salva = null;
+    const cliente = this.novoCliente(s.perfil, s.convite.codigo, undefined, s.token);
+    cliente.restaurar(s.snapshot, s.membro, s.mandato);
+    this.convite = s.convite;
+    this.qr = codificarConvite(s.convite);
+    this.perfil = s.perfil;
+    this.ligar(cliente);
+    // Era o host: ninguém mais tem o servidor dele. Pode reabrir a sala logo.
+    this.salvaEraHost = s.souHost;
+    this.reconectar(s.souHost);
+  }
+
+  // ---------- quedas ----------
+
+  /**
+   * Tenta voltar à sala: o host atual e, se ele sumiu, o sucessor. Passado `hostAusente`
+   * sem host, o sucessor recebe a pergunta "Criar nova sala?".
+   */
+  private reconectar(jaSouSucessor = false) {
+    if (this.tentativas?.ativo) return;
+    this.tentativas = { ativo: true, desde: Date.now(), timer: 0 };
+    this.reconexao = jaSouSucessor ? { fase: 'sucessor', eraHost: this.salvaEraHost } : { fase: 'tentando' };
+    this.atualizar();
+    const t = this.tentativas;
+    const tentar = async () => {
+      const c = this._cliente;
+      if (!t.ativo || !c || this.tentativas !== t) return;
+      const enderecos = this.candidatos();
+      for (const [ip, porta] of enderecos) {
+        if (!t.ativo) return;
+        try {
+          const canal = await conectarWs(`ws://${ip}:${porta}`, 2000);
+          if (!t.ativo || this._cliente !== c) { canal.fechar(); return; }
+          t.ativo = false;
+          this.tentativas = null;
+          this.reconexao = null;
+          if (this.convite) { this.convite = { ...this.convite, ip, porta }; this.qr = codificarConvite(this.convite); }
+          c.conectar(canal);
+          return;
+        } catch { /* próximo endereço */ }
+      }
+      if (!t.ativo) return;
+      if (this.reconexao?.fase === 'tentando' && Date.now() - t.desde > TEMPOS.hostAusente) {
+        const suc = c.sucessor;
+        if (suc && suc.membro === c.membro) this.reconexao = { fase: 'sucessor' };
+        else {
+          const nome = c.saguao?.jogadores.find((j) => j.membro === suc?.membro)?.perfil.apelido ?? 'o próximo jogador';
+          this.reconexao = { fase: 'esperando', nome };
+        }
+        this.atualizar();
+      }
+      t.timer = window.setTimeout(() => void tentar(), 1500);
+    };
+    void tentar();
+  }
+
+  /** Endereços onde a sala pode estar: o host conhecido e o sucessor. */
+  private candidatos(): [string, number][] {
+    const c = this._cliente;
+    const lista: [string, number][] = [];
+    if (this.convite) lista.push([this.convite.ip, this.convite.porta]);
+    const suc = c?.sucessor;
+    if (suc?.endereco && suc.membro !== c?.membro) for (const p of PORTAS) lista.push([suc.endereco, p]);
+    return lista.filter(([ip, p], i) => lista.findIndex(([j, q]) => j === ip && q === p) === i);
+  }
+
+  private pararTentativas() {
+    if (this.tentativas) { this.tentativas.ativo = false; clearTimeout(this.tentativas.timer); }
+    this.tentativas = null;
+    this.reconexao = null;
+  }
+
+  /** Sucessor: cria a sala nova, com a partida de onde parou. */
+  async criarComoSucessor(): Promise<string | null> {
+    const c = this._cliente;
+    const snapshot = c?.paraSucessao();
+    if (!c || !snapshot || !this.convite || !this.perfil || c.membro === null) return 'Não há o que retomar.';
+    this.pararTentativas();
+    const motivo = await this.virarHost(this.perfil, this.convite.codigo, { snapshot, token: c.token!, membro: c.membro });
+    if (motivo) this.reconectar(true);
+    this.atualizar();
+    return motivo;
+  }
+
+  /**
+   * Este host ficou para trás (outro aparelho já assumiu com mandato maior): fecha o
+   * servidor e entra na sala nova como jogador comum, no mesmo lugar.
+   */
+  private async rebaixar() {
+    const host = this.host, servidor = this.servidor;
+    this.host = null;
+    this.servidor = null;
+    clearInterval(this.sondagem);
+    host?.fechar('Esta sala passou para outro host.');
+    await servidor?.parar().catch(() => {});
+    this.reconectar();
+  }
+
+  /**
+   * No host: se todos os outros sumiram por `hostAusente`, talvez a rede dele tenha caído
+   * e outro tenha assumido. Sonda o sucessor; se lá houver host com mandato maior, sai do caminho.
+   */
+  private vigiarHost() {
+    clearInterval(this.sondagem);
+    this.sondagem = window.setInterval(() => {
+      const c = this._cliente, host = this.host;
+      if (!c || !host || !c.saguao) return;
+      const outros = c.saguao.jogadores.filter((j) => !j.host);
+      if (!outros.length || outros.some((j) => j.conectado)) { this.sozinhoDesde = 0; return; }
+      this.sozinhoDesde ||= Date.now();
+      if (Date.now() - this.sozinhoDesde < TEMPOS.hostAusente) return;
+      const suc = c.sucessor;
+      if (!suc?.endereco || !this.convite) return;
+      const sonda = this.novoCliente(this.perfil!, this.convite.codigo, undefined, c.token);
+      sonda.restaurar(c.paraSucessao()!, c.membro!, c.mandato);
+      void (async () => {
+        for (const p of PORTAS) {
+          try {
+            const canal = await conectarWs(`ws://${suc.endereco}:${p}`, 1500);
+            const pare = sonda.ouvir(() => {
+              if (sonda.situacao !== 'conectado') return;
+              pare();
+              if (sonda.mandato > c.mandato && this.host === host) {
+                // Já existe sala mais nova: fica lá, como jogador.
+                this.host = null;
+                const servidor = this.servidor;
+                this.servidor = null;
+                clearInterval(this.sondagem);
+                host.fechar('Esta sala passou para outro host.');
+                void servidor?.parar();
+                this.convite = { ...this.convite!, ip: suc.endereco!, porta: p };
+                this.qr = codificarConvite(this.convite);
+                this.ligar(sonda);
+              } else sonda.desconectar();
+            });
+            sonda.conectar(canal);
+            return;
+          } catch { /* sem sala ali */ }
+        }
+      })();
+      this.sozinhoDesde = Date.now();
+    }, 3000);
+  }
+  private sozinhoDesde = 0;
+  private salvaEraHost = false;
+
+  // ---------- ciclo ----------
+
+  private ligar(c: Cliente) {
+    this.desligar?.();
+    this._cliente = c;
+    this.desligar = c.ouvir(() => this.mudou());
+    this.mudou();
+  }
+
+  private mudou() {
+    const c = this._cliente;
+    // Caiu sem querer: tenta voltar sozinho.
+    if (c && c.situacao === 'desconectado' && !this.host && !this.tentativas?.ativo) this.reconectar();
+    if (c && (c.situacao === 'encerrada' || c.situacao === 'recusado')) { this.pararTentativas(); void apagar('preferencias', CHAVE); }
+    else this.agendarSalvar();
+    this.atualizar();
+  }
+
+  private agendarSalvar() {
+    clearTimeout(this.salvar);
+    this.salvar = window.setTimeout(() => {
+      const c = this._cliente;
+      const snapshot = c?.paraSucessao();
+      if (!c || !snapshot || !this.convite || !this.perfil || c.membro === null || !c.token) return;
+      const s: SalaSalva = {
+        convite: this.convite, perfil: $state.snapshot(this.perfil), token: c.token, membro: c.membro, mandato: c.mandato,
+        souHost: !!this.host, snapshot: JSON.parse(JSON.stringify(snapshot)), salvaEm: Date.now(),
+      };
+      void gravar('preferencias', CHAVE, s);
+    }, 400);
+  }
+
+  private atualizar() {
+    const c = this._cliente;
+    this.vista = c ? {
+      situacao: c.situacao, membro: c.membro, souHost: c.souHost, saguao: c.saguao, partida: c.partida,
+      ultimaPartida: c.ultimaPartida, erro: c.erro, encerradaPor: c.encerradaPor, ultimaRecusa: c.ultimaRecusa,
+      reconexao: this.reconexao,
+    } : null;
+    this.tique++;
+  }
+
   /** Sai da sala. No host, encerra a sala para todos. */
   async sair() {
     const c = this._cliente, host = this.host, servidor = this.servidor;
+    this.pararTentativas();
+    clearInterval(this.sondagem);
+    clearTimeout(this.salvar);
     this.host = null;
     this.servidor = null;
     this.qr = null;
     this.convite = null;
-    if (c && c.situacao !== 'encerrada') c.sair();
+    this.salva = null;
+    void apagar('preferencias', CHAVE);
     this.desligar?.();
     this.desligar = null;
+    if (c && c.situacao !== 'encerrada') c.sair();
     this._cliente = null;
     host?.fechar('O host encerrou a sala.');
     if (servidor) await servidor.parar().catch(() => {});

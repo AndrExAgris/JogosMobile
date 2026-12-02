@@ -42,6 +42,10 @@ export class Cliente {
   encerradaPor: string | null = null;
   latencia: number | null = null;
   ranking: Snapshot['ranking'] = [];
+  tokens: Snapshot['tokens'] = {};
+  removidos: string[] = [];
+  /** Ids das últimas ações aplicadas na partida atual (vão para um novo host). */
+  aplicadas: string[] = [];
   /** Passou do tempo sem notícia do host. */
   hostAusente = false;
 
@@ -87,6 +91,7 @@ export class Cliente {
     });
     this.mandar({
       t: 'entrar', protocolo: PROTOCOLO, codigo: this.o.codigo, perfil: this.o.perfil, token: this.token, endereco: this.o.endereco,
+      mandato: this.mandato || undefined, partida: this.partida, acoes: this.partida ? [...this.aplicadas] : undefined,
       jogos: Object.fromEntries(Object.values(this.o.jogos).map((j) => [j.id, j.versao])),
     });
     this.vida();
@@ -163,6 +168,40 @@ export class Cliente {
   iniciar() { this.mandar({ t: 'iniciar' }); }
   encerrarPartida() { this.mandar({ t: 'encerrar-partida' }); }
   remover(membro: number) { this.mandar({ t: 'remover', membro }); }
+  /** Host: dá mais uma espera para quem caiu. */
+  esperar(membro: number) { this.mandar({ t: 'esperar', membro }); }
+
+  /**
+   * O que este aparelho sabe da sala, para virar host se o atual sumir (sucessão). Null se
+   * ainda não recebeu nada.
+   */
+  paraSucessao(): Snapshot | null {
+    if (!this.saguao || !this.token) return null;
+    return {
+      saguao: this.saguao, partida: this.partida, ultimasAcoes: [...this.aplicadas], ranking: this.ranking,
+      tokens: this.tokens, removidos: this.removidos,
+    };
+  }
+
+  /** Volta ao estado salvo no aparelho (app fechado no meio da sala), antes de reconectar. */
+  restaurar(s: Snapshot, membro: number, mandato: number) {
+    this.membro = membro;
+    this.mandato = mandato;
+    this.aplicarSnapshot(s);
+  }
+
+  /** Quem assume se o host sumir: o primeiro do ranking que não seja o próprio host. */
+  get sucessor(): Snapshot['ranking'][number] | null {
+    const host = this.saguao?.hostMembro;
+    return this.ranking.find((r) => r.membro !== host) ?? null;
+  }
+
+  /** Fecha a conexão sem sair da sala (o lugar continua guardado pelo token). */
+  desconectar() {
+    this.desligarCanal();
+    if (this.situacao === 'conectando' || this.situacao === 'conectado') this.situacao = 'desconectado';
+    this.avisar();
+  }
 
   sair() {
     this.mandar({ t: 'sair' });
@@ -185,18 +224,30 @@ export class Cliente {
       case 'boas-vindas':
         this.membro = m.membro;
         this.token = m.token;
-        this.mandato = m.mandato;
+        this.mandato = Math.max(this.mandato, m.mandato);
         this.situacao = 'conectado';
         break;
       case 'snapshot': this.aplicarSnapshot(m.snapshot); break;
-      case 'saguao': this.saguao = m.saguao; this.placar = m.saguao.placar; break;
+      case 'saguao':
+        this.saguao = m.saguao;
+        this.placar = m.saguao.placar;
+        this.mandato = Math.max(this.mandato, m.saguao.mandato);
+        this.ranking = m.sucessao.ranking;
+        this.tokens = m.sucessao.tokens;
+        this.removidos = m.sucessao.removidos;
+        break;
       case 'iniciar':
         this.partida = m.partida;
         this.ultimaPartida = null;
         this.pendentes.clear();
+        this.aplicadas = [];
         break;
       case 'atualizacao': {
-        if (m.acaoId) this.pendentes.delete(m.acaoId);
+        if (m.acaoId) {
+          this.pendentes.delete(m.acaoId);
+          this.aplicadas.push(m.acaoId);
+          if (this.aplicadas.length > 64) this.aplicadas.shift();
+        }
         const p = this.partida;
         if (!p || m.versao <= p.versao) break;
         if (m.versao !== p.versao + 1) { this.mandar({ t: 'pedir-snapshot' }); break; }
@@ -221,6 +272,8 @@ export class Cliente {
         return; // sem avisar a interface a cada sinal
       case 'erro':
         this.erro = { codigo: m.codigo, texto: m.texto };
+        // Host ultrapassado (já existe outro, mais novo): não é recusa, é procurar o outro.
+        if (m.codigo === 'mandato') { this.desligarCanal(); this.situacao = 'desconectado'; break; }
         if (this.situacao === 'conectando' || ['protocolo', 'codigo', 'cheia', 'removido'].includes(m.codigo)) this.situacao = 'recusado';
         break;
       case 'encerrada':
@@ -235,8 +288,11 @@ export class Cliente {
   private aplicarSnapshot(s: Snapshot) {
     this.saguao = s.saguao;
     this.placar = s.saguao.placar;
-    this.mandato = s.saguao.mandato;
+    this.mandato = Math.max(this.mandato, s.saguao.mandato);
     this.ranking = s.ranking;
+    this.tokens = s.tokens;
+    this.removidos = s.removidos;
+    this.aplicadas = [...s.ultimasAcoes];
     const antes = this.partida;
     this.partida = s.partida;
     if (!s.partida || (antes && antes.semente !== s.partida.semente)) { this.pendentes.clear(); return; }

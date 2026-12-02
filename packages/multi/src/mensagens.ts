@@ -25,6 +25,8 @@ export interface InfoJogador {
   latencia: number | null;
   /** Endereço (IP) pelo qual os outros alcançam esse aparelho, se ele virar host. */
   endereco?: string;
+  /** Caiu na partida e a espera pela volta acabou: o host decide entre esperar mais e remover. */
+  esperaVencida?: boolean;
 }
 
 /** Vitórias por jogo e por membro, enquanto a sala existir. */
@@ -65,9 +67,18 @@ export interface Snapshot {
   ultimasAcoes: string[];
   /** Ordem de sucessão: menor latência primeiro, com desempate pela ordem de entrada. */
   ranking: { membro: number; endereco?: string; latencia: number | null }[];
+  /**
+   * Token de cada membro, para que qualquer um possa virar host e reconhecer os outros.
+   * Vai para todos: a sala é presencial e o projeto confia nas pessoas.
+   */
+  tokens: Record<number, string>;
+  /** Tokens de quem o host tirou da sala (não voltam, nem com outro host). */
+  removidos: string[];
 }
 
-export type CodigoErro = 'protocolo' | 'codigo' | 'cheia' | 'removido' | 'nao-host' | 'jogo' | 'invalida';
+export type Sucessao = Pick<Snapshot, 'ranking' | 'tokens' | 'removidos'>;
+
+export type CodigoErro = 'protocolo' | 'codigo' | 'cheia' | 'removido' | 'nao-host' | 'jogo' | 'invalida' | 'mandato';
 
 export type MsgCliente =
   | {
@@ -80,6 +91,12 @@ export type MsgCliente =
       /** Token de assento de quem está voltando. */
       token?: string;
       endereco?: string;
+      /** Mandato do último host que esse aparelho conheceu (host com mandato menor está ultrapassado). */
+      mandato?: number;
+      /** Partida que esse aparelho tem: o novo host adota a mais recente. */
+      partida?: Partida | null;
+      /** Ações já aplicadas nessa partida (para não aplicar de novo as reenviadas). */
+      acoes?: string[];
     }
   | { t: 'acao'; id: string; acao: unknown }
   | { t: 'vida'; n: number; envio: number; rtt?: number }
@@ -87,12 +104,13 @@ export type MsgCliente =
   | { t: 'iniciar' }
   | { t: 'encerrar-partida' }
   | { t: 'remover'; membro: number }
+  | { t: 'esperar'; membro: number }
   | { t: 'sair' }
   | { t: 'pedir-snapshot' };
 
 export type MsgHost =
   | { t: 'boas-vindas'; membro: number; token: string; mandato: number }
-  | { t: 'saguao'; saguao: Saguao }
+  | { t: 'saguao'; saguao: Saguao; sucessao: Sucessao }
   | { t: 'iniciar'; partida: Partida }
   | {
       t: 'atualizacao';

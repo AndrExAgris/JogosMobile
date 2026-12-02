@@ -53,7 +53,22 @@ export function montarSala(jogos: Record<string, QualquerJogo>, jogadores: numbe
     rede.esvaziar();
     clientes.push(c);
   }
-  return { rede, relogio, host, clientes, rnd, reconectar: (c: Cliente) => { c.conectar(rede.conectar(ENDERECO)!); } };
+  return { rede, relogio, host, clientes, rnd, reconectar: (c: Cliente, endereco = ENDERECO) => { c.conectar(rede.conectar(endereco)!); } };
+}
+
+/**
+ * Um passo de bot: um cliente que pode agir faz uma jogada válida ao acaso. Devolve false
+ * se ninguém pode jogar (partida acabada ou pausada).
+ */
+export function passoBot(jogo: QualquerJogo, clientes: Cliente[], rnd: { inteiro(n: number): number }): boolean {
+  const prontos = clientes.filter((c) => c.situacao === 'conectado' && c.minhaVez && !c.temPendentes);
+  if (!prontos.length) return false;
+  const c = prontos[rnd.inteiro(prontos.length)];
+  const jogadas = jogo.jogadasValidas!(c.partida!.estado, c.meuAssento);
+  if (!jogadas.length) throw new Error(`Jogador da vez sem jogadas: ${JSON.stringify(c.partida!.estado)}`);
+  const erro = c.agir(jogadas[rnd.inteiro(jogadas.length)]);
+  if (erro) throw new Error(`Jogada válida recusada: ${erro}`);
+  return true;
 }
 
 export function partidaComBots(o: OpcoesBots): ResultadoBots {

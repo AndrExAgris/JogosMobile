@@ -8,7 +8,7 @@ import { criarAleatorio } from '@ja/contrato';
 import type { FimPartida, QualquerJogo } from './contrato.ts';
 import {
   PROTOCOLO, codificar, decodificar,
-  type CodigoErro, type InfoJogador, type MsgCliente, type MsgHost, type Partida, type Perfil, type Placar, type Saguao, type Snapshot,
+  type CodigoErro, type InfoJogador, type MsgCliente, type MsgHost, type Partida, type Perfil, type Placar, type Saguao, type Snapshot, type Sucessao,
 } from './mensagens.ts';
 import { TEMPOS, type Tempos } from './tempos.ts';
 import { aleatorioTexto, relogioReal, type Canal, type Relogio } from './transporte.ts';
@@ -29,6 +29,8 @@ interface Membro {
   conectado: boolean;
   ultimoSinal: number;
   latencias: number[];
+  esperaVencida: boolean;
+  cancelarEspera: (() => void) | null;
 }
 
 export interface OpcoesHost {
@@ -40,7 +42,13 @@ export interface OpcoesHost {
   max?: number;
   /** Gerador de textos aleatórios (tokens, sementes); os testes passam um determinístico. */
   aleatorio?: () => string;
-  mandato?: number;
+  /**
+   * Sucessão: continua a sala a partir do que este aparelho sabia (snapshot), com mandato
+   * maior. `meuToken` é o token do próprio aparelho, que passa a ser o host.
+   */
+  continuar?: { snapshot: Snapshot; meuToken: string };
+  /** Um aparelho chegou dizendo que já existe host com mandato maior: este host ficou para trás. */
+  aoSuperado?: () => void;
 }
 
 export class Host {
@@ -65,6 +73,8 @@ export class Host {
   private prazoRestante: number | null = null;
   private pararVigia: (() => void) | null = null;
   private fechado = false;
+  private readonly aoSuperado?: () => void;
+  private ordemAvisada = '';
 
   constructor(o: OpcoesHost) {
     this.codigo = o.codigo;
@@ -73,8 +83,41 @@ export class Host {
     this.tempos = { ...TEMPOS, ...o.tempos };
     this.max = o.max ?? MAX_JOGADORES;
     this.aleatorio = o.aleatorio ?? (() => aleatorioTexto());
-    this.mandato = o.mandato ?? 1;
+    this.mandato = 1;
+    this.aoSuperado = o.aoSuperado;
+    if (o.continuar) this.retomar(o.continuar.snapshot, o.continuar.meuToken);
     this.vigiar();
+  }
+
+  /** Monta a sala a partir do snapshot de um cliente (sucessão de host). */
+  private retomar(s: Snapshot, meuToken: string) {
+    this.mandato = s.saguao.mandato + 1;
+    this.removidos = new Set(s.removidos);
+    this.jogo = s.saguao.jogo;
+    this.opcoes = { ...s.saguao.opcoes };
+    this.placar = JSON.parse(JSON.stringify(s.saguao.placar));
+    for (const j of s.saguao.jogadores) {
+      const token = s.tokens[j.membro];
+      if (!token) continue;
+      this.membros.push({
+        membro: j.membro, token, perfil: j.perfil, jogos: {}, host: token === meuToken, endereco: j.endereco,
+        canal: null, seq: 0, conectado: false, ultimoSinal: 0, latencias: [], esperaVencida: false, cancelarEspera: null,
+      });
+    }
+    this.proximoMembro = Math.max(0, ...this.membros.map((m) => m.membro)) + 1;
+    if (s.partida) {
+      this.partida = { ...s.partida, pausada: true };
+      this.prazoRestante = s.partida.restanteMs;
+      for (const id of s.ultimasAcoes) this.lembrarAcao(id);
+      for (const m of this.membros) this.comecarEspera(m);
+    }
+  }
+
+  private lembrarAcao(id: string) {
+    if (this.acoesSet.has(id)) return;
+    this.acoes.push(id);
+    this.acoesSet.add(id);
+    if (this.acoes.length > LEMBRAR_ACOES) this.acoesSet.delete(this.acoes.shift()!);
   }
 
   // ---------- conexões ----------
@@ -113,6 +156,12 @@ export class Host {
     };
     if (m.protocolo !== PROTOCOLO) return recusar('protocolo', 'Atualize o app para entrar nesta sala.');
     if (m.codigo !== this.codigo) return recusar('codigo', 'Código da sala errado. Leia o QR de novo.');
+    if ((m.mandato ?? 0) > this.mandato) {
+      // Já existe um host mais novo: este ficou para trás e não aceita ninguém.
+      recusar('mandato', 'Esta sala já tem um host mais novo.');
+      this.aoSuperado?.();
+      return null;
+    }
     if (m.token && this.removidos.has(m.token)) return recusar('removido', 'O host tirou você desta sala.');
     let membro = m.token ? this.membros.find((x) => x.token === m.token) : undefined;
     if (membro) {
@@ -123,17 +172,21 @@ export class Host {
       if (antigo && antigo !== canal) antigo.fechar();
       membro.perfil = m.perfil;
       membro.jogos = m.jogos;
+      if (!membro.host && local) membro.host = !this.membros.some((x) => x.host && x !== membro);
       if (m.endereco ?? canal.remoto) membro.endereco = m.endereco ?? canal.remoto;
     } else {
       if (this.membros.length >= this.max) return recusar('cheia', `A sala está cheia (máximo de ${this.max}).`);
       membro = {
         membro: this.proximoMembro++, token: this.aleatorio(), perfil: m.perfil, jogos: m.jogos, host: local && !this.membros.some((x) => x.host),
         endereco: m.endereco ?? canal.remoto, canal, seq: 0, conectado: true, ultimoSinal: this.relogio.agora(), latencias: [],
+        esperaVencida: false, cancelarEspera: null,
       };
       this.membros.push(membro);
     }
     membro.conectado = true;
     membro.ultimoSinal = this.relogio.agora();
+    this.pararEspera(membro);
+    this.adotarPartida(m.partida, m.acoes);
     this.enviar(membro, { t: 'boas-vindas', membro: membro.membro, token: membro.token, mandato: this.mandato });
     this.enviar(membro, { t: 'snapshot', snapshot: this.snapshot() });
     this.atualizarPausa();
@@ -141,12 +194,44 @@ export class Host {
     return membro;
   }
 
+  /**
+   * Quem entra traz a partida que tem. Depois de uma troca de host, vale a mais recente
+   * (mesma semente, mais ações aplicadas), com as ações que ela já contém.
+   */
+  private adotarPartida(p: Partida | null | undefined, acoes: string[] | undefined) {
+    const atual = this.partida;
+    if (!p || !atual || p.semente !== atual.semente || p.versao <= atual.versao) return;
+    this.partida = { ...p, pausada: atual.pausada };
+    this.prazoRestante = p.restanteMs;
+    for (const id of acoes ?? []) this.lembrarAcao(id);
+    this.transmitir({ t: 'snapshot', snapshot: this.snapshot() });
+  }
+
   private marcarConexao(m: Membro, conectado: boolean) {
     if (m.conectado === conectado) return;
     m.conectado = conectado;
     if (!conectado && m.canal) { const c = m.canal; m.canal = null; c.fechar(); }
+    if (conectado) this.pararEspera(m); else this.comecarEspera(m);
     this.atualizarPausa();
     this.transmitirSaguao();
+  }
+
+  /** Quem cai no meio da partida tem `espera` para voltar; depois, o host decide. */
+  private comecarEspera(m: Membro) {
+    this.pararEspera(m);
+    if (!this.partida?.assentos.includes(m.membro) || m.host) return;
+    m.cancelarEspera = this.relogio.depois(this.tempos.espera, () => {
+      m.cancelarEspera = null;
+      if (m.conectado || !this.partida?.assentos.includes(m.membro)) return;
+      m.esperaVencida = true;
+      this.transmitirSaguao();
+    });
+  }
+
+  private pararEspera(m: Membro) {
+    m.cancelarEspera?.();
+    m.cancelarEspera = null;
+    m.esperaVencida = false;
   }
 
   /** Confere os sinais de vida: quem sumiu aparece como desconectado. */
@@ -155,6 +240,9 @@ export class Host {
       if (this.fechado) return;
       const agora = this.relogio.agora();
       for (const m of this.membros) if (m.conectado && agora - m.ultimoSinal > this.tempos.desconectado) this.marcarConexao(m, false);
+      // A ordem de sucessão mudou (latências): todos precisam saber quem assume.
+      const ordem = this.ranking().map((r) => r.membro).join();
+      if (ordem !== this.ordemAvisada) this.transmitirSaguao();
       this.pararVigia = this.relogio.depois(this.tempos.vida, passo);
     };
     this.pararVigia = this.relogio.depois(this.tempos.vida, passo);
@@ -183,6 +271,11 @@ export class Host {
       case 'iniciar': return this.iniciar(m);
       case 'encerrar-partida': return this.encerrarPartida(null);
       case 'remover': return this.remover(m, msg.membro);
+      case 'esperar': {
+        const x = this.membros.find((y) => y.membro === msg.membro);
+        if (x && !x.conectado) { this.comecarEspera(x); this.transmitirSaguao(); }
+        return;
+      }
     }
   }
 
@@ -244,11 +337,7 @@ export class Host {
     if ('erro' in r) return r.erro;
     p.estado = r.estado;
     p.versao++;
-    if (id) {
-      this.acoes.push(id);
-      this.acoesSet.add(id);
-      if (this.acoes.length > LEMBRAR_ACOES) this.acoesSet.delete(this.acoes.shift()!);
-    }
+    if (id) this.lembrarAcao(id);
     this.prazoRestante = null;
     this.armarPrazo();
     this.transmitir({ t: 'atualizacao', versao: p.versao, acaoId: id, assento, acao, estado: p.estado, restanteMs: p.restanteMs });
@@ -270,14 +359,25 @@ export class Host {
     this.transmitirSaguao();
   }
 
-  private remover(m: Membro, alvo: number) {
+  /**
+   * Alguém deixou a partida (removido pelo host ou saiu). Numa partida de 2, quem fica
+   * ganha por abandono (decidido com o André em 02/12/2026); com mais gente, por
+   * enquanto, a partida acaba sem placar.
+   */
+  private abandono(x: Membro) {
+    const p = this.partida;
+    if (!p) return;
+    const assento = p.assentos.indexOf(x.membro);
+    if (assento < 0) return;
+    if (p.assentos.length === 2) this.encerrarPartida({ vencedores: [1 - assento], motivo: `${x.perfil.apelido} saiu da partida` });
+    else this.encerrarPartida(null);
+  }
+
+  private remover(_m: Membro, alvo: number) {
     const x = this.membros.find((y) => y.membro === alvo);
     if (!x || x.host) return;
-    if (this.partida?.assentos.includes(alvo)) {
-      // O que fazer com a partida ainda vai ser decidido; por enquanto, só fora dela.
-      this.enviar(m, { t: 'erro', codigo: 'invalida', texto: 'Não dá para remover quem está na partida.' });
-      return;
-    }
+    this.pararEspera(x);
+    this.abandono(x);
     this.removidos.add(x.token);
     if (x.canal) {
       this.enviar(x, { t: 'erro', codigo: 'removido', texto: 'O host tirou você desta sala.' });
@@ -289,8 +389,8 @@ export class Host {
 
   private sair(m: Membro) {
     if (m.host) { this.fechar('O host encerrou a sala.'); return; }
-    // Quem sai no meio encerra a partida sem placar (provisório, junto da decisão sobre remover).
-    if (this.partida?.assentos.includes(m.membro)) this.encerrarPartida(null);
+    this.pararEspera(m);
+    this.abandono(m);
     this.membros = this.membros.filter((y) => y !== m);
     const c = m.canal;
     m.canal = null;
@@ -306,7 +406,7 @@ export class Host {
     this.fechado = true;
     this.pararVigia?.();
     this.cancelarPrazo();
-    for (const m of this.membros) { const c = m.canal; m.canal = null; c?.fechar(); }
+    for (const m of this.membros) { this.pararEspera(m); const c = m.canal; m.canal = null; c?.fechar(); }
   }
 
   // ---------- pausa e prazo ----------
@@ -350,14 +450,15 @@ export class Host {
   // ---------- estado público ----------
 
   private jogosComuns(): string[] {
+    // Depois de uma troca de host, quem ainda não voltou não sabe dizer os jogos: conta só quem está.
     return Object.values(this.jogos)
-      .filter((j) => this.membros.every((m) => m.jogos[j.id] === j.versao))
+      .filter((j) => this.membros.every((m) => !m.conectado && !Object.keys(m.jogos).length ? true : m.jogos[j.id] === j.versao))
       .map((j) => j.id);
   }
 
   private infoJogadores(): InfoJogador[] {
     return this.membros.map((m) => ({
-      membro: m.membro, perfil: m.perfil, conectado: m.conectado, host: m.host, endereco: m.endereco,
+      membro: m.membro, perfil: m.perfil, conectado: m.conectado, host: m.host, endereco: m.endereco, esperaVencida: m.esperaVencida || undefined,
       latencia: m.latencias.length ? Math.round(m.latencias.reduce((a, b) => a + b, 0) / m.latencias.length) : null,
     }));
   }
@@ -381,13 +482,21 @@ export class Host {
     return p;
   }
 
-  snapshot(): Snapshot {
-    const jogadores = this.infoJogadores().filter((j) => !j.host);
+  /** Ordem de sucessão: conectados primeiro, menor latência, desempate pela ordem de entrada. */
+  private ranking(): Snapshot['ranking'] {
     const ordem = new Map(this.membros.map((m, i) => [m.membro, i]));
-    const ranking = jogadores
-      .sort((a, b) => (a.latencia ?? Infinity) - (b.latencia ?? Infinity) || ordem.get(a.membro)! - ordem.get(b.membro)!)
+    return this.infoJogadores()
+      .filter((j) => !j.host)
+      .sort((a, b) => Number(b.conectado) - Number(a.conectado) || (a.latencia ?? Infinity) - (b.latencia ?? Infinity) || ordem.get(a.membro)! - ordem.get(b.membro)!)
       .map((j) => ({ membro: j.membro, endereco: j.endereco, latencia: j.latencia }));
-    return { saguao: this.saguao(), partida: this.partidaParaEnvio(), ultimasAcoes: [...this.acoes], ranking };
+  }
+
+  private sucessao(): Sucessao {
+    return { ranking: this.ranking(), tokens: Object.fromEntries(this.membros.map((m) => [m.membro, m.token])), removidos: [...this.removidos] };
+  }
+
+  snapshot(): Snapshot {
+    return { saguao: this.saguao(), partida: this.partidaParaEnvio(), ultimasAcoes: [...this.acoes], ...this.sucessao() };
   }
 
   /** Partida atual (para testes e para salvar em disco). */
@@ -402,7 +511,8 @@ export class Host {
   }
 
   private transmitirSaguao(exceto?: Membro) {
-    const saguao = this.saguao();
-    for (const m of this.membros) if (m !== exceto) this.enviar(m, { t: 'saguao', saguao });
+    const saguao = this.saguao(), sucessao = this.sucessao();
+    this.ordemAvisada = sucessao.ranking.map((r) => r.membro).join();
+    for (const m of this.membros) if (m !== exceto) this.enviar(m, { t: 'saguao', saguao, sucessao });
   }
 }

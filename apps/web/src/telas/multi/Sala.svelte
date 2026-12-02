@@ -12,6 +12,7 @@
   import Avatar from '../../lib/multi/Avatar.svelte';
   import QrCodigo from '../../lib/multi/QrCodigo.svelte';
   import PartidaMulti from '../../lib/multi/PartidaMulti.svelte';
+  import AvisoConexao from '../../lib/multi/AvisoConexao.svelte';
 
   const c = $derived(sala.vista);
   const saguao = $derived(c?.saguao ?? null);
@@ -57,7 +58,7 @@
     {#if c.situacao === 'conectando'}
       <p class="ui texto-2 ja-sem-margem">Entrando na sala…</p>
     {:else if c.situacao === 'desconectado'}
-      <div class="aviso" data-tipo="aviso" role="status"><Icone nome="plug-connected-x" /><div><p class="aviso-titulo">Conexão perdida</p><p>O aparelho perdeu a conexão com a sala.</p></div></div>
+      <AvisoConexao />
     {:else if c.situacao === 'recusado' || c.situacao === 'encerrada'}
       <div class="aviso" data-tipo={c.situacao === 'recusado' ? 'erro' : 'info'} role="status">
         <Icone nome={c.situacao === 'recusado' ? 'alert-triangle' : 'info-circle'} />
@@ -66,7 +67,8 @@
       <div class="grupo-acoes"><button class="botao botao-primario" type="button" onclick={sairDeVez}><span>Voltar ao multiplayer</span></button></div>
     {/if}
 
-    {#if saguao && (c.situacao === 'conectado' || c.situacao === 'desconectado')}
+    {#if c.situacao === 'conectado'}<AvisoConexao />{/if}
+    {#if saguao && (c.situacao === 'conectado' || (c.situacao === 'desconectado' && c.reconexao?.fase !== 'sucessor'))}
       {#if sala.qr}
         <section class="ja-sala-qr">
           {#if mostrarQr}

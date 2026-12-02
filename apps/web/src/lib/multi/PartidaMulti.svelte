@@ -11,6 +11,7 @@
   import Jogadores from '../jogo/Jogadores.svelte';
   import Status from '../jogo/Status.svelte';
   import { sala } from './sala.svelte.ts';
+  import AvisoConexao from './AvisoConexao.svelte';
   import { TABULEIROS, type PropsTabuleiro } from './tabuleiros.ts';
 
   let { partida, fim, aoVoltar }: { partida: Partida; fim: FimPartida | null | undefined; aoVoltar: () => void } = $props();
@@ -63,10 +64,13 @@
 <Tela titulo={jogo?.nome ?? 'Partida'} voltarPara="/multi" livre>
   <div class="ja-jogo ja-multi-partida">
     <Jogadores {nomes} vez={vez.length === 1 ? vez[0] : -1} />
-    {#if partida.pausada && !terminou}
+    <AvisoConexao />
+    {#if v?.reconexao && !terminou}
+      <!-- O aviso de conexão já diz o que está acontecendo. -->
+    {:else if partida.pausada && !terminou}
       <div class="aviso" data-tipo="aviso" role="status">
         <Icone nome="player-pause" />
-        <div><p class="aviso-titulo">Partida pausada</p><p>{caidos.length ? `${caidos.join(' e ')} perdeu a conexão. Esperando voltar…` : 'Esperando a conexão voltar…'}</p></div>
+        <div><p class="aviso-titulo">Partida pausada</p><p>{caidos.length ? `${caidos.join(' e ')} perdeu a conexão. Esperando voltar…` : 'Esperando a conexão voltar…'}{!v?.souHost && perfis.some((p) => p?.esperaVencida) ? ' O host decide se espera mais.' : ''}</p></div>
       </div>
     {:else}
       <Status texto={aviso || textoVez} />
