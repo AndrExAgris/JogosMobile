@@ -9,7 +9,7 @@
  * para voltar mesmo se o app for fechado.
  */
 import {
-  Cliente, Host, PROTOCOLO, TEMPOS, aleatorioTexto, codificarConvite, ipDoWifi, parLocal,
+  Cliente, Host, PROTOCOLO, TEMPOS, aleatorioTexto, codificarConvite, ipDoHotspot, ipDoWifi, parLocal,
   type Convite, type Perfil, type Snapshot,
 } from '@ja/multi';
 import { JOGOS_MULTI } from '@ja/multi/jogos';
@@ -17,14 +17,15 @@ import { apagar, gravar, ler } from '../armazenamento.ts';
 import { nativo } from '../plataforma.ts';
 import { abrirServidor, enderecosLocais, type ServidorAberto } from './nativo.ts';
 import { conectarWs } from './ws.ts';
+import { RedeSala, motivo, type DadosRede } from './rede.ts';
 
 /** Situação da reconexão, para a tela. */
 export type Reconexao =
   | { fase: 'tentando' }
   /** Este aparelho é o sucessor: pode criar a sala nova. */
   | { fase: 'sucessor'; eraHost?: boolean }
-  /** Esperando o sucessor criar a sala nova. */
-  | { fase: 'esperando'; nome: string };
+  /** Esperando o sucessor criar a sala nova (na rede do app, é preciso ler o QR novo). */
+  | { fase: 'esperando'; nome: string; lerQr?: boolean };
 
 /** Retrato do cliente para as telas: um objeto novo a cada novidade (o Svelte vê a troca). */
 export interface VistaSala {
@@ -74,6 +75,10 @@ class SalaApp {
   private tentativas: { ativo: boolean; desde: number; timer: number } | null = null;
   private sondagem = 0;
   private salvar = 0;
+  /** Este aparelho ligou o hotspot da sala ("Criar rede"). */
+  private hotspot = false;
+  /** Este aparelho está amarrado à rede do app de outro host. */
+  private naRedeDoHost = false;
 
   constructor() {
     void ler<SalaSalva>('preferencias', CHAVE).then((s) => {
@@ -96,8 +101,24 @@ class SalaApp {
     return this.virarHost(perfil, codigo, null);
   }
 
+  /** Cria a sala numa rede própria (hotspot do app), para lugares sem Wi-Fi. */
+  async criarRede(perfil: Perfil): Promise<string | null> {
+    if (!nativo) return 'O multiplayer funciona no app Android.';
+    await this.sair();
+    return this.virarHost(perfil, aleatorioTexto(10), null, true);
+  }
+
   /** Sobe host e servidor neste aparelho; com `continuar`, assume uma sala que já existia. */
-  private async virarHost(perfil: Perfil, codigo: string, continuar: { snapshot: Snapshot; token: string; membro: number } | null): Promise<string | null> {
+  private async virarHost(perfil: Perfil, codigo: string, continuar: { snapshot: Snapshot; token: string; membro: number } | null, comRede = false): Promise<string | null> {
+    let rede: (DadosRede & { ip?: string }) | null = null;
+    if (comRede) {
+      try {
+        rede = await RedeSala.criar();
+      } catch (e) {
+        return motivo(e, 'Não deu para criar a rede. Tente de novo.');
+      }
+      this.hotspot = true;
+    }
     const host = new Host({
       codigo, jogos: JOGOS_MULTI,
       continuar: continuar ? { snapshot: continuar.snapshot, meuToken: continuar.token } : undefined,
@@ -108,17 +129,19 @@ class SalaApp {
       servidor = await abrirServidor((c) => host.aceitar(c));
     } catch {
       host.fechar();
+      await this.desligarHotspot();
       return 'Não deu para abrir a sala neste aparelho. Feche e abra o app e tente de novo.';
     }
-    const ip = ipDoWifi(servidor.enderecos);
+    const ip = rede ? rede.ip ?? ipDoHotspot(servidor.enderecos) : ipDoWifi(servidor.enderecos);
     if (!ip) {
       host.fechar();
       await servidor.parar();
-      return 'Este celular não está numa rede Wi-Fi. Conecte o Wi-Fi (todos na mesma rede) e tente de novo.';
+      await this.desligarHotspot();
+      return rede ? 'A rede foi criada, mas o celular não recebeu um endereço nela. Tente de novo.' : 'Este celular não está numa rede Wi-Fi. Conecte o Wi-Fi (todos na mesma rede) e tente de novo.';
     }
     this.host = host;
     this.servidor = servidor;
-    this.convite = { protocolo: PROTOCOLO, codigo, ip, porta: servidor.porta };
+    this.convite = { protocolo: PROTOCOLO, codigo, ip, porta: servidor.porta, ...(rede ? { rede: { nome: rede.nome, senha: rede.senha, ...(rede.bssid ? { bssid: rede.bssid } : {}) } } : {}) };
     this.qr = codificarConvite(this.convite);
     this.perfil = perfil;
     const cliente = this._cliente && continuar ? this._cliente : this.novoCliente(perfil, codigo, ip);
@@ -137,23 +160,49 @@ class SalaApp {
         ? 'O app do host é mais novo. Atualize o app para entrar nesta sala.'
         : 'O app do host é mais antigo. Peça para ele atualizar o app.';
     }
-    if (convite.rede) return 'Esta sala usa a rede criada pelo app do host, que ainda não está pronta nesta versão.';
-    await this.sair();
+    // QR novo da mesma sala (o sucessor criou outra rede): continua com o mesmo lugar.
+    const mesma = this._cliente && this.convite?.codigo === convite.codigo ? this._cliente : null;
+    if (mesma) { this.pararTentativas(); await this.sairDaRedeDoHost(); } else await this.sair();
+    if (convite.rede) {
+      if (!nativo) return 'Esta sala usa a rede criada pelo app do host: entre pelo app Android.';
+      try {
+        await RedeSala.conectar(convite.rede);
+      } catch (e) {
+        return motivo(e, 'Não deu para entrar na rede da sala.');
+      }
+      this.naRedeDoHost = true;
+    }
     let canal;
     try {
       canal = await conectarWs(`ws://${convite.ip}:${convite.porta}`, TEMPOS.alcancarHost);
     } catch {
-      return 'Não deu para alcançar o host. Confira se os dois estão no mesmo Wi-Fi. Em rede de visitante ou de faculdade, os aparelhos costumam não se enxergar: peça para o host usar "Criar rede".';
+      await this.sairDaRedeDoHost();
+      return convite.rede
+        ? 'Entrou na rede da sala, mas não achou o host. Tente ler o QR de novo.'
+        : 'Não deu para alcançar o host. Confira se os dois estão no mesmo Wi-Fi. Em rede de visitante ou de faculdade, os aparelhos costumam não se enxergar: peça para o host usar "Criar rede".';
     }
     this.convite = convite;
     this.qr = codificarConvite(convite);
     this.perfil = perfil;
+    if (mesma) { mesma.conectar(canal); this.mudou(); return null; }
     let ip: string | undefined;
     if (nativo) try { ip = ipDoWifi(await enderecosLocais()) ?? undefined; } catch { /* sem IP: não pode virar host */ }
     const cliente = this.novoCliente(perfil, convite.codigo, ip);
     this.ligar(cliente);
     cliente.conectar(canal);
     return null;
+  }
+
+  private async desligarHotspot() {
+    if (!this.hotspot) return;
+    this.hotspot = false;
+    await RedeSala.parar().catch(() => {});
+  }
+
+  private async sairDaRedeDoHost() {
+    if (!this.naRedeDoHost) return;
+    this.naRedeDoHost = false;
+    await RedeSala.desconectar().catch(() => {});
   }
 
   private novoCliente(perfil: Perfil, codigo: string, endereco?: string, token?: string) {
@@ -211,7 +260,7 @@ class SalaApp {
         if (suc && suc.membro === c.membro) this.reconexao = { fase: 'sucessor' };
         else {
           const nome = c.saguao?.jogadores.find((j) => j.membro === suc?.membro)?.perfil.apelido ?? 'o próximo jogador';
-          this.reconexao = { fase: 'esperando', nome };
+          this.reconexao = { fase: 'esperando', nome, lerQr: !!this.convite?.rede };
         }
         this.atualizar();
       }
@@ -242,10 +291,12 @@ class SalaApp {
     const snapshot = c?.paraSucessao();
     if (!c || !snapshot || !this.convite || !this.perfil || c.membro === null) return 'Não há o que retomar.';
     this.pararTentativas();
-    const motivo = await this.virarHost(this.perfil, this.convite.codigo, { snapshot, token: c.token!, membro: c.membro });
-    if (motivo) this.reconectar(true);
+    const comRede = !!this.convite.rede;
+    if (comRede) await this.sairDaRedeDoHost();
+    const erro = await this.virarHost(this.perfil, this.convite.codigo, { snapshot, token: c.token!, membro: c.membro }, comRede);
+    if (erro) this.reconectar(true);
     this.atualizar();
-    return motivo;
+    return erro;
   }
 
   /**
@@ -259,6 +310,7 @@ class SalaApp {
     clearInterval(this.sondagem);
     host?.fechar('Esta sala passou para outro host.');
     await servidor?.parar().catch(() => {});
+    await this.desligarHotspot();
     this.reconectar();
   }
 
@@ -370,6 +422,8 @@ class SalaApp {
     this._cliente = null;
     host?.fechar('O host encerrou a sala.');
     if (servidor) await servidor.parar().catch(() => {});
+    await this.desligarHotspot();
+    await this.sairDaRedeDoHost();
     this.atualizar();
   }
 }

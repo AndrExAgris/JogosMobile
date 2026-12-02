@@ -48,6 +48,6 @@ export function ipDoWifi(enderecos: { interface: string; ip: string }[]): string
 
 /** IP do hotspot criado pelo app (ap0, swlan0, wlan1...), para o modo "Criar rede". */
 export function ipDoHotspot(enderecos: { interface: string; ip: string }[]): string | null {
-  const ap = enderecos.find((e) => /^(ap|swlan)/.test(e.interface)) ?? enderecos.find((e) => /^192\.168\.(43|49)\./.test(e.ip));
+  const ap = enderecos.find((e) => /^(ap|swlan|softap|wlan[1-9])/.test(e.interface)) ?? enderecos.find((e) => /^192\.168\.(43|49)\./.test(e.ip));
   return ap?.ip ?? null;
 }

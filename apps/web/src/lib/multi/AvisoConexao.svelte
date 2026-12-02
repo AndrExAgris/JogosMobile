@@ -6,12 +6,16 @@
   import { Icone } from '@ja/ui';
   import { ir } from '../rotas.svelte.ts';
   import { sala } from './sala.svelte.ts';
+  import QrCodigo from './QrCodigo.svelte';
 
   const v = $derived(sala.vista);
   const r = $derived(v?.reconexao ?? null);
   const naPartida = $derived(new Set(v?.partida?.assentos ?? []));
   const semVolta = $derived(v?.souHost ? (v.saguao?.jogadores.filter((j) => j.esperaVencida && naPartida.has(j.membro)) ?? []) : []);
   let ocupado = $state(false);
+  let verQr = $state(false);
+  /** No host, com a partida parada por alguém fora: o QR fica à mão para quem precisa entrar de novo. */
+  const qrParaVoltar = $derived(!!v?.souHost && !!v.partida?.pausada && !!sala.qr);
   let erro = $state('');
 
   async function criar() {
@@ -43,9 +47,17 @@
 {:else if r?.fase === 'esperando'}
   <div class="aviso" data-tipo="aviso" role="status">
     <span class="ponto-ao-vivo" aria-hidden="true"></span>
-    <div><p class="aviso-titulo">O host saiu</p><p>Esperando {r.nome} criar a nova sala…</p></div>
+    <div><p class="aviso-titulo">O host saiu</p><p>{r.lerQr ? `Quando ${r.nome} criar a nova sala, leia o QR que aparecer no celular dele.` : `Esperando ${r.nome} criar a nova sala…`}</p></div>
   </div>
-  <div class="grupo-acoes"><button class="botao botao-terciario" type="button" onclick={sair}><span>Sair da sala</span></button></div>
+  <div class="grupo-acoes">
+    <button class="botao botao-terciario" type="button" onclick={sair}><span>Sair da sala</span></button>
+    {#if r.lerQr}<button class="botao botao-primario" type="button" onclick={() => ir('/multi/entrar')}><Icone nome="scan" /><span>Ler o QR novo</span></button>{/if}
+  </div>
+{/if}
+
+{#if qrParaVoltar}
+  {#if verQr}<div class="ja-sala-qr"><QrCodigo texto={sala.qr!} /></div>{/if}
+  <div class="grupo-acoes"><button class="botao botao-terciario" type="button" onclick={() => (verQr = !verQr)}><Icone nome="qrcode" /><span>{verQr ? 'Esconder QR' : 'Mostrar QR para voltar'}</span></button></div>
 {/if}
 
 {#each semVolta as j (j.membro)}

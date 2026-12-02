@@ -35,7 +35,7 @@
 
   $effect(() => { if (!sala.vista) ir('/multi', true); });
   // Com gente na sala, o QR recolhe (dá para abrir de novo).
-  $effect(() => { if (presentes > 1) mostrarQr = false; });
+  $effect(() => { mostrarQr = presentes <= 1; });
 
   function pedirSair() {
     if (souHost && c?.situacao === 'conectado') dialogoSair?.showModal();
@@ -73,7 +73,7 @@
         <section class="ja-sala-qr">
           {#if mostrarQr}
             <QrCodigo texto={sala.qr} />
-            <p class="ui-pequeno texto-2 ja-sem-margem">Quem vai jogar abre o Minijogos, toca em Multiplayer, Entrar, e lê este QR. Todos no mesmo Wi-Fi.</p>
+            <p class="ui-pequeno texto-2 ja-sem-margem">Quem vai jogar abre o Minijogos, toca em Multiplayer, Entrar, e lê este QR.{sala.qr.includes('"w":') ? ' O Android pergunta se pode conectar à rede da sala: toque em Conectar.' : ' Todos no mesmo Wi-Fi.'}</p>
           {/if}
           <button class="botao botao-terciario" type="button" onclick={() => (mostrarQr = !mostrarQr)}><Icone nome="qrcode" /><span>{mostrarQr ? 'Esconder QR' : 'Mostrar QR para entrar'}</span></button>
         </section>

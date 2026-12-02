@@ -4,6 +4,7 @@ import android.os.Bundle;
 
 import com.getcapacitor.BridgeActivity;
 
+import io.github.andrexagris.jogosabertos.sala.RedeSalaPlugin;
 import io.github.andrexagris.jogosabertos.sala.ServidorSalaPlugin;
 
 public class MainActivity extends BridgeActivity {
@@ -11,6 +12,7 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         // Plugins próprios precisam ser registrados antes do onCreate da ponte.
         registerPlugin(ServidorSalaPlugin.class);
+        registerPlugin(RedeSalaPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }
