@@ -40,6 +40,8 @@ export interface JogoMulti<E = unknown, A = unknown, O extends Record<string, st
   versao: number;
   min: number;
   max: number;
+  /** Quantidades aceitas, quando nem todas entre min e max servem (Truco: 2 ou 4). */
+  quantidades?: number[];
   /** Jogadores em duplas (assentos pares contra ímpares). */
   duplas?: boolean;
   turno: ModeloTurno;
@@ -77,3 +79,11 @@ export interface JogoMulti<E = unknown, A = unknown, O extends Record<string, st
 export type QualquerJogo = JogoMulti<any, any, any, any>;
 
 export const recusar = (erro: string): { erro: string } => ({ erro });
+
+/** O jogo aceita essa quantidade de jogadores? */
+export const cabe = (j: Pick<JogoMulti, 'min' | 'max' | 'quantidades'>, n: number) => (j.quantidades ? j.quantidades.includes(n) : n >= j.min && n <= j.max);
+/** "2 a 4", "2" ou "2 ou 4". */
+export function textoQuantidade(j: Pick<JogoMulti, 'min' | 'max' | 'quantidades'>): string {
+  if (j.quantidades) return j.quantidades.length > 1 ? `${j.quantidades.slice(0, -1).join(', ')} ou ${j.quantidades.at(-1)}` : String(j.quantidades[0]);
+  return j.min === j.max ? String(j.min) : `${j.min} a ${j.max}`;
+}

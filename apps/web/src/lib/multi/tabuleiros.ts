@@ -34,6 +34,7 @@ export const TABULEIROS: Record<string, Carregar> = {
   general: () => import('../../jogos/dados/GeneralMulti.svelte'),
   quiz: () => import('../../jogos/conhecimento/QuizMulti.svelte'),
   impostor: () => import('../../jogos/grupo/ImpostorMulti.svelte'),
+  truco: () => import('../../jogos/cartas/truco/TrucoMulti.svelte'),
 };
 
 /** Ícone de cada jogo (o mesmo do catálogo). */

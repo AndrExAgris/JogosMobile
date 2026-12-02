@@ -1376,6 +1376,64 @@ rect.m-cor-a, rect.m-cor-b, rect.m-cor-c, circle.m-cor-a, circle.m-cor-b, circle
 .ja-ficha-miolo { fill: color-mix(in oklab, var(--peca) 75%, white); stroke: #fff; stroke-width: 1.2; stroke-dasharray: 2 2; }
 .ja-ficha-valor { fill: var(--peca-sobre); font: 800 11px/1 var(--font-interface); text-anchor: middle; dominant-baseline: middle; }
 
+/* Truco: o mesmo feltro do cassino; os outros em volta, a vira e a rodada no meio, a mão embaixo. */
+.tela-conteudo.ja-livre:has(.ja-truco) { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 0; }
+.ja-jogo:has(.ja-truco) { flex: 1; min-height: 0; width: 100%; }
+.ja-jogo:has(.ja-truco) > * { flex: none; }
+.ja-jogo > .ja-truco, .ja-multi-partida > .ja-truco { flex: 1 1 0; min-height: 0; }
+.ja-truco { display: flex; flex-direction: column; gap: var(--e-3); padding-inline: var(--grade-margem-compacta); max-width: 560px; width: 100%; margin-inline: auto; box-sizing: border-box; }
+.ja-truco-feltro {
+  --feltro: color-mix(in oklab, var(--sucesso) 42%, #062015);
+  flex: 1; min-height: 0; display: grid; grid-template-rows: auto 1fr auto auto; gap: var(--e-2);
+  padding: var(--e-3); border-radius: 28px 28px var(--raio-painel) var(--raio-painel);
+  background: radial-gradient(120% 80% at 50% 40%, color-mix(in oklab, var(--feltro) 80%, white 8%), var(--feltro) 70%);
+  box-shadow: inset 0 0 0 3px color-mix(in oklab, var(--bronze) 60%, #2a1608), inset 0 0 40px color-mix(in oklab, black 35%, transparent);
+  color: #f3f7f2; overflow: hidden;
+}
+.ja-truco .ja-carta { --carta-a: calc(var(--carta-l) * 1.55); background: #fff; border-radius: calc(var(--carta-l) * 0.08); box-shadow: 0 3px 8px color-mix(in oklab, black 35%, transparent); flex: none; }
+.ja-carta-esp { display: block; }
+.ja-carta-esp:disabled { cursor: default; opacity: 1; }
+.ja-carta-esp[data-apagada] { filter: brightness(0.7); }
+.ja-carta-esp[data-destaque] { box-shadow: 0 0 0 3px var(--aviso), 0 3px 8px color-mix(in oklab, black 35%, transparent); }
+.ja-truco-topo { display: flex; justify-content: space-between; align-items: center; gap: var(--e-2); }
+.ja-truco-placar { display: inline-flex; gap: 2px; border-radius: var(--raio-controle); overflow: hidden; }
+.ja-truco-placar > span { display: flex; flex-direction: column; align-items: center; min-width: 54px; padding: 3px 10px; background: color-mix(in oklab, black 30%, transparent); }
+.ja-truco-placar small { font: 500 11px/14px var(--font-interface); opacity: 0.85; max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ja-truco-placar strong { font: 700 20px/22px var(--font-interface); font-variant-numeric: tabular-nums; }
+.ja-truco-info { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.ja-truco-valor { padding: 3px 10px; border-radius: var(--raio-controle); background: var(--aviso); color: var(--aviso-sobre); font: 700 14px/18px var(--font-interface); }
+.ja-truco-rodadas { display: flex; gap: 5px; }
+.ja-truco-rodada { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 2px color-mix(in oklab, #f3f7f2 60%, transparent); }
+.ja-truco-rodada[data-r="nos"] { background: var(--primaria); box-shadow: none; }
+.ja-truco-rodada[data-r="eles"] { background: var(--secundaria); box-shadow: none; }
+.ja-truco-rodada[data-r="empate"] { background: #f3f7f2; box-shadow: none; }
+.ja-truco-mesa { position: relative; min-height: 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 64px) minmax(0, 1fr) minmax(0, 64px); grid-template-rows: auto 1fr; grid-template-areas: ". cima ." "esquerda centro direita"; gap: var(--e-2); align-items: center; justify-items: center; }
+.ja-truco-lugar { display: flex; flex-direction: column; align-items: center; gap: 4px; --carta-l: min(8vw, 34px); min-width: 0; max-width: 100%; }
+.ja-truco-lugar[data-pos="cima"] .ja-truco-nome { max-width: 140px; }
+.ja-truco-lugar[data-pos="cima"] { grid-area: cima; }
+.ja-truco-lugar[data-pos="esquerda"] { grid-area: esquerda; }
+.ja-truco-lugar[data-pos="direita"] { grid-area: direita; }
+.ja-truco-nome { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--raio-controle); font: 600 12px/16px var(--font-interface); background: color-mix(in oklab, black 25%, transparent); max-width: 100%; box-sizing: border-box; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ja-truco-lugar[data-vez] .ja-truco-nome { background: var(--primaria); color: var(--primaria-sobre); }
+.ja-truco-viradas { display: flex; }
+.ja-truco-viradas > .ja-carta + .ja-carta { margin-left: calc(var(--carta-l) * -0.45); }
+.ja-truco-lugar[data-pos="esquerda"] .ja-truco-viradas, .ja-truco-lugar[data-pos="direita"] .ja-truco-viradas { flex-direction: column; }
+.ja-truco-lugar[data-pos="esquerda"] .ja-truco-viradas > .ja-carta + .ja-carta, .ja-truco-lugar[data-pos="direita"] .ja-truco-viradas > .ja-carta + .ja-carta { margin-left: 0; margin-top: calc(var(--carta-l) * -1.1); }
+.ja-truco-centro { grid-area: centro; --carta-l: min(16vw, 72px, 11dvh); display: grid; grid-template-columns: repeat(3, calc(var(--carta-l) * 0.85)); grid-template-rows: repeat(3, calc(var(--carta-l) * 0.95)); place-items: center; grid-template-areas: ". cima ." "esquerda . direita" ". baixo ."; justify-content: center; align-content: center; gap: 2px; min-height: 0; }
+.ja-truco-jogada { animation: ja-carta-chega 0.25s ease-out backwards; }
+.ja-truco-jogada[data-pos="cima"] { grid-area: cima; }
+.ja-truco-jogada[data-pos="baixo"] { grid-area: baixo; }
+.ja-truco-jogada[data-pos="esquerda"] { grid-area: esquerda; align-self: center; }
+.ja-truco-jogada[data-pos="direita"] { grid-area: direita; align-self: center; }
+.ja-truco-mesa:not(:has([data-pos="esquerda"])) .ja-truco-centro { grid-template-columns: calc(var(--carta-l) * 1.05); grid-template-rows: repeat(2, calc(var(--carta-l) * 1.2)); grid-template-areas: "cima" "baixo"; }
+.ja-truco-vira { position: absolute; top: 0; left: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; --carta-l: min(10vw, 40px); }
+.ja-truco-vira small { font: 600 11px/14px var(--font-interface); white-space: nowrap; }
+.ja-truco-recado { display: flex; justify-content: center; text-align: center; font: 600 15px/20px var(--font-interface); min-height: 32px; align-items: center; }
+.ja-truco-mao { --carta-l: min(22vw, 84px); display: flex; justify-content: center; gap: var(--e-2); min-height: calc(var(--carta-l) * 1.55); }
+.ja-truco-mao > .ja-carta:not(:disabled) { transition: transform 0.12s; }
+.ja-truco-mao > .ja-carta:not(:disabled):active { transform: translateY(-6px); }
+.ja-truco-mao > button.ja-carta:not(:disabled) { box-shadow: 0 0 0 2px var(--aviso), 0 3px 8px color-mix(in oklab, black 35%, transparent); }
+
 /* Layout comum das telas de jogo: faixa em cima, tabuleiro no meio do espaço que sobra, ações no pé. */
 /* Ações (desfazer e afins) logo abaixo do tabuleiro, em todos os jogos: mais fáceis de alcançar e longe do gesto de voltar. */
 .ja-jogo > .ja-centro:has(> .ja-grade, > .ja-sudoku, > .ja-nonograma, > .ja-2048, > .ja-blocos, > .ja-luzes, > .ja-sumplete, > [role="grid"], > [role="application"]) { flex: none; align-items: center; padding-top: var(--e-2); }

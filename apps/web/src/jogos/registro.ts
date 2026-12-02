@@ -93,10 +93,11 @@ export const GRUPOS: GrupoJogos[] = [
     ],
   },
   {
-    id: 'cartas', icone: 'cards', nome: 'Cartas', descricao: 'Paciências e Vinte e Um', jogos: [
+    id: 'cartas', icone: 'cards', nome: 'Cartas', descricao: 'Paciências, Truco e Vinte e Um', jogos: [
       j('paciencia', 'Paciência', 'A clássica, virando 1 ou 3', 'cards', '1', () => import('./cartas/Paciencia.svelte')),
       j('spider', 'Paciência Spider', 'Com 1, 2 ou 4 naipes', 'spider', '1', () => import('./cartas/Spider.svelte')),
       j('freecell', 'FreeCell', 'Todas abertas e quatro células', 'square', '1', () => import('./cartas/FreeCell.svelte')),
+      j('truco', 'Truco', 'Paulista, com vira e manilha', 'cards', '1-4', () => import('./cartas/truco/Truco.svelte')),
       j('vinte-e-um', 'Vinte e Um', 'Chegue perto de 21 sem passar', 'spade', '1', () => import('./cartas/VinteEUm.svelte')),
     ],
   },

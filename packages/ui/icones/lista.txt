@@ -74,6 +74,7 @@ feather
 fish
 flag
 flag-question
+flame
 flask
 flower
 ghost
@@ -132,6 +133,7 @@ rotate
 rotate-clockwise
 route
 route-2
+run
 scale
 scan
 school

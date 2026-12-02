@@ -5,6 +5,7 @@
    */
   import { Icone } from '@ja/ui';
   import { JOGOS_MULTI } from '@ja/multi/jogos';
+  import { cabe as cabeNoJogo, textoQuantidade, type QualquerJogo } from '@ja/multi';
   import Tela from '../../lib/Tela.svelte';
   import { ir } from '../../lib/rotas.svelte.ts';
   import { sala } from '../../lib/multi/sala.svelte.ts';
@@ -22,7 +23,7 @@
   const presentes = $derived(saguao?.jogadores.filter((j) => j.conectado).length ?? 0);
   /** Jogos que todos têm (na mesma versão); os que não comportam quem está na sala ficam apagados. */
   const comuns = $derived(Object.values(JOGOS_MULTI).filter((j) => saguao?.jogosComuns.includes(j.id)));
-  const cabe = (j: { min: number; max: number }) => presentes >= j.min && presentes <= j.max;
+  const cabe = (j: QualquerJogo) => cabeNoJogo(j, presentes);
   const disponiveis = $derived(comuns.filter(cabe));
   const partidas = $derived(saguao?.historico?.length ?? 0);
   const escolhido = $derived(saguao?.jogo ? JOGOS_MULTI[saguao.jogo] : null);
@@ -119,7 +120,7 @@
               <button class="ja-sala-jogo" type="button" role="radio" aria-checked={saguao.jogo === j.id} disabled={!cabe(j)} onclick={() => cliente?.escolher(j.id)}>
                 <span class="ja-icone-jogo"><Miniatura id={item?.id ?? j.id} icone={item?.icone ?? 'device-gamepad-2'} /></span>
                 <span class="ja-sala-jogo-nome">{j.nome}</span>
-                <span class="ja-sala-jogo-qtd">{j.min === j.max ? `${j.min} jogadores` : `${j.min} a ${j.max}`}</span>
+                <span class="ja-sala-jogo-qtd">{textoQuantidade(j)}{j.min === j.max && !j.quantidades ? ' jogadores' : ''}</span>
               </button>
             {/each}
           </div>

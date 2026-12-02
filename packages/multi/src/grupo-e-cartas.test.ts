@@ -97,3 +97,26 @@ describe('impostor em grupo', () => {
     expect(fim.vencedores).toHaveLength(3);
   });
 });
+
+import { trucoMulti } from './jogos/truco.ts';
+import { cabe } from './contrato.ts';
+
+describe('truco em rede', () => {
+  it('partidas de 2 e de 4 chegam ao fim, com a dupla vencedora inteira', () => {
+    for (const n of [2, 4]) {
+      const r = partidaComBots({ jogo: trucoMulti, jogadores: n, semente: `t${n}`, quedas: 0.02, conferir: iguais, maxPassos: 8000 });
+      expect(r.fim).not.toBeNull();
+      expect(r.fim!.vencedores).toHaveLength(n / 2);
+      expect(new Set(r.fim!.vencedores.map((a) => a % 2)).size).toBe(1);
+    }
+  });
+
+  it('só 2 ou 4 jogadores; cada um vê só as próprias cartas', () => {
+    expect([2, 3, 4].map((n) => cabe(trucoMulti, n))).toEqual([true, false, true]);
+    const e = trucoMulti.setup(4, {}, 'ver');
+    const v = trucoMulti.visao(e, 1);
+    expect(Array.isArray(v.maos[1])).toBe(true);
+    expect(v.maos[0]).toBe(3);
+    expect(v.maos[3]).toBe(3);
+  });
+});

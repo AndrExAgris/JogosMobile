@@ -5,7 +5,7 @@
  * jogo, iniciar e remover.
  */
 import { criarAleatorio } from '@ja/contrato';
-import type { FimPartida, QualquerJogo } from './contrato.ts';
+import { cabe, textoQuantidade, type FimPartida, type QualquerJogo } from './contrato.ts';
 import {
   PROTOCOLO, codificar, decodificar,
   type CodigoErro, type InfoJogador, type MsgCliente, type MsgHost, type Partida, type Perfil, type Placar, type ResultadoSala, type Saguao, type Snapshot, type Sucessao,
@@ -306,8 +306,8 @@ export class Host {
     if (this.partida || !this.jogo) return;
     const jogo = this.jogos[this.jogo];
     const presentes = this.membros.filter((x) => x.conectado);
-    if (presentes.length < jogo.min || presentes.length > jogo.max) {
-      this.enviar(m, { t: 'erro', codigo: 'jogo', texto: `${jogo.nome} é para ${jogo.min === jogo.max ? jogo.min : `${jogo.min} a ${jogo.max}`} jogadores.` });
+    if (!cabe(jogo, presentes.length)) {
+      this.enviar(m, { t: 'erro', codigo: 'jogo', texto: `${jogo.nome} é para ${textoQuantidade(jogo)} jogadores.` });
       return;
     }
     const semente = this.aleatorio();

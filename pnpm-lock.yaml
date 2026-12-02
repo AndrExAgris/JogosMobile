@@ -146,6 +146,9 @@ importers:
       '@ja/contrato':
         specifier: workspace:*
         version: link:../contrato
+      '@ja/nucleo-cartas':
+        specifier: workspace:*
+        version: link:../nucleo-cartas
       '@ja/nucleo-dados':
         specifier: workspace:*
         version: link:../nucleo-dados
