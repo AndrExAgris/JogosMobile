@@ -11,7 +11,7 @@
   });
 </script>
 
-<Tela titulo="Recordes">
+<Tela titulo="Recordes" voltarPara="/mais">
   {#if dados && dados.length === 0}
     <p class="ui texto-2 ja-sem-margem">Nenhuma partida terminada ainda. Os recordes aparecem aqui depois da primeira.</p>
   {/if}

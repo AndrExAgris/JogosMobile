@@ -1,0 +1,87 @@
+<script lang="ts">
+  /**
+   * Casca da partida multiplayer: jogadores e de quem é a vez, aviso de pausa, recusa do
+   * host e o fim (com o tabuleiro final e "Voltar ao saguão"). O tabuleiro vem do jogo.
+   */
+  import type { Component } from 'svelte';
+  import { Icone } from '@ja/ui';
+  import type { Partida, FimPartida } from '@ja/multi';
+  import { JOGOS_MULTI } from '@ja/multi/jogos';
+  import Tela from '../Tela.svelte';
+  import Jogadores from '../jogo/Jogadores.svelte';
+  import Status from '../jogo/Status.svelte';
+  import { sala } from './sala.svelte.ts';
+  import { TABULEIROS, type PropsTabuleiro } from './tabuleiros.ts';
+
+  let { partida, fim, aoVoltar }: { partida: Partida; fim: FimPartida | null | undefined; aoVoltar: () => void } = $props();
+  const v = $derived(sala.vista);
+  const jogo = $derived(JOGOS_MULTI[partida.jogo]);
+  const terminou = $derived(fim !== undefined);
+  const membro = $derived(v?.membro ?? null);
+  const assento = $derived(membro === null ? -1 : partida.assentos.indexOf(membro));
+  const perfis = $derived(partida.assentos.map((m) => v?.saguao?.jogadores.find((j) => j.membro === m)));
+  const nomes = $derived(perfis.map((p, i) => (p?.perfil.apelido ?? `Jogador ${i + 1}`) + (i === assento ? ' (você)' : '')));
+  const vez = $derived(terminou ? [] : jogo.vez(partida.estado));
+  const minhaVez = $derived(!terminou && !partida.pausada && vez.includes(assento));
+  const caidos = $derived(perfis.filter((p) => p && !p.conectado).map((p) => p!.perfil.apelido));
+
+  let Tabuleiro = $state<Component<PropsTabuleiro> | null>(null);
+  $effect(() => {
+    const id = partida.jogo;
+    void TABULEIROS[id]?.().then((m) => { if (partida.jogo === id) Tabuleiro = m.default as Component<PropsTabuleiro>; });
+  });
+
+  let aviso = $state('');
+  // Recusa do host (rara: a lógica local já barra quase tudo) aparece na linha de aviso.
+  $effect(() => {
+    const c = sala.cliente;
+    if (v?.ultimaRecusa && c) { aviso = v.ultimaRecusa; c.ultimaRecusa = null; }
+  });
+  // Mudou o estado (jogada de alguém): o aviso antigo sai.
+  $effect(() => { void partida.versao; aviso = ''; });
+
+  function agir(acao: unknown): string | null {
+    const erro = sala.cliente?.agir(acao) ?? 'Sem conexão com a sala.';
+    aviso = erro ?? '';
+    return erro;
+  }
+
+  const textoVez = $derived(
+    terminou ? '' : partida.pausada ? '' : minhaVez ? 'Sua vez' : vez.length === 1 ? `Vez de ${perfis[vez[0]]?.perfil.apelido ?? 'outro jogador'}` : vez.length ? 'Esperando os outros' : '',
+  );
+
+  const resultado = $derived.by(() => {
+    if (!terminou) return null;
+    if (!fim) return { tipo: 'info', titulo: 'Partida encerrada', texto: 'A partida acabou sem resultado.' };
+    if (fim.empate || !fim.vencedores.length) return { tipo: 'info', titulo: 'Empate', texto: fim.motivo ?? '' };
+    const venci = fim.vencedores.includes(assento);
+    const nomesV = fim.vencedores.map((a) => perfis[a]?.perfil.apelido ?? `Jogador ${a + 1}`).join(' e ');
+    return { tipo: venci ? 'sucesso' : 'info', titulo: venci ? 'Você venceu!' : `${nomesV} venceu`, texto: fim.motivo ?? '' };
+  });
+</script>
+
+<Tela titulo={jogo?.nome ?? 'Partida'} voltarPara="/multi" livre>
+  <div class="ja-jogo ja-multi-partida">
+    <Jogadores {nomes} vez={vez.length === 1 ? vez[0] : -1} />
+    {#if partida.pausada && !terminou}
+      <div class="aviso" data-tipo="aviso" role="status">
+        <Icone nome="player-pause" />
+        <div><p class="aviso-titulo">Partida pausada</p><p>{caidos.length ? `${caidos.join(' e ')} perdeu a conexão. Esperando voltar…` : 'Esperando a conexão voltar…'}</p></div>
+      </div>
+    {:else}
+      <Status texto={aviso || textoVez} />
+    {/if}
+    {#if Tabuleiro && jogo}
+      <Tabuleiro estado={partida.estado} visao={jogo.visao(partida.estado, assento)} {assento} {minhaVez} {agir} {terminou} />
+    {/if}
+    {#if resultado}
+      <div class="ja-fim">
+        <div class="aviso" data-tipo={resultado.tipo} role="status">
+          <Icone nome={resultado.tipo === 'sucesso' ? 'circle-check' : 'info-circle'} />
+          <div><p class="aviso-titulo">{resultado.titulo}</p>{#if resultado.texto}<p>{resultado.texto}</p>{/if}</div>
+        </div>
+        <div class="grupo-acoes"><button class="botao botao-primario" type="button" onclick={aoVoltar}><Icone nome="users" /><span>Voltar ao saguão</span></button></div>
+      </div>
+    {/if}
+  </div>
+</Tela>

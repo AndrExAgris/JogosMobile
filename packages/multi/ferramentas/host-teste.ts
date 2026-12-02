@@ -1,0 +1,67 @@
+/**
+ * Host de teste no computador: sobe uma sala de verdade (WebSocket) com um bot como
+ * jogador do host, que escolhe o jogo, começa quando alguém entra e joga ao acaso.
+ * Serve para testar o app (ou o site em modo de desenvolvimento) sem dois celulares.
+ *
+ *   pnpm --filter @ja/multi host-teste [jogo]
+ */
+import { networkInterfaces } from 'node:os';
+import { WebSocketServer, type WebSocket } from 'ws';
+import { Cliente } from '../src/cliente.ts';
+import { codificarConvite } from '../src/convite.ts';
+import { Host } from '../src/host.ts';
+import { parLocal } from '../src/memoria.ts';
+import type { Canal } from '../src/transporte.ts';
+import { JOGOS_MULTI } from '../src/jogos/index.ts';
+
+const jogo = process.argv[2] ?? 'quatro';
+const PORTA = 8765;
+const codigo = 'teste';
+const host = new Host({ codigo, jogos: JOGOS_MULTI });
+
+const ws = new WebSocketServer({ port: PORTA });
+ws.on('connection', (sock: WebSocket, req) => {
+  const fecha: (() => void)[] = [];
+  const canal: Canal = {
+    remoto: req.socket.remoteAddress,
+    enviar: (t) => { if (sock.readyState === sock.OPEN) sock.send(t); },
+    aoReceber: (cb) => { sock.on('message', (d) => cb(d.toString())); },
+    aoFechar: (cb) => { fecha.push(cb); },
+    fechar: () => sock.close(),
+  };
+  let fechou = false;
+  sock.on('close', () => { if (!fechou) { fechou = true; fecha.forEach((cb) => cb()); } });
+  console.log('conexão de', req.socket.remoteAddress);
+  host.aceitar(canal);
+});
+
+const ip = Object.values(networkInterfaces()).flat().find((i) => i && i.family === 'IPv4' && !i.internal)?.address ?? '127.0.0.1';
+const bot = new Cliente({ codigo, perfil: { apelido: 'Robô', cor: 5 }, jogos: JOGOS_MULTI });
+const [a, b] = parLocal();
+host.aceitar(b, true);
+bot.conectar(a);
+
+let pensando = false;
+bot.ouvir(() => {
+  const s = bot.saguao;
+  if (!s) return;
+  if (!bot.partida) {
+    const presentes = s.jogadores.filter((j) => j.conectado).length;
+    if (s.jogo !== jogo && s.jogosComuns.includes(jogo)) bot.escolher(jogo);
+    else if (s.jogo === jogo && presentes >= JOGOS_MULTI[jogo].min && !bot.ultimaPartida) setTimeout(() => bot.iniciar(), 800);
+    return;
+  }
+  if (bot.minhaVez && !bot.temPendentes && !pensando) {
+    pensando = true;
+    setTimeout(() => {
+      pensando = false;
+      if (!bot.minhaVez) return;
+      const j = JOGOS_MULTI[bot.partida!.jogo].jogadasValidas!(bot.partida!.estado, bot.meuAssento);
+      if (j.length) bot.agir(j[Math.floor(Math.random() * j.length)]);
+    }, 700);
+  }
+});
+
+console.log(`Sala de teste (${jogo}) em ws://${ip}:${PORTA}`);
+console.log('Convite (QR ou colar no modo dev):');
+console.log(codificarConvite({ codigo, ip, porta: PORTA }));

@@ -11,29 +11,42 @@
   import NaoEncontrada from './telas/NaoEncontrada.svelte';
   import Carregar from './jogos/Carregar.svelte';
   import Categoria from './telas/Categoria.svelte';
+  import Multi from './telas/multi/Multi.svelte';
+  import PerfilMulti from './telas/multi/Perfil.svelte';
+  import CriarSala from './telas/multi/Criar.svelte';
+  import EntrarSala from './telas/multi/Entrar.svelte';
+  import Sala from './telas/multi/Sala.svelte';
   import Avisos from './lib/Avisos.svelte';
 
-  type Area = 'jogos' | 'recordes' | 'mais';
+  type Area = 'multi' | 'jogos' | 'mais';
 
+  // Barra inferior: Multiplayer, Jogos e Mais (os recordes ficam dentro de Mais).
   const areas: { id: Area; nome: string; caminho: string; icone: string }[] = [
+    { id: 'multi', nome: 'Multiplayer', caminho: '/multi', icone: 'users' },
     { id: 'jogos', nome: 'Jogos', caminho: '/', icone: 'device-gamepad-2' },
-    { id: 'recordes', nome: 'Recordes', caminho: '/recordes', icone: 'trophy' },
   ];
 
   const telas: Record<string, { componente: Component; area: Area; subtela?: boolean }> = {
     '/': { componente: Inicio, area: 'jogos' },
-    '/recordes': { componente: Recordes, area: 'recordes' },
+    '/multi': { componente: Multi, area: 'multi' },
+    '/multi/perfil': { componente: PerfilMulti, area: 'multi', subtela: true },
+    '/multi/criar': { componente: CriarSala, area: 'multi', subtela: true },
+    '/multi/entrar': { componente: EntrarSala, area: 'multi', subtela: true },
+    '/multi/sala': { componente: Sala, area: 'multi', subtela: true },
+    '/recordes': { componente: Recordes, area: 'mais', subtela: true },
     '/mais': { componente: Mais, area: 'mais' },
     '/mais/aparencia': { componente: Aparencia, area: 'mais', subtela: true },
     '/mais/sobre': { componente: Sobre, area: 'mais', subtela: true },
   };
 
-  const idJogo = $derived(rota.caminho.startsWith('/jogo/') ? rota.caminho.slice(6) : null);
-  const idCategoria = $derived(rota.caminho.startsWith('/categoria/') ? rota.caminho.slice(11) : null);
+  // Parâmetros depois de "?" (ex.: /multi/perfil?depois=/multi/criar) não mudam a tela.
+  const caminho = $derived(rota.caminho.split('?')[0]);
+  const idJogo = $derived(caminho.startsWith('/jogo/') ? caminho.slice(6) : null);
+  const idCategoria = $derived(caminho.startsWith('/categoria/') ? caminho.slice(11) : null);
   const atual = $derived(
     idJogo ? { componente: NaoEncontrada as Component, area: 'jogos' as Area, subtela: true }
     : idCategoria ? { componente: NaoEncontrada as Component, area: 'jogos' as Area, subtela: false }
-    : telas[rota.caminho] ?? { componente: NaoEncontrada as Component, area: 'jogos' as Area, subtela: true },
+    : telas[caminho] ?? { componente: NaoEncontrada as Component, area: 'jogos' as Area, subtela: true },
   );
   const Componente = $derived(atual.componente);
 
@@ -68,7 +81,7 @@
     {#key rota.caminho}{#if idJogo}<Carregar id={idJogo} />{:else if idCategoria}<Categoria id={idCategoria} />{:else}<Componente />{/if}{/key}
     {#if !atual.subtela}
       <nav class="nav-inferior" aria-label="Principal">
-        {#each [areas[1], areas[0], { id: 'mais' as Area, nome: 'Mais', caminho: '/mais', icone: 'dots' }] as a (a.id)}
+        {#each [...areas, { id: 'mais' as Area, nome: 'Mais', caminho: '/mais', icone: 'dots' }] as a (a.id)}
           <a href="#{a.caminho}" aria-current={atual.area === a.id ? 'page' : undefined} onclick={(e) => navegar(e, a.caminho)}>
             <span class="marca-icone"><Icone nome={a.icone} classe="icone-repouso" /><Icone nome={a.icone} preenchido classe="icone-ativo" /></span>{a.nome}
           </a>

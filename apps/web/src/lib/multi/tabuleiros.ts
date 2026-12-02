@@ -1,0 +1,27 @@
+/**
+ * Tabuleiro de cada jogo multiplayer: componente que recebe o estado, a visão do próprio
+ * assento e `agir`, e desenha só o jogo (a casca da partida cuida de jogadores, pausa e fim).
+ */
+import type { Component } from 'svelte';
+
+export interface PropsTabuleiro<E = unknown, V = unknown, A = unknown> {
+  estado: E;
+  visao: V;
+  /** Assento deste aparelho (-1 se só assiste). */
+  assento: number;
+  minhaVez: boolean;
+  /** Manda a ação ao host; devolve o motivo, se a lógica local já sabe que é inválida. */
+  agir: (acao: A) => string | null;
+  /** A partida acabou (tabuleiro só para ver). */
+  terminou: boolean;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Carregar = () => Promise<{ default: Component<PropsTabuleiro<any, any, any>> }>;
+
+export const TABULEIROS: Record<string, Carregar> = {
+  quatro: () => import('../../jogos/quatro/QuatroMulti.svelte'),
+};
+
+/** Ícone de cada jogo (o mesmo do catálogo). */
+export { acharJogo } from '../../jogos/registro.ts';

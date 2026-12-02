@@ -32,6 +32,7 @@
     "@capacitor/share": "^8.0.3",
     "@ja/contrato": "workspace:*",
     "@ja/geo": "workspace:*",
+    "@ja/multi": "workspace:*",
     "@ja/nucleo-cartas": "workspace:*",
     "@ja/nucleo-dados": "workspace:*",
     "@ja/nucleo-estado": "workspace:*",
@@ -41,6 +42,8 @@
     "@ja/nucleo-tabuleiro": "workspace:*",
     "@ja/nucleo-trivia": "workspace:*",
     "@ja/ui": "workspace:*",
-    "sql.js": "1.17.0"
+    "jsqr": "1.4.0",
+    "sql.js": "1.17.0",
+    "uqr": "0.1.3"
   }
 }

@@ -84,6 +84,11 @@
         </span>
         <Icone nome="chevron-right" classe="linha-seta" />
       </button>
+      <button class="linha-config" type="button" onclick={() => ir('/recordes')}>
+        <Icone nome="trophy" />
+        <span class="linha-texto"><span class="linha-titulo">Recordes</span><span class="linha-descricao">Vitórias, sequências e melhores tempos de cada jogo</span></span>
+        <Icone nome="chevron-right" classe="linha-seta" />
+      </button>
     </div>
   </section>
 

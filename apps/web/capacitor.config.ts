@@ -5,8 +5,10 @@ const config: CapacitorConfig = {
   appName: 'Minijogos',
   webDir: 'dist',
   android: {
-    // Tudo vem do próprio APK; nada de conteúdo misto.
-    allowMixedContent: false,
+    // O app é servido em https://localhost, e a sala multiplayer usa ws:// na rede local
+    // (aparelhos sem certificado). Sem isto o WebView bloqueia a conexão. Trocar o esquema
+    // para http mudaria a origem e perderia o progresso salvo no IndexedDB.
+    allowMixedContent: true,
   },
   plugins: {
     // Teclado do sistema: a janela encolhe quando ele abre (inclusive com a tela de ponta a ponta do

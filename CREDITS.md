@@ -23,6 +23,9 @@ Código, dados e recursos de terceiros usados no Minijogos. Cada item vem com a 
 | Perguntas traduzidas no banco de conhecimento (`data/conhecimento/banco.sqlite`) | Colaboradores do Open Trivia Database | CC BY-SA 4.0 | https://opentdb.com |
 | Perguntas de modelo e filmes (`data/conhecimento/`) | Colaboradores do Wikidata | CC0 | https://www.wikidata.org |
 | sql.js 1.17.0 (SQLite em WebAssembly, lê o banco de conhecimento no app) | sql.js e o projeto SQLite (domínio público) | MIT | https://github.com/sql-js/sql.js |
+| Java-WebSocket 1.6.0 (servidor da sala multiplayer no APK) | Nathan Rajlich e colaboradores | MIT | https://github.com/TooTallNate/Java-WebSocket |
+| uqr 0.1.3 (gera o QR da sala; baseado no gerador de Project Nayuki) | Anthony Fu e Project Nayuki | MIT | https://github.com/unjs/uqr |
+| jsQR 1.4.0 (lê o QR da sala com a câmera) | Cosmo Wolfe e colaboradores | Apache 2.0 | https://github.com/cozmo/jsQR |
 
 O verso das cartas (`apps/web/src/assets/verso-carta.svg`), o ícone do app (`tools/icones/icone.svg`) e as miniaturas dos jogos (`apps/web/src/jogos/Miniatura.svelte`) são desenhos próprios do projeto, sob GPL-3.0. As cartas do Quem Sou Eu (`data/quem-sou-eu/`) também foram escritas para o projeto.
 
