@@ -13,6 +13,7 @@
   import QrCodigo from '../../lib/multi/QrCodigo.svelte';
   import PartidaMulti from '../../lib/multi/PartidaMulti.svelte';
   import AvisoConexao from '../../lib/multi/AvisoConexao.svelte';
+  import PlacarSala from '../../lib/multi/PlacarSala.svelte';
 
   const c = $derived(sala.vista);
   const saguao = $derived(c?.saguao ?? null);
@@ -99,6 +100,7 @@
           {/each}
         </div>
       </section>
+      <PlacarSala {saguao} membro={c.membro} />
 
       <section class="grupo-config">
         <h2 class="grupo-config-titulo">Jogo</h2>

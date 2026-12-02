@@ -12,6 +12,7 @@
   import Status from '../jogo/Status.svelte';
   import { sala } from './sala.svelte.ts';
   import AvisoConexao from './AvisoConexao.svelte';
+  import PlacarSala from './PlacarSala.svelte';
   import { TABULEIROS, type PropsTabuleiro } from './tabuleiros.ts';
 
   let { partida, fim, aoVoltar }: { partida: Partida; fim: FimPartida | null | undefined; aoVoltar: () => void } = $props();
@@ -84,6 +85,7 @@
           <Icone nome={resultado.tipo === 'sucesso' ? 'circle-check' : 'info-circle'} />
           <div><p class="aviso-titulo">{resultado.titulo}</p>{#if resultado.texto}<p>{resultado.texto}</p>{/if}</div>
         </div>
+        {#if v?.saguao}<PlacarSala saguao={v.saguao} jogo={partida.jogo} membro={v.membro} />{/if}
         <div class="grupo-acoes"><button class="botao botao-primario" type="button" onclick={aoVoltar}><Icone nome="users" /><span>Voltar ao saguão</span></button></div>
       </div>
     {/if}
