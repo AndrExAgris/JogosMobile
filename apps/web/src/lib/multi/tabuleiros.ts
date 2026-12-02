@@ -21,6 +21,9 @@ type Carregar = () => Promise<{ default: Component<PropsTabuleiro<any, any, any>
 
 export const TABULEIROS: Record<string, Carregar> = {
   quatro: () => import('../../jogos/quatro/QuatroMulti.svelte'),
+  trilha: () => import('../../jogos/trilha/TrilhaMulti.svelte'),
+  xadrez: () => import('../../jogos/xadrez/XadrezMulti.svelte'),
+  naval: () => import('../../jogos/naval/NavalMulti.svelte'),
 };
 
 /** Ícone de cada jogo (o mesmo do catálogo). */

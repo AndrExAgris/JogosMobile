@@ -39,7 +39,7 @@
     <p class="ui texto-2 ja-sem-margem">{fase === 'conectando' ? 'Conectando à sala…' : 'Aponte a câmera para o QR que aparece no celular do host.'}</p>
     {#if dev}
       <form class="ja-linha-campo" onsubmit={(e) => { e.preventDefault(); void lido(colado.trim()); }}>
-        <input class="entrada mono" aria-label="Convite (desenvolvimento)" placeholder="MINIJOGOS:{'{'}…{'}'}" bind:value={colado}>
+        <input class="entrada mono" aria-label="Convite (desenvolvimento)" placeholder="Convite MINIJOGOS:…" bind:value={colado}>
         <button class="botao" type="submit"><span>Entrar com o convite</span></button>
       </form>
     {/if}
