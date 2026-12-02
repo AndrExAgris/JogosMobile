@@ -1,6 +1,6 @@
 <script lang="ts">
   /*
-   * Tela inicial: jogos abertos por último (atalho) e as categorias num grid de 2 colunas.
+   * Tela inicial: jogos jogados por último (atalho) e as categorias num grid de 2 colunas.
    * Tocar numa categoria abre a tela dela, com a lista de jogos.
    */
   import Tela from '../lib/Tela.svelte';

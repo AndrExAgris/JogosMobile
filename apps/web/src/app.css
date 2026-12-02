@@ -1305,7 +1305,6 @@ rect.m-cor-a, rect.m-cor-b, rect.m-cor-c, circle.m-cor-a, circle.m-cor-b, circle
 .ja-blocos-casa[data-cheia], .ja-blocos-peca > span, .ja-blocos-voando > span {
   background: var(--peca); box-shadow: inset 0 -3px 0 color-mix(in oklab, black 22%, transparent), inset 0 2px 0 color-mix(in oklab, white 30%, transparent);
 }
-.ja-blocos-casa[data-sombra] { background: color-mix(in oklab, var(--texto) 30%, var(--superficie-elevada)); }
 .ja-blocos-casa[data-limpa] { box-shadow: inset 0 0 0 2px var(--primaria-texto); }
 .ja-blocos-casa[data-sumindo] { animation: ja-bloco-some 0.32s ease-out; }
 @keyframes ja-bloco-some { 0% { background: var(--primaria); scale: 1; } 100% { scale: 0.4; opacity: 0.2; } }
@@ -1320,7 +1319,8 @@ rect.m-cor-a, rect.m-cor-b, rect.m-cor-c, circle.m-cor-a, circle.m-cor-b, circle
 .ja-blocos-peca > span { width: calc(var(--p) - 2px); height: calc(var(--p) - 2px); transform: translate(calc(var(--x) * var(--p)), calc(var(--y) * var(--p))); }
 .ja-blocos-peca[data-presa] { opacity: 0.35; filter: grayscale(0.6); }
 .ja-blocos-voando { position: fixed; z-index: 20; pointer-events: none; }
-.ja-blocos-voando > span { width: calc(var(--passo) - 2px); height: calc(var(--passo) - 2px); transform: translate(calc(var(--x) * var(--passo)), calc(var(--y) * var(--passo))); opacity: 0.92; }
+.ja-blocos-voando > span { width: var(--casa); height: var(--casa); border-radius: 4px; transform: translate(calc(var(--x) * var(--passo)), calc(var(--y) * var(--passo))); }
+.ja-blocos-voando[data-fora] > span { opacity: 0.55; }
 
 /* Mesa de cassino (lib/jogo/cassino) */
 .tela-conteudo.ja-livre:has(.ja-cassino) { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 0; }

@@ -14,7 +14,7 @@
   const COMO = [
     'Arraste as peças de baixo para a grade. Quando as três forem encaixadas, chegam outras três.',
     'Complete uma linha, uma coluna ou um dos quadrados 3 × 3 para fazer ele sumir e ganhar pontos. Limpar vários de uma vez vale mais, e limpar em jogadas seguidas dá bônus de sequência.',
-    'A peça fica embaixo do dedo, no ponto em que você a pegou; a sombra na grade mostra o lugar, e o que vai sumir fica destacado.',
+    'A peça fica embaixo do dedo, no ponto em que você a pegou, e vai para as casas que ela cobre quando você solta. O que vai sumir fica destacado; peça apagada não cabe ali.',
     'A partida acaba quando nenhuma das peças que sobraram cabe na grade. As peças não giram.',
   ];
   const e = $derived(s.estado);
@@ -29,12 +29,17 @@
 
   const tamanho = (f: Forma) => [Math.max(...f.map(([x]) => x)) + 1, Math.max(...f.map(([, y]) => y)) + 1];
 
-  // Arrastar: a peça segue o dedo (o ponto em que foi pegada fica embaixo dele) e encaixa na casa mais próxima.
+  // Arrastar: a própria peça segue o dedo (o ponto em que foi pegada fica embaixo dele), sem sombra na grade;
+  // ao soltar, vai para as casas que ela está cobrindo.
   let arrasto = $state<{ k: number; x: number; y: number; id: number; fx: number; fy: number } | null>(null);
-  let medida = $state({ esq: 0, topo: 0, passo: 0 });
+  let medida = $state({ esq: 0, topo: 0, passo: 0, casa: 0 });
   function medir() {
+    // Mede pela própria grade (padding e gap), para a peça voando ter as casas do mesmo tamanho e passo das da grade.
     const r = grade!.getBoundingClientRect();
-    medida = { esq: r.left, topo: r.top, passo: r.width / LADO };
+    const cs = getComputedStyle(grade!);
+    const pad = parseFloat(cs.paddingLeft) || 0, gap = parseFloat(cs.columnGap) || 0;
+    const casa = (r.width - 2 * pad - (LADO - 1) * gap) / LADO;
+    medida = { esq: r.left + pad, topo: r.top + pad, passo: casa + gap, casa };
   }
   const forma = $derived(arrasto && e ? e.mao[arrasto.k]?.forma ?? null : null);
   /** Canto da peça na tela (px) e a casa de destino. */
@@ -46,7 +51,6 @@
     return { esq, topo, cx: Math.round((esq - medida.esq) / p), cy: Math.round((topo - medida.topo) / p) };
   });
   const alvo = $derived(e && forma && posicao ? previa(e.grade, forma, posicao.cx, posicao.cy) : null);
-  const sombra = $derived(alvo && forma && posicao ? new Set(forma.map(([dx, dy]) => (posicao.cy + dy) * LADO + posicao.cx + dx)) : new Set<number>());
 
   function pegar(ev: PointerEvent, k: number) {
     if (!e?.mao[k] || s.terminou || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
@@ -103,7 +107,7 @@
     <div class="ja-centro">
       <div class="ja-blocos" bind:this={grade} role="grid" aria-label="Grade dos blocos">
         {#each e.grade as c, i (i)}
-          <span class="ja-blocos-casa {c ? `ja-cor-${c}` : ''}" data-cheia={c || undefined} data-sombra={sombra.has(i) || undefined}
+          <span class="ja-blocos-casa {c ? `ja-cor-${c}` : ''}" data-cheia={c || undefined}
             data-limpa={alvo?.limpas.has(i) || undefined}
             data-sumindo={sumindo.has(i) || undefined}
             data-caixa={(Math.floor(i / LADO / 3) + Math.floor((i % LADO) / 3)) % 2 || undefined}></span>
@@ -125,7 +129,8 @@
     </div>
     {#if arrasto && forma && posicao}
       {@const p = e.mao[arrasto.k]}
-      <div class="ja-blocos-voando ja-cor-{p?.cor}" style="left:{posicao.esq}px;top:{posicao.topo}px;--passo:{medida.passo}px" aria-hidden="true">
+      <div class="ja-blocos-voando ja-cor-{p?.cor}" data-fora={!alvo || undefined}
+        style="left:{posicao.esq}px;top:{posicao.topo}px;--passo:{medida.passo}px;--casa:{medida.casa}px" aria-hidden="true">
         {#each forma as [x, y], j (j)}<span style="--x:{x};--y:{y}"></span>{/each}
       </div>
     {/if}
