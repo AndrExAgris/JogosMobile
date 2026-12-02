@@ -478,6 +478,9 @@ body { overscroll-behavior: none; }
 .ja-go-estrela { fill: var(--ja-preta); }
 .ja-pedra[data-cor="1"] { fill: var(--ja-preta); }
 .ja-pedra[data-cor="2"] { fill: var(--ja-branca); stroke: var(--ja-preta); stroke-width: 0.03; }
+.ja-go-ultima { fill: none; stroke-width: 0.06; }
+.ja-go-ultima[data-cor="1"] { stroke: var(--ja-branca); }
+.ja-go-ultima[data-cor="2"] { stroke: var(--ja-preta); }
 
 /* Jogo Real de Ur */
 .ja-ur { --c: min(calc((100vw - 2 * var(--grade-margem-compacta)) / 8), 60px); display: grid; grid-template-columns: repeat(8, var(--c)); grid-auto-rows: var(--c); gap: 3px; }
@@ -1442,6 +1445,7 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 .ja-qr svg { display: block; width: 100%; height: 100%; }
 .ja-sala-qr { display: flex; flex-direction: column; align-items: center; gap: var(--e-3); text-align: center; }
 .ja-sala-host { color: var(--primaria-texto); }
+.ja-sala-opcao { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); flex-wrap: wrap; }
 .ja-placar-vitorias { margin-left: auto; color: var(--texto-2); white-space: nowrap; }
 .ja-placar-vitorias .ja-numero { color: var(--texto); font-weight: 600; }
 .ja-sala-marcado { color: var(--primaria-texto); margin-left: auto; }

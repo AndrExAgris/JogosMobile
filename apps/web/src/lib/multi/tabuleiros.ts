@@ -24,6 +24,10 @@ export const TABULEIROS: Record<string, Carregar> = {
   trilha: () => import('../../jogos/trilha/TrilhaMulti.svelte'),
   xadrez: () => import('../../jogos/xadrez/XadrezMulti.svelte'),
   naval: () => import('../../jogos/naval/NavalMulti.svelte'),
+  damas: () => import('../../jogos/damas/DamasMulti.svelte'),
+  reversi: () => import('../../jogos/reversi/ReversiMulti.svelte'),
+  go: () => import('../../jogos/go/GoMulti.svelte'),
+  ur: () => import('../../jogos/ur/UrMulti.svelte'),
 };
 
 /** Ícone de cada jogo (o mesmo do catálogo). */

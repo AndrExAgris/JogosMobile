@@ -1,15 +1,25 @@
 /* Jogos multiplayer registrados. Jogo novo: implementar `JogoMulti` e pôr aqui. */
 import type { QualquerJogo } from '../contrato.ts';
+import { damasMulti } from './damas.ts';
+import { goMulti } from './go.ts';
 import { navalMulti } from './naval.ts';
 import { quatroMulti } from './quatro.ts';
+import { reversiMulti } from './reversi.ts';
 import { trilhaMulti } from './trilha.ts';
+import { urMulti } from './ur.ts';
 import { xadrezMulti } from './xadrez.ts';
 
-export { navalMulti, quatroMulti, trilhaMulti, xadrezMulti };
+export { damasMulti, goMulti, navalMulti, quatroMulti, reversiMulti, trilhaMulti, urMulti, xadrezMulti };
 export type { AcaoQuatro } from './quatro.ts';
 export type { AcaoTrilha, EstadoTrilhaMulti } from './trilha.ts';
 export type { AcaoXadrez } from './xadrez.ts';
 export type { AcaoNaval, EstadoNavalMulti, VisaoNaval } from './naval.ts';
+export type { AcaoDamas, EstadoDamasMulti } from './damas.ts';
+export type { AcaoReversi, EstadoReversiMulti } from './reversi.ts';
+export type { AcaoGo, EstadoGoMulti } from './go.ts';
+export type { AcaoUr, EstadoUrMulti } from './ur.ts';
 export { frotaValida } from './naval.ts';
 
-export const JOGOS_MULTI: Record<string, QualquerJogo> = Object.fromEntries([trilhaMulti, xadrezMulti, quatroMulti, navalMulti].map((j) => [j.id, j]));
+export const JOGOS_MULTI: Record<string, QualquerJogo> = Object.fromEntries(
+  [trilhaMulti, xadrezMulti, damasMulti, quatroMulti, reversiMulti, goMulti, urMulti, navalMulti].map((j) => [j.id, j]),
+);

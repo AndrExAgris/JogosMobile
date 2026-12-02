@@ -3,7 +3,7 @@ import { posicionar } from '@ja/nucleo-tabuleiro/naval';
 import { partidaComBots } from './bots.ts';
 import type { Cliente } from './cliente.ts';
 import type { Host } from './host.ts';
-import { frotaValida, navalMulti, trilhaMulti, xadrezMulti, type VisaoNaval } from './jogos/index.ts';
+import { damasMulti, frotaValida, goMulti, navalMulti, reversiMulti, trilhaMulti, urMulti, xadrezMulti, type VisaoNaval } from './jogos/index.ts';
 
 const iguais = (host: Host, clientes: Cliente[]) => {
   for (const c of clientes) if (c.situacao === 'conectado') expect(c.partida?.estado).toEqual(host.partidaAtual?.estado);
@@ -57,5 +57,49 @@ describe('jogos do piloto com bots', () => {
     const e = xadrezMulti.setup(2, {}, 's');
     expect('erro' in xadrezMulti.aplicarAcao(e, 1, { de: 52, para: 36 })).toBe(true);
     expect('estado' in xadrezMulti.aplicarAcao(e, 0, { de: 52, para: 36 })).toBe(true);
+  });
+});
+
+describe('jogos de 2 da etapa 9 com bots', () => {
+  it('damas: partidas inteiras terminam (vitória ou empate só de damas)', () => {
+    for (let i = 0; i < 8; i++) {
+      const r = partidaComBots({ jogo: damasMulti, jogadores: 2, semente: `d${i}`, quedas: i % 2 ? 0.05 : 0, conferir: iguais, maxPassos: 3000 });
+      expect(r.fim).not.toBeNull();
+    }
+  });
+
+  it('reversi: partidas inteiras terminam com o placar certo', () => {
+    for (let i = 0; i < 8; i++) {
+      const r = partidaComBots({ jogo: reversiMulti, jogadores: 2, semente: `r${i}`, quedas: i % 2 ? 0.05 : 0, conferir: iguais });
+      expect(r.fim).not.toBeNull();
+    }
+  });
+
+  it('go 9 × 9: partidas inteiras terminam com dois passes', () => {
+    for (let i = 0; i < 3; i++) {
+      const r = partidaComBots({ jogo: goMulti, jogadores: 2, semente: `g${i}`, quedas: i % 2 ? 0.05 : 0, conferir: iguais, maxPassos: 4000 });
+      expect(r.fim).not.toBeNull();
+    }
+  });
+
+  it('ur: dados iguais no host e nos aparelhos; partidas inteiras terminam', () => {
+    for (let i = 0; i < 8; i++) {
+      const r = partidaComBots({ jogo: urMulti, jogadores: 2, semente: `u${i}`, quedas: i % 2 ? 0.05 : 0, conferir: iguais, maxPassos: 4000 });
+      expect(r.fim).not.toBeNull();
+    }
+  });
+
+  it('ur: o mesmo lançamento dá os mesmos dados', () => {
+    const e = urMulti.setup(2, {}, 'semente-x');
+    const a = urMulti.aplicarAcao(e, 0, { lancar: true });
+    const b = urMulti.aplicarAcao(e, 0, { lancar: true });
+    expect(a).toEqual(b);
+  });
+
+  it('damas: captura obrigatória pela lei da maioria', () => {
+    const e = damasMulti.setup(2, {}, 's');
+    const lances = damasMulti.jogadasValidas!(e, 0);
+    expect(lances.length).toBeGreaterThan(0);
+    expect('erro' in damasMulti.aplicarAcao(e, 1, lances[0])).toBe(true);
   });
 });

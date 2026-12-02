@@ -1,0 +1,41 @@
+<script lang="ts">
+  /** Tabuleiro de Damas no multiplayer; quem joga com as peças de cima vê o tabuleiro virado. */
+  import { Icone } from '@ja/ui';
+  import { lancesDamas } from '@ja/nucleo-tabuleiro/damas';
+  import type { AcaoDamas, EstadoDamasMulti } from '@ja/multi/jogos';
+  import Status from '../../lib/jogo/Status.svelte';
+  import type { PropsTabuleiro } from '../../lib/multi/tabuleiros.ts';
+
+  let { estado, assento, minhaVez, agir, terminou }: PropsTabuleiro<EstadoDamasMulti, EstadoDamasMulti, AcaoDamas> = $props();
+  let selecionada = $state(-1);
+  const virado = $derived(assento === 1);
+  const ordem = $derived(Array.from({ length: 64 }, (_, k) => (virado ? 63 - k : k)));
+  const lances = $derived(minhaVez && !terminou ? lancesDamas(estado) : []);
+  const origens = $derived(new Set(lances.map((l) => l.de)));
+  const destinos = $derived(lances.filter((l) => l.de === selecionada));
+  const marcadas = $derived(new Set(estado.ultimo ? [estado.ultimo.de, ...estado.ultimo.caminho] : []));
+  $effect(() => { void estado; selecionada = -1; });
+
+  function tocar(i: number) {
+    if (!minhaVez || terminou) return;
+    if (origens.has(i)) { selecionada = selecionada === i ? -1 : i; return; }
+    const l = destinos.find((d) => d.caminho[d.caminho.length - 1] === i);
+    if (l) { agir({ de: l.de, caminho: l.caminho }); selecionada = -1; }
+  }
+  const escura = (i: number) => ((i % 8) + Math.floor(i / 8)) % 2 === 1;
+  const obrigatoria = $derived(lances[0]?.capturadas.length ?? 0);
+</script>
+
+<Status texto={obrigatoria ? `Captura obrigatória (${obrigatoria} ${obrigatoria > 1 ? 'peças' : 'peça'}).` : estado.soDamas >= 10 && !terminou ? `${estado.soDamas} de 20 lances só de damas, sem captura: em 20, empate.` : ''} />
+<div class="ja-centro">
+  <div class="ja-tab ja-tab-grade" style="--ja-colunas:8" data-espera={!minhaVez || undefined}>
+    {#each ordem as i (i)}
+      {@const c = estado.casas[i]}
+      <button type="button" class="ja-tab-casa" data-escura={escura(i) || undefined} data-selecionada={selecionada === i || undefined} data-ultimo={marcadas.has(i) || undefined}
+        aria-label="Casa {i + 1}{c ? `, ${c >= 3 ? 'dama' : 'peça'} do jogador ${c % 2 === 1 ? 1 : 2}` : ''}" onclick={() => tocar(i)}>
+        {#if c}<span class="ja-disco ja-j{c % 2 === 1 ? 1 : 2}">{#if c >= 3}<Icone nome="crown" />{/if}</span>
+        {:else if destinos.some((d) => d.caminho[d.caminho.length - 1] === i)}<span class="ja-alvo-ponto"></span>{/if}
+      </button>
+    {/each}
+  </div>
+</div>

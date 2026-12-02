@@ -127,6 +127,27 @@
         {/if}
       </section>
 
+      {#if escolhido?.opcoes?.length && saguao.jogo}
+        <section class="grupo-config">
+          <h2 class="grupo-config-titulo">Regras: {escolhido.nome}</h2>
+          {#each escolhido.opcoes as o (o.id)}
+            {@const atual = saguao.opcoes[o.id] ?? escolhido.opcoesPadrao[o.id]}
+            {#if souHost}
+              <div class="ja-sala-opcao">
+                <span class="ui">{o.titulo}</span>
+                <div class="segmentado" role="group" aria-label={o.titulo}>
+                  {#each o.valores as val (val.id)}
+                    <button type="button" aria-pressed={atual === val.id} onclick={() => cliente?.escolher(saguao.jogo, { ...saguao.opcoes, [o.id]: val.id })}>{val.titulo}</button>
+                  {/each}
+                </div>
+              </div>
+            {:else}
+              <p class="ui texto-2 ja-sem-margem">{o.titulo}: {o.valores.find((val) => val.id === atual)?.titulo ?? atual}</p>
+            {/if}
+          {/each}
+        </section>
+      {/if}
+
       {#if souHost}
         <div class="grupo-acoes">
           <button class="botao botao-primario" type="button" disabled={!podeIniciar} onclick={() => cliente?.iniciar()}><Icone nome="player-play" /><span>Começar partida</span></button>
