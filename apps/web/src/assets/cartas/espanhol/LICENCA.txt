@@ -1,0 +1,11 @@
+Baralho espanhol (40 cartas e o verso)
+
+Cartas de Basquetteur e Germarquezm (Wikimedia Commons), vetorizadas por gjenkins20:
+https://github.com/gjenkins20/spanish-playing-cards-svg
+Licença: Creative Commons Atribuição-CompartilhaIgual 3.0 Não Adaptada (CC BY-SA 3.0)
+https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR
+
+Modificações (feitas no projeto Assistente de Tabuleiro, ferramentas/gerar_cartas_espanholas.py):
+fundo branco completo; as moedas de ouros (que traziam a cabeça do GNU) foram trocadas por
+moedas douradas simples e o ás de ouros virou uma moeda grande; cantos arredondados e WebP.
+As cartas modificadas seguem a mesma licença (CC BY-SA 3.0).

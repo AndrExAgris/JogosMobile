@@ -549,25 +549,27 @@ body { overscroll-behavior: none; }
   width: var(--carta-l);
   height: var(--carta-a);
   padding: 0;
-  border-radius: calc(var(--carta-l) * 0.1);
-  border: 1px solid color-mix(in oklab, var(--ja-preta) 30%, transparent);
-  background: url('./assets/verso-carta.svg') center / 100% 100% no-repeat, #a8232a;
+  border-radius: calc(var(--carta-l) * 0.07);
+  border: none;
+  background: var(--ja-branca);
   box-shadow: var(--sombra-relevo);
   color: var(--ja-preta);
   overflow: hidden;
   cursor: pointer;
   flex: none;
+  container-type: inline-size;
   -webkit-tap-highlight-color: transparent;
 }
-.ja-carta[data-aberta] { background: var(--ja-branca); }
+.ja-carta-arte { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; user-select: none; -webkit-user-drag: none; }
 .ja-carta[data-vermelha] { color: var(--ja-vermelha); }
 .ja-carta[data-selecionada] { box-shadow: 0 0 0 3px var(--primaria-texto); z-index: 5; }
 .ja-carta[data-bloqueada] { filter: brightness(0.82); }
 .ja-carta:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklab, var(--foco) 55%, transparent); }
 .ja-carta-vazia { background: transparent; border: 2px dashed var(--borda-controle); box-shadow: none; color: var(--texto-2); font: 600 calc(var(--carta-l) * 0.32) / 1 var(--font-interface); }
-.ja-carta-canto { position: absolute; top: 2px; left: 3px; display: flex; flex-direction: column; align-items: center; font: 700 calc(var(--carta-l) * 0.3) / 1 var(--font-interface); letter-spacing: -0.04em; }
-.ja-carta-canto span { font-size: calc(var(--carta-l) * 0.26); line-height: 1.05; }
-.ja-carta-centro { position: absolute; right: 4px; bottom: 2px; font-size: calc(var(--carta-l) * 0.5); line-height: 1; }
+/* Nas mesas estreitas (Spider, FreeCell), o índice da arte fica pequeno demais: um índice grande cobre o canto. */
+.ja-carta-indice { display: none; position: absolute; top: 0; left: 0; padding: 2px 3px 2px 2px; align-items: baseline; gap: 1px; background: var(--ja-branca); border-bottom-right-radius: 5px; font: 700 calc(var(--carta-l) * 0.34) / 1 var(--font-interface); letter-spacing: -0.05em; }
+.ja-carta-indice span { font-size: calc(var(--carta-l) * 0.3); }
+@container (max-width: 54px) { .ja-carta-indice { display: flex; } }
 .ja-contador { font: 600 13px/1 var(--font-interface); color: var(--texto-2); align-self: center; }
 .ja-na-pilha { position: absolute; left: 0; }
 .ja-descarte { display: flex; }

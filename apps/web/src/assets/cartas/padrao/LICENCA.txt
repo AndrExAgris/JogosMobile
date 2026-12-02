@@ -1,0 +1,6 @@
+Baralho padrão (52 cartas, 2 coringas e o verso)
+
+Public Domain and CC0 Playing Cards, de AustinGabriel:
+https://github.com/AustinGabriel/Public-Domain-and-CC0-Playing-Cards
+Licença: CC0 1.0 (domínio público), conforme o LICENSE do repositório.
+Convertidas em WebP pelo projeto Assistente de Tabuleiro (ferramentas/gerar_cartas_padrao.py).
