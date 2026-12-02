@@ -62,3 +62,38 @@ describe('quiz em grupo', () => {
     expect(estado(host).dono).not.toBe(d2);
   });
 });
+
+import { impostorMulti, type VisaoImpostor } from './jogos/impostor.ts';
+
+describe('impostor em grupo', () => {
+  it('partidas inteiras de 3 a 8 terminam com vencedores de um dos lados', () => {
+    for (let n = 3; n <= 8; n++) {
+      const r = partidaComBots({ jogo: impostorMulti, jogadores: n, semente: `i${n}`, opcoes: { impostores: n >= 6 ? '2' : '1' }, quedas: n % 2 ? 0.05 : 0, conferir: iguais });
+      expect(r.fim).not.toBeNull();
+      expect(r.fim!.vencedores.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('cada um vê só a própria palavra; o impostor não sabe, por padrão', () => {
+    const e = impostorMulti.setup(4, impostorMulti.opcoesPadrao, 'vis');
+    const imp = e.rodada.impostores[0];
+    const v = impostorMulti.visao(e, imp) as VisaoImpostor;
+    expect(v.palavra).toBe(e.rodada.parecida);
+    expect(v.souImpostor).toBeNull();
+    expect(v.revelacao).toBeNull();
+  });
+
+  it('o grupo vence quando o impostor é o mais votado', () => {
+    let e = impostorMulti.setup(4, impostorMulti.opcoesPadrao, 'votos');
+    const imp = e.rodada.impostores[0];
+    for (let j = 0; j < 4; j++) e = (impostorMulti.aplicarAcao(e, j, { tipo: 'pronto' }) as { estado: typeof e }).estado;
+    expect(e.fase).toBe('votacao');
+    for (let j = 0; j < 4; j++) {
+      const em = j === imp ? (imp + 1) % 4 : imp;
+      e = (impostorMulti.aplicarAcao(e, j, { tipo: 'votar', em }) as { estado: typeof e }).estado;
+    }
+    const fim = impostorMulti.fim(e)!;
+    expect(fim.vencedores).not.toContain(imp);
+    expect(fim.vencedores).toHaveLength(3);
+  });
+});

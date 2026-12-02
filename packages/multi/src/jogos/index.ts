@@ -3,6 +3,7 @@ import type { QualquerJogo } from '../contrato.ts';
 import { damasMulti } from './damas.ts';
 import { generalMulti } from './general.ts';
 import { goMulti } from './go.ts';
+import { impostorMulti } from './impostor.ts';
 import { mentirosoMulti } from './mentiroso.ts';
 import { navalMulti } from './naval.ts';
 import { quatroMulti } from './quatro.ts';
@@ -12,7 +13,7 @@ import { trilhaMulti } from './trilha.ts';
 import { urMulti } from './ur.ts';
 import { xadrezMulti } from './xadrez.ts';
 
-export { damasMulti, generalMulti, goMulti, mentirosoMulti, navalMulti, quizMulti, quatroMulti, reversiMulti, trilhaMulti, urMulti, xadrezMulti };
+export { damasMulti, generalMulti, goMulti, impostorMulti, mentirosoMulti, navalMulti, quizMulti, quatroMulti, reversiMulti, trilhaMulti, urMulti, xadrezMulti };
 export type { AcaoQuatro } from './quatro.ts';
 export type { AcaoTrilha, EstadoTrilhaMulti } from './trilha.ts';
 export type { AcaoXadrez } from './xadrez.ts';
@@ -25,8 +26,9 @@ export type { AcaoMentiroso, EstadoMentirosoMulti } from './mentiroso.ts';
 export type { AcaoGeneral, EstadoGeneralMulti } from './general.ts';
 export type { AcaoQuiz, EstadoQuiz, PerguntaQuiz } from './quiz.ts';
 export { PONTOS_QUIZ, RODADAS_QUIZ } from './quiz.ts';
+export type { AcaoImpostor, EstadoImpostor, VisaoImpostor } from './impostor.ts';
 export { frotaValida } from './naval.ts';
 
 export const JOGOS_MULTI: Record<string, QualquerJogo> = Object.fromEntries(
-  [trilhaMulti, xadrezMulti, damasMulti, quatroMulti, reversiMulti, goMulti, urMulti, navalMulti, mentirosoMulti, generalMulti, quizMulti].map((j) => [j.id, j]),
+  [trilhaMulti, xadrezMulti, damasMulti, quatroMulti, reversiMulti, goMulti, urMulti, navalMulti, mentirosoMulti, generalMulti, quizMulti, impostorMulti].map((j) => [j.id, j]),
 );

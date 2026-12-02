@@ -3,7 +3,7 @@
  * jogador do host, que escolhe o jogo, começa quando alguém entra e joga ao acaso.
  * Serve para testar o app (ou o site em modo de desenvolvimento) sem dois celulares.
  *
- *   pnpm --filter @ja/multi host-teste [jogo]
+ *   pnpm --filter @ja/multi host-teste [jogo] [robôs extras]
  */
 import { CATEGORIAS } from '@ja/nucleo-trivia/perguntas';
 import { networkInterfaces } from 'node:os';
@@ -40,31 +40,38 @@ ws.on('connection', (sock: WebSocket, req) => {
 });
 
 const ip = Object.values(networkInterfaces()).flat().find((i) => i && i.family === 'IPv4' && !i.internal)?.address ?? '127.0.0.1';
-const bot = new Cliente({ codigo, perfil: { apelido: 'Robô', cor: 5 }, jogos: JOGOS_MULTI });
-const [a, b] = parLocal();
-host.aceitar(b, true);
-bot.conectar(a);
-
-let pensando = false;
-bot.ouvir(() => {
-  const s = bot.saguao;
-  if (!s) return;
-  if (!bot.partida) {
-    const presentes = s.jogadores.filter((j) => j.conectado).length;
-    if (s.jogo !== jogo && s.jogosComuns.includes(jogo)) bot.escolher(jogo);
-    else if (s.jogo === jogo && presentes >= JOGOS_MULTI[jogo].min && !bot.ultimaPartida) setTimeout(() => bot.iniciar(), 800);
-    return;
-  }
-  if (bot.minhaVez && !bot.temPendentes && !pensando) {
-    pensando = true;
-    setTimeout(() => {
-      pensando = false;
-      if (!bot.minhaVez) return;
-      const j = JOGOS_MULTI[bot.partida!.jogo].jogadasValidas!(bot.partida!.estado, bot.meuAssento);
-      if (j.length) bot.agir(j[Math.floor(Math.random() * j.length)]);
-    }, 700);
-  }
-});
+/** Robô que joga ao acaso; o primeiro é o jogador do host (escolhe o jogo e começa). */
+function robo(nome: string, cor: number, ehHost: boolean) {
+  const bot = new Cliente({ codigo, perfil: { apelido: nome, cor }, jogos: JOGOS_MULTI });
+  const [a, b] = parLocal();
+  host.aceitar(b, ehHost);
+  bot.conectar(a);
+  let pensando = false;
+  bot.ouvir(() => {
+    const s = bot.saguao;
+    if (!s) return;
+    if (!bot.partida) {
+      if (!ehHost) return;
+      const presentes = s.jogadores.filter((j) => j.conectado).length;
+      if (s.jogo !== jogo && s.jogosComuns.includes(jogo)) bot.escolher(jogo);
+      else if (s.jogo === jogo && presentes >= Math.max(JOGOS_MULTI[jogo].min, extras + 2) && !bot.ultimaPartida) setTimeout(() => bot.iniciar(), 800);
+      return;
+    }
+    if (bot.minhaVez && !bot.temPendentes && !pensando) {
+      pensando = true;
+      setTimeout(() => {
+        pensando = false;
+        if (!bot.minhaVez) return;
+        const j = JOGOS_MULTI[bot.partida!.jogo].jogadasValidas!(bot.partida!.estado, bot.meuAssento);
+        if (j.length) bot.agir(j[Math.floor(Math.random() * j.length)]);
+      }, 700 + Math.random() * 500);
+    }
+  });
+}
+/** Robôs além do host (segundo argumento): para jogos de 3 ou mais. */
+const extras = Number(process.argv[3] ?? 0);
+robo('Robô', 5, true);
+for (let i = 0; i < extras; i++) robo(`Robô ${i + 2}`, 6 + i, false);
 
 console.log(`Sala de teste (${jogo}) em ws://${ip}:${PORTA}`);
 console.log('Convite (QR ou colar no modo dev):');

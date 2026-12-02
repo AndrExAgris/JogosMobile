@@ -146,11 +146,17 @@
             {#if souHost}
               <div class="ja-sala-opcao">
                 <span class="ui">{o.titulo}</span>
-                <div class="segmentado" role="group" aria-label={o.titulo}>
-                  {#each o.valores as val (val.id)}
-                    <button type="button" aria-pressed={atual === val.id} onclick={() => cliente?.escolher(saguao.jogo, { ...saguao.opcoes, [o.id]: val.id })}>{val.titulo}</button>
-                  {/each}
-                </div>
+                {#if o.valores.length > 4}
+                  <select class="campo" aria-label={o.titulo} value={atual} onchange={(ev) => cliente?.escolher(saguao.jogo, { ...saguao.opcoes, [o.id]: (ev.currentTarget as HTMLSelectElement).value })}>
+                    {#each o.valores as val (val.id)}<option value={val.id}>{val.titulo}</option>{/each}
+                  </select>
+                {:else}
+                  <div class="segmentado" role="group" aria-label={o.titulo}>
+                    {#each o.valores as val (val.id)}
+                      <button type="button" aria-pressed={atual === val.id} onclick={() => cliente?.escolher(saguao.jogo, { ...saguao.opcoes, [o.id]: val.id })}>{val.titulo}</button>
+                    {/each}
+                  </div>
+                {/if}
               </div>
             {:else}
               <p class="ui texto-2 ja-sem-margem">{o.titulo}: {o.valores.find((val) => val.id === atual)?.titulo ?? atual}</p>
