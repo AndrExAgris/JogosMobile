@@ -24,6 +24,8 @@
     Object.values(JOGOS_MULTI).filter((j) => saguao?.jogosComuns.includes(j.id) && presentes >= j.min && presentes <= j.max),
   );
   const escolhido = $derived(saguao?.jogo ? JOGOS_MULTI[saguao.jogo] : null);
+  /** Jogos que este aparelho tem e algum outro não (ou em outra versão). */
+  const foraDeVersao = $derived(Object.values(JOGOS_MULTI).filter((j) => saguao && !saguao.jogosComuns.includes(j.id)).map((j) => j.nome));
   const podeIniciar = $derived(!!escolhido && disponiveis.includes(escolhido));
   // Sozinho na sala, o QR fica aberto; com gente, recolhe (dá para abrir de novo).
   let mostrarQr = $derived(presentes <= 1);
@@ -114,6 +116,9 @@
             </div>
           {:else}
             <p class="ui texto-2 ja-sem-margem">{presentes < 2 ? 'Esperando mais alguém entrar na sala.' : 'Nenhum jogo comporta esse número de jogadores ainda.'}</p>
+          {/if}
+          {#if foraDeVersao.length}
+            <p class="ui-pequeno texto-2 ja-sem-margem">{foraDeVersao.join(', ')} não {foraDeVersao.length === 1 ? 'aparece' : 'aparecem'} porque os aparelhos têm versões diferentes do app. Atualize o app em todos.</p>
           {/if}
         {:else}
           <p class="ui texto-2 ja-sem-margem">{escolhido ? `O host escolheu ${escolhido.nome}. Esperando começar.` : 'O host está escolhendo o jogo.'}</p>

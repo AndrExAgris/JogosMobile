@@ -13,6 +13,7 @@ import android.net.wifi.WifiNetworkSpecifier
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import androidx.annotation.RequiresApi
 import com.getcapacitor.JSObject
 import com.getcapacitor.PermissionState
 import com.getcapacitor.Plugin
@@ -59,7 +60,7 @@ class RedeSalaPlugin : Plugin() {
             requestPermissionForAlias(aliasPermissao(), call, "depoisDaPermissao")
             return
         }
-        criarHotspot(call)
+        if (Build.VERSION.SDK_INT >= 26) criarHotspot(call)
     }
 
     @PermissionCallback
@@ -72,9 +73,10 @@ class RedeSalaPlugin : Plugin() {
             )
             return
         }
-        criarHotspot(call)
+        if (Build.VERSION.SDK_INT >= 26) criarHotspot(call)
     }
 
+    @RequiresApi(26)
     private fun criarHotspot(call: PluginCall) {
         if (Build.VERSION.SDK_INT < 33) {
             val lm = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
@@ -171,7 +173,7 @@ class RedeSalaPlugin : Plugin() {
     }
 
     private fun pararHotspot() {
-        try { reserva?.close() } catch (_: Exception) {}
+        if (Build.VERSION.SDK_INT >= 26) try { reserva?.close() } catch (_: Exception) {}
         reserva = null
     }
 

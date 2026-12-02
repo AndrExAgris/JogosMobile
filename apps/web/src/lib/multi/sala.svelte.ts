@@ -18,6 +18,7 @@ import { nativo } from '../plataforma.ts';
 import { abrirServidor, enderecosLocais, type ServidorAberto } from './nativo.ts';
 import { conectarWs } from './ws.ts';
 import { RedeSala, motivo, type DadosRede } from './rede.ts';
+import { servicoHost, telaLigada } from './aparelho.ts';
 
 /** Situação da reconexão, para a tela. */
 export type Reconexao =
@@ -85,6 +86,26 @@ class SalaApp {
       if (s && Date.now() - s.salvaEm < VALIDADE_SALVA) this.salva = s;
       else if (s) void apagar('preferencias', CHAVE);
     });
+    // Voltou do segundo plano: se a conexão caiu nesse meio-tempo, tenta de novo na hora.
+    if (nativo) {
+      void import('@capacitor/app').then(({ App }) => App.addListener('resume', () => this.aoVoltar()));
+    }
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') this.aoVoltar(); });
+  }
+
+  private aoVoltar() {
+    const c = this._cliente;
+    if (!c || this.host) return;
+    if (c.situacao === 'desconectado') {
+      this.pararTentativasSoTimer();
+      this.reconectar(this.reconexao?.fase === 'sucessor');
+    }
+  }
+
+  /** Para o laço de tentativas sem esquecer a fase (para recomeçar já). */
+  private pararTentativasSoTimer() {
+    if (this.tentativas) { this.tentativas.ativo = false; clearTimeout(this.tentativas.timer); }
+    this.tentativas = null;
   }
 
   get cliente(): Cliente | null { void this.tique; return this._cliente; }
@@ -274,6 +295,8 @@ class SalaApp {
     const c = this._cliente;
     const lista: [string, number][] = [];
     if (this.convite) lista.push([this.convite.ip, this.convite.porta]);
+    // Já sabe que o host antigo ficou para trás: nem tenta ele.
+    if (c?.erro?.codigo === 'mandato') lista.shift();
     const suc = c?.sucessor;
     if (suc?.endereco && suc.membro !== c?.membro) for (const p of PORTAS) lista.push([suc.endereco, p]);
     return lista.filter(([ip, p], i) => lista.findIndex(([j, q]) => j === ip && q === p) === i);
@@ -394,7 +417,16 @@ class SalaApp {
     }, 400);
   }
 
+  /** Tela ligada durante a partida; serviço em primeiro plano enquanto este aparelho for host. */
+  private aparelho() {
+    const c = this._cliente;
+    telaLigada(!!c?.partida);
+    const n = c?.saguao?.jogadores.length ?? 0;
+    servicoHost(this.host ? `Sala aberta · ${n} ${n === 1 ? 'jogador' : 'jogadores'}${c?.partida ? ' · partida em andamento' : ''}` : '');
+  }
+
   private atualizar() {
+    this.aparelho();
     const c = this._cliente;
     this.vista = c ? {
       situacao: c.situacao, membro: c.membro, souHost: c.souHost, saguao: c.saguao, partida: c.partida,
