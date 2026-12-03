@@ -490,6 +490,35 @@ body { overscroll-behavior: none; }
 .ja-mahjong-peca[data-presa] { filter: brightness(0.74) saturate(0.75); }
 .ja-mahjong-peca[data-escolhida] { outline: 3px solid var(--primaria); outline-offset: -1px; transform: translateY(calc(var(--u) * -0.18)); }
 .ja-mahjong-peca[data-dica] { outline: 3px solid var(--info); outline-offset: -1px; }
+/* Mahjong tradicional */
+.ja-mj-peca { --l: 40px; display: inline-block; width: var(--l); height: calc(var(--l) * 1.4); box-sizing: border-box; border-radius: calc(var(--l) * 0.12); border: 1px solid color-mix(in oklab, var(--ja-preta) 35%, transparent); background: var(--ja-branca); box-shadow: 0 calc(var(--l) * 0.07) 0 color-mix(in oklab, var(--secundaria) 55%, var(--ja-preta)); vertical-align: top; }
+.ja-mj-peca img { display: block; width: 100%; height: 100%; pointer-events: none; user-select: none; }
+.ja-mj-peca[data-tamanho="pequena"] { --l: 26px; }
+.ja-mj-peca[data-tamanho="mini"] { --l: 17px; border-radius: 3px; }
+.ja-mj-peca[data-virada] { background: color-mix(in oklab, var(--secundaria) 55%, var(--ja-preta)); }
+.ja-mj { display: flex; flex-direction: column; gap: var(--e-2); width: 100%; max-width: 620px; margin: 0 auto; padding-inline: var(--grade-margem-compacta); box-sizing: border-box; }
+.ja-mj-topo { display: flex; justify-content: space-between; margin: 0; font: 500 13px/18px var(--font-interface); }
+.ja-mj-outros { display: grid; gap: 6px; }
+.ja-mj-jogador, .ja-mj-eu { display: flex; flex-direction: column; gap: 4px; padding: 6px var(--e-2); border: var(--borda-fina) solid var(--borda); border-radius: var(--raio-controle); background: var(--superficie); min-width: 0; }
+.ja-mj-jogador[data-vez] { border-color: var(--primaria-texto); box-shadow: inset 0 0 0 1px var(--primaria-texto); }
+.ja-mj-linha { display: flex; align-items: center; gap: var(--e-2); font: 400 13px/18px var(--font-interface); min-width: 0; }
+.ja-mj-conta { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ja-mj-nome { font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ja-mj-vento { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: var(--raio-controle); background: var(--secundaria-fundo); color: var(--secundaria-texto); font: 700 12px/1 var(--font-interface); flex: none; }
+.ja-mj-expostos, .ja-mj-rio { display: flex; flex-wrap: wrap; gap: 2px; align-items: flex-start; min-height: 0; }
+.ja-mj-expostos:empty, .ja-mj-rio:empty { display: none; }
+.ja-mj-grupo { display: inline-flex; gap: 1px; margin-right: 6px; }
+.ja-mj-flor { margin-right: 2px; }
+.ja-mj-descarte { display: flex; align-items: center; justify-content: center; gap: var(--e-2); font: 400 13px/18px var(--font-interface); }
+.ja-mj-pedidos { flex-wrap: wrap; justify-content: center; }
+.ja-mj-chow { display: inline-flex; gap: 1px; margin-left: 4px; }
+.ja-mj-mao { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; padding-top: 6px; }
+.ja-mj-na-mao { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 0.12s; min-width: 0; }
+.ja-mj-na-mao .ja-mj-peca { --l: 100%; width: 100%; height: auto; aspect-ratio: 1 / 1.4; }
+.ja-mj-na-mao:disabled { cursor: default; }
+.ja-mj-na-mao[data-comprada] .ja-mj-peca { box-shadow: 0 0 0 2px var(--secundaria), 0 3px 0 color-mix(in oklab, var(--secundaria) 55%, var(--ja-preta)); }
+.ja-mj-na-mao[data-escolhida] { transform: translateY(-8px); }
+.ja-mj-na-mao[data-escolhida] .ja-mj-peca { box-shadow: 0 0 0 3px var(--primaria); }
 /* Pontinhos */
 .ja-pontinhos { aspect-ratio: 1; touch-action: manipulation; }
 .ja-pontinhos-ponto { fill: var(--texto); }

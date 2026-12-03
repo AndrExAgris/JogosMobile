@@ -47,7 +47,7 @@
       {@const m = e.maos[j]}
       <div class="ja-domino-jogador" data-vez={(e.vez === j && e.vencedor === null) || undefined} data-parceiro={(e.duplas && lado(j) === lado(eu)) || undefined} data-fora={e.fora?.includes(j) || undefined}>
         <span class="ja-domino-nome">{nomes[j]}</span>
-        <span class="ja-domino-info"><Icone nome="square" pequeno />{typeof m === 'number' ? m : m.length}{#if !e.duplas}<span class="ja-numero">· {e.pontos[j]} pts</span>{/if}</span>
+        <span class="ja-domino-info"><Icone nome="square" pequeno />{typeof m === 'number' ? m : m.length}{#if !e.duplas}<span>· {e.pontos[j]} pts</span>{/if}</span>
       </div>
     {/each}
   </div>

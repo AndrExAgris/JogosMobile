@@ -18,8 +18,10 @@ import { xadrezMulti } from './xadrez.ts';
 import { velhaMulti } from './velha.ts';
 import { pontinhosMulti } from './pontinhos.ts';
 import { dominoMulti } from './domino.ts';
+import { mahjongMulti } from './mahjong.ts';
 
-export { damasMulti, generalMulti, goMulti, impostorMulti, ludoMulti, mentirosoMulti, navalMulti, poquerMulti, quizMulti, quatroMulti, reversiMulti, trilhaMulti, trucoMulti, urMulti, xadrezMulti, velhaMulti, pontinhosMulti, dominoMulti };
+export { damasMulti, generalMulti, goMulti, impostorMulti, ludoMulti, mentirosoMulti, navalMulti, poquerMulti, quizMulti, quatroMulti, reversiMulti, trilhaMulti, trucoMulti, urMulti, xadrezMulti, velhaMulti, pontinhosMulti, dominoMulti, mahjongMulti };
+export type { EstadoMahjongMulti } from './mahjong.ts';
 export type { AcaoVelha } from './velha.ts';
 export type { AcaoPontinhos } from './pontinhos.ts';
 export type { AcaoQuatro } from './quatro.ts';
@@ -39,5 +41,5 @@ export type { AcaoLudo, EstadoLudoMulti } from './ludo.ts';
 export { frotaValida } from './naval.ts';
 
 export const JOGOS_MULTI: Record<string, QualquerJogo> = Object.fromEntries(
-  [trilhaMulti, xadrezMulti, damasMulti, quatroMulti, reversiMulti, goMulti, urMulti, navalMulti, mentirosoMulti, generalMulti, quizMulti, impostorMulti, trucoMulti, poquerMulti, ludoMulti, velhaMulti, pontinhosMulti, dominoMulti].map((j) => [j.id, j]),
+  [trilhaMulti, xadrezMulti, damasMulti, quatroMulti, reversiMulti, goMulti, urMulti, navalMulti, mentirosoMulti, generalMulti, quizMulti, impostorMulti, trucoMulti, poquerMulti, ludoMulti, velhaMulti, pontinhosMulti, dominoMulti, mahjongMulti].map((j) => [j.id, j]),
 );

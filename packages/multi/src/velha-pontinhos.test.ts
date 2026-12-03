@@ -31,3 +31,13 @@ describe('dominó com bots', () => {
     }
   });
 });
+
+import { mahjongMulti } from './jogos/index.ts';
+describe('mahjong com bots', () => {
+  it('2 e 4 pessoas (lugares vazios com o computador) terminam as 4 mãos', () => {
+    for (const n of [2, 3, 4]) {
+      const r = partidaComBots({ jogo: mahjongMulti, jogadores: n, semente: `mj${n}`, quedas: n === 3 ? 0.03 : 0, conferir: iguais, maxPassos: 8000 });
+      expect(r.fim).not.toBeNull();
+    }
+  }, 60000);
+});
