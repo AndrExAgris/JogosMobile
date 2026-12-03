@@ -304,6 +304,7 @@ Pendências para avaliar depois (pedidas pelo André, fora desta rodada):
 - Tetris (blocos caindo, com outro nome): funciona no celular com botões grandes ou gestos; o nome e o visual do Tetris são marca registrada, então teria nome e arte próprios. Esforço médio.
 - Outros de lógica do mesmo tipo que encaixam bem: Quebra-cabeça de 15, Slitherlink, Kakuro, Takuzu (binário), Futoshiki.
 - Xadrez mais forte: Stockfish.js lite (GPL-3.0, uns 1,7 MB) como nível extra.
+- Jogos com física (fora do escopo por enquanto): bolinha que quebra blocos (estilo Breakout), pinball e atirar bolhas que estouram as iguais (bubble shooter).
 
 Decisões tomadas com o André:
 - Ações (desfazer, modo, ajudas do Milhão) logo abaixo do tabuleiro em todos os jogos, com o tabuleiro no alto (pedido em 30/11/2026: mais fáceis de alcançar e longe do gesto de voltar)
@@ -323,6 +324,12 @@ Decisões tomadas com o André:
 - Pôquer: Texas Hold'em sem limite, 2 a 8 jogadores, 1.000 fichas cada, blinds fixos 10/20, até alguém ficar com todas as fichas
 - Vinte e Um: sem multiplayer por enquanto
 - Quiz em grupo: rodadas escolhidas antes (curto 10, longo 20; em cada rodada cada jogador recebe uma pergunta na sua vez); na vez, responde ou passa; acerto +2, erro −1; passou, a pergunta vai para o próximo na ordem, que também pode responder ou passar; todos passaram, fica sem resposta; depois a vez segue normalmente
+
+- Pedidos de 02/12/2026 (nona rodada): "Fechar sala" manda todos saírem (queda do host segue a sucessão); quem fecha o app ou fica 10 minutos parado sai da sala e para de reconectar; placar abre sozinho para todos no fim de cada partida; jogos com informação oculta (Truco, Pôquer, Dado Mentiroso, Batalha Naval) sem modo de passar o celular, só computador e multiplayer; tabuleiro à vista continua no mesmo aparelho; Impostor mantém o modo de passar o celular; Quem Sou Eu sem o modo Perguntas (de roda), só o Rápido; computador em todos os jogos que faltam (Go, Ludo e os novos)
+- Sudoku (02/12/2026): 3 vidas, o terceiro erro acaba a partida e desfazer não devolve a vida; erro pintado de vermelho e bloqueando novas jogadas até ser apagado ou desfeito (substitui a regra antiga de só sublinhar); botão de dica com a próxima jogada e o porquê; seleção com borda laranja e fundo cinza claro; números sempre em negrito, os do jogador só mudam de cor. Vidas só no Sudoku por enquanto
+- Mahjong tradicional: regra de Hong Kong simplificada, 4 lugares (vazios com o computador), 144 peças, vence quem fecha 4 grupos e um par, pontuação simples. Peças de samoheen/mahjong-tiles (CC0), também no Mahjong Paciência
+- Dominó: 2 a 4 (duplas com 4); quem bate soma os pontos que sobraram na mão dos outros, até 100; com 2 ou 3 compra do monte, com 4 sem compra
+- Jogo da Velha (clássico e 3 × 3 tabuleiros) e Pontinhos: tabuleiro à vista (mesmo aparelho, rede e computador)
 
 Decisões provisórias, a confirmar com o André:
 - Minas sem desfazer; trocar de nível no meio descarta a partida sem contar derrota; números em cor neutra (sem as cores clássicas por número)
