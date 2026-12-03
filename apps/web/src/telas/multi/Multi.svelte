@@ -27,14 +27,10 @@
       <p>No multiplayer, um celular abre a sala e os outros entram lendo um QR, todos na mesma rede Wi-Fi e sem internet. Por enquanto ele funciona só no app Android; o site fica para depois.</p>
     </div></div>
   {:else}
-    {#if !sala.ativa && sala.salva}
+    {#if !sala.ativa && sala.saiuParado}
       <div class="aviso" role="status">
-        <Icone nome="users" />
-        <div><p class="aviso-titulo">A sala continua?</p><p>O app foi fechado com uma sala aberta{sala.salva.snapshot.partida ? ' e uma partida em andamento' : ''}. Dá para tentar voltar para ela.</p></div>
-      </div>
-      <div class="grupo-acoes">
-        <button class="botao botao-terciario" type="button" onclick={() => void sala.sair()}><span>Esquecer a sala</span></button>
-        <button class="botao botao-primario" type="button" onclick={async () => { await sala.voltarParaSalva(); ir('/multi/sala'); }}><Icone nome="arrow-right" /><span>Voltar para a sala</span></button>
+        <Icone nome="clock" />
+        <div><p class="aviso-titulo">Você saiu da sala</p><p>O celular ficou 10 minutos sem uso (ou o app foi fechado). Para jogar de novo, entre lendo o QR do host.</p></div>
       </div>
     {/if}
     {#if sala.ativa}

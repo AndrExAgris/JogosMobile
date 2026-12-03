@@ -5,15 +5,18 @@
  *
  * Quedas: o cliente que perde a conexão tenta voltar sozinho, pelo token. Se o host não
  * volta em `hostAusente`, o sucessor (primeiro do ranking) recebe "Criar nova sala?" e os
- * outros procuram por ele no IP que já conhecem. O estado da sala fica salvo no aparelho
- * para voltar mesmo se o app for fechado.
+ * outros procuram por ele no IP que já conhecem.
+ *
+ * Saída automática (pedida pelo André em 02/12/2026): fechar o app ou ficar 10 minutos sem
+ * mexer tira o aparelho da sala, sem novas tentativas de voltar. No host, isso fecha a sala
+ * para todos (o aviso `encerrada` vai para quem estiver conectado).
  */
 import {
   Cliente, Host, PROTOCOLO, TEMPOS, aleatorioTexto, codificarConvite, ipDoHotspot, ipDoWifi, parLocal,
   type Convite, type Perfil, type Snapshot,
 } from '@ja/multi';
 import { JOGOS_MULTI } from '@ja/multi/jogos';
-import { apagar, gravar, ler } from '../armazenamento.ts';
+import { apagar } from '../armazenamento.ts';
 import { nativo } from '../plataforma.ts';
 import { abrirServidor, enderecosLocais, type ServidorAberto } from './nativo.ts';
 import { conectarWs } from './ws.ts';
@@ -26,7 +29,7 @@ import type { Pergunta } from '@ja/nucleo-trivia/perguntas';
 export type Reconexao =
   | { fase: 'tentando' }
   /** Este aparelho é o sucessor: pode criar a sala nova. */
-  | { fase: 'sucessor'; eraHost?: boolean }
+  | { fase: 'sucessor' }
   /** Esperando o sucessor criar a sala nova (na rede do app, é preciso ler o QR novo). */
   | { fase: 'esperando'; nome: string; lerQr?: boolean };
 
@@ -44,20 +47,10 @@ export interface VistaSala {
   reconexao: Reconexao | null;
 }
 
-interface SalaSalva {
-  convite: Convite;
-  perfil: Perfil;
-  token: string;
-  membro: number;
-  mandato: number;
-  souHost: boolean;
-  snapshot: Snapshot;
-  salvaEm: number;
-}
-
+/** Chave antiga da sala salva (só para apagar o que ficou de versões anteriores). */
 const CHAVE = 'multi:sala';
-/** Sala salva mais velha que isso não é oferecida de volta. */
-const VALIDADE_SALVA = 3 * 60 * 60 * 1000;
+/** Sem nenhum toque no app por esse tempo, o aparelho sai da sala. */
+const INATIVO_MS = 10 * 60 * 1000;
 const PORTAS = [8765, 8766, 8767];
 
 class SalaApp {
@@ -65,8 +58,8 @@ class SalaApp {
   vista = $state.raw<VistaSala | null>(null);
   /** Texto do QR (o convite da sala atual). */
   qr = $state<string | null>(null);
-  /** Há uma sala salva no aparelho (o app foi fechado com ela aberta). */
-  salva = $state<SalaSalva | null>(null);
+  /** Saiu sozinho da última sala por ficar parado (para avisar na tela do multiplayer). */
+  saiuParado = $state(false);
 
   private _cliente: Cliente | null = null;
   private host: Host | null = null;
@@ -77,7 +70,7 @@ class SalaApp {
   private reconexao: Reconexao | null = null;
   private tentativas: { ativo: boolean; desde: number; timer: number } | null = null;
   private sondagem = 0;
-  private salvar = 0;
+  private ultimoToque = Date.now();
   /** Banco do Quiz, carregado no host (só ele sorteia as perguntas). */
   private bancoQuiz: Pergunta[] | null = null;
   /** Este aparelho ligou o hotspot da sala ("Criar rede"). */
@@ -86,10 +79,13 @@ class SalaApp {
   private naRedeDoHost = false;
 
   constructor() {
-    void ler<SalaSalva>('preferencias', CHAVE).then((s) => {
-      if (s && Date.now() - s.salvaEm < VALIDADE_SALVA) this.salva = s;
-      else if (s) void apagar('preferencias', CHAVE);
-    });
+    void apagar('preferencias', CHAVE);
+    const tocou = () => { this.ultimoToque = Date.now(); };
+    addEventListener('pointerdown', tocou, { capture: true, passive: true });
+    addEventListener('keydown', tocou, { capture: true, passive: true });
+    setInterval(() => this.vigiarParado(), 30_000);
+    // Fechou o app (ou a aba): sai da sala, avisando o host se ainda der tempo.
+    addEventListener('pagehide', () => { if (this._cliente) void this.sair(); });
     // Voltou do segundo plano: se a conexão caiu nesse meio-tempo, tenta de novo na hora.
     if (nativo) {
       void import('@capacitor/app').then(({ App }) => App.addListener('resume', () => this.aoVoltar()));
@@ -97,7 +93,16 @@ class SalaApp {
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') this.aoVoltar(); });
   }
 
+  /** Parado há 10 minutos (ou voltou de um sono longo): sai da sala. Devolve se saiu. */
+  private vigiarParado(): boolean {
+    if (!this._cliente || Date.now() - this.ultimoToque < INATIVO_MS) return false;
+    this.saiuParado = true;
+    void this.sair();
+    return true;
+  }
+
   private aoVoltar() {
+    if (this.vigiarParado()) return;
     const c = this._cliente;
     if (!c || this.host) return;
     if (c.situacao === 'desconectado') {
@@ -120,6 +125,8 @@ class SalaApp {
 
   /** Cria a sala na rede Wi-Fi atual. Devolve o motivo, se não deu. */
   async criarNestaRede(perfil: Perfil): Promise<string | null> {
+    this.saiuParado = false;
+    this.ultimoToque = Date.now();
     if (!nativo) return 'O multiplayer funciona no app Android.';
     await this.sair();
     const codigo = aleatorioTexto(10);
@@ -128,6 +135,8 @@ class SalaApp {
 
   /** Cria a sala numa rede própria (hotspot do app), para lugares sem Wi-Fi. */
   async criarRede(perfil: Perfil): Promise<string | null> {
+    this.saiuParado = false;
+    this.ultimoToque = Date.now();
     if (!nativo) return 'O multiplayer funciona no app Android.';
     await this.sair();
     return this.virarHost(perfil, aleatorioTexto(10), null, true);
@@ -182,6 +191,8 @@ class SalaApp {
 
   /** Entra na sala do convite lido no QR. Devolve o motivo, se não deu. */
   async entrar(perfil: Perfil, convite: Convite): Promise<string | null> {
+    this.saiuParado = false;
+    this.ultimoToque = Date.now();
     if (convite.protocolo !== PROTOCOLO) {
       return convite.protocolo > PROTOCOLO
         ? 'O app do host é mais novo. Atualize o app para entrar nesta sala.'
@@ -236,22 +247,6 @@ class SalaApp {
     return new Cliente({ codigo, perfil: $state.snapshot(perfil), jogos: JOGOS_MULTI, endereco, token });
   }
 
-  /** Volta para a sala salva (o app tinha sido fechado com ela aberta). */
-  async voltarParaSalva(): Promise<void> {
-    const s = this.salva;
-    if (!s) return;
-    this.salva = null;
-    const cliente = this.novoCliente(s.perfil, s.convite.codigo, undefined, s.token);
-    cliente.restaurar(s.snapshot, s.membro, s.mandato);
-    this.convite = s.convite;
-    this.qr = codificarConvite(s.convite);
-    this.perfil = s.perfil;
-    this.ligar(cliente);
-    // Era o host: ninguém mais tem o servidor dele. Pode reabrir a sala logo.
-    this.salvaEraHost = s.souHost;
-    this.reconectar(s.souHost);
-  }
-
   // ---------- quedas ----------
 
   /**
@@ -261,7 +256,7 @@ class SalaApp {
   private reconectar(jaSouSucessor = false) {
     if (this.tentativas?.ativo) return;
     this.tentativas = { ativo: true, desde: Date.now(), timer: 0 };
-    this.reconexao = jaSouSucessor ? { fase: 'sucessor', eraHost: this.salvaEraHost } : { fase: 'tentando' };
+    this.reconexao = jaSouSucessor ? { fase: 'sucessor' } : { fase: 'tentando' };
     this.atualizar();
     const t = this.tentativas;
     const tentar = async () => {
@@ -389,7 +384,6 @@ class SalaApp {
     }, 3000);
   }
   private sozinhoDesde = 0;
-  private salvaEraHost = false;
 
   // ---------- ciclo ----------
 
@@ -404,23 +398,8 @@ class SalaApp {
     const c = this._cliente;
     // Caiu sem querer: tenta voltar sozinho.
     if (c && c.situacao === 'desconectado' && !this.host && !this.tentativas?.ativo) this.reconectar();
-    if (c && (c.situacao === 'encerrada' || c.situacao === 'recusado')) { this.pararTentativas(); void apagar('preferencias', CHAVE); }
-    else this.agendarSalvar();
+    if (c && (c.situacao === 'encerrada' || c.situacao === 'recusado')) this.pararTentativas();
     this.atualizar();
-  }
-
-  private agendarSalvar() {
-    clearTimeout(this.salvar);
-    this.salvar = window.setTimeout(() => {
-      const c = this._cliente;
-      const snapshot = c?.paraSucessao();
-      if (!c || !snapshot || !this.convite || !this.perfil || c.membro === null || !c.token) return;
-      const s: SalaSalva = {
-        convite: this.convite, perfil: $state.snapshot(this.perfil), token: c.token, membro: c.membro, mandato: c.mandato,
-        souHost: !!this.host, snapshot: JSON.parse(JSON.stringify(snapshot)), salvaEm: Date.now(),
-      };
-      void gravar('preferencias', CHAVE, s);
-    }, 400);
   }
 
   /** Tela ligada durante a partida; serviço em primeiro plano enquanto este aparelho for host. */
@@ -447,13 +426,10 @@ class SalaApp {
     const c = this._cliente, host = this.host, servidor = this.servidor;
     this.pararTentativas();
     clearInterval(this.sondagem);
-    clearTimeout(this.salvar);
     this.host = null;
     this.servidor = null;
     this.qr = null;
     this.convite = null;
-    this.salva = null;
-    void apagar('preferencias', CHAVE);
     this.desligar?.();
     this.desligar = null;
     if (c && c.situacao !== 'encerrada') c.sair();

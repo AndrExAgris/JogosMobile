@@ -136,6 +136,9 @@ body { overscroll-behavior: none; }
 .ja-jogo > .ja-fim .aviso { flex: 1; min-width: 0; }
 .ja-jogo > .ja-fim .grupo-acoes { flex: none; }
 .tela-conteudo.ja-livre:has(.ja-jogo > .ja-fim) { padding-bottom: 0; }
+.ja-jogo > .ja-fim.ja-fim-multi { flex-direction: column; align-items: stretch; max-height: 70dvh; overflow-y: auto; }
+.ja-jogo > .ja-fim.ja-fim-multi .grupo-acoes { justify-content: flex-end; }
+.ja-resumo-sala .linha-config[data-destaque] .linha-titulo { color: var(--primaria-texto); }
 @media (max-width: 420px) { .ja-jogo > .ja-fim { flex-direction: column; align-items: stretch; } .ja-jogo > .ja-fim .grupo-acoes .botao { width: 100%; justify-content: center; } }
 .ja-faixa { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 .ja-centro { display: flex; justify-content: center; }
@@ -1549,7 +1552,6 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 .ja-multi-partida > .ja-cartao-segredo, .ja-multi-partida > .ja-passar { margin-inline: var(--grade-margem-compacta); }
 .ja-multi-partida > .aviso, .ja-multi-partida > .grupo-acoes { margin-inline: var(--grade-margem-compacta); }
 .ja-escolha-passo { display: flex; align-items: center; gap: var(--e-2); }
-.ja-multi-combinar { display: flex; justify-content: center; gap: var(--e-2); flex-wrap: wrap; }
 .ja-sala-jogos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e-2); }
 @media (min-width: 720px) { .ja-sala-jogos { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); } }
 .ja-sala-jogo { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: var(--e-2) var(--e-1); border-radius: var(--raio-controle); border: var(--borda-fina) solid transparent; background: none; color: var(--texto); text-align: center; cursor: pointer; font: inherit; min-width: 0; }

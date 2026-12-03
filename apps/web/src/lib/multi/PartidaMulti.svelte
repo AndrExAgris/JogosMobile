@@ -13,6 +13,7 @@
   import { sala } from './sala.svelte.ts';
   import { ir } from '../rotas.svelte.ts';
   import AvisoConexao from './AvisoConexao.svelte';
+  import ResumoSala from './ResumoSala.svelte';
   import { TABULEIROS, type PropsTabuleiro } from './tabuleiros.ts';
 
   let { partida, fim, aoVoltar }: { partida: Partida; fim: FimPartida | null | undefined; aoVoltar: () => void } = $props();
@@ -75,6 +76,12 @@
 </script>
 
 <Tela titulo={jogo?.nome ?? 'Partida'} voltarPara="/multi" livre>
+  {#snippet acoes()}
+    {#if souDaPartida && !proposta}
+      <button class="botao botao-terciario botao-icone" type="button" aria-label="Propor empate" title="Propor empate" disabled={!podePropor} onclick={() => sala.cliente?.proporEmpate()}><Icone nome="scale" /></button>
+      <button class="botao botao-terciario botao-icone" type="button" aria-label="Desistir" title="Desistir" onclick={() => dialogoDesistir?.showModal()}><Icone nome="flag" /></button>
+    {/if}
+  {/snippet}
   <div class="ja-jogo ja-multi-partida">
     <Jogadores {nomes} vez={vez.length === 1 ? vez[0] : -1} />
     <AvisoConexao />
@@ -107,20 +114,15 @@
         </div>
       {/if}
     {/if}
-    {#if souDaPartida && !proposta}
-      <div class="ja-multi-combinar">
-        <button class="botao botao-terciario" type="button" disabled={!podePropor} onclick={() => sala.cliente?.proporEmpate()}><Icone nome="scale" /><span>Propor empate</span></button>
-        <button class="botao botao-terciario" type="button" onclick={() => dialogoDesistir?.showModal()}><Icone nome="flag" /><span>Desistir</span></button>
-      </div>
-    {/if}
     {#if resultado}
-      <div class="ja-fim">
+      <div class="ja-fim ja-fim-multi">
         <div class="aviso" data-tipo={resultado.tipo} role="status">
           <Icone nome={resultado.tipo === 'sucesso' ? 'circle-check' : 'info-circle'} />
           <div><p class="aviso-titulo">{resultado.titulo}</p>{#if resultado.texto}<p>{resultado.texto}</p>{/if}</div>
         </div>
+        {#if v?.saguao}<ResumoSala saguao={v.saguao} membro={membro} destacar={(fim?.vencedores ?? []).map((a) => partida.assentos[a])} />{/if}
         <div class="grupo-acoes">
-          <button class="botao" type="button" onclick={() => ir('/multi/placar')}><Icone nome="trophy" /><span>Placar</span></button>
+          <button class="botao" type="button" onclick={() => ir('/multi/placar')}><Icone nome="list" /><span>Partidas</span></button>
           <button class="botao botao-primario" type="button" onclick={aoVoltar}><Icone nome="users" /><span>Voltar ao saguão</span></button>
         </div>
       </div>

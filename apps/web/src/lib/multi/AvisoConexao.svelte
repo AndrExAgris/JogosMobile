@@ -35,8 +35,8 @@
   <div class="aviso" data-tipo="aviso" role="alert">
     <Icone nome="plug-connected-x" />
     <div>
-      <p class="aviso-titulo">{r.eraHost ? 'Reabrir a sala?' : 'O host saiu. Criar nova sala?'}</p>
-      <p>{r.eraHost ? 'Este celular volta a ser o host, com a partida de onde parou.' : 'Este celular vira o host, com a partida de onde parou.'} Na mesma rede, os outros entram sozinhos.</p>
+      <p class="aviso-titulo">O host saiu. Criar nova sala?</p>
+      <p>Este celular vira o host, com a partida de onde parou. Na mesma rede, os outros entram sozinhos.</p>
       {#if erro}<p>{erro}</p>{/if}
     </div>
   </div>
