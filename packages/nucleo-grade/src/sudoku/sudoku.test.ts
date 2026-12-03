@@ -64,3 +64,24 @@ describe('sudoku', () => {
     expect(dig(candidatos(['termometro'], g, { termometros: [[0, 1, 2]] })[2])).toEqual([6, 7, 8, 9]);
   });
 });
+
+import { dicaSudoku, gerarSudoku as gerarParaDica } from './index.ts';
+describe('dica do Sudoku', () => {
+  it('cada dica é o número certo da solução; seguindo as dicas, a grade fecha', () => {
+    for (const [regras, sem] of [[[], 'd1'], [['killer'], 'd2'], [['diagonais', 'anti-rei'], 'd3']] as const) {
+      const q = gerarParaDica({ regras: [...regras], dificuldade: 'dificil', semente: sem, prazo: 5000 });
+      const grade = q.dadas.slice();
+      let diretas = 0;
+      for (let k = 0; k < 81 && grade.some((v) => !v); k++) {
+        const d = dicaSudoku([...regras], grade, q, q.solucao)!;
+        expect(grade[d.casa]).toBe(0);
+        expect(d.digito).toBe(q.solucao[d.casa]);
+        expect(d.explicacao.length).toBeGreaterThan(20);
+        if (d.tecnica === 'Dica direta') diretas++;
+        grade[d.casa] = d.digito;
+      }
+      expect(grade).toEqual(q.solucao);
+      expect(diretas).toBeLessThan(10);
+    }
+  });
+});

@@ -35,7 +35,9 @@ export class Sessao<Q, E> {
   /** Jogo anterior que ficou sem terminar (com `guardarUltimo`): dá para voltar a ele na escolha. */
   ultimo = $state<{ nomeVariante: string; tempo: number } | null>(null);
 
-  constructor(private id: string, private opcoes: { semRelogio?: boolean; semEstatisticas?: boolean; pontuacao?: (e: E) => number; guardarUltimo?: boolean; venceu?: (q: Q, e: E) => boolean } = {}) {
+  constructor(private id: string, private opcoes: { semRelogio?: boolean; semEstatisticas?: boolean; pontuacao?: (e: E) => number; guardarUltimo?: boolean; venceu?: (q: Q, e: E) => boolean;
+    /** Ao desfazer e refazer, junta o estado que volta com o atual (ex.: vidas perdidas não voltam). */
+    manter?: (atual: E, volta: E) => E; } = {}) {
     document.addEventListener('visibilitychange', this.aoEsconder);
   }
 
@@ -142,8 +144,9 @@ export class Sessao<Q, E> {
   desfazer() {
     const anterior = this.historico.pop();
     if (anterior === undefined || this.terminou) return;
-    if (this.estado) this.futuro.push($state.snapshot(this.estado) as E);
-    this.estado = anterior;
+    const atual = this.estado ? ($state.snapshot(this.estado) as E) : null;
+    if (atual) this.futuro.push(atual);
+    this.estado = atual && this.opcoes.manter ? this.opcoes.manter(atual, anterior) : anterior;
     this.podeDesfazer = this.historico.length > 0;
     this.podeRefazer = this.futuro.length > 0;
     void this.salvar();
@@ -153,8 +156,9 @@ export class Sessao<Q, E> {
   refazer() {
     const proximo = this.futuro.pop();
     if (proximo === undefined || this.terminou) return;
-    if (this.estado) this.historico.push($state.snapshot(this.estado) as E);
-    this.estado = proximo;
+    const atual = this.estado ? ($state.snapshot(this.estado) as E) : null;
+    if (atual) this.historico.push(atual);
+    this.estado = atual && this.opcoes.manter ? this.opcoes.manter(atual, proximo) : proximo;
     this.podeDesfazer = true;
     this.podeRefazer = this.futuro.length > 0;
     void this.salvar();

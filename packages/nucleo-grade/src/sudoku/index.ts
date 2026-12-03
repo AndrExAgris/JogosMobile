@@ -635,3 +635,158 @@ export const NOMES_REGRAS: Record<Regra, { nome: string; descricao: string }> = 
   'par-impar': { nome: 'Par e ímpar', descricao: 'Casa com círculo tem dígito ímpar; com quadrado, par.' },
   termometro: { nome: 'Termômetro', descricao: 'Os dígitos sobem do bulbo (bola) até a ponta do termômetro.' },
 };
+
+// --- Dica: a próxima jogada, com o raciocínio ---
+
+export interface DicaSudoku {
+  casa: number;
+  digito: number;
+  /** Nome curto da técnica ("Último candidato", "Único lugar na linha"...). */
+  tecnica: string;
+  /** Por que essa jogada vale, em uma ou duas frases. */
+  explicacao: string;
+  /** Casas que ajudam a ver o raciocínio (a unidade, o par, o X-wing). */
+  destaque: number[];
+}
+
+const nomeCasa = (i: number) => `linha ${Math.floor(i / 9) + 1}, coluna ${(i % 9) + 1}`;
+const UNIDADES: { nome: string; casas: number[] }[] = [
+  ...Array.from({ length: 9 }, (_, l) => ({ nome: `linha ${l + 1}`, casas: Array.from({ length: 9 }, (_, c) => l * 9 + c) })),
+  ...Array.from({ length: 9 }, (_, c) => ({ nome: `coluna ${c + 1}`, casas: Array.from({ length: 9 }, (_, l) => l * 9 + c) })),
+  ...Array.from({ length: 9 }, (_, b) => ({
+    nome: `caixa ${b + 1}`,
+    casas: Array.from({ length: 9 }, (_, k) => (Math.floor(b / 3) * 3 + Math.floor(k / 3)) * 9 + (b % 3) * 3 + (k % 3)),
+  })),
+];
+const digitosDe = (m: number) => [1, 2, 3, 4, 5, 6, 7, 8, 9].filter((d) => m & bit(d));
+
+/**
+ * Próxima jogada para quem travou: último candidato de uma casa ou único lugar de um dígito
+ * numa linha, coluna ou caixa. Sem nenhum, corta candidatos com par nu, apontamento,
+ * redução caixa-linha e X-wing e procura de novo; por fim, dá o número da solução.
+ * A grade não pode ter número errado (o app bloqueia antes).
+ */
+export function dicaSudoku(regras: Regra[], grade: number[], pistas: Pistas | Gaiola[], solucao: number[]): DicaSudoku | null {
+  if (grade.every((v) => v)) return null;
+  const base = candidatos([], grade);
+  const cand = candidatos(regras, grade, pistas);
+  const extras = regras.length ? ` (as regras extras, ${regras.map((r) => NOMES_REGRAS[r].nome.toLowerCase()).join(', ')}, cortam o resto)` : '';
+  const passos: { tecnica: string; texto: string; destaque: number[] }[] = [];
+  // Com a regra das diagonais, cada diagonal também é uma unidade (não repete dígito).
+  const unidades = regras.includes('diagonais')
+    ? [...UNIDADES, { nome: 'diagonal principal', casas: Array.from({ length: 9 }, (_, k) => k * 10) }, { nome: 'diagonal secundária', casas: Array.from({ length: 9 }, (_, k) => k * 8 + 8) }]
+    : UNIDADES;
+
+  const procurar = (m: number[]): DicaSudoku | null => {
+    const antes = passos.length ? `${passos.map((p) => p.texto).join(' ')} Com isso, ` : '';
+    const tecnicaAntes = passos.length ? `${passos[passos.length - 1].tecnica} → ` : '';
+    const dest = passos.flatMap((p) => p.destaque);
+    for (let i = 0; i < 81; i++) {
+      if (grade[i] || contar(m[i]) !== 1) continue;
+      const d = menorDigito(m[i]);
+      if (d !== solucao[i]) continue;
+      const porRegra = !passos.length && contar(base[i]) > 1;
+      return {
+        casa: i, digito: d, tecnica: `${tecnicaAntes}Último candidato`, destaque: dest,
+        explicacao: `${antes}na ${nomeCasa(i)} só cabe o ${d}: os outros dígitos já estão na mesma linha, coluna ou caixa${porRegra ? extras : ''}.`,
+      };
+    }
+    for (const u of unidades) {
+      for (let d = 1; d <= 9; d++) {
+        if (u.casas.some((c) => grade[c] === d)) continue;
+        const onde = u.casas.filter((c) => !grade[c] && m[c] & bit(d));
+        if (onde.length !== 1 || solucao[onde[0]] !== d) continue;
+        const tipo = u.nome.startsWith('diagonal') ? 'diagonal' : u.nome.split(' ')[0];
+        return {
+          casa: onde[0], digito: d, tecnica: `${tecnicaAntes}Único lugar na ${tipo}`, destaque: [...dest, ...u.casas],
+          explicacao: `${antes}o ${d} só pode ficar num lugar da ${u.nome}: na ${nomeCasa(onde[0])}. Nas outras casas vazias da ${tipo}, o ${d} já aparece na linha, coluna ou caixa delas${regras.length ? ' ou é proibido pelas regras extras' : ''}.`,
+        };
+      }
+    }
+    return null;
+  };
+
+  const m = Array.from(cand);
+  let achou = procurar(m);
+  // Técnicas que só cortam candidatos, uma por vez, até aparecer uma jogada simples.
+  for (let volta = 0; !achou && volta < 12; volta++) {
+    const passo = parNu(m) ?? apontamento(m) ?? caixaLinha(m) ?? xWing(m);
+    if (!passo) break;
+    passos.push(passo);
+    achou = procurar(m);
+  }
+  if (achou) return achou;
+  // Nada simples: o número da solução na casa com menos candidatos.
+  let melhor = -1;
+  for (let i = 0; i < 81; i++) if (!grade[i] && (melhor < 0 || contar(cand[i]) < contar(cand[melhor]))) melhor = i;
+  return {
+    casa: melhor, digito: solucao[melhor], tecnica: 'Dica direta', destaque: [],
+    explicacao: `Daqui para a frente só com técnicas avançadas (cadeias ou interação entre regras). Para destravar: na ${nomeCasa(melhor)} vai o ${solucao[melhor]}.`,
+  };
+
+  function parNu(k: number[]) {
+    for (const u of unidades) {
+      const vazias = u.casas.filter((c) => !grade[c]);
+      for (let a = 0; a < vazias.length; a++) for (let b = a + 1; b < vazias.length; b++) {
+        const x = vazias[a], y = vazias[b];
+        if (contar(k[x]) !== 2 || k[x] !== k[y]) continue;
+        const outras = vazias.filter((c) => c !== x && c !== y && k[c] & k[x]);
+        if (!outras.length) continue;
+        for (const c of outras) k[c] &= ~k[x];
+        const [d1, d2] = digitosDe(k[x]);
+        return { tecnica: 'Par', destaque: [x, y], texto: `Na ${u.nome}, a ${nomeCasa(x)} e a ${nomeCasa(y)} só podem ter ${d1} ou ${d2}: esses dois ficam com elas, e saem das outras casas da ${u.nome.split(' ')[0]}.` };
+      }
+    }
+    return null;
+  }
+  function apontamento(k: number[]) {
+    for (const cx of UNIDADES.slice(18)) for (let d = 1; d <= 9; d++) {
+      const onde = cx.casas.filter((c) => !grade[c] && k[c] & bit(d));
+      if (onde.length < 2) continue;
+      for (const tipo of ['linha', 'coluna'] as const) {
+        const f = tipo === 'linha' ? (c: number) => Math.floor(c / 9) : (c: number) => c % 9;
+        if (!onde.every((c) => f(c) === f(onde[0]))) continue;
+        const u = UNIDADES[(tipo === 'linha' ? 0 : 9) + f(onde[0])];
+        const fora = u.casas.filter((c) => !grade[c] && !cx.casas.includes(c) && k[c] & bit(d));
+        if (!fora.length) continue;
+        for (const c of fora) k[c] &= ~bit(d);
+        return { tecnica: 'Apontamento', destaque: onde, texto: `Na ${cx.nome}, o ${d} só cabe na ${u.nome}: então ele sai do resto da ${u.nome}.` };
+      }
+    }
+    return null;
+  }
+  function caixaLinha(k: number[]) {
+    for (const u of UNIDADES.slice(0, 18)) for (let d = 1; d <= 9; d++) {
+      const onde = u.casas.filter((c) => !grade[c] && k[c] & bit(d));
+      if (onde.length < 2) continue;
+      const cx = UNIDADES.slice(18).find((b) => onde.every((c) => b.casas.includes(c)));
+      if (!cx) continue;
+      const fora = cx.casas.filter((c) => !grade[c] && !u.casas.includes(c) && k[c] & bit(d));
+      if (!fora.length) continue;
+      for (const c of fora) k[c] &= ~bit(d);
+      return { tecnica: 'Redução caixa-linha', destaque: onde, texto: `Na ${u.nome}, o ${d} só cabe dentro da ${cx.nome}: então ele sai das outras casas dessa caixa.` };
+    }
+    return null;
+  }
+  function xWing(k: number[]) {
+    for (const porLinha of [true, false]) for (let d = 1; d <= 9; d++) {
+      const lugares: number[][] = [];
+      for (let a = 0; a < 9; a++) {
+        const u = UNIDADES[(porLinha ? 0 : 9) + a];
+        lugares.push(u.casas.filter((c) => !grade[c] && k[c] & bit(d)).map((c) => (porLinha ? c % 9 : Math.floor(c / 9))));
+      }
+      for (let a = 0; a < 9; a++) for (let b = a + 1; b < 9; b++) {
+        if (lugares[a].length !== 2 || lugares[b].join() !== lugares[a].join()) continue;
+        const [p, q] = lugares[a];
+        const casa = (x: number, y: number) => (porLinha ? x * 9 + y : y * 9 + x);
+        const fora: number[] = [];
+        for (let o = 0; o < 9; o++) if (o !== a && o !== b) for (const y of [p, q]) { const c = casa(o, y); if (!grade[c] && k[c] & bit(d)) fora.push(c); }
+        if (!fora.length) continue;
+        for (const c of fora) k[c] &= ~bit(d);
+        const t = porLinha ? 'linhas' : 'colunas', o = porLinha ? 'colunas' : 'linhas';
+        return { tecnica: 'X-wing', destaque: [casa(a, p), casa(a, q), casa(b, p), casa(b, q)], texto: `X-wing do ${d}: nas ${t} ${a + 1} e ${b + 1}, ele só cabe nas ${o} ${p + 1} e ${q + 1}, formando um retângulo. Então o ${d} sai do resto dessas ${o}.` };
+      }
+    }
+    return null;
+  }
+}

@@ -101,7 +101,7 @@ Estados de célula nos puzzles:
 - Linha, coluna e caixa da seleção: fundo `superficie` (cinza neutro), nunca tom de laranja.
 - Célula selecionada: fundo `primaria-fundo` com anel `primaria-texto`.
 - Número dado: `texto`. Número do jogador: `primaria-texto`.
-- Erro: só o número, em `erro-texto` e sublinhado. A célula nunca é preenchida de vermelho.
+- Erro: o número em `erro-texto` e sublinhado. No Sudoku (pedido de 02/12/2026), a casa do número errado também fica com fundo `erro-fundo` e anel `erro`, e a seleção é só borda `primaria` com fundo cinza claro.
 
 ## Plataformas
 
