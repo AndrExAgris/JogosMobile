@@ -13,7 +13,6 @@
   const s = new Sessao<Config, EstadoTruco>('truco', { semRelogio: true, semEstatisticas: true });
   const OPCOES = [
     ...opcoesIA('Você contra o computador'),
-    { id: 'local', titulo: 'Passando o aparelho', descricao: 'Cada um vê as próprias cartas na sua vez' },
   ];
   const COMO = [
     'Truco paulista com o baralho espanhol de 40 cartas (sem 8 e 9). Cada um recebe três cartas e uma carta fica virada no meio: a vira.',

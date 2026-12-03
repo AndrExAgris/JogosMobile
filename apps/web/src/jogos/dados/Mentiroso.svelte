@@ -12,14 +12,13 @@
   const s = new Sessao<{ jogadores: number; ia?: NivelIA; coringa?: boolean }, EstadoMentiroso>('mentiroso', { semRelogio: true, semEstatisticas: true });
   const OPCOES = [
     ...opcoesIA('Você contra dois computadores'),
-    ...[2, 3, 4].map((n) => ({ id: String(n), titulo: `${n} jogadores`, descricao: 'Passando o aparelho a cada vez' })),
   ];
   const COMO = [
     'Cada jogador tem cinco dados escondidos. Na sua vez, aposte que há pelo menos tantos dados de uma face entre todos os dados da mesa, ou diga "Duvido" da aposta anterior.',
     'Cada aposta tem que subir: mais dados, ou a mesma quantidade com uma face maior.',
     'Com coringa, o 1 conta para qualquer face e não se aposta nele. Sem coringa, cada face conta só por si e dá para apostar no 1.',
     'No "Duvido", todos os dados aparecem: se a aposta estava certa, quem duvidou perde um dado; senão, quem apostou. Sem dados, a pessoa sai. Vence quem sobrar.',
-    'Passe o aparelho na vez de cada um; os dados só aparecem quando a pessoa tocar em "Ver meus dados".',
+    'Contra amigos, jogue pelo Multiplayer: cada um vê os próprios dados no seu celular.',
   ];
   let vendoManual = $state(false);
   const contraIA = $derived(!!s.quebra?.ia);

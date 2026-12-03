@@ -20,12 +20,12 @@
     vencedor: 0 | 1 | null;
   }
   const s = new Sessao<{ modo: string; ia?: NivelIA }, Estado>('naval', { semRelogio: true, semEstatisticas: true });
-  const OPCOES = [...opcoesIA(), { id: '2', titulo: 'Dois jogadores', descricao: 'Passando o aparelho a cada tiro' }];
+  const OPCOES = opcoesIA();
   const COMO = [
     'Cada um tem uma frota escondida numa grade 10 × 10: porta-aviões (5 casas), encouraçado (4), dois cruzadores (3) e submarino (2). Os navios nunca se encostam.',
     'Antes de começar, posicione a frota: escolha o navio, a direção (deitado ou em pé) e toque na casa onde ele começa. Tocar num navio já posto tira ele do lugar. Se preferir, sorteie as posições.',
     'Na sua vez, toque numa casa do mar do outro para atirar: água, acerto ou afundou (todas as casas do navio atingidas). Quem acerta atira de novo, até errar. Vence quem afundar a frota inteira primeiro.',
-    'A dois, passe o aparelho a cada tiro; a frota de cada um só aparece quando a pessoa confirma que é a vez dela.',
+    'Contra um amigo, jogue pelo Multiplayer: cada um vê a própria frota no seu celular.',
   ];
   const ia = $derived(s.quebra?.ia);
   const nomes = $derived(ia ? ['Você', 'Computador'] : ['Jogador 1', 'Jogador 2']);

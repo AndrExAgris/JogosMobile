@@ -13,7 +13,6 @@
   const s = new Sessao<Config, EstadoPoquer>('poquer', { semRelogio: true, semEstatisticas: true });
   const OPCOES = [
     ...opcoesIA('Você contra o computador'),
-    ...[2, 3, 4, 5, 6, 7, 8].map((n) => ({ id: String(n), titulo: `${n} jogadores`, descricao: 'Passando o aparelho a cada vez' })),
   ];
   const COMO = [
     "Texas Hold'em sem limite. Cada um começa com 1.000 fichas; vence quem ficar com todas.",
