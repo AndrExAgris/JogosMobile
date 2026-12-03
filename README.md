@@ -21,12 +21,12 @@ Código aberto sob a licença [GPL-3.0](LICENSE). Créditos de terceiros em [CRE
 | Conhecimento e memória | Quiz, Rumo ao Milhão, Adivinhe o Filme, Sequência de Cores |
 | Em grupo | Quem Sou Eu, Impostor, Mímica e Desenho, Stop (presenciais, passando um celular só) |
 | Geografia | País pela Distância, Capital pela Distância, País pelo Contorno, Bandeira Revelada, Descobre Bandeiras, Viagem pelas Fronteiras, País pelas Pistas |
-| Cartas | Paciência, Paciência Spider, FreeCell, Truco, Pôquer, Vinte e Um |
+| Cartas e peças | Paciência, Paciência Spider, FreeCell, Mahjong Paciência, Mahjong, Truco, Pôquer, Vinte e Um |
 | Tabuleiro e dados | Quatro em Linha, Damas, Xadrez, Reversi, Jogo da Velha (clássico e 3 × 3 tabuleiros), Pontinhos, Trilha, Go, Ludo, Jogo Real de Ur, Batalha Naval, Dominó, General, Dado Mentiroso |
 
-Contra o computador (fácil, médio e difícil): Quatro em Linha, Damas, Xadrez, Reversi, Jogo da Velha, Pontinhos, Trilha, Go, Ludo, Batalha Naval, Dominó, General, Dado Mentiroso, Jogo Real de Ur, Truco e Pôquer. O computador é próprio do projeto (busca minimax com poda alfa-beta, rodando num Web Worker, nos jogos de tabuleiro; regras e simulação nas cartas), sem motor externo.
+Contra o computador (fácil, médio e difícil): Quatro em Linha, Damas, Xadrez, Reversi, Jogo da Velha, Pontinhos, Trilha, Go, Ludo, Batalha Naval, Dominó, General, Dado Mentiroso, Jogo Real de Ur, Mahjong, Truco e Pôquer. O computador é próprio do projeto (busca minimax com poda alfa-beta, rodando num Web Worker, nos jogos de tabuleiro; regras e simulação nas cartas), sem motor externo.
 
-Multiplayer local (cada um no seu celular, na mesma rede Wi-Fi ou numa rede criada pelo host, sem internet): Quatro em Linha, Trilha, Xadrez, Damas, Reversi, Go, Jogo Real de Ur, Batalha Naval, Ludo, Jogo da Velha, Pontinhos, Dominó, Dado Mentiroso, General, Truco, Pôquer, Quiz e Impostor.
+Multiplayer local (cada um no seu celular, na mesma rede Wi-Fi ou numa rede criada pelo host, sem internet): Quatro em Linha, Trilha, Xadrez, Damas, Reversi, Go, Jogo Real de Ur, Batalha Naval, Ludo, Jogo da Velha, Pontinhos, Dominó, Mahjong (o computador fica com os lugares vazios), Dado Mentiroso, General, Truco, Pôquer, Quiz e Impostor.
 
 ## Bancos de dados
 
