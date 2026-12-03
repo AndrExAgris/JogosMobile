@@ -28,6 +28,7 @@ Código, dados e recursos de terceiros usados no Minijogos. Cada item vem com a 
 | jsQR 1.4.0 (lê o QR da sala com a câmera) | Cosmo Wolfe e colaboradores | Apache 2.0 | https://github.com/cozmo/jsQR |
 | Baralho padrão (`apps/web/src/assets/cartas/padrao/`, WebP gerados no projeto Assistente de Tabuleiro) | AustinGabriel (Public Domain and CC0 Playing Cards) | CC0 1.0 | https://github.com/AustinGabriel/Public-Domain-and-CC0-Playing-Cards |
 | Baralho espanhol (`apps/web/src/assets/cartas/espanhol/`, moedas de ouros redesenhadas no projeto Assistente de Tabuleiro) | Basquetteur e Germarquezm (Wikimedia Commons), vetorizadas por gjenkins20 | CC BY-SA 3.0 | https://github.com/gjenkins20/spanish-playing-cards-svg |
+| Peças de Mahjong (`apps/web/src/assets/mahjong/`, conjunto de Hong Kong) | samoheen (mahjong-tiles) | CC0 1.0 | https://github.com/samoheen/mahjong-tiles |
 
 O ícone do app (`tools/icones/icone.svg`) e as miniaturas dos jogos (`apps/web/src/jogos/Miniatura.svelte`) são desenhos próprios do projeto, sob GPL-3.0. As cartas do Quem Sou Eu (`data/quem-sou-eu/`) também foram escritas para o projeto.
 

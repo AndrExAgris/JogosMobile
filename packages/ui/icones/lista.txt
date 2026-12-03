@@ -12,6 +12,7 @@ arrow-left
 arrow-right
 arrows-minimize
 arrows-move
+arrows-shuffle
 arrow-up
 backspace
 ball-bowling
@@ -151,6 +152,7 @@ spy
 square
 square-dot
 square-number-2
+stack-2
 star
 sum
 sun

@@ -1,0 +1,7 @@
+Peças de Mahjong (conjunto de Hong Kong), de samoheen/mahjong-tiles:
+https://github.com/samoheen/mahjong-tiles
+
+Licença: domínio público, CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Arquivos copiados sem alteração de hongkong/svg/.

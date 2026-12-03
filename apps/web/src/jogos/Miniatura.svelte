@@ -17,7 +17,7 @@
     'conta', '2048', 'blocos', 'sequencia', 'resta-um', 'separe', 'rush', 'setas', 'desembaraco', 'termo', 'roda', 'cruzadas',
     'perguntas', 'milhao', 'filme', 'pais-distancia', 'capital-distancia', 'pais-contorno', 'bandeira-revelada', 'descobre-bandeiras',
     'viagem-fronteiras', 'pais-pistas', 'paciencia', 'spider', 'freecell', 'quatro', 'damas',
-    'xadrez', 'reversi', 'trilha', 'naval', 'general', 'mentiroso', 'vinte-e-um', 'truco', 'poquer', 'quem', 'go', 'ludo', 'ur', 'stop', 'impostor', 'mimica', 'velha', 'pontinhos', 'domino',
+    'xadrez', 'reversi', 'trilha', 'naval', 'general', 'mentiroso', 'vinte-e-um', 'truco', 'poquer', 'quem', 'go', 'ludo', 'ur', 'stop', 'impostor', 'mimica', 'velha', 'pontinhos', 'domino', 'mahjong-paciencia', 'mahjong',
   ]);
 </script>
 
@@ -203,6 +203,18 @@
     <path d="M24 6V58M40 6V58M6 24H58M6 40H58" class="m-traco-grosso" />
     <path d="M9 9L19 19M19 9L9 19M45 27L55 37M55 27L45 37M27 45L37 55M37 45L27 55" class="m-traco-pri" />
     <circle cx="32" cy="14" r="5.5" class="m-traco-sec" /><circle cx="14" cy="32" r="5.5" class="m-traco-sec" /><circle cx="32" cy="32" r="5.5" class="m-traco-sec" />
+  {:else if id === 'mahjong-paciencia' || id === 'mahjong'}
+    {#snippet peca(x: number, y: number, cor: string, txt: string)}
+      <rect x={x + 1.6} y={y + 1.8} width="17" height="23" rx="2.5" class="m-fundo-escuro" />
+      <rect {x} {y} width="17" height="23" rx="2.5" class="m-carta" />
+      <text x={x + 8.5} y={y + 16} class="m-mahjong-txt {cor}">{txt}</text>
+    {/snippet}
+    {#if id === 'mahjong-paciencia'}
+      {@render peca(6, 30, 'm-mahjong-azul', '東')}{@render peca(23, 30, 'm-mahjong-verde', '發')}{@render peca(40, 30, 'm-mahjong-verm', '中')}
+      {@render peca(15, 8, 'm-mahjong-verm', '中')}{@render peca(32, 8, 'm-mahjong-azul', '東')}
+    {:else}
+      {@render peca(4, 20, 'm-mahjong-azul', '東')}{@render peca(18, 24, 'm-mahjong-verde', '發')}{@render peca(32, 20, 'm-mahjong-verm', '中')}{@render peca(44, 26, 'm-mahjong-azul', '北')}
+    {/if}
   {:else if id === 'domino'}
     <g transform="rotate(-14 32 32)">
       <rect x="10" y="12" width="20" height="40" rx="3" class="m-carta" /><line x1="13" y1="32" x2="27" y2="32" class="m-traco-grosso" />
