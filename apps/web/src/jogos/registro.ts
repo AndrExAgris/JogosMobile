@@ -115,6 +115,7 @@ export const GRUPOS: GrupoJogos[] = [
       j('ludo', 'Ludo', 'De 2 a 4 jogadores', 'dice-3', '2-4', () => import('./ludo/Ludo.svelte')),
       j('ur', 'Jogo Real de Ur', 'Corrida milenar com rosetas', 'rosette', '1-2', () => import('./ur/Ur.svelte')),
       j('naval', 'Batalha Naval', 'Afunde a frota do outro', 'ship', '1-2', () => import('./naval/Naval.svelte')),
+      j('domino', 'Dominó', 'De 2 a 4, em duplas com 4', 'rectangle-vertical', '1-4', () => import('./domino/Domino.svelte')),
       j('general', 'General', 'Cinco dados, dez jogadas', 'dice-5', '1-4', () => import('./dados/General.svelte')),
       j('mentiroso', 'Dado Mentiroso', 'Aposte e blefe com dados escondidos', 'mask', '1-4', () => import('./dados/Mentiroso.svelte')),
     ],

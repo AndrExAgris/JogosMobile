@@ -21,3 +21,13 @@ describe('velha e pontinhos com bots', () => {
     }
   });
 });
+
+import { dominoMulti } from './jogos/index.ts';
+describe('dominó com bots', () => {
+  it('2, 3 e 4 jogadores terminam (com quedas)', () => {
+    for (const n of [2, 3, 4]) {
+      const r = partidaComBots({ jogo: dominoMulti, jogadores: n, semente: `dm${n}`, quedas: n === 3 ? 0.05 : 0, conferir: iguais, maxPassos: 6000 });
+      expect(r.fim).not.toBeNull();
+    }
+  });
+});

@@ -17,7 +17,7 @@
     'conta', '2048', 'blocos', 'sequencia', 'resta-um', 'separe', 'rush', 'setas', 'desembaraco', 'termo', 'roda', 'cruzadas',
     'perguntas', 'milhao', 'filme', 'pais-distancia', 'capital-distancia', 'pais-contorno', 'bandeira-revelada', 'descobre-bandeiras',
     'viagem-fronteiras', 'pais-pistas', 'paciencia', 'spider', 'freecell', 'quatro', 'damas',
-    'xadrez', 'reversi', 'trilha', 'naval', 'general', 'mentiroso', 'vinte-e-um', 'truco', 'poquer', 'quem', 'go', 'ludo', 'ur', 'stop', 'impostor', 'mimica', 'velha', 'pontinhos',
+    'xadrez', 'reversi', 'trilha', 'naval', 'general', 'mentiroso', 'vinte-e-um', 'truco', 'poquer', 'quem', 'go', 'ludo', 'ur', 'stop', 'impostor', 'mimica', 'velha', 'pontinhos', 'domino',
   ]);
 </script>
 
@@ -203,6 +203,16 @@
     <path d="M24 6V58M40 6V58M6 24H58M6 40H58" class="m-traco-grosso" />
     <path d="M9 9L19 19M19 9L9 19M45 27L55 37M55 27L45 37M27 45L37 55M37 45L27 55" class="m-traco-pri" />
     <circle cx="32" cy="14" r="5.5" class="m-traco-sec" /><circle cx="14" cy="32" r="5.5" class="m-traco-sec" /><circle cx="32" cy="32" r="5.5" class="m-traco-sec" />
+  {:else if id === 'domino'}
+    <g transform="rotate(-14 32 32)">
+      <rect x="10" y="12" width="20" height="40" rx="3" class="m-carta" /><line x1="13" y1="32" x2="27" y2="32" class="m-traco-grosso" />
+      <circle cx="15" cy="18" r="2.2" class="m-ponto" /><circle cx="20" cy="22" r="2.2" class="m-ponto" /><circle cx="25" cy="26" r="2.2" class="m-ponto" />
+      <circle cx="15" cy="38" r="2.2" class="m-ponto" /><circle cx="25" cy="38" r="2.2" class="m-ponto" /><circle cx="15" cy="46" r="2.2" class="m-ponto" /><circle cx="25" cy="46" r="2.2" class="m-ponto" />
+    </g>
+    <g transform="rotate(10 44 34)">
+      <rect x="34" y="14" width="20" height="40" rx="3" class="m-carta" /><line x1="37" y1="34" x2="51" y2="34" class="m-traco-grosso" />
+      <circle cx="44" cy="24" r="2.2" class="m-pri" /><circle cx="39" cy="40" r="2.2" class="m-sec" /><circle cx="49" cy="48" r="2.2" class="m-sec" />
+    </g>
   {:else if id === 'pontinhos'}
     <rect x="11" y="11" width="21" height="21" rx="2" class="m-pri" /><rect x="32" y="32" width="21" height="21" rx="2" class="m-sec" />
     <path d="M10 10H32V32H10ZM32 10H54M32 32H54V54H32" class="m-traco-grosso" />

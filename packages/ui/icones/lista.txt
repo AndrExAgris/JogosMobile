@@ -126,6 +126,7 @@ point
 poker-chip
 puzzle
 qrcode
+rectangle-vertical
 refresh
 repeat
 robot
