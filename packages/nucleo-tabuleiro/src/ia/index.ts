@@ -10,6 +10,8 @@ import { jogarXadrez, lancesXadrez, type EstadoXadrez, type Lance as LanceXadrez
 import { MOINHOS, colocar, destinos, fase, moverTrilha, remover, removiveis, type EstadoTrilha } from '../trilha/index.ts';
 import { FIM, ROSETAS, destinoUr, movimentosUr, type EstadoUr } from '../ur/index.ts';
 import { LINHAS_VELHA, jogarVelha, lancesVelha, type EstadoVelha } from '../velha/index.ts';
+import { grupo, jogarGo, passarGo, pontuacaoGo, vizinhos, type EstadoGo } from '../go/index.ts';
+import { CHEGADA, SEGURAS, absoluta, destino, movimentosLudo, type EstadoLudo } from '../ludo/index.ts';
 import { caixasDoRisco, jogarPontinhos, ladosFeitos, lancesPontinhos, type EstadoPontinhos } from '../pontinhos/index.ts';
 
 export type NivelIA = 'facil' | 'medio' | 'dificil';
@@ -324,6 +326,135 @@ function exatoPontinhos(e: EstadoPontinhos, livres: number[]): number {
   return melhor;
 }
 
+// --- Go: heurística tática (capturar, salvar, não se pôr em atari, não tapar o próprio olho) ---
+/** Lance do Go: índice do cruzamento ou -1 para passar. */
+function valorGo(e: EstadoGo, i: number, n: EstadoGo): number {
+  const L = e.lado, eu = e.vez, outro = eu === 1 ? 2 : 1;
+  const capt = n.capturas[eu - 1] - e.capturas[eu - 1];
+  let v = capt * 12;
+  const meu = grupo(L, n.casas, i);
+  if (meu.liberdades === 1 && !capt) v -= 14 * meu.pedras.length;
+  else if (meu.liberdades === 2) v -= 2;
+  const vistos = new Set<number>();
+  for (const w of vizinhos(L, i)) {
+    // Grupo próprio que estava em atari e agora respira.
+    if (e.casas[w] === eu && !vistos.has(w)) {
+      const antes = grupo(L, e.casas, w);
+      antes.pedras.forEach((p) => vistos.add(p));
+      if (antes.liberdades === 1 && meu.liberdades >= 2) v += 9 * antes.pedras.length;
+    }
+    if (n.casas[w] === outro && !vistos.has(w)) {
+      const g = grupo(L, n.casas, w);
+      g.pedras.forEach((p) => vistos.add(p));
+      if (g.liberdades === 1) v += 5 * g.pedras.length;
+      else if (g.liberdades === 2) v += 1.5;
+    }
+  }
+  const x = i % L, y = Math.floor(i / L), borda = Math.min(x, y, L - 1 - x, L - 1 - y);
+  const pedras = e.casas.filter((c) => c).length;
+  if (pedras < L * 1.5) v += borda === 0 ? -6 : borda === 1 ? -2 : borda <= 3 ? 3 : 1;
+  else if (borda === 0) v -= 1.5;
+  // Território: a influência (estimada) muda a meu favor?
+  v += (influencia(n.casas, L, eu) - influencia(e.casas, L, eu)) * 0.8;
+  return v;
+}
+/** Saldo de casas sob influência de `eu`: cada pedra puxa as casas a até 3 passos (mais forte de perto). */
+function influencia(casas: number[], L: number, eu: number): number {
+  const campo = new Float32Array(casas.length);
+  for (let i = 0; i < casas.length; i++) {
+    const c = casas[i];
+    if (!c) continue;
+    const sinal = c === eu ? 1 : -1, x = i % L, y = Math.floor(i / L);
+    for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) {
+      const d = Math.abs(dx) + Math.abs(dy);
+      if (d > 3) continue;
+      const xx = x + dx, yy = y + dy;
+      if (xx < 0 || yy < 0 || xx >= L || yy >= L) continue;
+      campo[yy * L + xx] += sinal * (4 - d);
+    }
+  }
+  let saldo = 0;
+  for (let i = 0; i < casas.length; i++) {
+    if (casas[i]) saldo += casas[i] === eu ? 1 : -1;
+    else if (campo[i] > 1) saldo++;
+    else if (campo[i] < -1) saldo--;
+  }
+  return saldo;
+}
+function lancesGo(e: EstadoGo): { i: number; n: EstadoGo }[] {
+  const r: { i: number; n: EstadoGo }[] = [];
+  for (let i = 0; i < e.casas.length; i++) {
+    if (e.casas[i]) continue;
+    // Não tapa o próprio olho (todos os vizinhos são seus e nenhum em atari).
+    const viz = vizinhos(e.lado, i);
+    if (viz.every((w) => e.casas[w] === e.vez && grupo(e.lado, e.casas, w).liberdades > 1)) continue;
+    const n = jogarGo(e, i);
+    if (n) r.push({ i, n });
+  }
+  return r;
+}
+export function iaGo(e: EstadoGo, nivel: NivelIA, rnd = Math.random): number {
+  const op = lancesGo(e);
+  if (!op.length) return -1;
+  const p = pontuacaoGo(e);
+  const saldo = e.vez === 1 ? p.pretas - p.brancas : p.brancas - p.pretas;
+  // O outro passou e eu estou ganhando: passa também.
+  if (e.passes === 1 && saldo > 0) return -1;
+  const ruido = nivel === 'facil' ? 14 : nivel === 'medio' ? 3 : 0.5;
+  let notas = op.map((o) => ({ ...o, v: valorGo(e, o.i, o.n) + (rnd() - 0.5) * ruido }));
+  notas.sort((a, b) => b.v - a.v);
+  const melhorSemResposta = notas[0].v;
+  if (nivel === 'dificil') {
+    // Olha a melhor resposta do outro para os 6 melhores lances.
+    notas = notas.slice(0, 6).map((o) => {
+      const resp = lancesGo(o.n);
+      let pior = 0;
+      for (const r of resp) pior = Math.max(pior, valorGo(o.n, r.i, r.n));
+      return { ...o, v: o.v - pior * 0.7 };
+    }).sort((a, b) => b.v - a.v);
+  }
+  const melhor = notas[0];
+  // Nada que valha a pena: passa (no fim da partida, quando o tabuleiro está decidido).
+  const cheio = e.casas.filter((c) => c).length > e.casas.length * 0.45;
+  if (cheio && melhorSemResposta <= 0.5) return -1;
+  if (nivel === 'facil' && rnd() < 0.2) return notas[Math.floor(rnd() * Math.min(notas.length, 8))].i;
+  return melhor.i;
+}
+export const jogarOuPassarGo = (e: EstadoGo, i: number) => (i < 0 ? passarGo(e) : jogarGo(e, i));
+
+// --- Ludo: escolha do peão depois do dado ---
+export function iaLudo(e: EstadoLudo, nivel: NivelIA, rnd = Math.random): number {
+  const op = movimentosLudo(e);
+  if (op.length <= 1 || nivel === 'facil') return op[Math.floor(rnd() * op.length)];
+  const cor = e.cores[e.vez];
+  const outros = e.cores.filter((c) => c !== cor);
+  /** Peões de outras cores que alcançam a casa absoluta `abs` com um dado (1 a 6). */
+  const ameaca = (abs: number) => outros.reduce((s, c) => s + e.peoes[c].filter((q) => {
+    const qa = absoluta(c, q);
+    if (qa < 0) return q < 0 && abs === absoluta(c, 0) ;
+    const dist = (abs - qa + 52) % 52;
+    return dist >= 1 && dist <= 6 && q + dist <= 50;
+  }).length, 0);
+  let melhor = op[0], mv = -Infinity;
+  for (const k of op) {
+    const de = e.peoes[cor][k], para = destino(e, k)!;
+    const abs = absoluta(cor, para), absDe = absoluta(cor, de);
+    let v = para - Math.max(de, 0);
+    if (de < 0) v += 14;
+    if (para === CHEGADA) v += 16;
+    else if (para > 50) v += 8;
+    if (abs >= 0 && !SEGURAS.includes(abs) && outros.some((c) => e.peoes[c].filter((q) => absoluta(c, q) === abs).length === 1)) v += 22;
+    if (abs >= 0 && SEGURAS.includes(abs)) v += 5;
+    if (nivel === 'dificil') {
+      if (abs >= 0 && !SEGURAS.includes(abs)) v -= 7 * ameaca(abs);
+      if (absDe >= 0 && !SEGURAS.includes(absDe) && ameaca(absDe)) v += 6;
+    }
+    v += rnd() * 0.5;
+    if (v > mv) { mv = v; melhor = k; }
+  }
+  return melhor;
+}
+
 /** Ponto único para o Web Worker: escolhe o lance do computador no jogo pedido. */
 export function jogarIA(jogo: string, estado: unknown, nivel: NivelIA): unknown {
   switch (jogo) {
@@ -334,6 +465,8 @@ export function jogarIA(jogo: string, estado: unknown, nivel: NivelIA): unknown 
     case 'trilha': return iaTrilha(estado as EstadoTrilha, nivel);
     case 'ur': return iaUr(estado as EstadoUr, nivel);
     case 'velha': return iaVelha(estado as EstadoVelha, nivel);
+    case 'go': return iaGo(estado as EstadoGo, nivel);
+    case 'ludo': return iaLudo(estado as EstadoLudo, nivel);
     case 'pontinhos': return iaPontinhos(estado as EstadoPontinhos, nivel);
     default: throw new Error(`Sem computador para ${jogo}`);
   }

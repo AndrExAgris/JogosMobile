@@ -5,10 +5,34 @@
   import Casca from '../../lib/jogo/Casca.svelte';
   import Jogadores from '../../lib/jogo/Jogadores.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
+  import { iaLudo } from '@ja/nucleo-tabuleiro/ia';
+  import { agendar, nivelDoId, opcoesIA, type NivelIA } from '../../lib/jogo/ia.ts';
+  import { lerPreferencias, salvarPreferencias } from '../../lib/jogo/partida.ts';
   import TabuleiroLudo from './TabuleiroLudo.svelte';
 
-  const s = new Sessao<{ jogadores: number }, EstadoLudo>('ludo', { semRelogio: true, semEstatisticas: true });
-  const OPCOES = [2, 3, 4].map((n) => ({ id: String(n), titulo: `${n} jogadores`, descricao: 'No mesmo aparelho, passando a vez' }));
+  const s = new Sessao<{ jogadores: number; ia?: NivelIA }, EstadoLudo>('ludo', { semRelogio: true, semEstatisticas: true });
+  const OPCOES = [
+    ...opcoesIA('Você com o laranja'),
+    ...[2, 3, 4].map((n) => ({ id: String(n), titulo: `${n} jogadores`, descricao: 'No mesmo aparelho, passando a vez' })),
+  ];
+  /** Contra o computador: quantos adversários. */
+  let adversarios = $state(1);
+  const ia = $derived(s.quebra?.ia);
+  const nomes = $derived(s.estado ? s.estado.cores.map((c, k) => (ia ? (k === 0 ? 'Você' : `PC ${k}`) : NOMES_COR[c])) : []);
+  const vezIA = $derived(!!ia && !!s.estado && s.estado.vez !== 0 && s.estado.vencedor === null && !s.terminou);
+  function comecar(id: string) {
+    const nivel = nivelDoId(id);
+    const n = nivel ? adversarios + 1 : Number(id);
+    void salvarPreferencias('ludo', { adversarios });
+    const titulo = nivel ? `${OPCOES.find((o) => o.id === id)!.titulo}, ${adversarios} ${adversarios === 1 ? 'adversário' : 'adversários'}` : `${n} jogadores`;
+    void s.comecar(`${id}-${n}`, titulo, () => ({ quebra: { jogadores: n, ia: nivel }, estado: novoLudo(n) }));
+  }
+  $effect(() => {
+    const e = s.estado;
+    if (!vezIA || !e || !ia) return;
+    if (e.dado === null) return agendar(() => lancar(true), 800);
+    return agendar(() => mover(iaLudo($state.snapshot(e) as EstadoLudo, ia), true), 700);
+  });
   const NOMES_COR = ['Laranja', 'Teal', 'Roxo', 'Lima'];
   const COMO = [
     'Cada jogador tem 4 peões na base. Tire 6 no dado para pôr um peão na saída.',
@@ -19,33 +43,43 @@
   const movs = $derived(s.estado ? new Set(movimentosLudo(s.estado)) : new Set<number>());
   const corVez = $derived(s.estado ? s.estado.cores[s.estado.vez] : 0);
 
-  function lancar() {
-    if (!s.estado || s.terminou || s.estado.dado !== null) return;
+  function lancar(doComputador = false) {
+    if (!s.estado || s.terminou || s.estado.dado !== null || (vezIA && !doComputador)) return;
     const v = 1 + Math.floor(Math.random() * 6);
     const n = rolar(s.estado, v);
     s.mudar(n);
-    if (n.dado === null) window.OpenDesign.toast({ texto: n.vez !== s.estado.vez || v !== 6 ? `Saiu ${v}: sem movimento, a vez passa.` : `Saiu ${v}.` });
+    if (n.dado === null && !doComputador) window.OpenDesign.toast({ texto: `${ia ? '' : `${NOMES_COR[corVez]}: `}saiu ${v}${n.vez !== s.estado.vez || v !== 6 ? ', sem movimento. A vez passa.' : '.'}`.replace(/^s/, 'S') });
   }
-  function mover(k: number) {
-    if (!s.estado || !movs.has(k)) return;
+  function mover(k: number, doComputador = false) {
+    if (!s.estado || !movs.has(k) || (vezIA && !doComputador)) return;
     const n = moverLudo(s.estado, k);
     s.mudar(n);
-    if (n.vencedor !== null) void s.terminar('vitoria');
+    if (n.vencedor !== null) void s.terminar(ia && n.vencedor !== n.cores[0] ? 'derrota' : 'vitoria');
   }
-  onMount(() => s.carregar());
+  onMount(async () => {
+    const a = (await lerPreferencias('ludo', { adversarios: 1 })).adversarios;
+    adversarios = [1, 2, 3].includes(a) ? a : 1;
+    await s.carregar();
+  });
   onDestroy(() => s.destruir());
 </script>
 
-<Casca sessao={s} titulo="Ludo" comoJogar={COMO} opcoes={OPCOES} aoEscolher={(id) => s.comecar(id, `${id} jogadores`, () => ({ quebra: { jogadores: Number(id) }, estado: novoLudo(Number(id)) }))} tituloFim={s.estado?.vencedor != null ? `${NOMES_COR[s.estado.vencedor]} venceu!` : ''} textoFim="" semRelogio tituloEscolha="Quantos jogadores?">
+<Casca sessao={s} titulo="Ludo" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} semDesfazer={!!ia}
+  tituloFim={s.estado?.vencedor != null ? (ia ? (s.estado.vencedor === s.estado.cores[0] ? 'Você venceu!' : `${nomes[s.estado.cores.indexOf(s.estado.vencedor)]} venceu`) : `${NOMES_COR[s.estado.vencedor]} venceu!`) : ''} textoFim="" semRelogio tituloEscolha="Quem joga?">
+  {#snippet antesDaEscolha()}
+    <div class="segmentado ja-segmentado-largo" role="group" aria-label="Adversários do computador">
+      {#each [1, 2, 3] as n (n)}<button type="button" aria-pressed={adversarios === n} onclick={() => (adversarios = n)}>Contra {n} PC</button>{/each}
+    </div>
+  {/snippet}
   {#if s.estado}
     {@const e = s.estado}
-    <Jogadores nomes={e.cores.map((c) => NOMES_COR[c])} vez={s.terminou ? -1 : e.vez} pontos={e.cores.map((c) => `${e.peoes[c].filter((p) => p === CHEGADA).length}/4`)} />
+    <Jogadores {nomes} vez={s.terminou ? -1 : e.vez} pensando={vezIA} pontos={e.cores.map((c) => `${e.peoes[c].filter((p) => p === CHEGADA).length}/4`)} />
     <div class="ja-centro">
-      <TabuleiroLudo {e} {movs} aoMover={s.terminou ? undefined : mover} nomesCor={NOMES_COR} />
+      <TabuleiroLudo {e} movs={vezIA ? new Set() : movs} aoMover={s.terminou || vezIA ? undefined : (k) => mover(k)} nomesCor={NOMES_COR} />
     </div>
     <div class="ja-ur-dados">
       {#if e.dado !== null}<span class="ja-ur-dado ja-dado-grande">{e.dado}</span>{/if}
-      <button class="botao botao-primario" type="button" disabled={e.dado !== null || !!s.terminou} onclick={lancar}><Icone nome="dice" /><span>{e.dado !== null ? `${NOMES_COR[corVez]}: toque num peão` : `${NOMES_COR[corVez]}: lançar o dado`}</span></button>
+      <button class="botao botao-primario" type="button" disabled={e.dado !== null || !!s.terminou || vezIA} onclick={() => lancar()}><Icone nome="dice" /><span>{vezIA ? `Vez de ${nomes[e.vez]}` : e.dado !== null ? `${ia ? 'Você' : NOMES_COR[corVez]}: toque num peão` : `${ia ? 'Você' : NOMES_COR[corVez]}: lançar o dado`}</span></button>
     </div>
   {/if}
 </Casca>

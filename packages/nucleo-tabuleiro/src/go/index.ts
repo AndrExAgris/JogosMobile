@@ -19,7 +19,7 @@ export const KOMI = 6.5;
 
 export const novoGo = (lado: number): EstadoGo => ({ lado, casas: new Array(lado * lado).fill(0), vez: 1, capturas: [0, 0], anterior: null, passes: 0, fim: false });
 
-function vizinhos(lado: number, i: number): number[] {
+export function vizinhos(lado: number, i: number): number[] {
   const x = i % lado, y = Math.floor(i / lado);
   const r: number[] = [];
   if (x > 0) r.push(i - 1);
@@ -29,7 +29,7 @@ function vizinhos(lado: number, i: number): number[] {
   return r;
 }
 
-function grupo(lado: number, casas: number[], i: number): { pedras: number[]; liberdades: number } {
+export function grupo(lado: number, casas: number[], i: number): { pedras: number[]; liberdades: number } {
   const cor = casas[i];
   const pedras = [i];
   const vistos = new Set([i]);

@@ -4,20 +4,30 @@
   import Casca from '../../lib/jogo/Casca.svelte';
   import Jogadores from '../../lib/jogo/Jogadores.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
-  import { vibrar } from '../../lib/jogo/partida.ts';
+  import { lerPreferencias, salvarPreferencias, vibrar } from '../../lib/jogo/partida.ts';
+  import { usarComputador } from '../../lib/jogo/computador.svelte.ts';
+  import { nivelDoId, opcoesIA, type NivelIA } from '../../lib/jogo/ia.ts';
 
-  const s = new Sessao<{ lado: number }, EstadoGo>('go', { semRelogio: true, semEstatisticas: true });
-  const OPCOES = [9, 13, 19].map((n) => ({ id: String(n), titulo: `${n} × ${n}`, descricao: n === 9 ? 'Partidas curtas, bom para começar' : n === 13 ? 'Médio' : 'O tabuleiro completo' }));
+  const s = new Sessao<{ modo: string; ia?: NivelIA; lado?: number }, EstadoGo>('go', { semRelogio: true, semEstatisticas: true });
+  const OPCOES = [...opcoesIA('Você com as pretas'), { id: '2', titulo: 'Dois jogadores', descricao: 'No mesmo aparelho' }];
+  const LADOS = [9, 13, 19];
+  let lado = $state(9);
+  const ia = $derived(s.quebra?.ia);
+  const pc = usarComputador<EstadoGo, number>({ jogo: 'go', sessao: s, vez: (e) => e.vez === 2 && !e.fim, aplicar: (i) => (i < 0 ? passar() : tocar(i, true)) });
+  function comecar(id: string) {
+    void salvarPreferencias('go', { lado });
+    void s.comecar(`${lado}-${id}`, `${lado} × ${lado}, ${OPCOES.find((o) => o.id === id)!.titulo}`, () => ({ quebra: { modo: id, ia: nivelDoId(id), lado }, estado: novoGo(lado) }));
+  }
   const COMO = [
     'As pretas começam. Na vez, ponha uma pedra num cruzamento livre. Pedras sem nenhuma liberdade (cruzamento vazio ao lado) saem do tabuleiro.',
     'Não vale jogar onde sua pedra ficaria sem liberdade (a não ser que capture), nem repetir a posição de um lance atrás (ko).',
     'Dois passes seguidos encerram a partida. A contagem é por área: pedras + território cercado; as brancas ganham 6,5 de komi. Capture as pedras mortas antes de passar.',
   ];
   const pontos = $derived(s.estado ? pontuacaoGo(s.estado) : null);
-  const textoFim = $derived(pontos ? `${pontos.pretas > pontos.brancas ? 'Pretas' : 'Brancas'} venceram: ${pontos.pretas} a ${pontos.brancas}.` : '');
+  const textoFim = $derived(pontos ? `${pontos.pretas > pontos.brancas ? (ia ? 'Você venceu' : 'Pretas venceram') : ia ? 'O computador venceu' : 'Brancas venceram'}: ${pontos.pretas} a ${pontos.brancas}.` : '');
 
-  function tocar(i: number) {
-    if (!s.estado || s.terminou) return;
+  function tocar(i: number, doComputador = false) {
+    if (!s.estado || s.terminou || (ia && s.estado.vez === 2 && !doComputador)) return;
     const n = jogarGo(s.estado, i);
     if (!n) { vibrar(60); return; }
     s.mudar(n);
@@ -26,24 +36,33 @@
     if (!s.estado || s.terminou) return;
     const n = passarGo(s.estado);
     s.mudar(n);
-    if (n.fim) void s.terminar('vitoria');
-    else window.OpenDesign.toast({ texto: `${n.vez === 1 ? 'Brancas' : 'Pretas'} passaram.` });
+    if (n.fim) { const p = pontuacaoGo(n); void s.terminar(ia && p.brancas > p.pretas ? 'derrota' : 'vitoria'); }
+    else window.OpenDesign.toast({ texto: ia ? (n.vez === 1 ? 'O computador passou.' : 'Você passou.') : `${n.vez === 1 ? 'Brancas' : 'Pretas'} passaram.` });
   }
   const estrelas = (lado: number) => {
     const p = lado === 9 ? [2, 6] : lado === 13 ? [3, 6, 9] : [3, 9, 15];
     return p.flatMap((a) => p.map((b) => [a, b])).filter(([a, b]) => lado !== 9 || (a !== 4 && b !== 4) || true);
   };
-  onMount(() => s.carregar());
+  onMount(async () => {
+    const l = (await lerPreferencias('go', { lado: 9 })).lado;
+    lado = LADOS.includes(l) ? l : 9;
+    await s.carregar();
+  });
   onDestroy(() => s.destruir());
 </script>
 
-<Casca sessao={s} titulo="Go" comoJogar={COMO} opcoes={OPCOES} aoEscolher={(id) => s.comecar(id, `${id} × ${id}`, () => ({ quebra: { lado: Number(id) }, estado: novoGo(Number(id)) }))} tituloFim={textoFim} textoFim="" semRelogio tituloEscolha="Escolha o tamanho">
+<Casca sessao={s} titulo="Go" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} aoDesfazer={pc.desfazer} tituloFim={textoFim} textoFim="" semRelogio tituloEscolha="Quem joga?">
+  {#snippet antesDaEscolha()}
+    <div class="segmentado ja-segmentado-largo" role="group" aria-label="Tamanho">
+      {#each LADOS as l (l)}<button type="button" aria-pressed={lado === l} onclick={() => (lado = l)}>{l} × {l}</button>{/each}
+    </div>
+  {/snippet}
   {#snippet rodape()}
-    <button class="botao" type="button" disabled={!!s.terminou} onclick={passar}><span>Passar</span></button>
+    <button class="botao" type="button" disabled={!!s.terminou || (!!ia && s.estado?.vez === 2)} onclick={passar}><span>Passar</span></button>
   {/snippet}
   {#if s.estado && pontos}
     {@const L = s.estado.lado}
-    <Jogadores nomes={['Pretas', 'Brancas']} vez={s.terminou ? -1 : s.estado.vez - 1} pontos={[`${s.estado.capturas[0]} capt.`, `${s.estado.capturas[1]} capt.`]} />
+    <Jogadores nomes={ia ? ['Você (pretas)', 'Computador'] : ['Pretas', 'Brancas']} vez={s.terminou ? -1 : s.estado.vez - 1} pensando={pc.pensando} pontos={[`${s.estado.capturas[0]} capt.`, `${s.estado.capturas[1]} capt.`]} />
     <div class="ja-centro">
       <svg class="ja-tab ja-go" viewBox="-1 -1 {L + 1} {L + 1}" role="group" aria-label="Tabuleiro de Go {L} por {L}">
         <rect x="-1" y="-1" width={L + 1} height={L + 1} class="ja-go-fundo" />
