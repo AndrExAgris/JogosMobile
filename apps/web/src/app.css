@@ -437,6 +437,34 @@ body { overscroll-behavior: none; }
 .ja-no[data-arrastando] { fill: var(--primaria); cursor: grabbing; }
 
 /* Jogos de tabuleiro para 2: jogador 1 na primária, jogador 2 na secundária. */
+/* Jogo da Velha: X na primária, O na secundária; no 3 × 3 tabuleiros, os pequenos onde se pode jogar ficam com borda primária. */
+.ja-velha { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); aspect-ratio: 1; gap: 4px; background: var(--texto-2); border-radius: var(--raio-painel); overflow: hidden; padding: 0; }
+.ja-velha-casa { display: grid; place-items: center; min-width: 0; min-height: 0; padding: 0; border: 0; background: var(--superficie); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ja-velha-casa:disabled { cursor: default; }
+.ja-velha-casa[data-destaque] { background: color-mix(in oklab, var(--peca, var(--primaria)) 20%, var(--superficie)); }
+.ja-velha-casa[data-ultima] { background: color-mix(in oklab, var(--texto) 8%, var(--superficie)); }
+.ja-velha-marca { width: 78%; height: 78%; fill: none; stroke: var(--peca); stroke-width: 1.3; stroke-linecap: round; }
+.ja-velha-supremo { gap: 6px; padding: 0; background: var(--texto); }
+.ja-velha-peq { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--borda-controle); }
+.ja-velha-peq[data-vale]::after { content: ''; position: absolute; inset: 0; border: 3px solid var(--primaria); pointer-events: none; }
+.ja-velha-peq[data-vale] .ja-velha-casa:not(:disabled) { background: color-mix(in oklab, var(--primaria) 8%, var(--superficie)); }
+.ja-velha-peq[data-fechado] .ja-velha-casa { opacity: 0.45; }
+.ja-velha-peq[data-destaque] { background: var(--texto); }
+.ja-velha-supremo .ja-velha-marca { stroke-width: 1.6; }
+.ja-velha-grande { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; background: color-mix(in oklab, var(--superficie) 55%, transparent); }
+.ja-velha-grande .ja-velha-marca { width: 90%; height: 90%; stroke-width: 1.1; }
+/* Pontinhos */
+.ja-pontinhos { aspect-ratio: 1; touch-action: manipulation; }
+.ja-pontinhos-ponto { fill: var(--texto); }
+.ja-pontinhos-toque { stroke: transparent; stroke-width: 0.5; stroke-linecap: round; }
+.ja-pontinhos-guia { stroke: color-mix(in oklab, var(--texto) 10%, transparent); stroke-width: 0.06; stroke-linecap: round; }
+.ja-pontinhos-risco[data-livre] { cursor: pointer; }
+.ja-pontinhos-risco[data-livre]:hover .ja-pontinhos-guia { stroke: color-mix(in oklab, var(--primaria) 45%, transparent); }
+.ja-pontinhos-linha { stroke: var(--peca); stroke-width: 0.12; stroke-linecap: round; }
+.ja-pontinhos-linha[data-ultimo] { stroke-width: 0.17; }
+.ja-pontinhos-caixa { fill: color-mix(in oklab, var(--peca) 28%, transparent); }
+.ja-pontinhos-letra { fill: var(--texto); font: 700 0.36px var(--font-interface); text-anchor: middle; dominant-baseline: middle; }
+.ja-pontinhos :focus { outline: none; }
 .ja-j1 { --peca: var(--primaria); --peca-sobre: var(--primaria-sobre); }
 .ja-j2 { --peca: var(--secundaria); --peca-sobre: var(--secundaria-sobre); }
 /*
@@ -1132,6 +1160,10 @@ rect.m-cor-a, rect.m-cor-b, rect.m-cor-c, circle.m-cor-a, circle.m-cor-b, circle
 .m-bloco { fill: color-mix(in oklab, var(--secundaria) 50%, var(--superficie-elevada)); }
 .m-aresta { stroke: var(--erro); stroke-width: 1.8; opacity: 0.75; }
 .m-no { fill: var(--texto); stroke: var(--fundo); stroke-width: 1.5; }
+.m-traco-grosso { stroke: var(--texto-2); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.m-traco-pri { stroke: var(--primaria); stroke-width: 3.6; stroke-linecap: round; fill: none; }
+.m-traco-sec { stroke: var(--secundaria); stroke-width: 3.2; fill: none; }
+.m-ponto { fill: var(--texto); }
 .m-mar { fill: color-mix(in oklab, var(--info) 30%, var(--fundo)); }
 .m-terra { fill: color-mix(in oklab, var(--sucesso) 45%, var(--fundo)); }
 .m-quente { fill: var(--erro); } .m-morno { fill: var(--aviso); } .m-frio { fill: color-mix(in oklab, var(--aviso) 40%, var(--sucesso)); }

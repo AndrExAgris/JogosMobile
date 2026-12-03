@@ -9,6 +9,8 @@ import { jogarDamas, lancesDamas, type EstadoDamas, type Lance as LanceDamas } f
 import { jogarXadrez, lancesXadrez, type EstadoXadrez, type Lance as LanceXadrez } from '../xadrez/index.ts';
 import { MOINHOS, colocar, destinos, fase, moverTrilha, remover, removiveis, type EstadoTrilha } from '../trilha/index.ts';
 import { FIM, ROSETAS, destinoUr, movimentosUr, type EstadoUr } from '../ur/index.ts';
+import { LINHAS_VELHA, jogarVelha, lancesVelha, type EstadoVelha } from '../velha/index.ts';
+import { caixasDoRisco, jogarPontinhos, ladosFeitos, lancesPontinhos, type EstadoPontinhos } from '../pontinhos/index.ts';
 
 export type NivelIA = 'facil' | 'medio' | 'dificil';
 
@@ -215,6 +217,113 @@ export function iaUr(e: EstadoUr, n: NivelIA, rnd = Math.random): number {
   return melhor;
 }
 
+// --- Jogo da Velha (clássico: busca completa; supremo: tabuleiros pequenos e linhas abertas) ---
+function valorLinhas(v: ArrayLike<number>, p: number, pesos: number[]): number {
+  let total = 0;
+  for (const l of LINHAS_VELHA) {
+    let meus = 0, deles = 0;
+    for (const i of l) { if (v[i] === p) meus++; else if (v[i] && v[i] !== 3) deles++; else if (v[i] === 3) deles += 9; }
+    if (!deles && meus) total += pesos[meus];
+    else if (!meus && deles && deles < 9) total -= pesos[deles];
+  }
+  return total;
+}
+const regrasVelha: Regras<EstadoVelha, number> = {
+  lances: lancesVelha,
+  jogar: jogarVelha,
+  vez: (e) => e.vez,
+  fim: (e) => !!e.vencedor,
+  avaliar(e, p) {
+    if (e.vencedor === 'empate') return 0;
+    if (e.vencedor) return e.vencedor === p ? GANHA : -GANHA;
+    if (e.modo === 'classico') return 0;
+    let v = valorLinhas(e.ganhos, p, [0, 60, 400]);
+    for (let t = 0; t < 9; t++) {
+      const g = e.ganhos[t];
+      const peso = t === 4 ? 1.5 : t % 2 === 0 ? 1.2 : 1;
+      if (g === p) v += 100 * peso;
+      else if (g && g !== 3) v -= 100 * peso;
+      else if (!g) v += valorLinhas(e.casas.slice(t * 9, t * 9 + 9), p, [0, 2, 9]) * peso;
+    }
+    // Mandar o outro escolher qualquer tabuleiro é ruim para quem manda.
+    if (e.proximo < 0) v += e.vez === p ? 15 : -15;
+    return v;
+  },
+};
+export const iaVelha = (e: EstadoVelha, n: NivelIA, rnd = Math.random) =>
+  e.modo === 'classico'
+    ? escolher(regrasVelha, e, n, { facil: 1, medio: 2, dificil: 9 }, rnd)
+    : escolher(regrasVelha, e, n, { facil: 1, medio: 3, dificil: 5 }, rnd, 80_000);
+
+// --- Pontinhos: fecha caixas, evita dar o terceiro lado; no fim, busca pelo placar ---
+const fecha = (e: EstadoPontinhos, r: number) => caixasDoRisco(e, r).filter((b) => ladosFeitos(e, b) === 3).length;
+/** O risco deixa alguma caixa com três lados (presente para o outro)? */
+const entrega = (e: EstadoPontinhos, r: number) => caixasDoRisco(e, r).some((b) => ladosFeitos(e, b) === 2);
+export function iaPontinhos(e: EstadoPontinhos, n: NivelIA, rnd = Math.random): number {
+  const lances = lancesPontinhos(e);
+  const sorteio = (l: number[]) => l[Math.floor(rnd() * l.length)];
+  const fechar = lances.filter((r) => fecha(e, r) > 0);
+  const seguros = lances.filter((r) => !fecha(e, r) && !entrega(e, r));
+  if (n === 'facil') {
+    if (fechar.length && rnd() < 0.8) return sorteio(fechar);
+    return seguros.length && rnd() < 0.6 ? sorteio(seguros) : sorteio(lances);
+  }
+  if (seguros.length) return fechar.length ? sorteio(fechar) : sorteio(seguros);
+  if (n === 'dificil' && lances.length <= 16) return exatoPontinhos(e, lances);
+  if (fechar.length) return sorteio(fechar);
+  // Sem lance seguro: entrega a menor sequência de caixas.
+  let melhor = lances[0], menor = Infinity;
+  for (const r of lances) {
+    let x = jogarPontinhos(e, r);
+    let dadas = 0;
+    // O outro fecha tudo o que puder.
+    for (let k = 0; k < 60 && !x.vencedor && x.vez !== e.vez; k++) {
+      const f = lancesPontinhos(x).find((q) => fecha(x, q) > 0);
+      if (f === undefined) break;
+      x = jogarPontinhos(x, f);
+      dadas++;
+    }
+    if (dadas < menor) { menor = dadas; melhor = r; }
+  }
+  return melhor;
+}
+
+/**
+ * Fim dos Pontinhos, conta exata: o valor de uma posição (caixas a mais que quem joga ainda faz)
+ * só depende dos riscos já traçados, então cabe numa memória indexada pela máscara dos livres.
+ */
+function exatoPontinhos(e: EstadoPontinhos, livres: number[]): number {
+  const n = livres.length, cheio = (1 << n) - 1;
+  const caixasDe = livres.map((r) => caixasDoRisco(e, r));
+  const base = e.caixas.map((_, b) => ladosFeitos(e, b));
+  const livresDaCaixa = e.caixas.map(() => 0);
+  caixasDe.forEach((cx, k) => cx.forEach((b) => (livresDaCaixa[b] |= 1 << k)));
+  const conta = (m: number) => { let c = 0; while (m) { m &= m - 1; c++; } return c; };
+  const memo = new Map<number, number>();
+  const ganho = (m: number, k: number) => caixasDe[k].filter((b) => base[b] + conta(m & livresDaCaixa[b]) === 3).length;
+  function f(m: number): number {
+    if (m === cheio) return 0;
+    const v = memo.get(m);
+    if (v !== undefined) return v;
+    let melhor = -Infinity;
+    for (let k = 0; k < n; k++) {
+      if (m & (1 << k)) continue;
+      const g = ganho(m, k), x = f(m | (1 << k));
+      const val = g ? g + x : -x;
+      if (val > melhor) melhor = val;
+    }
+    memo.set(m, melhor);
+    return melhor;
+  }
+  let melhor = livres[0], mv = -Infinity;
+  for (let k = 0; k < n; k++) {
+    const g = ganho(0, k), x = f(1 << k);
+    const val = g ? g + x : -x;
+    if (val > mv) { mv = val; melhor = livres[k]; }
+  }
+  return melhor;
+}
+
 /** Ponto único para o Web Worker: escolhe o lance do computador no jogo pedido. */
 export function jogarIA(jogo: string, estado: unknown, nivel: NivelIA): unknown {
   switch (jogo) {
@@ -224,6 +333,8 @@ export function jogarIA(jogo: string, estado: unknown, nivel: NivelIA): unknown 
     case 'xadrez': return iaXadrez(estado as EstadoXadrez, nivel);
     case 'trilha': return iaTrilha(estado as EstadoTrilha, nivel);
     case 'ur': return iaUr(estado as EstadoUr, nivel);
+    case 'velha': return iaVelha(estado as EstadoVelha, nivel);
+    case 'pontinhos': return iaPontinhos(estado as EstadoPontinhos, nivel);
     default: throw new Error(`Sem computador para ${jogo}`);
   }
 }
