@@ -8,6 +8,8 @@
   import { sementeNova } from '@ja/contrato';
   import { MODOS_MIMICA, sortearMimica } from '@ja/nucleo-trivia/grupo';
   import TelaJogo from '../../lib/jogo/TelaJogo.svelte';
+  import PreJogo from '../../lib/jogo/PreJogo.svelte';
+  import Dialogo from '../../lib/jogo/Dialogo.svelte';
   import { lerPreferencias, salvarPreferencias, vibrar } from '../../lib/jogo/partida.ts';
 
   const COMO = [
@@ -31,6 +33,8 @@
     ({ modo, tempo } = p);
   });
   onDestroy(() => clearInterval(relogio));
+  let ajuda = $state(false);
+  let folhaModo = $state(false);
   const infoModo = (id: string) => MODOS.find((m) => m.id === id)!;
 
   function sortear() {
@@ -57,22 +61,28 @@
   const rotulo = (t: number) => (t ? `${t} s` : 'Sem tempo');
 </script>
 
-<TelaJogo titulo="Mímica e Desenho" comoJogar={COMO} aoNova={etapa === 'escolha' ? undefined : () => { clearInterval(relogio); etapa = 'escolha'; }}>
+<TelaJogo titulo="Mímica e Desenho" comoJogar={COMO} bind:ajudaAberta={ajuda} aoNova={etapa === 'escolha' ? undefined : () => { clearInterval(relogio); etapa = 'escolha'; }}>
   <div class="ja-grupo-tela">
     {#if etapa === 'escolha'}
-      <h2 class="ui-subtitulo ja-sem-margem">Modo</h2>
-      <div class="ja-quem-modos" role="radiogroup" aria-label="Modo">
-        {#each MODOS as m (m.id)}
-          <button type="button" class="ja-quem-modo" role="radio" aria-checked={modo === m.id} onclick={() => (modo = m.id)}>
-            <Icone nome={m.icone} /><span><strong>{m.nome}</strong><small>{m.descricao}</small></span>
-          </button>
-        {/each}
-      </div>
-      <h2 class="ui-subtitulo ja-sem-margem">Tempo para adivinhar</h2>
-      <div class="segmentado ja-segmentado-largo" role="group" aria-label="Tempo">
-        {#each TEMPOS as t (t)}<button type="button" aria-pressed={tempo === t} onclick={() => (tempo = t)}>{rotulo(t)}</button>{/each}
-      </div>
-      <button class="botao botao-primario ja-botao-alto ja-botao-largo" type="button" onclick={comecarModo}><Icone nome="player-play" /><span>Começar</span></button>
+      <PreJogo aoComoJogar={() => (ajuda = true)} aoJogar={comecarModo}>
+        {#snippet pe()}
+          <div class="segmentado ja-segmentado-largo" role="group" aria-label="Tempo">
+            {#each TEMPOS as t (t)}<button type="button" aria-pressed={tempo === t} onclick={() => (tempo = t)}>{rotulo(t)}</button>{/each}
+          </div>
+          <div class="ja-escolha-opcoes">
+            <button class="ja-chip-opcao" type="button" onclick={() => (folhaModo = true)}><small>Modo</small><span>{infoModo(modo).nome}</span><Icone nome="chevron-up" /></button>
+          </div>
+        {/snippet}
+      </PreJogo>
+      <Dialogo bind:aberto={folhaModo} folha titulo="Modo">
+        <div class="ja-quem-modos" role="radiogroup" aria-label="Modo">
+          {#each MODOS as m (m.id)}
+            <button type="button" class="ja-quem-modo" role="radio" aria-checked={modo === m.id} onclick={() => { modo = m.id; folhaModo = false; }}>
+              <Icone nome={m.icone} /><span><strong>{m.nome}</strong><small>{m.descricao}</small></span>
+            </button>
+          {/each}
+        </div>
+      </Dialogo>
     {:else if etapa === 'pronto' || etapa === 'fim'}
       <div class="ja-passar">
         <Icone nome={infoModo(modo).icone} />

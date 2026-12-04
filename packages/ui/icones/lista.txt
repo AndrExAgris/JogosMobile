@@ -1,5 +1,6 @@
 abc
 access-point
+adjustments-horizontal
 alert-triangle
 alphabet-latin
 anchor
@@ -42,6 +43,7 @@ chess-queen
 chevron-down
 chevron-left
 chevron-right
+chevron-up
 circle
 circle-check
 circle-dashed
@@ -86,6 +88,7 @@ grid-dots
 hand-finger
 hand-stop
 heart
+help
 help-circle
 hexagon
 home

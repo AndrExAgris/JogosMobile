@@ -315,7 +315,7 @@
   {#if fase === 'retomar' && estado}
     <Retomar descricao={nomeVariante()} tempo={relogio.ms} aoContinuar={continuar} aoNova={voltarParaEscolha} />
   {:else if fase === 'escolha'}
-    <Escolha opcoes={opcoes} aoEscolher={escolher} />
+    <Escolha opcoes={opcoes} aoEscolher={escolher} aoComoJogar={() => (ajuda = true)} />
   {:else if fase === 'jogo' && estado}
     <div class="ja-minas-tela">
       <Faixa tempo={relogio.ms} aoAjuda={() => (ajuda = true)}>

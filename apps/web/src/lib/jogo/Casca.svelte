@@ -18,7 +18,10 @@
     aoEscolher: (id: string) => void;
     tituloEscolha?: string;
     antesDaEscolha?: Snippet;
+    /** Opções extras, numa folha aberta pelo botão "Opções" da tela antes do jogo. */
     depoisDaEscolha?: Snippet;
+    tituloExtras?: string;
+    resumoExtras?: string;
     /** Texto do fim de jogo; o padrão mostra o tempo. */
     textoFim?: string;
     tituloFim?: string;
@@ -35,7 +38,7 @@
     children: Snippet;
   }
   let {
-    sessao, titulo, comoJogar, opcoes, aoEscolher, tituloEscolha, antesDaEscolha, depoisDaEscolha, textoFim, tituloFim,
+    sessao, titulo, comoJogar, opcoes, aoEscolher, tituloEscolha, antesDaEscolha, depoisDaEscolha, tituloExtras, resumoExtras, textoFim, tituloFim,
     semDesfazer = false, aoDesfazer, semRelogio = false, faixa, centro, rodape, children,
   }: Props = $props();
   let ajuda = $state(false);
@@ -73,7 +76,7 @@
   {#if sessao.fase === 'retomar' && sessao.pendente && !unica}
     <Retomar descricao={sessao.pendente.nomeVariante} tempo={semRelogio ? undefined : sessao.pendente.tempo} aoContinuar={() => sessao.continuar()} aoNova={() => sessao.nova()} />
   {:else if sessao.fase === 'escolha' && (!unica || sessao.erro)}
-    <Escolha titulo={tituloEscolha} {opcoes} {aoEscolher} depois={depoisDaEscolha}>
+    <Escolha titulo={tituloEscolha} {opcoes} {aoEscolher} aoComoJogar={() => (ajuda = true)} noPe={antesDaEscolha} extras={depoisDaEscolha} {tituloExtras} {resumoExtras}>
       {#snippet antes()}
         {#if sessao.ultimo}
           <button class="ja-ultimo" type="button" onclick={() => sessao.continuarUltimo()}>
@@ -82,7 +85,6 @@
             <Icone nome="chevron-right" />
           </button>
         {/if}
-        {@render antesDaEscolha?.()}
         {#if sessao.erro}
           <div class="aviso" data-tipo="erro" role="alert"><Icone nome="alert-triangle" /><div><p class="aviso-titulo">Não deu para começar</p><p>{sessao.erro}</p></div></div>
         {/if}

@@ -93,7 +93,7 @@
   const editavel = $derived(!!q && !!e && selecionada >= 0 && !q.dadas[selecionada] && !s.terminou);
 
   function escolher(id: string) {
-    const regras: Regra[] = id === 'classico' ? [] : TODAS.filter((r) => marcadas.includes(r));
+    const regras: Regra[] = id === 'combinado' ? TODAS.filter((r) => marcadas.includes(r)) : PREDEF[id] ?? [];
     void salvarPreferencias(ID, { dificuldade, marcadas: [...marcadas] });
     const nomeDif = DIFS.find((d) => d.id === dificuldade)!.nome;
     const nome = regras.length ? regras.map((r) => NOMES_REGRAS[r].nome).join(' + ') : 'Clássico';
@@ -347,7 +347,16 @@
     termometro: 'Do bulbo para a ponta, cada dígito é maior que o anterior: 2, 5, 8.',
   };
 
-  const opcoes = [{ id: 'classico', titulo: 'Sudoku clássico', descricao: 'Linha, coluna e caixa sem repetir. Começa direto.' }];
+  // Predefinições (pedido de 03/12/2026) e a combinação livre, cujas regras ficam na folha "Combinação".
+  const resumoRegras = $derived(marcadas.length ? `${marcadas.length} ${marcadas.length === 1 ? 'regra' : 'regras'}` : 'Nenhuma');
+  const PREDEF: Record<string, Regra[]> = { classico: [], diagonal: ['diagonais'], killer: ['killer'], 'anti-cavalo': ['anti-cavalo'] };
+  const opcoes = [
+    { id: 'classico', titulo: 'Clássico', descricao: 'Linha, coluna e caixa sem repetir' },
+    { id: 'diagonal', titulo: 'Diagonal', descricao: 'As duas diagonais também sem repetir' },
+    { id: 'killer', titulo: 'Killer', descricao: 'Grupos com a soma indicada' },
+    { id: 'anti-cavalo', titulo: 'Anti-cavalo', descricao: 'Iguais nunca a um pulo de cavalo' },
+    { id: 'combinado', titulo: 'Combinar regras', descricao: 'Você marca as regras em "Combinação"' },
+  ];
 
   // Desenho das pistas: pontos, termômetros e marcas de par e ímpar.
   const centroCasa = (c: number): [number, number] => [coluna(c) + 0.5, linha(c) + 0.5];
@@ -402,7 +411,7 @@
   </svg>
 {/snippet}
 
-<Casca sessao={s} titulo="Sudoku" {comoJogar} {opcoes} aoEscolher={escolher} tituloEscolha="Nova partida" semDesfazer>
+<Casca sessao={s} titulo="Sudoku" {comoJogar} {opcoes} aoEscolher={escolher} tituloEscolha="Regras" tituloExtras="Combinação" resumoExtras={resumoRegras} semDesfazer>
   {#snippet antesDaEscolha()}
     <div class="segmentado ja-segmentado-largo" role="group" aria-label="Dificuldade">
       {#each DIFS as d (d.id)}
@@ -411,7 +420,7 @@
     </div>
   {/snippet}
   {#snippet depoisDaEscolha()}
-    <h3 class="ja-escolha-subtitulo">Ou combine regras</h3>
+    <p class="ja-dica ja-sem-margem">Valem quando a partida é "Combinar regras".</p>
     <div class="ja-regras-lista">
       {#each TODAS as r (r)}
         <label class="ja-regra">
@@ -420,9 +429,6 @@
         </label>
       {/each}
     </div>
-    <button class="botao botao-primario ja-botao-largo" type="button" disabled={!marcadas.length} onclick={() => escolher('combinado')}>
-      <Icone nome="player-play" /><span>{marcadas.length ? `Começar com ${marcadas.length} ${marcadas.length === 1 ? 'regra' : 'regras'}` : 'Marque uma ou mais regras'}</span>
-    </button>
   {/snippet}
   {#snippet faixa()}
     {#if e}

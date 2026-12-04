@@ -15,6 +15,7 @@
   import PartidaMulti from '../../lib/multi/PartidaMulti.svelte';
   import AvisoConexao from '../../lib/multi/AvisoConexao.svelte';
   import Miniatura from '../../jogos/Miniatura.svelte';
+  import Dialogo from '../../lib/jogo/Dialogo.svelte';
 
   const c = $derived(sala.vista);
   const saguao = $derived(c?.saguao ?? null);
@@ -34,6 +35,8 @@
   let mostrarQr = $derived(presentes <= 1);
   let fimVisto = $state<string | null>(null);
   let dialogoSair = $state<HTMLDialogElement>();
+  /** Folhas do pé do saguão (host): grade de jogos e regras do jogo escolhido. */
+  let folha = $state<'' | 'jogo' | 'regras'>('');
 
   const fim = $derived(c?.ultimaPartida && c.ultimaPartida.partida.semente !== fimVisto ? c.ultimaPartida : null);
   /** Partida na tela: a em andamento ou a que acabou de terminar (até voltar ao saguão). */
@@ -114,16 +117,14 @@
           {:else if !disponiveis.length}
             <p class="ui texto-2 ja-sem-margem">Nenhum jogo comporta esse número de jogadores ainda.</p>
           {/if}
-          <div class="ja-sala-jogos" role="radiogroup" aria-label="Jogo">
-            {#each comuns as j (j.id)}
-              {@const item = acharJogo(j.id)}
-              <button class="ja-sala-jogo" type="button" role="radio" aria-checked={saguao.jogo === j.id} disabled={!cabe(j)} onclick={() => cliente?.escolher(j.id)}>
-                <span class="ja-icone-jogo"><Miniatura id={item?.id ?? j.id} icone={item?.icone ?? 'device-gamepad-2'} /></span>
-                <span class="ja-sala-jogo-nome">{j.nome}</span>
-                <span class="ja-sala-jogo-qtd">{textoQuantidade(j)}{j.min === j.max && !j.quantidades ? ' jogadores' : ''}</span>
-              </button>
-            {/each}
-          </div>
+          {#if escolhido}
+            <div class="ja-sala-escolhido">
+              <span class="ja-icone-jogo"><Miniatura id={acharJogo(escolhido.id)?.id ?? escolhido.id} icone={acharJogo(escolhido.id)?.icone ?? 'device-gamepad-2'} /></span>
+              <span class="linha-texto"><span class="linha-titulo">{escolhido.nome}</span><span class="linha-descricao">{textoQuantidade(escolhido)} jogadores</span></span>
+            </div>
+          {:else if presentes >= 2 && disponiveis.length}
+            <p class="ui texto-2 ja-sem-margem">Escolha o jogo no botão lá embaixo.</p>
+          {/if}
           {#if foraDeVersao.length}
             <p class="ui-pequeno texto-2 ja-sem-margem">{foraDeVersao.join(', ')} não {foraDeVersao.length === 1 ? 'aparece' : 'aparecem'} porque os aparelhos têm versões diferentes do app. Atualize o app em todos.</p>
           {/if}
@@ -139,7 +140,7 @@
         {/if}
       </section>
 
-      {#if escolhido?.opcoes?.length && saguao.jogo}
+      {#if escolhido?.opcoes?.length && saguao.jogo && !souHost}
         <section class="grupo-config">
           <h2 class="grupo-config-titulo">Regras: {escolhido.nome}</h2>
           {#each escolhido.opcoes as o (o.id)}
@@ -167,9 +168,55 @@
       {/if}
 
       {#if souHost}
-        <div class="grupo-acoes">
-          <button class="botao botao-primario" type="button" disabled={!podeIniciar} onclick={() => cliente?.iniciar()}><Icone nome="player-play" /><span>Começar partida</span></button>
+        <div class="ja-escolha-pe ja-sala-pe">
+          <div class="ja-escolha-opcoes">
+            <button class="ja-chip-opcao" type="button" onclick={() => (folha = 'jogo')}><small>Jogo</small><span>{escolhido?.nome ?? 'Escolher'}</span><Icone nome="chevron-up" /></button>
+            {#if escolhido?.opcoes?.length && saguao.jogo}
+              <button class="ja-chip-opcao" type="button" onclick={() => (folha = 'regras')}><small>Regras</small><span>{escolhido.opcoes.map((o) => o.valores.find((v) => v.id === (saguao.opcoes[o.id] ?? escolhido.opcoesPadrao[o.id]))?.titulo).join(', ')}</span><Icone nome="adjustments-horizontal" /></button>
+            {/if}
+          </div>
+          <button class="botao botao-primario ja-botao-jogar" type="button" disabled={!podeIniciar} onclick={() => cliente?.iniciar()}><Icone nome="player-play" /><span>Começar partida</span></button>
         </div>
+        <Dialogo aberto={folha === 'jogo'} folha titulo="Jogo" aoFechar={() => folha === 'jogo' && (folha = '')}>
+          <div class="ja-sala-jogos" role="radiogroup" aria-label="Jogo">
+              {#each comuns as j (j.id)}
+                {@const item = acharJogo(j.id)}
+                <button class="ja-sala-jogo" type="button" role="radio" aria-checked={saguao.jogo === j.id} disabled={!cabe(j)} onclick={() => { cliente?.escolher(j.id); folha = ''; }}>
+                  <span class="ja-icone-jogo"><Miniatura id={item?.id ?? j.id} icone={item?.icone ?? 'device-gamepad-2'} /></span>
+                  <span class="ja-sala-jogo-nome">{j.nome}</span>
+                  <span class="ja-sala-jogo-qtd">{textoQuantidade(j)}{j.min === j.max && !j.quantidades ? ' jogadores' : ''}</span>
+                </button>
+              {/each}
+            </div>
+        </Dialogo>
+        {#if escolhido?.opcoes?.length && saguao.jogo}
+          <Dialogo aberto={folha === 'regras'} folha titulo={`Regras: ${escolhido.nome}`} aoFechar={() => folha === 'regras' && (folha = '')}>
+            <div class="ja-escolha-extras">
+            {#each escolhido.opcoes as o (o.id)}
+            {@const atual = saguao.opcoes[o.id] ?? escolhido.opcoesPadrao[o.id]}
+            {#if souHost}
+              <div class="ja-sala-opcao">
+                <span class="ui">{o.titulo}</span>
+                {#if o.valores.length > 4}
+                  <select class="campo" aria-label={o.titulo} value={atual} onchange={(ev) => cliente?.escolher(saguao.jogo, { ...saguao.opcoes, [o.id]: (ev.currentTarget as HTMLSelectElement).value })}>
+                    {#each o.valores as val (val.id)}<option value={val.id}>{val.titulo}</option>{/each}
+                  </select>
+                {:else}
+                  <div class="segmentado" role="group" aria-label={o.titulo}>
+                    {#each o.valores as val (val.id)}
+                      <button type="button" aria-pressed={atual === val.id} onclick={() => cliente?.escolher(saguao.jogo, { ...saguao.opcoes, [o.id]: val.id })}>{val.titulo}</button>
+                    {/each}
+                  </div>
+                {/if}
+              </div>
+            {:else}
+              <p class="ui texto-2 ja-sem-margem">{o.titulo}: {o.valores.find((val) => val.id === atual)?.titulo ?? atual}</p>
+            {/if}
+          {/each}
+            </div>
+            {#snippet acoes()}<button class="botao botao-primario" type="button" onclick={() => (folha = '')}><span>Pronto</span></button>{/snippet}
+          </Dialogo>
+        {/if}
       {/if}
     {/if}
 

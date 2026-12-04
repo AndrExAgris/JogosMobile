@@ -9,6 +9,8 @@
   import { sementeNova } from '@ja/contrato';
   import { TEMAS_IMPOSTOR, rodadaImpostor, type RodadaImpostor } from '@ja/nucleo-trivia/grupo';
   import TelaJogo from '../../lib/jogo/TelaJogo.svelte';
+  import PreJogo from '../../lib/jogo/PreJogo.svelte';
+  import Dialogo from '../../lib/jogo/Dialogo.svelte';
   import { lerPreferencias, salvarPreferencias, vibrar } from '../../lib/jogo/partida.ts';
 
   const COMO = [
@@ -49,38 +51,55 @@
     if (vez + 1 >= jogadores) etapa = 'discussao';
     else vez++;
   }
+  let ajuda = $state(false);
+  let folha = $state<'' | 'tema' | 'opcoes'>('');
   const nomeTema = $derived(tema === 'todos' ? 'Aleatório' : TEMAS_IMPOSTOR.find((t) => t.id === tema)?.nome ?? '');
 </script>
 
-<TelaJogo titulo="Impostor" comoJogar={COMO} aoNova={etapa === 'config' ? undefined : () => (etapa = 'config')}>
+<TelaJogo titulo="Impostor" comoJogar={COMO} bind:ajudaAberta={ajuda} aoNova={etapa === 'config' ? undefined : () => (etapa = 'config')}>
   <div class="ja-grupo-tela">
     {#if etapa === 'config'}
-      <div class="ja-grupo-linha">
-        <span><strong>Jogadores</strong><small>De 3 a 15</small></span>
-        <div class="ja-contador-botoes">
-          <button class="botao botao-icone" type="button" aria-label="Menos jogadores" disabled={jogadores <= 3} onclick={() => jogadores--}><Icone nome="minus" /></button>
-          <span class="ja-numero">{jogadores}</span>
-          <button class="botao botao-icone" type="button" aria-label="Mais jogadores" disabled={jogadores >= 15} onclick={() => jogadores++}><Icone nome="plus" /></button>
+      <PreJogo aoComoJogar={() => (ajuda = true)} aoJogar={comecar}>
+        {#snippet pe()}
+          <div class="ja-grupo-linha">
+            <span><strong>Jogadores</strong><small>De 3 a 15</small></span>
+            <div class="ja-contador-botoes">
+              <button class="botao botao-icone" type="button" aria-label="Menos jogadores" disabled={jogadores <= 3} onclick={() => jogadores--}><Icone nome="minus" /></button>
+              <span class="ja-numero">{jogadores}</span>
+              <button class="botao botao-icone" type="button" aria-label="Mais jogadores" disabled={jogadores >= 15} onclick={() => jogadores++}><Icone nome="plus" /></button>
+            </div>
+          </div>
+          <div class="ja-escolha-opcoes">
+            <button class="ja-chip-opcao" type="button" onclick={() => (folha = 'tema')}><small>Tema</small><span>{nomeTema}</span><Icone nome="chevron-up" /></button>
+            <button class="ja-chip-opcao" type="button" onclick={() => (folha = 'opcoes')}><small>Opções</small><span>{nImpostores} {nImpostores === 1 ? 'impostor' : 'impostores'}{impostorSabe ? ', sabe' : ''}</span><Icone nome="adjustments-horizontal" /></button>
+          </div>
+        {/snippet}
+      </PreJogo>
+      <Dialogo aberto={folha === 'tema'} folha titulo="Tema" aoFechar={() => folha === 'tema' && (folha = '')}>
+        <div class="ja-temas-grupo" role="radiogroup" aria-label="Tema">
+          <button type="button" class="ja-tema-grupo" role="radio" aria-checked={tema === 'todos'} onclick={() => { tema = 'todos'; folha = ''; }}><Icone nome="dice" /><span>Aleatório</span></button>
+          {#each TEMAS_IMPOSTOR as t (t.id)}
+            <button type="button" class="ja-tema-grupo" role="radio" aria-checked={tema === t.id} onclick={() => { tema = t.id; folha = ''; }}><Icone nome={t.icone} /><span>{t.nome}</span></button>
+          {/each}
         </div>
-      </div>
-      {#if maxImpostores > 1}
-        <div class="segmentado ja-segmentado-largo" role="group" aria-label="Impostores">
-          <button type="button" aria-pressed={nImpostores === 1} onclick={() => (nImpostores = 1)}>1 impostor</button>
-          <button type="button" aria-pressed={nImpostores === 2} onclick={() => (nImpostores = 2)}>2 impostores</button>
+      </Dialogo>
+      <Dialogo aberto={folha === 'opcoes'} folha titulo="Opções" aoFechar={() => folha === 'opcoes' && (folha = '')}>
+        <div class="ja-escolha-extras">
+          {#if maxImpostores > 1}
+            <div class="segmentado ja-segmentado-largo" role="group" aria-label="Impostores">
+              <button type="button" aria-pressed={nImpostores === 1} onclick={() => (nImpostores = 1)}>1 impostor</button>
+              <button type="button" aria-pressed={nImpostores === 2} onclick={() => (nImpostores = 2)}>2 impostores</button>
+            </div>
+          {:else}
+            <p class="ja-dica ja-sem-margem">Com menos de 6 jogadores, sempre 1 impostor.</p>
+          {/if}
+          <label class="ja-grupo-linha">
+            <span><strong>O impostor sabe que é o impostor</strong><small>Desligado, ele só recebe a palavra parecida e pode nem desconfiar</small></span>
+            <input class="interruptor" type="checkbox" bind:checked={impostorSabe} />
+          </label>
         </div>
-      {/if}
-      <label class="ja-grupo-linha">
-        <span><strong>O impostor sabe que é o impostor</strong><small>Desligado, ele só recebe a palavra parecida e pode nem desconfiar</small></span>
-        <input class="interruptor" type="checkbox" bind:checked={impostorSabe} />
-      </label>
-      <h2 class="ui-subtitulo ja-sem-margem">Tema</h2>
-      <div class="ja-temas-grupo" role="radiogroup" aria-label="Tema">
-        <button type="button" class="ja-tema-grupo" role="radio" aria-checked={tema === 'todos'} onclick={() => (tema = 'todos')}><Icone nome="dice" /><span>Aleatório</span></button>
-        {#each TEMAS_IMPOSTOR as t (t.id)}
-          <button type="button" class="ja-tema-grupo" role="radio" aria-checked={tema === t.id} onclick={() => (tema = t.id)}><Icone nome={t.icone} /><span>{t.nome}</span></button>
-        {/each}
-      </div>
-      <button class="botao botao-primario ja-botao-alto ja-botao-largo" type="button" onclick={comecar}><Icone nome="player-play" /><span>Começar</span></button>
+        {#snippet acoes()}<button class="botao botao-primario" type="button" onclick={() => (folha = '')}><span>Pronto</span></button>{/snippet}
+      </Dialogo>
     {:else if etapa === 'passar' && rodada}
       <p class="ja-dica ja-sem-margem ja-centro-texto">Tema: {nomeTema} · {vez + 1} de {jogadores}</p>
       {#if !vendo}

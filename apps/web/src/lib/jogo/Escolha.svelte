@@ -1,27 +1,41 @@
 <script lang="ts">
+  /*
+   * Tela antes do jogo, igual em todos os jogos (pedido do André em 03/12/2026):
+   * no alto, ícone, nome, descrição, "Como jogar" e as estatísticas; no pé, sempre à vista,
+   * as opções como botões compactos (cada um abre uma folha e recolhe ao escolher) e o "Jogar".
+   * A última escolha fica guardada por jogo, então "Jogar" repete as mesmas regras.
+   */
   import type { Snippet } from 'svelte';
   import { Icone } from '@ja/ui';
   import type { Opcao } from './tipos.ts';
+  import Dialogo from './Dialogo.svelte';
+  import PreJogo from './PreJogo.svelte';
   import { rota } from '../rotas.svelte.ts';
-  import { acharJogo, rotuloJogadores } from '../../jogos/registro.ts';
-  import Miniatura from '../../jogos/Miniatura.svelte';
+
   interface Props {
     titulo?: string;
     opcoes: Opcao[];
     aoEscolher: (id: string) => void;
-    /** Conteúdo acima das opções (ex.: número de jogadores). */
+    /** Abre o "Como jogar" da tela do jogo. */
+    aoComoJogar?: () => void;
+    /** Conteúdo no meio da tela (continuar o jogo anterior, avisos). */
     antes?: Snippet;
-    /** Conteúdo abaixo das opções. */
-    depois?: Snippet;
+    /** Controle compacto do jogo (um segmentado), no pé, logo acima das opções. */
+    noPe?: Snippet;
+    /** Opções extras do jogo (listas, interruptores): ficam na folha "Opções". */
+    extras?: Snippet;
+    /** Nome do botão das opções extras. */
+    tituloExtras?: string;
+    /** Resumo das opções extras, mostrado no botão. */
+    resumoExtras?: string;
   }
-  let { titulo = 'Escolha a partida', opcoes, aoEscolher, antes, depois }: Props = $props();
-  const jogo = acharJogo(rota.caminho.replace(/^\/jogo\//, ''));
+  let { titulo = 'Partida', opcoes, aoEscolher, aoComoJogar, antes, noPe, extras, tituloExtras = 'Opções', resumoExtras = '' }: Props = $props();
+  const id = rota.caminho.replace(/^\/jogo\//, '').split('?')[0];
 
   /*
-   * Opções agrupadas em dois passos (pedido do André em 02/12/2026): as do computador viram
-   * "Contra o computador" → dificuldade; as de quantidade de jogadores (com outras opções na
-   * tela) viram "Mais jogadores no mesmo aparelho" → quantidade. Só uma quantidade (jogos
-   * de 2): a opção vai direto para a partida.
+   * Opções agrupadas em dois passos: as do computador viram o modo "Contra o computador" com a
+   * dificuldade num segundo botão; as quantidades de jogadores viram "No mesmo aparelho" com a
+   * quantidade no segundo botão.
    */
   const NIVEIS: Record<string, string> = { 'ia-facil': 'Fácil', 'ia-medio': 'Médio', 'ia-dificil': 'Difícil' };
   const ehIA = (o: Opcao) => o.id.startsWith('ia-');
@@ -30,65 +44,94 @@
   const qtd = $derived(opcoes.filter(ehQtd));
   const agruparIA = $derived(ia.length > 1);
   const agruparQtd = $derived(qtd.length > 1 && qtd.length < opcoes.length);
-  type Linha = { tipo: 'opcao'; o: Opcao } | { tipo: 'grupo'; id: 'ia' | 'qtd'; titulo: string; descricao: string };
-  const linhas = $derived.by(() => {
-    const r: Linha[] = [];
+  type Modo = { id: string; titulo: string; curto?: string; descricao?: string; sub?: Opcao[]; subTitulo?: string };
+  const modos = $derived.by(() => {
+    const r: Modo[] = [];
     for (const o of opcoes) {
       if (agruparIA && ehIA(o)) {
-        if (o === ia[0]) r.push({ tipo: 'grupo', id: 'ia', titulo: 'Contra o computador', descricao: `${o.descricao ?? 'Você contra o computador'} · fácil, médio ou difícil` });
+        if (o === ia[0]) r.push({ id: 'g-ia', titulo: 'Contra o computador', curto: 'Computador', descricao: o.descricao ?? 'Você contra o computador', subTitulo: 'Dificuldade', sub: ia.map((x) => ({ ...x, titulo: NIVEIS[x.id] ?? x.titulo, descricao: undefined })) });
       } else if (agruparQtd && ehQtd(o)) {
-        if (o === qtd[0]) r.push({ tipo: 'grupo', id: 'qtd', titulo: 'Mais jogadores no mesmo aparelho', descricao: `De ${qtd[0].id} a ${qtd[qtd.length - 1].id} jogadores, passando a vez` });
+        if (o === qtd[0]) r.push({ id: 'g-qtd', titulo: 'No mesmo aparelho', descricao: `De ${qtd[0].id} a ${qtd[qtd.length - 1].id} jogadores, passando a vez`, subTitulo: 'Jogadores', sub: qtd.map((x) => ({ ...x, titulo: `${x.id} jogadores`, descricao: undefined })) });
       } else if (ehQtd(o) && qtd.length === 1 && o.id === '2' && opcoes.length > 1) {
         const d = (o.descricao ?? '').replace(/,?\s*no mesmo aparelho/i, '').trim();
-        r.push({ tipo: 'opcao', o: { ...o, titulo: 'Dois jogadores no mesmo aparelho', descricao: d ? d[0].toUpperCase() + d.slice(1) : undefined } });
-      } else r.push({ tipo: 'opcao', o });
+        r.push({ id: o.id, titulo: 'Dois no mesmo aparelho', descricao: d ? d[0].toUpperCase() + d.slice(1) : undefined });
+      } else r.push({ id: o.id, titulo: o.titulo, descricao: o.descricao });
     }
     return r;
   });
-  let grupo = $state<'ia' | 'qtd' | null>(null);
-  const subopcoes = $derived(grupo === 'ia' ? ia.map((o) => ({ ...o, titulo: NIVEIS[o.id] ?? o.titulo, descricao: undefined })) : grupo === 'qtd' ? qtd.map((o) => ({ ...o, titulo: `${o.id} jogadores`, descricao: undefined })) : []);
+
+  // Última escolha guardada (id da opção).
+  const CHAVE = `ja-escolha:${id}`;
+  let guardada = '';
+  try { guardada = localStorage.getItem(CHAVE) ?? ''; } catch { /* sem armazenamento */ }
+  let escolhida = $state(guardada);
+  const valida = $derived(opcoes.some((o) => o.id === escolhida) ? escolhida : opcoes[0]?.id ?? '');
+  const modoAtual = $derived(modos.find((m) => m.id === valida || m.sub?.some((s) => s.id === valida)) ?? modos[0]);
+  const subAtual = $derived(modoAtual?.sub?.find((s) => s.id === valida));
+
+  let folha = $state<'' | 'modo' | 'sub' | 'extras'>('');
+  function escolherModo(m: Modo) {
+    if (m.sub) {
+      // Mantém a dificuldade (ou quantidade) já escolhida, se houver; senão a do meio.
+      const atual = m.sub.find((s) => s.id === valida) ?? m.sub[Math.floor((m.sub.length - 1) / 2)];
+      escolhida = atual.id;
+    } else escolhida = m.id;
+    folha = '';
+  }
+  function jogar() {
+    try { localStorage.setItem(CHAVE, valida); } catch { /* sem armazenamento */ }
+    aoEscolher(valida);
+  }
+
 </script>
 
-<div class="ja-escolha">
-  {#if jogo}
-    <div class="ja-escolha-cabeca">
-      <span class="ja-escolha-mini"><Miniatura id={jogo.id} icone={jogo.icone} /></span>
-      <span class="ja-escolha-texto">
-        <span class="ja-escolha-descricao">{jogo.descricao}</span>
-        {#if rotuloJogadores[jogo.jogadores]}<span class="ja-selo-jogadores"><Icone nome="users" pequeno />{rotuloJogadores[jogo.jogadores]}</span>{/if}
-      </span>
-    </div>
-  {/if}
-  {#if grupo}
-    <div class="ja-escolha-passo">
-      <button class="botao botao-terciario botao-icone" type="button" aria-label="Voltar às opções" onclick={() => (grupo = null)}><Icone nome="arrow-left" /></button>
-      <h2 class="ui-subtitulo ja-sem-margem">{grupo === 'ia' ? 'Dificuldade' : 'Quantos jogadores?'}</h2>
-    </div>
-    <div class="lista-config">
-      {#each subopcoes as o (o.id)}
-        <button class="linha-config" type="button" onclick={() => aoEscolher(o.id)}>
-          <span class="linha-texto"><span class="linha-titulo">{o.titulo}</span></span>
-          <Icone nome="chevron-right" classe="linha-seta" />
-        </button>
-      {/each}
-    </div>
-  {:else}
-  <h2 class="ui-subtitulo ja-sem-margem">{titulo}</h2>
+<PreJogo {aoComoJogar} aoJogar={jogar} desativado={!valida} variante={valida}>
   {@render antes?.()}
-  {#if opcoes.length}
-  <div class="lista-config">
-    {#each linhas as l (l.tipo === 'grupo' ? `g-${l.id}` : l.o.id)}
-      {@const t = l.tipo === 'grupo' ? l : l.o}
-      <button class="linha-config" type="button" onclick={() => (l.tipo === 'grupo' ? (grupo = l.id) : aoEscolher(l.o.id))}>
-        <span class="linha-texto">
-          <span class="linha-titulo">{t.titulo}</span>
-          {#if t.descricao}<span class="linha-descricao">{t.descricao}</span>{/if}
-        </span>
-        <Icone nome="chevron-right" classe="linha-seta" />
+  {#snippet pe()}
+    {@render noPe?.()}
+    <div class="ja-escolha-opcoes">
+      {#if modos.length > 1}
+        <button class="ja-chip-opcao" type="button" onclick={() => (folha = 'modo')}>
+          <small>{titulo}</small><span>{modoAtual?.curto ?? modoAtual?.titulo}</span><Icone nome="chevron-up" />
+        </button>
+      {/if}
+      {#if modoAtual?.sub}
+        <button class="ja-chip-opcao" type="button" onclick={() => (folha = 'sub')}>
+          <small>{modoAtual.subTitulo}</small><span>{subAtual?.titulo}</span><Icone nome="chevron-up" />
+        </button>
+      {/if}
+      {#if extras}
+        <button class="ja-chip-opcao" type="button" onclick={() => (folha = 'extras')}>
+          <small>{tituloExtras}</small><span>{resumoExtras || 'Ajustar'}</span><Icone nome="adjustments-horizontal" />
+        </button>
+      {/if}
+    </div>
+  {/snippet}
+</PreJogo>
+
+<Dialogo aberto={folha === 'modo'} folha titulo={titulo} aoFechar={() => folha === 'modo' && (folha = '')}>
+  <div class="ja-grade-opcoes">
+    {#each modos as m (m.id)}
+      <button class="ja-cartao-opcao" type="button" aria-pressed={m === modoAtual} onclick={() => escolherModo(m)}>
+        <strong>{m.titulo}</strong>{#if m.descricao}<small>{m.descricao}</small>{/if}
       </button>
     {/each}
   </div>
-  {/if}
-  {/if}
-  {@render depois?.()}
-</div>
+</Dialogo>
+<Dialogo aberto={folha === 'sub'} folha titulo={modoAtual?.subTitulo ?? ''} aoFechar={() => folha === 'sub' && (folha = '')}>
+  <div class="ja-grade-opcoes">
+    {#each modoAtual?.sub ?? [] as s (s.id)}
+      <button class="ja-cartao-opcao" type="button" aria-pressed={s.id === valida} onclick={() => { escolhida = s.id; folha = ''; }}>
+        <strong>{s.titulo}</strong>
+      </button>
+    {/each}
+  </div>
+</Dialogo>
+{#if extras}
+  <Dialogo aberto={folha === 'extras'} folha titulo={tituloExtras} aoFechar={() => folha === 'extras' && (folha = '')}>
+    <div class="ja-escolha-extras">{@render extras()}</div>
+    {#snippet acoes()}
+      <button class="botao botao-primario" type="button" onclick={() => (folha = '')}><span>Pronto</span></button>
+    {/snippet}
+  </Dialogo>
+{/if}
