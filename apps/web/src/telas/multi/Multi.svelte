@@ -44,27 +44,16 @@
       <div class="grupo-acoes"><button class="botao botao-primario" type="button" onclick={() => ir('/multi/sala')}><Icone nome="arrow-right" /><span>Voltar para a sala</span></button></div>
     {/if}
     <p class="ui texto-2 ja-sem-margem">Jogue com quem está perto: um celular abre a sala e os outros entram lendo o QR. Não precisa de internet.</p>
-    <section class="grupo-config">
-      <div class="lista-config">
-        <button class="linha-config" type="button" onclick={() => ir('/multi/perfil')}>
-          {#if perfil?.apelido}<Avatar {perfil} tamanho={32} />{:else}<Icone nome="user-edit" />{/if}
-          <span class="linha-texto">
-            <span class="linha-titulo">Perfil</span>
-            <span class="linha-descricao">{carregado ? (perfil?.apelido ? perfil.apelido : 'Escolha um apelido e uma imagem') : ''}</span>
-          </span>
-          <Icone nome="chevron-right" classe="linha-seta" />
-        </button>
-        <button class="linha-config" type="button" disabled={sala.ativa} onclick={() => seguir('/multi/criar')}>
-          <Icone nome="qrcode" />
-          <span class="linha-texto"><span class="linha-titulo">Criar sala</span><span class="linha-descricao">Este celular vira o host e mostra o QR</span></span>
-          <Icone nome="chevron-right" classe="linha-seta" />
-        </button>
-        <button class="linha-config" type="button" disabled={sala.ativa} onclick={() => seguir('/multi/entrar')}>
-          <Icone nome="scan" />
-          <span class="linha-texto"><span class="linha-titulo">Entrar</span><span class="linha-descricao">Leia o QR da sala com a câmera</span></span>
-          <Icone nome="chevron-right" classe="linha-seta" />
-        </button>
+    <div class="ja-multi-inicio">
+      <button class="ja-multi-perfil" type="button" onclick={() => ir('/multi/perfil')} aria-label="Editar perfil">
+        {#if perfil?.apelido}<Avatar {perfil} tamanho={96} />{:else}<span class="ja-multi-sem-foto"><Icone nome="user-edit" /></span>{/if}
+        <strong>{carregado ? (perfil?.apelido || 'Criar perfil') : ''}</strong>
+        <small>{perfil?.apelido ? 'Toque para editar' : 'Escolha um apelido e uma imagem'}</small>
+      </button>
+      <div class="ja-multi-botoes">
+        <button class="botao botao-primario" type="button" disabled={sala.ativa} onclick={() => seguir('/multi/criar')}><Icone nome="qrcode" /><span>Criar sala</span></button>
+        <button class="botao botao-secundario" type="button" disabled={sala.ativa} onclick={() => seguir('/multi/entrar')}><Icone nome="scan" /><span>Entrar na sala</span></button>
       </div>
-    </section>
+    </div>
   {/if}
 </Tela>

@@ -1574,10 +1574,10 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 .ja-placar-vitorias { margin-left: auto; color: var(--texto-2); white-space: nowrap; }
 .ja-placar-vitorias .ja-numero { color: var(--texto); font-weight: 600; }
 .ja-sala-marcado { color: var(--primaria-texto); margin-left: auto; }
-.ja-leitor { position: relative; width: 100%; max-width: 480px; margin-inline: auto; aspect-ratio: 3 / 4; overflow: hidden; border-radius: var(--raio-painel); background: var(--superficie); }
+.ja-leitor { position: relative; width: 100%; max-width: min(420px, 60dvh); margin-inline: auto; aspect-ratio: 1; overflow: hidden; border-radius: var(--raio-painel); background: var(--superficie); }
 .ja-leitor video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ja-leitor .estado-recurso { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: var(--e-4); background: var(--superficie); }
-.ja-leitor-mira { position: absolute; inset: 18%; border: 3px solid var(--primaria); border-radius: var(--raio-painel); box-shadow: 0 0 0 100vmax color-mix(in oklab, black 35%, transparent); pointer-events: none; }
+.ja-leitor-mira { position: absolute; inset: 15%; border: 3px solid var(--primaria); border-radius: var(--raio-painel); box-shadow: 0 0 0 100vmax color-mix(in oklab, black 35%, transparent); pointer-events: none; }
 .ja-tab[data-espera] .ja-tab-casa:disabled { cursor: default; opacity: 1; }
 .ja-linha-campo { display: flex; gap: var(--e-2); } .ja-linha-campo .entrada { flex: 1; min-width: 0; }
 
@@ -1686,3 +1686,13 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 .ja-ex-casa[data-e="nao"] { background: var(--superficie-2, var(--borda)); color: var(--texto-2); }
 .ja-ex-casa[data-e="aberta"] { background: var(--ja-casa-aberta, var(--superficie)); }
 .ja-ex-casa[data-e="fechada"] { background: var(--ja-casa, var(--borda)); }
+
+/* Início do multiplayer: perfil num quadrado no centro e os dois botões lado a lado embaixo. */
+.ja-multi-inicio { display: flex; flex-direction: column; align-items: center; gap: var(--e-4); margin-block: auto; padding-block: var(--e-5); }
+.ja-multi-perfil { display: flex; flex-direction: column; align-items: center; gap: var(--e-2); width: min(240px, 70vw); aspect-ratio: 1; justify-content: center; padding: var(--e-4); border: var(--borda-fina) solid var(--borda); border-radius: var(--raio-controle); background: var(--superficie); color: var(--texto); cursor: pointer; }
+.ja-multi-perfil strong { font: 600 20px/26px var(--font-interface); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ja-multi-perfil small { color: var(--texto-2); font: 400 13px/18px var(--font-interface); text-align: center; }
+.ja-multi-sem-foto { display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; background: var(--fundo); color: var(--texto-2); }
+.ja-multi-sem-foto .icone { width: 44px; height: 44px; }
+.ja-multi-botoes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-3); width: min(420px, 100%); }
+.ja-multi-botoes .botao { justify-content: center; }
