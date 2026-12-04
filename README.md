@@ -8,25 +8,28 @@ O mesmo código vira um site (PWA, que pode ser instalado pelo navegador) e um a
 
 Código aberto sob a licença [GPL-3.0](LICENSE). Créditos de terceiros em [CREDITS.md](CREDITS.md).
 
+Programado com o [Claude Code](https://claude.com/claude-code), o assistente de programação da Anthropic, a partir das decisões e dos testes do André.
+
 ## Jogos
 
-49 jogos, em teste e ajuste, em 8 categorias:
+60 jogos, em 10 categorias (Lógica, Números, Mover e encaixar, Palavras, Conhecimento e memória, Em grupo, Geografia, Paciência, Cartas e peças, Tabuleiro e dados). Os dez principais:
 
-| Categoria | Jogos |
-| --- | --- |
-| Lógica | Campo Minado, Nonograma, Charada de Einstein, Akari, Tendas, Pontes, Rainhas, Ligue os Números, Apague as Luzes |
-| Números | Sudoku (clássico ou com regras combinadas: diagonais, anti-rei, anti-cavalo, não consecutivo, killer, Kropki, XV, par e ímpar, termômetro), Sumplete, 2048, Conta Certa |
-| Mover e encaixar | Blocos, Resta Um, Separe as Cores, Desbloqueio, Setas, Desembaraço |
-| Palavras | Termo (com Dueto e Quarteto), Roda de Letras, Palavras Cruzadas (layout livre e grade densa) |
-| Conhecimento e memória | Quiz, Rumo ao Milhão, Adivinhe o Filme, Sequência de Cores |
-| Em grupo | Quem Sou Eu, Impostor, Mímica e Desenho, Stop (presenciais, passando um celular só) |
-| Geografia | País pela Distância, Capital pela Distância, País pelo Contorno, Bandeira Revelada, Descobre Bandeiras, Viagem pelas Fronteiras, País pelas Pistas |
-| Cartas e peças | Paciência, Paciência Spider, FreeCell, Mahjong Paciência, Mahjong, Truco, Pôquer, Vinte e Um |
-| Tabuleiro e dados | Quatro em Linha, Damas, Xadrez, Reversi, Jogo da Velha (clássico e 3 × 3 tabuleiros), Pontinhos, Trilha, Go, Ludo, Jogo Real de Ur, Batalha Naval, Dominó, General, Dado Mentiroso |
+1. **Sudoku**, clássico ou com regras combinadas (killer, termômetro, Kropki, XV, anti-cavalo e outras), com dica que explica a próxima jogada.
+2. **Campo Minado**, sem chute: todo tabuleiro tem solução lógica.
+3. **Termo**, com Dueto e Quarteto.
+4. **Palavras Cruzadas**, geradas na hora, com dicas em português.
+5. **Quiz**, com mais de 5 mil perguntas em seis categorias, sozinho ou em grupo.
+6. **Paciência** (Klondike), além de Spider, FreeCell e Mahjong Paciência.
+7. **Truco** paulista, contra o computador ou em rede.
+8. **Xadrez**, contra o computador, no mesmo aparelho ou em rede.
+9. **Dominó**, de 2 a 4, com duplas.
+10. **Blocos**, de encaixar peças na grade 9 × 9.
 
-Contra o computador (fácil, médio e difícil): Quatro em Linha, Damas, Xadrez, Reversi, Jogo da Velha, Pontinhos, Trilha, Go, Ludo, Batalha Naval, Dominó, General, Dado Mentiroso, Jogo Real de Ur, Mahjong, Truco e Pôquer. O computador é próprio do projeto (busca minimax com poda alfa-beta, rodando num Web Worker, nos jogos de tabuleiro; regras e simulação nas cartas), sem motor externo.
+E mais 50: Nonograma, Charada de Einstein, Quem Quer Ter um Milhão, Adivinhe o Filme, Pôquer (Texas Hold'em e Fechado), Mahjong, Go, Ludo, Batalha Naval, sete jogos de geografia, jogos de grupo como Impostor e Stop, entre outros.
 
-Multiplayer local (cada um no seu celular, na mesma rede Wi-Fi ou numa rede criada pelo host, sem internet): Quatro em Linha, Trilha, Xadrez, Damas, Reversi, Go, Jogo Real de Ur, Batalha Naval, Ludo, Jogo da Velha, Pontinhos, Dominó, Mahjong (o computador fica com os lugares vazios), Dado Mentiroso, General, Truco, Pôquer, Quiz e Impostor.
+Contra o computador (fácil, médio e difícil) em quase todos os jogos para dois ou mais. O computador é próprio do projeto (minimax com poda alfa-beta num Web Worker nos jogos de tabuleiro; regras e simulação nas cartas), sem motor externo.
+
+Multiplayer local, cada um no seu celular, na mesma rede Wi-Fi ou numa rede criada pelo host, sem internet: tabuleiros, cartas (Truco, Pôquer, Mahjong, Dominó), dados, Quiz e Impostor.
 
 ## Bancos de dados
 
@@ -37,7 +40,7 @@ node tools/dados/paises.mjs     # data/paises: mledoze/countries (ODbL), Wikidat
 node tools/dados/palavras.mjs   # data/palavras: pythonprobr/palavras, AOSP LatinIME, Wikcionário
 node tools/dados/wikidata.mjs   # data/conhecimento/filmes.json e tools/dados/gerado/wikidata.json (perguntas de modelo)
 node tools/dados/montar.mjs     # data/conhecimento/banco.sqlite (o pnpm install já roda)
-node tools/dados/dificuldade.mjs  # nota de dificuldade (1 a 5) das perguntas, usada no Rumo ao Milhão
+node tools/dados/dificuldade.mjs  # nota de dificuldade (1 a 5) das perguntas, usada no Quem Quer Ter um Milhão
 ```
 
 As cartas do Quem Sou Eu (`data/quem-sou-eu/`) foram escritas para o projeto.
@@ -88,7 +91,7 @@ packages/ui/           Open Design (visual), ícones e peças de xadrez
 packages/nucleo-*/     lógica pura de cada família de jogos (grade, cartas, dados, palavras, trivia, tabuleiro, estado, números)
 packages/geo/          países, mapas e bandeiras
 tools/dados/           scripts que montam os bancos de data/
-tools/icones/          gera os ícones do app a partir de um SVG
+tools/icones/          ícones do app e dos jogos (game-icons.net e desenhos próprios)
 docker/                Dockerfile e configuração do nginx
 ```
 
