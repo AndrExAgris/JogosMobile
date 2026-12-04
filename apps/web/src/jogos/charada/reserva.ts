@@ -1,5 +1,5 @@
 /*
- * Reserva de charadas já geradas para os níveis que demoram (Difícil e Desafio).
+ * Reserva de charadas já geradas para os níveis que demoram (Médio e Difícil).
  * Começar um jogo tira um da reserva na hora; outro é gerado em segundo plano
  * (num worker só dela) para repor. Fica no IndexedDB, junto das preferências.
  */
@@ -8,12 +8,12 @@ import type { QuebraCharada } from '@ja/nucleo-grade/charada';
 import { gravar, ler } from '../../lib/armazenamento.ts';
 import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
 
-const CHAVE = 'charada-reserva';
+const CHAVE = 'charada-reserva-6x6';
 const TAMANHO = 5;
 export const NIVEIS_COM_RESERVA = ['5', '6'];
 type Reserva = Record<string, QuebraCharada[]>;
 
-export const parametros = (id: string): [number, number] => (id === '6' ? [5, 6] : [Number(id), Number(id)]);
+export const parametros = (id: string): [number, number] => [Number(id), Number(id)];
 
 let memoria: Reserva | null = null;
 let enchendo = false;

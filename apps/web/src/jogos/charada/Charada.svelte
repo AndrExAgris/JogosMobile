@@ -19,9 +19,8 @@
   const s = new Sessao<QuebraCharada, Estado>('charada', { guardarUltimo: true });
   const OPCOES = [
     { id: '3', titulo: 'Fácil', descricao: '3 casas, 3 categorias' },
-    { id: '4', titulo: 'Médio', descricao: '4 casas, 4 categorias' },
-    { id: '5', titulo: 'Difícil', descricao: '5 casas, 5 categorias' },
-    { id: '6', titulo: 'Desafio', descricao: '5 casas, 6 categorias' },
+    { id: '5', titulo: 'Médio', descricao: '5 casas, 5 categorias' },
+    { id: '6', titulo: 'Difícil', descricao: '6 casas, 6 categorias' },
   ];
   const COMO = [
     'Há casas em fila, numeradas da esquerda para a direita. Em cada casa mora uma pessoa, e cada pessoa tem um valor de cada categoria (nome, cor da casa, bicho, bebida...), sem repetir. Cada linha do tabuleiro é uma categoria, indicada pelo ícone à esquerda.',
@@ -163,7 +162,7 @@
   </span>
 {/snippet}
 
-<Casca sessao={s} titulo="Charada de Einstein" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Escolha a dificuldade">
+<Casca sessao={s} titulo="Charada de Einstein" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Nível">
   {#if q && s.estado}
     {@const e = s.estado}
     <!-- Tabuleiro: fica sempre à vista; só a área das dicas rola (ver .ja-jogo:has(.ja-charada-painel) no app.css). -->
