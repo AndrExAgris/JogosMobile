@@ -19,42 +19,6 @@ body { overscroll-behavior: none; }
 /* Início: grade de quadrados, um por jogo */
 .ja-grupo { display: flex; flex-direction: column; gap: calc(var(--e-2) * var(--fator)); }
 .ja-grupo .grupo-config-titulo { margin: 0; }
-.ja-grade-jogos {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: calc(var(--e-3) * var(--fator));
-}
-@media (min-width: 600px) { .ja-grade-jogos { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); } }
-.ja-quadro-jogo {
-  aspect-ratio: 1;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  justify-items: center;
-  align-items: center;
-  gap: var(--e-1);
-  padding: calc(var(--e-3) * var(--fator));
-  background: var(--superficie);
-  border: var(--borda-fina) solid var(--borda);
-  border-radius: var(--raio-painel);
-  box-shadow: var(--sombra-relevo);
-  color: var(--texto);
-  font: inherit;
-  text-align: center;
-  cursor: pointer;
-  min-width: 0;
-  -webkit-tap-highlight-color: transparent;
-}
-@media (hover: hover) {
-  .ja-quadro-jogo:not(:disabled):hover { background-image: linear-gradient(var(--sobreposicao-hover), var(--sobreposicao-hover)); }
-}
-.ja-quadro-jogo:not(:disabled):active { box-shadow: none; background-image: linear-gradient(var(--sobreposicao-pressionado), var(--sobreposicao-pressionado)); }
-.ja-quadro-jogo:focus-visible { outline: none; box-shadow: 0 0 0 var(--anel-foco) color-mix(in oklab, var(--foco) 55%, transparent); }
-.ja-quadro-jogo:disabled { background: var(--superficie-sutil); color: var(--texto-desabilitado); box-shadow: none; cursor: default; }
-.ja-quadro-nome { font: 600 15px/19px var(--font-interface); }
-.ja-quadro-icone { display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--raio-painel); background: var(--superficie-elevada); color: var(--primaria-texto); }
-.ja-quadro-jogo:disabled .ja-quadro-icone { color: var(--texto-desabilitado); background: transparent; }
-.ja-quadro-icone .icone { width: 32px; height: 32px; }
-.ja-quadro-descricao { font: 400 12px/16px var(--font-interface); color: var(--texto-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* Jogos */
 .tela-conteudo.ja-livre { padding-block: calc(var(--e-3) * var(--fator)) calc(var(--e-4) + var(--ja-seguro-baixo)); }
@@ -435,6 +399,22 @@ body { overscroll-behavior: none; }
 .ja-aresta[data-cruza] { stroke: var(--primaria-texto); stroke-width: 0.008; }
 .ja-no { fill: var(--texto); stroke: var(--fundo); stroke-width: 0.006; cursor: grab; touch-action: none; }
 .ja-no[data-arrastando] { fill: var(--primaria); cursor: grabbing; }
+
+/*
+ * Quadro do ícone dos jogos e categorias. Nunca usa --*-fundo (com o laranja vira marrom).
+ * Escuro: grafite com 12% da cor, ícone na cor clareada, borda de luz em cima e sombra leve.
+ * Colorido: a cor com um gradiente leve de cima para baixo e o ícone quase preto.
+ */
+:root { --cor-icone: var(--primaria); }
+:root[data-ja-cor-icone="categoria"] .ja-icone-quadro { --cor-icone: var(--cor-categoria); }
+.ja-icone-quadro { display: grid; place-items: center; width: 100%; height: 100%; box-sizing: border-box; padding: 16%; border-radius: inherit;
+  background: color-mix(in oklab, var(--cor-icone) 12%, #24282c); color: color-mix(in oklab, var(--cor-icone) 78%, #fff);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 2px 6px rgb(0 0 0 / 0.22); }
+:root[data-ja-icone="colorido"] .ja-icone-quadro { background: linear-gradient(180deg, color-mix(in oklab, var(--cor-icone) 86%, #fff), var(--cor-icone)); color: color-mix(in oklab, var(--cor-icone) 12%, #15181b); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 2px 6px rgb(0 0 0 / 0.2); }
+.ja-amostra-icones { display: flex; gap: var(--e-2); justify-content: center; padding: var(--e-2) 0 var(--e-3); }
+.ja-amostra-icone { display: block; width: 52px; height: 52px; border-radius: 14px; }
+.ja-icone-quadro svg { display: block; width: 100%; height: 100%; }
+.ja-icone-quadro > .icone { width: 60%; height: 60%; }
 
 /* Jogos de tabuleiro para 2: jogador 1 na primária, jogador 2 na secundária. */
 /* Jogo da Velha: X na primária, O na secundária; no 3 × 3 tabuleiros, os pequenos onde se pode jogar ficam com borda primária. */
@@ -850,42 +830,49 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
 .ja-recentes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e-2); }
 .ja-recente { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding: var(--e-2) 4px; border: 0; border-radius: var(--raio-painel); background: transparent; color: var(--texto); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .ja-recente:active { background: var(--superficie); }
-.ja-recente-mini { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; background: color-mix(in oklab, var(--primaria) 14%, var(--superficie-elevada)); box-shadow: var(--sombra-relevo); color: var(--primaria-texto); }
-.ja-recente-mini svg { width: 44px; height: 44px; }
+.ja-recente-mini { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; }
 .ja-recente-nome { font: 500 12px/15px var(--font-interface); text-align: center; max-width: 100%; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .ja-categorias { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--e-3) * var(--fator)); }
 @media (min-width: 720px) { .ja-categorias { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } }
 .ja-categoria, .ja-cartao-jogo {
   display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; min-width: 0; width: 100%; height: 100%;
   padding: var(--e-3) var(--e-2); box-sizing: border-box;
-  border: var(--borda-fina) solid var(--borda); border-radius: var(--raio-painel);
-  background: var(--superficie); box-shadow: var(--sombra-relevo); color: var(--texto); font: inherit; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent;
-  transition: transform 0.15s var(--curva);
+  border: 0; border-radius: var(--raio-painel);
+  background: var(--superficie); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 2px 8px rgb(0 0 0 / 0.18); color: var(--texto); font: inherit; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s var(--curva);
 }
+:root[data-tema="claro"] .ja-categoria, :root[data-tema="claro"] .ja-cartao-jogo { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8), 0 2px 8px rgb(0 0 0 / 0.08); }
 .ja-categoria:active, .ja-cartao-jogo:not(:disabled):active { transform: scale(0.97); box-shadow: none; background-image: linear-gradient(var(--sobreposicao-pressionado), var(--sobreposicao-pressionado)); }
 .ja-categoria:focus-visible, .ja-cartao-jogo:focus-visible { outline: none; box-shadow: 0 0 0 var(--anel-foco) color-mix(in oklab, var(--foco) 55%, transparent); }
 .ja-cartao-jogo:disabled { opacity: 0.5; cursor: default; }
-/* Ícone de categoria: uma "pasta" quase quadrada com os desenhos de 4 jogos. */
-.ja-categoria-pasta {
-  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 4px; flex: none;
-  width: 96px; height: 96px; padding: 6px; box-sizing: border-box; margin-bottom: 6px;
-  border-radius: 24px; background: color-mix(in oklab, var(--primaria) 14%, var(--superficie-elevada)); box-shadow: var(--sombra-relevo);
-}
-.ja-categoria-mini { display: grid; place-items: center; width: 100%; height: 100%; min-width: 0; min-height: 0; overflow: hidden; border-radius: 10px; background: var(--superficie-elevada); color: var(--primaria-texto); }
-.ja-categoria-mini svg { width: 34px; height: 34px; }
-.ja-categoria-mini .icone { width: 22px; height: 22px; }
+.ja-categoria-icone { display: block; flex: none; width: 84px; height: 84px; margin-bottom: 6px; border-radius: 22px; }
 .ja-categoria-texto { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
-.ja-categoria-nome { font: 600 15px/19px var(--font-interface); }
+.ja-categoria-nome, .ja-cartao-nome, .ja-linha-jogo-nome { font: 600 16px/20px var(--font-editorial); }
 .ja-categoria-conta { font: 400 12px/16px var(--font-interface); color: var(--texto-2); }
+/* Todos os jogos: busca, filtro de jogadores e lista com favoritos. */
+.ja-busca { display: flex; align-items: center; gap: var(--e-2); padding: 0 var(--e-3); min-height: 44px; border-radius: var(--raio-controle); background: var(--superficie); box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.15); color: var(--texto-2); }
+.ja-busca input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--texto); font: 400 15px/20px var(--font-interface); outline: none; }
+.ja-busca input::-webkit-search-cancel-button { display: none; }
+.ja-busca-limpar { display: grid; place-items: center; width: 32px; height: 32px; border: 0; background: transparent; color: var(--texto-2); cursor: pointer; }
+.ja-filtro-jogadores { align-self: stretch; }
+.ja-filtro-jogadores button { flex: 1; }
+.ja-lista-jogos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--e-2); }
+.ja-linha-jogo { display: flex; align-items: center; border-radius: var(--raio-painel); background: var(--superficie); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 1px 4px rgb(0 0 0 / 0.14); }
+.ja-linha-jogo-abrir { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--e-3); padding: var(--e-2); border: 0; background: transparent; color: var(--texto); text-align: left; font: inherit; cursor: pointer; border-radius: var(--raio-painel); transition: transform 0.12s var(--curva); -webkit-tap-highlight-color: transparent; }
+.ja-linha-jogo-abrir:active { transform: scale(0.97); }
+.ja-linha-jogo-icone { display: block; flex: none; width: 48px; height: 48px; border-radius: 13px; }
+.ja-linha-jogo-texto { display: flex; flex-direction: column; min-width: 0; }
+.ja-linha-jogo-desc { font: 400 12px/16px var(--font-interface); color: var(--texto-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ja-favorito { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border: 0; background: transparent; color: var(--texto-3, var(--texto-2)); cursor: pointer; }
+.ja-favorito[aria-pressed="true"] { color: var(--primaria-texto); }
+.ja-lista-vazia { padding: var(--e-4); text-align: center; color: var(--texto-2); }
 .ja-categoria-descricao { margin: 0; color: var(--texto-2); }
 /* Jogos de uma categoria: grid de 2 colunas, ícone quase quadrado com cantos arredondados. */
 .ja-grade-jogos-cat { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--e-3) * var(--fator)); }
 @media (min-width: 720px) { .ja-grade-jogos-cat { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } }
 .ja-grade-jogos-cat > li { display: flex; min-width: 0; }
-.ja-icone-jogo { flex: none; display: grid; place-items: center; width: 76px; height: 76px; margin-bottom: 6px; border-radius: 20px; background: color-mix(in oklab, var(--primaria) 14%, var(--superficie-elevada)); box-shadow: var(--sombra-relevo); color: var(--primaria-texto); overflow: hidden; }
-.ja-icone-jogo svg { width: 60px; height: 60px; }
+.ja-icone-jogo { flex: none; display: grid; place-items: center; width: 76px; height: 76px; margin-bottom: 6px; border-radius: 20px; }
 .ja-icone-jogo > .icone { width: 36px; height: 36px; }
-.ja-cartao-nome { font: 600 15px/19px var(--font-interface); }
 .ja-cartao-descricao { font: 400 12px/16px var(--font-interface); color: var(--texto-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .ja-selo-jogadores { display: inline-flex; align-items: center; gap: 4px; margin-top: auto; padding: 2px 8px; border-radius: var(--raio-controle); background: color-mix(in oklab, var(--secundaria) 14%, transparent); font: 600 11px/16px var(--font-interface); color: var(--secundaria-texto); white-space: nowrap; }
 .ja-cartao-jogo .ja-selo-jogadores { margin-top: auto; }
@@ -1173,96 +1160,6 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
 @keyframes ja-d4-girar { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(0.85); } 100% { transform: rotate(360deg) scale(1); } }
 @media (prefers-reduced-motion: reduce) { .ja-d4[data-rolando] { animation: none; } }
 
-/* Miniaturas dos jogos (tela inicial) */
-.ja-miniatura { width: 100%; height: 100%; overflow: visible; }
-.ja-miniatura text { font-family: var(--font-interface); text-anchor: middle; dominant-baseline: central; }
-.m-casa { fill: var(--superficie-elevada); stroke: var(--borda-controle); stroke-width: 0.8; }
-.m-casa-aberta { fill: var(--fundo); stroke: var(--borda); stroke-width: 0.8; }
-.m-casa-vazia { fill: none; stroke: var(--borda-controle); stroke-width: 1.2; }
-.m-cheia { fill: var(--texto); }
-.m-fundo-claro { fill: var(--ja-branca); }
-.m-fundo-escuro { fill: var(--fundo); }
-.m-num { font-size: 11px; font-weight: 700; fill: var(--texto); }
-.m-num-p { font-size: 8px; font-weight: 700; fill: var(--texto); }
-.m-mini { font-size: 6px; font-weight: 700; fill: var(--texto-2); }
-.m-letra { font-size: 8px; font-weight: 800; fill: var(--texto); text-transform: uppercase; }
-.m-letra-p { font-size: 6.5px; font-weight: 800; fill: var(--ja-preta); }
-.m-riscado { fill: var(--texto-desabilitado); text-decoration: line-through; }
-.m-pri { fill: var(--primaria); } .m-sec { fill: var(--secundaria); }
-.m-pri-t { fill: var(--primaria-texto); } .m-sec-t { fill: var(--secundaria-texto); } .m-info-t { fill: var(--info-texto); }
-.m-sobre-t { fill: var(--primaria-sobre); } .m-escuro-t { fill: var(--ja-preta); } .m-branca-t { fill: var(--ja-branca); }
-.m-suc { fill: var(--sucesso); } .m-aviso { fill: var(--aviso); } .m-info { fill: var(--info); } .m-erro-c { fill: var(--erro); }
-.m-apagada { opacity: 0.45; }
-.m-preta { fill: var(--texto); } .m-preta-fixa { fill: var(--ja-preta); } .m-branca-fixa { fill: var(--ja-branca); }
-.m-texto-c { fill: var(--texto); }
-.m-traco { stroke: var(--texto); stroke-width: 2; stroke-linecap: round; fill: none; }
-.m-x-fino { stroke: var(--erro-texto); stroke-width: 1.8; }
-.m-traco-preto { stroke: var(--ja-preta); stroke-width: 2; stroke-linecap: round; fill: none; }
-.m-traco-fundo { stroke: var(--fundo); stroke-width: 2; stroke-linecap: round; fill: none; }
-.m-traco-preto.m-traco-preto { stroke: var(--texto); }
-.m-bandeira { stroke: var(--erro); stroke-width: 2.4; fill: var(--erro); stroke-linejoin: round; }
-.m-grade-fina { stroke: color-mix(in oklab, var(--ja-preta) 25%, transparent); stroke-width: 0.6; }
-.m-grade-grossa { stroke: var(--ja-preta); stroke-width: 1.4; }
-.m-luz { fill: color-mix(in oklab, var(--aviso) 35%, var(--superficie-elevada)); stroke: var(--borda-controle); stroke-width: 0.8; }
-.m-grama { fill: color-mix(in oklab, var(--sucesso) 30%, var(--fundo)); }
-.m-tronco { fill: var(--bronze); }
-.m-ponte { stroke: var(--texto); stroke-width: 2.5; fill: none; }
-.m-ilha { fill: var(--superficie-elevada); stroke: var(--borda-controle); stroke-width: 1.5; }
-.m-reg0 { fill: color-mix(in oklab, var(--laranja) 45%, var(--fundo)); } .m-reg1 { fill: color-mix(in oklab, var(--teal) 45%, var(--fundo)); }
-.m-reg2 { fill: color-mix(in oklab, var(--roxo) 45%, var(--fundo)); } .m-reg3 { fill: color-mix(in oklab, var(--lima) 45%, var(--fundo)); }
-.m-reg0, .m-reg1, .m-reg2, .m-reg3 { stroke: var(--fundo); stroke-width: 0.8; }
-.m-cor-a { --c: var(--laranja); } .m-cor-b { --c: var(--teal); } .m-cor-c { --c: var(--roxo); }
-rect.m-cor-a, rect.m-cor-b, rect.m-cor-c, circle.m-cor-a, circle.m-cor-b, circle.m-cor-c { fill: var(--c); }
-.m-caminho { stroke: var(--c); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; fill: none; opacity: 0.7; }
-.m-seta { stroke: var(--c); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; fill: none; }
-.m-acesa { fill: var(--aviso); filter: drop-shadow(0 0 3px color-mix(in oklab, var(--aviso) 70%, transparent)); }
-.m-ficha { fill: var(--superficie-elevada); stroke: var(--borda-controle); stroke-width: 1; }
-.m-verso { fill: color-mix(in oklab, var(--erro) 70%, #3a0d12); stroke: var(--ja-branca); stroke-width: 1.4; }
-.m-carta { fill: var(--ja-branca); stroke: color-mix(in oklab, var(--ja-preta) 30%, transparent); stroke-width: 0.8; }
-.m-carta-txt { font-size: 7px; font-weight: 800; fill: var(--ja-preta); }
-.m-carta-txt.m-vermelho { fill: #c62828; }
-.m-pino { fill: var(--primaria); } .m-buraco { fill: var(--fundo); stroke: var(--borda-controle); stroke-width: 0.8; }
-.m-tubo { stroke: color-mix(in oklab, var(--texto) 60%, transparent); stroke-width: 2; fill: none; }
-.m-bloco { fill: color-mix(in oklab, var(--secundaria) 50%, var(--superficie-elevada)); }
-.m-aresta { stroke: var(--erro); stroke-width: 1.8; opacity: 0.75; }
-.m-no { fill: var(--texto); stroke: var(--fundo); stroke-width: 1.5; }
-.m-traco-grosso { stroke: var(--texto-2); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; fill: none; }
-.m-traco-pri { stroke: var(--primaria); stroke-width: 3.6; stroke-linecap: round; fill: none; }
-.m-traco-sec { stroke: var(--secundaria); stroke-width: 3.2; fill: none; }
-.m-ponto { fill: var(--texto); }
-/* Miniatura do Mahjong: as cores fixas das peças (as da arte do conjunto). */
-.m-mahjong-txt { font: 700 13px/1 var(--font-interface); text-anchor: middle; }
-.m-mahjong-azul { fill: #1e39cd; } .m-mahjong-verde { fill: #006f00; } .m-mahjong-verm { fill: #b93c3c; }
-.m-mar { fill: color-mix(in oklab, var(--info) 30%, var(--fundo)); }
-.m-terra { fill: color-mix(in oklab, var(--sucesso) 45%, var(--fundo)); }
-.m-quente { fill: var(--erro); } .m-morno { fill: var(--aviso); } .m-frio { fill: color-mix(in oklab, var(--aviso) 40%, var(--sucesso)); }
-.m-tampa { fill: var(--superficie-elevada); stroke: var(--borda-controle); stroke-width: 0.8; }
-.m-rota { stroke: var(--primaria); stroke-width: 2.5; stroke-dasharray: 3 3; fill: none; stroke-linecap: round; }
-.m-lupa { fill: none; stroke: var(--texto); stroke-width: 4; } .m-cabo { stroke: var(--texto); stroke-width: 6; stroke-linecap: round; }
-.m-pernas { stroke: var(--ja-preta); stroke-width: 1.4; stroke-linecap: round; fill: none; }
-.m-celula { fill: none; stroke: var(--borda-controle); stroke-width: 1.2; stroke-dasharray: 2 2; }
-.m-casa-clara { fill: color-mix(in oklab, var(--bronze) 30%, var(--ja-branca)); } .m-casa-escura { fill: color-mix(in oklab, var(--bronze) 70%, var(--ja-preta)); }
-.m-feltro { fill: color-mix(in oklab, var(--sucesso) 38%, #0b2116); } .m-grade-feltro { stroke: color-mix(in oklab, black 35%, transparent); stroke-width: 0.8; }
-.m-linha { fill: none; stroke: var(--texto-2); stroke-width: 1.6; }
-.m-grade-mar { stroke: color-mix(in oklab, var(--info) 40%, transparent); stroke-width: 0.6; }
-.m-navio { fill: color-mix(in oklab, var(--texto-2) 70%, var(--fundo)); }
-.m-tiro { stroke: var(--erro); stroke-width: 2.4; stroke-linecap: round; } .m-pingo { fill: color-mix(in oklab, var(--info) 70%, white); }
-.m-dado { fill: var(--ja-branca); stroke: color-mix(in oklab, var(--ja-preta) 25%, transparent); stroke-width: 0.8; }
-.m-dado + circle, .ja-miniatura .m-dado ~ circle.m-preta { fill: var(--ja-preta); }
-.m-copo { fill: color-mix(in oklab, var(--bronze) 60%, var(--fundo)); }
-.m-pele { fill: color-mix(in oklab, var(--aviso) 45%, var(--bronze)); }
-.m-celular { fill: var(--secundaria); stroke: var(--texto); stroke-width: 1.2; }
-.m-madeira { fill: color-mix(in oklab, var(--bronze) 55%, #2a1608); }
-.m-grade-go { stroke: color-mix(in oklab, var(--ja-preta) 70%, transparent); stroke-width: 0.8; }
-.m-casa-ur { fill: color-mix(in oklab, var(--bronze) 35%, var(--superficie-elevada)); stroke: var(--fundo); stroke-width: 0.6; }
-.m-pri-escuro { fill: color-mix(in oklab, var(--primaria) 75%, black); }
-.ja-quadro-jogo { grid-template-rows: 1fr auto auto; padding: var(--e-3) var(--e-2) var(--e-3); gap: 6px; transition: transform 0.15s var(--curva), box-shadow 0.15s var(--curva); }
-.ja-quadro-jogo:not(:disabled):active { transform: scale(0.97); }
-.ja-quadro-icone { width: min(82px, 62%); height: auto; aspect-ratio: 1; background: transparent; color: var(--primaria-texto); }
-.ja-quadro-icone > .icone { width: 60%; height: 60%; margin: auto; }
-.ja-quadro-nome { line-height: 18px; }
-.ja-quadro-descricao { min-height: 32px; }
-.ja-quadro-icone .ja-miniatura { filter: drop-shadow(0 1px 1px color-mix(in oklab, black 25%, transparent)); }
 
 /* ---- Fluidez: entradas suaves e toque com resposta ---- */
 @keyframes ja-entrar { from { opacity: 0; transform: translateY(6px); } }
@@ -1279,18 +1176,13 @@ rect.m-cor-a, rect.m-cor-b, rect.m-cor-c, circle.m-cor-a, circle.m-cor-b, circle
 .ja-escolha .linha-config:nth-child(5), .ja-regra:nth-child(5), .ja-categoria:nth-child(5) { animation-delay: 120ms; }
 .ja-escolha .linha-config:nth-child(n + 6), .ja-regra:nth-child(n + 6), .ja-categoria:nth-child(n + 6) { animation-delay: 150ms; }
 /* Quadros do início: entram em cascata ao abrir um grupo. */
-.ja-grade-jogos > .ja-quadro-jogo { animation: ja-surgir 0.26s var(--curva) both; }
-.ja-grade-jogos > .ja-quadro-jogo:nth-child(2) { animation-delay: 25ms; }
-.ja-grade-jogos > .ja-quadro-jogo:nth-child(3) { animation-delay: 50ms; }
-.ja-grade-jogos > .ja-quadro-jogo:nth-child(4) { animation-delay: 75ms; }
-.ja-grade-jogos > .ja-quadro-jogo:nth-child(n + 5) { animation-delay: 100ms; }
 /* Seta do grupo gira ao abrir. */
 .ja-grupo-seta { transition: transform var(--duracao) var(--curva); }
 /* Fim de jogo e retomar aparecem com um leve salto. */
 .ja-fim, .ja-retomar { animation: ja-saltar 0.35s cubic-bezier(.2, .9, .3, 1.25) both; }
 @keyframes ja-saltar { from { opacity: 0; transform: translateY(10px) scale(0.97); } }
 @media (prefers-reduced-motion: reduce) {
-  .tela-conteudo, .ja-escolha .linha-config, .ja-grade-jogos > .ja-quadro-jogo, .ja-fim, .ja-retomar, .ja-regra, .ja-categoria { animation: none; }
+  .tela-conteudo, .ja-escolha .linha-config, .ja-fim, .ja-retomar, .ja-regra, .ja-categoria { animation: none; }
 }
 .ja-campo-pais .campo { width: 100%; }
 .ja-campo-linha .ja-campo-falso { flex: 1; min-width: 0; }
@@ -1572,8 +1464,7 @@ rect.m-cor-a, rect.m-cor-b, rect.m-cor-c, circle.m-cor-a, circle.m-cor-b, circle
 .ja-jogo > .ja-rodape-jogo { padding-bottom: calc(var(--e-4) + var(--ja-seguro-baixo)); }
 .tela-conteudo.ja-livre:has(.ja-jogo > .ja-rodape-jogo) { padding-bottom: 0; }
 .ja-escolha-cabeca { display: flex; align-items: center; gap: var(--e-3); padding: var(--e-3); border-radius: var(--raio-painel); background: linear-gradient(135deg, color-mix(in oklab, var(--primaria) 12%, var(--superficie)), var(--superficie) 70%); border: var(--borda-fina) solid var(--borda); }
-.ja-escolha-mini { flex: none; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 16px; background: var(--superficie-elevada); color: var(--primaria-texto); box-shadow: var(--sombra-relevo); }
-.ja-escolha-mini svg { width: 60px; height: 60px; }
+.ja-escolha-mini { flex: none; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 16px; }
 .ja-escolha-texto { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .ja-escolha-descricao { font: 500 15px/20px var(--font-interface); color: var(--texto); }
 .ja-escolha .lista-config .linha-config { min-height: 60px; }
@@ -1649,14 +1540,12 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 @media (min-width: 720px) { .ja-sala-jogos { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); } }
 .ja-sala-jogo { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: var(--e-2) var(--e-1); border-radius: var(--raio-controle); border: var(--borda-fina) solid transparent; background: none; color: var(--texto); text-align: center; cursor: pointer; font: inherit; min-width: 0; }
 .ja-sala-jogo .ja-icone-jogo { width: 60px; height: 60px; border-radius: 16px; margin-bottom: 4px; }
-.ja-sala-jogo .ja-icone-jogo svg { width: 48px; height: 48px; }
 .ja-sala-jogo[aria-checked="true"] { background: var(--primaria-fundo); border-color: var(--primaria-texto); }
 .ja-sala-jogo:disabled { opacity: .4; cursor: default; }
 .ja-sala-jogo-nome { font: 600 13px/16px var(--font-interface); overflow-wrap: anywhere; }
 .ja-sala-jogo-qtd { font: 400 11px/14px var(--font-interface); color: var(--texto-2); }
 .ja-sala-escolhido { display: flex; align-items: center; gap: var(--e-3); }
 .ja-sala-escolhido .ja-icone-jogo { width: 56px; height: 56px; border-radius: 14px; margin: 0; }
-.ja-sala-escolhido .ja-icone-jogo svg { width: 44px; height: 44px; }
 .ja-mentiroso-mesa { display: flex; flex-wrap: wrap; gap: var(--e-2); justify-content: center; }
 .ja-general-tabelas { margin-inline: var(--grade-margem-compacta); }
 .ja-sala-opcao { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); flex-wrap: wrap; }
@@ -1669,3 +1558,6 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 .ja-leitor-mira { position: absolute; inset: 18%; border: 3px solid var(--primaria); border-radius: var(--raio-painel); box-shadow: 0 0 0 100vmax color-mix(in oklab, black 35%, transparent); pointer-events: none; }
 .ja-tab[data-espera] .ja-tab-casa:disabled { cursor: default; opacity: 1; }
 .ja-linha-campo { display: flex; gap: var(--e-2); } .ja-linha-campo .entrada { flex: 1; min-width: 0; }
+
+/* Títulos de tela e nomes de jogos em Literata (pedido de 03/12/2026); o resto em Geist. */
+.contexto .ui-titulo, .ja-escolha-nome { font-family: var(--font-editorial); }

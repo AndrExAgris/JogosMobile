@@ -1,0 +1,72 @@
+{
+  "lorc": [
+    "land-mine",
+    "queen-crown",
+    "light-bulb",
+    "stone-block",
+    "cubes",
+    "test-tubes",
+    "arrow-cluster",
+    "quill-ink",
+    "drama-masks",
+    "radar-sweep",
+    "flying-flag",
+    "treasure-map",
+    "magnifying-glass",
+    "poker-hand",
+    "ace",
+    "pawn",
+    "brain",
+    "jigsaw-piece",
+    "open-book",
+    "world"
+  ],
+  "delapouite": [
+    "sherlock-holmes",
+    "old-lantern",
+    "camping-tent",
+    "stone-bridge",
+    "path-distance",
+    "calculator",
+    "marbles",
+    "knot",
+    "money-stack",
+    "clapperboard",
+    "palette",
+    "id-card",
+    "spy",
+    "stop-sign",
+    "position-marker",
+    "south-america",
+    "flag-objective",
+    "card-exchange",
+    "tic-tac-toe",
+    "backgammon",
+    "domino-tiles",
+    "rolling-dices",
+    "rolling-dice-cup",
+    "abacus",
+    "graduate-cap",
+    "three-friends",
+    "card-joker"
+  ],
+  "skoll": [
+    "race-car",
+    "talk",
+    "chess-knight",
+    "chess-queen"
+  ],
+  "caro-asercion": [
+    "spinning-wheel"
+  ],
+  "quoting": [
+    "card-pickup",
+    "card-play"
+  ],
+  "carl-olsen": [
+    "spider-alt"
+  ],
+  "cathelineau": [
+    "battleship"
+  ]
+}

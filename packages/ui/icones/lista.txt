@@ -141,6 +141,7 @@ run
 scale
 scan
 school
+search
 send
 settings
 ship
@@ -152,6 +153,7 @@ spy
 square
 square-dot
 square-number-2
+square-rounded
 stack-2
 star
 sum

@@ -2,6 +2,7 @@ import { mount } from 'svelte';
 import { registerSW } from 'virtual:pwa-register';
 import App from './App.svelte';
 import './app.css';
+import './lib/preferencias.svelte.ts';
 import { ligarTeclado, ligarVoltarAndroid, nativo } from './lib/plataforma.ts';
 
 mount(App, { target: document.getElementById('app')! });

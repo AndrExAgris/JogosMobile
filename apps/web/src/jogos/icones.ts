@@ -1,0 +1,37 @@
+/**
+ * Ícones dos jogos e das categorias: game-icons.net (CC BY 3.0, autores em assets/icones/AUTORES.json
+ * e no CREDITS.md) e os próprios (proprio-*.svg, desenhados por tools/icones/desenhar.mjs).
+ * Todos com fill="currentColor", importados como texto para herdar a cor do quadro.
+ */
+const svgs = import.meta.glob('../assets/icones/*.svg', { eager: true, query: '?raw', import: 'default' }) as Record<string, string>;
+const porNome: Record<string, string> = Object.fromEntries(Object.entries(svgs).map(([k, v]) => [k.split('/').pop()!.replace(/\.svg$/, ''), v]));
+
+export const ICONE_JOGO: Record<string, string> = {
+  minas: 'land-mine', nonograma: 'proprio-nonograma', charada: 'sherlock-holmes', akari: 'old-lantern', tendas: 'camping-tent',
+  pontes: 'stone-bridge', rainhas: 'queen-crown', ligue: 'path-distance', luzes: 'light-bulb', sudoku: 'proprio-sudoku',
+  sumplete: 'proprio-sumplete', '2048': 'stone-block', conta: 'calculator', blocos: 'cubes', 'resta-um': 'marbles',
+  separe: 'test-tubes', rush: 'race-car', setas: 'arrow-cluster', desembaraco: 'knot', termo: 'proprio-termo',
+  roda: 'spinning-wheel', cruzadas: 'quill-ink', perguntas: 'talk', milhao: 'money-stack', filme: 'clapperboard',
+  sequencia: 'palette', quem: 'id-card', impostor: 'spy', mimica: 'drama-masks', stop: 'stop-sign',
+  'pais-distancia': 'radar-sweep', 'capital-distancia': 'position-marker', capitais: 'position-marker', 'pais-contorno': 'south-america',
+  'bandeira-revelada': 'flying-flag', 'descobre-bandeiras': 'flag-objective', 'viagem-fronteiras': 'treasure-map', 'pais-pistas': 'magnifying-glass',
+  paciencia: 'card-pickup', spider: 'spider-alt', freecell: 'card-exchange', 'mahjong-paciencia': 'proprio-mahjong-paciencia',
+  mahjong: 'proprio-mahjong', truco: 'card-play', poquer: 'poker-hand', 'poquer-fechado': 'poker-hand', 'vinte-e-um': 'ace',
+  quatro: 'proprio-quatro', damas: 'proprio-damas', xadrez: 'chess-knight', reversi: 'proprio-reversi', velha: 'tic-tac-toe',
+  pontinhos: 'proprio-pontinhos', trilha: 'proprio-trilha', go: 'proprio-go', ludo: 'pawn', ur: 'backgammon',
+  naval: 'battleship', domino: 'domino-tiles', general: 'rolling-dices', mentiroso: 'rolling-dice-cup',
+  quiz: 'talk',
+};
+
+export const ICONE_CATEGORIA: Record<string, string> = {
+  logica: 'brain', numeros: 'abacus', encaixar: 'jigsaw-piece', palavras: 'open-book', conhecimento: 'graduate-cap',
+  grupo: 'three-friends', geografia: 'world', cartas: 'card-joker', tabuleiro: 'chess-queen',
+};
+
+/** Cor fixa de cada categoria (uma das 10 do Open Design; grafite fica de fora, some no fundo escuro). */
+export const COR_CATEGORIA: Record<string, string> = {
+  logica: 'indigo', numeros: 'teal', encaixar: 'lima', palavras: 'malva', conhecimento: 'roxo',
+  grupo: 'fucsia', geografia: 'oliva', cartas: 'bronze', tabuleiro: 'laranja',
+};
+
+export const svgIcone = (nome: string | undefined) => (nome ? porNome[nome] ?? '' : '');
