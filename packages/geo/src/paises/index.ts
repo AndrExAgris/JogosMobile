@@ -133,6 +133,15 @@ export function sortearViagem(semente: string, min = 2, max = 5): { de: string; 
 }
 
 /** Projeção equiretangular em SVG: x = longitude, y = −latitude. */
+/** Contorno em alta resolução (Natural Earth 1:10m), já projetado: caminho SVG e [largura, altura]. */
+export interface Contorno { d: string; caixa: [number, number] }
+let contornos: Promise<Record<string, Contorno>> | null = null;
+/** Carrega os contornos sob demanda (cerca de 1 MB; só o jogo do contorno usa). */
+export function carregarContornos(): Promise<Record<string, Contorno>> {
+  contornos ??= import('../../../../data/paises/contornos.json').then((m) => m.default as unknown as Record<string, Contorno>);
+  return contornos;
+}
+
 export function caminhoSvg(id: string): string {
   return (FORMAS[id] ?? []).map((anel) => 'M' + anel.map(([lo, la]) => `${lo},${-la}`).join('L') + 'Z').join('');
 }
