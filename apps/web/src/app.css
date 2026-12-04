@@ -1655,3 +1655,8 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 .ja-dica-notas { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; height: 100%; }
 .ja-dica-notas i { display: grid; place-items: center; font: 600 7.5px/1 var(--font-interface); font-style: normal; color: var(--texto-2); }
 .ja-dica-notas i[data-elim] { color: var(--erro-texto); text-decoration: line-through; font-weight: 800; }
+
+/* Capitais do Mundo: bandeira e nome do país. */
+.ja-capitais-pais { flex-direction: column; gap: var(--e-2); }
+.ja-capitais-nome { margin: 0; font: 650 22px/28px var(--font-editorial); text-align: center; }
+.ja-capitais-pais { align-items: center; } .ja-capitais-pais .ja-bandeira { width: min(72%, 280px); height: auto; }

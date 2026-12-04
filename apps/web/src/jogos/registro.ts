@@ -84,7 +84,7 @@ export const GRUPOS: GrupoJogos[] = [
   {
     id: 'geografia', icone: 'world', nome: 'Geografia', descricao: 'Países, capitais e bandeiras', jogos: [
       j('pais-distancia', 'País pela Distância', 'Ache o país secreto pelo mapa de calor', 'world', '1', () => import('./geo/Distancia.svelte')),
-      j('capital-distancia', 'Capital pela Distância', 'Ache a capital pela distância e direção', 'map-pin', '1', () => import('./geo/Capital.svelte')),
+      j('capitais', 'Capitais do Mundo', 'Qual é a capital deste país?', 'map-pin', '1', () => import('./geo/Capitais.svelte')),
       j('pais-contorno', 'País pelo Contorno', 'Que país tem esse formato?', 'map', '1', () => import('./geo/Contorno.svelte')),
       j('bandeira-revelada', 'Bandeira Revelada', 'A bandeira aparece aos poucos', 'flag-question', '1', () => import('./geo/BandeiraRevelada.svelte')),
       j('descobre-bandeiras', 'Descobre Bandeiras', 'De que país é esta bandeira?', 'flag', '1', () => import('./geo/DescobreBandeiras.svelte')),
