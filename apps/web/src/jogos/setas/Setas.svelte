@@ -115,7 +115,7 @@
   onDestroy(() => { cancelAnimationFrame(quadro); ativas = new Set(); s.destruir(); });
 </script>
 
-<Casca sessao={s} titulo="Setas" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Escolha o tamanho" textoFim={s.estado ? `${s.estado.erros} ${s.estado.erros === 1 ? 'erro' : 'erros'}.` : undefined}>
+<Casca sessao={s} titulo="Livre as Setas" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Escolha o tamanho" textoFim={s.estado ? `${s.estado.erros} ${s.estado.erros === 1 ? 'erro' : 'erros'}.` : undefined}>
   {#snippet faixa()}{#if s.estado}<span class="ja-placar-item"><Icone nome="alert-triangle" /><span class="sr-only">Erros:</span><span class="ja-numero">{s.estado.erros}</span></span>{/if}{/snippet}
   {#if s.estado}
     {@const g = s.estado.setas}

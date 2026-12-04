@@ -90,7 +90,7 @@
   onDestroy(() => { parar = true; void audio?.close(); s.destruir(); });
 </script>
 
-<Casca sessao={s} titulo="Sequência de Cores" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} semRelogio semDesfazer tituloFim={s.recorde ? 'Novo recorde!' : 'Fim de jogo'} textoFim={s.estado ? `Você acertou ${s.estado.sequencia.length - 1} ${s.estado.sequencia.length - 1 === 1 ? 'cor' : 'cores'} em seguida.` : ''}>
+<Casca sessao={s} titulo="Memória em Cores" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} semRelogio semDesfazer tituloFim={s.recorde ? 'Novo recorde!' : 'Fim de jogo'} textoFim={s.estado ? `Você acertou ${s.estado.sequencia.length - 1} ${s.estado.sequencia.length - 1 === 1 ? 'cor' : 'cores'} em seguida.` : ''}>
   {#snippet faixa()}{#if s.estado}<span class="ja-placar-item"><span class="ja-numero">{s.estado.sequencia.length - 1}</span> acertos</span>{/if}{/snippet}
   {#snippet rodape()}
     <button class="botao ja-botao-alternar" type="button" aria-pressed={som} onclick={() => { som = !som; void salvarPreferencias('sequencia', { som }); }}><Icone nome={som ? 'volume' : 'volume-off'} /><span>{som ? 'Som ligado' : 'Sem som'}</span></button>

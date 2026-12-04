@@ -63,7 +63,7 @@
   onDestroy(() => s.destruir());
 </script>
 
-<Casca sessao={s} titulo="Pôquer" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} {tituloFim} {textoFim} semRelogio semDesfazer tituloEscolha="Quem joga?">
+<Casca sessao={s} titulo="Poker Texas Hold'em" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} {tituloFim} {textoFim} semRelogio semDesfazer tituloEscolha="Quem joga?">
   {#snippet antesDaEscolha()}
     <div class="segmentado ja-segmentado-largo" role="group" aria-label="Adversários do computador">
       {#each [1, 3, 5] as n (n)}<button type="button" aria-pressed={adversarios === n} onclick={() => (adversarios = n)}>{n} {n === 1 ? 'computador' : 'computadores'}</button>{/each}

@@ -45,7 +45,7 @@ export const GRUPOS: GrupoJogos[] = [
       j('sudoku', 'Sudoku', 'Clássico ou com regras combinadas', 'grid-3x3', '1', () => import('./sudoku/Sudoku.svelte')),
       j('sumplete', 'Sumplete', 'Apague números até as somas baterem', 'sum', '1', () => import('./sumplete/Sumplete.svelte')),
       j('2048', '2048', 'Junte as peças iguais até chegar a 2048', 'square-number-2', '1', () => import('./dois-mil/DoisMil.svelte')),
-      j('conta', 'Conta Certa', 'Chegue ao alvo com seis números', 'math-symbols', '1', () => import('./conta/Conta.svelte')),
+      j('conta', 'Aritmética', 'Chegue ao alvo com seis números', 'math-symbols', '1', () => import('./conta/Conta.svelte')),
     ],
   },
   {
@@ -54,7 +54,7 @@ export const GRUPOS: GrupoJogos[] = [
       j('resta-um', 'Resta Um', 'Pule as peças até sobrar uma', 'circle-dot', '1', () => import('./resta-um/RestaUm.svelte')),
       j('separe', 'Separe as Cores', 'Uma cor em cada tubo', 'test-pipe', '1', () => import('./separe/Separe.svelte')),
       j('rush', 'Desbloqueio', 'Deslize os blocos e liberte a peça', 'arrows-move', '1', () => import('./rush/Rush.svelte')),
-      j('setas', 'Setas', 'Tire as setas na ordem certa', 'arrow-big-right', '1', () => import('./setas/Setas.svelte')),
+      j('setas', 'Livre as Setas', 'Tire as setas na ordem certa', 'arrow-big-right', '1', () => import('./setas/Setas.svelte')),
       j('desembaraco', 'Desembaraço', 'Arraste até nenhuma linha cruzar', 'vector-triangle', '1', () => import('./desembaraco/Desembaraco.svelte')),
     ],
   },
@@ -70,7 +70,7 @@ export const GRUPOS: GrupoJogos[] = [
       j('perguntas', 'Quiz', 'Escolha o tema e responda; três erros e acaba', 'message-question', '1-4', () => import('./conhecimento/Perguntas.svelte')),
       j('milhao', 'Rumo ao Milhão', '15 perguntas até o milhão', 'trophy', '1', () => import('./milhao/Milhao.svelte')),
       j('filme', 'Adivinhe o Filme', 'Até seis pistas para acertar', 'movie', '1', () => import('./conhecimento/Filme.svelte')),
-      j('sequencia', 'Sequência de Cores', 'Repita a sequência que cresce', 'circles', '1', () => import('./sequencia/Sequencia.svelte')),
+      j('sequencia', 'Memória em Cores', 'Repita a sequência que cresce', 'circles', '1', () => import('./sequencia/Sequencia.svelte')),
     ],
   },
   {
@@ -93,15 +93,20 @@ export const GRUPOS: GrupoJogos[] = [
     ],
   },
   {
-    id: 'cartas', icone: 'cards', nome: 'Cartas e peças', descricao: 'Paciências, Mahjong, Truco, Pôquer e Vinte e Um', jogos: [
+    id: 'paciencia', icone: 'cards', nome: 'Paciência', descricao: 'Para jogar sozinho, com cartas ou peças', jogos: [
       j('paciencia', 'Paciência', 'A clássica, virando 1 ou 3', 'cards', '1', () => import('./cartas/Paciencia.svelte')),
       j('spider', 'Paciência Spider', 'Com 1, 2 ou 4 naipes', 'spider', '1', () => import('./cartas/Spider.svelte')),
       j('freecell', 'FreeCell', 'Todas abertas e quatro células', 'square', '1', () => import('./cartas/FreeCell.svelte')),
       j('mahjong-paciencia', 'Mahjong Paciência', 'Tire pares de peças livres', 'stack-2', '1', () => import('./cartas/mahjong/Paciencia.svelte')),
+    ],
+  },
+  {
+    id: 'cartas', icone: 'cards', nome: 'Cartas e peças', descricao: 'Truco, Pôquer, Vinte e Um, Mahjong e Dominó', jogos: [
       j('mahjong', 'Mahjong', 'Hong Kong, 4 lugares', 'stack-2', '1-4', () => import('./cartas/mahjong/Mahjong.svelte')),
       j('truco', 'Truco', 'Paulista, com vira e manilha', 'cards', '1-4', () => import('./cartas/truco/Truco.svelte')),
-      j('poquer', 'Pôquer', "Texas Hold'em, de 2 a 8", 'poker-chip', '1-4', () => import('./cartas/poquer/Poquer.svelte')),
+      j('poquer', "Poker Texas Hold'em", 'Duas cartas na mão e cinco na mesa', 'poker-chip', '1-4', () => import('./cartas/poquer/Poquer.svelte')),
       j('vinte-e-um', 'Vinte e Um', 'Chegue perto de 21 sem passar', 'spade', '1', () => import('./cartas/VinteEUm.svelte')),
+      j('domino', 'Dominó', 'De 2 a 4, em duplas com 4', 'rectangle-vertical', '1-4', () => import('./domino/Domino.svelte')),
     ],
   },
   {
@@ -117,7 +122,6 @@ export const GRUPOS: GrupoJogos[] = [
       j('ludo', 'Ludo', 'De 2 a 4 jogadores', 'dice-3', '1-4', () => import('./ludo/Ludo.svelte')),
       j('ur', 'Jogo Real de Ur', 'Corrida milenar com rosetas', 'rosette', '1-2', () => import('./ur/Ur.svelte')),
       j('naval', 'Batalha Naval', 'Afunde a frota do outro', 'ship', '1-2', () => import('./naval/Naval.svelte')),
-      j('domino', 'Dominó', 'De 2 a 4, em duplas com 4', 'rectangle-vertical', '1-4', () => import('./domino/Domino.svelte')),
       j('general', 'General', 'Cinco dados, dez jogadas', 'dice-5', '1-4', () => import('./dados/General.svelte')),
       j('mentiroso', 'Dado Mentiroso', 'Aposte e blefe com dados escondidos', 'mask', '1-4', () => import('./dados/Mentiroso.svelte')),
     ],

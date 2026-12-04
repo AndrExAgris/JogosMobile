@@ -25,13 +25,13 @@ export const ICONE_JOGO: Record<string, string> = {
 
 export const ICONE_CATEGORIA: Record<string, string> = {
   logica: 'brain', numeros: 'abacus', encaixar: 'jigsaw-piece', palavras: 'open-book', conhecimento: 'graduate-cap',
-  grupo: 'three-friends', geografia: 'world', cartas: 'card-joker', tabuleiro: 'chess-queen',
+  grupo: 'three-friends', geografia: 'world', paciencia: 'card-random', cartas: 'card-joker', tabuleiro: 'chess-queen',
 };
 
 /** Cor fixa de cada categoria (uma das 10 do Open Design; grafite fica de fora, some no fundo escuro). */
 export const COR_CATEGORIA: Record<string, string> = {
   logica: 'indigo', numeros: 'teal', encaixar: 'lima', palavras: 'malva', conhecimento: 'roxo',
-  grupo: 'fucsia', geografia: 'oliva', cartas: 'bronze', tabuleiro: 'laranja',
+  grupo: 'fucsia', geografia: 'oliva', paciencia: 'teal', cartas: 'bronze', tabuleiro: 'laranja',
 };
 
 export const svgIcone = (nome: string | undefined) => (nome ? porNome[nome] ?? '' : '');

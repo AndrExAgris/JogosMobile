@@ -16,7 +16,7 @@ export const USADOS = [
   'card-play', 'poker-hand', 'ace', 'chess-knight', 'tic-tac-toe', 'pawn', 'backgammon', 'battleship', 'domino-tiles', 'rolling-dices',
   'rolling-dice-cup',
   // Categorias
-  'brain', 'abacus', 'jigsaw-piece', 'open-book', 'graduate-cap', 'three-friends', 'world', 'card-joker', 'chess-queen',
+  'brain', 'abacus', 'jigsaw-piece', 'open-book', 'graduate-cap', 'three-friends', 'world', 'card-joker', 'card-random', 'chess-queen',
 ];
 
 const origem = process.argv[2];

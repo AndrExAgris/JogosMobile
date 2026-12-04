@@ -8,7 +8,7 @@ import { recusar, type JogoMulti } from '../contrato.ts';
 
 export const poquerMulti: JogoMulti<EstadoPoquer, AcaoPoquer, Record<string, string>, VisaoPoquer> = {
   id: 'poquer',
-  nome: 'Pôquer',
+  nome: "Poker Texas Hold'em",
   versao: 1,
   min: 2,
   max: 8,

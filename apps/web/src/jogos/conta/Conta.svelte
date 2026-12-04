@@ -72,7 +72,7 @@
   onDestroy(() => s.destruir());
 </script>
 
-<Casca sessao={s} titulo="Conta Certa" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Quantos números grandes (25, 50, 75, 100)?">
+<Casca sessao={s} titulo="Aritmética" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Quantos números grandes (25, 50, 75, 100)?">
   {#snippet rodape()}
     {#if !s.terminou}<button class="botao" type="button" onclick={pedirDica}><Icone nome="bulb" /><span>Dica</span></button>{/if}
   {/snippet}

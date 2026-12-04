@@ -68,5 +68,8 @@
   ],
   "cathelineau": [
     "battleship"
+  ],
+  "faithtoken": [
+    "card-random"
   ]
 }
