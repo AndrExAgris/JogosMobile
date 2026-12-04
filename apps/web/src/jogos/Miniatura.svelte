@@ -14,6 +14,6 @@
   const cor = $derived(COR_CATEGORIA[cat] ?? 'laranja');
 </script>
 
-<span class="ja-icone-quadro" data-vt={categoria ? undefined : id} style="--cor-categoria: var(--{cor})" aria-hidden="true">
+<span class="ja-icone-quadro" style="--cor-categoria: var(--{cor})" aria-hidden="true">
   {#if svg}{@html svg}{:else}<Icone nome={icone} />{/if}
 </span>

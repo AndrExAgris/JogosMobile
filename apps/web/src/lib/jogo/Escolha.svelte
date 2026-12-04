@@ -11,6 +11,7 @@
   import Dialogo from './Dialogo.svelte';
   import PreJogo from './PreJogo.svelte';
   import { rota } from '../rotas.svelte.ts';
+  import { acharJogo } from '../../jogos/registro.ts';
 
   interface Props {
     titulo?: string;
@@ -39,7 +40,9 @@
    */
   const NIVEIS: Record<string, string> = { 'ia-facil': 'Fácil', 'ia-medio': 'Médio', 'ia-dificil': 'Difícil' };
   const ehIA = (o: Opcao) => o.id.startsWith('ia-');
-  const ehQtd = (o: Opcao) => /^\d+$/.test(o.id) && Number(o.id) >= 2;
+  // Números só são quantidade de jogadores em jogo para mais de um (na Aritmética, no Nonograma etc. são outra coisa).
+  const variosJogadores = (acharJogo(id)?.jogadores ?? '1') !== '1';
+  const ehQtd = (o: Opcao) => variosJogadores && /^\d+$/.test(o.id) && Number(o.id) >= 2;
   const ia = $derived(opcoes.filter(ehIA));
   const qtd = $derived(opcoes.filter(ehQtd));
   const agruparIA = $derived(ia.length > 1);

@@ -1645,9 +1645,6 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 :root[data-movimento="reduzido"] .ja-confete { display: none; }
 :root[data-movimento="reduzido"] .ja-tremer { animation: none; }
 /* View Transition do ícone do jogo: do cartão ao cabeçalho da tela antes do jogo. */
-.ja-escolha-mini .ja-icone-quadro { view-transition-name: ja-icone; }
-::view-transition-group(ja-icone) { animation-duration: 0.32s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.2s; }
 /* Sudoku: ferramentas e números na zona do polegar, no pé da tela. */
 .ja-jogo > .ja-sudoku-controles { margin-top: auto; padding-bottom: calc(var(--e-3) + var(--ja-seguro-baixo)); }
 .tela-conteudo.ja-livre:has(.ja-jogo > .ja-sudoku-controles) { padding-bottom: 0; }
