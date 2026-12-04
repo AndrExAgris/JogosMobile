@@ -1,0 +1,340 @@
+# Títulos brasileiros dos filmes cujo rótulo no Wikidata ficou no original.
+# Formato: título como vem do Wikidata|título no Brasil. Linha com "=" no lugar do título no Brasil: o título é o mesmo aqui.
+# Filme com título em inglês que não está aqui fica de fora do Adivinhe o Filme (e das perguntas de filme).
+Star Wars: Episode VII — The Force Awakens|Star Wars: O Despertar da Força
+Spider-Man: No Way Home|Homem-Aranha: Sem Volta para Casa
+Os Vingadores: The Avengers|Os Vingadores
+Avengers: Age of Ultron|Vingadores: Era de Ultron
+Black Panther|Pantera Negra
+Deadpool & Wolverine|=
+Jurassic World: Fallen Kingdom|Jurassic World: Reino Ameaçado
+Beauty and the Beast|A Bela e a Fera (2017)
+The Incredibles 2|Os Incríveis 2
+The Fate of the Furious|Velozes e Furiosos 8
+Minions|=
+Aquaman|=
+Captain Marvel|Capitã Marvel
+Transformers: Dark of the Moon|Transformers: O Lado Oculto da Lua
+Frozen 2|=
+Transformers: Age of Extinction|Transformers: A Era da Extinção
+Toy Story 4|=
+Toy Story 3|=
+Toy Story 2|=
+Toy Story|=
+Rogue One: A Star Wars Story|Rogue One: Uma História Star Wars
+The Hobbit: An Unexpected Journey|O Hobbit: Uma Jornada Inesperada
+Jurassic World: Dominion|Jurassic World: Domínio
+Harry Potter and the Deathly Hallows – Part 1|Harry Potter e as Relíquias da Morte: Parte 1
+Despicable Me 2|Meu Malvado Favorito 2
+The Jungle Book (2016)|Mogli: O Menino Lobo
+Jumanji: Welcome to the Jungle|Jumanji: Bem-Vindo à Selva
+Harry Potter and the Order of the Phoenix|Harry Potter e a Ordem da Fênix
+Harry Potter and the Half-Blood Prince|Harry Potter e o Enigma do Príncipe
+Harry Potter and the Chamber of Secrets|Harry Potter e a Câmara Secreta
+Shrek 2|=
+Shrek|=
+The Lord of the Rings: The Fellowship of the Ring|O Senhor dos Anéis: A Sociedade do Anel
+Spider-Man: Homecoming|Homem-Aranha: De Volta ao Lar
+Batman v Superman: Dawn of Justice|Batman vs Superman: A Origem da Justiça
+The Hunger Games: Catching Fire|Jogos Vorazes: Em Chamas
+Black Panther: Wakanda Forever|Pantera Negra: Wakanda para Sempre
+Venom|=
+Thor: Ragnarok|=
+Thor: The Dark World|Thor: O Mundo Sombrio
+Thor|=
+Independence Day|Independence Day
+Jumanji: The Next Level|Jumanji: Próxima Fase
+Mission: Impossible – Fallout|Missão: Impossível – Efeito Fallout
+Mission: Impossible II|Missão: Impossível 2
+Mission: Impossible – Dead Reckoning Part One|Missão: Impossível – Acerto de Contas Parte 1
+Fast & Furious 6|Velozes e Furiosos 6
+Fast & Furious 9|Velozes e Furiosos 9
+Fast & Furious|Velozes e Furiosos 4
+The Fast and the Furious|Velozes e Furiosos
+2 Fast 2 Furious|+Velozes +Furiosos
+The Fast and the Furious: Tokyo Drift|Velozes e Furiosos: Desafio em Tóquio
+Fast & Furious Presents: Hobbs & Shaw|Velozes e Furiosos: Hobbs & Shaw
+Deadpool 2|=
+Deadpool|=
+Batman|=
+Batman (1989)|Batman (1989)
+Batman Forever|Batman Eternamente
+Batman Returns|Batman: O Retorno
+Minions: The Rise of Gru|Minions 2: A Origem de Gru
+The Amazing Spider-Man|O Espetacular Homem-Aranha
+The Amazing Spider-Man 2|O Espetacular Homem-Aranha 2: A Ameaça de Electro
+The Chronicles of Narnia: The Lion, the Witch and the Wardrobe|As Crônicas de Nárnia: O Leão, a Feiticeira e o Guarda-Roupa
+The Chronicles of Narnia: Prince Caspian|As Crônicas de Nárnia: Príncipe Caspian
+The Chronicles of Narnia: The Voyage of the Dawn Treader|As Crônicas de Nárnia: A Viagem do Peregrino da Alvorada
+Monsters University|Universidade Monstros
+Matrix Reloaded|=
+Matrix|=
+The Matrix Revolutions|Matrix Revolutions
+Matrix Resurrections|=
+Captain America: The Winter Soldier|Capitão América 2: O Soldado Invernal
+New Moon|A Saga Crepúsculo: Lua Nova
+Dawn of the Planet of the Apes|Planeta dos Macacos: O Confronto
+The Hunger Games: Mockingjay - Part 2|Jogos Vorazes: A Esperança – O Final
+The Hunger Games: The Ballad of Songbirds and Snakes|Jogos Vorazes: A Cantiga dos Pássaros e das Serpentes
+Man of Steel|O Homem de Aço
+Kung Fu Panda|=
+Kung Fu Panda 2|=
+Kung Fu Panda 3|=
+Men in Black|MIB: Homens de Preto
+Men in Black II|MIB: Homens de Preto II
+Men in Black III|MIB: Homens de Preto 3
+Men in Black International|MIB: Homens de Preto – Internacional
+Ratatouille|=
+How to Train Your Dragon|Como Treinar o Seu Dragão
+How to Train Your Dragon 2|Como Treinar o Seu Dragão 2
+How to Train Your Dragon: The Hidden World|Como Treinar o Seu Dragão 3
+Logan|=
+Superman|=
+Superman (1978)|Superman: O Filme
+Superman Returns|Superman: O Retorno
+The Lost World: Jurassic Park|O Mundo Perdido: Jurassic Park
+Life of Pi|As Aventuras de Pi
+Night at the Museum|Uma Noite no Museu
+Night at the Museum: Battle of the Smithsonian|Uma Noite no Museu 2
+Night at the Museum: Secret of the Tomb|Uma Noite no Museu 3: O Segredo da Tumba
+Fifty Shades of Grey|Cinquenta Tons de Cinza
+Puss in Boots|Gato de Botas
+King Kong (2005)|King Kong (2005)
+King Kong (1933)|King Kong (1933)
+Sherlock Holmes: A Game of Shadows|Sherlock Holmes: O Jogo de Sombras
+Madagascar|=
+World War Z|Guerra Mundial Z
+WALL-E|WALL·E
+The Revenant|O Regresso
+The Meg|Megatubarão
+Hotel Transylvania|Hotel Transilvânia
+Hotel Transylvania 2|Hotel Transilvânia 2
+Hotel Transylvania 3|Hotel Transilvânia 3: Férias Monstruosas
+Hotel Transylvania 4|Hotel Transilvânia: Transformonstrão
+Godzilla (2014)|Godzilla (2014)
+Godzilla (1998)|Godzilla (1998)
+Godzilla vs. Kong|Godzilla vs. Kong
+Meet the Fockers|Entrando numa Fria Maior Ainda
+Meet the Parents|Entrando numa Fria
+Rio 2|=
+Rio (2011)|Rio
+Oz: The Great and Powerful|Oz: Mágico e Poderoso
+Clash of the Titans (2010)|Fúria de Titãs
+Wrath of the Titans|Fúria de Titãs 2
+Home Alone|Esqueceram de Mim
+Home Alone 2: Lost in New York|Esqueceram de Mim 2: Perdido em Nova York
+Home Alone 3|Esqueceram de Mim 3
+Charlie and the Chocolate Factory|A Fantástica Fábrica de Chocolate
+The Lego Movie|Uma Aventura Lego
+The Lego Batman Movie|Lego Batman: O Filme
+Pretty Woman|Uma Linda Mulher
+National Treasure: Book of Secrets|A Lenda do Tesouro Perdido: Livro dos Segredos
+The Bourne Ultimatum|O Ultimato Bourne
+The Bourne Legacy|O Legado Bourne
+Jason Bourne|=
+Terminator Genisys|O Exterminador do Futuro: Gênesis
+Terminator 3: Rise of the Machines|O Exterminador do Futuro 3: A Rebelião das Máquinas
+Terminator Salvation|O Exterminador do Futuro: A Salvação
+Terminator: Dark Fate|O Exterminador do Futuro: Destino Sombrio
+The Mummy Returns|O Retorno da Múmia
+The Mummy: Tomb of the Dragon Emperor|A Múmia: Tumba do Imperador Dragão
+Die Another Day|007 - Um Novo Dia para Morrer
+Dances with Wolves|Dança com Lobos
+Sex and the City|Sex and the City: O Filme
+Sex and the City 2|=
+The Wolverine|Wolverine: Imortal
+Pacific Rim|Círculo de Fogo
+Pacific Rim: Uprising|Círculo de Fogo: A Revolta
+X-Men 2|X-Men 2
+X-Men|X-Men: O Filme
+X-Men: First Class|X-Men: Primeira Classe
+Gone with the Wind|E o Vento Levou
+Eternals|Eternos
+Black Adam|Adão Negro
+Solo: A Star Wars Story|Han Solo: Uma História Star Wars
+Home|Cada Um na Sua Casa
+Star Trek|Star Trek
+Star Trek Beyond|Star Trek: Sem Fronteiras
+Happy Feet|Happy Feet: O Pinguim
+Monsters vs. Aliens|Monstros vs. Alienígenas
+The Adventures of Tintin|As Aventuras de Tintim
+Penguins of Madagascar|Os Pinguins de Madagascar
+The Golden Compass|A Bússola de Ouro
+Gone Girl|Garota Exemplar
+Shazam!|Shazam!
+Spider-Man: Into the Spider-Verse|Homem-Aranha no Aranhaverso
+Rain Man|=
+Catch Me If You Can (2002)|Prenda-me Se For Capaz
+Now You See Me|Truque de Mestre
+Alien: Romulus|=
+Alien|Alien, o Oitavo Passageiro
+Alien: Covenant|=
+The Lorax|O Lorax: Em Busca da Trúfula Perdida
+Trolls|=
+Mary Poppins Returns|O Retorno de Mary Poppins
+Alvin and the Chipmunks 3: Chipwrecked|Alvin e os Esquilos 3
+300: Rise of an Empire|300: A Ascensão do Império
+Over the Hedge|Os Sem-Floresta
+Journey 2: The Mysterious Island|Viagem 2: A Ilha Misteriosa
+The Rock|A Rocha
+The Curious Case of Benjamin Button|O Curioso Caso de Benjamin Button
+The Good Dinosaur|O Bom Dinossauro
+The Perfect Storm|Mar em Fúria
+The SpongeBob Movie: Sponge Out of Water|Bob Esponja: Um Herói Fora d'Água
+The SpongeBob SquarePants Movie|Bob Esponja: O Filme
+Megamind|=
+The Conjuring|Invocação do Mal
+The Conjuring 2|Invocação do Mal 2
+The Last Airbender|O Último Mestre do Ar
+The Polar Express|O Expresso Polar
+Bolt|Bolt: Supercão
+The Pursuit of Happyness|À Procura da Felicidade
+A Good Day to Die Hard|Duro de Matar: Um Bom Dia para Morrer
+G.I. Joe: The Rise of Cobra|G.I. Joe: A Origem de Cobra
+Rambo: First Blood Part II|Rambo II: A Missão
+Rambo: First Blood|Rambo: Programado para Matar
+Alice Through the Looking Glass|Alice Através do Espelho
+Horton Hears a Who!|Horton e o Mundo dos Quem
+Miss Peregrine's Home for Peculiar Children|O Lar das Crianças Peculiares
+Bee Movie|Bee Movie: A História de uma Abelha
+The Departed|Os Infiltrados
+Shakespeare in Love|Shakespeare Apaixonado
+Lara Croft: Tomb Raider|Lara Croft: Tomb Raider
+The Flash|=
+The Godfather|O Poderoso Chefão
+We're the Millers|Família do Bagulho
+The Secret Life of Pets 2|Pets: A Vida Secreta dos Bichos 2
+Knight and Day|Encontro Explosivo
+Encanto|=
+Dark Phoenix|X-Men: Fênix Negra
+You've Got Mail|Mensagem para Você
+Enemy of the State|Inimigo do Estado
+The Mask of Zorro|A Máscara do Zorro
+The Ring (2002)|O Chamado
+Love Actually|Simplesmente Amor
+Teenage Mutant Ninja Turtles: Out of the Shadows|As Tartarugas Ninja: Fora das Sombras
+A Few Good Men|Questão de Honra
+Journey to the Center of the Earth (2008)|Viagem ao Centro da Terra: O Filme
+Bullet Train|Trem-Bala
+Dead Poets Society|Sociedade dos Poetas Mortos
+One Flew Over the Cuckoo's Nest|Um Estranho no Ninho
+The Shining|O Iluminado
+Lost in Translation|Encontros e Desencontros
+The Usual Suspects|Os Suspeitos
+The Wizard of Oz|O Mágico de Oz
+Eternal Sunshine of the Spotless Mind|Brilho Eterno de uma Mente sem Lembranças
+The Deer Hunter|O Franco Atirador
+Requiem for a Dream|Réquiem para um Sonho
+Into the Wild|Na Natureza Selvagem
+The Notebook|Diário de uma Paixão
+Bridge of Spies|Ponte dos Espiões
+Monty Python and the Holy Grail|Monty Python em Busca do Cálice Sagrado
+The Kid|O Garoto
+Singin' in the Rain|Cantando na Chuva
+The French Connection|Operação França
+Bonnie and Clyde|Bonnie e Clyde: Uma Rajada de Balas
+The Danish Girl|A Garota Dinamarquesa
+Finding Neverland|Em Busca da Terra do Nunca
+Big Fish|Peixe Grande e Suas Histórias Maravilhosas
+Rosemary's Baby|O Bebê de Rosemary
+Butch Cassidy and the Sundance Kid|Butch Cassidy
+Love Story (1970)|Love Story: Uma História de Amor
+Planet of the Apes (1968)|O Planeta dos Macacos
+Thelma and Louise|Thelma & Louise
+Conan the Barbarian (1982)|Conan, o Bárbaro
+Don't Look Up|Não Olhe para Cima
+Indiana Jones and the Dial of Destiny|Indiana Jones e a Relíquia do Destino
+The Searchers|Rastros de Ódio
+The Fighter|O Vencedor
+The Girl with the Dragon Tattoo|Millennium: Os Homens que Não Amavam as Mulheres
+The Great Escape|Fugindo do Inferno
+The Bucket List|Antes de Partir
+I Know What You Did Last Summer|Eu Sei o que Vocês Fizeram no Verão Passado
+Body of Lies|Rede de Mentiras
+The Parent Trap|Operação Cupido
+Murder on the Orient Express (1974)|Assassinato no Expresso Oriente
+Saturday Night Fever|Os Embalos de Sábado à Noite
+The Wrestler|O Lutador
+From Dusk Till Dawn|Um Drink no Inferno
+Born on the Fourth of July|Nascido em 4 de Julho
+The Equalizer|O Protetor
+Me Before You|Como Eu Era Antes de Você
+Wicked|=
+The Post|The Post: A Guerra Secreta
+Joker: Folie à Deux|Coringa: Delírio a Dois
+Venom: The Last Dance|Venom: A Última Rodada
+The Karate Kid|Karatê Kid: A Hora da Verdade
+Crazy, Stupid, Love|Amor a Toda Prova
+The Texas Chain Saw Massacre|O Massacre da Serra Elétrica
+Manchester by the Sea|Manchester à Beira-Mar
+Ghost Rider: Spirit of Vengeance|Motoqueiro Fantasma: Espírito de Vingança
+Lion|Lion: Uma Jornada para Casa
+The Age of Adaline|A Incrível História de Adaline
+Extremely Loud and Incredibly Close|Tão Forte e Tão Perto
+Dead Man Walking|Os Últimos Passos de um Homem
+Seven Years in Tibet|Sete Anos no Tibet
+The Transporter|Carga Explosiva
+Bridge to Terabithia|Ponte para Terabítia
+The Boy in the Striped Pyjamas|O Menino do Pijama Listrado
+Enter the Dragon|Operação Dragão
+Dial M for Murder|Disque M para Matar
+Phantom Thread|Trama Fantasma
+The Cabin in the Woods|O Segredo da Cabana
+My Left Foot|Meu Pé Esquerdo
+Lemony Snicket's A Series of Unfortunate Events|Desventuras em Série
+Alien vs. Predador|=
+Guess Who's Coming to Dinner|Adivinhe Quem Vem para Jantar
+Paths of Glory|Glória Feita de Sangue
+The Longest Day|O Mais Longo dos Dias
+Enemy at the Gates|Círculo de Fogo (2001)
+In Bruges|Na Mira do Chefe
+Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb|Dr. Fantástico
+From Russia with Love|Moscou contra 007
+You Only Live Twice|Com 007 Só Se Vive Duas Vezes
+Live and Let Die|Com 007 Viva e Deixe Morrer
+The Man with the Golden Gun|007 contra o Homem com a Pistola de Ouro
+Licence to Kill|007: Permissão para Matar
+On Her Majesty's Secret Service|007: A Serviço Secreto de Sua Majestade
+Per qualche dollaro in più|Por uns Dólares a Mais
+All Quiet on the Western Front|Nada de Novo no Front
+My Fair Lady|Minha Bela Dama
+The Magnificent Seven|Sete Homens e um Destino
+West Side Story (1961)|Amor, Sublime Amor
+Star Trek: First Contact|Jornada nas Estrelas: Primeiro Contato
+Star Trek: The Motion Picture|Jornada nas Estrelas: O Filme
+Star Trek II: The Wrath of Khan|Jornada nas Estrelas II: A Ira de Khan
+Indiana Jones|=
+Independence Day: O Ressurgimento|=
+Tropic Thunder|Trovão Tropical
+The Cable Guy|O Pentelho
+Sonic 3 - O Filme|=
+Sonic 2 – O Filme|=
+Sonic - O Filme|=
+Angry Birds - O Filme|=
+Yip Man|O Grande Mestre
+Baahubali 2: The Conclusion|=
+Baahubali: The Beginning|=
+Borat: Cultural Learnings of America for Make Benefit Glorious Nation of Kazakhstan|Borat: O Segundo Melhor Repórter do Glorioso País Cazaquistão Viaja à América
+Daddy's Home|Pai em Dose Dupla
+Battle Royale|=
+Perfume: The Story of a Murderer|Perfume: A História de um Assassino
+King Arthur|Rei Arthur
+A Cinderella Story|A Nova Cinderela
+3:10 to Yuma (2007)|Os Indomáveis
+Dark Shadows|Sombras da Noite
+Barbie|=
+O Hobbit: A Batalho dos Cinco Exércitos|O Hobbit: A Batalha dos Cinco Exércitos
+Oppenheimer|=
+Avatar|=
+Titanic|=
+Inception|A Origem
+Interstellar|Interestelar
+Inside Out|Divertida Mente
+Coco|Viva: A Vida é uma Festa
+Up|Up: Altas Aventuras
+Gravity|Gravidade
+Dune|Duna
+Wonka|=
+Elemental|=
+Moana 2|=
+Avatar: The Way of Water|Avatar: O Caminho da Água

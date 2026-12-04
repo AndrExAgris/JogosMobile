@@ -2,7 +2,7 @@
   import { onDestroy, onMount } from 'svelte';
   import { Icone } from '@ja/ui';
   import { sementeNova } from '@ja/contrato';
-  import { FILMES, pistas, semAcento, sortearFilme, sugerirFilmes } from '@ja/nucleo-trivia/filme';
+  import { FILMES, LISTAS, pistas, semAcento, sortearFilme, sugerirFilmes } from '@ja/nucleo-trivia/filme';
   import Casca from '../../lib/jogo/Casca.svelte';
   import CampoTeclado from '../../lib/jogo/CampoTeclado.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
@@ -11,10 +11,7 @@
   interface Estado { palpites: number[]; puladas: number }
   const MAX = 6;
   const s = new Sessao<{ filme: number }, Estado>('filme', { pontuacao: (e) => MAX - e.palpites.length - e.puladas + 1 });
-  const OPCOES = [
-    { id: 'famosos', titulo: 'Filmes muito conhecidos', descricao: 'Os 200 filmes mais famosos' },
-    { id: 'todos', titulo: 'Todos os filmes', descricao: `Mais de ${Math.floor(FILMES.length / 100) * 100} filmes` },
-  ];
+  const OPCOES = LISTAS;
   const COMO = [
     'Adivinhe o filme com até seis pistas: ano, gênero, país, direção, elenco principal e prêmios. Cada palpite errado (ou "Mais uma pista") revela a próxima.',
     'Digite parte do título e escolha da lista. Os filmes e as pistas vêm do Wikidata.',
@@ -50,7 +47,7 @@
   onDestroy(() => s.destruir());
 </script>
 
-<Casca sessao={s} titulo="Adivinhe o Filme" comoJogar={COMO} opcoes={OPCOES} aoEscolher={(id) => s.comecar(id, OPCOES.find((o) => o.id === id)!.titulo, () => ({ quebra: { filme: sortearFilme(sementeNova(), id === 'famosos' ? 200 : FILMES.length) }, estado: { palpites: [], puladas: 0 } }))} semDesfazer tituloFim={s.terminou === 'vitoria' ? 'Acertou!' : 'Não foi dessa vez'} textoFim={filme ? `${filme.titulo} (${filme.ano}).` : ''}>
+<Casca sessao={s} titulo="Adivinhe o Filme" tituloEscolha="Lista" comoJogar={COMO} opcoes={OPCOES} aoEscolher={(id) => s.comecar(id, OPCOES.find((o) => o.id === id)!.titulo, () => ({ quebra: { filme: sortearFilme(sementeNova(), id) }, estado: { palpites: [], puladas: 0 } }))} semDesfazer tituloFim={s.terminou === 'vitoria' ? 'Acertou!' : 'Não foi dessa vez'} textoFim={filme ? `${filme.titulo} (${filme.ano}).` : ''}>
   {#snippet faixa()}{#if s.estado}<span class="ja-placar-item">Pista <span class="ja-numero">{reveladas}</span> / {MAX}</span>{/if}{/snippet}
   {#if s.estado && filme}
     <div class="lista-config ja-pistas-filme">

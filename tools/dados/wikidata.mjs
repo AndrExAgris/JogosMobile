@@ -51,6 +51,56 @@ async function talvez(nome, consulta) {
 }
 const id = (uri) => uri.replace('http://www.wikidata.org/entity/', '');
 const ROTULO = 'SERVICE wikibase:label { bd:serviceParam wikibase:language "pt-br,pt". }';
+/** Para nomes de pessoas: o rótulo em inglês serve de reserva (James Cameron não tem rótulo em português). */
+/**
+ * Nomes de pessoas pelos rótulos (pt-br, pt, mul, en), consultados direto: o serviço de rótulos do
+ * SPARQL às vezes devolve só o código (Christopher Nolan, James Cameron) e a API limita os pedidos.
+ */
+/**
+ * Ordem dos créditos: o elenco (P161) e as vozes (P725) na ordem em que aparecem na página do filme,
+ * que costuma seguir os créditos (o SPARQL não guarda a ordem). Guardado em .cache/wd-creditos.json.
+ */
+async function creditos(ids) {
+  const { existsSync, readFileSync, writeFileSync } = await import('node:fs');
+  const arq = join(raiz, 'tools', 'dados', '.cache', 'wd-creditos.json');
+  const cache = existsSync(arq) ? JSON.parse(readFileSync(arq, 'utf8')) : {};
+  const faltam = ids.filter((q) => !cache[q]);
+  const um = async (q) => {
+    for (let t = 1; t <= 6; t++) {
+      const r = await fetch(`https://www.wikidata.org/wiki/Special:EntityData/${q}.json`, { headers: { 'User-Agent': 'minijogos-dados/0.1 (projeto de codigo aberto)' } }).catch(() => null);
+      if (r?.ok) {
+        const c = (await r.json()).entities?.[q]?.claims ?? {};
+        const lista = (p) => (c[p] ?? []).filter((x) => x.rank !== 'deprecated').map((x) => x.mainsnak?.datavalue?.value?.id).filter(Boolean);
+        cache[q] = { elenco: lista('P161'), vozes: lista('P725') };
+        return;
+      }
+      await new Promise((ok) => setTimeout(ok, 3000 * t));
+    }
+    cache[q] = { elenco: [], vozes: [] };
+  };
+  for (let i = 0; i < faltam.length; i += 4) {
+    await Promise.all(faltam.slice(i, i + 4).map(um));
+    if (i % 100 === 0) { writeFileSync(arq, JSON.stringify(cache)); process.stdout.write('c'); }
+  }
+  writeFileSync(arq, JSON.stringify(cache));
+  return cache;
+}
+const nomes = new Map();
+async function nomear(qs) {
+  const faltam = [...new Set(qs)].filter((q) => !nomes.has(q));
+  const ordem = ['pt-br', 'pt', 'mul', 'en'];
+  for (let i = 0; i < faltam.length; i += 300) {
+    const valores = faltam.slice(i, i + 300).map((q) => `wd:${q}`).join(' ');
+    const linhas = await sparql(`SELECT ?a ?n (LANG(?n) AS ?l) WHERE { VALUES ?a { ${valores} } ?a rdfs:label ?n FILTER(LANG(?n) IN ("pt-br", "pt", "mul", "en")) }`, 4);
+    const melhor = new Map();
+    for (const x of linhas) {
+      const q = id(x.a), k = ordem.indexOf(x.l);
+      if (!melhor.has(q) || k < melhor.get(q)[0]) melhor.set(q, [k, x.n]);
+    }
+    for (const q of faltam.slice(i, i + 300)) nomes.set(q, melhor.get(q)?.[1] ?? '');
+    process.stdout.write('n');
+  }
+}
 /** Rótulo em português do Brasil, com o de Portugal como reserva; descarta rótulo que é só o código Q. */
 const bom = (s) => s && !/^Q\d+$/.test(s) && !/^\d+$/.test(s);
 const maiuscula = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -64,40 +114,81 @@ const CONTINENTES = new Set(['África', 'América do Norte', 'América do Sul', 
 async function filmes() {
   console.log('Filmes famosos…');
   const { existsSync: existe, readFileSync: ler, writeFileSync: gravar, mkdirSync } = await import('node:fs');
-  const cacheLista = join(raiz, 'tools', 'dados', '.cache', 'wd-filmes-lista.json');
-  const lista = existe(cacheLista) ? JSON.parse(ler(cacheLista, 'utf8')) : await sparql(`SELECT ?f ?links ?br ?pt ?en WHERE {
-    ?f wdt:P31 wd:Q11424 ; wikibase:sitelinks ?links . FILTER(?links >= 45)
-    OPTIONAL { ?f rdfs:label ?br FILTER(LANG(?br) = "pt-br") }
-    OPTIONAL { ?f rdfs:label ?pt FILTER(LANG(?pt) = "pt") }
-    OPTIONAL { ?f rdfs:label ?en FILTER(LANG(?en) = "en") }
-    FILTER(BOUND(?br) || BOUND(?pt)) }`, 6);
-  if (!existe(cacheLista)) { mkdirSync(dirname(cacheLista), { recursive: true }); gravar(cacheLista, JSON.stringify(lista)); }
+  const emCache = async (nome, consulta) => {
+    const arq = join(raiz, 'tools', 'dados', '.cache', `wd-${nome}.json`);
+    if (existe(arq)) return JSON.parse(ler(arq, 'utf8'));
+    const r = await sparql(consulta, 6);
+    mkdirSync(dirname(arq), { recursive: true });
+    gravar(arq, JSON.stringify(r));
+    return r;
+  };
+  // Famosos pelo número de artigos na Wikipédia (clássicos entram por aqui).
+  const lista = await emCache('filmes-lista', `SELECT ?f ?links WHERE { ?f wdt:P31 wd:Q11424 ; wikibase:sitelinks ?links . FILTER(?links >= 45) }`);
+  // Maiores bilheterias em dólar (pedido de 03/12/2026), com animações, que no Wikidata
+  // costumam ser "filme de animação" (Q202866) e não "filme" (Q11424).
+  const bilheterias = await emCache('filmes-bilheteria', `SELECT ?f (MAX(?v) AS ?bil) WHERE {
+    VALUES ?tipo { wd:Q11424 wd:Q202866 wd:Q24869 wd:Q29168811 }
+    ?f wdt:P31 ?tipo ; p:P2142 ?st . ?st psv:P2142 [ wikibase:quantityAmount ?v ; wikibase:quantityUnit wd:Q4917 ] .
+    FILTER(?v > 150000000) } GROUP BY ?f ORDER BY DESC(?bil) LIMIT 700`);
+  const bilheteria = new Map(bilheterias.map((l) => [id(l.f), Math.round(Number(l.bil))]));
   const porId = new Map();
-  for (const l of lista) {
-    const k = id(l.f);
-    const atual = porId.get(k) ?? { id: k, titulo: '', links: Number(l.links) };
-    // O rótulo pt-br às vezes é só o título original em inglês; aí vale o rótulo pt.
-    const br = l.br && !(l.pt && l.br === l.en && l.pt !== l.en) ? l.br : '';
-    atual.titulo = br || atual.titulo || l.pt;
-    porId.set(k, atual);
+  for (const l of lista) porId.set(id(l.f), { id: id(l.f), titulo: '', links: Number(l.links) });
+  for (const k of bilheteria.keys()) if (!porId.has(k)) porId.set(k, { id: k, titulo: '', links: 0 });
+  // Títulos: rótulo pt-br; se for igual ao inglês, o título do artigo da Wikipédia em português
+  // (que costuma usar o título brasileiro); depois o rótulo pt. Também marca as animações.
+  const todosIds = [...porId.keys()];
+  const animacoes = new Set();
+  for (let i = 0; i < todosIds.length; i += 80) {
+    const valores = todosIds.slice(i, i + 80).map((k) => `wd:${k}`).join(' ');
+    const rot = await sparql(`SELECT ?f ?br ?pt ?en ?wp ?links ?anim WHERE { VALUES ?f { ${valores} }
+      OPTIONAL { ?f rdfs:label ?br FILTER(LANG(?br) = "pt-br") } OPTIONAL { ?f rdfs:label ?pt FILTER(LANG(?pt) = "pt") }
+      OPTIONAL { ?f rdfs:label ?en FILTER(LANG(?en) = "en") } OPTIONAL { ?f wikibase:sitelinks ?links }
+      OPTIONAL { ?art schema:about ?f ; schema:isPartOf <https://pt.wikipedia.org/> ; schema:name ?wp }
+      OPTIONAL { ?f wdt:P31 wd:Q202866 . BIND(1 AS ?anim) } }`, 4);
+    for (const l of rot) {
+      const f = porId.get(id(l.f));
+      const wp = (l.wp ?? '').replace(/\s*\((filme|filme de animação|desenho animado)[^)]*\)$/i, '');
+      const ingles = (t) => t && l.en && t === l.en;
+      const pt = [l.br, wp, l.pt].find((t) => t && !ingles(t));
+      f.titulo = pt ?? l.br ?? wp ?? l.pt ?? '';
+      f.ingles = !pt;
+      if (l.links) f.links = Math.max(f.links, Number(l.links));
+      if (l.anim) animacoes.add(f.id);
+    }
+    process.stdout.write('·');
   }
+  // Títulos brasileiros escritos à mão (tools/dados/filmes/titulos.txt); título em inglês sem tradução sai.
+  const titulos = new Map(ler(join(raiz, 'tools', 'dados', 'filmes', 'titulos.txt'), 'utf8').split('\n')
+    .filter((x) => x.includes('|') && !x.startsWith('#')).map((x) => x.split('|').map((y) => y.trim())));
+  const descartados = [];
+  for (const [k, f] of porId) {
+    const t = titulos.get(f.titulo);
+    if (t) { if (t !== '=') f.titulo = t; f.ingles = false; }
+    if (!f.titulo || f.ingles) { if (bilheteria.has(k) || f.links >= 70) descartados.push(`${f.titulo}|`); porId.delete(k); }
+  }
+  if (descartados.length) gravar(join(raiz, 'tools', 'dados', '.cache', 'filmes-sem-titulo.txt'), descartados.join('\n'));
   const ids = [...porId.keys()];
   console.log(ids.length, 'filmes; buscando detalhes…');
   const det = new Map(ids.map((k) => [k, { ano: 0, generos: new Set(), paises: new Set(), direcao: new Set(), elenco: new Map(), premios: new Set() }]));
   for (let i = 0; i < ids.length; i += 60) {
     const valores = ids.slice(i, i + 60).map((k) => `wd:${k}`).join(' ');
-    const linhas = await sparql(`SELECT ?f ?data ?gLabel ?pLabel ?dLabel WHERE { VALUES ?f { ${valores} }
-      OPTIONAL { ?f wdt:P577 ?data } OPTIONAL { ?f wdt:P136 ?g } OPTIONAL { ?f wdt:P495 ?p } OPTIONAL { ?f wdt:P57 ?d } ${ROTULO} }`);
-    for (const l of linhas) {
-      const d = det.get(id(l.f));
-      if (l.data) { const a = Number(l.data.slice(0, 4)); if (a && (!d.ano || a < d.ano)) d.ano = a; }
-      if (bom(l.gLabel)) d.generos.add(l.gLabel);
-      if (bom(l.pLabel)) d.paises.add(l.pLabel);
-      if (bom(l.dLabel)) d.direcao.add(l.dLabel);
+    // Uma consulta por propriedade: juntas, o produto das listas estourava e o servidor cortava linhas
+    // (Avatar e Titanic ficavam sem direção e sem os protagonistas).
+    for (const [prop, campo] of [['P577', 'data'], ['P136', 'g'], ['P495', 'p'], ['P57', 'd']]) {
+      const rotulo = campo === 'data' || campo === 'd' ? '' : `?${campo}Label`;
+      const linhas = await sparql(`SELECT ?f ?${campo} ${rotulo} WHERE { VALUES ?f { ${valores} } ?f wdt:${prop} ?${campo} . ${prop === 'P57' ? '' : ROTULO} }`);
+      for (const l of linhas) {
+        const d = det.get(id(l.f));
+        if (l.data) { const a = Number(l.data.slice(0, 4)); if (a && (!d.ano || a < d.ano)) d.ano = a; }
+        if (bom(l.gLabel)) d.generos.add(l.gLabel);
+        if (bom(l.pLabel)) d.paises.add(l.pLabel);
+        if (l.d) d.direcao.add(id(l.d));
+      }
     }
     // Só quem atua: o P161 às vezes traz o autor do livro ou o diretor (2001 listava Arthur C. Clarke,
     // Gangues de Nova York listava Martin Scorsese). Consultas simples por identificador, filtro aqui.
-    const elenco = await sparql(`SELECT ?f ?a ?aLabel ?al WHERE { VALUES ?f { ${valores} } ?f wdt:P161 ?a . ?a wikibase:sitelinks ?al . FILTER(?al >= 25) ${ROTULO} }`);
+    const elenco = [...await sparql(`SELECT ?f ?a ?al WHERE { VALUES ?f { ${valores} } ?f wdt:P161 ?a . ?a wikibase:sitelinks ?al . FILTER(?al >= 25) }`),
+      ...(await sparql(`SELECT ?f ?a ?al WHERE { VALUES ?f { ${valores} } ?f wdt:P725 ?a . ?a wikibase:sitelinks ?al . FILTER(?al >= 25) }`)).map((l) => ({ ...l, voz: 1 }))];
     const pessoas = [...new Set(elenco.map((l) => id(l.a)))];
     const atua = new Set();
     for (let k = 0; k < pessoas.length; k += 150) {
@@ -108,22 +199,41 @@ async function filmes() {
     const fora = await sparql(`SELECT ?f ?p WHERE { VALUES ?f { ${valores} } { ?f wdt:P57 ?p } UNION { ?f wdt:P58 ?p } UNION { ?f wdt:P144 ?o . ?o wdt:P50 ?p } }`);
     const naoAtua = new Set(fora.map((l) => `${id(l.f)} ${id(l.p)}`));
     for (const l of elenco) {
-      if (!bom(l.aLabel) || !atua.has(id(l.a)) || naoAtua.has(`${id(l.f)} ${id(l.a)}`)) continue;
-      det.get(id(l.f)).elenco.set(l.aLabel, Number(l.al));
+      if ((!l.voz && !atua.has(id(l.a))) || naoAtua.has(`${id(l.f)} ${id(l.a)}`)) continue;
+      // A posição nos créditos vem depois (creditos()); aqui fica a fama, para desempate.
+      det.get(id(l.f)).elenco.set(id(l.a), 1000 - Number(l.al));
     }
     const premios = await sparql(`SELECT ?f ?prLabel WHERE { VALUES ?f { ${valores} } ?f wdt:P166 ?pr . ${ROTULO} }`);
     for (const l of premios) if (bom(l.prLabel) && /oscar|óscar|globo de ouro|palma de ouro|leão de ouro|urso de ouro|bafta/i.test(l.prLabel)) det.get(id(l.f)).premios.add(l.prLabel);
     process.stdout.write('.');
   }
   console.log();
+  // Ordem dos créditos: quem aparece antes na página do filme vem antes; quem não aparece fica no fim, pela fama.
+  const ordem = await creditos(ids);
+  for (const [k, d] of det) {
+    const lista = [...(ordem[k]?.elenco ?? []), ...(ordem[k]?.vozes ?? [])];
+    for (const [q, fama] of d.elenco) { const p = lista.indexOf(q); d.elenco.set(q, p >= 0 ? p : 1000 + fama); }
+  }
+  console.log();
+  // Códigos de pessoas viram nomes.
+  await nomear([...det.values()].flatMap((d) => [...d.direcao, ...d.elenco.keys()]));
+  for (const d of det.values()) {
+    d.direcao = new Set([...d.direcao].map((q) => nomes.get(q)).filter(bom));
+    d.elenco = new Map([...d.elenco].map(([q, n]) => [nomes.get(q), n]).filter(([nome]) => bom(nome)));
+  }
   return ids.map((k) => {
     const f = porId.get(k), d = det.get(k);
     return {
       titulo: f.titulo, ano: d.ano, generos: [...d.generos].slice(0, 3), paises: [...d.paises].slice(0, 2),
-      direcao: [...d.direcao].slice(0, 2), elenco: [...d.elenco.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([n]) => n),
+      direcao: [...d.direcao].slice(0, 2), elenco: [...d.elenco.entries()].sort((a, b) => a[1] - b[1]).slice(0, 3).map(([n]) => n),
       premios: [...d.premios].slice(0, 3), fama: f.links,
+      ...(bilheteria.has(k) ? { bilheteria: bilheteria.get(k) } : {}),
+      ...(animacoes.has(k) || [...d.generos].some((g) => /anima/i.test(g) && !/live/i.test(g)) ? { animacao: true } : {}),
     };
-  }).filter((f) => f.ano && f.direcao.length && f.elenco.length && f.generos.length).sort((a, b) => b.fama - a.fama);
+  })
+    // Animação pode vir sem elenco (vozes nem sempre estão no Wikidata). Bilheterias de antes de 1970 ficam de fora.
+    .filter((f) => f.ano && f.direcao.length && (f.elenco.length || f.animacao) && f.generos.length && (f.ano >= 1970 || !f.bilheteria || f.fama >= 45))
+    .sort((a, b) => (b.bilheteria ?? 0) - (a.bilheteria ?? 0) || b.fama - a.fama);
 }
 
 /** Monta perguntas de múltipla escolha: resposta certa + 3 erradas do mesmo tipo. */

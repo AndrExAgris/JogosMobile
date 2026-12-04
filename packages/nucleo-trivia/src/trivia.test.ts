@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import initSqlJs from 'sql.js';
 import { CATEGORIAS, aleatorioDaRodada as rodada, chave, daLinha, quantasNaCategoria as quantas, sortearNivel as nivel, sortearPergunta as sortear, type LinhaBanco, type Pergunta } from './perguntas/index.ts';
 import paises from '../../../data/paises/paises.json';
-import { FILMES, pistas, sortearFilme, sugerirFilmes } from './filme/index.ts';
+import { FILMES, LISTAS, filmesDaLista, pistas, sortearFilme, sugerirFilmes } from './filme/index.ts';
 
 // O mesmo banco que o app lê: data/conhecimento/banco.sqlite (montado por tools/dados/montar.mjs).
 const SQL = await initSqlJs();
@@ -83,6 +83,11 @@ describe('banco variado', () => {
 });
 
 describe('filmes', () => {
+  it('listas com filmes e sorteio dentro da lista', () => {
+    for (const l of LISTAS) expect(filmesDaLista(l.id).length, l.id).toBeGreaterThan(20);
+    for (const sem of ['a', 'b', 'c']) expect(FILMES[sortearFilme(sem, 'd1990')].ano).toBeGreaterThanOrEqual(1990);
+    expect(filmesDaLista('animacao').every((i) => FILMES[i].animacao)).toBe(true);
+  });
   it('tem pistas completas e autocompletar', () => {
     const f = FILMES[sortearFilme('f')];
     expect(pistas(f)).toHaveLength(6);
