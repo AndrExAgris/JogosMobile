@@ -122,6 +122,7 @@ describe('truco em rede', () => {
 });
 
 import { poquerMulti } from './jogos/poquer.ts';
+import { poquerFechadoMulti } from './jogos/poquer-fechado.ts';
 
 describe('pôquer em rede', () => {
   it('partidas de 2 a 5 terminam com um vencedor; ninguém vê as cartas dos outros', () => {
@@ -152,5 +153,15 @@ describe('ludo em rede', () => {
     expect(e.vez).toBe(1);
     e = ludoMulti.retirar!(e, 2);
     expect(ludoMulti.fim(e)?.vencedores).toEqual([1]);
+  });
+});
+
+describe('pôquer fechado em rede', () => {
+  it('partidas com bots de 2 a 6, com quedas', () => {
+    for (const n of [2, 4, 6]) {
+      const r = partidaComBots({ jogo: poquerFechadoMulti, jogadores: n, semente: `f${n}`, quedas: n === 4 ? 0.02 : 0, conferir: iguais, maxPassos: 30000 });
+      expect(r.fim).not.toBeNull();
+      expect(r.fim!.vencedores).toHaveLength(1);
+    }
   });
 });

@@ -1146,7 +1146,7 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
 .ja-quem-resultados li[data-certo] { color: var(--texto); background: color-mix(in oklab, var(--sucesso) 18%, var(--superficie)); }
 .ja-quem-resultados li[data-certo] .icone { color: var(--sucesso-texto); }
 
-/* Rumo ao Milhão */
+/* Quem Quer Ter um Milhão */
 .ja-milhao-escada { display: flex; gap: 3px; padding-inline: var(--grade-margem-compacta); overflow-x: auto; scrollbar-width: none; }
 .ja-milhao-escada span { flex: 1 0 auto; padding: 4px 6px; border-radius: var(--raio-indicador); background: var(--superficie); color: var(--texto-desabilitado); font: 600 11px/14px var(--font-interface); white-space: nowrap; text-align: center; }
 .ja-milhao-escada span[data-feito] { color: var(--texto-2); background: color-mix(in oklab, var(--sucesso) 15%, var(--superficie)); }
@@ -1474,6 +1474,17 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
 .ja-poquer-deslizar { flex: 1; accent-color: var(--primaria); }
 .ja-poquer-valor .ja-numero { min-width: 56px; text-align: right; font: 700 20px/1 var(--font-interface); }
 .ja-poquer-rapidos .botao { min-height: 40px; }
+/* Pôquer Fechado: cinco cartas na mão, que sobem quando marcadas para a troca. */
+.ja-fechado .ja-poquer-eu { flex-direction: column; gap: var(--e-2); }
+.ja-fechado .ja-poquer-meus { flex-direction: row; align-items: center; gap: var(--e-3); }
+.ja-fechado .ja-poquer-minhas { --carta-l: min(15.5vw, 72px, 9.5dvh); gap: 4px; padding-top: 14px; }
+.ja-fechado-carta { all: unset; display: block; border-radius: calc(var(--carta-l) * 0.07); transition: transform 0.15s ease-out; }
+.ja-fechado-carta:not(:disabled) { cursor: pointer; }
+.ja-fechado-carta[aria-pressed="true"] { transform: translateY(-14px); }
+.ja-fechado-carta[aria-pressed="true"] .ja-carta { box-shadow: 0 0 0 3px var(--aviso), 0 3px 8px color-mix(in oklab, black 35%, transparent); }
+.ja-fechado-carta:focus-visible { outline: 2px solid var(--primaria); outline-offset: 2px; }
+.ja-fechado-fase { font: 500 12px/16px var(--font-interface); color: color-mix(in oklab, #f3f7f2 80%, transparent); }
+.ja-fechado .ja-poquer-cartinhas { --carta-l: min(5vw, 22px, 3dvh); gap: 1px; }
 
 /* Layout comum das telas de jogo: faixa em cima, tabuleiro no meio do espaço que sobra, ações no pé. */
 /* Ações (desfazer e afins) logo abaixo do tabuleiro, em todos os jogos: mais fáceis de alcançar e longe do gesto de voltar. */

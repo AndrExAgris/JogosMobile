@@ -68,7 +68,7 @@ export const GRUPOS: GrupoJogos[] = [
   {
     id: 'conhecimento', icone: 'brain', nome: 'Conhecimento e memória', descricao: 'Perguntas, filmes e memória', jogos: [
       j('perguntas', 'Quiz', 'Escolha o tema e responda; três erros e acaba', 'message-question', '1-4', () => import('./conhecimento/Perguntas.svelte')),
-      j('milhao', 'Rumo ao Milhão', '15 perguntas até o milhão', 'trophy', '1', () => import('./milhao/Milhao.svelte')),
+      j('milhao', 'Quem Quer Ter um Milhão', '15 perguntas até o milhão', 'trophy', '1', () => import('./milhao/Milhao.svelte')),
       j('filme', 'Adivinhe o Filme', 'Até seis pistas para acertar', 'movie', '1', () => import('./conhecimento/Filme.svelte')),
       j('sequencia', 'Memória em Cores', 'Repita a sequência que cresce', 'circles', '1', () => import('./sequencia/Sequencia.svelte')),
     ],
@@ -105,6 +105,7 @@ export const GRUPOS: GrupoJogos[] = [
       j('mahjong', 'Mahjong', 'Hong Kong, 4 lugares', 'stack-2', '1-4', () => import('./cartas/mahjong/Mahjong.svelte')),
       j('truco', 'Truco', 'Paulista, com vira e manilha', 'cards', '1-4', () => import('./cartas/truco/Truco.svelte')),
       j('poquer', "Poker Texas Hold'em", 'Duas cartas na mão e cinco na mesa', 'poker-chip', '1-4', () => import('./cartas/poquer/Poquer.svelte')),
+      j('poquer-fechado', 'Pôquer Fechado', 'Cinco cartas na mão e uma troca', 'poker-chip', '1-4', () => import('./cartas/fechado/Fechado.svelte')),
       j('vinte-e-um', 'Vinte e Um', 'Chegue perto de 21 sem passar', 'spade', '1', () => import('./cartas/VinteEUm.svelte')),
       j('domino', 'Dominó', 'De 2 a 4, em duplas com 4', 'rectangle-vertical', '1-4', () => import('./domino/Domino.svelte')),
     ],
