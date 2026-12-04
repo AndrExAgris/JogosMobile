@@ -1671,3 +1671,21 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 .ja-capitais-pais { flex-direction: column; gap: var(--e-2); }
 .ja-capitais-nome { margin: 0; font: 650 22px/28px var(--font-editorial); text-align: center; }
 .ja-capitais-pais { align-items: center; } .ja-capitais-pais .ja-bandeira { width: min(72%, 280px); height: auto; }
+
+/* Como jogar: ícone (ou exemplo desenhado) no alto e as regras em Literata, que é texto de leitura. */
+.ja-como-jogar { display: flex; flex-direction: column; gap: var(--e-3); }
+.ja-como-jogar > p { margin: 0; font: 400 16px/1.55 var(--font-editorial); }
+.ja-como-topo { display: flex; align-items: center; gap: var(--e-3); }
+.ja-como-topo .ja-icone-quadro { width: 64px; height: 64px; flex: none; border-radius: 14px; }
+.ja-como-topo > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ja-como-topo strong { font: 600 18px/24px var(--font-editorial); }
+.ja-como-topo small { color: var(--texto-2); font: 400 14px/20px var(--font-interface); }
+.ja-como-exemplo { display: flex; flex-direction: column; align-items: center; gap: var(--e-2); padding: var(--e-3); border-radius: var(--raio-controle); background: var(--superficie); }
+.ja-como-exemplo small { color: var(--texto-2); font: 400 13px/18px var(--font-interface); text-align: center; }
+.ja-ex-linha { display: flex; gap: 4px; }
+.ja-ex-casa { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 6px; border: var(--borda-fina) solid var(--borda); background: var(--fundo); font: 700 17px/1 var(--font-interface); text-transform: uppercase; color: var(--texto); }
+.ja-ex-casa[data-e="certo"] { background: var(--sucesso); border-color: var(--sucesso); color: var(--sobre-sucesso, #fff); }
+.ja-ex-casa[data-e="lugar"] { background: var(--aviso); border-color: var(--aviso); color: var(--sobre-aviso, #1b1b1b); }
+.ja-ex-casa[data-e="nao"] { background: var(--superficie-2, var(--borda)); color: var(--texto-2); }
+.ja-ex-casa[data-e="aberta"] { background: var(--ja-casa-aberta, var(--superficie)); }
+.ja-ex-casa[data-e="fechada"] { background: var(--ja-casa, var(--borda)); }

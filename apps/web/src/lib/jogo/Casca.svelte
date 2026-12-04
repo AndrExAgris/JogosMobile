@@ -38,11 +38,13 @@
     centro?: Snippet;
     /** Botões e opções abaixo do tabuleiro, ao lado do desfazer. */
     rodape?: Snippet;
+    /** Exemplo desenhado no alto do "Como jogar". */
+    exemplo?: Snippet;
     children: Snippet;
   }
   let {
     sessao, titulo, comoJogar, opcoes, aoEscolher, tituloEscolha, antesDaEscolha, depoisDaEscolha, tituloExtras, resumoExtras, errosFim, textoFim, tituloFim,
-    semDesfazer = false, aoDesfazer, semRelogio = false, faixa, centro, rodape, children,
+    semDesfazer = false, aoDesfazer, semRelogio = false, faixa, centro, rodape, exemplo, children,
   }: Props = $props();
   let ajuda = $state(false);
 
@@ -84,7 +86,7 @@
   }
 </script>
 
-<TelaJogo {titulo} {comoJogar} bind:ajudaAberta={ajuda} aoNova={sessao.fase === 'jogo' ? () => sessao.nova() : undefined}>
+<TelaJogo {titulo} {comoJogar} {exemplo} bind:ajudaAberta={ajuda} aoNova={sessao.fase === 'jogo' ? () => sessao.nova() : undefined}>
   {#if sessao.fase === 'retomar' && sessao.pendente && !unica}
     <Retomar descricao={sessao.pendente.nomeVariante} tempo={semRelogio ? undefined : sessao.pendente.tempo} aoContinuar={() => sessao.continuar()} aoNova={() => sessao.nova()} />
   {:else if sessao.fase === 'escolha' && (!unica || sessao.erro)}

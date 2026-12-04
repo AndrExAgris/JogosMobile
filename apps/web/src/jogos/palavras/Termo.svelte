@@ -86,6 +86,12 @@
 </script>
 
 <Casca sessao={s} titulo="Termo" comoJogar={COMO} opcoes={OPCOES} aoEscolher={(id) => s.comecar(id, OPCOES.find((o) => o.id === id)!.titulo, () => ({ quebra: { modo: id as Modo, respostas: sortearRespostas(id as Modo, sementeNova()) }, estado: { palpites: [], atual: '     ', cursor: 0 } }))} semDesfazer tituloFim={s.terminou === 'vitoria' ? (s.recorde ? 'Novo recorde!' : 'Acertou!') : 'Não foi dessa vez'} textoFim={`${respostas.length > 1 ? 'As palavras eram' : 'A palavra era'}: ${respostas.join(', ').toUpperCase()}.`}>
+  {#snippet exemplo()}
+    <div class="ja-ex-linha" aria-label="Exemplo: palpite PRATO">
+      {#each [['p', 'certo'], ['r', 'nao'], ['a', 'lugar'], ['t', 'nao'], ['o', 'certo']] as [l, e] (l)}<span class="ja-ex-casa" data-e={e}>{l}</span>{/each}
+    </div>
+    <small>P e O estão no lugar certo; A está na palavra, em outro lugar; R e T não estão.</small>
+  {/snippet}
   {#snippet faixa()}{#if s.estado}<span class="ja-placar-item"><span class="ja-numero">{s.estado.palpites.length}</span> / {limite}</span>{/if}{/snippet}
   {#if s.estado && s.quebra}
     {@const e = s.estado}

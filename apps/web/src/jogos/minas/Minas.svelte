@@ -312,6 +312,12 @@
 </script>
 
 <TelaJogo titulo="Campo Minado" comoJogar={COMO_JOGAR} bind:ajudaAberta={ajuda} aoNova={fase === 'jogo' ? voltarParaEscolha : undefined}>
+  {#snippet exemplo()}
+    {#each [['1', '1', '1'], ['1', 'b', '1'], ['1', '1', '1']] as linha, k (k)}
+      <div class="ja-ex-linha">{#each linha as c, m (m)}<span class="ja-ex-casa" data-e={c === 'f' ? 'fechada' : c === 'b' ? 'fechada' : 'aberta'}>{#if c === 'b'}<Icone nome="flag" />{:else if c !== 'f'}{c}{/if}</span>{/each}</div>
+    {/each}
+    <small>Cada número diz quantas minas há nas oito casas em volta. Aqui, a única casa fechada em volta dos 1 é a do meio: ali tem uma mina.</small>
+  {/snippet}
   {#if fase === 'retomar' && estado}
     <Retomar descricao={nomeVariante()} tempo={relogio.ms} aoContinuar={continuar} aoNova={voltarParaEscolha} />
   {:else if fase === 'escolha'}
