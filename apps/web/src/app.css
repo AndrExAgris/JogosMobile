@@ -39,9 +39,8 @@ body { overscroll-behavior: none; }
 
 /* Jogos */
 .tela-conteudo.ja-livre { padding-block: calc(var(--e-3) * var(--fator)) calc(var(--e-4) + var(--ja-seguro-baixo)); }
-/* Teclado do app: sempre colado no fundo, logo acima da barra do sistema, como um teclado de verdade. */
-.tela-conteudo.ja-livre:has(.ja-jogo > .ja-teclado-letras, .ja-jogo > .ja-campo-pais, .ja-jogo > .ja-painel-teclado) { padding-bottom: 0; }
-.ja-jogo > .ja-teclado-letras, .ja-jogo > .ja-campo-pais, .ja-jogo > .ja-painel-teclado { order: 50; margin-top: auto; position: sticky; bottom: 0; z-index: 3; background: var(--fundo); padding-bottom: calc(var(--e-2) + var(--ja-seguro-baixo)); }
+/* Teclado e barra de pesquisa logo abaixo do tabuleiro (pedido de 04/12/2026: longe dos gestos do Android). */
+.ja-jogo > .ja-teclado-letras, .ja-jogo > .ja-campo-pais, .ja-jogo > .ja-painel-teclado { background: var(--fundo); padding-bottom: var(--e-2); }
 .ja-jogo > .ja-campo-pais { padding-top: var(--e-2); }
 /* Linha de estado com altura reservada: aparecer ou sumir não empurra o tabuleiro. */
 .ja-status { min-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -634,7 +633,7 @@ body { overscroll-behavior: none; }
 
 /* Cartas: face clara fixa, naipes vermelhos e pretos, como cartas de verdade. */
 :root { --ja-vermelha: #c4302b; }
-.ja-mesa { --cols: 7; --carta-l: min(calc((100vw - 2 * var(--grade-margem-compacta) - (var(--cols) - 1) * 4px) / var(--cols)), 76px); --carta-a: calc(var(--carta-l) * 1.42); padding-inline: var(--grade-margem-compacta); display: flex; flex-direction: column; gap: var(--e-3); max-width: calc(var(--cols) * 80px + 32px); margin-inline: auto; width: 100%; box-sizing: border-box; }
+.ja-mesa { --cols: 7; --carta-l: min(calc((100vw - 2 * var(--grade-margem-compacta) - (var(--cols) - 1) * 4px) / var(--cols)), 76px); --carta-a: calc(var(--carta-l) * 1.4); padding-inline: var(--grade-margem-compacta); display: flex; flex-direction: column; gap: var(--e-3); max-width: calc(var(--cols) * 80px + 32px); margin-inline: auto; width: 100%; box-sizing: border-box; }
 .ja-mesa-linha { display: flex; gap: 4px; align-items: flex-start; }
 .ja-mesa-colunas { display: grid; grid-template-columns: repeat(var(--cols), var(--carta-l)); gap: 4px; align-items: start; }
 .ja-pilha-col { position: relative; min-height: var(--carta-a); }
@@ -648,7 +647,7 @@ body { overscroll-behavior: none; }
   border-radius: calc(var(--carta-l) * 0.07);
   border: none;
   background: var(--ja-branca);
-  box-shadow: var(--sombra-relevo);
+  box-shadow: 0 3px 8px color-mix(in oklab, black 35%, transparent);
   color: var(--ja-preta);
   overflow: hidden;
   cursor: pointer;
@@ -662,10 +661,9 @@ body { overscroll-behavior: none; }
 .ja-carta[data-bloqueada] { filter: brightness(0.82); }
 .ja-carta:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklab, var(--foco) 55%, transparent); }
 .ja-carta-vazia { background: transparent; border: 2px dashed var(--borda-controle); box-shadow: none; color: var(--texto-2); font: 600 calc(var(--carta-l) * 0.32) / 1 var(--font-interface); }
-/* Nas mesas estreitas (Spider, FreeCell), o índice da arte fica pequeno demais: um índice grande cobre o canto. */
+/* Índice grande sobre a arte: desligado (pedido de 04/12/2026: as paciências usam a mesma carta do pôquer). */
 .ja-carta-indice { display: none; position: absolute; top: 0; left: 0; padding: 2px 3px 2px 2px; align-items: baseline; gap: 1px; background: var(--ja-branca); border-bottom-right-radius: 5px; font: 700 calc(var(--carta-l) * 0.34) / 1 var(--font-interface); letter-spacing: -0.05em; }
 .ja-carta-indice span { font-size: calc(var(--carta-l) * 0.3); }
-@container (max-width: 54px) { .ja-carta-indice { display: flex; } }
 .ja-contador { font: 600 13px/1 var(--font-interface); color: var(--texto-2); align-self: center; }
 .ja-na-pilha { position: absolute; left: 0; }
 .ja-descarte { display: flex; }
@@ -965,7 +963,7 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
 }
 @media (prefers-reduced-motion: reduce) { .ja-dado[data-rolando] { animation: none; } }
 .ja-dados-grandes .ja-dado { --d: min(60px, calc((100vw - 2 * var(--grade-margem-compacta) - 4 * var(--e-2)) / 5)); }
-.ja-dados-base { margin-top: auto; display: flex; flex-direction: column; gap: var(--e-3); padding: var(--e-2) var(--grade-margem-compacta) 0; width: 100%; max-width: 520px; margin-inline: auto; box-sizing: border-box; }
+.ja-dados-base { display: flex; flex-direction: column; gap: var(--e-3); padding: var(--e-2) var(--grade-margem-compacta) 0; width: 100%; max-width: 520px; margin-inline: auto; box-sizing: border-box; }
 .ja-dados-base .ja-dados-linha { padding-inline: 0; }
 .ja-dica-curta { font-size: 13px; line-height: 18px; min-height: 18px; padding: 0; }
 .ja-botao-alto { min-height: 52px; font-size: 16px; }
@@ -1601,7 +1599,9 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 .ja-escolha-pe { position: sticky; bottom: 0; z-index: 4; margin-top: auto; display: flex; flex-direction: column; gap: var(--e-2);
   padding: var(--e-3) var(--grade-margem-compacta) calc(var(--e-3) + var(--ja-seguro-baixo)); background: var(--fundo);
   box-shadow: 0 -1px 0 var(--borda), 0 -8px 16px -8px rgb(0 0 0 / 0.18); }
-.ja-escolha-opcoes { display: flex; gap: var(--e-2); }
+.ja-escolha-opcoes { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.ja-escolha-opcoes > .segmentado { flex: 1 0 100%; }
+.ja-escolha-opcoes > .ja-chip-opcao { flex: 1 1 0; min-width: 0; }
 .ja-escolha-opcoes:empty { display: none; }
 .ja-chip-opcao { flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; column-gap: 6px; align-items: center; padding: 6px 10px; min-height: 48px;
   border: 0; border-radius: var(--raio-controle); background: var(--superficie); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 1px 3px rgb(0 0 0 / 0.16);
@@ -1646,7 +1646,7 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 :root[data-movimento="reduzido"] .ja-tremer { animation: none; }
 /* View Transition do ícone do jogo: do cartão ao cabeçalho da tela antes do jogo. */
 /* Sudoku: ferramentas e números na zona do polegar, no pé da tela. */
-.ja-jogo > .ja-sudoku-controles { margin-top: auto; padding-bottom: calc(var(--e-3) + var(--ja-seguro-baixo)); }
+.ja-jogo > .ja-sudoku-controles { padding-bottom: calc(var(--e-3) + var(--ja-seguro-baixo)); }
 .tela-conteudo.ja-livre:has(.ja-jogo > .ja-sudoku-controles) { padding-bottom: 0; }
 /* Blocos: a peça encaixa nas posições válidas; sem lugar, fica vermelha. */
 .ja-blocos-voando > span { transition: none; }
@@ -1696,3 +1696,16 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 .ja-multi-sem-foto .icone { width: 44px; height: 44px; }
 .ja-multi-botoes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-3); width: min(420px, 100%); }
 .ja-multi-botoes .botao { justify-content: center; }
+/* Partida guardada: "Continuar partida" no meio da tela antes do jogo; o Jogar embaixo começa outra. */
+.ja-continuar-meio { display: flex; flex-direction: column; align-items: center; gap: var(--e-2); margin-block: auto; padding-block: var(--e-5); }
+.ja-continuar-partida { min-height: 56px; padding-inline: var(--e-5); font-size: 17px; }
+.ja-continuar-meio small { color: var(--texto-2); font: 400 13px/18px var(--font-interface); }
+.ja-passo { display: flex; align-items: center; justify-content: center; gap: var(--e-4); }
+.ja-passo-valor { min-width: 96px; text-align: center; font: 600 20px/28px var(--font-interface); }
+/* Sugestões da barra de pesquisa: flutuam logo acima dela, sobre o mapa, sem empurrar nada. */
+.ja-campo-pais { position: relative; }
+.ja-campo-pais > .ja-sugestoes-chips, .ja-campo-pais > .ja-dica { position: absolute; left: var(--grade-margem-compacta); right: var(--grade-margem-compacta); bottom: 100%; z-index: 6; margin: 0; padding: var(--e-2); border-radius: var(--raio-controle); background: var(--fundo); box-shadow: var(--sombra-menu); }
+/* País pelas Pistas: sem imagem, a barra começa no meio da altura da tela e sobe depois do primeiro palpite. */
+.ja-pistas-campo[data-vazio] { margin-block: auto; padding-bottom: 12vh; }
+.ja-pistas-campo .ja-campo-pais { padding-top: var(--e-2); }
+.ja-pistas-dica { margin: var(--e-2) var(--grade-margem-compacta) 0; text-align: center; }

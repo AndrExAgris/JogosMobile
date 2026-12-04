@@ -12,12 +12,9 @@
   interface Estado { letras: Record<string, string>; verificar: boolean }
   const s = new Sessao<Cruzada, Estado>('cruzadas');
   const OPCOES = [
-    { id: 'p', titulo: 'Pequena', descricao: 'Cerca de 8 palavras' },
-    { id: 'm', titulo: 'Média', descricao: 'Cerca de 14 palavras' },
-    { id: 'g', titulo: 'Grande', descricao: 'Cerca de 20 palavras' },
-    { id: 'd5', titulo: 'Densa 5 × 5', descricao: 'Grade cheia, estilo jornal: tudo se cruza' },
-    { id: 'd7', titulo: 'Densa 7 × 7', descricao: 'Grade cheia, estilo jornal' },
-    { id: 'd9', titulo: 'Densa 9 × 9', descricao: 'Grade cheia, estilo jornal (pode demorar uns segundos)' },
+    { id: 'p', titulo: 'Fácil', descricao: 'Cerca de 8 palavras' },
+    { id: 'm', titulo: 'Médio', descricao: 'Cerca de 14 palavras' },
+    { id: 'g', titulo: 'Difícil', descricao: 'Cerca de 20 palavras' },
   ];
   // Densa: [lado, palavras comuns usadas, fração de casas pretas]
   const DENSA: Record<string, [number, number, number]> = { d5: [5, 9000, 0.2], d7: [7, 10000, 0.22], d9: [9, 12000, 0.26] };
@@ -33,8 +30,13 @@
     try { localStorage.setItem(CHAVE_RECENTES, JSON.stringify([...c.entradas.map((e) => e.palavra), ...recentes()].slice(0, 400))); } catch { /* sem armazenamento */ }
     return c;
   }
-  function escolher(id: string) {
-    const nome = OPCOES.find((o) => o.id === id)!.titulo;
+  /** Extra: grade densa (estilo jornal, tudo se cruza) no tamanho do nível: 5, 7 ou 9. */
+  let densa = $state((() => { try { return localStorage.getItem('ja-cruzadas-densa') === '1'; } catch { return false; } })());
+  const NOMES: Record<string, string> = { p: 'Fácil', m: 'Médio', g: 'Difícil', d5: 'Densa 5 × 5', d7: 'Densa 7 × 7', d9: 'Densa 9 × 9' };
+  function escolher(op: string) {
+    try { localStorage.setItem('ja-cruzadas-densa', densa ? '1' : ''); } catch { /* sem armazenamento */ }
+    const id = densa ? ({ p: 'd5', m: 'd7', g: 'd9' } as Record<string, string>)[op] ?? op : op;
+    const nome = NOMES[id];
     if (DENSA[id]) {
       const [n, comuns, pretas] = DENSA[id];
       void s.comecar(id, nome, async () => ({ quebra: lembrar(await gerarNoFundo<Cruzada>('cruzadaDensa', [n, sementeNova(), 20000, comuns, pretas, await conhecimento(), recentes()])), estado: { letras: {}, verificar: false } }));
@@ -139,7 +141,13 @@
 
 <svelte:window onkeydown={aoTeclado} />
 
-<Casca sessao={s} titulo="Palavras Cruzadas" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} semDesfazer>
+<Casca sessao={s} titulo="Palavras Cruzadas" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} semDesfazer tituloEscolha="Nível" tituloExtras="Grade" resumoExtras={densa ? 'Densa' : 'Livre'}>
+  {#snippet depoisDaEscolha()}
+    <label class="ja-regra">
+      <span class="escolha"><input type="checkbox" bind:checked={densa} /></span>
+      <span class="linha-texto"><span class="linha-titulo">Grade densa</span><span class="linha-descricao">Estilo jornal, tudo se cruza: 5 × 5 no Fácil, 7 × 7 no Médio e 9 × 9 no Difícil (pode demorar uns segundos)</span></span>
+    </label>
+  {/snippet}
   {#snippet faixa()}
     {#if s.estado && !s.terminou}
       <button class="botao botao-pequeno ja-botao-alternar ja-cruz-verificar" type="button" onpointerdown={(ev) => entrada?.manterFoco(ev)} aria-pressed={s.estado.verificar} onclick={() => s.mudar({ ...s.estado!, verificar: !s.estado!.verificar }, false)}><Icone nome={s.estado.verificar ? 'checks' : 'check'} pequeno /><span>{s.estado.verificar ? 'Verificando' : 'Verificar'}</span></button>

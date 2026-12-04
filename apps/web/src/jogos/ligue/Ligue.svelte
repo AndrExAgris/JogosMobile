@@ -3,12 +3,15 @@
   import { sementeNova } from '@ja/contrato';
   import { resolvidoLigue, type QuebraLigue } from '@ja/nucleo-grade/ligue';
   import Casca from '../../lib/jogo/Casca.svelte';
+  import CampoPersonalizado from '../../lib/jogo/CampoPersonalizado.svelte';
+  import { Personalizado } from '../../lib/jogo/personalizado.svelte.ts';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
 
   interface Estado { caminhos: Record<number, number[]> }
   const s = new Sessao<QuebraLigue, Estado>('ligue');
-  const TAMANHOS = [5, 6, 7, 8, 9].map((n) => ({ id: String(n), titulo: `${n} × ${n}` }));
+  const TAMANHOS = [{ id: '5', titulo: 'Fácil', descricao: '5 × 5' }, { id: '7', titulo: 'Médio', descricao: '7 × 7' }, { id: '9', titulo: 'Difícil', descricao: '9 × 9' }];
+  const pers = new Personalizado('ligue', 5, 9, 7);
   const COMO = [
     'Ligue cada par de números iguais com um caminho que anda de casa em casa, sem diagonal.',
     'Os caminhos não se cruzam e, no fim, ocupam a grade toda.',
@@ -26,8 +29,9 @@
     return d;
   });
 
-  function escolher(id: string) {
-    const n = Number(id);
+  function escolher(op: string) {
+    const n = pers.tamanho(Number(op));
+    const id = String(n);
     void s.comecar(id, `${n} × ${n}`, async () => {
       const q = await gerarNoFundo<QuebraLigue>('ligue', [n, sementeNova()]);
       // Cores sorteadas da paleta ampla, uma por número.
@@ -121,7 +125,8 @@
   onDestroy(() => s.destruir());
 </script>
 
-<Casca sessao={s} titulo="Ligue os Números" comoJogar={COMO} opcoes={TAMANHOS} aoEscolher={escolher} tituloEscolha="Escolha o tamanho">
+<Casca sessao={s} titulo="Ligue os Números" comoJogar={COMO} opcoes={TAMANHOS} aoEscolher={escolher} tituloEscolha="Nível" tituloExtras="Personalizado" resumoExtras={pers.resumo((n) => `${n} × ${n}`)}>
+  {#snippet depoisDaEscolha()}<CampoPersonalizado p={pers} />{/snippet}
   {#if s.quebra}
     {@const q = s.quebra}
     <div class="ja-centro">

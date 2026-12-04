@@ -4,15 +4,16 @@
   import { sementeNova } from '@ja/contrato';
   import { resolvido, somas, type MarcaSumplete, type QuebraSumplete } from '@ja/nucleo-grade/sumplete';
   import Casca from '../../lib/jogo/Casca.svelte';
+  import CampoPersonalizado from '../../lib/jogo/CampoPersonalizado.svelte';
+  import { Personalizado } from '../../lib/jogo/personalizado.svelte.ts';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
   import { gestosGrade } from '../../lib/jogo/gestos.ts';
 
   interface Estado { marcas: MarcaSumplete[] }
   const s = new Sessao<QuebraSumplete, Estado>('sumplete', { venceu: (q, e) => resolvido(q, e.marcas) });
-  const TAMANHOS = [3, 4, 5, 6, 7, 8, 9].map((n) => ({
-    id: String(n), titulo: `${n} × ${n}`, descricao: n <= 4 ? 'Para aquecer' : n <= 6 ? 'Médio' : n <= 7 ? 'Difícil' : 'Muito difícil',
-  }));
+  const TAMANHOS = [{ id: '4', titulo: 'Fácil', descricao: '4 × 4' }, { id: '6', titulo: 'Médio', descricao: '6 × 6' }, { id: '8', titulo: 'Difícil', descricao: '8 × 8' }];
+  const pers = new Personalizado('sumplete', 3, 9, 5);
   const COMO = [
     'Cada linha e cada coluna tem uma soma-alvo, fora da grade. Apague números até que a soma dos que sobram bata com o alvo de todas as linhas e colunas.',
     'Exemplo: se a linha tem 1, 2 e 3 e o alvo é 4, apague o 2 e mantenha o 1 e o 3.',
@@ -23,8 +24,8 @@
   const soma = $derived(s.quebra && s.estado ? somas(s.quebra, s.estado.marcas) : null);
 
   function escolher(id: string) {
-    const n = Number(id);
-    void s.comecar(id, `${n} × ${n}`, async () => {
+    const n = pers.tamanho(Number(id));
+    void s.comecar(String(n), `${n} × ${n}`, async () => {
       const q = await gerarNoFundo<QuebraSumplete>('sumplete', [n, sementeNova()]);
       return { quebra: q, estado: { marcas: new Array(n * n).fill(0) } };
     });
@@ -60,7 +61,8 @@
   onDestroy(() => s.destruir());
 </script>
 
-<Casca sessao={s} titulo="Sumplete" comoJogar={COMO} opcoes={TAMANHOS} aoEscolher={escolher} tituloEscolha="Escolha o tamanho">
+<Casca sessao={s} titulo="Sumplete" comoJogar={COMO} opcoes={TAMANHOS} aoEscolher={escolher} tituloEscolha="Nível" tituloExtras="Personalizado" resumoExtras={pers.resumo((n) => `${n} × ${n}`)}>
+  {#snippet depoisDaEscolha()}<CampoPersonalizado p={pers} />{/snippet}
   {#if s.quebra && s.estado && soma}
     {@const q = s.quebra}
     <div class="ja-centro">

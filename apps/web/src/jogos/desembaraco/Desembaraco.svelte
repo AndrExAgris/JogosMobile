@@ -3,6 +3,8 @@
   import { sementeNova } from '@ja/contrato';
   import { cruzadas, gerarDesembaraco, type Grafo, type Ponto } from '@ja/nucleo-estado/desembaraco';
   import Casca from '../../lib/jogo/Casca.svelte';
+  import CampoPersonalizado from '../../lib/jogo/CampoPersonalizado.svelte';
+  import { Personalizado } from '../../lib/jogo/personalizado.svelte.ts';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
 
   const s = new Sessao<{ arestas: [number, number][] }, Ponto[]>('desembaraco');
@@ -10,7 +12,6 @@
     { id: '8', titulo: 'Fácil', descricao: '8 pontos' },
     { id: '12', titulo: 'Médio', descricao: '12 pontos' },
     { id: '18', titulo: 'Difícil', descricao: '18 pontos' },
-    { id: '25', titulo: 'Muito difícil', descricao: '25 pontos' },
   ];
   const COMO = [
     'Arraste os pontos até nenhuma linha cruzar outra.',
@@ -24,9 +25,11 @@
   const grafo = $derived<Grafo | null>(s.quebra ? { pontos, arestas: s.quebra.arestas } : null);
   const cruz = $derived(grafo ? cruzadas(grafo) : new Set<number>());
 
-  function escolher(id: string) {
-    void s.comecar(id, OPCOES.find((o) => o.id === id)!.descricao, () => {
-      const g = gerarDesembaraco(Number(id), sementeNova());
+  const pers = new Personalizado('desembaraco', 6, 30, 15);
+  function escolher(op: string) {
+    const n = pers.tamanho(Number(op));
+    void s.comecar(String(n), `${n} pontos`, () => {
+      const g = gerarDesembaraco(n, sementeNova());
       return { quebra: { arestas: g.arestas }, estado: g.pontos };
     });
   }
@@ -65,7 +68,8 @@
   onDestroy(() => s.destruir());
 </script>
 
-<Casca sessao={s} titulo="Desembaraço" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Escolha a dificuldade">
+<Casca sessao={s} titulo="Desembaraço" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Nível" tituloExtras="Personalizado" resumoExtras={pers.resumo((n) => `${n} pontos`)}>
+  {#snippet depoisDaEscolha()}<CampoPersonalizado p={pers} rotulo="Número de pontos" formato={(n) => `${n} pontos`} />{/snippet}
   {#snippet faixa()}<span class="ja-placar-item"><span class="ja-numero">{cruz.size}</span> linhas cruzando</span>{/snippet}
   {#if grafo}
     <div class="ja-centro">

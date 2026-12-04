@@ -4,6 +4,8 @@
   import { sementeNova } from '@ja/contrato';
   import { LIVRE, PAREDE, analisar, type QuebraAkari } from '@ja/nucleo-grade/akari';
   import Casca from '../../lib/jogo/Casca.svelte';
+  import CampoPersonalizado from '../../lib/jogo/CampoPersonalizado.svelte';
+  import { Personalizado } from '../../lib/jogo/personalizado.svelte.ts';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
   import { gestosGrade } from '../../lib/jogo/gestos.ts';
@@ -14,11 +16,8 @@
   type Quebra = QuebraAkari & { referencia?: number };
   // Vale qualquer solução que cumpra as regras, não só a do gerador.
   const s = new Sessao<Quebra, Estado>('akari', { venceu: (q, e) => analisar(q, new Set(e.lampadas)).resolvido });
-  const TAMANHOS = [
-    { id: '7', titulo: 'Pequeno', descricao: '7 × 7' },
-    { id: '10', titulo: 'Médio', descricao: '10 × 10' },
-    { id: '14', titulo: 'Grande', descricao: '14 × 14' },
-  ];
+  const TAMANHOS = [{ id: '7', titulo: 'Fácil', descricao: '7 × 7' }, { id: '10', titulo: 'Médio', descricao: '10 × 10' }, { id: '14', titulo: 'Difícil', descricao: '14 × 14' }];
+  const pers = new Personalizado('akari', 5, 14, 10);
   const COMO = [
     'Ponha lâmpadas nas casas brancas até iluminar todas. Uma lâmpada ilumina a linha e a coluna até bater numa parede.',
     'Duas lâmpadas não podem se iluminar. Um número numa parede diz quantas lâmpadas encostam nela (em cima, embaixo e dos lados).',
@@ -30,9 +29,10 @@
   const podeMarcar = (i: number) => s.quebra?.casas[i] === LIVRE;
   const analise = $derived(s.quebra ? analisar(s.quebra, lampadas) : null);
 
-  function escolher(id: string) {
-    const n = Number(id);
-    void s.comecar(id, TAMANHOS.find((t) => t.id === id)!.descricao, async () => {
+  function escolher(op: string) {
+    const n = pers.tamanho(Number(op));
+    const id = String(n);
+    void s.comecar(id, `${n} × ${n}`, async () => {
       const q = await gerarNoFundo<QuebraAkari & { solucao: number[] }>('akari', [n, n, sementeNova()]);
       return { quebra: { largura: q.largura, altura: q.altura, casas: q.casas, referencia: q.solucao.length }, estado: { lampadas: [], marcas: [] } };
     });
@@ -73,7 +73,8 @@
   onDestroy(() => s.destruir());
 </script>
 
-<Casca sessao={s} titulo="Akari" comoJogar={COMO} opcoes={TAMANHOS} aoEscolher={escolher} tituloEscolha="Escolha o tamanho" {textoFim}>
+<Casca sessao={s} titulo="Akari" comoJogar={COMO} opcoes={TAMANHOS} aoEscolher={escolher} {textoFim} tituloEscolha="Nível" tituloExtras="Personalizado" resumoExtras={pers.resumo((n) => `${n} × ${n}`)}>
+  {#snippet depoisDaEscolha()}<CampoPersonalizado p={pers} />{/snippet}
   {#if s.quebra && analise}
     <div class="ja-centro">
       <div class="ja-grade ja-gestos" style="--ja-colunas:{s.quebra.largura}" use:gestosGrade={{ segurar: segurarCasa, arrastar: marcarCasa }}>

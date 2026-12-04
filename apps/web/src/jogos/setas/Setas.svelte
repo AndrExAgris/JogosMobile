@@ -4,19 +4,19 @@
   import { sementeNova } from '@ja/contrato';
   import { DIRS, bloqueio, gerarSetas, reta, tirar, vazio, type Seta, type Setas } from '@ja/nucleo-estado/setas';
   import Casca from '../../lib/jogo/Casca.svelte';
+  import CampoPersonalizado from '../../lib/jogo/CampoPersonalizado.svelte';
+  import { Personalizado } from '../../lib/jogo/personalizado.svelte.ts';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { vibrar } from '../../lib/jogo/partida.ts';
 
   interface Estado { setas: Setas; erros: number }
-  const s = new Sessao<{ n: number; cores?: number[] }, Estado>('setas');
-  const OPCOES = [
-    { id: '6', titulo: 'Pequeno', descricao: '6 × 8' },
-    { id: '8', titulo: 'Médio', descricao: '8 × 11' },
-    { id: '10', titulo: 'Grande', descricao: '10 × 14' },
-  ];
+  const s = new Sessao<{ n: number; cores?: number[] }, Estado>('setas', { manter: (atual, volta) => ({ ...volta, erros: Math.max(atual.erros, volta.erros) }) });
+  const OPCOES = [{ id: '6', titulo: 'Fácil', descricao: '6 × 8' }, { id: '8', titulo: 'Médio', descricao: '8 × 11' }, { id: '10', titulo: 'Difícil', descricao: '10 × 14' }];
+  const VIDAS = 3;
+  const pers = new Personalizado('setas', 5, 12, 8);
   const COMO = [
     'Tire todas as setas da grade. Tocada, a seta desliza para a frente, na direção da ponta, e sai da grade.',
-    'Ela só sai se a reta da ponta até a borda estiver livre. Tocar numa seta bloqueada conta um erro e mostra quem está no caminho.',
+    'Ela só sai se a reta da ponta até a borda estiver livre. Tocar numa seta bloqueada custa uma vida e mostra quem está no caminho. Você tem 3 vidas: no terceiro erro, a partida acaba.',
     'Pense na ordem antes de tocar.',
   ];
 
@@ -27,11 +27,12 @@
   let quadro = 0;
   let ativas = new Set<number>();
 
-  function escolher(id: string) {
-    const n = Number(id);
+  function escolher(op: string) {
+    const n = pers.tamanho(Number(op));
+    const id = String(n);
     const h = Math.round((n * 4) / 3 + 0.4);
     const cores = Array.from({ length: 15 }, (_, k) => k).sort(() => Math.random() - 0.5);
-    void s.comecar(id, OPCOES.find((o) => o.id === id)!.descricao, () => ({ quebra: { n, cores }, estado: { setas: gerarSetas(n, h, n + 2, sementeNova()), erros: 0 } }));
+    void s.comecar(id, `${n} × ${h}`, () => ({ quebra: { n, cores }, estado: { setas: gerarSetas(n, h, n + 2, sementeNova()), erros: 0 } }));
   }
 
   const centro = (g: Setas, c: number): [number, number] => [(c % g.largura) + 0.5, Math.floor(c / g.largura) + 0.5];
@@ -74,7 +75,9 @@
       tremendo = seta.id;
       culpada = b;
       setTimeout(() => { tremendo = -1; culpada = -1; }, 600);
-      s.mudar({ ...s.estado, erros: s.estado.erros + 1 }, false);
+      const erros = s.estado.erros + 1;
+      s.mudar({ ...s.estado, erros }, false);
+      if (erros >= VIDAS) void s.terminar('derrota');
       return;
     }
     // Caminho: corpo + reta até a borda + o comprimento da seta para fora.
@@ -115,8 +118,17 @@
   onDestroy(() => { cancelAnimationFrame(quadro); ativas = new Set(); s.destruir(); });
 </script>
 
-<Casca sessao={s} titulo="Livre as Setas" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Escolha o tamanho" textoFim={s.estado ? `${s.estado.erros} ${s.estado.erros === 1 ? 'erro' : 'erros'}.` : undefined}>
-  {#snippet faixa()}{#if s.estado}<span class="ja-placar-item"><Icone nome="alert-triangle" /><span class="sr-only">Erros:</span><span class="ja-numero">{s.estado.erros}</span></span>{/if}{/snippet}
+<Casca sessao={s} titulo="Livre as Setas" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} textoFim={s.estado ? (s.terminou === 'derrota' ? 'Três setas bloqueadas: acabaram as vidas.' : `${s.estado.erros} ${s.estado.erros === 1 ? 'erro' : 'erros'}.`) : undefined} tituloEscolha="Nível" tituloExtras="Personalizado" resumoExtras={pers.resumo((n) => `${n} × ${Math.round((n * 4) / 3 + 0.4)}`)}>
+  {#snippet depoisDaEscolha()}<CampoPersonalizado p={pers} formato={(n) => `${n} × ${Math.round((n * 4) / 3 + 0.4)}`} />{/snippet}
+  {#snippet faixa()}
+    {#if s.estado}
+      {@const e = s.estado}
+      <span class="ja-faixa-texto">{s.nomeVariante}</span>
+      <span class="ja-vidas" aria-label="Vidas: {Math.max(0, VIDAS - e.erros)} de {VIDAS}">
+        {#each Array(VIDAS) as _, k (k)}<span class="ja-vida" data-perdida={k >= VIDAS - e.erros || undefined}><Icone nome="heart" preenchido={k < VIDAS - e.erros} /></span>{/each}
+      </span>
+    {/if}
+  {/snippet}
   {#if s.estado}
     {@const g = s.estado.setas}
     <div class="ja-centro">

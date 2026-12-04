@@ -10,9 +10,9 @@
   interface Estado { pontes: Pontes }
   const s = new Sessao<QuebraPontes, Estado>('pontes');
   const TAMANHOS = [
-    { id: 'p', titulo: 'Pequeno', descricao: '7 × 7, cerca de 10 ilhas' },
+    { id: 'p', titulo: 'Fácil', descricao: '7 × 7, cerca de 10 ilhas' },
     { id: 'm', titulo: 'Médio', descricao: '9 × 11, cerca de 18 ilhas' },
-    { id: 'g', titulo: 'Grande', descricao: '11 × 14, cerca de 28 ilhas' },
+    { id: 'g', titulo: 'Difícil', descricao: '11 × 14, cerca de 28 ilhas' },
   ];
   const PARAM: Record<string, [number, number, number]> = { p: [7, 7, 10], m: [9, 11, 18], g: [11, 14, 28] };
   const COMO = [

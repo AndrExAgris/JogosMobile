@@ -4,6 +4,8 @@
   import { sementeNova } from '@ja/contrato';
   import { analisarTendas, type QuebraTendas } from '@ja/nucleo-grade/tendas';
   import Casca from '../../lib/jogo/Casca.svelte';
+  import CampoPersonalizado from '../../lib/jogo/CampoPersonalizado.svelte';
+  import { Personalizado } from '../../lib/jogo/personalizado.svelte.ts';
   import Status from '../../lib/jogo/Status.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
@@ -11,11 +13,8 @@
 
   interface Estado { tendas: number[]; marcas: number[] }
   const s = new Sessao<QuebraTendas, Estado>('tendas', { venceu: (q, e) => analisarTendas(q, new Set(e.tendas)).resolvido });
-  const TAMANHOS = [
-    { id: '6', titulo: 'Pequeno', descricao: '6 × 6' },
-    { id: '8', titulo: 'Médio', descricao: '8 × 8' },
-    { id: '10', titulo: 'Grande', descricao: '10 × 10' },
-  ];
+  const TAMANHOS = [{ id: '6', titulo: 'Fácil', descricao: '6 × 6' }, { id: '8', titulo: 'Médio', descricao: '8 × 8' }, { id: '10', titulo: 'Difícil', descricao: '10 × 10' }];
+  const pers = new Personalizado('tendas', 5, 12, 8);
   const COMO = [
     'Cada árvore tem uma tenda ao lado dela (em cima, embaixo ou dos lados), uma tenda por árvore.',
     'Toda tenda fica ao lado da sua árvore (fica vermelha se não tiver nenhuma). Tendas não se encostam, nem na diagonal. Os números da borda dizem quantas tendas há em cada linha e coluna.',
@@ -41,9 +40,10 @@
     return r;
   });
 
-  function escolher(id: string) {
-    const n = Number(id);
-    void s.comecar(id, TAMANHOS.find((t) => t.id === id)!.descricao, async () => {
+  function escolher(op: string) {
+    const n = pers.tamanho(Number(op));
+    const id = String(n);
+    void s.comecar(id, `${n} × ${n}`, async () => {
       const q = await gerarNoFundo<QuebraTendas & { solucao: number[] }>('tendas', [n, n, sementeNova()]);
       return { quebra: { largura: q.largura, altura: q.altura, arvores: q.arvores, linhas: q.linhas, colunas: q.colunas }, estado: { tendas: [], marcas: [] } };
     });
@@ -75,7 +75,8 @@
   onDestroy(() => s.destruir());
 </script>
 
-<Casca sessao={s} titulo="Tendas" comoJogar={COMO} opcoes={TAMANHOS} aoEscolher={escolher} tituloEscolha="Escolha o tamanho">
+<Casca sessao={s} titulo="Tendas" comoJogar={COMO} opcoes={TAMANHOS} aoEscolher={escolher} tituloEscolha="Nível" tituloExtras="Personalizado" resumoExtras={pers.resumo((n) => `${n} × ${n}`)}>
+  {#snippet depoisDaEscolha()}<CampoPersonalizado p={pers} />{/snippet}
   {#if s.quebra && analise}
     {@const w = s.quebra.largura}
     <Status texto={s.terminou ? '' : analise.semPar ? 'Os números batem, mas alguma árvore ficou sem tenda só dela: cada tenda pertence a uma árvore.' : ''} />

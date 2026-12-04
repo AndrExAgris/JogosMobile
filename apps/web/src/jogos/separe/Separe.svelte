@@ -3,6 +3,8 @@
   import { sementeNova } from '@ja/contrato';
   import { CAPACIDADE, despejar, podeDespejar, resolvido, type Tubos } from '@ja/nucleo-estado/separe';
   import Casca from '../../lib/jogo/Casca.svelte';
+  import CampoPersonalizado from '../../lib/jogo/CampoPersonalizado.svelte';
+  import { Personalizado } from '../../lib/jogo/personalizado.svelte.ts';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
   import { vibrar } from '../../lib/jogo/partida.ts';
@@ -12,7 +14,6 @@
     { id: '4', titulo: 'Fácil', descricao: '4 cores, 2 tubos vazios' },
     { id: '6', titulo: 'Médio', descricao: '6 cores, 2 tubos vazios' },
     { id: '8', titulo: 'Difícil', descricao: '8 cores, 2 tubos vazios' },
-    { id: '9', titulo: 'Desafio', descricao: '9 cores, 2 tubos vazios' },
   ];
   const COMO = [
     'Separe as cores: no fim, cada tubo tem uma cor só.',
@@ -22,10 +23,12 @@
 
   let origem = $state(-1);
 
-  function escolher(id: string) {
-    const cores = Number(id);
+  const pers = new Personalizado('separe', 3, 9, 7);
+  function escolher(op: string) {
+    const cores = pers.tamanho(Number(op));
+    const id = String(cores);
     origem = -1;
-    void s.comecar(id, OPCOES.find((o) => o.id === id)!.titulo, async () => ({
+    void s.comecar(id, OPCOES.find((o) => o.id === id)?.titulo ?? `${cores} cores`, async () => ({
       quebra: { cores },
       estado: await gerarNoFundo<Tubos>('separe', [cores, 2, sementeNova()]),
     }));
@@ -48,7 +51,8 @@
   onDestroy(() => s.destruir());
 </script>
 
-<Casca sessao={s} titulo="Separe as Cores" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Escolha a dificuldade">
+<Casca sessao={s} titulo="Separe as Cores" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Nível" tituloExtras="Personalizado" resumoExtras={pers.resumo((n) => `${n} cores`)}>
+  {#snippet depoisDaEscolha()}<CampoPersonalizado p={pers} rotulo="Número de cores" formato={(n) => `${n} cores`} />{/snippet}
   {#if s.estado}
     <div class="ja-tubos">
       {#each s.estado as tubo, i (i)}

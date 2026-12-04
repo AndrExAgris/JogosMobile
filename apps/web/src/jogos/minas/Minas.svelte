@@ -11,7 +11,6 @@
   import Escolha from '../../lib/jogo/Escolha.svelte';
   import Fim from '../../lib/jogo/Fim.svelte';
   import Faixa from '../../lib/jogo/Faixa.svelte';
-  import Retomar from '../../lib/jogo/Retomar.svelte';
   import Dialogo from '../../lib/jogo/Dialogo.svelte';
   import { Relogio } from '../../lib/jogo/relogio.svelte.ts';
   import { apagarPartida, lerPartida, lerPreferencias, salvarPartida, salvarPreferencias, vibrar } from '../../lib/jogo/partida.ts';
@@ -37,7 +36,6 @@
   const relogio = new Relogio();
   let recorde = $state(false);
   let ajuda = $state(false);
-  let folhaPersonalizado = $state(false);
   let campos = $state({ largura: 12, altura: 12, minas: 20 });
   const erroCampos = $derived(validarConfig(campos));
 
@@ -49,8 +47,9 @@
       const c = configDe(n);
       return { id: n, titulo: nomes[n], descricao: `${c.largura} × ${c.altura}, ${c.minas} minas` };
     }),
-    { id: 'personalizado', titulo: 'Personalizado', descricao: `Você escolhe o tamanho e as minas (agora ${prefs.personalizado.largura} × ${prefs.personalizado.altura}, ${prefs.personalizado.minas} minas)` },
   ]);
+  /** Extras da tela antes do jogo: tabuleiro personalizado no lugar do nível. */
+  let usarPersonalizado = $state(false);
 
   /** O Difícil fica em pé (16×30) em celular na vertical. */
   function configDe(v: Variante): ConfigMinas {
@@ -76,9 +75,11 @@
   }
 
   function escolher(id: string) {
-    if (id === 'personalizado') {
-      campos = { ...prefs.personalizado };
-      folhaPersonalizado = true;
+    if (id === 'personalizado' || (usarPersonalizado && fase !== 'jogo')) {
+      if (erroCampos) { usarPersonalizado = true; return; }
+      prefs.personalizado = { ...campos };
+      void salvarPreferencias(ID, $state.snapshot(prefs));
+      comecar('personalizado');
       return;
     }
     comecar(id as Variante);
@@ -258,15 +259,6 @@
     };
   });
 
-  function confirmarPersonalizado(e: SubmitEvent) {
-    e.preventDefault();
-    if (erroCampos) return;
-    prefs.personalizado = { ...campos };
-    void salvarPreferencias(ID, $state.snapshot(prefs));
-    folhaPersonalizado = false;
-    comecar('personalizado');
-  }
-
   function rotuloCasa(e: EstadoMinas, i: number): string {
     const { x, y } = coord(i);
     const pos = `linha ${y + 1}, coluna ${x + 1}`;
@@ -280,6 +272,7 @@
 
   onMount(async () => {
     prefs = await lerPreferencias<Preferencias>(ID, prefs);
+    campos = { ...prefs.personalizado };
     const s = await lerPartida<Salvo>(ID);
     if (s) {
       try {
@@ -318,10 +311,42 @@
     {/each}
     <small>Cada número diz quantas minas há nas oito casas em volta. Aqui, a única casa fechada em volta dos 1 é a do meio: ali tem uma mina.</small>
   {/snippet}
-  {#if fase === 'retomar' && estado}
-    <Retomar descricao={nomeVariante()} tempo={relogio.ms} aoContinuar={continuar} aoNova={voltarParaEscolha} />
-  {:else if fase === 'escolha'}
-    <Escolha opcoes={opcoes} aoEscolher={escolher} aoComoJogar={() => (ajuda = true)} />
+  {#if (fase === 'retomar' && estado) || fase === 'escolha'}
+    <Escolha titulo="Nível" opcoes={opcoes} aoEscolher={escolher} aoComoJogar={() => (ajuda = true)} tituloExtras="Personalizado" resumoExtras={usarPersonalizado ? `${campos.largura} × ${campos.altura}, ${campos.minas} minas` : 'Desligado'}>
+      {#snippet antes()}
+        {#if fase === 'retomar' && estado}
+          <div class="ja-continuar-meio">
+            <button class="botao ja-continuar-partida" type="button" onclick={continuar}><Icone nome="player-play" /><span>Continuar partida</span></button>
+            <small>{nomeVariante()} · {formatarTempo(relogio.ms)}</small>
+          </div>
+        {/if}
+      {/snippet}
+      {#snippet extras()}
+        <label class="ja-regra">
+          <span class="escolha"><input type="checkbox" bind:checked={usarPersonalizado} /></span>
+          <span class="linha-texto"><span class="linha-titulo">Usar tabuleiro personalizado</span><span class="linha-descricao">No lugar do nível escolhido</span></span>
+        </label>
+        <div class="ja-campos-3">
+          <div class="campo">
+            <label for="mp-l">Largura</label>
+            <input class="entrada numeros-tabulares" id="mp-l" type="number" inputmode="numeric" min={LIMITES_MINAS.minLado} max={LIMITES_MINAS.maxLado} bind:value={campos.largura} oninput={() => (usarPersonalizado = true)}>
+          </div>
+          <div class="campo">
+            <label for="mp-a">Altura</label>
+            <input class="entrada numeros-tabulares" id="mp-a" type="number" inputmode="numeric" min={LIMITES_MINAS.minLado} max={LIMITES_MINAS.maxLado} bind:value={campos.altura} oninput={() => (usarPersonalizado = true)}>
+          </div>
+          <div class="campo" data-estado={erroCampos ? 'erro' : undefined}>
+            <label for="mp-m">Minas</label>
+            <input class="entrada numeros-tabulares" id="mp-m" type="number" inputmode="numeric" min="1" max={maximoDeMinas(campos.largura || 0, campos.altura || 0)} bind:value={campos.minas} aria-invalid={!!erroCampos} aria-describedby="mp-erro" oninput={() => (usarPersonalizado = true)}>
+          </div>
+        </div>
+        {#if erroCampos}
+          <span class="mensagem mensagem-erro" id="mp-erro"><Icone nome="alert-triangle" pequeno />{erroCampos}</span>
+        {:else}
+          <span class="ajuda" id="mp-erro">Lados de {LIMITES_MINAS.minLado} a {LIMITES_MINAS.maxLado}. A primeira casa e as vizinhas ficam sempre livres.</span>
+        {/if}
+      {/snippet}
+    </Escolha>
   {:else if fase === 'jogo' && estado}
     <div class="ja-minas-tela">
       <Faixa tempo={relogio.ms} aoAjuda={() => (ajuda = true)}>
@@ -393,29 +418,3 @@
 </TelaJogo>
 
 
-<Dialogo bind:aberto={folhaPersonalizado} titulo="Tabuleiro personalizado" folha>
-  <form class="ja-form" onsubmit={confirmarPersonalizado}>
-    <div class="ja-campos-3">
-      <div class="campo">
-        <label for="mp-l">Largura</label>
-        <input class="entrada numeros-tabulares" id="mp-l" type="number" inputmode="numeric" min={LIMITES_MINAS.minLado} max={LIMITES_MINAS.maxLado} bind:value={campos.largura}>
-      </div>
-      <div class="campo">
-        <label for="mp-a">Altura</label>
-        <input class="entrada numeros-tabulares" id="mp-a" type="number" inputmode="numeric" min={LIMITES_MINAS.minLado} max={LIMITES_MINAS.maxLado} bind:value={campos.altura}>
-      </div>
-      <div class="campo" data-estado={erroCampos ? 'erro' : undefined}>
-        <label for="mp-m">Minas</label>
-        <input class="entrada numeros-tabulares" id="mp-m" type="number" inputmode="numeric" min="1" max={maximoDeMinas(campos.largura || 0, campos.altura || 0)} bind:value={campos.minas} aria-invalid={!!erroCampos} aria-describedby="mp-erro">
-      </div>
-    </div>
-    {#if erroCampos}
-      <span class="mensagem mensagem-erro" id="mp-erro"><Icone nome="alert-triangle" pequeno />{erroCampos}</span>
-    {:else}
-      <span class="ajuda" id="mp-erro">Lados de {LIMITES_MINAS.minLado} a {LIMITES_MINAS.maxLado}. A primeira casa e as vizinhas ficam sempre livres.</span>
-    {/if}
-    <div class="grupo-acoes">
-      <button class="botao botao-primario" type="submit" disabled={!!erroCampos}><span>Começar partida</span></button>
-    </div>
-  </form>
-</Dialogo>

@@ -4,6 +4,8 @@
   import { sementeNova } from '@ja/contrato';
   import { pistas, type QuebraNonograma } from '@ja/nucleo-grade/nonograma';
   import Casca from '../../lib/jogo/Casca.svelte';
+  import CampoPersonalizado from '../../lib/jogo/CampoPersonalizado.svelte';
+  import { Personalizado } from '../../lib/jogo/personalizado.svelte.ts';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
   import { vibrar } from '../../lib/jogo/partida.ts';
@@ -12,11 +14,8 @@
   /** 0 = vazia, 1 = pintada, 2 = marcada com X. */
   interface Estado { casas: number[] }
   const s = new Sessao<QuebraNonograma, Estado>('nonograma');
-  const OPCOES = [
-    { id: '5', titulo: '5 × 5', descricao: 'Para aprender' },
-    { id: '10', titulo: '10 × 10', descricao: 'Médio' },
-    { id: '15', titulo: '15 × 15', descricao: 'Difícil' },
-  ];
+  const OPCOES = [{ id: '5', titulo: 'Fácil', descricao: '5 × 5' }, { id: '10', titulo: 'Médio', descricao: '10 × 10' }, { id: '15', titulo: 'Difícil', descricao: '15 × 15' }];
+  const pers = new Personalizado('nonograma', 5, 15, 10);
   const COMO = [
     'Pinte as casas certas. Os números de cada linha e coluna são os tamanhos dos blocos pintados, na ordem, com pelo menos uma casa vazia entre eles.',
     'Exemplo: "3 1" numa linha quer dizer um bloco de três casas, uma ou mais vazias, e um bloco de uma.',
@@ -26,8 +25,9 @@
   let modoX = $state(false);
   const q = $derived(s.quebra);
 
-  function escolher(id: string) {
-    const n = Number(id);
+  function escolher(op: string) {
+    const n = pers.tamanho(Number(op));
+    const id = String(n);
     void s.comecar(id, `${n} × ${n}`, async () => {
       const quebra = await gerarNoFundo<QuebraNonograma>('nonograma', [n, n, sementeNova()]);
       return { quebra, estado: { casas: new Array(n * n).fill(0) } };
@@ -102,7 +102,8 @@
 
 <svelte:window onpointerup={soltar} onpointercancel={soltar} />
 
-<Casca sessao={s} titulo="Nonograma" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Escolha o tamanho">
+<Casca sessao={s} titulo="Nonograma" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Nível" tituloExtras="Personalizado" resumoExtras={pers.resumo((n) => `${n} × ${n}`)}>
+  {#snippet depoisDaEscolha()}<CampoPersonalizado p={pers} />{/snippet}
   {#snippet rodape()}
     <button class="botao ja-botao-alternar" type="button" aria-pressed={modoX} onclick={() => (modoX = !modoX)}><Icone nome="x" /><span>{modoX ? 'Marcando X' : 'Modo X'}</span></button>
   {/snippet}

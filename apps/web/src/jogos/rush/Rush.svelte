@@ -12,7 +12,6 @@
     { id: 'facil', titulo: 'Fácil', descricao: '4 a 8 movimentos' },
     { id: 'medio', titulo: 'Médio', descricao: '9 a 16 movimentos' },
     { id: 'dificil', titulo: 'Difícil', descricao: '17 a 26 movimentos' },
-    { id: 'expert', titulo: 'Especialista', descricao: '27 ou mais movimentos' },
   ];
   const FAIXAS: Record<string, [number, number]> = { facil: [4, 8], medio: [9, 16], dificil: [17, 26], expert: [27, 60] };
   const COMO = [
@@ -24,9 +23,13 @@
   let tabuleiro = $state<HTMLDivElement>();
   let arrasto = $state<{ k: number; inicio: number; desloc: number; lim: [number, number] } | null>(null);
 
-  function escolher(id: string) {
+  /** Nível extra nos extras da tela antes do jogo. */
+  let especialista = $state((() => { try { return localStorage.getItem('ja-rush-especialista') === '1'; } catch { return false; } })());
+  function escolher(op: string) {
+    const id = especialista ? 'expert' : op;
+    try { localStorage.setItem('ja-rush-especialista', especialista ? '1' : ''); } catch { /* sem armazenamento */ }
     const [a, b] = FAIXAS[id];
-    void s.comecar(id, OPCOES.find((o) => o.id === id)!.titulo, async () => {
+    void s.comecar(id, id === 'expert' ? 'Especialista' : OPCOES.find((o) => o.id === id)!.titulo, async () => {
       const r = await gerarNoFundo<{ veiculos: Rush; movimentos: number }>('rush', [a, b, sementeNova(), 4000]);
       return { quebra: { minimo: r.movimentos }, estado: { veiculos: r.veiculos, movimentos: 0 } };
     });
@@ -67,9 +70,17 @@
   comoJogar={COMO}
   opcoes={OPCOES}
   aoEscolher={escolher}
-  tituloEscolha="Escolha a dificuldade"
+  tituloEscolha="Nível"
+  tituloExtras="Extra"
+  resumoExtras={especialista ? 'Especialista' : 'Desligado'}
   textoFim={s.estado && s.quebra ? `${s.estado.movimentos} movimentos (o mínimo é ${s.quebra.minimo}).` : undefined}
 >
+  {#snippet depoisDaEscolha()}
+    <label class="ja-regra">
+      <span class="escolha"><input type="checkbox" bind:checked={especialista} /></span>
+      <span class="linha-texto"><span class="linha-titulo">Especialista</span><span class="linha-descricao">No lugar do nível escolhido: 27 movimentos ou mais</span></span>
+    </label>
+  {/snippet}
   {#snippet faixa()}
     {#if s.estado && s.quebra}<span class="ja-placar-item"><span class="ja-numero">{s.estado.movimentos}</span> / mín. {s.quebra.minimo}</span>{/if}
   {/snippet}

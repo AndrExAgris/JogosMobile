@@ -4,13 +4,16 @@
   import { sementeNova } from '@ja/contrato';
   import { analisarRainhas, type QuebraRainhas } from '@ja/nucleo-grade/rainhas';
   import Casca from '../../lib/jogo/Casca.svelte';
+  import CampoPersonalizado from '../../lib/jogo/CampoPersonalizado.svelte';
+  import { Personalizado } from '../../lib/jogo/personalizado.svelte.ts';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
   import { gestosGrade } from '../../lib/jogo/gestos.ts';
 
   interface Estado { coroas: number[]; marcas: number[] }
   const s = new Sessao<QuebraRainhas, Estado>('rainhas', { venceu: (q, e) => analisarRainhas(q, new Set(e.coroas)).resolvido });
-  const TAMANHOS = [6, 7, 8, 9].map((n) => ({ id: String(n), titulo: `${n} × ${n}`, descricao: `${n} regiões` }));
+  const TAMANHOS = [{ id: '6', titulo: 'Fácil', descricao: '6 × 6' }, { id: '7', titulo: 'Médio', descricao: '7 × 7' }, { id: '8', titulo: 'Difícil', descricao: '8 × 8' }];
+  const pers = new Personalizado('rainhas', 6, 9, 7);
   const COMO = [
     'Ponha uma coroa em cada linha, em cada coluna e em cada região (as áreas separadas pelas bordas grossas).',
     'Duas coroas nunca se encostam, nem na diagonal.',
@@ -23,8 +26,9 @@
 
   const podeMarcar = (_i: number) => true;
 
-  function escolher(id: string) {
-    const n = Number(id);
+  function escolher(op: string) {
+    const n = pers.tamanho(Number(op));
+    const id = String(n);
     void s.comecar(id, `${n} × ${n}`, async () => {
       const q = await gerarNoFundo<QuebraRainhas>('rainhas', [n, sementeNova()]);
       return { quebra: { n: q.n, regioes: q.regioes }, estado: { coroas: [], marcas: [] } };
@@ -71,7 +75,8 @@
   onDestroy(() => s.destruir());
 </script>
 
-<Casca sessao={s} titulo="Rainhas" comoJogar={COMO} opcoes={TAMANHOS} aoEscolher={escolher} tituloEscolha="Escolha o tamanho">
+<Casca sessao={s} titulo="Rainhas" comoJogar={COMO} opcoes={TAMANHOS} aoEscolher={escolher} tituloEscolha="Nível" tituloExtras="Personalizado" resumoExtras={pers.resumo((n) => `${n} × ${n}`)}>
+  {#snippet depoisDaEscolha()}<CampoPersonalizado p={pers} />{/snippet}
   {#if s.quebra && analise}
     {@const q = s.quebra}
     <div class="ja-centro">

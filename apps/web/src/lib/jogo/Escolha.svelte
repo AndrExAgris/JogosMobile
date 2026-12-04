@@ -54,10 +54,10 @@
       if (agruparIA && ehIA(o)) {
         if (o === ia[0]) r.push({ id: 'g-ia', titulo: 'Contra o computador', curto: 'Computador', descricao: o.descricao ?? 'Você contra o computador', subTitulo: 'Dificuldade', sub: ia.map((x) => ({ ...x, titulo: NIVEIS[x.id] ?? x.titulo, descricao: undefined })) });
       } else if (agruparQtd && ehQtd(o)) {
-        if (o === qtd[0]) r.push({ id: 'g-qtd', titulo: 'No mesmo aparelho', descricao: `De ${qtd[0].id} a ${qtd[qtd.length - 1].id} jogadores, passando a vez`, subTitulo: 'Jogadores', sub: qtd.map((x) => ({ ...x, titulo: `${x.id} jogadores`, descricao: undefined })) });
+        if (o === qtd[0]) r.push({ id: 'g-qtd', titulo: 'No mesmo aparelho', curto: 'Vários', descricao: `De ${qtd[0].id} a ${qtd[qtd.length - 1].id} jogadores, passando a vez`, subTitulo: 'Jogadores', sub: qtd.map((x) => ({ ...x, titulo: `${x.id} jogadores`, descricao: undefined })) });
       } else if (ehQtd(o) && qtd.length === 1 && o.id === '2' && opcoes.length > 1) {
         const d = (o.descricao ?? '').replace(/,?\s*no mesmo aparelho/i, '').trim();
-        r.push({ id: o.id, titulo: 'Dois no mesmo aparelho', descricao: d ? d[0].toUpperCase() + d.slice(1) : undefined });
+        r.push({ id: o.id, titulo: 'Dois no mesmo aparelho', curto: 'Dois jogadores', descricao: d ? d[0].toUpperCase() + d.slice(1) : undefined });
       } else r.push({ id: o.id, titulo: o.titulo, descricao: o.descricao });
     }
     return r;
@@ -68,7 +68,15 @@
   let guardada = '';
   try { guardada = localStorage.getItem(CHAVE) ?? ''; } catch { /* sem armazenamento */ }
   let escolhida = $state(guardada);
-  const valida = $derived(opcoes.some((o) => o.id === escolhida) ? escolhida : opcoes[0]?.id ?? '');
+  // Sem escolha guardada, vem a opção do meio (Médio, quando são Fácil, Médio e Difícil).
+  const padrao = $derived.by(() => {
+    const m = modos[Math.floor((modos.length - 1) / 2)];
+    if (!m) return opcoes[0]?.id ?? '';
+    return m.sub ? m.sub[Math.floor((m.sub.length - 1) / 2)].id : m.id;
+  });
+  const valida = $derived(opcoes.some((o) => o.id === escolhida) ? escolhida : padrao);
+  /** Cabe numa faixa segmentada (como a dificuldade do Sudoku)? Até 4 opções de nome curto. */
+  const cabe = (itens: { titulo: string; curto?: string }[]) => itens.length <= 4 && itens.reduce((t, x) => t + (x.curto ?? x.titulo).length, 0) <= 40;
   const modoAtual = $derived(modos.find((m) => m.id === valida || m.sub?.some((s) => s.id === valida)) ?? modos[0]);
   const subAtual = $derived(modoAtual?.sub?.find((s) => s.id === valida));
 
@@ -93,12 +101,20 @@
   {#snippet pe()}
     {@render noPe?.()}
     <div class="ja-escolha-opcoes">
-      {#if modos.length > 1}
+      {#if modos.length > 1 && cabe(modos)}
+        <div class="segmentado ja-segmentado-largo" role="group" aria-label={titulo}>
+          {#each modos as m (m.id)}<button type="button" aria-pressed={m === modoAtual} onclick={() => escolherModo(m)}>{m.curto ?? m.titulo}</button>{/each}
+        </div>
+      {:else if modos.length > 1}
         <button class="ja-chip-opcao" type="button" onclick={() => (folha = 'modo')}>
           <small>{titulo}</small><span>{modoAtual?.curto ?? modoAtual?.titulo}</span><Icone nome="chevron-up" />
         </button>
       {/if}
-      {#if modoAtual?.sub}
+      {#if modoAtual?.sub && cabe(modoAtual.sub)}
+        <div class="segmentado ja-segmentado-largo" role="group" aria-label={modoAtual.subTitulo}>
+          {#each modoAtual.sub as x (x.id)}<button type="button" aria-pressed={x.id === valida} onclick={() => (escolhida = x.id)}>{x.titulo}</button>{/each}
+        </div>
+      {:else if modoAtual?.sub}
         <button class="ja-chip-opcao" type="button" onclick={() => (folha = 'sub')}>
           <small>{modoAtual.subTitulo}</small><span>{subAtual?.titulo}</span><Icone nome="chevron-up" />
         </button>

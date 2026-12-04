@@ -31,11 +31,11 @@
 <Casca sessao={s} titulo="País pelas Pistas" comoJogar={COMO} opcoes={[{ id: 'n', titulo: 'Novo país secreto', descricao: 'Países com mais de 1 milhão de habitantes' }]} aoEscolher={(id) => s.comecar(id, 'Pistas', () => ({ quebra: { segredo: sortearPais(sementeNova(), (p) => p.populacao > 1_000_000).id }, estado: { palpites: [] } }))} semDesfazer tituloFim={s.terminou === 'vitoria' ? 'Acertou!' : 'Não foi dessa vez'} textoFim={seg ? `Era ${seg.nome}.` : ''}>
   {#snippet faixa()}{#if s.estado}<span class="ja-placar-item"><span class="ja-numero">{s.estado.palpites.length}</span> / {MAX}</span>{/if}{/snippet}
   {#if s.estado && seg}
-    {#if !s.terminou}<CampoPais usados={s.estado.palpites} aoEscolher={tentar} />{/if}
+    {#if !s.terminou}<div class="ja-pistas-campo" data-vazio={!s.estado.palpites.length || undefined}><CampoPais usados={s.estado.palpites} aoEscolher={tentar} />{#if !s.estado.palpites.length}<p class="ja-dica ja-pistas-dica">Chute um país: cada palpite mostra o que ele tem em comum com o país secreto (distância, direção, continente, população, área e litoral).</p>{/if}</div>{/if}
     {#if s.estado.palpites.length}
       <!-- Um cartão por palpite: nome com distância e direção em cima, quatro pistas embaixo (cabe sem rolar de lado). -->
       <ol class="ja-pistas">
-        {#each [...s.estado.palpites].reverse() as id (id)}
+        {#each [...s.estado.palpites].sort((a, b) => distanciaCentros(a, seg.id) - distanciaCentros(b, seg.id)) as id (id)}
           {@const p = pais(id)}
           {@const certo = id === seg.id}
           <li class="ja-pista-cartao" data-certo={certo || undefined}>
@@ -53,8 +53,6 @@
           </li>
         {/each}
       </ol>
-    {:else if !s.terminou}
-      <p class="ja-dica">Chute um país: cada palpite mostra o que ele tem em comum com o país secreto (distância, direção, continente, população, área e litoral).</p>
     {/if}
   {/if}
 </Casca>

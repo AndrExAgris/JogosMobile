@@ -42,7 +42,7 @@
     <div class="ja-centro"><svg class="ja-silhueta" viewBox={vb} role="img" aria-label="Contorno do país secreto">{#if contorno}<path d={contorno.d} />{/if}</svg></div>
     {#if !s.terminou}<CampoPais usados={s.estado.palpites} aoEscolher={tentar} />{/if}
     <div class="ja-palpites">
-      {#each s.estado.palpites as id (id)}
+      {#each [...s.estado.palpites].sort((a, b) => distanciaCentros(a, seg.id) - distanciaCentros(b, seg.id)) as id (id)}
         {@const km = distanciaCentros(id, seg.id)}
         <div class="ja-palpite" data-certo={id === seg.id || undefined}>
           <span class="ja-palpite-nome">{pais(id).nome}</span>
