@@ -21,11 +21,5 @@ export function salvarPreferencias<T>(jogo: string, p: T): Promise<void> {
   return gravar('preferencias', jogo, JSON.parse(JSON.stringify(p)) as T);
 }
 
-/** Avisa o usuário com vibração curta, quando o aparelho permite. */
-export function vibrar(padrao: number | number[] = 15): void {
-  try {
-    navigator.vibrate?.(padrao);
-  } catch {
-    /* sem vibração */
-  }
-}
+/** Vibração (obedece à preferência; Haptics no APK). Reexportada para os jogos antigos. */
+export { vibrar, sentir, tremer } from '../sensacao.ts';

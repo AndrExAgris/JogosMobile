@@ -6,6 +6,7 @@
   import { ir } from '../lib/rotas.svelte.ts';
   import { apagarTudo, exportar, importar, validarCopia, type Copia } from '../lib/armazenamento.ts';
   import { salvarArquivo } from '../lib/plataforma.ts';
+  import { mudarPreferencia, pref } from '../lib/preferencias.svelte.ts';
 
   let arquivo: HTMLInputElement;
   let dialogoImportar: HTMLDialogElement;
@@ -100,6 +101,22 @@
     {/each}
     <button type="button" data-od-definir="densidade=compacta">Compacta</button><button type="button" data-od-definir="densidade=equilibrada">Equilibrada</button><button type="button" data-od-definir="densidade=arejada">Arejada</button>
   </div>
+
+  <section class="grupo-config">
+    <h2 class="grupo-config-titulo">Jogo</h2>
+    <div class="lista-config">
+      <label class="linha-config">
+        <Icone nome="device-mobile-vibration" />
+        <span class="linha-texto"><span class="linha-titulo">Vibração</span><span class="linha-descricao">Ao tocar, encaixar peças, errar e vencer</span></span>
+        <input class="interruptor" type="checkbox" role="switch" checked={pref.vibrar} onchange={(e) => mudarPreferencia('vibrar', e.currentTarget.checked)}>
+      </label>
+      <label class="linha-config">
+        <Icone nome="volume" />
+        <span class="linha-texto"><span class="linha-titulo">Sons</span><span class="linha-descricao">Sons curtos nas peças, nos erros e no fim da partida</span></span>
+        <input class="interruptor" type="checkbox" role="switch" checked={pref.som} onchange={(e) => mudarPreferencia('som', e.currentTarget.checked)}>
+      </label>
+    </div>
+  </section>
 
   <section class="grupo-config">
     <h2 class="grupo-config-titulo">Progresso</h2>

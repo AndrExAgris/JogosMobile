@@ -7,7 +7,7 @@
   import Dialogo from '../../lib/jogo/Dialogo.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
-  import { lerPreferencias, salvarPreferencias, vibrar } from '../../lib/jogo/partida.ts';
+  import { lerPreferencias, salvarPreferencias, vibrar, sentir, tremer } from '../../lib/jogo/partida.ts';
 
   interface Estado { grade: number[]; notas: number[]; erros: number }
 
@@ -125,7 +125,7 @@
     else {
       grade[casa] = d;
       notas[casa] = 0;
-      if (q.solucao[casa] !== d) { erros++; vibrar(40); }
+      if (q.solucao[casa] !== d) { erros++; sentir('erro'); tremer(document.querySelector('.ja-sudoku')); } else sentir('peca');
       // Tira a nota desse dígito das casas que não podem repetir o número.
       for (let i = 0; i < 81; i++) if (relacionada(i, casa)) notas[i] &= ~(1 << d);
     }
@@ -411,7 +411,7 @@
   </svg>
 {/snippet}
 
-<Casca sessao={s} titulo="Sudoku" {comoJogar} {opcoes} aoEscolher={escolher} tituloEscolha="Regras" tituloExtras="Combinação" resumoExtras={resumoRegras} semDesfazer>
+<Casca sessao={s} titulo="Sudoku" errosFim={e?.erros} {comoJogar} {opcoes} aoEscolher={escolher} tituloEscolha="Regras" tituloExtras="Combinação" resumoExtras={resumoRegras} semDesfazer>
   {#snippet antesDaEscolha()}
     <div class="segmentado ja-segmentado-largo" role="group" aria-label="Dificuldade">
       {#each DIFS as d (d.id)}

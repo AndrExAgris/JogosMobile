@@ -9,6 +9,7 @@
   import Fim from './Fim.svelte';
   import type { Sessao } from './sessao.svelte.ts';
   import { formatarTempo } from '../estatisticas.ts';
+  import { rota } from '../rotas.svelte.ts';
 
   interface Props {
     sessao: Sessao<Q, E>;
@@ -22,7 +23,9 @@
     depoisDaEscolha?: Snippet;
     tituloExtras?: string;
     resumoExtras?: string;
-    /** Texto do fim de jogo; o padrão mostra o tempo. */
+    /** Erros da partida, mostrados no fim (jogos que contam erros). */
+    errosFim?: number;
+    /** Texto do fim de jogo (o tempo aparece sempre, salvo semRelogio). */
     textoFim?: string;
     tituloFim?: string;
     semDesfazer?: boolean;
@@ -38,7 +41,7 @@
     children: Snippet;
   }
   let {
-    sessao, titulo, comoJogar, opcoes, aoEscolher, tituloEscolha, antesDaEscolha, depoisDaEscolha, tituloExtras, resumoExtras, textoFim, tituloFim,
+    sessao, titulo, comoJogar, opcoes, aoEscolher, tituloEscolha, antesDaEscolha, depoisDaEscolha, tituloExtras, resumoExtras, errosFim, textoFim, tituloFim,
     semDesfazer = false, aoDesfazer, semRelogio = false, faixa, centro, rodape, children,
   }: Props = $props();
   let ajuda = $state(false);
@@ -65,6 +68,15 @@
     if (!perguntar) return;
     perguntar = false;
     if (!semRelogio && !sessao.terminou) sessao.relogio.iniciar();
+  }
+  /** "De novo": mesma opção da última partida (guardada pela Escolha), sem passar pela tela de escolha. */
+  const idJogo = rota.caminho.replace(/^\/jogo\//, '').split('?')[0];
+  function aoDeNovo() {
+    let v = '';
+    try { v = localStorage.getItem(`ja-escolha:${idJogo}`) ?? ''; } catch { /* sem armazenamento */ }
+    if (!opcoes.some((o) => o.id === v)) v = opcoes[0]?.id ?? '';
+    sessao.nova();
+    if (!unica && v) aoEscolher(v);
   }
   function recomecar() {
     perguntar = false;
@@ -112,8 +124,10 @@
       <Fim
         tipo={sessao.terminou}
         titulo={tituloFim ?? (sessao.terminou === 'vitoria' ? (sessao.recorde ? 'Novo recorde!' : 'Resolvido!') : 'Não foi dessa vez')}
-        texto={textoFim ?? (semRelogio ? undefined : `Tempo: ${formatarTempo(sessao.relogio.ms)}.`)}
+        texto={textoFim}
+        detalhes={[...(semRelogio ? [] : [['Tempo', formatarTempo(sessao.relogio.ms)] as [string, string]]), ...(errosFim != null ? [['Erros', String(errosFim)] as [string, string]] : [])]}
         aoNova={() => sessao.nova()}
+        {aoDeNovo}
       />
     {/if}
     {#if perguntar}

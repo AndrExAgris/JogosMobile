@@ -61,6 +61,7 @@ corner-down-left
 crown
 device-gamepad-2
 device-mobile-rotated
+device-mobile-vibration
 diamond
 dice
 dice-3

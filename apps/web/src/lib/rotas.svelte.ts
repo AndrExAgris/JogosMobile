@@ -28,7 +28,31 @@ export function ir(caminho: string, substituir = false): void {
   if (caminho === rota.caminho) return;
   if (substituir) history.replaceState({ ja: profundidade() }, '', `#${caminho}`);
   else history.pushState({ ja: profundidade() + 1 }, '', `#${caminho}`);
+  // Ao abrir um jogo, o ícone tocado "voa" até o cabeçalho da tela do jogo (View Transitions).
+  // Sem suporte, ou com movimento reduzido, troca direto.
+  const id = /^\/jogo\/([^?]+)/.exec(caminho)?.[1];
+  const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.movimento === 'reduzido';
+  const origem = id ? document.querySelector<HTMLElement>(`.ja-icone-quadro[data-vt="${CSS.escape(id)}"]`) : null;
+  if (origem && document.startViewTransition && !reduzido) {
+    origem.style.viewTransitionName = 'ja-icone';
+    const t = document.startViewTransition(async () => {
+      origem.style.viewTransitionName = '';
+      rota.caminho = caminho;
+      await esperarIcone();
+    });
+    t.finished.catch(() => {});
+    return;
+  }
   rota.caminho = caminho;
+}
+
+/** Espera o cabeçalho do jogo aparecer (o componente é carregado sob demanda), no máximo 300 ms. */
+function esperarIcone(): Promise<void> {
+  return new Promise((resolve) => {
+    const fim = performance.now() + 300;
+    const olhar = () => (document.querySelector('.ja-escolha-mini') || performance.now() > fim ? resolve() : requestAnimationFrame(olhar));
+    requestAnimationFrame(olhar);
+  });
 }
 
 /** Volta uma tela; se o app abriu direto nesta tela, vai para `padrao`. */
