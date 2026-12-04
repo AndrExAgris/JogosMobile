@@ -1640,3 +1640,7 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 /* Sudoku: ferramentas e números na zona do polegar, no pé da tela. */
 .ja-jogo > .ja-sudoku-controles { margin-top: auto; padding-bottom: calc(var(--e-3) + var(--ja-seguro-baixo)); }
 .tela-conteudo.ja-livre:has(.ja-jogo > .ja-sudoku-controles) { padding-bottom: 0; }
+/* Blocos: a peça encaixa nas posições válidas; sem lugar, fica vermelha. */
+.ja-blocos-voando > span { transition: none; }
+.ja-blocos-voando[data-nao-cabe] > span { background: var(--erro) !important; box-shadow: none; opacity: 0.85; }
+.ja-blocos-peca[data-arrastando] { visibility: hidden; }
