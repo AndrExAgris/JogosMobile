@@ -58,7 +58,7 @@
   function comecar(id: string) {
     const semente = sementeNova();
     dado = null;
-    void s.comecar(id, 'Rumo ao Milhão', async () => {
+    void s.comecar(id, 'Quem Quer Ter um Milhão', async () => {
       banco = await perguntasDoMilhao();
       return {
         quebra: { semente },
@@ -184,7 +184,7 @@
   onDestroy(() => { clearInterval(temporizador); s.destruir(); });
 </script>
 
-<Casca sessao={s} titulo="Rumo ao Milhão" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} tituloEscolha="Rumo ao Milhão" semRelogio semDesfazer
+<Casca sessao={s} titulo="Quem Quer Ter um Milhão" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} tituloEscolha="Quem Quer Ter um Milhão" semRelogio semDesfazer
   tituloFim={s.estado?.fim === 'milhao' ? 'Um milhão!' : s.recorde ? 'Novo recorde!' : s.estado?.fim === 'errou' ? 'Errou!' : 'Fim de jogo'} {textoFim}>
   {#snippet faixa()}{#if s.estado}<span class="ja-placar-item">Pergunta <span class="ja-numero">{s.estado.nivel + 1}</span> / 15</span>{/if}{/snippet}
   {#if s.estado && !s.terminou}

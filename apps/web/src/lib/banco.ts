@@ -47,7 +47,7 @@ function lembrar<T>(chave: string, f: () => Promise<T>): Promise<T> {
 
 /** Perguntas do Quiz (tabela `quiz`). */
 export const perguntasDoQuiz = () => lembrar('quiz', async () => (await consultar<LinhaBanco>('SELECT * FROM quiz')).map(daLinha) as Pergunta[]);
-/** Perguntas do Rumo ao Milhão (tabela `milhao`). */
+/** Perguntas do Quem Quer Ter um Milhão (tabela `milhao`). */
 export const perguntasDoMilhao = () => lembrar('milhao', async () => (await consultar<LinhaBanco>('SELECT * FROM milhao')).map(daLinha) as Pergunta[]);
 /** Dicas de conhecimento para as palavras cruzadas (tabela `cruzadas`): [resposta sem acento, dica]. */
 export const dicasDeCruzada = () => lembrar('cruzadas', async () => (await consultar<{ resposta: string; dica: string }>('SELECT resposta, dica FROM cruzadas')).map((l) => [l.resposta, l.dica] as [string, string]));
