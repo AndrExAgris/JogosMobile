@@ -11,7 +11,6 @@
   import Escolha from '../../lib/jogo/Escolha.svelte';
   import Fim from '../../lib/jogo/Fim.svelte';
   import Faixa from '../../lib/jogo/Faixa.svelte';
-  import Dialogo from '../../lib/jogo/Dialogo.svelte';
   import { Relogio } from '../../lib/jogo/relogio.svelte.ts';
   import { apagarPartida, lerPartida, lerPreferencias, salvarPartida, salvarPreferencias, vibrar } from '../../lib/jogo/partida.ts';
   import { layout } from '../../lib/layout.svelte.ts';
