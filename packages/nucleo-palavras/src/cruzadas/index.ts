@@ -52,10 +52,16 @@ function listaCom(extras: DicaConhecimento[]): [string, string][] {
 export interface Entrada { palavra: string; dica: string; x: number; y: number; horizontal: boolean; numero: number }
 export interface Cruzada { largura: number; altura: number; entradas: Entrada[]; densa?: boolean }
 
-export function gerarCruzada(alvo: number, semente: string, comuns = 6000, maxLado = 13, conhecimento: DicaConhecimento[] = []): Cruzada {
+/**
+ * `evitar`: palavras das últimas partidas (o app guarda). Ficam para o fim da fila, sem proibir:
+ * assim as mesmas palavras curtas não voltam a cada grade.
+ */
+export function gerarCruzada(alvo: number, semente: string, comuns = 6000, maxLado = 13, conhecimento: DicaConhecimento[] = [], evitar: string[] = []): Cruzada {
   const LISTA = listaCom(conhecimento);
   const a = criarAleatorio(semente);
-  const pool = a.embaralhar(LISTA.slice(0, comuns).filter(([p]) => p.length >= 3 && p.length <= 9 && !BASICAS.has(p)));
+  const fora = new Set(evitar);
+  const candidatas = a.embaralhar(LISTA.slice(0, comuns).filter(([p]) => p.length >= 3 && p.length <= 9 && !BASICAS.has(p)));
+  const pool = [...candidatas.filter(([p]) => !fora.has(p)), ...candidatas.filter(([p]) => fora.has(p))];
   let melhor: Cruzada | null = null;
   for (let tentativa = 0; tentativa < 12; tentativa++) {
     const grade = new Map<string, string>();
@@ -92,7 +98,9 @@ export function gerarCruzada(alvo: number, semente: string, comuns = 6000, maxLa
     const primeira = pool.find(([p]) => p.length >= 6) ?? pool[0];
     por(primeira[0], primeira[1], 0, 0, true);
     for (let passe = 0; passe < 3 && postas.length < alvo; passe++) {
-      for (const [p, dica] of a.embaralhar([...pool])) {
+      // Sem embaralhar de novo: as palavras evitadas continuam no fim.
+      for (const [p, dica] of passe ? a.embaralhar([...pool]) : pool) {
+        if (passe && fora.has(p) && postas.length < alvo * 0.9) continue;
         if (postas.length >= alvo) break;
         if (usadas.has(p)) continue;
         // Procura um cruzamento com alguma letra já posta.
@@ -193,8 +201,12 @@ function moldeValido(n: number, preta: boolean[], final: boolean): boolean {
     }
   }
   if (visto.size !== brancas.length) return false;
-  // No molde final, quase todas as casas são cruzamentos (duas palavras).
-  if (final) return brancas.filter((i) => naPalavra[i] === 2).length >= brancas.length * 0.8;
+  // No molde final, quase todas as casas são cruzamentos (duas palavras), e poucas palavras de 3 letras
+  // (são elas que se repetem de grade em grade).
+  if (final) {
+    const palavras = ts.filter((t) => t.tam >= 3);
+    return brancas.filter((i) => naPalavra[i] === 2).length >= brancas.length * 0.8 && (n < 7 || palavras.filter((t) => t.tam === 3).length <= palavras.length * 0.3);
+  }
   return true;
 }
 
@@ -220,9 +232,10 @@ function montarIndice(comuns: number, LISTA: [string, string][]) {
   return indice;
 }
 
-export function gerarCruzadaDensa(n: number, semente: string, prazoMs = 4000, comuns = 15000, pretas = 0.2, conhecimento: DicaConhecimento[] = []): Cruzada {
+export function gerarCruzadaDensa(n: number, semente: string, prazoMs = 4000, comuns = 15000, pretas = 0.2, conhecimento: DicaConhecimento[] = [], evitar: string[] = []): Cruzada {
   const a = criarAleatorio(semente);
   const ind = montarIndice(comuns, listaCom(conhecimento));
+  const fora = new Set(evitar);
   const inicio = Date.now();
   while (Date.now() - inicio < prazoMs) {
     const preta = sortearMolde(n, a, pretas);
@@ -273,9 +286,15 @@ export function gerarCruzadaDensa(n: number, semente: string, prazoMs = 4000, co
       }
       if (melhor < 0) return true;
       const e = espacos[melhor];
-      // As mais frequentes primeiro (índices menores), com bastante sorteio; as muito básicas por último.
-      const peso = (id: number) => id + (BASICAS.has(ind.palavras[id]) ? 20000 : 0) + a.real() * 6000;
-      const ordem = melhores.slice(0, 300).map((id) => [id, peso(id)] as const).sort((u, v) => u[1] - v[1]).slice(0, 60).map(([id]) => id);
+      /*
+       * Ordem de teste: palavras longas, as frequentes primeiro com bastante sorteio; curtas (3 e 4 letras,
+       * poucas e sempre as mesmas no topo da frequência), quase uniforme. As muito básicas e as das
+       * últimas partidas vão para o fim. Amostra sorteada (e não as 300 primeiras), para variar.
+       */
+      const curta = e.tam <= 4;
+      const peso = (id: number) => (curta ? 0 : id) + (BASICAS.has(ind.palavras[id]) ? 20000 : 0) + (fora.has(ind.palavras[id]) ? 40000 : 0) + a.real() * (curta ? 15000 : 6000);
+      const amostra = melhores.length > 300 ? a.embaralhar(melhores.slice()).slice(0, 300) : melhores;
+      const ordem = amostra.map((id) => [id, peso(id)] as const).sort((u, v) => u[1] - v[1]).slice(0, 60).map(([id]) => id);
       for (const id of ordem) {
         const antes = e.casas.map((c) => letras[c]);
         e.casas.forEach((c, p) => (letras[c] = ind.palavras[id][p]));

@@ -21,15 +21,27 @@
   ];
   // Densa: [lado, palavras comuns usadas, fração de casas pretas]
   const DENSA: Record<string, [number, number, number]> = { d5: [5, 9000, 0.2], d7: [7, 10000, 0.22], d9: [9, 12000, 0.26] };
+  /*
+   * Palavras das últimas grades: o gerador deixa essas para o fim, e as mesmas palavras curtas param
+   * de voltar a cada partida (pedido de 03/12/2026: evitar repetição no algoritmo, sem lista fixa).
+   */
+  const CHAVE_RECENTES = 'ja-cruzadas-recentes';
+  function recentes(): string[] {
+    try { return JSON.parse(localStorage.getItem(CHAVE_RECENTES) ?? '[]') as string[]; } catch { return []; }
+  }
+  function lembrar(c: Cruzada): Cruzada {
+    try { localStorage.setItem(CHAVE_RECENTES, JSON.stringify([...c.entradas.map((e) => e.palavra), ...recentes()].slice(0, 400))); } catch { /* sem armazenamento */ }
+    return c;
+  }
   function escolher(id: string) {
     const nome = OPCOES.find((o) => o.id === id)!.titulo;
     if (DENSA[id]) {
       const [n, comuns, pretas] = DENSA[id];
-      void s.comecar(id, nome, async () => ({ quebra: await gerarNoFundo<Cruzada>('cruzadaDensa', [n, sementeNova(), 20000, comuns, pretas, await conhecimento()]), estado: { letras: {}, verificar: false } }));
+      void s.comecar(id, nome, async () => ({ quebra: lembrar(await gerarNoFundo<Cruzada>('cruzadaDensa', [n, sementeNova(), 20000, comuns, pretas, await conhecimento(), recentes()])), estado: { letras: {}, verificar: false } }));
       return;
     }
     const [n, lado, comuns] = PARAM[id];
-    void s.comecar(id, nome, async () => ({ quebra: gerarCruzada(n, sementeNova(), comuns, lado, await conhecimento()), estado: { letras: {}, verificar: false } }));
+    void s.comecar(id, nome, async () => ({ quebra: lembrar(gerarCruzada(n, sementeNova(), comuns, lado, await conhecimento(), recentes())), estado: { letras: {}, verificar: false } }));
   }
   /** Dicas de conhecimento do banco SQLite; sem o banco, a cruzada sai só com palavras comuns. */
   const conhecimento = () => dicasDeCruzada().catch(() => []);
@@ -55,13 +67,16 @@
   const numeroEm = $derived(new Map((s.quebra?.entradas ?? []).map((e) => [`${e.x},${e.y}`, e.numero])));
 
   function tocar(x: number, y: number) {
-    if (sel && sel.x === x && sel.y === y) sel = { ...sel, horizontal: !sel.horizontal };
+    const mesma = !!sel && sel.x === x && sel.y === y;
+    if (mesma && sel) sel = { ...sel, horizontal: !sel.horizontal };
     else sel = { x, y, horizontal: sel?.horizontal ?? true };
     // Ajusta a direção se só houver palavra numa.
     const e = entradaAtual;
     if (e && sel) sel = { ...sel, horizontal: e.horizontal };
-    // Abre o teclado do sistema (precisa ser no próprio toque).
-    entrada?.abrir();
+    // Abre o teclado do sistema (precisa ser no próprio toque). Casa nova: campo novo (pedido de
+    // 03/12/2026), para o teclado não continuar a palavra que vinha compondo.
+    if (!mesma && entrada?.focado()) entrada.novoCampo();
+    else entrada?.abrir();
   }
   function digitar(l: string) {
     if (l === 'enter') { irPara(1); return; }
