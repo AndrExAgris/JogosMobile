@@ -1,0 +1,63 @@
+# OpenTriviaQA, categoria general (CC BY-SA 4.0). Traduzido e adaptado.
+@categoria variedades
+@tema curiosidades
+otqa:2d6f8c482a|5|Na Antiguidade, qual pedra se acreditava proteger contra a embriaguez?|Ametista|Rubi|Esmeralda|Ônix
+otqa:03dd043c33|2|Qual alimento, guardado fechado, praticamente nunca estraga?|Mel|Arroz|Macarrão|Batata
+otqa:6a616f6a62|4|As Ilhas Canárias receberam esse nome por causa de qual animal?|Cães|Canários|Leões-marinhos|Cabras
+otqa:d4ebf5a9d1|1|Quais duas cores misturadas dão laranja?|Vermelho e amarelo|Amarelo e verde|Azul e vermelho|Branco e marrom
+otqa:a53a446bfa|4|Como se chama o medo do número 13?|Triscaidecafobia|Claustrofobia|Acrofobia|Agorafobia
+otqa:25cd2a9b12|3|Como se chama o medo de altura?|Acrofobia|Agorafobia|Aracnofobia|Claustrofobia|Medo de altura
+otqa:a89aec3de1|2|Qual é o outro nome do "Abominável Homem das Neves", que viveria no Himalaia?|Yeti|Pé-Grande|Chupa-cabra|Golem
+otqa:f8c76530bc|2|Qual criatura lendária tem um nome que quer dizer "chupador de cabras" em espanhol?|Chupa-cabra|Quimera|Lobisomem|Mapinguari
+otqa:3d39b4fdde|4|Qual criatura do folclore judaico é feita de barro e ganha vida?|Golem|Dibuk|Leviatã|Behemoth
+@tema marcas
+otqa:6a92487205|4|Qual empresa japonesa, fundada em 1889 para fazer baralhos, tem um nome que quer dizer algo como "deixe a sorte com o céu"?|Nintendo|Sega|Sony|Toshiba
+otqa:6154b2655f|4|Qual gigante da informática é chamada de "Big Blue"?|IBM|Microsoft|HP|Intel
+@categoria sociedade
+@tema costumes
+otqa:6cb5c2fbae|1|Como se chamam os 50 anos de casamento?|Bodas de ouro|Bodas de prata|Bodas de diamante|Bodas de pérola
+otqa:6415636184|4|Qual hortaliça, também chamada de brinjal, é nativa do sul da Índia e do Sri Lanka?|Berinjela|Tomate|Pepino|Abobrinha
+@categoria ciencia
+@tema natureza
+otqa:766e21b9e2|4|Em qual temperatura as escalas Celsius e Fahrenheit marcam o mesmo número?|-40 graus|0 grau|100 graus|-273 graus
+otqa:ae24fd9b85|4|Mais ou menos quanto de um iceberg fica acima da água?|Um nono|Um terço|Metade|Um quarto
+otqa:202499a239|2|Qual animal causa mais mortes humanas no mundo?|Mosquito|Tubarão|Cobra|Cachorro
+otqa:55ac40f034|3|A datiloscopia, aperfeiçoada pelo argentino Juan Vucetich, estuda o quê?|Impressões digitais|O formato da cabeça|A escrita à mão|As pegadas
+otqa:ce9fad79c7|2|Quais termos em latim indicam as plantas e os animais de uma região?|Flora e fauna|Habeas corpus|Ipso facto|Et cetera
+otqa:3d79b5aae9|4|Qual era o nome da esposa de Isaac Newton?|Ele nunca se casou|Mary Barrow|Elizabeth Sandal|Hannah Smith
+@categoria mundo
+@tema religiao
+otqa:23169ac3cf|4|Quantos livros tem o Novo Testamento da Bíblia?|27|39|12|66
+otqa:2bec373802|4|O Kojiki e o Nihon Shoki são textos sagrados de qual religião?|Xintoísmo|Taoísmo|Budismo|Sikhismo
+otqa:a8c1923dd5|4|Qual foi o primeiro país a adotar o cristianismo como religião oficial?|Armênia|Roma|Grécia|Etiópia
+@tema historia
+otqa:999871be1f|3|Quem foi o professor de Aristóteles?|Platão|Sócrates|Pitágoras|Tales
+otqa:c6027392a2|3|Quem foi o aluno mais famoso de Aristóteles?|Alexandre, o Grande|Júlio César|Ptolomeu|Platão
+otqa:c3e35df3fa|1|Segundo a lenda, quem fundou Roma?|Rômulo e Remo|Castor e Pólux|Eneias e Ascânio|Júpiter e Marte
+otqa:18c1553b31|5|Quantos pontos tinha o plano do presidente Woodrow Wilson para a paz depois da Primeira Guerra?|14|10|7|20
+@tema geografia
+otqa:dc11adfddf|3|Qual é a montanha mais alta das Américas?|Aconcágua|Monte Denali|Chimborazo|Pico da Neblina
+otqa:c0328b61b7|1|O rio Amarelo é o segundo maior rio de qual país?|China|Japão|Índia|Vietnã
+otqa:e19aea1e1b|4|Qual país africano se chamava Alto Volta até 1984?|Burkina Faso|Mali|Níger|Gana
+@categoria artes
+@tema literatura
+otqa:8800c34115|4|Quantas sílabas tem um haicai, o poema curto japonês?|17|14|21|12
+otqa:5d51412fb8|4|No "Guia do Mochileiro das Galáxias", qual é a resposta para a vida, o universo e tudo mais?|42|7|0|100
+otqa:c5b2377d38|4|Quem escreveu e ilustrou "A História de Pedro Coelho", de 1902?|Beatrix Potter|Lewis Carroll|Roald Dahl|A. A. Milne
+otqa:af59ad251b|2|Quem criou o Coelho Branco, sempre preocupado com o atraso?|Lewis Carroll|Hans Christian Andersen|Irmãos Grimm|J. M. Barrie
+otqa:5b4917daef|2|Na mitologia grega, qual cão de três cabeças guarda a entrada do mundo dos mortos?|Cérbero|Quimera|Hidra|Minotauro
+@tema musica
+otqa:dfadfa0c0a|3|Qual música dos Beatles Paul McCartney fez para consolar Julian, filho de John Lennon?|Hey Jude|Let It Be|Yesterday|Michelle
+otqa:899b8de11e|3|Qual guitarrista pôs fogo na guitarra no fim do show no Festival de Monterey, em 1967?|Jimi Hendrix|Eric Clapton|Pete Townshend|Jimmy Page
+otqa:a88321b1be|4|Qual compositor terminou os 24 Prelúdios em Maiorca, em 1839, ao lado de George Sand?|Frédéric Chopin|Franz Liszt|Robert Schumann|Felix Mendelssohn
+otqa:31516f5a48|3|"Sympathy for the Devil" é de qual banda?|The Rolling Stones|Black Sabbath|Queen|The Doors
+otqa:f842a5c215|5|Qual música de George Harrison levou a um processo por plágio?|My Sweet Lord|Something|Here Comes the Sun|While My Guitar Gently Weeps
+@tema cinema
+otqa:2632b36ab7|3|Qual filme de Stanley Kubrick tem Malcolm McDowell como Alex DeLarge?|Laranja Mecânica|O Iluminado|2001: Uma Odisseia no Espaço|Nascido para Matar
+otqa:57785c8ed7|4|"Amadeus" e "Um Estranho no Ninho" foram dirigidos por quem?|Miloš Forman|Stanley Kubrick|Francis Ford Coppola|Roman Polanski
+otqa:db74105b3c|2|Qual atriz interpretou Ripley em "Alien, o Oitavo Passageiro"?|Sigourney Weaver|Jamie Lee Curtis|Linda Hamilton|Jodie Foster
+otqa:8ee1ff9586|3|Qual é o nome do coelho no desenho "Bambi", da Disney?|Tambor|Flor|Faline|Pernalonga
+otqa:f7d83bc0b4|1|Sean Connery, Roger Moore e Pierce Brosnan interpretaram qual espião britânico?|James Bond|Jason Bourne|Ethan Hunt|Austin Powers
+@categoria esporte
+@tema futebol
+otqa:4fbba78f42|2|Qual país recebeu a Copa do Mundo de 1962, a do bi do Brasil?|Chile|Suécia|México|Itália

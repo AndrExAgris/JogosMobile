@@ -58,6 +58,11 @@ export function familia(t = 'outro'): string {
  */
 function sortearVariado(livres: Pergunta[], a: Aleatorio, recentes: string[] = []): Pergunta | null {
   if (!livres.length) return null;
+  // Tipo que já saiu 3 vezes nas últimas 12 fica fora, se houver outro.
+  const conta = new Map<string, number>();
+  for (const t of recentes.slice(-12)) conta.set(t, (conta.get(t) ?? 0) + 1);
+  const outros = livres.filter((q) => (conta.get(q.t ?? 'outro') ?? 0) < 3);
+  if (outros.length) livres = outros;
   const porFamilia = new Map<string, Map<string, Pergunta[]>>();
   for (const q of livres) {
     const t = q.t ?? 'outro', f = familia(t);
@@ -87,7 +92,7 @@ function sortearVariado(livres: Pergunta[], a: Aleatorio, recentes: string[] = [
 const comOpcoes = (q: Pergunta, a: Aleatorio) => ({ ...q, opcoes: a.embaralhar([q.r, ...q.e]) });
 
 /** Tipos das últimas perguntas já feitas (de `usadas`, em ordem) que passam no filtro. */
-function tiposRecentes(todas: Pergunta[], usadas: string[], filtro: (q: Pergunta) => boolean, n = 8): string[] {
+function tiposRecentes(todas: Pergunta[], usadas: string[], filtro: (q: Pergunta) => boolean, n = 12): string[] {
   if (!usadas.length) return [];
   const porChave = new Map(todas.map((q) => [chave(q), q]));
   const r: string[] = [];

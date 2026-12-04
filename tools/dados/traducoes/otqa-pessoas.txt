@@ -130,3 +130,68 @@ otqa:0d8d5c590f|1|Qual romance gótico Mary Shelley escreveu em 1818?|Frankenste
 otqa:897aae3271|3|Quem escreveu "O Último dos Moicanos"?|James Fenimore Cooper|Mark Twain|Herman Melville|Jack London
 otqa:b4f87cd3cf|5|Quem escreveu o livro infantil que deu origem ao filme "Shrek"?|William Steig|Roald Dahl|Dr. Seuss|Maurice Sendak
 otqa:b3bd13cae2|4|Qual ator interpretou o Dr. McCoy, o "Magro", na série original de "Jornada nas Estrelas"?|DeForest Kelley|Leonard Nimoy|William Shatner|James Doohan
+# Lote de 03/12/2026
+@categoria sociedade
+@tema personalidades
+otqa:9991b1814f|4|"Pablo Diego José Francisco de Paula Juan Nepomuceno María de los Remedios Cipriano de la Santísima Trinidad" é o começo do nome de batismo de qual pintor?|Pablo Picasso|Salvador Dalí|Joan Miró|Diego Velázquez
+otqa:12cd225aaf|4|A sobremesa pavlova, de merengue, homenageia Anna Pavlova. O que ela fazia?|Era bailarina|Era escritora|Era pintora|Era química
+otqa:ef3f045398|3|Qual comida tem o nome do título de nobreza de quem a popularizou, um conde inglês?|Sanduíche|Salada|Hambúrguer|Panqueca
+otqa:b547224d00|3|Qual farmacêutico americano criou a Coca-Cola, em 1886?|John Pemberton|Asa Candler|Caleb Bradham|Henry Ford
+otqa:9fabcac735|4|Qual jornalista húngaro inventou e patenteou a caneta esferográfica?|László Bíró|Marcel Bich|Lewis Waterman|Karl Benz|Inventor da caneta esferográfica
+otqa:10af8c4a34|3|Quem foi o armador grego mais famoso do século XX, casado com Jacqueline Kennedy?|Aristóteles Onassis|Stavros Niarchos|Cornelius Vanderbilt|Howard Hughes
+otqa:12869a5adf|4|Qual argentina se casou com o príncipe Willem-Alexander em 2002 e virou rainha da Holanda?|Máxima|Letizia|Mary|Mathilde
+otqa:5dd0bcc7eb|2|Qual cor é o símbolo da família real e das seleções da Holanda?|Laranja|Azul|Vermelho|Verde
+otqa:1222d2e502|4|Qual ator de "O Poderoso Chefão" comprou uma ilha e passou boa parte da vida no Taiti?|Marlon Brando|Al Pacino|Robert De Niro|James Caan
+otqa:74239084f0|4|Qual sobrenome é usado pelo maior número de pessoas no mundo?|Li|Silva|Smith|Rodríguez
+otqa:b704779222|3|Gandhi era chamado de "Mahatma". O que quer dizer essa palavra em sânscrito?|Grande alma|Grande rei|Grande filho|Grande mestre|Título de Gandhi
+otqa:52903f5422|3|Como morreu Mahatma Gandhi, em 1948?|Foi baleado por um extremista hindu|De um derrame|Numa greve de fome|Num acidente de trem
+otqa:e95f3c9a9e|3|Quem liderou a independência da Índia com a resistência pacífica, a "satyagraha"?|Mahatma Gandhi|Jawaharlal Nehru|Indira Gandhi|Dalai Lama
+otqa:7f895c371d|2|Quem foi a primeira mulher a ser primeira-ministra do Reino Unido, chamada de "Dama de Ferro"?|Margaret Thatcher|Theresa May|Elizabeth II|Indira Gandhi|A Dama de Ferro
+otqa:c60df271a6|2|Angela Merkel foi a primeira mulher a governar qual país?|Alemanha|Áustria|Suíça|Suécia
+otqa:d2d1f2de85|5|Quem foi a primeira mulher a presidir um país da Ásia, as Filipinas, em 1986?|Corazon Aquino|Gloria Arroyo|Benazir Bhutto|Indira Gandhi
+otqa:4d5d0a1a25|3|Quem foi eleito o maior britânico de todos os tempos numa votação da BBC de 2002?|Winston Churchill|William Shakespeare|Isaac Newton|Charles Darwin
+otqa:09a77205fa|3|Qual mulher negra foi presa em 1955, nos Estados Unidos, por não ceder o lugar no ônibus a um branco?|Rosa Parks|Harriet Tubman|Angela Davis|Maya Angelou
+otqa:97e8f6d1ed|5|Quantas notas 10 a ginasta Nadia Comaneci recebeu nos Jogos de Montreal 1976?|7|1|3|10
+otqa:158886203d|1|Quem inventou a dinamite e criou o prêmio que leva o seu nome?|Alfred Nobel|Thomas Edison|Nikola Tesla|Albert Einstein|Inventor da dinamite
+@categoria mundo
+@tema historia-personagens
+otqa:755f59dc41|2|Qual rei da Inglaterra se casou seis vezes e criou a Igreja Anglicana?|Henrique VIII|Ricardo Coração de Leão|Guilherme, o Conquistador|Eduardo VI
+otqa:2163660f28|4|Felipe V, que subiu ao trono em 1700, foi o primeiro rei da Espanha de qual dinastia?|Bourbon|Habsburgo|Saboia|Bonaparte
+otqa:a58ca159b3|2|Quais eram os três navios de Cristóvão Colombo na viagem de 1492?|Santa Maria, Pinta e Niña|São Gabriel, São Rafael e Bérrio|Victoria, Trinidad e Concepción|Santa Clara, Pinta e Esperança
+otqa:73b2c64202|3|Qual planta, desconhecida na Europa, Colombo levou de volta em 1493?|Tabaco|Gengibre|Pimenta-do-reino|Cravo
+otqa:8b43522ed6|4|Qual general de Cartago jurou ódio eterno a Roma ainda criança e atravessou os Alpes com elefantes?|Aníbal|Amílcar|Asdrúbal|Cipião
+otqa:aa7bf7a5f1|4|Qual general romano formou o Segundo Triunvirato e se apaixonou por Cleópatra?|Marco Antônio|Júlio César|Otaviano|Pompeu
+otqa:6f87ee17a6|2|Qual rainha preferiu morrer picada por uma serpente a ser exibida como prisioneira em Roma?|Cleópatra|Nefertiti|Boudica|Zenóbia
+otqa:bff7b1000e|4|A rainha Cleópatra, do Egito, era de que origem?|Grega|Egípcia|Romana|Persa
+otqa:9ebe05d381|3|O faraó Quéops é famoso por ter mandado construir o quê?|A Grande Pirâmide de Gizé|A Esfinge|O templo de Karnak|O farol de Alexandria
+otqa:ee03c3d652|4|Qual faraó governou o Egito por 66 anos e teve mais de cem filhos?|Ramsés II|Tutancâmon|Quéops|Akhenaton
+otqa:56f47dfdf0|4|Nas lendas do Rei Artur, qual cavaleiro, o mais puro de todos, encontrou o Santo Graal?|Galahad|Lancelot|Gawain|Percival
+otqa:71f28489ce|4|Nas lendas do Rei Artur, qual cavaleiro era o amante da rainha Guinevere?|Lancelot|Galahad|Gawain|Tristão
+otqa:197e6f8d6d|3|Vlad, o Empalador, que inspirou o Drácula, nasceu onde hoje é qual país?|Romênia|Hungria|Turquia|Bulgária
+otqa:24d198865c|4|Em que século viveu Joana d'Arc?|XV|XIII|XIV|XVI
+otqa:a8f630ded0|2|Qual navegador português chegou à Índia por mar em 1498?|Vasco da Gama|Pedro Álvares Cabral|Bartolomeu Dias|Fernão de Magalhães
+otqa:184d4a5b41|3|De quem foi a expedição que fez a primeira volta ao mundo, terminada em 1522?|Fernão de Magalhães|Vasco da Gama|James Cook|Cristóvão Colombo
+otqa:75d9137dc7|2|Qual viajante veneziano percorreu a Rota da Seda e conheceu Kublai Khan?|Marco Polo|Cristóvão Colombo|Américo Vespúcio|Ibn Battuta
+otqa:829168370c|3|Qual conquistador espanhol derrubou o Império Inca?|Francisco Pizarro|Hernán Cortés|Diego de Almagro|Pedro de Valdivia
+otqa:4fd60680ad|4|Por qual nome ficou conhecido o revolucionário mexicano Doroteo Arango?|Pancho Villa|Emiliano Zapata|Che Guevara|Simón Bolívar
+otqa:5bce222a80|2|Qual ditador era chamado de "Il Duce"?|Benito Mussolini|Adolf Hitler|Francisco Franco|Josef Stálin
+otqa:5cee544a0d|3|O assassinato de quem, em 1914, deu início à Primeira Guerra Mundial?|Arquiduque Francisco Ferdinando|Czar Nicolau II|Rei Alberto I|Imperador Guilherme II
+otqa:16087a02c7|3|Qual veneno o filósofo Sócrates foi condenado a beber?|Cicuta|Arsênico|Beladona|Cianeto
+otqa:0d894e4ef6|1|Quem foi o primeiro homem a pisar na Lua?|Neil Armstrong|Buzz Aldrin|Yuri Gagarin|Michael Collins|Primeiro homem na Lua
+@categoria esporte
+@tema tenis-e-golfe
+otqa:458367fdfd|4|Qual torneio teve sua primeira edição em 1877, vencida por Spencer Gore?|Wimbledon|Roland Garros|US Open|Copa Davis
+@categoria ciencia
+@tema inventores
+otqa:42acd2baa1|4|Quem inventou o ar-condicionado, em 1902?|Willis Carrier|Thomas Edison|Nikola Tesla|Orville Wright
+otqa:c4798e2771|2|Qual cientista publicou em 1687 os "Princípios Matemáticos", com as leis do movimento e da gravidade?|Isaac Newton|Galileu Galilei|Albert Einstein|Johannes Kepler
+otqa:f262f63bfe|5|Aristarco de Samos, no século III a.C., se adiantou à ciência ao propor o quê?|Que a Terra gira em torno do Sol|Que a Terra é redonda|Que a Lua tem luz própria|Que existem átomos
+@categoria artes
+@tema literatura
+otqa:96a41bc7aa|3|"A Roupa Nova do Imperador", "A Pequena Sereia" e "O Patinho Feio" são de qual autor?|Hans Christian Andersen|Irmãos Grimm|Charles Perrault|Esopo
+otqa:6e603b1783|4|Qual autor grego escreveu as tragédias "Édipo Rei" e "Antígona"?|Sófocles|Ésquilo|Eurípides|Aristófanes
+otqa:cd406f4581|5|Qual autor grego escreveu as comédias "Lisístrata", "As Aves" e "As Rãs"?|Aristófanes|Sófocles|Ésquilo|Menandro
+otqa:30f92fe7c0|3|Quais são os três mosqueteiros do romance de Alexandre Dumas?|Athos, Porthos e Aramis|Athos, Porthos e d'Artagnan|Aramis, d'Artagnan e Athos|Porthos, Aramis e d'Artagnan
+otqa:6243c517fa|4|Qual filósofo alemão escreveu "O Anticristo" e "Assim Falou Zaratustra"?|Friedrich Nietzsche|Immanuel Kant|Karl Marx|Arthur Schopenhauer
+@tema musica
+otqa:25df39b75c|3|Qual músico criou o personagem Ziggy Stardust, em 1972?|David Bowie|Elton John|Freddie Mercury|Mick Jagger

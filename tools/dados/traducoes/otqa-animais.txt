@@ -1,0 +1,35 @@
+# OpenTriviaQA, categoria animals (CC BY-SA 4.0). Traduzido e adaptado.
+@categoria ciencia
+@tema animais
+otqa:9809b327a2|2|Qual destes animais NÃO vive na Austrália?|Bicho-preguiça|Ornitorrinco|Dingo|Equidna
+otqa:15a548458d|3|Qual animal limpa as orelhas com a própria língua, de mais de 50 cm?|Girafa|Tamanduá|Elefante|Camaleão
+otqa:a6a50a05d4|4|Como se chama o filhote do cruzamento de um leão com uma tigresa?|Ligre|Tigreão|Leopardo|Jaguatirica
+otqa:cf9f025b56|4|A lampreia, que gruda em outros animais com a boca em ventosa, é que tipo de animal?|Peixe|Verme|Anfíbio|Molusco
+otqa:7fb94c2ca2|2|Como se chama o conjunto de seres minúsculos que boiam no mar e são a base da cadeia alimentar marinha?|Plâncton|Coral|Krill|Alga-marinha|Base da cadeia alimentar do mar
+otqa:05b1fe30e6|1|A atração da Lua e do Sol sobre a Terra provoca o quê nos oceanos?|As marés|As ondas gigantes|As correntes frias|Os furacões
+otqa:b0e32533ce|5|O límulo, chamado de "caranguejo-ferradura", é na verdade parente mais próximo de qual animal?|Aranha|Caranguejo|Lagosta|Camarão
+otqa:0f920113f2|4|Junto com o canguru-vermelho, qual animal aparece no brasão da Austrália?|Emu|Coala|Ornitorrinco|Vombate
+otqa:464a01175c|5|Qual destes mamíferos da Austrália foi levado para lá por pessoas?|Dingo|Coala|Equidna|Canguru
+otqa:36067f8602|1|O coala se alimenta quase só das folhas de qual árvore?|Eucalipto|Bambu|Acácia|Pinheiro
+otqa:9097c9fcee|3|Qual é o maior crocodilo do mundo?|Crocodilo-de-água-salgada|Crocodilo-do-nilo|Jacaré-açu|Gavial
+otqa:fbc00d110f|2|Qual mamífero australiano bota ovos e tem bico de pato?|Ornitorrinco|Equidna|Vombate|Coala|Mamífero com bico de pato
+otqa:d1e73336a4|3|Qual é o maior marsupial carnívoro vivo hoje?|Diabo-da-tasmânia|Lobo-da-tasmânia|Canguru|Gambá
+otqa:fc6e3124f6|2|Qual animal aparece no logotipo da Qantas, a maior companhia aérea da Austrália?|Canguru|Coala|Emu|Ornitorrinco
+otqa:906247ef0f|4|Como se chama a capacidade da lagartixa de soltar o rabo quando é pega?|Autotomia|Metamorfose|Muda|Regeneração
+otqa:eaf7b9efe5|2|Qual é o maior peixe do mundo, um tubarão que come plâncton?|Tubarão-baleia|Tubarão-branco|Tubarão-martelo|Tubarão-tigre
+otqa:cb3cf90433|4|Qual é o tubarão mais rápido?|Tubarão-mako|Tubarão-branco|Tubarão-lixa|Tubarão-baleia
+otqa:d97b8cd7d4|2|De que raça é o Snoopy?|Beagle|Basset|Dálmata|Dachshund
+otqa:284dd4a7d5|3|Em qual país o peixe-dourado (kinguio) foi domesticado primeiro?|China|Japão|Egito|Índia
+otqa:82ca8731c8|1|Qual animal de pelo preto com listra branca solta um cheiro forte para se defender?|Cangambá (gambá-listrado)|Furão|Texugo|Lontra
+otqa:02545f867d|2|Qual destes animais cobertos de espinhos é um roedor?|Porco-espinho|Ouriço|Tatu|Equidna
+otqa:088beb6dc6|5|Todas as galinhas domésticas descendem de qual ave selvagem da Ásia?|Galo-banquiva|Peru-selvagem|Faisão|Pavão
+otqa:3abcf88d5e|2|Qual é a maior espécie de pinguim?|Pinguim-imperador|Pinguim-rei|Pinguim-de-magalhães|Pinguim-de-adélia
+otqa:fab29b11c5|1|Qual é o maior roedor do mundo?|Capivara|Castor|Paca|Cutia|Maior roedor do mundo
+otqa:f012589028|4|Com que parte do corpo as borboletas sentem o gosto da comida?|As patas|As asas|As antenas|Os olhos
+otqa:e8e4244184|1|Quantos braços tem um polvo?|8|6|10|12
+otqa:d35e7981e1|1|Qual destes alimentos nunca se deve dar a um cachorro?|Chocolate|Cenoura|Arroz|Frango cozido
+otqa:3112f4e229|4|O dodô, ave extinta das Ilhas Maurício, era parente de qual ave?|Pombo|Galinha|Papagaio|Peru
+otqa:2d812a4ece|3|Qual destes sapos é o mais venenoso?|Rã-dardo|Sapo-cururu|Perereca-de-olhos-vermelhos|Rã-touro
+otqa:2e92ca025c|4|Quantas espécies de rinoceronte ainda vivem na natureza?|5|2|3|7
+otqa:8882334c23|2|Qual é a principal causa do desaparecimento dos rinocerontes?|Caça ilegal|Doenças|Falta de água|Predadores
+otqa:d7add2588a|3|O que é um pangolim?|Um mamífero com escamas que come formigas|Uma cobra venenosa|Um peixe de rio|Uma ave aquática

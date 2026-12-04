@@ -1,0 +1,105 @@
+# OpenTriviaQA, categoria sports (CC BY-SA 4.0). Traduzido e adaptado.
+@categoria esporte
+@tema olimpiadas
+otqa:92aba433b6|2|Os Jogos Olímpicos da Antiguidade, desde 776 a.C., eram disputados em Olímpia em honra a qual deus grego?|Zeus|Poseidon|Hermes|Apolo
+otqa:29ca3888f6|3|No desfile das delegações na abertura das Olimpíadas, qual país entra sempre primeiro?|Grécia|O país-sede|O primeiro em ordem alfabética|O que ganhou mais medalhas na anterior
+otqa:53ccfa04b7|3|Em qual edição dos Jogos Olímpicos 11 atletas de Israel foram feitos reféns e mortos?|Munique 1972|Barcelona 1992|Montreal 1976|Los Angeles 1984
+otqa:b8fed9d327|4|Os primeiros Jogos Olímpicos de Inverno, em 1924, foram em qual cidade dos Alpes?|Chamonix|Davos|Bormio|Kitzbühel
+otqa:5c8b6b4a18|3|O Comitê Olímpico Internacional, criado em 1894, tem sede em qual cidade?|Lausanne|Genebra|Paris|Atenas
+otqa:c6fc3f2b82|3|Qual foi a primeira cidade da Ásia a receber os Jogos Olímpicos, em 1964?|Tóquio|Seul|Pequim|Sapporo
+otqa:88f04912f2|1|Qual cidade recebeu os primeiros Jogos Olímpicos da era moderna, em 1896?|Atenas|Roma|Paris|Londres
+otqa:660f5cfb66|4|Antes da Rio 2016, em que anos os Jogos Olímpicos de Verão foram no hemisfério sul?|1956 e 2000|1968 e 1996|1952 e 2004|Nunca|Olimpíada no hemisfério sul
+otqa:232fdbfca0|3|Em 2012, qual cidade se tornou a primeira a receber os Jogos Olímpicos de Verão pela terceira vez?|Londres|Paris|Los Angeles|Atenas
+otqa:80f2f4581c|5|Qual cidade belga recebeu os Jogos Olímpicos de 1920, em homenagem ao sofrimento do país na Primeira Guerra?|Antuérpia|Bruxelas|Gante|Liège
+otqa:d3d09a931d|3|Em qual edição dos Jogos Olímpicos a altitude da cidade ajudou a quebrar muitos recordes no atletismo, em 1968?|Cidade do México|Helsinque|Roma|Munique
+otqa:626bad4d61|4|Em qual edição dos Jogos de Inverno o snowboard estreou como esporte olímpico, em 1998?|Nagano|Albertville|Turim|Salt Lake City
+otqa:82050d2fcd|4|Em qual edição dos Jogos Olímpicos uma mulher negra africana ganhou ouro pela primeira vez, em 1992?|Barcelona|Seul|Atlanta|Sydney
+otqa:03116c3a20|4|Qual edição dos Jogos Olímpicos foi a primeira transmitida inteira pela televisão, em 1960?|Roma|Tóquio|Melbourne|Londres
+otqa:0460a644c2|4|Qual cidade recebeu os Jogos de Inverno de 1994, só dois anos depois da edição anterior?|Lillehammer|Albertville|Calgary|Nagano
+otqa:09b2ff67f6|4|Em qual edição dos Jogos Olímpicos uma bomba explodiu num parque, em 1996, matando duas pessoas?|Atlanta|Sydney|Barcelona|Munique
+@tema lutas
+otqa:7c62350e32|3|De quem Muhammad Ali tomou o título dos pesos-pesados pela primeira vez, em 1964?|Sonny Liston|Joe Frazier|George Foreman|Floyd Patterson
+otqa:15d1d0fce3|3|Quem Muhammad Ali venceu em 1974, na "Luta na Selva", para recuperar o título dos pesos-pesados?|George Foreman|Joe Frazier|Ken Norton|Sonny Liston
+otqa:8933a41e52|4|Qual campeão dos pesos-pesados se aposentou invicto e morreu depois num acidente de avião?|Rocky Marciano|Floyd Patterson|Joe Louis|Jack Dempsey
+otqa:e40be407c9|3|Qual ator, ex-jogador de futebol americano, interpretou o boxeador Apollo Creed nos filmes de Rocky?|Carl Weathers|Mr. T|Dolph Lundgren|Burt Young
+@tema tenis-e-golfe
+otqa:f361ce7b9f|4|Qual tenista alemão tinha o apelido de "Boom Boom" por causa do saque?|Boris Becker|Michael Stich|Ivan Lendl|Pete Sampras
+otqa:836d605a18|2|Em qual país surgiu o golfe?|Escócia|Irlanda|Inglaterra|Holanda|País onde nasceu o golfe
+otqa:745b317fb6|5|Quantos torneios "major" tem o golfe masculino por ano?|4|5|6|3
+@tema futebol
+otqa:527ef894b7|2|Qual craque brasileiro trocou o PSG pelo Barcelona em 2003 e foi eleito o melhor do mundo em 2004 e 2005?|Ronaldinho|Rivaldo|Ronaldo|Kaká
+otqa:d1209e5e83|3|Qual alemão foi campeão do mundo como jogador (1974) e como técnico (1990)?|Franz Beckenbauer|Gerd Müller|Jürgen Klinsmann|Lothar Matthäus
+otqa:dc9452151a|2|O filme "Driblando o Destino" (Bend It Like...) tem no título original o nome de qual jogador inglês?|David Beckham|Wayne Rooney|Michael Owen|Steven Gerrard
+otqa:3be927552c|3|Qual craque holandês, revelado pelo Ajax, deu nome a um drible famoso?|Johan Cruyff|Marco van Basten|Ruud Gullit|Dennis Bergkamp
+otqa:e7aafad702|3|Qual craque argentino foi vendido ao Barcelona em 1982 por um valor recorde?|Diego Maradona|Mario Kempes|Gabriel Batistuta|Daniel Passarella
+otqa:eee641c297|2|Qual ponta brasileiro, de pernas tortas, foi bicampeão do mundo (1958 e 1962)?|Garrincha|Zagallo|Didi|Vavá|Anjo de pernas tortas
+otqa:346cac4183|3|Qual craque italiano foi vendido pela Fiorentina à Juventus em 1990 e perdeu o pênalti decisivo na final da Copa de 1994?|Roberto Baggio|Paolo Maldini|Franco Baresi|Alessandro Del Piero
+otqa:1a58c25b38|4|Qual clube de Londres tem dois martelos cruzados no escudo?|West Ham|Arsenal|Chelsea|Tottenham
+otqa:9b2e68e809|3|O nome do Bayern, clube de Munique, quer dizer o quê?|Baviera, o estado alemão|Urso, em alemão antigo|Bairro, em alemão|Campeão, em alemão
+otqa:b3845bfb99|2|As seleções de qual país são chamadas de "Squadra Azzurra"?|Itália|França|Grécia|Argentina
+otqa:d32c85ddbf|3|Quem ganhou a Bola de Ouro de melhor jogador da Copa de 2006, apesar de expulso na final?|Zinédine Zidane|Fabio Cannavaro|Gianluigi Buffon|Andrea Pirlo
+otqa:0b64c0ff5c|4|Quem foi o artilheiro da Copa do Mundo de 2006?|Miroslav Klose|Ronaldo|Thierry Henry|Luca Toni
+otqa:d1acd542a5|5|Qual seleção não levou nenhum gol na Copa de 2006 e mesmo assim foi eliminada (nos pênaltis)?|Suíça|Itália|Portugal|Ucrânia
+@tema atletismo-e-outros
+otqa:10c3c338a7|2|Quem ganhou sete títulos mundiais de Fórmula 1, cinco deles seguidos pela Ferrari?|Michael Schumacher|Ayrton Senna|Alain Prost|Fernando Alonso|Heptacampeão alemão da F1
+otqa:65a9c31b6a|4|Qual corredor etíope, dono de dois ouros olímpicos nos 10.000 m, é um dos maiores fundistas da história?|Haile Gebrselassie|Paul Tergat|Hicham El Guerrouj|Abebe Bikila
+otqa:477905e624|3|Quem foi o primeiro a correr uma milha em menos de 4 minutos, em 1954?|Roger Bannister|Jesse Owens|Paavo Nurmi|Emil Zátopek
+otqa:4fd502201d|4|Nos Jogos de Pequim 2008, Usain Bolt quebrou o recorde mundial dos 200 m com qual tempo?|19,30 s|19,80 s|9,69 s|20,10 s
+otqa:ea9888b339|5|Em qual modalidade a Índia ganhou seu primeiro ouro olímpico individual, em 2008?|Tiro|Tênis de mesa|Luta|Badminton
+otqa:554b622354|3|Qual esporte de inverno, nascido de um treino de soldados noruegueses, junta esqui cross-country e tiro?|Biatlo|Combinado nórdico|Skeleton|Duatlo
+otqa:9390bf3691|4|Na patinação artística, qual é o salto com meia volta a mais, considerado o mais difícil?|Axel|Salchow|Flip|Lutz
+otqa:a259b55862|5|Qual esporte jogado a cavalo é o esporte nacional da Argentina?|Pato|Polo aquático|Hipismo|Rodeio
+otqa:637bab436b|5|Qual foi a primeira edição dos Jogos Olímpicos boicotada por mais de um país?|Melbourne 1956|Moscou 1980|Berlim 1936|Los Angeles 1984
+@tema futebol
+otqa:8ca8992602|4|Qual jogador inglês foi expulso nas quartas de final da Copa de 2006, contra Portugal, depois de pisar em Ricardo Carvalho?|Wayne Rooney|David Beckham|Steven Gerrard|Frank Lampard
+otqa:2614a83f8c|5|Quem marcou o primeiro gol da Itália, no fim da prorrogação, na semifinal da Copa de 2006 contra a Alemanha?|Fabio Grosso|Alessandro Del Piero|Andrea Pirlo|Francesco Totti
+otqa:88ac7b1b9f|4|Em qual estádio foi a final da Copa do Mundo de 2006?|Estádio Olímpico de Berlim|Allianz Arena, em Munique|Signal Iduna Park, em Dortmund|Volksparkstadion, em Hamburgo
+otqa:418bca78fc|2|Em que ano a Inglaterra foi sede e campeã da Copa do Mundo?|1966|1958|1970|1974
+otqa:2ecac40211|1|Quem fez o gol da "mão de Deus" na Copa de 1986?|Diego Maradona|Pelé|Paolo Rossi|Michel Platini|Gol da mão de Deus
+otqa:346ef30dda|2|Qual seleção venceu o Brasil no Maracanã e foi campeã da Copa de 1950?|Uruguai|Argentina|Itália|Suécia|Maracanazo
+otqa:a760ccf801|3|Qual seleção ficou famosa pelo "futebol total" e foi vice nas Copas de 1974 e 1978?|Holanda|Alemanha|Hungria|Argentina|Laranja Mecânica
+otqa:832f48bc72|3|Qual seleção ganhou sua primeira Copa do Mundo em casa, em 1978?|Argentina|Alemanha|Itália|Uruguai
+otqa:8e0c6a00d2|3|Qual seleção asiática surpreendeu e chegou à semifinal da Copa de 2002, jogando em casa?|Coreia do Sul|Japão|China|Arábia Saudita
+otqa:fb99403c5e|4|Qual seleção, considerada uma das maiores da história, perdeu a final de 1954 para a Alemanha Ocidental?|Hungria|Brasil|Uruguai|Áustria
+otqa:efa7a44f3d|1|Contra quem o Brasil venceu a final da Copa de 2002, conquistando o penta?|Alemanha|Itália|França|Turquia
+otqa:c5475a992b|2|Qual craque brasileiro tem o nome de batismo Ronaldo Luís Nazário de Lima?|Ronaldo|Ronaldinho|Rivaldo|Romário
+otqa:bd56be97c2|1|Qual era o apelido de Ronaldo, artilheiro do penta?|Fenômeno|Baixinho|Imperador|Animal
+otqa:773994bf38|3|Em qual clube europeu Ronaldinho estreou, em 2001?|Paris Saint-Germain|Barcelona|Milan|Porto
+otqa:2619330575|3|Qual atacante brasileiro brilhou no "Dream Team" do Barcelona em 1993-94, com 30 gols em 33 jogos?|Romário|Ronaldo|Rivaldo|Bebeto
+otqa:82705b68fd|3|Manoel Francisco dos Santos é o nome de batismo de qual craque brasileiro?|Garrincha|Pelé|Didi|Nilton Santos
+otqa:9df42d9149|1|Qual clube contratou Pelé quando ele tinha só 15 anos?|Santos|Corinthians|Palmeiras|Flamengo
+otqa:ccf7873a12|1|Quem foi o primeiro jogador a marcar mil gols?|Pelé|Romário|Puskás|Gerd Müller
+otqa:e47f3306d1|3|Qual clube brasileiro ganhou o primeiro Mundial de Clubes organizado pela FIFA, em 2000?|Corinthians|São Paulo|Vasco|Santos
+otqa:622f63f51d|3|A família de Zinédine Zidane veio de qual país?|Argélia|Marrocos|Tunísia|Senegal
+otqa:e0c55f23b5|4|Em qual destes clubes Maradona NÃO jogou?|Real Madrid|Napoli|Barcelona|Sevilla
+otqa:27efc1dbcd|4|Qual goleiro soviético era chamado de "Aranha Negra"?|Lev Yashin|Dino Zoff|Gordon Banks|Rinat Dasaev
+otqa:b1a1b8f1c5|4|Qual ídolo do Manchester United sobreviveu ao acidente de avião do clube em Munique, em 1958?|Bobby Charlton|George Best|Denis Law|Stanley Matthews
+otqa:a97a17d9b6|3|Qual craque português, nascido em Moçambique, era chamado de "Pantera Negra" ou "Pérola Negra"?|Eusébio|Figo|Cristiano Ronaldo|Deco
+otqa:bb684ba2e7|4|Qual craque húngaro, ídolo do Real Madrid, era chamado de "Major Galopante" e dá nome ao prêmio de gol mais bonito?|Ferenc Puskás|Sándor Kocsis|Alfredo Di Stéfano|Nándor Hidegkuti
+otqa:70ea3fc30f|4|Qual craque francês foi artilheiro do Italiano por três temporadas seguidas (1983 a 1985) pela Juventus?|Michel Platini|Jean-Pierre Papin|Zinédine Zidane|Just Fontaine
+otqa:f35e7f037a|4|Qual atacante holandês do Milan foi eleito o melhor da Europa em 1988, 1989 e 1992?|Marco van Basten|Ruud Gullit|Frank Rijkaard|Dennis Bergkamp
+otqa:77526eef08|3|Qual zagueiro italiano passou os 25 anos de carreira no Milan?|Paolo Maldini|Franco Baresi|Fabio Cannavaro|Alessandro Nesta
+otqa:69dceab384|4|Em que ano foi fundada a FIFA?|1904|1930|1914|1888
+otqa:e2f053c9bc|5|Onde foi fundado o clube de futebol mais antigo do mundo, em 1857?|Sheffield, Inglaterra|Londres, Inglaterra|Glasgow, Escócia|Gênova, Itália
+@tema lutas
+otqa:3fb069cd73|2|Qual era o apelido do boxeador Mike Tyson?|Iron Mike|Mão de Pedra|O Maior|Bombardeiro
+otqa:4d5fb1ce07|2|Qual boxeador foi eleito o Desportista do Século pela Sports Illustrated e pela BBC em 1999?|Muhammad Ali|Mike Tyson|Rocky Marciano|Sugar Ray Leonard
+otqa:9d971275c6|2|O vale-tudo deu origem a qual esporte?|MMA (artes marciais mistas)|Jiu-jítsu|Kickboxing|Luta greco-romana
+@tema tenis-e-golfe
+otqa:04811fba97|1|Em que tipo de quadra se joga Wimbledon?|Grama|Saibro|Quadra dura|Carpete
+otqa:da9362437f|4|Qual tenista alemão ganhou Wimbledon com só 17 anos, em 1985?|Boris Becker|Michael Stich|Björn Borg|Stefan Edberg
+otqa:5639cfb494|4|Qual tenista alemã ganhou sete vezes Wimbledon, a primeira em 1988?|Steffi Graf|Martina Navratilova|Monica Seles|Chris Evert
+otqa:75388bf83a|5|Qual tenista ganhou os quatro Grand Slams no mesmo ano duas vezes (1962 e 1969)?|Rod Laver|Björn Borg|Roger Federer|Pete Sampras
+otqa:a7343a2ad6|5|Qual campo de golfe, na Escócia, é chamado de "casa do golfe"?|St. Andrews|Augusta|Pebble Beach|Turnberry
+@tema olimpiadas
+otqa:f58f1fc566|2|Quem foi a primeira ginasta a receber nota 10, em 1976?|Nadia Comaneci|Olga Korbut|Simone Biles|Mary Lou Retton
+otqa:9a5b753029|5|Em Pequim 2008, Michael Phelps ganhou oito ouros. Em quantas dessas provas houve recorde mundial?|7|8|5|3
+otqa:ef905dba8b|4|Por quanto Michael Phelps venceu Milorad Čavić nos 100 m borboleta em Pequim 2008?|Um centésimo de segundo|Um décimo de segundo|Meio segundo|Um segundo
+otqa:08fa1dda53|1|Qual país recebeu os Jogos Olímpicos de 1992?|Espanha|Coreia do Sul|Estados Unidos|Austrália
+otqa:e01974b145|2|Qual país asiático recebeu os Jogos Olímpicos de 1988?|Coreia do Sul|Japão|China|Índia
+otqa:1ac1268a6f|3|Os Jogos Olímpicos de 1980, boicotados pelos Estados Unidos, foram em qual país?|União Soviética|Alemanha Oriental|Polônia|Iugoslávia
+@tema atletismo-e-outros
+otqa:e061e07244|5|Por qual equipe Ayrton Senna estreou na Fórmula 1, em 1984?|Toleman|Lotus|McLaren|Williams
+otqa:358bf19069|4|Bill Bowerman fundou a Nike junto com quem?|Phil Knight|Adi Dassler|Michael Jordan|Rudolf Dassler
+otqa:9bede10202|2|Qual esporte de gelo lembra boliche com vassouras?|Curling|Hóquei|Biatlo|Bobsled
+otqa:b8c335c86c|2|Quantos jogadores cada time tem em quadra no handebol?|7|6|5|11
