@@ -77,6 +77,9 @@ describe('dica do Sudoku', () => {
         expect(grade[d.casa]).toBe(0);
         expect(d.digito).toBe(q.solucao[d.casa]);
         expect(d.explicacao.length).toBeGreaterThan(20);
+        // O número da dica está entre as notas certas, e nenhuma nota eliminada é da solução.
+        expect(d.candidatos[d.casa] & (1 << d.digito)).toBeTruthy();
+        for (const [c, dig] of d.eliminadas) expect(q.solucao[c]).not.toBe(dig);
         if (d.tecnica === 'Dica direta') diretas++;
         grade[d.casa] = d.digito;
       }

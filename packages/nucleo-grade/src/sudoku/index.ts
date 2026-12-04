@@ -647,6 +647,10 @@ export interface DicaSudoku {
   explicacao: string;
   /** Casas que ajudam a ver o raciocínio (a unidade, o par, o X-wing). */
   destaque: number[];
+  /** Candidatos de cada casa vazia antes do raciocínio (máscara de bits, bit d = dígito d): as notas certas. */
+  candidatos: number[];
+  /** Notas que o raciocínio elimina: [casa, dígito]. */
+  eliminadas: [number, number][];
 }
 
 const nomeCasa = (i: number) => `linha ${Math.floor(i / 9) + 1}, coluna ${(i % 9) + 1}`;
@@ -677,7 +681,7 @@ export function dicaSudoku(regras: Regra[], grade: number[], pistas: Pistas | Ga
     ? [...UNIDADES, { nome: 'diagonal principal', casas: Array.from({ length: 9 }, (_, k) => k * 10) }, { nome: 'diagonal secundária', casas: Array.from({ length: 9 }, (_, k) => k * 8 + 8) }]
     : UNIDADES;
 
-  const procurar = (m: number[]): DicaSudoku | null => {
+  const procurar = (m: number[]): Omit<DicaSudoku, 'candidatos' | 'eliminadas'> | null => {
     const antes = passos.length ? `${passos.map((p) => p.texto).join(' ')} Com isso, ` : '';
     const tecnicaAntes = passos.length ? `${passos[passos.length - 1].tecnica} → ` : '';
     const dest = passos.flatMap((p) => p.destaque);
@@ -707,6 +711,11 @@ export function dicaSudoku(regras: Regra[], grade: number[], pistas: Pistas | Ga
   };
 
   const m = Array.from(cand);
+  const completar = (r: Omit<DicaSudoku, 'candidatos' | 'eliminadas'>): DicaSudoku => {
+    const eliminadas: [number, number][] = [];
+    for (let i = 0; i < 81; i++) for (let d = 1; d <= 9; d++) if (cand[i] & bit(d) && !(m[i] & bit(d))) eliminadas.push([i, d]);
+    return { ...r, candidatos: Array.from(cand), eliminadas };
+  };
   let achou = procurar(m);
   // Técnicas que só cortam candidatos, uma por vez, até aparecer uma jogada simples.
   for (let volta = 0; !achou && volta < 12; volta++) {
@@ -715,14 +724,14 @@ export function dicaSudoku(regras: Regra[], grade: number[], pistas: Pistas | Ga
     passos.push(passo);
     achou = procurar(m);
   }
-  if (achou) return achou;
+  if (achou) return completar(achou);
   // Nada simples: o número da solução na casa com menos candidatos.
   let melhor = -1;
   for (let i = 0; i < 81; i++) if (!grade[i] && (melhor < 0 || contar(cand[i]) < contar(cand[melhor]))) melhor = i;
-  return {
+  return completar({
     casa: melhor, digito: solucao[melhor], tecnica: 'Dica direta', destaque: [],
     explicacao: `Daqui para a frente só com técnicas avançadas (cadeias ou interação entre regras). Para destravar: na ${nomeCasa(melhor)} vai o ${solucao[melhor]}.`,
-  };
+  });
 
   function parNu(k: number[]) {
     for (const u of unidades) {

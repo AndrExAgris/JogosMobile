@@ -546,11 +546,30 @@
 </Dialogo>
 
 <Dialogo aberto={dica !== null} titulo={dica ? dica.tecnica : ''} folha aoFechar={() => (dica = null)}>
-  {#if dica}
+  {#if dica && e}
+    {@const elim = new Set(dica.eliminadas.map(([c, d]) => c * 10 + d))}
+    <!-- Mini tabuleiro da dica: as notas certas em todas as casas vazias, o número a colocar em destaque
+         e, em vermelho e riscadas, as notas que o raciocínio elimina. -->
+    <div class="ja-dica-grade" aria-hidden="true">
+      {#each e.grade as v, i (i)}
+        <span class="ja-dica-casa" data-alvo={i === dica.casa || undefined} data-destaque={destaqueDica.has(i) || undefined}
+          data-borda-d={i % 9 === 2 || i % 9 === 5 || undefined} data-borda-b={Math.floor(i / 9) === 2 || Math.floor(i / 9) === 5 || undefined}>
+          {#if v}<b>{v}</b>
+          {:else if i === dica.casa}<b class="ja-dica-numero">{dica.digito}</b>
+          {:else}
+            <span class="ja-dica-notas">
+              {#each DIGITOS as d (d)}<i data-elim={elim.has(i * 10 + d) || undefined}>{dica.candidatos[i] & (1 << d) || elim.has(i * 10 + d) ? d : ''}</i>{/each}
+            </span>
+          {/if}
+        </span>
+      {/each}
+    </div>
     <p>{dica.explicacao}</p>
+    {#if dica.eliminadas.length}<p class="ja-dica ja-sem-margem">Em vermelho, as notas que saem pelo raciocínio.</p>{/if}
+    <p class="ja-sem-margem"><strong>Colocar o {dica.digito} na casa destacada?</strong></p>
     <div class="grupo-acoes">
-      <button class="botao" type="button" onclick={() => (dica = null)}><span>Fechar</span></button>
-      <button class="botao botao-primario" type="button" onclick={usarDica}><Icone nome="pencil" /><span>Escrever o {dica.digito}</span></button>
+      <button class="botao" type="button" onclick={() => (dica = null)}><span>Agora não</span></button>
+      <button class="botao botao-primario" type="button" onclick={usarDica}><Icone nome="pencil" /><span>Colocar o {dica.digito}</span></button>
     </div>
   {/if}
 </Dialogo>
