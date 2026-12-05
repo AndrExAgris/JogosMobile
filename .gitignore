@@ -27,9 +27,6 @@ keystore.properties
 .env
 .env.*
 
-# Docker
-docker-data/
-
 # Sistema
 .DS_Store
 Thumbs.db
