@@ -1,18 +1,25 @@
 # Minijogos
 
-Coleção de minijogos simples e conhecidos (Minas, Sudoku, paciência, xadrez...), em português do Brasil, com um visual único, para jogar sozinho ou a dois no mesmo aparelho. Funciona sem internet.
+Coleção de minijogos simples e conhecidos (Sudoku, Campo Minado, paciência, Truco, xadrez...), em português do Brasil, com um visual único. Dá para jogar sozinho, contra o computador, com outras pessoas no mesmo celular ou cada um no seu, pela rede local. É um app Android que funciona totalmente sem internet.
 
-O mesmo código vira um site (PWA, que pode ser instalado pelo navegador) e um app Android.
+## Quem fez
 
-**Jogar no navegador:** https://andrexagris.github.io/JogosMobile/
+- **Ideia, design, análise e testes: André** ([AndrExAgris](https://github.com/AndrExAgris)). Ele escolhe os jogos, desenha como cada um deve ficar e funcionar, joga nos celulares e aponta o que mudar.
+- **Programação: [Claude Code](https://claude.com/claude-code)**, o assistente de programação da Anthropic. Ele escreve o código a partir das ideias, das decisões e dos testes do André.
 
-Código aberto sob a licença [GPL-3.0](LICENSE). Créditos de terceiros em [CREDITS.md](CREDITS.md).
+O projeto é **código aberto**, sob a licença [GPL-3.0](LICENSE): qualquer pessoa pode ler, estudar, alterar e redistribuir o código nos termos da licença. Os créditos de terceiros (cartas, ícones, bancos de dados, bibliotecas) estão em [CREDITS.md](CREDITS.md) e na tela **Sobre** do app.
 
-Programado com o [Claude Code](https://claude.com/claude-code), o assistente de programação da Anthropic, a partir das decisões e dos testes do André.
+## Instalar no Android pelo Obtainium
+
+1. Instale o [Obtainium](https://github.com/ImranR98/Obtainium) no celular.
+2. Toque em **Adicionar app** e cole `https://github.com/AndrExAgris/JogosMobile`.
+3. Confirme. O Obtainium baixa o `.apk` do último release (`minijogos-vX.Y.Z.apk`) e avisa quando sair versão nova.
+
+Requer Android 7.0 ou mais novo.
 
 ## Jogos
 
-60 jogos, em 10 categorias (Lógica, Números, Mover e encaixar, Palavras, Conhecimento e memória, Em grupo, Geografia, Paciência, Cartas e peças, Tabuleiro e dados). Os dez principais:
+69 jogos, em 10 categorias (Lógica, Números, Mover e encaixar, Palavras, Conhecimento e memória, Em grupo, Geografia, Paciência, Cartas e peças, Tabuleiro e dados). Os dez principais:
 
 1. **Sudoku**, clássico ou com regras combinadas (killer, termômetro, Kropki, XV, anti-cavalo e outras), com dica que explica a próxima jogada.
 2. **Campo Minado**, sem chute: todo tabuleiro tem solução lógica.
@@ -21,15 +28,22 @@ Programado com o [Claude Code](https://claude.com/claude-code), o assistente de 
 5. **Quiz**, com mais de 5 mil perguntas em seis categorias, sozinho ou em grupo.
 6. **Paciência** (Klondike), além de Spider, FreeCell e Mahjong Paciência.
 7. **Truco** paulista, contra o computador ou em rede.
-8. **Xadrez**, contra o computador, no mesmo aparelho ou em rede.
-9. **Dominó**, de 2 a 4, com duplas.
-10. **Blocos**, de encaixar peças na grade 9 × 9.
+8. **Canastra** em duplas, com morto, e **Pife**, contra o computador ou em rede.
+9. **Xadrez**, contra o computador, no mesmo aparelho ou em rede.
+10. **Dominó**, de 2 a 4, com duplas.
 
-E mais 50: Nonograma, Charada de Einstein, Quem Quer Ter um Milhão, Adivinhe o Filme, Pôquer (Texas Hold'em e Fechado), Mahjong, Go, Ludo, Batalha Naval, sete jogos de geografia, jogos de grupo como Impostor e Stop, entre outros.
+E mais 58, entre eles:
+
+- **Lógica e números:** Nonograma, Charada de Einstein, Akari, Tendas, Pontes, Rainhas, Slitherlink, Sumplete, 2048, Blocos.
+- **Palavras:** Forca (sozinho ou a dois), Escada de Palavras, Criptograma, Roda de Letras.
+- **Ação:** Cobrinha e Quebra-Tijolos.
+- **Conhecimento:** Quem Quer Ter um Milhão, Adivinhe o Filme e sete jogos de geografia.
+- **Em grupo:** Impostor, Quem Sou Eu, Mímica e Desenho, Stop.
+- **Cartas e tabuleiro:** Pôquer (Texas Hold'em e Fechado), Mahjong, Gamão, Go, Damas, Ludo, Batalha Naval, General, Dado Mentiroso.
 
 Contra o computador (fácil, médio e difícil) em quase todos os jogos para dois ou mais. O computador é próprio do projeto (minimax com poda alfa-beta num Web Worker nos jogos de tabuleiro; regras e simulação nas cartas), sem motor externo.
 
-Multiplayer local, cada um no seu celular, na mesma rede Wi-Fi ou numa rede criada pelo host, sem internet: tabuleiros, cartas (Truco, Pôquer, Mahjong, Dominó), dados, Quiz e Impostor.
+Multiplayer local, cada um no seu celular, na mesma rede Wi-Fi ou numa rede criada pelo host, sem internet: tabuleiros, cartas (Truco, Canastra, Pife, Pôquer, Mahjong, Dominó), dados, Quiz e Impostor.
 
 ## Bancos de dados
 
@@ -45,30 +59,6 @@ node tools/dados/dificuldade.mjs  # nota de dificuldade (1 a 5) das perguntas, u
 
 As cartas do Quem Sou Eu (`data/quem-sou-eu/`) foram escritas para o projeto.
 
-## Instalar no Android pelo Obtainium
-
-1. Instale o [Obtainium](https://github.com/ImranR98/Obtainium) no celular.
-2. Toque em **Adicionar app** e cole `https://github.com/AndrExAgris/JogosMobile`.
-3. Confirme. O Obtainium baixa o `.apk` do último release (`minijogos-vX.Y.Z.apk`) e avisa quando sair versão nova.
-
-Requer Android 7.0 ou mais novo.
-
-## Rodar o site no servidor
-
-Precisa de Docker com o plugin compose.
-
-```sh
-make up          # build e sobe em http://localhost:8080
-make up PORTA=9000
-make logs        # segue os logs
-make status      # estado do container
-make update      # git pull, rebuild e sobe
-make down        # para e remove o container
-make clean       # remove container, imagem e volumes
-```
-
-O container é só um nginx servindo arquivos estáticos. O progresso fica no aparelho de cada pessoa (IndexedDB), nunca no servidor.
-
 ## Desenvolvimento
 
 Precisa de Node 20.19 ou mais novo (22 recomendado) e do pnpm, que vem com o Node pelo corepack (`corepack enable`).
@@ -78,7 +68,7 @@ make dev         # servidor de desenvolvimento
 make test        # testes dos núcleos (Vitest)
 make lint        # ESLint
 make typecheck   # TypeScript e svelte-check
-make build       # build do site em apps/web/dist
+make build       # build web em apps/web/dist (base do APK e da versão de testes)
 make apk         # APK de debug (precisa do Android SDK e do Node 22)
 ```
 
@@ -92,15 +82,14 @@ packages/nucleo-*/     lógica pura de cada família de jogos (grade, cartas, da
 packages/geo/          países, mapas e bandeiras
 tools/dados/           scripts que montam os bancos de data/
 tools/icones/          ícones do app e dos jogos (game-icons.net e desenhos próprios)
-docker/                Dockerfile e configuração do nginx
 ```
 
 Cada jogo tem um núcleo de lógica pura (regras, gerador, solucionador e testes), separado da interface. Geradores lentos (Sudoku com regras, Nonograma, Charada) e o computador rodam num Web Worker.
 
 ## Publicação
 
-- **Site:** cada push na `main` publica o app no GitHub Pages (`.github/workflows/pages.yml`).
 - **APK:** uma tag `vX.Y.Z` gera o APK assinado e anexa ao release como `minijogos-vX.Y.Z.apk` (`.github/workflows/release.yml`). A chave de assinatura fica nos secrets do repositório e num backup fora dele; sem a mesma chave, o Android não aceita a atualização.
+- **Versão de testes:** cada push na `main` publica uma versão web no GitHub Pages (`.github/workflows/pages.yml`), usada para testar no navegador. O alvo do projeto é o app Android.
 
 ## Progresso
 
