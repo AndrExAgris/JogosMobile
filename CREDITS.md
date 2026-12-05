@@ -31,10 +31,10 @@ Código, dados e recursos de terceiros usados no Minijogos. Cada item vem com a 
 | Baralho padrão (`apps/web/src/assets/cartas/padrao/`, WebP gerados no projeto Assistente de Tabuleiro) | AustinGabriel (Public Domain and CC0 Playing Cards) | CC0 1.0 | https://github.com/AustinGabriel/Public-Domain-and-CC0-Playing-Cards |
 | Baralho espanhol (`apps/web/src/assets/cartas/espanhol/`, moedas de ouros redesenhadas no projeto Assistente de Tabuleiro) | Basquetteur e Germarquezm (Wikimedia Commons), vetorizadas por gjenkins20 | CC BY-SA 3.0 | https://github.com/gjenkins20/spanish-playing-cards-svg |
 | Peças de Mahjong (`apps/web/src/assets/mahjong/`, conjunto de Hong Kong) | samoheen (mahjong-tiles) | CC0 1.0 | https://github.com/samoheen/mahjong-tiles |
+| Frases do Criptograma (`data/criptograma/frases.txt`): provérbios populares e citações de autores em domínio público, traduzidas para o projeto | Minijogos | GPL-3.0 (provérbios e originais em domínio público) | este repositório |
 
 O ícone do app (`tools/icones/icone.svg`) e as miniaturas dos jogos (`apps/web/src/jogos/Miniatura.svelte`) são desenhos próprios do projeto, sob GPL-3.0. As cartas do Quem Sou Eu (`data/quem-sou-eu/`) também foram escritas para o projeto.
 
 Os textos das licenças das fontes e dos ícones estão em `packages/ui/open-design/licencas/` e `packages/ui/icones/LICENSE`. O aviso de copyright do Simon Tatham está no topo de `packages/nucleo-grade/src/minas/gerador.ts`.
 
 Bibliotecas usadas no build e no app (Svelte, Vite, Capacitor, Workbox e outras) vêm pelo npm, cada uma com sua licença no próprio pacote; todas são MIT, Apache 2.0, BSD ou ISC.
-| Frases do Criptograma (`data/criptograma/frases.txt`): provérbios populares e citações de autores em domínio público, traduzidas para o projeto | Minijogos | GPL-3.0 (provérbios e originais em domínio público) | este repositório |
