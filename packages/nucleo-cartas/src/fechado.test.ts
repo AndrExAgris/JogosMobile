@@ -49,7 +49,7 @@ describe('pôquer fechado', () => {
         expect(fichasNaMesa(e)).toBe(FICHAS_INICIAIS * j);
         passos++;
       }
-      if (e.vencedor === null) e = retirarFechado(retirarFechado(e, 1), 0);
+      if (e.vencedor === null) expect(typeof retirarFechado(retirarFechado(e, 1), 0)).toBe('object');
       expect(passos).toBeGreaterThan(5);
     }
   });

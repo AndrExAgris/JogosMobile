@@ -254,8 +254,9 @@ export function retirarFechado(e: EstadoFechado, assento: number): EstadoFechado
 export type VisaoFechado = Omit<EstadoFechado, 'cartas' | 'monte' | 'descartes'> & { cartas: (CartaPoquer[] | number)[]; monte: number };
 
 export function visaoFechado(e: EstadoFechado, assento: number): VisaoFechado {
-  const { descartes: _d, ...resto } = e;
-  return { ...resto, cartas: e.cartas.map((c, i) => (i === assento ? c : c.length)), monte: e.monte.length };
+  const resto: Partial<EstadoFechado> = { ...e };
+  delete resto.descartes;
+  return { ...(resto as Omit<EstadoFechado, 'descartes'>), cartas: e.cartas.map((c, i) => (i === assento ? c : c.length)), monte: e.monte.length };
 }
 
 // --- Computador ---
