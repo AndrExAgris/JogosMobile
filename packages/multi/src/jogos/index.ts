@@ -20,8 +20,9 @@ import { velhaMulti } from './velha.ts';
 import { pontinhosMulti } from './pontinhos.ts';
 import { dominoMulti } from './domino.ts';
 import { mahjongMulti } from './mahjong.ts';
+import { gamaoMulti } from './gamao.ts';
 
-export { damasMulti, generalMulti, goMulti, impostorMulti, ludoMulti, mentirosoMulti, navalMulti, poquerMulti, poquerFechadoMulti, quizMulti, quatroMulti, reversiMulti, trilhaMulti, trucoMulti, urMulti, xadrezMulti, velhaMulti, pontinhosMulti, dominoMulti, mahjongMulti };
+export { damasMulti, generalMulti, goMulti, impostorMulti, ludoMulti, mentirosoMulti, navalMulti, poquerMulti, poquerFechadoMulti, quizMulti, quatroMulti, reversiMulti, trilhaMulti, trucoMulti, urMulti, xadrezMulti, velhaMulti, pontinhosMulti, dominoMulti, mahjongMulti, gamaoMulti };
 export type { EstadoMahjongMulti } from './mahjong.ts';
 export type { AcaoVelha } from './velha.ts';
 export type { AcaoPontinhos } from './pontinhos.ts';
@@ -33,6 +34,7 @@ export type { AcaoDamas, EstadoDamasMulti } from './damas.ts';
 export type { AcaoReversi, EstadoReversiMulti } from './reversi.ts';
 export type { AcaoGo, EstadoGoMulti } from './go.ts';
 export type { AcaoUr, EstadoUrMulti } from './ur.ts';
+export type { AcaoGamao, EstadoGamaoMulti } from './gamao.ts';
 export type { AcaoMentiroso, EstadoMentirosoMulti } from './mentiroso.ts';
 export type { AcaoGeneral, EstadoGeneralMulti } from './general.ts';
 export type { AcaoQuiz, EstadoQuiz, PerguntaQuiz } from './quiz.ts';
@@ -42,5 +44,5 @@ export type { AcaoLudo, EstadoLudoMulti } from './ludo.ts';
 export { frotaValida } from './naval.ts';
 
 export const JOGOS_MULTI: Record<string, QualquerJogo> = Object.fromEntries(
-  [trilhaMulti, xadrezMulti, damasMulti, quatroMulti, reversiMulti, goMulti, urMulti, navalMulti, mentirosoMulti, generalMulti, quizMulti, impostorMulti, trucoMulti, poquerMulti, poquerFechadoMulti, ludoMulti, velhaMulti, pontinhosMulti, dominoMulti, mahjongMulti].map((j) => [j.id, j]),
+  [trilhaMulti, xadrezMulti, damasMulti, quatroMulti, reversiMulti, goMulti, urMulti, navalMulti, mentirosoMulti, generalMulti, quizMulti, impostorMulti, trucoMulti, poquerMulti, poquerFechadoMulti, ludoMulti, velhaMulti, pontinhosMulti, dominoMulti, mahjongMulti, gamaoMulti].map((j) => [j.id, j]),
 );

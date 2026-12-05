@@ -3,7 +3,7 @@ import { posicionar } from '@ja/nucleo-tabuleiro/naval';
 import { partidaComBots } from './bots.ts';
 import type { Cliente } from './cliente.ts';
 import type { Host } from './host.ts';
-import { damasMulti, frotaValida, generalMulti, mentirosoMulti, goMulti, navalMulti, reversiMulti, trilhaMulti, urMulti, xadrezMulti, type VisaoNaval } from './jogos/index.ts';
+import { damasMulti, frotaValida, generalMulti, mentirosoMulti, goMulti, navalMulti, reversiMulti, trilhaMulti, urMulti, xadrezMulti, gamaoMulti, type VisaoNaval } from './jogos/index.ts';
 
 const iguais = (host: Host, clientes: Cliente[]) => {
   for (const c of clientes) if (c.situacao === 'conectado') expect(c.partida?.estado).toEqual(host.partidaAtual?.estado);
@@ -95,6 +95,13 @@ describe('jogos de 2 da etapa 9 com bots', () => {
     const b = urMulti.aplicarAcao(e, 0, { lancar: true });
     expect(a).toEqual(b);
   });
+
+  it('gamão: dados iguais no host e nos aparelhos; partidas inteiras terminam', () => {
+    for (let i = 0; i < 4; i++) {
+      const r = partidaComBots({ jogo: gamaoMulti, jogadores: 2, semente: `g${i}`, quedas: i % 2 ? 0.05 : 0, conferir: iguais, maxPassos: 6000 });
+      expect(r.fim).not.toBeNull();
+    }
+  }, 60000);
 
   it('damas: captura obrigatória pela lei da maioria', () => {
     const e = damasMulti.setup(2, {}, 's');

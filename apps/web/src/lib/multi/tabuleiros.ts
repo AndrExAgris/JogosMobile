@@ -42,6 +42,7 @@ export const TABULEIROS: Record<string, Carregar> = {
   pontinhos: () => import('../../jogos/pontinhos/PontinhosMulti.svelte'),
   domino: () => import('../../jogos/domino/DominoMulti.svelte'),
   mahjong: () => import('../../jogos/cartas/mahjong/MahjongMulti.svelte'),
+  gamao: () => import('../../jogos/gamao/GamaoMulti.svelte'),
 };
 
 /** Ícone de cada jogo (o mesmo do catálogo). */

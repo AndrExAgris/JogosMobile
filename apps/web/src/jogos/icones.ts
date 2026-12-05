@@ -18,7 +18,7 @@ export const ICONE_JOGO: Record<string, string> = {
   paciencia: 'card-pickup', spider: 'spider-alt', freecell: 'card-exchange', 'mahjong-paciencia': 'proprio-mahjong-paciencia',
   mahjong: 'proprio-mahjong', truco: 'card-play', poquer: 'poker-hand', 'poquer-fechado': 'poker-hand', 'vinte-e-um': 'ace',
   quatro: 'proprio-quatro', damas: 'proprio-damas', xadrez: 'chess-knight', reversi: 'proprio-reversi', velha: 'tic-tac-toe',
-  pontinhos: 'proprio-pontinhos', trilha: 'proprio-trilha', go: 'proprio-go', ludo: 'pawn', ur: 'backgammon',
+  pontinhos: 'proprio-pontinhos', trilha: 'proprio-trilha', go: 'proprio-go', ludo: 'pawn', ur: 'mayan-pyramid', gamao: 'backgammon',
   naval: 'battleship', domino: 'domino-tiles', general: 'rolling-dices', mentiroso: 'rolling-dice-cup',
   quiz: 'talk',
 };
