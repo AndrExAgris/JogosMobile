@@ -14,7 +14,7 @@ export const USADOS = [
   'talk', 'money-stack', 'clapperboard', 'palette', 'id-card', 'spy', 'drama-masks', 'stop-sign', 'radar-sweep', 'position-marker',
   'south-america', 'flying-flag', 'flag-objective', 'treasure-map', 'magnifying-glass', 'card-pickup', 'spider-alt', 'card-exchange',
   'card-play', 'poker-hand', 'ace', 'chess-knight', 'tic-tac-toe', 'pawn', 'backgammon', 'battleship', 'domino-tiles', 'rolling-dices',
-  'rolling-dice-cup',
+  'rolling-dice-cup', 'snake', 'brick-wall', 'mayan-pyramid', 'secret-book', 'stairs-goal', 'card-draw', 'card-pick',
   // Categorias
   'brain', 'abacus', 'jigsaw-piece', 'open-book', 'graduate-cap', 'three-friends', 'world', 'card-joker', 'card-random', 'chess-queen',
 ];

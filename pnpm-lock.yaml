@@ -65,6 +65,9 @@ importers:
       '@ja/multi':
         specifier: workspace:*
         version: link:../../packages/multi
+      '@ja/nucleo-acao':
+        specifier: workspace:*
+        version: link:../../packages/nucleo-acao
       '@ja/nucleo-cartas':
         specifier: workspace:*
         version: link:../../packages/nucleo-cartas
@@ -171,6 +174,12 @@ importers:
       ws:
         specifier: ^8.23.1
         version: 8.23.1
+
+  packages/nucleo-acao:
+    dependencies:
+      '@ja/contrato':
+        specifier: workspace:*
+        version: link:../contrato
 
   packages/nucleo-cartas:
     dependencies:

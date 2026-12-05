@@ -16,6 +16,7 @@
     "poker-hand",
     "ace",
     "pawn",
+    "snake",
     "brain",
     "jigsaw-piece",
     "open-book",
@@ -45,6 +46,10 @@
     "domino-tiles",
     "rolling-dices",
     "rolling-dice-cup",
+    "brick-wall",
+    "mayan-pyramid",
+    "secret-book",
+    "stairs-goal",
     "abacus",
     "graduate-cap",
     "three-friends",
@@ -70,6 +75,8 @@
     "battleship"
   ],
   "faithtoken": [
+    "card-draw",
+    "card-pick",
     "card-random"
   ]
 }

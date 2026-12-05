@@ -55,6 +55,8 @@ export const GRUPOS: GrupoJogos[] = [
       j('separe', 'Separe as Cores', 'Uma cor em cada tubo', 'test-pipe', '1', () => import('./separe/Separe.svelte')),
       j('rush', 'Desbloqueio', 'Deslize os blocos e liberte a peça', 'arrows-move', '1', () => import('./rush/Rush.svelte')),
       j('setas', 'Livre as Setas', 'Tire as setas na ordem certa', 'arrow-big-right', '1', () => import('./setas/Setas.svelte')),
+      j('cobrinha', 'Cobrinha', 'Coma e cresça sem bater em nada', 'arrows-move', '1', () => import('./cobrinha/Cobrinha.svelte')),
+      j('tijolos', 'Quebra-Tijolos', 'Rebata a bola e derrube a parede', 'arrows-move', '1', () => import('./tijolos/Tijolos.svelte')),
       j('desembaraco', 'Desembaraço', 'Arraste até nenhuma linha cruzar', 'vector-triangle', '1', () => import('./desembaraco/Desembaraco.svelte')),
     ],
   },

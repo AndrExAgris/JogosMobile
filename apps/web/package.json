@@ -34,6 +34,7 @@
     "@ja/contrato": "workspace:*",
     "@ja/geo": "workspace:*",
     "@ja/multi": "workspace:*",
+    "@ja/nucleo-acao": "workspace:*",
     "@ja/nucleo-cartas": "workspace:*",
     "@ja/nucleo-dados": "workspace:*",
     "@ja/nucleo-estado": "workspace:*",
