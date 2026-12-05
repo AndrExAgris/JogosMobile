@@ -33,7 +33,7 @@
     const n = pers.tamanho(Number(op));
     const id = String(n);
     void s.comecar(id, `${n} × ${n}`, async () => {
-      const q = await gerarNoFundo<QuebraLigue>('ligue', [n, sementeNova()]);
+      const q = await gerarNoFundo<QuebraLigue>('ligue', () => [n, sementeNova()]);
       // Cores sorteadas da paleta ampla, uma por número.
       const cores = Array.from({ length: PALETA }, (_, k) => k).sort(() => Math.random() - 0.5);
       return { quebra: { n: q.n, pontas: q.pontas, cores }, estado: { caminhos: {} } };

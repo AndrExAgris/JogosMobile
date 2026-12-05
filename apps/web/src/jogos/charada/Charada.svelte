@@ -43,7 +43,7 @@
     painel = 'lista';
     indiceDica = 0;
     void s.comecar(id, OPCOES.find((o) => o.id === id)!.titulo, async () => {
-      const quebra = (await tirarDaReserva(id)) ?? (await gerarNoFundo<QuebraCharada>('charada', [n, c, sementeNova()]));
+      const quebra = (await tirarDaReserva(id)) ?? (await gerarNoFundo<QuebraCharada>('charada', () => [n, c, sementeNova()]));
       return { quebra, estado: { atrib: quebra.categorias.map(() => new Array(n).fill(-1)), riscadas: [], desc: quebra.categorias.map(() => new Array(n).fill(0)) } };
     });
   }

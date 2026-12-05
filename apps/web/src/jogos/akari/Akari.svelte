@@ -33,7 +33,7 @@
     const n = pers.tamanho(Number(op));
     const id = String(n);
     void s.comecar(id, `${n} × ${n}`, async () => {
-      const q = await gerarNoFundo<QuebraAkari & { solucao: number[] }>('akari', [n, n, sementeNova()]);
+      const q = await gerarNoFundo<QuebraAkari & { solucao: number[] }>('akari', () => [n, n, sementeNova()]);
       return { quebra: { largura: q.largura, altura: q.altura, casas: q.casas, referencia: q.solucao.length }, estado: { lampadas: [], marcas: [] } };
     });
   }

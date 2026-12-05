@@ -29,7 +29,7 @@
   function escolher(id: string) {
     dica = null;
     void s.comecar(id, OPCOES.find((o) => o.id === id)!.titulo, async () => {
-      const r = await gerarNoFundo<Rodada>('conta', [sementeNova(), Number(id)]);
+      const r = await gerarNoFundo<Rodada>('conta', () => [sementeNova(), Number(id)]);
       return { quebra: r, estado: { fichas: r.numeros.map((valor, id) => ({ id, valor })), contas: [], proximoId: 6 } };
     });
   }

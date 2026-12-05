@@ -26,7 +26,7 @@
   function escolher(id: string) {
     const n = pers.tamanho(Number(id));
     void s.comecar(String(n), `${n} × ${n}`, async () => {
-      const q = await gerarNoFundo<QuebraSumplete>('sumplete', [n, sementeNova()]);
+      const q = await gerarNoFundo<QuebraSumplete>('sumplete', () => [n, sementeNova()]);
       return { quebra: q, estado: { marcas: new Array(n * n).fill(0) } };
     });
   }

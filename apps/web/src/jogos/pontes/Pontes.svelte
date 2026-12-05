@@ -28,7 +28,7 @@
 
   function escolher(id: string) {
     void s.comecar(id, TAMANHOS.find((t) => t.id === id)!.titulo, async () => {
-      const q = await gerarNoFundo<QuebraPontes>('pontes', [...PARAM[id], sementeNova()]);
+      const q = await gerarNoFundo<QuebraPontes>('pontes', () => [...PARAM[id], sementeNova()]);
       return { quebra: { largura: q.largura, altura: q.altura, ilhas: q.ilhas }, estado: { pontes: {} } };
     });
     selecionada = -1;

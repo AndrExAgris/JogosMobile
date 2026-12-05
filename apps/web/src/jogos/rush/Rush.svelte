@@ -30,7 +30,7 @@
     try { localStorage.setItem('ja-rush-especialista', especialista ? '1' : ''); } catch { /* sem armazenamento */ }
     const [a, b] = FAIXAS[id];
     void s.comecar(id, id === 'expert' ? 'Especialista' : OPCOES.find((o) => o.id === id)!.titulo, async () => {
-      const r = await gerarNoFundo<{ veiculos: Rush; movimentos: number }>('rush', [a, b, sementeNova(), 4000]);
+      const r = await gerarNoFundo<{ veiculos: Rush; movimentos: number }>('rush', () => [a, b, sementeNova(), 4000]);
       return { quebra: { minimo: r.movimentos }, estado: { veiculos: r.veiculos, movimentos: 0 } };
     });
   }

@@ -19,21 +19,24 @@ export function usarComputador<E, L>(opcoes: {
 }): Computador {
   const s = opcoes.sessao;
   let pensando = $state(false);
+  /** Muda para pedir o lance de novo quando o worker falhou (senão a partida parava na vez do computador). */
+  let tentativa = $state(0);
   $effect(() => {
+    void tentativa;
     const e = s.estado;
     const nivel = s.quebra?.ia;
     if (!e || !nivel || s.fase !== 'jogo' || s.terminou || !opcoes.vez(e)) return;
     let cancelado = false;
     pensando = true;
     const inicio = Date.now();
-    void gerarNoFundo<L>('ia', [opcoes.jogo, $state.snapshot(e), nivel]).then((lance) => {
+    void gerarNoFundo<L>('ia', [opcoes.jogo, $state.snapshot(e), nivel], 'ia').then((lance) => {
       const resto = Math.max(0, (opcoes.atraso ?? 450) - (Date.now() - inicio));
       setTimeout(() => {
         if (cancelado || s.estado !== e) return;
         pensando = false;
         opcoes.aplicar(lance);
       }, resto);
-    }).catch(() => { pensando = false; });
+    }).catch(() => { if (!cancelado) setTimeout(() => { if (!cancelado) tentativa++; }, 1000); });
     return () => { cancelado = true; pensando = false; };
   });
   return {

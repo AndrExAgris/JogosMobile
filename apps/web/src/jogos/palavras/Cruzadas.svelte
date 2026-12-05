@@ -39,7 +39,7 @@
     const nome = NOMES[id];
     if (DENSA[id]) {
       const [n, comuns, pretas] = DENSA[id];
-      void s.comecar(id, nome, async () => ({ quebra: lembrar(await gerarNoFundo<Cruzada>('cruzadaDensa', [n, sementeNova(), 20000, comuns, pretas, await conhecimento(), recentes()])), estado: { letras: {}, verificar: false } }));
+      void s.comecar(id, nome, async () => { const banco = await conhecimento(); return { quebra: lembrar(await gerarNoFundo<Cruzada>('cruzadaDensa', () => [n, sementeNova(), 20000, comuns, pretas, banco, recentes()])), estado: { letras: {}, verificar: false } }; });
       return;
     }
     const [n, lado, comuns] = PARAM[id];

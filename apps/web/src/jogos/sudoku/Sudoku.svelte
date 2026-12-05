@@ -102,7 +102,7 @@
     ativo = 0;
     travado = 0;
     void s.comecar(`${regras.length ? regras.join('+') : 'classico'}-${dificuldade}`, `${nome}, ${nomeDif}`, async () => {
-      const quebra = await gerarNoFundo<Quebra>('sudoku', { regras, dificuldade, semente: sementeNova(), prazo: 5000 });
+      const quebra = await gerarNoFundo<Quebra>('sudoku', () => ({ regras, dificuldade, semente: sementeNova(), prazo: 5000 }));
       return { quebra, estado: { grade: quebra.dadas.slice(), notas: new Array(81).fill(0), erros: 0 } };
     });
   }

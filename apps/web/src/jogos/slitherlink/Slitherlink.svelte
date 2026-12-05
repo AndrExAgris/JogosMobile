@@ -30,7 +30,7 @@
   function escolher(id: string) {
     const n = TAMANHO[id as NivelSlither];
     void s.comecar(id, OPCOES.find((o) => o.id === id)!.titulo, async () => {
-      const p = await gerarNoFundo<Slither>('slitherlink', [n, n, sementeNova(), id]);
+      const p = await gerarNoFundo<Slither>('slitherlink', () => [n, n, sementeNova(), id]);
       return { quebra: p, estado: { marcas: new Array(nArestas(n, n)).fill(0) } };
     });
   }

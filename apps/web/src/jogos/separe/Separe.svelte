@@ -30,7 +30,7 @@
     origem = -1;
     void s.comecar(id, OPCOES.find((o) => o.id === id)?.titulo ?? `${cores} cores`, async () => ({
       quebra: { cores },
-      estado: await gerarNoFundo<Tubos>('separe', [cores, 2, sementeNova()]),
+      estado: await gerarNoFundo<Tubos>('separe', () => [cores, 2, sementeNova()]),
     }));
   }
 

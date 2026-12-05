@@ -43,7 +43,7 @@ export async function encherReserva(): Promise<void> {
       const id = NIVEIS_COM_RESERVA.find((k) => (r[k]?.length ?? 0) < TAMANHO);
       if (!id) return;
       const [n, c] = parametros(id);
-      const q = await gerarNoFundo<QuebraCharada>('charada', [n, c, sementeNova()], 'reserva');
+      const q = await gerarNoFundo<QuebraCharada>('charada', () => [n, c, sementeNova()], 'reserva');
       (r[id] ??= []).push(q);
       await gravar('preferencias', CHAVE, r);
     }

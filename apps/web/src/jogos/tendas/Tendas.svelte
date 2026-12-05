@@ -44,7 +44,7 @@
     const n = pers.tamanho(Number(op));
     const id = String(n);
     void s.comecar(id, `${n} × ${n}`, async () => {
-      const q = await gerarNoFundo<QuebraTendas & { solucao: number[] }>('tendas', [n, n, sementeNova()]);
+      const q = await gerarNoFundo<QuebraTendas & { solucao: number[] }>('tendas', () => [n, n, sementeNova()]);
       return { quebra: { largura: q.largura, altura: q.altura, arvores: q.arvores, linhas: q.linhas, colunas: q.colunas }, estado: { tendas: [], marcas: [] } };
     });
   }

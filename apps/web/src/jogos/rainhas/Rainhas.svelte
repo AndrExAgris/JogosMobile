@@ -30,7 +30,7 @@
     const n = pers.tamanho(Number(op));
     const id = String(n);
     void s.comecar(id, `${n} × ${n}`, async () => {
-      const q = await gerarNoFundo<QuebraRainhas>('rainhas', [n, sementeNova()]);
+      const q = await gerarNoFundo<QuebraRainhas>('rainhas', () => [n, sementeNova()]);
       return { quebra: { n: q.n, regioes: q.regioes }, estado: { coroas: [], marcas: [] } };
     });
   }

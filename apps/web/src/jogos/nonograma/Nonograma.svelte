@@ -29,7 +29,7 @@
     const n = pers.tamanho(Number(op));
     const id = String(n);
     void s.comecar(id, `${n} × ${n}`, async () => {
-      const quebra = await gerarNoFundo<QuebraNonograma>('nonograma', [n, n, sementeNova()]);
+      const quebra = await gerarNoFundo<QuebraNonograma>('nonograma', () => [n, n, sementeNova()]);
       return { quebra, estado: { casas: new Array(n * n).fill(0) } };
     });
   }

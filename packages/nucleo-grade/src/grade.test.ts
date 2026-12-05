@@ -106,7 +106,7 @@ describe('luzes e nonograma', () => {
   }, 30000);
 });
 
-import { contarSolucoes as contarCharada, gerarCharada, textoDica } from './charada/index.ts';
+import { contarSolucoes as contarCharada, contarSolucoesBruto, gerarCharada, textoDica, type Dica } from './charada/index.ts';
 describe('charada', () => {
   it('gera com solução única em 3, 4 e 5 casas', () => {
     for (const [n, c] of [[3, 3], [4, 4], [5, 5]]) {
@@ -114,6 +114,32 @@ describe('charada', () => {
       const q = gerarCharada(n, c, `ch${n}`);
       expect(contarCharada(n, c, q.dicas)).toBe(1);
       console.log('charada', n, Date.now() - t, 'ms', q.dicas.length, 'dicas;', textoDica(q, q.dicas[0]));
+    }
+  }, 60000);
+
+  it('o contador novo dá o mesmo que a força bruta', () => {
+    let s = 7;
+    const r = (m: number) => ((s = (s * 1103515245 + 12345) % 2147483648) % m);
+    const tipos = ['igual', 'diferente', 'posicao', 'esquerda', 'vizinho', 'antes', 'ponta'] as const;
+    for (let caso = 0; caso < 300; caso++) {
+      const n = 3 + r(2), c = 2 + r(3);
+      const it = (): [number, number] => [r(c), r(n)];
+      const dicas: Dica[] = Array.from({ length: r(9) }, () => {
+        const t = tipos[r(tipos.length)];
+        if (t === 'posicao') return { tipo: t, a: it(), casa: r(n) };
+        if (t === 'ponta') return { tipo: t, a: it() };
+        return { tipo: t, a: it(), b: it() };
+      });
+      for (const limite of [2, 1000]) expect(contarCharada(n, c, dicas, limite)).toBe(contarSolucoesBruto(n, c, dicas, limite));
+    }
+  });
+
+  it('6 × 6 gera rápido (o antigo levava minutos)', () => {
+    for (let k = 0; k < 5; k++) {
+      const t = Date.now();
+      const q = gerarCharada(6, 6, `estresse-${k}`);
+      expect(contarCharada(6, 6, q.dicas)).toBe(1);
+      expect(Date.now() - t).toBeLessThan(3000);
     }
   }, 60000);
 });
