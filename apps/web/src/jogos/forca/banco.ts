@@ -23,7 +23,7 @@ export function bancoForca(): EntradaForca[] {
     vistas.add(chave);
     lista.push({ palavra, tema });
   };
-  for (const t of impostor as { id: string; pares: [string, string][] }[]) for (const par of t.pares) for (const p of par) incluir(p, TEMA[t.id]);
+  for (const t of impostor as { id: string; pares: string[][] }[]) for (const par of t.pares) for (const p of par) incluir(p, TEMA[t.id]);
   for (const c of cartas as { id: string; itens: { n: string }[] }[]) for (const i of c.itens) incluir(i.n, TEMA[c.id]);
   for (const p of paises as { nome: string; populacao: number }[]) if (p.populacao >= 8_000_000) incluir(p.nome, 'País');
   pronto = lista;
