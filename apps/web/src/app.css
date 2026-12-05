@@ -840,6 +840,7 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
 
 /* Início: recentes e categorias em 2 colunas */
 .ja-inicio, .ja-categoria-tela { display: flex; flex-direction: column; gap: calc(var(--e-5) * var(--fator)); }
+.ja-todos-jogos { width: 100%; justify-content: center; }
 .ja-secao { display: flex; flex-direction: column; gap: calc(var(--e-3) * var(--fator)); }
 .ja-secao-titulo { margin: 0; font: 600 13px/18px var(--font-interface); letter-spacing: 0.04em; text-transform: uppercase; color: var(--texto-2); }
 .ja-recentes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e-2); }

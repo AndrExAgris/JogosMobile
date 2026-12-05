@@ -11,6 +11,7 @@
   import NaoEncontrada from './telas/NaoEncontrada.svelte';
   import Carregar from './jogos/Carregar.svelte';
   import Categoria from './telas/Categoria.svelte';
+  import TodosJogos from './telas/TodosJogos.svelte';
   import Avisos from './lib/Avisos.svelte';
 
   type Area = 'multi' | 'jogos' | 'mais';
@@ -28,6 +29,7 @@
   type Carga = () => Promise<{ default: Component }>;
   const telas: Record<string, { componente?: Component; carregar?: Carga; area: Area; subtela?: boolean }> = {
     '/': { componente: Inicio, area: 'jogos' },
+    '/todos': { componente: TodosJogos, area: 'jogos' },
     '/multi': { carregar: () => import('./telas/multi/Multi.svelte'), area: 'multi' },
     '/multi/perfil': { carregar: () => import('./telas/multi/Perfil.svelte'), area: 'multi', subtela: true },
     '/multi/criar': { carregar: () => import('./telas/multi/Criar.svelte'), area: 'multi', subtela: true },

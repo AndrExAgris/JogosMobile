@@ -29,8 +29,10 @@
     tituloExtras?: string;
     /** Resumo das opções extras, mostrado no botão. */
     resumoExtras?: string;
+    /** Opção que vem marcada sem escolha guardada (o normal é a do meio). */
+    opcaoPadrao?: string;
   }
-  let { titulo = 'Partida', opcoes, aoEscolher, aoComoJogar, antes, noPe, extras, tituloExtras = 'Opções', resumoExtras = '' }: Props = $props();
+  let { titulo = 'Partida', opcoes, aoEscolher, aoComoJogar, antes, noPe, extras, tituloExtras = 'Opções', resumoExtras = '', opcaoPadrao }: Props = $props();
   const id = rota.caminho.replace(/^\/jogo\//, '').split('?')[0];
 
   /*
@@ -70,6 +72,7 @@
   let escolhida = $state(guardada);
   // Sem escolha guardada, vem a opção do meio (Médio, quando são Fácil, Médio e Difícil).
   const padrao = $derived.by(() => {
+    if (opcaoPadrao && opcoes.some((o) => o.id === opcaoPadrao)) return opcaoPadrao;
     const m = modos[Math.floor((modos.length - 1) / 2)];
     if (!m) return opcoes[0]?.id ?? '';
     return m.sub ? m.sub[Math.floor((m.sub.length - 1) / 2)].id : m.id;

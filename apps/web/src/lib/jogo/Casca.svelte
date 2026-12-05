@@ -22,6 +22,8 @@
     depoisDaEscolha?: Snippet;
     tituloExtras?: string;
     resumoExtras?: string;
+    /** Opção que vem marcada sem escolha guardada (o normal é a do meio). */
+    opcaoPadrao?: string;
     /** Erros da partida, mostrados no fim (jogos que contam erros). */
     errosFim?: number;
     /** Texto do fim de jogo (o tempo aparece sempre, salvo semRelogio). */
@@ -42,7 +44,7 @@
     children: Snippet;
   }
   let {
-    sessao, titulo, comoJogar, opcoes, aoEscolher, tituloEscolha, antesDaEscolha, depoisDaEscolha, tituloExtras, resumoExtras, errosFim, textoFim, tituloFim,
+    sessao, titulo, comoJogar, opcoes, aoEscolher, tituloEscolha, antesDaEscolha, depoisDaEscolha, tituloExtras, resumoExtras, opcaoPadrao, errosFim, textoFim, tituloFim,
     semDesfazer = false, aoDesfazer, semRelogio = false, faixa, centro, rodape, exemplo, children,
   }: Props = $props();
   let ajuda = $state(false);
@@ -75,7 +77,7 @@
 
 <TelaJogo {titulo} {comoJogar} {exemplo} bind:ajudaAberta={ajuda} aoNova={sessao.fase === 'jogo' ? () => sessao.nova() : undefined}>
   {#if (sessao.fase === 'retomar' && sessao.pendente) || (sessao.fase === 'escolha' && (!unica || sessao.erro))}
-    <Escolha titulo={tituloEscolha} {opcoes} aoEscolher={escolherNova} aoComoJogar={() => (ajuda = true)} noPe={antesDaEscolha} extras={depoisDaEscolha} {tituloExtras} {resumoExtras}>
+    <Escolha titulo={tituloEscolha} {opcoes} aoEscolher={escolherNova} aoComoJogar={() => (ajuda = true)} noPe={antesDaEscolha} extras={depoisDaEscolha} {tituloExtras} {resumoExtras} {opcaoPadrao}>
       {#snippet antes()}
         {#if sessao.fase === 'retomar' && sessao.pendente}
           <div class="ja-continuar-meio">

@@ -22,6 +22,6 @@ export class Personalizado {
     return this.ativo ? this.valor : doNivel;
   }
   resumo(formato: (n: number) => string): string {
-    return this.ativo ? formato(this.valor) : 'Desligado';
+    return this.ativo ? formato(this.valor) : 'Não selecionado';
   }
 }

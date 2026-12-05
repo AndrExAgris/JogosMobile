@@ -361,6 +361,15 @@
   // Desenho das pistas: pontos, termômetros e marcas de par e ímpar.
   const centroCasa = (c: number): [number, number] => [coluna(c) + 0.5, linha(c) + 0.5];
 
+  // Clássico por padrão (pedido de 05/12/2026). Uma vez só, esquece a escolha guardada de antes,
+  // que quase sempre era o Killer (a opção do meio, padrão antigo).
+  try {
+    if (!localStorage.getItem('ja-escolha:sudoku:classico')) {
+      localStorage.removeItem('ja-escolha:sudoku');
+      localStorage.setItem('ja-escolha:sudoku:classico', '1');
+    }
+  } catch { /* sem armazenamento */ }
+
   onMount(async () => {
     const pref = await lerPreferencias(ID, { dificuldade: 'medio' as Dificuldade, marcadas: [] as Regra[] });
     dificuldade = pref.dificuldade;
@@ -411,7 +420,7 @@
   </svg>
 {/snippet}
 
-<Casca sessao={s} titulo="Sudoku" errosFim={e?.erros} {comoJogar} {opcoes} aoEscolher={escolher} tituloEscolha="Regras" tituloExtras="Combinação" resumoExtras={resumoRegras} semDesfazer>
+<Casca sessao={s} titulo="Sudoku" errosFim={e?.erros} {comoJogar} {opcoes} aoEscolher={escolher} tituloEscolha="Regras" tituloExtras="Combinação" resumoExtras={resumoRegras} opcaoPadrao="classico" semDesfazer>
   {#snippet antesDaEscolha()}
     <div class="segmentado ja-segmentado-largo" role="group" aria-label="Dificuldade">
       {#each DIFS as d (d.id)}
