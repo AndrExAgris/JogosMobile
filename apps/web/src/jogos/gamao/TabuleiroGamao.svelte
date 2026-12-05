@@ -20,7 +20,6 @@
     return { x: (col < 6 ? col * CASA : BAR + col * CASA) + CASA / 2, baixo };
   }
   const XBAR = 6 * CASA + BAR / 2;
-  const XBAND = W - BAND / 2;
 
   const origens = $derived(new Set(movs.map((m) => m.de)));
   const destinos = $derived(sel === null ? new Map<number, Movimento>() : new Map(movs.filter((m) => m.de === sel).sort((a, b) => b.dado - a.dado).map((m) => [m.para, m])));

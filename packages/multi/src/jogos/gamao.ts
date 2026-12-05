@@ -34,7 +34,7 @@ export const gamaoMulti: JogoMulti<EstadoGamaoMulti, AcaoGamao> = {
       const d1 = 1 + rnd.inteiro(6), d2 = 1 + rnd.inteiro(6);
       const n = lancarGamao(e, d1, d2);
       const sem = !movimentosGamao(n).length;
-      return { estado: { ...(sem ? passarGamao(n) : n), lancamentos: e.lancamentos + 1, passou: sem ? { de: e.vez, dados: [d1, d2] } : null } };
+      return { estado: { ...e, ...(sem ? passarGamao(n) : n), lancamentos: e.lancamentos + 1, passou: sem ? { de: e.vez, dados: [d1, d2] } : null } };
     }
     if (!a || !('de' in a) || !Number.isInteger(a.de) || !Number.isInteger(a.para) || !Number.isInteger(a.dado)) return recusar('Movimento inválido.');
     if (!e.dados.length) return recusar('Lance os dados primeiro.');
