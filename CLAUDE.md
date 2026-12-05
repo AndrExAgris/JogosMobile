@@ -310,6 +310,7 @@ Pendências para avaliar depois (pedidas pelo André, fora desta rodada):
 - Jogos com física (fora do escopo por enquanto): bolinha que quebra blocos (estilo Breakout), pinball e atirar bolhas que estouram as iguais (bubble shooter).
 
 Decisões tomadas com o André:
+- Android primeiro (05/12/2026): o alvo principal é o app; o site continua no ar (GitHub Pages, de graça, e é onde o Claude testa com Playwright), mas não precisa ficar perfeito no desktop. Projetar para o celular em pé; recurso nativo que dê ganho real entra com o caminho do navegador mantido (uma checagem de `nativo`). Migrar para nativo (Kotlin) foi avaliado e descartado: seria reescrever a interface inteira sem ganho que o jogador sinta nestes jogos
 - Ações (desfazer, modo, ajudas do Milhão), teclados e barra de pesquisa logo abaixo do tabuleiro em todos os jogos, com o tabuleiro no alto; nada encostado na borda de baixo (pedidos de 30/11 e 04/12/2026: longe dos gestos do Android). Referência: Nonograma
 - Categorias das perguntas pela definição do Quest (Mundo inclui história, política e religião; Sociedade inclui personalidades, costumes, negócios e gastronomia)
 - Minas: 3 níveis (9×9/10, 16×16/40, 30×16/99, em pé 16×30 no celular na vertical) + personalizado (lados de 5 a 40)

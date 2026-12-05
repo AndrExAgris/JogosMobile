@@ -11,12 +11,6 @@
   import NaoEncontrada from './telas/NaoEncontrada.svelte';
   import Carregar from './jogos/Carregar.svelte';
   import Categoria from './telas/Categoria.svelte';
-  import Multi from './telas/multi/Multi.svelte';
-  import PerfilMulti from './telas/multi/Perfil.svelte';
-  import CriarSala from './telas/multi/Criar.svelte';
-  import EntrarSala from './telas/multi/Entrar.svelte';
-  import Sala from './telas/multi/Sala.svelte';
-  import PlacarMulti from './telas/multi/Placar.svelte';
   import Avisos from './lib/Avisos.svelte';
 
   type Area = 'multi' | 'jogos' | 'mais';
@@ -27,14 +21,19 @@
     { id: 'jogos', nome: 'Jogos', caminho: '/', icone: 'device-gamepad-2' },
   ];
 
-  const telas: Record<string, { componente: Component; area: Area; subtela?: boolean }> = {
+  /*
+   * O multiplayer (sala, host, cliente, leitor e gerador de QR, regras de rede de todos os jogos) só é
+   * carregado quando uma tela dele abre: fica fora do pacote inicial, e o app abre mais rápido.
+   */
+  type Carga = () => Promise<{ default: Component }>;
+  const telas: Record<string, { componente?: Component; carregar?: Carga; area: Area; subtela?: boolean }> = {
     '/': { componente: Inicio, area: 'jogos' },
-    '/multi': { componente: Multi, area: 'multi' },
-    '/multi/perfil': { componente: PerfilMulti, area: 'multi', subtela: true },
-    '/multi/criar': { componente: CriarSala, area: 'multi', subtela: true },
-    '/multi/entrar': { componente: EntrarSala, area: 'multi', subtela: true },
-    '/multi/sala': { componente: Sala, area: 'multi', subtela: true },
-    '/multi/placar': { componente: PlacarMulti, area: 'multi', subtela: true },
+    '/multi': { carregar: () => import('./telas/multi/Multi.svelte'), area: 'multi' },
+    '/multi/perfil': { carregar: () => import('./telas/multi/Perfil.svelte'), area: 'multi', subtela: true },
+    '/multi/criar': { carregar: () => import('./telas/multi/Criar.svelte'), area: 'multi', subtela: true },
+    '/multi/entrar': { carregar: () => import('./telas/multi/Entrar.svelte'), area: 'multi', subtela: true },
+    '/multi/sala': { carregar: () => import('./telas/multi/Sala.svelte'), area: 'multi', subtela: true },
+    '/multi/placar': { carregar: () => import('./telas/multi/Placar.svelte'), area: 'multi', subtela: true },
     '/recordes': { componente: Recordes, area: 'mais', subtela: true },
     '/mais': { componente: Mais, area: 'mais' },
     '/mais/aparencia': { componente: Aparencia, area: 'mais', subtela: true },
@@ -50,7 +49,8 @@
     : idCategoria ? { componente: NaoEncontrada as Component, area: 'jogos' as Area, subtela: false }
     : telas[caminho] ?? { componente: NaoEncontrada as Component, area: 'jogos' as Area, subtela: true },
   );
-  const Componente = $derived(atual.componente);
+  const carga = $derived(atual.carregar?.() ?? null);
+  const Componente = $derived(atual.componente ?? NaoEncontrada);
 
   function navegar(e: MouseEvent, caminho: string) {
     e.preventDefault();
@@ -75,12 +75,12 @@
       </div>
     </nav>
     <div class="principal ja-principal">
-      {#key rota.caminho}{#if idJogo}<Carregar id={idJogo} />{:else if idCategoria}<Categoria id={idCategoria} />{:else}<Componente />{/if}{/key}
+      {#key rota.caminho}{#if idJogo}<Carregar id={idJogo} />{:else if idCategoria}<Categoria id={idCategoria} />{:else if carga}{#await carga then m}<m.default />{/await}{:else}<Componente />{/if}{/key}
     </div>
   </div>
 {:else}
   <div class="tela-app">
-    {#key rota.caminho}{#if idJogo}<Carregar id={idJogo} />{:else if idCategoria}<Categoria id={idCategoria} />{:else}<Componente />{/if}{/key}
+    {#key rota.caminho}{#if idJogo}<Carregar id={idJogo} />{:else if idCategoria}<Categoria id={idCategoria} />{:else if carga}{#await carga then m}<m.default />{/await}{:else}<Componente />{/if}{/key}
     {#if !atual.subtela}
       <nav class="nav-inferior" aria-label="Principal">
         {#each [...areas, { id: 'mais' as Area, nome: 'Mais', caminho: '/mais', icone: 'dots' }] as a (a.id)}
