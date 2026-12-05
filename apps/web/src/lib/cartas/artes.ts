@@ -15,6 +15,8 @@ const NAIPES_ESPANHOL = ['oros', 'copas', 'espadas', 'bastos'];
 
 export const artePadrao = (naipe: number, valor: number) => pegar(padrao, `${NAIPES_PADRAO[naipe]}_${dois(valor)}`);
 export const versoPadrao = () => pegar(padrao, 'verso');
+/** Curinga: naipe 0 preto, 1 vermelho. */
+export const arteCoringa = (vermelho: boolean) => pegar(padrao, vermelho ? 'coringa_vermelho' : 'coringa_preto');
 /** Valor de 1 a 7 ou 10 a 12. */
 export const arteEspanhol = (naipe: number, valor: number) => pegar(espanhol, `${NAIPES_ESPANHOL[naipe]}_${dois(valor)}`);
 export const versoEspanhol = () => pegar(espanhol, 'verso');

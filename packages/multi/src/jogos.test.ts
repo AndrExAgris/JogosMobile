@@ -4,7 +4,8 @@ import { partidaComBots } from './bots.ts';
 import type { Cliente } from './cliente.ts';
 import type { Host } from './host.ts';
 import { jogadaPife, type EstadoPife } from '@ja/nucleo-cartas/pife';
-import { damasMulti, frotaValida, generalMulti, mentirosoMulti, goMulti, navalMulti, reversiMulti, trilhaMulti, urMulti, xadrezMulti, gamaoMulti, pifeMulti, type VisaoNaval } from './jogos/index.ts';
+import { jogadaCanastra, type EstadoCanastra } from '@ja/nucleo-cartas/canastra';
+import { damasMulti, frotaValida, generalMulti, mentirosoMulti, goMulti, navalMulti, reversiMulti, trilhaMulti, urMulti, xadrezMulti, gamaoMulti, pifeMulti, canastraMulti, type VisaoNaval } from './jogos/index.ts';
 
 const iguais = (host: Host, clientes: Cliente[]) => {
   for (const c of clientes) if (c.situacao === 'conectado') expect(c.partida?.estado).toEqual(host.partidaAtual?.estado);
@@ -111,6 +112,12 @@ describe('jogos de 2 da etapa 9 com bots', () => {
       const r = partidaComBots({ jogo, jogadores: 2 + i, semente: `p${i}`, quedas: i ? 0.03 : 0, maxPassos: 20000 });
       expect(r.fim).not.toBeNull();
     }
+  }, 60000);
+
+  it('canastra: partida de 4 termina, com quedas', () => {
+    const jogo = { ...canastraMulti, jogadasValidas: (e: EstadoCanastra, a: number) => (e.vez === a ? [jogadaCanastra(e, a, 'medio')] : []) };
+    const r = partidaComBots({ jogo, jogadores: 4, semente: 'c', quedas: 0.02, maxPassos: 20000 });
+    expect(r.fim?.vencedores.length).toBe(2);
   }, 60000);
 
   it('damas: captura obrigatória pela lei da maioria', () => {
