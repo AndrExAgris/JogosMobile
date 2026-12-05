@@ -62,6 +62,7 @@ export const GRUPOS: GrupoJogos[] = [
   },
   {
     id: 'palavras', icone: 'abc', nome: 'Palavras', descricao: 'Termo, roda e cruzadas', jogos: [
+      j('forca', 'Forca', 'Descubra a palavra antes do boneco', 'abc', '1-2', () => import('./forca/Forca.svelte')),
       j('termo', 'Termo', 'A palavra em seis tentativas, com Dueto e Quarteto', 'abc', '1', () => import('./palavras/Termo.svelte')),
       j('roda', 'Roda de Letras', 'Forme palavras com as letras da roda', 'letter-case', '1', () => import('./palavras/Roda.svelte')),
       j('cruzadas', 'Palavras Cruzadas', 'Grade livre ou densa, com dicas curtas', 'keyboard', '1', () => import('./palavras/Cruzadas.svelte')),

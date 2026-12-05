@@ -11,8 +11,10 @@
     comEspaco?: boolean;
     /** Aceita também o teclado físico (computador). */
     fisico?: boolean;
+    /** Sem a tecla de apagar (Forca: cada letra é um chute). */
+    semApagar?: boolean;
   }
-  let { aoTecla, marca, comEnviar = true, enviarDesabilitado = false, comEspaco = false, fisico = true }: Props = $props();
+  let { aoTecla, marca, comEnviar = true, enviarDesabilitado = false, comEspaco = false, fisico = true, semApagar = false }: Props = $props();
   const LINHAS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
 
   function aoTeclado(e: KeyboardEvent) {
@@ -33,7 +35,7 @@
     <div class="ja-teclado-linha">
       {#if li === 2 && comEnviar}<button class="botao ja-tecla-letra ja-tecla-larga" type="button" aria-label="Apagar" onclick={() => aoTecla('apagar')}><Icone nome="backspace" /></button>{/if}
       {#each linha as l (l)}<button class="botao ja-tecla-letra" type="button" data-marca={marca?.(l)} onclick={() => aoTecla(l)}>{l}</button>{/each}
-      {#if li === 2 && !comEnviar}<button class="botao ja-tecla-letra ja-tecla-larga" type="button" aria-label="Apagar" onclick={() => aoTecla('apagar')}><Icone nome="backspace" /></button>{/if}
+      {#if li === 2 && !comEnviar && !semApagar}<button class="botao ja-tecla-letra ja-tecla-larga" type="button" aria-label="Apagar" onclick={() => aoTecla('apagar')}><Icone nome="backspace" /></button>{/if}
       {#if li === 2 && comEnviar}<button class="botao botao-primario ja-tecla-letra ja-tecla-larga" type="button" aria-label="Enviar" disabled={enviarDesabilitado} onclick={() => aoTecla('enviar')}><Icone nome="corner-down-left" /></button>{/if}
     </div>
   {/each}

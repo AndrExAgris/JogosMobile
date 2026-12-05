@@ -120,6 +120,30 @@ const icones = {};
   icones.trilha = [...quad, ...ligacoes, circ(51, 51, 40), circ(256, 121, 40), circ(461, 461, 40)];
 }
 
+/** Traço grosso de (x1, y1) a (x2, y2), como polígono. */
+const linha = (x1, y1, x2, y2, e) => {
+  const c = Math.hypot(x2 - x1, y2 - y1), nx = (-(y2 - y1) / c) * (e / 2), ny = ((x2 - x1) / c) * (e / 2);
+  return `M${n(x1 + nx)} ${n(y1 + ny)}L${n(x2 + nx)} ${n(y2 + ny)}L${n(x2 - nx)} ${n(y2 - ny)}L${n(x1 - nx)} ${n(y1 - ny)}z`;
+};
+// Forca: base, poste, travessa, corda e o boneco.
+icones.forca = [
+  ret(50, 446, 250, 34, 12), ret(104, 36, 36, 430, 12), ret(104, 36, 300, 34, 12), linha(122, 140, 210, 52, 26),
+  ret(354, 50, 16, 80, 6), anel(362, 176, 48, 20), ret(352, 222, 20, 120, 8),
+  linha(362, 250, 300, 312, 20), linha(362, 250, 424, 312, 20), linha(362, 336, 312, 420, 20), linha(362, 336, 412, 420, 20),
+];
+// Slitherlink: grade de pontos e um laço grosso passando por eles.
+{
+  const p = (i) => 76 + i * 120;
+  const d = [];
+  for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) d.push(circ(p(x), p(y), 16));
+  const laco = [[0, 0], [2, 0], [2, 1], [3, 1], [3, 3], [1, 3], [1, 2], [0, 2], [0, 0]];
+  for (let k = 0; k + 1 < laco.length; k++) {
+    const [a, b] = laco[k], [c, e] = laco[k + 1];
+    d.push(a === c ? ret(p(a) - 14, Math.min(p(b), p(e)) - 14, 28, Math.abs(p(e) - p(b)) + 28, 14) : ret(Math.min(p(a), p(c)) - 14, p(b) - 14, Math.abs(p(c) - p(a)) + 28, 28, 14));
+  }
+  icones.slitherlink = d;
+}
+
 for (const [nome, d] of Object.entries(icones)) {
   const caminhos = Array.isArray(d) ? d.filter(Boolean) : [d];
   const corpo = caminhos.map((c) => `<path fill="currentColor" fill-rule="evenodd" d="${c}"/>`).join('');
