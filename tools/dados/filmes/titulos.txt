@@ -338,3 +338,6 @@ Wonka|=
 Elemental|=
 Moana 2|=
 Avatar: The Way of Water|Avatar: O Caminho da Água
+The Dark Knight Rises|Batman: O Cavaleiro das Trevas Ressurge
+The Dark Knight|Batman: O Cavaleiro das Trevas
+Terminator 2: Judgment Day|O Exterminador do Futuro 2: O Julgamento Final

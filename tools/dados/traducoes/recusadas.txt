@@ -2953,3 +2953,173 @@ otqa:33034d4fcc número decorado, nicho ou repetido (lote de animais)
 otqa:0376c3faa4 número decorado, nicho ou repetido (lote de animais)
 otqa:043cbcb62d número decorado, nicho ou repetido (lote de animais)
 otqa:523ea61693 número decorado, nicho ou repetido (lote de animais)
+otqa:be48e1cd54 americano (Daytona 500)
+otqa:b629a7032d nicho
+otqa:52bddfd09d depende do inglês
+otqa:639af64830 nicho (luta livre)
+otqa:a3bc733151 nicho (luta livre)
+otqa:5af9d265a8 nicho (luta livre)
+otqa:c5106d4123 nicho (luta livre)
+otqa:baccedce15 nicho (salto de esqui)
+otqa:a2ffd66680 nicho (salto de esqui)
+otqa:916988763e nicho (salto de esqui)
+otqa:5ada74ba03 nicho (salto de esqui)
+otqa:aade3b895f nicho (salto de esqui)
+otqa:9ce1c1c211 nicho (salto de esqui)
+otqa:5527564096 nicho (salto de esqui)
+otqa:d40f2fefc3 nicho (salto de esqui)
+otqa:4d95e880a9 nicho (patinação)
+otqa:fa6e5b7e2a nicho (patinação)
+otqa:be71907fb2 nicho (patinação)
+otqa:074af52bae nicho (patinação)
+otqa:d587ae796c nicho (patinação)
+otqa:c18ae452ce nicho (patinação)
+otqa:cf80262904 nicho (patinação)
+otqa:0540331fbb americano (rodeio)
+otqa:5d73aef7e5 americano (rodeio)
+otqa:60007f0f34 americano (rodeio)
+otqa:70490599ee americano (rodeio)
+otqa:b1980cbae9 americano (rodeio)
+otqa:97d8a06f28 nicho
+otqa:cdb1f1f120 nicho
+otqa:f8d74b3b71 nicho (realeza britânica)
+otqa:7d1cc1ea16 nicho (Londres)
+otqa:c42246d837 americano (futebol americano)
+otqa:49648e1fb1 americano (futebol americano)
+otqa:9b2e74eb32 americano (futebol americano)
+otqa:fe9b2b4fb1 americano (futebol americano)
+otqa:7b03b2f686 americano (futebol americano)
+otqa:a59c1bb9d6 americano (futebol americano)
+otqa:05a2dbb005 pegadinha (foi escolhido pelos Hornets e trocado)
+otqa:69617af4a3 nicho
+otqa:068ad5f990 nicho
+otqa:38005286e2 depende do inglês
+otqa:bcd3b88025 depende do inglês
+otqa:e94205ebdd nicho (luta livre)
+otqa:c759bd0fa6 nicho (luta livre)
+otqa:8a56c34855 americano (basquete universitário)
+otqa:cb78d45616 americano (basquete universitário)
+otqa:a1bc3c890f americano (basquete universitário)
+otqa:f074e9232a americano (basquete universitário)
+otqa:42a8589db5 nicho
+otqa:da25cc6aeb nicho
+otqa:14fbf6847e nicho (artes marciais)
+otqa:bb789b37ac nicho (artes marciais)
+otqa:74b47b97c3 nicho (artes marciais)
+otqa:14d2550d8b nicho
+otqa:867e8fa5f9 americano (MLS)
+otqa:85df76a29b americano (MLS)
+otqa:426b8c10fa nicho (críquete)
+otqa:7df64819a8 nicho (críquete)
+otqa:fa551d2385 nicho (críquete)
+otqa:8e8e151b7a nicho (críquete)
+otqa:e343cb5836 nicho (críquete)
+otqa:ff6459414c nicho (críquete)
+otqa:e032e1c2d8 nicho
+otqa:6cff9d8ae7 nicho
+otqa:d0f9667af0 nicho
+otqa:1d86c8c729 nicho
+otqa:17aefa05a1 nicho
+otqa:527e3b2205 nicho
+otqa:ab5c29df56 opções ruins
+otqa:0d81e0ffc0 nicho
+otqa:edeeffa7fc opções ruins
+otqa:70e1880761 americano (basquete universitário)
+otqa:2ff1ffacbf nicho
+otqa:1307ba42bb nicho
+otqa:1cbb6c1c2c opinião
+otqa:d679cb82b0 nicho
+otqa:ae5714fc19 nicho
+otqa:385f12f493 nicho
+otqa:90641c774a nicho
+otqa:0d8cfd835d nicho
+otqa:67dccf6776 polêmico (dividido com Pelé)
+otqa:9b50673440 nicho
+otqa:ccc5e6c216 americano (futebol americano universitário)
+otqa:8a5e908403 americano (futebol americano universitário)
+otqa:fe69524587 nicho
+otqa:36f0ad73af nicho
+otqa:088c1bb4a8 nicho
+otqa:cad6934868 nicho
+otqa:f70301feaa nicho
+otqa:ca117aaaf1 nicho
+otqa:c3728074f5 nicho (luta livre)
+otqa:bbabeb5e71 nicho (luta livre)
+otqa:69b64e9040 nicho (luta livre)
+otqa:da7b5f4afd nicho (luta livre)
+otqa:606f56ab3b nicho (luta livre)
+otqa:69b65319e9 nicho (luta livre)
+otqa:eed0c763df nicho (luta livre)
+otqa:e85a6537df nicho (luta livre)
+otqa:4d4dc0504e nicho (rúgbi inglês)
+otqa:0f423cd2f5 nicho (rúgbi inglês)
+otqa:76e085f9fa nicho (rúgbi inglês)
+otqa:1f9d5bb4f4 nicho (rúgbi inglês)
+otqa:df9b37907b nicho (rúgbi inglês)
+otqa:d17456b02a nicho (rúgbi inglês)
+otqa:174366fcab nicho (rúgbi inglês)
+otqa:ce5ed5d9c2 nicho (rúgbi inglês)
+otqa:4b821aedef nicho
+otqa:2a3e566dd7 nicho
+otqa:3080ee6fbb nicho
+otqa:a84fba0f0f nicho
+otqa:09a0c4ec0b nicho, americano, ambíguo ou depende do inglês
+otqa:451fa820cc nicho, americano, ambíguo ou depende do inglês
+otqa:ea5f259309 nicho, americano, ambíguo ou depende do inglês
+otqa:c9ca24bad9 nicho, americano, ambíguo ou depende do inglês
+otqa:b2db73c0db nicho, americano, ambíguo ou depende do inglês
+otqa:513718f143 nicho, americano, ambíguo ou depende do inglês
+otqa:f8302f37bf nicho, americano, ambíguo ou depende do inglês
+otqa:55eaae6f64 nicho, americano, ambíguo ou depende do inglês
+otqa:44c1b2a1e9 nicho, americano, ambíguo ou depende do inglês
+otqa:f6490ee127 nicho, americano, ambíguo ou depende do inglês
+otqa:9a650fc5ec nicho, americano, ambíguo ou depende do inglês
+otqa:f9e465cc58 nicho, americano, ambíguo ou depende do inglês
+otqa:1b908c09a8 nicho, americano, ambíguo ou depende do inglês
+otqa:ceb0ebb20f nicho, americano, ambíguo ou depende do inglês
+otqa:e42d104dbd nicho, americano, ambíguo ou depende do inglês
+otqa:8961d4d9b2 nicho, americano, ambíguo ou depende do inglês
+otqa:c6a9c0e7f5 nicho, americano, ambíguo ou depende do inglês
+otqa:1e175611d3 nicho, americano, ambíguo ou depende do inglês
+otqa:cc6fcd9124 nicho, americano, ambíguo ou depende do inglês
+otqa:702304b368 nicho, americano, ambíguo ou depende do inglês
+otqa:0052263ad7 nicho, americano, ambíguo ou depende do inglês
+otqa:1ca791f483 nicho, americano, ambíguo ou depende do inglês
+otqa:0263928654 nicho, americano, ambíguo ou depende do inglês
+otqa:6bfe631f72 nicho, americano, ambíguo ou depende do inglês
+otqa:1eba5d6300 nicho, americano, ambíguo ou depende do inglês
+otqa:9796f0680a nicho, americano, ambíguo ou depende do inglês
+otqa:7c7f993a72 nicho, americano, ambíguo ou depende do inglês
+otqa:5c0a41dc51 nicho, americano, ambíguo ou depende do inglês
+otqa:b05ec253f9 nicho, americano, ambíguo ou depende do inglês
+otqa:cd3ef3a030 nicho, americano, ambíguo ou depende do inglês
+otqa:b7c78a280d nicho, americano, ambíguo ou depende do inglês
+otqa:cfa5e25dce nicho, americano, ambíguo ou depende do inglês
+otqa:1415f37e56 nicho, americano, ambíguo ou depende do inglês
+otqa:4aa0a67984 nicho, americano, ambíguo ou depende do inglês
+otqa:26556ee925 nicho, americano, ambíguo ou depende do inglês
+otqa:a3f3bef404 nicho, americano, ambíguo ou depende do inglês
+otqa:f73c2f1746 nicho, americano, ambíguo ou depende do inglês
+otqa:b5704173b2 nicho, americano, ambíguo ou depende do inglês
+otqa:5f6a960389 nicho, americano, ambíguo ou depende do inglês
+otqa:79600915e7 nicho, americano, ambíguo ou depende do inglês
+otqa:f558009cc7 nicho, americano, ambíguo ou depende do inglês
+otqa:9506acee3f nicho, americano, ambíguo ou depende do inglês
+otqa:a95ebfee8b nicho, americano, ambíguo ou depende do inglês
+otqa:e32f550273 nicho, americano, ambíguo ou depende do inglês
+otqa:00afbe4b0b nicho, americano, ambíguo ou depende do inglês
+otqa:0ee090ddde nicho, americano, ambíguo ou depende do inglês
+otqa:c713b7b2af nicho, americano, ambíguo ou depende do inglês
+otqa:8b8a0ee14b nicho, americano, ambíguo ou depende do inglês
+otqa:3ab8f2c66e nicho, americano, ambíguo ou depende do inglês
+otqa:894846ecf3 nicho, americano, ambíguo ou depende do inglês
+otqa:359fc86ae3 nicho, americano, ambíguo ou depende do inglês
+otqa:4082291981 nicho, americano, ambíguo ou depende do inglês
+otqa:0cebb3f1f3 nicho, americano, ambíguo ou depende do inglês
+otqa:a46fe0029c nicho, americano, ambíguo ou depende do inglês
+otqa:84ba49ebc6 nicho, americano, ambíguo ou depende do inglês
+otqa:60428a3827 nicho, americano, ambíguo ou depende do inglês
+otqa:902c87223c nicho, americano, ambíguo ou depende do inglês
+otqa:eccba56591 nicho, americano, ambíguo ou depende do inglês
+otqa:3c64f07c5e nicho, americano, ambíguo ou depende do inglês
+otqa:a18d50324e nicho, americano, ambíguo ou depende do inglês

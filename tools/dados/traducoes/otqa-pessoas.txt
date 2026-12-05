@@ -195,3 +195,47 @@ otqa:30f92fe7c0|3|Quais são os três mosqueteiros do romance de Alexandre Dumas
 otqa:6243c517fa|4|Qual filósofo alemão escreveu "O Anticristo" e "Assim Falou Zaratustra"?|Friedrich Nietzsche|Immanuel Kant|Karl Marx|Arthur Schopenhauer
 @tema musica
 otqa:25df39b75c|3|Qual músico criou o personagem Ziggy Stardust, em 1972?|David Bowie|Elton John|Freddie Mercury|Mick Jagger
+@categoria sociedade
+@tema personalidades
+otqa:0e781b5e4a|4|Qual atriz de Hollywood, famosa pelas joias, escreveu o livro "Meu Caso de Amor com as Joias" (2002)?|Elizabeth Taylor|Marilyn Monroe|Audrey Hepburn|Grace Kelly
+otqa:be760bc05d|4|Para qual país a família de Barack Obama se mudou quando ele tinha seis anos?|Indonésia|Quênia|Tailândia|Filipinas
+otqa:430f5dd7b9|4|Qual milionário americano, aviador e produtor de cinema, passou os últimos anos trancado, sem tomar banho nem cortar as unhas?|Howard Hughes|Walt Disney|Henry Ford|John D. Rockefeller
+otqa:e63557f590|3|De quem é a autobiografia "Minhas Experiências com a Verdade"?|Mahatma Gandhi|Nelson Mandela|Martin Luther King Jr.|Dalai Lama
+@categoria mundo
+@tema historia
+otqa:3b1323081a|3|Em qual batalha de 1066 Guilherme, o Conquistador, venceu e ficou com o trono da Inglaterra?|Batalha de Hastings|Batalha de Waterloo|Batalha de Azincourt|Batalha de Bannockburn
+otqa:9e97b956e8|3|Elizabeth I, a "Rainha Virgem", foi a última monarca de qual dinastia inglesa?|Tudor|Windsor|Stuart|York
+otqa:a9d567e5ca|3|O pedido de Henrique VIII para anular o casamento com a primeira esposa levou a Inglaterra a romper com a Igreja Católica. Quem era ela?|Catarina de Aragão|Ana Bolena|Joana Seymour|Catarina Parr
+otqa:7bece6f625|4|Qual massacre de protestantes em Paris, em 1572, teria sido incentivado pela rainha Catarina de Médici?|Noite de São Bartolomeu|Noite dos Cristais|Massacre de Vassy|Vésperas Sicilianas
+otqa:cde414545e|3|Qual rei da França reinou por 72 anos, o reinado mais longo da história da Europa?|Luís XIV|Luís XVI|Luís XV|Henrique IV
+otqa:ee479d5077|3|Qual era o nome da operação da invasão alemã à União Soviética, em 1941?|Operação Barbarossa|Operação Overlord|Operação Leão-Marinho|Operação Market Garden
+@tema religiao
+otqa:8910177242|3|Segundo a tradição cristã, o apóstolo Paulo foi decapitado em Roma no governo de qual imperador?|Nero|Calígula|Marco Aurélio|Constantino
+otqa:467b7a041e|3|Segundo o Novo Testamento, Isabel (Santa Isabel) era mãe de quem?|João Batista|Jesus|Pedro|Maria Madalena
+@categoria ciencia
+@tema cientistas
+otqa:c35e778251|4|Qual cirurgião britânico revolucionou a medicina ao introduzir a antissepsia nas cirurgias, no século XIX?|Joseph Lister|Alexander Fleming|Edward Jenner|Robert Koch
+@categoria artes
+@tema pintura
+otqa:d8111dac23|3|Segundo a versão oficial, Van Gogh cortou a própria orelha depois de uma briga com qual pintor francês?|Paul Gauguin|Paul Cézanne|Claude Monet|Henri de Toulouse-Lautrec
+otqa:929b0546c3|4|Paul Cézanne costuma ser visto como a ponte entre o impressionismo e qual movimento?|Cubismo|Neoclassicismo|Dadaísmo|Romantismo
+@tema literatura
+otqa:0b98c3cde0|4|Quem escreveu "Memórias do Subsolo"?|Fiódor Dostoiévski|Anton Tchekhov|Liev Tolstói|Franz Kafka
+otqa:1e3cfd95f1|2|Quem escreveu os contos de Sherlock Holmes "A Liga dos Cabeças Vermelhas" e "A Faixa Malhada"?|Arthur Conan Doyle|Agatha Christie|Edgar Allan Poe|Charles Dickens
+otqa:2634983739|4|Qual escritor nascido na Polônia escreveu "O Coração das Trevas", em inglês?|Joseph Conrad|Rudyard Kipling|Robert Louis Stevenson|Jack London
+otqa:8cfdade164|4|Quem escreveu os contos "Na Colônia Penal" e "Um Médico Rural"?|Franz Kafka|Émile Zola|Thomas Mann|Hermann Hesse
+otqa:17af576d57|4|Com qual pseudônimo Stephen King publicou livros como "A Longa Marcha"?|Richard Bachman|John Swithen|Acton Bell|Nicholas Blake
+otqa:561d183740|3|Quem escreveu as peças "Tito Andrônico", "Cimbelino" e "Péricles"?|William Shakespeare|Christopher Marlowe|Ben Jonson|Molière
+otqa:260100cea2|4|Quem escreveu as peças "Casa de Bonecas" e "Um Inimigo do Povo"?|Henrik Ibsen|George Bernard Shaw|Anton Tchekhov|August Strindberg
+@tema cinema
+otqa:d46ae695fa|4|O ator Graham Chapman, que fez o rei Arthur em "Em Busca do Cálice Sagrado", era de qual grupo de humor?|Monty Python|Os Três Patetas|Os Trapalhões|The Goons
+otqa:877f86f5b7|4|Em qual filme Cate Blanchett interpreta Katharine Hepburn, e Kate Beckinsale faz Ava Gardner, ao lado de Leonardo DiCaprio?|O Aviador|Os Infiltrados|Prenda-me Se For Capaz|O Grande Gatsby
+otqa:f5f0d172c2|4|Quem ganhou o Oscar de melhor atriz coadjuvante como Velma Kelly, em "Chicago"?|Catherine Zeta-Jones|Renée Zellweger|Queen Latifah|Nicole Kidman
+otqa:b4bfbf082b|4|Qual filme de 1977 é um dos poucos que Steven Spielberg escreveu e dirigiu?|Contatos Imediatos do Terceiro Grau|E.T. - O Extraterrestre|Tubarão|A.I. - Inteligência Artificial
+@tema musica
+otqa:dda0c2a61e|4|A primeira música de Kate Bush, "Wuthering Heights", é baseada em qual romance de Emily Brontë?|O Morro dos Ventos Uivantes|Orgulho e Preconceito|Jane Eyre|Razão e Sensibilidade
+otqa:3c85cef003|3|Qual música de Stevie Wonder, do filme "A Dama de Vermelho", ganhou o Oscar de 1985?|I Just Called to Say I Love You|Superstition|Isn't She Lovely|You Are the Sunshine of My Life
+otqa:6d3936815a|4|Joseph Haydn, o "pai da sinfonia", é um dos grandes compositores de qual período da música?|Clássico|Barroco|Romântico|Medieval
+@categoria esporte
+@tema atletismo-e-outros
+otqa:912811bc60|3|Qual atleta americano ganhou 9 ouros olímpicos entre 1984 e 1996, nos 100 metros, 200 metros, revezamento e salto em distância?|Carl Lewis|Usain Bolt|Jesse Owens|Michael Johnson

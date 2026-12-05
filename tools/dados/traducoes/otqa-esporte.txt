@@ -103,3 +103,45 @@ otqa:e061e07244|5|Por qual equipe Ayrton Senna estreou na Fórmula 1, em 1984?|T
 otqa:358bf19069|4|Bill Bowerman fundou a Nike junto com quem?|Phil Knight|Adi Dassler|Michael Jordan|Rudolf Dassler
 otqa:9bede10202|2|Qual esporte de gelo lembra boliche com vassouras?|Curling|Hóquei|Biatlo|Bobsled
 otqa:b8c335c86c|2|Quantos jogadores cada time tem em quadra no handebol?|7|6|5|11
+@tema olimpiadas
+otqa:c5162df6b7|4|Qual modalidade entrou pela primeira vez nos Jogos Olímpicos em Londres 2012?|Boxe feminino|Levantamento de peso feminino|Ginástica rítmica masculina|Judô feminino
+otqa:207660485a|4|Em Londres 2012, a Jamaica ficou com ouro, prata e bronze em qual prova do atletismo?|200 metros masculino|400 metros feminino|100 metros masculino|100 metros feminino
+otqa:f3b7893158|4|Qual atleta britânico ganhou os 5.000 e os 10.000 metros nos Jogos de Londres 2012?|Mo Farah|David Rudisha|Kenenisa Bekele|Haile Gebrselassie
+otqa:7dc85b20f2|3|Qual delegação abre o desfile das nações na cerimônia de abertura dos Jogos Olímpicos?|Grécia|A do país-sede|Estados Unidos|França
+otqa:685924ad76|4|Na abertura de Londres 2012, qual jogador de futebol apareceu pilotando uma lancha no rio Tâmisa com a tocha olímpica?|David Beckham|Wayne Rooney|Steven Gerrard|Frank Lampard
+@tema atletismo-e-outros
+otqa:f860e62de9|4|Qual era o nome original do vôlei, criado em 1895 nos Estados Unidos?|Mintonette|Ballonette|Setball|Netball
+otqa:8280a3e7e5|3|Pela regra atual, com que partes do corpo o jogador de vôlei pode tocar na bola?|Qualquer parte do corpo|Só mãos e cabeça|Só mãos e braços|Mãos e pernas
+otqa:de8598f66c|3|Qual era o apelido do jogador de basquete Kobe Bryant?|Black Mamba|Air|King James|The Answer
+@categoria artes
+@tema musica
+otqa:4b45457f6d|3|Paul McCartney encerrou a abertura dos Jogos de Londres 2012 cantando qual música dos Beatles, com o estádio inteiro no coro?|Hey Jude|Let It Be|Yesterday|Help!
+@tema cinema
+otqa:32fb224e19|3|Danny Boyle, diretor artístico da abertura de Londres 2012, ganhou o Oscar de melhor diretor por qual filme?|Quem Quer Ser um Milionário?|Trainspotting|Extermínio|127 Horas
+@categoria esporte
+@tema futebol
+otqa:7a94e56d59|4|Qual clube espanhol tem torcedores conhecidos como "culés"?|Barcelona|Real Madrid|Valencia|Sevilla
+otqa:216ac71888|4|Qual clube espanhol tem o apelido de "Colchoneros" (os colchoeiros)?|Atlético de Madrid|Real Madrid|Barcelona|Villarreal
+otqa:b170f19f6b|4|Qual clube europeu é chamado de "Submarino Amarelo"?|Villarreal|Borussia Dortmund|Nantes|Watford
+otqa:d81cf66754|3|Qual é o apelido do Arsenal, da Inglaterra?|Gunners (os Artilheiros)|Red Devils (os Diabos Vermelhos)|Blues (os Azuis)|Reds (os Vermelhos)
+otqa:08cc2e0aa7|3|Qual clube italiano tem o diabo como símbolo e o apelido de "Diavolo"?|Milan|Juventus|Roma|Napoli
+otqa:1d53e16f26|3|Qual empresário e político italiano comprou o Milan em 1986?|Silvio Berlusconi|Gianni Agnelli|Mario Draghi|Romano Prodi
+otqa:dc6d610a28|4|Qual zagueiro italiano jogou a carreira inteira no Milan e é considerado um dos maiores defensores da história?|Franco Baresi|Fabio Cannavaro|Alessandro Nesta|Giorgio Chiellini
+otqa:14ac82360e|3|Qual ex-atacante do Milan, eleito melhor do mundo em 1995, virou presidente da Libéria?|George Weah|Samuel Eto'o|Didier Drogba|Roger Milla
+otqa:b61310ba4a|1|Em que país nasceu Diego Maradona?|Argentina|Uruguai|Itália|Espanha
+otqa:792c3fe900|1|Como ficou conhecido o gol de mão de Maradona contra a Inglaterra na Copa de 1986?|La mano de Dios (a mão de Deus)|O gol do século|O gol fantasma|A mão do diabo
+otqa:71b3504756|3|Qual foi o primeiro clube europeu de Maradona, antes do Napoli?|Barcelona|Real Madrid|Sevilla|Juventus
+otqa:0f95244037|3|Maradona tinha o rosto de qual líder político tatuado na perna?|Fidel Castro|Che Guevara|Juan Perón|Hugo Chávez
+@tema tenis-e-golfe
+otqa:dc23dc1bd2|4|Qual é o primeiro nome de batismo do golfista Tiger Woods?|Eldrick|Edward|Elliot|Ernest
+otqa:3fe0d3e30f|3|Com qual empresa de material esportivo Tiger Woods assinou contrato no começo da carreira?|Nike|Adidas|Puma|Reebok
+otqa:fd98ea4dc0|4|Tiger Woods foi um prodígio: com que idade ele começou a jogar golfe?|2 anos|5 anos|7 anos|10 anos
+@tema xadrez
+otqa:765ca9705c|3|Em que ano o americano Bobby Fischer ganhou o título mundial de xadrez, em plena Guerra Fria?|1972|1968|1978|1985
+otqa:ca3be55961|4|Em 1972, Bobby Fischer tirou o título mundial de xadrez de qual jogador soviético?|Boris Spassky|Anatoly Karpov|Garry Kasparov|Mikhail Tal
+otqa:10011ab844|4|Depois de ficar preso no Japão em 2004, Bobby Fischer ganhou a cidadania de qual país?|Islândia|Noruega|Suíça|Rússia
+@tema atletismo-e-outros
+otqa:5c540b97cb|2|No pilates, os movimentos são coordenados com o quê?|A respiração|A música|Os movimentos de um parceiro|Os batimentos do coração
+@categoria ciencia
+@tema quimica
+otqa:623564fff9|2|Qual é o gás mais abundante no ar que respiramos?|Nitrogênio|Oxigênio|Gás carbônico|Argônio

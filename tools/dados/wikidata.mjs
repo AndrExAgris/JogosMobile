@@ -269,7 +269,9 @@ async function perguntas(listaFilmes) {
   console.log('Perguntas: países…');
   const paises = (await talvez('paises', `SELECT ?pLabel ?capLabel ?moedaLabel ?contLabel ?links WHERE { ?p wdt:P31 wd:Q3624078 ; wikibase:sitelinks ?links . FILTER(?links >= 150)
     OPTIONAL { ?p wdt:P36 ?cap } OPTIONAL { ?p wdt:P38 ?moeda } OPTIONAL { ?p wdt:P30 ?cont } ${ROTULO} }`)).filter((l) => bom(l.pLabel));
-  P.push(...montar('Mundo', paises.filter((l) => bom(l.capLabel)), (l) => `Qual é a capital deste país: ${l.pLabel}?`, 'capLabel', 'pLabel', 'capital-pais'));
+  // Sem capitais disputadas ou antigas entre as opções.
+  const CAPITAL_RUIM = new Set(['Jerusalém Oriental', 'Jerusalém', 'São Petersburgo']);
+  P.push(...montar('Mundo', paises.filter((l) => bom(l.capLabel)), (l) => `Qual é a capital deste país: ${l.pLabel}?`, 'capLabel', 'pLabel', 'capital-pais').map((q) => ({ ...q, pool: q.pool.filter((c) => !CAPITAL_RUIM.has(c)) })));
   P.push(...montar('Mundo', paises.filter((l) => CONTINENTES.has(l.contLabel)), (l) => `Em que continente fica este país: ${l.pLabel}?`, 'contLabel', 'pLabel', 'continente'));
   P.push(...montar('Sociedade', paises.filter((l) => bom(l.moedaLabel)).map((l) => ({ ...l, moeda: corrigir(maiuscula(l.moedaLabel)) })), (l) => `Qual é a moeda deste país: ${l.pLabel}?`, 'moeda', 'pLabel', 'moeda'));
 
@@ -277,21 +279,36 @@ async function perguntas(listaFilmes) {
   const pinturas = (await talvez('pinturas', `SELECT ?oLabel ?aLabel WHERE { ?o wdt:P31 wd:Q3305213 ; wdt:P170 ?a ; wikibase:sitelinks ?l . FILTER(?l >= 35) ${ROTULO} }`)).filter((l) => bom(l.oLabel) && bom(l.aLabel));
   P.push(...montar('Artes e Entretenimento', pinturas, (l) => `Quem pintou "${l.oLabel}"?`, 'aLabel', 'oLabel', 'pintura'));
   // Sem os livros da Bíblia (autoria tradicional, não é pergunta de "quem escreveu").
-  const BIBLICOS = new Set(['Paulo de Tarso', 'Marcos', 'Moisés', 'Lucas', 'João de Patmos', 'Salomão', 'Mateus', 'João Evangelista', 'Davi']);
-  const livros = (await talvez('livros', `SELECT ?oLabel ?aLabel WHERE { ?o wdt:P31 wd:Q7725634 ; wdt:P50 ?a ; wikibase:sitelinks ?l . FILTER(?l >= 50) ${ROTULO} }`)).filter((l) => bom(l.oLabel) && bom(l.aLabel) && !BIBLICOS.has(l.aLabel) && !/vários|desconhecid|anônim/i.test(l.aLabel));
-  // Opções erradas só entre autores com dois livros ou mais no banco (conhecidos); sem obras de autoria dupla famosa.
+  const BIBLICOS = new Set(['Paulo de Tarso', 'Marcos', 'Moisés', 'Lucas', 'João de Patmos', 'Salomão', 'Mateus', 'João Evangelista', 'Davi', 'Natã', 'Vyasa', 'Valmiki']);
+  // Os dois irmãos Grimm aparecem separados ou juntos: um nome só.
+  const autor = (a) => (/^(Jacob|Wilhelm) Grimm$/.test(a) ? 'Irmãos Grimm' : a);
+  const livros = (await talvez('livros', `SELECT ?oLabel ?aLabel WHERE { ?o wdt:P31 wd:Q7725634 ; wdt:P50 ?a ; wikibase:sitelinks ?l . FILTER(?l >= 50) ${ROTULO} }`)).filter((l) => bom(l.oLabel) && bom(l.aLabel) && !BIBLICOS.has(l.aLabel) && !/vários|desconhecid|anônim/i.test(l.aLabel)).map((l) => ({ ...l, aLabel: autor(l.aLabel) }))
+    // Título sem rótulo em português (veio o original em inglês ou alemão): os conhecidos com o título brasileiro, o resto fora.
+    .map((l) => ({ ...l, oLabel: { 'A Christmas Carol': 'Um Conto de Natal', 'Hänsel und Gretel': 'João e Maria', 'The Time Machine': 'A Máquina do Tempo' }[l.oLabel] ?? l.oLabel }))
+    .filter((l) => !/^The |\b(of|the|and|und|der|die|das)\b/.test(l.oLabel));
+  // Só autores com dois livros ou mais no banco (conhecidos), na resposta e nas opções; sem obras de autoria dupla famosa.
   const vezesAutor = new Map();
   for (const l of livros) vezesAutor.set(l.aLabel, (vezesAutor.get(l.aLabel) ?? 0) + 1);
-  P.push(...montar('Artes e Entretenimento', livros.filter((l) => !['Manifesto Comunista'].includes(l.oLabel)), (l) => `Quem escreveu "${l.oLabel}"?`, 'aLabel', 'oLabel', 'livro')
+  P.push(...montar('Artes e Entretenimento', livros.filter((l) => !['Manifesto Comunista'].includes(l.oLabel) && vezesAutor.get(l.aLabel) >= 2), (l) => `Quem escreveu "${l.oLabel}"?`, 'aLabel', 'oLabel', 'livro')
     .map((q) => ({ ...q, pool: q.pool.filter((a) => vezesAutor.get(a) >= 2 && !/vários|desconhecid|anônim/i.test(a)) })).filter((q) => q.pool.length >= 3));
-  const filmesDir = listaFilmes.slice(0, 250).map((f) => ({ t: f.titulo, d: f.direcao[0], a: String(f.ano) }));
-  P.push(...montar('Artes e Entretenimento', filmesDir, (l) => `Quem dirigiu o filme "${l.t}"?`, 'd', 't', 'diretor'));
+  const filmesDir = listaFilmes.slice(0, 250).map((f) => ({ t: f.titulo, d: f.direcao[0], n: f.direcao.length, a: String(f.ano) }));
+  // Diretor: só os diretores famosos de verdade (regra de ouro: qualquer pessoa no Brasil sabe), na resposta e nas
+  // opções, e só filmes de um diretor só. Os de franquia (Bill Condon, Marc Webb...) ficariam impossíveis.
+  const DIRETORES = new Set([
+    'Steven Spielberg', 'James Cameron', 'Christopher Nolan', 'George Lucas', 'Peter Jackson', 'Tim Burton', 'Quentin Tarantino',
+    'Martin Scorsese', 'Ridley Scott', 'Francis Ford Coppola', 'Stanley Kubrick', 'Alfred Hitchcock', 'Clint Eastwood',
+    'Robert Zemeckis', 'Michael Bay', 'Guillermo del Toro', 'Alfonso Cuarón', 'Carlos Saldanha', 'Fernando Meirelles',
+    'Sam Raimi', 'Woody Allen', 'Denis Villeneuve', 'Wes Anderson', 'Mel Gibson', 'Ron Howard', 'Chris Columbus',
+    'J. J. Abrams', 'Zack Snyder', 'Jon Favreau', 'James Gunn', 'Taika Waititi', 'Guy Ritchie', 'Hayao Miyazaki',
+    'Roland Emmerich', 'David Fincher', 'Danny Boyle', 'Ang Lee', 'Greta Gerwig', 'Sofia Coppola', 'Spike Lee', 'Walter Salles',
+  ]);
+  P.push(...montar('Artes e Entretenimento', filmesDir.filter((f) => f.n === 1 && DIRETORES.has(f.d)), (l) => `Quem dirigiu o filme "${l.t}"?`, 'd', 't', 'diretor'));
   P.push(...montar('Artes e Entretenimento', filmesDir.slice(0, 80), (l) => `Em que ano foi lançado o filme "${l.t}"?`, 'a', 't', 'ano-filme'));
 
   console.log('Perguntas: ciência…');
   const elementos = (await talvez('elementos', `SELECT ?eLabel ?simbolo ?numero WHERE { ?e wdt:P31 wd:Q11344 ; wdt:P246 ?simbolo ; wdt:P1086 ?numero . FILTER(?numero <= 92) ${ROTULO} }`)).filter((l) => bom(l.eLabel));
   P.push(...montar('Ciência e Tecnologia', elementos, (l) => `Qual é o símbolo químico do elemento ${l.eLabel.toLowerCase()}?`, 'simbolo', 'eLabel', 'simbolo'));
-  P.push(...montar('Ciência e Tecnologia', elementos.map((l) => ({ ...l, n2: l.eLabel })), (l) => `Qual elemento químico tem o símbolo ${l.simbolo}?`, 'n2', 'simbolo', 'elemento'));
+  P.push(...montar('Ciência e Tecnologia', elementos.map((l) => ({ ...l, n2: maiuscula(l.eLabel) })), (l) => `Qual elemento químico tem o símbolo ${l.simbolo}?`, 'n2', 'simbolo', 'elemento'));
   const cientistas = (await talvez('cientistas', `SELECT ?pLabel ?campoLabel WHERE { ?p wdt:P106 wd:Q901 ; wdt:P101 ?campo ; wikibase:sitelinks ?l . FILTER(?l >= 120) ${ROTULO} }`)).filter((l) => bom(l.pLabel) && bom(l.campoLabel));
   P.push(...montar('Ciência e Tecnologia', cientistas, (l) => `Em que área ${l.pLabel} ficou conhecido(a)?`, 'campoLabel', 'pLabel', 'cientista'));
   console.log('Perguntas: esporte…');
@@ -389,6 +406,11 @@ const { existsSync, readFileSync } = await import('node:fs');
 let listaFilmes;
 if (existsSync(arqFilmes) && !process.argv.includes('--filmes')) {
   listaFilmes = JSON.parse(readFileSync(arqFilmes, 'utf8'));
+  // Títulos brasileiros acrescentados depois do download também valem aqui.
+  const titulos = new Map(readFileSync(join(raiz, 'tools', 'dados', 'filmes', 'titulos.txt'), 'utf8').split('\n')
+    .filter((x) => x.includes('|') && !x.startsWith('#')).map((x) => x.split('|').map((y) => y.trim())));
+  for (const f of listaFilmes) { const t = titulos.get(f.titulo); if (t && t !== '=') f.titulo = t; }
+  await writeFile(arqFilmes, JSON.stringify(listaFilmes));
   console.log('Reaproveitando', listaFilmes.length, 'filmes (use --filmes para baixar de novo)');
 } else {
   listaFilmes = await filmes();
