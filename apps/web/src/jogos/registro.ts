@@ -38,6 +38,7 @@ export const GRUPOS: GrupoJogos[] = [
       j('rainhas', 'Rainhas', 'Uma coroa por linha, coluna e região', 'crown', '1', () => import('./rainhas/Rainhas.svelte')),
       j('ligue', 'Ligue os Números', 'Ligue os pares e preencha a grade', 'route', '1', () => import('./ligue/Ligue.svelte')),
       j('luzes', 'Apague as Luzes', 'Cada toque inverte uma cruz', 'bulb-off', '1', () => import('./luzes/Luzes.svelte')),
+      j('slitherlink', 'Slitherlink', 'Um laço só, pelos números', 'route', '1', () => import('./slitherlink/Slitherlink.svelte')),
     ],
   },
   {

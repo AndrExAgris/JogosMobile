@@ -18,6 +18,7 @@ const geradores: Record<string, () => Promise<Gerador>> = {
   charada: async () => (await import('@ja/nucleo-grade/charada')).gerarCharada as Gerador,
   ia: async () => (await import('@ja/nucleo-tabuleiro/ia')).jogarIA as Gerador,
   sumplete: async () => (await import('@ja/nucleo-grade/sumplete')).gerarSumplete as Gerador,
+  slitherlink: async () => (await import('@ja/nucleo-grade/slitherlink')).gerarSlither as Gerador,
 };
 
 self.onmessage = async (e: MessageEvent<{ id: number; nome: string; args: unknown }>) => {
