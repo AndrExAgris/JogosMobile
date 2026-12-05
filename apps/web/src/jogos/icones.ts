@@ -10,7 +10,7 @@ export const ICONE_JOGO: Record<string, string> = {
   minas: 'land-mine', nonograma: 'proprio-nonograma', charada: 'sherlock-holmes', akari: 'old-lantern', tendas: 'camping-tent',
   pontes: 'stone-bridge', rainhas: 'queen-crown', ligue: 'path-distance', luzes: 'light-bulb', sudoku: 'proprio-sudoku',
   sumplete: 'proprio-sumplete', '2048': 'stone-block', conta: 'calculator', blocos: 'cubes', 'resta-um': 'marbles',
-  separe: 'test-tubes', rush: 'race-car', setas: 'arrow-cluster', desembaraco: 'knot', cobrinha: 'snake', tijolos: 'brick-wall', termo: 'proprio-termo', forca: 'proprio-forca', slitherlink: 'proprio-slitherlink',
+  separe: 'test-tubes', rush: 'race-car', setas: 'arrow-cluster', desembaraco: 'knot', cobrinha: 'snake', tijolos: 'brick-wall', termo: 'proprio-termo', forca: 'proprio-forca', escada: 'stairs-goal', slitherlink: 'proprio-slitherlink',
   roda: 'spinning-wheel', cruzadas: 'quill-ink', perguntas: 'talk', milhao: 'money-stack', filme: 'clapperboard',
   sequencia: 'palette', quem: 'id-card', impostor: 'spy', mimica: 'drama-masks', stop: 'stop-sign',
   'pais-distancia': 'radar-sweep', capitais: 'position-marker', 'pais-contorno': 'south-america',
