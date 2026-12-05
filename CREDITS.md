@@ -37,3 +37,4 @@ O ícone do app (`tools/icones/icone.svg`) e as miniaturas dos jogos (`apps/web/
 Os textos das licenças das fontes e dos ícones estão em `packages/ui/open-design/licencas/` e `packages/ui/icones/LICENSE`. O aviso de copyright do Simon Tatham está no topo de `packages/nucleo-grade/src/minas/gerador.ts`.
 
 Bibliotecas usadas no build e no app (Svelte, Vite, Capacitor, Workbox e outras) vêm pelo npm, cada uma com sua licença no próprio pacote; todas são MIT, Apache 2.0, BSD ou ISC.
+| Frases do Criptograma (`data/criptograma/frases.txt`): provérbios populares e citações de autores em domínio público, traduzidas para o projeto | Minijogos | GPL-3.0 (provérbios e originais em domínio público) | este repositório |

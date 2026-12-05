@@ -67,6 +67,7 @@ export const GRUPOS: GrupoJogos[] = [
       j('roda', 'Roda de Letras', 'Forme palavras com as letras da roda', 'letter-case', '1', () => import('./palavras/Roda.svelte')),
       j('cruzadas', 'Palavras Cruzadas', 'Grade livre ou densa, com dicas curtas', 'keyboard', '1', () => import('./palavras/Cruzadas.svelte')),
       j('escada', 'Escada de Palavras', 'Troque uma letra por vez até a palavra final', 'stairs', '1', () => import('./escada/Escada.svelte')),
+      j('criptograma', 'Criptograma', 'Decifre a frase letra por letra', 'lock', '1', () => import('./criptograma/Criptograma.svelte')),
     ],
   },
   {
