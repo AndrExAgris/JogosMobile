@@ -109,6 +109,7 @@ export const GRUPOS: GrupoJogos[] = [
   {
     id: 'cartas', icone: 'cards', nome: 'Cartas e peças', descricao: 'Truco, Pôquer, Vinte e Um, Mahjong e Dominó', jogos: [
       j('mahjong', 'Mahjong', 'Hong Kong, 4 lugares', 'stack-2', '1-4', () => import('./cartas/mahjong/Mahjong.svelte')),
+      j('pife', 'Pife', 'Feche três jogos de trinca ou sequência', 'cards', '1-4', () => import('./cartas/pife/Pife.svelte')),
       j('truco', 'Truco', 'Paulista, com vira e manilha', 'cards', '1-4', () => import('./cartas/truco/Truco.svelte')),
       j('poquer', "Poker Texas Hold'em", 'Duas cartas na mão e cinco na mesa', 'poker-chip', '1-4', () => import('./cartas/poquer/Poquer.svelte')),
       j('poquer-fechado', 'Pôquer Fechado', 'Cinco cartas na mão e uma troca', 'poker-chip', '1-4', () => import('./cartas/fechado/Fechado.svelte')),
