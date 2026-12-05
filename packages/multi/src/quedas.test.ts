@@ -196,3 +196,34 @@ describe('quedas e troca de host', () => {
     expect((h.ultimaPartida!.partida.estado as { n: number }).n).toBe(30);
   });
 });
+
+describe('entrada duplicada', () => {
+  it('segunda conexão do mesmo aparelho antes das boas-vindas volta ao mesmo assento', async () => {
+    const { Host } = await import('./host.ts');
+    const { Cliente } = await import('./cliente.ts');
+    const { RedeMemoria, RelogioFalso } = await import('./memoria.ts');
+    const { quatroMulti } = await import('./jogos/quatro.ts');
+    const rede = new RedeMemoria();
+    const relogio = new RelogioFalso();
+    let n = 0;
+    const host = new Host({ codigo: 'sala', jogos: { quatro: quatroMulti }, relogio, aleatorio: () => `t${++n}` });
+    rede.servir('h', (c) => host.aceitar(c, false));
+    const dono = new Cliente({ codigo: 'sala', perfil: { apelido: 'Host', cor: 1 }, jogos: { quatro: quatroMulti }, relogio, aparelho: 'A' });
+    const [a, b] = rede.parLocal();
+    host.aceitar(b, true);
+    dono.conectar(a);
+    rede.esvaziar();
+    // O que acontecia no app: entrar e, logo depois, uma reconexão, as duas antes das boas-vindas.
+    const quem = new Cliente({ codigo: 'sala', perfil: { apelido: 'Ana', cor: 2 }, jogos: { quatro: quatroMulti }, relogio, aparelho: 'B' });
+    quem.conectar(rede.conectar('h')!);
+    quem.conectar(rede.conectar('h')!);
+    rede.esvaziar();
+    expect(quem.situacao).toBe('conectado');
+    expect(dono.saguao?.jogadores.map((j) => j.perfil.apelido)).toEqual(['Host', 'Ana']);
+    // Outro aparelho continua entrando normalmente.
+    const bia = new Cliente({ codigo: 'sala', perfil: { apelido: 'Bia', cor: 3 }, jogos: { quatro: quatroMulti }, relogio, aparelho: 'C' });
+    bia.conectar(rede.conectar('h')!);
+    rede.esvaziar();
+    expect(dono.saguao?.jogadores.length).toBe(3);
+  });
+});

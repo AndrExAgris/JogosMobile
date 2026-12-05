@@ -15,19 +15,26 @@
   const dev = import.meta.env.DEV;
   let colado = $state('');
 
+  /** Já tratando um QR: o leitor continua lendo a cada 120 ms e chamaria de novo durante o await. */
+  let tratando = false;
   async function lido(texto: string) {
-    if (fase !== 'lendo') return;
+    if (fase !== 'lendo' || tratando) return;
     const convite = lerConvite(texto);
     if (!convite) {
       if (texto !== ultimoInvalido) window.OpenDesign.toast({ texto: 'Esse QR não é de uma sala do Minijogos.' });
       ultimoInvalido = texto;
       return;
     }
-    const perfil = await lerPerfil();
-    if (!perfil?.apelido) { ir('/multi/perfil?depois=/multi/entrar', true); return; }
-    fase = 'conectando';
-    const motivo = await sala.entrar(perfil, convite);
-    if (motivo) { erro = motivo; fase = 'erro'; } else ir('/multi/sala', true);
+    tratando = true;
+    try {
+      const perfil = await lerPerfil();
+      if (!perfil?.apelido) { ir('/multi/perfil?depois=/multi/entrar', true); return; }
+      fase = 'conectando';
+      const motivo = await sala.entrar(perfil, convite);
+      if (motivo) { erro = motivo; fase = 'erro'; } else ir('/multi/sala', true);
+    } finally {
+      tratando = false;
+    }
   }
 </script>
 

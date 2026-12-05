@@ -24,6 +24,8 @@ export interface OpcoesCliente {
   token?: string;
   /** IP deste aparelho, que os outros usariam se ele virar host. */
   endereco?: string;
+  /** Id fixo do aparelho (o mesmo em toda sala): o host não abre um segundo assento para ele. */
+  aparelho?: string;
   gerarId?: () => string;
 }
 
@@ -90,7 +92,7 @@ export class Cliente {
       this.avisar();
     });
     this.mandar({
-      t: 'entrar', protocolo: PROTOCOLO, codigo: this.o.codigo, perfil: this.o.perfil, token: this.token, endereco: this.o.endereco,
+      t: 'entrar', protocolo: PROTOCOLO, codigo: this.o.codigo, perfil: this.o.perfil, token: this.token, aparelho: this.o.aparelho, endereco: this.o.endereco,
       mandato: this.mandato || undefined, partida: this.partida, acoes: this.partida ? [...this.aplicadas] : undefined,
       jogos: Object.fromEntries(Object.values(this.o.jogos).map((j) => [j.id, j.versao])),
     });

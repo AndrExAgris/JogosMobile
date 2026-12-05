@@ -27,6 +27,7 @@ interface Membro {
   jogos: Record<string, number>;
   host: boolean;
   endereco?: string;
+  aparelho?: string;
   canal: Canal | null;
   seq: number;
   conectado: boolean;
@@ -173,6 +174,9 @@ export class Host {
     }
     if (m.token && this.removidos.has(m.token)) return recusar('removido', 'O host tirou você desta sala.');
     let membro = m.token ? this.membros.find((x) => x.token === m.token) : undefined;
+    // Sem token (ou com um token de outra sala), mas o aparelho já tem assento: é o mesmo jogador
+    // com uma segunda conexão (corrida entre a entrada e uma reconexão, QR lido duas vezes).
+    if (!membro && m.aparelho && !local) membro = this.membros.find((x) => x.aparelho === m.aparelho && !x.host);
     if (membro) {
       // Voltando: mesmo lugar, conexão nova.
       const antigo = membro.canal;
@@ -183,11 +187,12 @@ export class Host {
       membro.jogos = m.jogos;
       if (!membro.host && local) membro.host = !this.membros.some((x) => x.host && x !== membro);
       if (m.endereco ?? canal.remoto) membro.endereco = m.endereco ?? canal.remoto;
+      if (m.aparelho) membro.aparelho = m.aparelho;
     } else {
       if (this.membros.length >= this.max) return recusar('cheia', `A sala está cheia (máximo de ${this.max}).`);
       membro = {
         membro: this.proximoMembro++, token: this.aleatorio(), perfil: m.perfil, jogos: m.jogos, host: local && !this.membros.some((x) => x.host),
-        endereco: m.endereco ?? canal.remoto, canal, seq: 0, conectado: true, ultimoSinal: this.relogio.agora(), latencias: [],
+        endereco: m.endereco ?? canal.remoto, aparelho: m.aparelho, canal, seq: 0, conectado: true, ultimoSinal: this.relogio.agora(), latencias: [],
         esperaVencida: false, cancelarEspera: null,
       };
       this.membros.push(membro);

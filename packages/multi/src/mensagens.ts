@@ -113,6 +113,8 @@ export type MsgCliente =
       jogos: Record<string, number>;
       /** Token de assento de quem está voltando. */
       token?: string;
+      /** Id fixo do aparelho: entrada sem token de um aparelho que já está na sala volta ao mesmo assento. */
+      aparelho?: string;
       endereco?: string;
       /** Mandato do último host que esse aparelho conheceu (host com mandato menor está ultrapassado). */
       mandato?: number;

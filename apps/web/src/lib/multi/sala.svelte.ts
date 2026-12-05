@@ -183,14 +183,24 @@ class SalaApp {
     const cliente = this._cliente && continuar ? this._cliente : this.novoCliente(perfil, codigo, ip);
     const [a, b] = parLocal();
     host.aceitar(b, true);
-    this.ligar(cliente);
+    // Conecta antes de ligar: ligado ainda "desconectado", o app tentava reconectar na hora.
     cliente.conectar(a);
+    this.ligar(cliente);
     this.vigiarHost();
     return null;
   }
 
+  /** Entrada em andamento: um segundo pedido (QR lido de novo) espera o primeiro em vez de abrir outra conexão. */
+  private entrando: Promise<string | null> | null = null;
+
   /** Entra na sala do convite lido no QR. Devolve o motivo, se não deu. */
-  async entrar(perfil: Perfil, convite: Convite): Promise<string | null> {
+  entrar(perfil: Perfil, convite: Convite): Promise<string | null> {
+    if (this.entrando) return this.entrando;
+    this.entrando = this.entrarDeVez(perfil, convite).finally(() => { this.entrando = null; });
+    return this.entrando;
+  }
+
+  private async entrarDeVez(perfil: Perfil, convite: Convite): Promise<string | null> {
     this.saiuParado = false;
     this.ultimoToque = Date.now();
     if (convite.protocolo !== PROTOCOLO) {
@@ -226,8 +236,11 @@ class SalaApp {
     let ip: string | undefined;
     if (nativo) try { ip = ipDoWifi(await enderecosLocais()) ?? undefined; } catch { /* sem IP: não pode virar host */ }
     const cliente = this.novoCliente(perfil, convite.codigo, ip);
-    this.ligar(cliente);
+    // Primeiro conectar, depois ligar. Na ordem inversa, o cliente novo (ainda "desconectado") disparava
+    // a reconexão automática: um segundo WebSocket que, chegando antes das boas-vindas, entrava sem
+    // token e virava um jogador duplicado, com o aviso "Reconectando" na tela.
     cliente.conectar(canal);
+    this.ligar(cliente);
     return null;
   }
 
@@ -244,7 +257,7 @@ class SalaApp {
   }
 
   private novoCliente(perfil: Perfil, codigo: string, endereco?: string, token?: string) {
-    return new Cliente({ codigo, perfil: $state.snapshot(perfil), jogos: JOGOS_MULTI, endereco, token });
+    return new Cliente({ codigo, perfil: $state.snapshot(perfil), jogos: JOGOS_MULTI, endereco, token, aparelho: idDoAparelho() });
   }
 
   // ---------- quedas ----------
@@ -398,6 +411,8 @@ class SalaApp {
     const c = this._cliente;
     // Caiu sem querer: tenta voltar sozinho.
     if (c && c.situacao === 'desconectado' && !this.host && !this.tentativas?.ativo) this.reconectar();
+    // Já está na sala: nenhuma tentativa de reconexão continua (nem o aviso de "Reconectando").
+    if (c && c.situacao === 'conectado' && this.reconexao) this.pararTentativas();
     if (c && (c.situacao === 'encerrada' || c.situacao === 'recusado')) this.pararTentativas();
     this.atualizar();
   }
@@ -441,5 +456,18 @@ class SalaApp {
     this.atualizar();
   }
 }
+
+/** Id fixo deste aparelho, sorteado uma vez e guardado: o host reconhece a mesma pessoa numa segunda conexão. */
+function idDoAparelho(): string {
+  const CHAVE_ID = 'jogos-abertos:multi:aparelho';
+  try {
+    let id = localStorage.getItem(CHAVE_ID);
+    if (!id) { id = aleatorioTexto(16); localStorage.setItem(CHAVE_ID, id); }
+    return id;
+  } catch {
+    return (idSessao ??= aleatorioTexto(16));
+  }
+}
+let idSessao: string | null = null;
 
 export const sala = new SalaApp();
