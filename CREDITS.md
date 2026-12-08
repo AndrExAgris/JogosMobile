@@ -6,7 +6,7 @@ Código, dados e recursos de terceiros usados no Minijogos. Cada item vem com a 
 | --- | --- | --- | --- |
 | Open Design (tokens, componentes CSS, script de preferências) | André (AndrExAgris) | Do autor, usado neste projeto | `packages/ui/open-design/` |
 | Tabler Icons 3.50.0 (SVG copiados para `packages/ui/icones/`) | Paweł Kuna | MIT | https://github.com/tabler/tabler-icons |
-| Ícones dos jogos e categorias (`apps/web/src/assets/icones/`, sem o fundo e com `currentColor`; lista por autor em `AUTORES.json`) | game-icons.net: Lorc, Delapouite, Skoll, Caro Asercion, Quoting, Carl Olsen, Cathelineau, Faithtoken | CC BY 3.0 | https://game-icons.net |
+| Ícones dos jogos e categorias (`apps/web/src/assets/icones/`, sem o fundo e com `currentColor`; lista por autor em `AUTORES.json`) | game-icons.net: Lorc, Delapouite, Skoll, Quoting, Carl Olsen, Cathelineau, Faithtoken | CC BY 3.0 | https://game-icons.net |
 | Ícones próprios (`apps/web/src/assets/icones/proprio-*.svg`, de `tools/icones/desenhar.mjs`) | Minijogos | GPL-3.0 | este repositório |
 | Geist | Vercel | SIL OFL 1.1 | https://github.com/vercel/geist-font |
 | Literata | TypeTogether | SIL OFL 1.1 | https://github.com/googlefonts/literata |
