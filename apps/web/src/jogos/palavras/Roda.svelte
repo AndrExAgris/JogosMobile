@@ -10,9 +10,9 @@
   interface Estado { achadas: string[]; bonus: string[]; letras: string[]; dicas: number }
   const s = new Sessao<Roda, Estado>('roda');
   const OPCOES = [
-    { id: '5', titulo: 'Cinco letras', descricao: 'Mais fácil' },
-    { id: '6', titulo: 'Seis letras', descricao: 'Médio' },
-    { id: '7', titulo: 'Sete letras', descricao: 'Mais palavras escondidas' },
+    { id: '4', titulo: 'Fácil', descricao: 'Quatro letras' },
+    { id: '5', titulo: 'Médio', descricao: 'Cinco letras, a clássica' },
+    { id: '6', titulo: 'Difícil', descricao: 'Seis letras' },
   ];
   const COMO = [
     'Forme as palavras escondidas usando as letras da roda. Cada letra vale uma vez por palavra; as palavras têm de 3 letras até o tamanho da roda.',
@@ -120,7 +120,7 @@
   onDestroy(() => s.destruir());
 </script>
 
-<Casca sessao={s} titulo="Roda de Letras" comoJogar={COMO} opcoes={OPCOES} aoEscolher={(id) => s.comecar(id, OPCOES.find((o) => o.id === id)!.titulo, () => { const r = gerarRoda(Number(id) as 5 | 6 | 7, sementeNova()); return { quebra: r, estado: { achadas: [], bonus: [], letras: r.letras, dicas: 0 } }; })} semDesfazer textoFim={s.estado ? `${s.estado.bonus.length} palavras bônus, ${s.estado.dicas} dicas.` : ''}>
+<Casca sessao={s} titulo="Roda de Letras" comoJogar={COMO} opcoes={OPCOES} aoEscolher={(id) => s.comecar(id, OPCOES.find((o) => o.id === id)!.titulo, () => { const r = gerarRoda(Number(id) as 4 | 5 | 6, sementeNova()); return { quebra: r, estado: { achadas: [], bonus: [], letras: r.letras, dicas: 0 } }; })} semDesfazer textoFim={s.estado ? `${s.estado.bonus.length} palavras bônus, ${s.estado.dicas} dicas.` : ''}>
   {#snippet faixa()}{#if s.estado && s.quebra}<span class="ja-placar-item"><span class="ja-numero">{s.estado.achadas.length}</span> / {s.quebra.palavras.length}</span>{/if}{/snippet}
   {#if s.estado && s.quebra}
     {@const e = s.estado}

@@ -18,13 +18,15 @@ export function cabe(palavra: string, letras: string): boolean {
 
 export interface Roda { letras: string[]; palavras: string[] }
 
-export function gerarRoda(tamanho: 5 | 6 | 7, semente: string, maxPalavras = 12): Roda {
+/** Roda de 4 (Fácil), 5 (Médio, a clássica) ou 6 letras (Difícil). */
+export function gerarRoda(tamanho: 4 | 5 | 6, semente: string, maxPalavras = 12): Roda {
   const a = criarAleatorio(semente);
   const bases = COMUNS.slice(0, 12000).filter((p) => p.length === tamanho && new Set(p).size >= tamanho - 1);
   for (;;) {
     const base = bases[a.inteiro(bases.length)];
     const todas = COMUNS.slice(0, 15000).filter((p) => p.length >= 3 && cabe(p, base));
-    if (todas.length < 5) continue;
+    // Com 4 letras cabem poucas palavras: pede ao menos 4 (com 5 e 6 letras, ao menos 5).
+    if (todas.length < (tamanho === 4 ? 4 : 5)) continue;
     // Mantém a base e as mais comuns, até o limite, ordenadas por tamanho.
     const escolhidas = [base, ...todas.filter((p) => p !== base)].slice(0, maxPalavras).sort((x, y) => x.length - y.length || x.localeCompare(y));
     return { letras: a.embaralhar([...base]), palavras: escolhidas };

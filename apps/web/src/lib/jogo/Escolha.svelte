@@ -45,6 +45,11 @@
   // Números só são quantidade de jogadores em jogo para mais de um (na Aritmética, no Nonograma etc. são outra coisa).
   const variosJogadores = (acharJogo(id)?.jogadores ?? '1') !== '1';
   const ehQtd = (o: Opcao) => variosJogadores && /^\d+$/.test(o.id) && Number(o.id) >= 2;
+  // Níveis (Fácil, Médio, Difícil) junto de outra opção (ex.: "A dois" na Forca): a linha dos níveis
+  // fica só com eles, embaixo do modo "Sozinho" (pedido de 07/12/2026).
+  const ehNivel = (o: Opcao) => !ehIA(o) && !ehQtd(o) && ['Fácil', 'Médio', 'Difícil', 'Especialista'].includes(o.titulo);
+  const niveis = $derived(opcoes.filter(ehNivel));
+  const agruparNivel = $derived(niveis.length > 1 && niveis.length < opcoes.length);
   const ia = $derived(opcoes.filter(ehIA));
   const qtd = $derived(opcoes.filter(ehQtd));
   const agruparIA = $derived(ia.length > 1);
@@ -53,7 +58,9 @@
   const modos = $derived.by(() => {
     const r: Modo[] = [];
     for (const o of opcoes) {
-      if (agruparIA && ehIA(o)) {
+      if (agruparNivel && ehNivel(o)) {
+        if (o === niveis[0]) r.push({ id: 'g-nivel', titulo: 'Sozinho', descricao: 'Para jogar sozinho', subTitulo: 'Nível', sub: niveis.map((x) => ({ ...x, descricao: undefined })) });
+      } else if (agruparIA && ehIA(o)) {
         if (o === ia[0]) r.push({ id: 'g-ia', titulo: 'Contra o computador', curto: 'Computador', descricao: o.descricao ?? 'Você contra o computador', subTitulo: 'Dificuldade', sub: ia.map((x) => ({ ...x, titulo: NIVEIS[x.id] ?? x.titulo, descricao: undefined })) });
       } else if (agruparQtd && ehQtd(o)) {
         if (o === qtd[0]) r.push({ id: 'g-qtd', titulo: 'No mesmo aparelho', curto: 'Vários', descricao: `De ${qtd[0].id} a ${qtd[qtd.length - 1].id} jogadores, passando a vez`, subTitulo: 'Jogadores', sub: qtd.map((x) => ({ ...x, titulo: `${x.id} jogadores`, descricao: undefined })) });

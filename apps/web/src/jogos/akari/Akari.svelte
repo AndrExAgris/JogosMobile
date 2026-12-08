@@ -9,11 +9,9 @@
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
   import { gestosGrade } from '../../lib/jogo/gestos.ts';
-  import { formatarTempo } from '../../lib/estatisticas.ts';
 
   interface Estado { lampadas: number[]; marcas: number[] }
-  /** `referencia`: quantas lâmpadas tem a solução do gerador (partidas antigas não têm). */
-  type Quebra = QuebraAkari & { referencia?: number };
+  type Quebra = QuebraAkari;
   // Vale qualquer solução que cumpra as regras, não só a do gerador.
   const s = new Sessao<Quebra, Estado>('akari', { venceu: (q, e) => analisar(q, new Set(e.lampadas)).resolvido });
   const TAMANHOS = [{ id: '7', titulo: 'Fácil', descricao: '7 × 7' }, { id: '10', titulo: 'Médio', descricao: '10 × 10' }, { id: '14', titulo: 'Difícil', descricao: '14 × 14' }];
@@ -34,7 +32,7 @@
     const id = String(n);
     void s.comecar(id, `${n} × ${n}`, async () => {
       const q = await gerarNoFundo<QuebraAkari & { solucao: number[] }>('akari', () => [n, n, sementeNova()]);
-      return { quebra: { largura: q.largura, altura: q.altura, casas: q.casas, referencia: q.solucao.length }, estado: { lampadas: [], marcas: [] } };
+      return { quebra: { largura: q.largura, altura: q.altura, casas: q.casas }, estado: { lampadas: [], marcas: [] } };
     });
   }
 
@@ -60,20 +58,11 @@
     s.mudar({ ...s.estado, marcas: m }, guardar);
   }
 
-  const textoFim = $derived.by(() => {
-    if (s.terminou !== 'vitoria' || !s.quebra?.referencia) return undefined;
-    const ref = s.quebra.referencia, usou = lampadas.size;
-    const tempo = `Tempo: ${formatarTempo(s.relogio.ms)}.`;
-    if (usou === ref) return `${tempo} Você usou ${usou} lâmpadas, como a solução de referência.`;
-    if (usou < ref) return `${tempo} Você usou ${usou} lâmpadas, menos que a solução de referência (${ref}).`;
-    return `${tempo} Você usou ${usou} lâmpadas; a solução de referência usa ${ref}.`;
-  });
-
   onMount(() => s.carregar());
   onDestroy(() => s.destruir());
 </script>
 
-<Casca sessao={s} titulo="Akari" comoJogar={COMO} opcoes={TAMANHOS} aoEscolher={escolher} {textoFim} tituloEscolha="Nível" tituloExtras="Personalizado" resumoExtras={pers.resumo((n) => `${n} × ${n}`)}>
+<Casca sessao={s} titulo="Akari" comoJogar={COMO} opcoes={TAMANHOS} aoEscolher={escolher} tituloEscolha="Nível" tituloExtras="Personalizado" resumoExtras={pers.resumo((n) => `${n} × ${n}`)}>
   {#snippet depoisDaEscolha()}<CampoPersonalizado p={pers} />{/snippet}
   {#if s.quebra && analise}
     <div class="ja-centro">
