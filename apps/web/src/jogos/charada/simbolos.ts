@@ -11,10 +11,10 @@ const EMOJI: Record<string, string> = {
   manga: '🥭', banana: '🍌', uva: '🍇', abacaxi: '🍍', maçã: '🍎', morango: '🍓',
   apartamento: '🏢', sobrado: '🏘️', chácara: '🏡', chalé: '🛖', trailer: '🚐', castelo: '🏰',
   leitura: '📚', pintura: '🎨', jardinagem: '🌱', fotografia: '📷', crochê: '🧶', 'jogos de tabuleiro': '🎲',
-  pizza: '🍕', hambúrguer: '🍔', sushi: '🍣', macarrão: '🍝', churrasco: '🍖', pastel: '🥟',
+  pizza: '🍕', hambúrguer: '🍔', sushi: '🍣', macarrão: '🍝', churrasco: '🍖', 'batata frita': '🍟', pastel: '🥟',
   celular: '📱', notebook: '💻', computador: '🖥️', videogame: '🎮', televisão: '📺', rádio: '📻',
   carro: '🚗', bicicleta: '🚲', moto: '🏍️', ônibus: '🚌', metrô: '🚇', patinete: '🛴',
-  violão: '🎸', piano: '🎹', bateria: '🥁', saxofone: '🎷', trompete: '🎺', violino: '🎻',
+  guitarra: '🎸', violão: '🎸', piano: '🎹', bateria: '🥁', saxofone: '🎷', trompete: '🎺', violino: '🎻',
 };
 const COR: Record<string, string> = {
   azul: 'var(--info)', verde: 'var(--sucesso)', amarela: 'var(--aviso)', vermelha: 'var(--erro)', branca: 'var(--ja-branca)', roxa: 'var(--roxo)',

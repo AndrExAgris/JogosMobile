@@ -8,8 +8,8 @@ import type { NivelCharada, QuebraCharada } from '@ja/nucleo-grade/charada';
 import { gravar, ler } from '../../lib/armazenamento.ts';
 import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
 
-// v3 (08/12/2026): categorias, valores e dicas em ordem fixa, e categorias novas.
-const CHAVE = 'charada-reserva-v3';
+// v4 (08/12/2026): ordem fixa, categorias novas, guitarra e batata frita no lugar de violão e pastel.
+const CHAVE = 'charada-reserva-v4';
 const TAMANHO = 5;
 export const NIVEIS_COM_RESERVA = ['5', '6'];
 type Reserva = Record<string, QuebraCharada[]>;

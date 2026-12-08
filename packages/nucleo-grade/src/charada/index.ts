@@ -46,10 +46,10 @@ export const BANCO: Categoria[] = [
   { nome: 'Fruta', valores: ['manga', 'banana', 'uva', 'abacaxi', 'maçã', 'morango'], pred: (v) => `gosta de ${v}` },
   { nome: 'Moradia', valores: ['apartamento', 'sobrado', 'chácara', 'chalé', 'trailer', 'castelo'], pred: (v) => `mora ${um(v) === 'uma' ? 'numa' : 'num'} ${v}` },
   { nome: 'Hobby', valores: ['leitura', 'pintura', 'jardinagem', 'fotografia', 'crochê', 'jogos de tabuleiro'], pred: (v) => `curte ${v}` },
-  { nome: 'Comida favorita', valores: ['pizza', 'hambúrguer', 'sushi', 'macarrão', 'churrasco', 'pastel'], pred: (v) => `adora ${v}` },
+  { nome: 'Comida favorita', valores: ['pizza', 'hambúrguer', 'sushi', 'macarrão', 'churrasco', 'batata frita'], pred: (v) => `adora ${v}` },
   { nome: 'Eletrônico', valores: ['celular', 'notebook', 'computador', 'videogame', 'televisão', 'rádio'], pred: (v) => `usa mais ${o(v)} ${v}` },
   { nome: 'Transporte', valores: ['carro', 'bicicleta', 'moto', 'ônibus', 'metrô', 'patinete'], pred: (v) => `anda de ${v}` },
-  { nome: 'Instrumento', valores: ['violão', 'piano', 'bateria', 'saxofone', 'trompete', 'violino'], pred: (v) => `toca ${v}` },
+  { nome: 'Instrumento', valores: ['guitarra', 'piano', 'bateria', 'saxofone', 'trompete', 'violino'], pred: (v) => `toca ${v}` },
 ];
 const NOME = BANCO[0];
 const COR = BANCO[1];

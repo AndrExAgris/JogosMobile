@@ -1,7 +1,7 @@
 <script lang="ts">
   /**
-   * Jogos de uma categoria em grid de 2 colunas (desenho, nome, descrição; indicação só nos jogos para
-   * mais de um). Cartões na cor da categoria, como na tela inicial (teste de 08/12/2026).
+   * Jogos de uma categoria. Cartões quadrados, 3 por linha, no estilo da tela inicial (08/12/2026): só ícone e nome; o ícone de
+   * pessoas no canto marca os jogos para mais de um.
    */
   import { Icone } from '@ja/ui';
   import Tela from '../lib/Tela.svelte';
@@ -22,12 +22,12 @@
       <ul class="ja-grade-jogos-cat" style="--cor-categoria: var(--{COR_CATEGORIA[grupo.id] ?? 'laranja'})">
         {#each grupo.jogos as jogo (jogo.id)}
           <li>
-            <button class="ja-cartao-jogo ja-cartao-cor" type="button" disabled={!jogo.carregar} onclick={() => ir(`/jogo/${jogo.id}`)}>
+            <button class="ja-cartao-jogo ja-cartao-cor" type="button" disabled={!jogo.carregar} onclick={() => ir(`/jogo/${jogo.id}`)}
+              aria-label="{jogo.nome}: {jogo.carregar ? jogo.descricao : 'em breve'}{rotuloJogadores[jogo.jogadores] ? `, ${rotuloJogadores[jogo.jogadores]}` : ''}">
               <span class="ja-icone-jogo" aria-hidden="true">{#if svgIcone(ICONE_JOGO[jogo.id])}{@html svgIcone(ICONE_JOGO[jogo.id])}{:else}<Icone nome={jogo.icone} />{/if}</span>
               <span class="ja-cartao-nome">{jogo.nome}</span>
-              <span class="ja-cartao-descricao">{jogo.carregar ? jogo.descricao : 'Em breve'}</span>
               {#if rotuloJogadores[jogo.jogadores]}
-                <span class="ja-selo-jogadores"><Icone nome="users" pequeno />{rotuloJogadores[jogo.jogadores]}</span>
+                <span class="ja-cartao-multi" title={rotuloJogadores[jogo.jogadores]}><Icone nome="users" pequeno /></span>
               {/if}
             </button>
           </li>
