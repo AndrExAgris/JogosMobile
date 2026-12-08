@@ -9,7 +9,7 @@
   const creditos = [
     { item: 'Open Design (visual)', autor: 'André', licenca: 'Própria do projeto' },
     { item: 'Ícones Tabler', autor: 'Paweł Kuna', licenca: 'MIT' },
-    { item: 'Ícones dos jogos (game-icons.net)', autor: 'Lorc, Delapouite, Skoll, Caro Asercion, Quoting, Carl Olsen, Cathelineau, Faithtoken', licenca: 'CC BY 3.0' },
+    { item: 'Ícones dos jogos (game-icons.net)', autor: 'Lorc, Delapouite, Skoll, Quoting, Carl Olsen, Cathelineau, Faithtoken', licenca: 'CC BY 3.0' },
     { item: 'Fontes Geist', autor: 'Vercel', licenca: 'OFL 1.1' },
     { item: 'Fonte Literata', autor: 'TypeTogether', licenca: 'OFL 1.1' },
     { item: 'Fonte JetBrains Mono', autor: 'JetBrains', licenca: 'OFL 1.1' },
