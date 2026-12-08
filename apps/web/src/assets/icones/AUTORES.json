@@ -32,7 +32,6 @@
     "knot",
     "money-stack",
     "clapperboard",
-    "palette",
     "id-card",
     "spy",
     "stop-sign",
@@ -46,7 +45,6 @@
     "rolling-dices",
     "rolling-dice-cup",
     "brick-wall",
-    "mayan-pyramid",
     "secret-book",
     "stairs-goal",
     "abacus",
@@ -59,9 +57,6 @@
     "talk",
     "chess-knight",
     "chess-queen"
-  ],
-  "caro-asercion": [
-    "spinning-wheel"
   ],
   "quoting": [
     "card-pickup",

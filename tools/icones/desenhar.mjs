@@ -144,9 +144,47 @@ icones.forca = [
   icones.slitherlink = d;
 }
 
+// Memória em Cores: o brinquedo de quatro botões (Genius), um círculo em quatro partes com o botão no
+// meio. As partes têm tons diferentes (opacidade), já que o ícone é de uma cor só.
+{
+  const setor = (a0, a1, R, r, folga) => {
+    const dR = Math.asin(folga / 2 / R), dr = Math.asin(folga / 2 / r);
+    const p = (ang, raio) => `${n(256 + raio * Math.cos(ang))} ${n(256 + raio * Math.sin(ang))}`;
+    return `M${p(a0 + dR, R)}A${R} ${R} 0 0 1 ${p(a1 - dR, R)}L${p(a1 - dr, r)}A${r} ${r} 0 0 0 ${p(a0 + dr, r)}z`;
+  };
+  const q = Math.PI / 2;
+  icones.sequencia = [0, 1, 2, 3].map((k) => ({ d: setor(-Math.PI + k * q, -Math.PI + (k + 1) * q, 232, 92, 26), opacidade: [1, 0.7, 1, 0.7][k] }));
+  icones.sequencia.push({ d: circ(256, 256, 62) });
+}
+// Roda de Letras: letras em roda (as escolhidas cheias, as outras só a borda) e o traço do dedo ligando as escolhidas.
+{
+  const pos = (k) => [256 + 150 * Math.cos(-Math.PI / 2 + (k * 2 * Math.PI) / 6), 256 + 150 * Math.sin(-Math.PI / 2 + (k * 2 * Math.PI) / 6)];
+  const escolhidas = [5, 0, 2];
+  const d = [anel(256, 256, 250, 22)];
+  for (let k = 0; k < 6; k++) { const [x, y] = pos(k); d.push(escolhidas.includes(k) ? circ(x, y, 52) : anel(x, y, 52, 18)); }
+  for (let k = 0; k + 1 < escolhidas.length; k++) { const [a, b] = pos(escolhidas[k]), [c, e] = pos(escolhidas[k + 1]); d.push(linha(a, b, c, e, 30)); }
+  icones.roda = d;
+}
+// Jogo Real de Ur: o tabuleiro de 20 casas (duas fileiras de 4 + 2 dos lados e a do meio inteira), com as
+// rosetas, e dois dados em pirâmide embaixo.
+{
+  const t = 58, f = 4;
+  const x0 = (512 - 8 * t) / 2, y0 = 110;
+  const d = [];
+  const rosetas = ['0,0', '0,6', '1,3', '2,0', '2,6'];
+  for (let l = 0; l < 3; l++) for (let c = 0; c < 8; c++) {
+    if (l !== 1 && (c === 4 || c === 5)) continue;
+    const x = x0 + c * t + f, y = y0 + l * t + f, w = t - 2 * f;
+    d.push(rosetas.includes(`${l},${c}`) ? moldura(x, y, w, w, 8, 9) + circ(x + w / 2, y + w / 2, 11) : ret(x, y, w, w, 8));
+  }
+  const piramide = (cx, base, larg, alt) => `M${n(cx)} ${n(base - alt)}L${n(cx + larg / 2)} ${n(base)}L${n(cx - larg / 2)} ${n(base)}z`;
+  d.push(piramide(196, 456, 110, 96), piramide(316, 456, 110, 96));
+  icones.ur = d;
+}
+
 for (const [nome, d] of Object.entries(icones)) {
-  const caminhos = Array.isArray(d) ? d.filter(Boolean) : [d];
-  const corpo = caminhos.map((c) => `<path fill="currentColor" fill-rule="evenodd" d="${c}"/>`).join('');
+  const caminhos = (Array.isArray(d) ? d.filter(Boolean) : [d]).map((c) => (typeof c === 'string' ? { d: c } : c));
+  const corpo = caminhos.map((c) => `<path fill="currentColor"${c.opacidade && c.opacidade !== 1 ? ` fill-opacity="${c.opacidade}"` : ''} fill-rule="evenodd" d="${c.d}"/>`).join('');
   writeFileSync(`${dest}proprio-${nome}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">${corpo}</svg>\n`);
 }
 void svg;
