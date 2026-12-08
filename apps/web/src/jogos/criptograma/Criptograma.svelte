@@ -1,15 +1,24 @@
 <script lang="ts">
+  /*
+   * Criptograma (cada letra virou um número) e Cifra de César (todas as letras andaram o mesmo tanto no
+   * alfabeto): a mesma tela, dois jogos (separados em 07/12/2026). A cifra de letras sem ordem saiu.
+   */
   import { onDestroy, onMount } from 'svelte';
   import { Icone } from '@ja/ui';
   import { criarAleatorio, sementeNova } from '@ja/contrato';
-  import { MAX_ERROS, base, lerFrases, novoCripto, palpite, resultado, type Cifra, type EstadoCripto, type NivelCripto } from '@ja/nucleo-palavras/criptograma';
+  import { MAX_ERROS, base, deslocamento, lerFrases, novoCripto, palpite, resultado, type Cifra, type EstadoCripto, type NivelCripto } from '@ja/nucleo-palavras/criptograma';
   import textoFrases from '../../../../../data/criptograma/frases.txt?raw';
   import Casca from '../../lib/jogo/Casca.svelte';
   import TecladoLetras from '../../lib/jogo/TecladoLetras.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { sentir, tremer } from '../../lib/jogo/partida.ts';
 
-  const ID = 'criptograma';
+  let { cifra = 'numeros' }: { cifra?: Cifra } = $props();
+  // A cifra decide o jogo (Criptograma ou César) e não muda com a tela aberta.
+  // svelte-ignore state_referenced_locally
+  const cesar = cifra === 'cesar';
+  const ID = cesar ? 'cesar' : 'criptograma';
+  const TITULO = cesar ? 'Cifra de César' : 'Criptograma';
   const s = new Sessao<{ nivel: string }, EstadoCripto>(ID, {
     // Desfazer não devolve vida.
     manter: (atual, volta) => ({ ...volta, erros: Math.max(atual.erros, volta.erros) }),
@@ -19,20 +28,17 @@
     { id: 'medio', titulo: 'Médio', descricao: 'Duas letras à mostra' },
     { id: 'dificil', titulo: 'Difícil', descricao: 'Frases longas, nenhuma letra à mostra' },
   ];
-  const CIFRAS: { id: Cifra; nome: string; descricao: string }[] = [
-    { id: 'letras', nome: 'Letras', descricao: 'Cada letra virou outra letra, sem ordem' },
-    { id: 'numeros', nome: 'Números', descricao: 'Cada letra virou um número de 1 a 26' },
-    { id: 'cesar', nome: 'César', descricao: 'Todas as letras andaram o mesmo tanto no alfabeto' },
-  ];
-  const COMO = [
-    'A frase está cifrada: cada letra foi trocada por um símbolo, e o mesmo símbolo é sempre a mesma letra. Acentos e cedilha não contam.',
+  const COMO = cesar ? [
+    'A frase está cifrada com a cifra de César: todas as letras andaram o mesmo tanto no alfabeto. Se o A virou E (andou 4), o B virou F, o C virou G, e assim por diante; depois do Z, volta para o A. Acentos e cedilha não contam.',
+    'Toque numa letra cifrada e digite a letra que você acha que ela é. Se acertar, ela aparece em todos os lugares; se errar, conta um erro. Três erros acabam a partida.',
+    'Descobriu uma letra, descobriu o deslocamento: as outras saem contando no alfabeto. Palavras de uma letra costumam ser A, E ou O; "QUE", "NÃO" e "DE" aparecem muito.',
+  ] : [
+    'A frase está cifrada: cada letra foi trocada por um número de 1 a 26, e o mesmo número é sempre a mesma letra. Acentos e cedilha não contam.',
     'Toque num símbolo e digite a letra que você acha que ele é. Se acertar, a letra aparece em todos os lugares daquele símbolo; se errar, conta um erro. Três erros acabam a partida.',
     'Por onde começar: palavras de uma letra costumam ser A, E ou O; "QUE", "NÃO", "UM" e "DE" aparecem muito; letra dobrada no meio da palavra costuma ser RR ou SS.',
-    'Cifras (nos extras): Letras, a clássica; Números, a mesma ideia com números; César, em que todas as letras andaram o mesmo tanto no alfabeto (descobriu uma, descobre o deslocamento).',
   ];
   const FRASES = lerFrases(textoFrases);
 
-  let cifra = $state<Cifra>((() => { try { return (localStorage.getItem('ja-criptograma-cifra') as Cifra) || 'letras'; } catch { return 'letras'; } })());
   const e = $derived(s.estado);
   let sel = $state<string | null>(null);
   let campo = $state<HTMLDivElement>();
@@ -40,9 +46,7 @@
 
   function recentes(): string[] { try { return JSON.parse(localStorage.getItem('ja-criptograma-recentes') ?? '[]'); } catch { return []; } }
   function escolher(id: string) {
-    try { localStorage.setItem('ja-criptograma-cifra', cifra); } catch { /* sem armazenamento */ }
-    const nome = `${OPCOES.find((o) => o.id === id)!.titulo}, ${CIFRAS.find((c) => c.id === cifra)!.nome.toLowerCase()}`;
-    void s.comecar(id, nome, () => {
+    void s.comecar(id, OPCOES.find((o) => o.id === id)!.titulo, () => {
       const est = novoCripto(FRASES, id as NivelCripto, cifra, criarAleatorio(sementeNova()), recentes());
       try { localStorage.setItem('ja-criptograma-recentes', JSON.stringify([est.texto, ...recentes()].slice(0, 60))); } catch { /* sem armazenamento */ }
       return { quebra: { nivel: id }, estado: est };
@@ -77,22 +81,22 @@
     const r = resultado(estado);
     if (r) void s.terminar(r);
   }
+  /** No fim: a frase e, na César, o deslocamento (para conferir: "andou 4, A virou E"). */
+  const textoFim = $derived.by(() => {
+    if (!e) return '';
+    const frase = `"${e.texto}"${e.autor ? ` (${e.autor})` : ''}`;
+    const d = deslocamento(e);
+    return d === null ? frase : `${frase} Cada letra andou ${d} no alfabeto: A virou ${e.codigo.a.toUpperCase()}, B virou ${e.codigo.b.toUpperCase()}.`;
+  });
   const marca = (l: string) => (e?.descobertas.includes(l) ? 'nao' : undefined);
 
   onMount(async () => { await s.carregar(); });
   onDestroy(() => s.destruir());
 </script>
 
-<Casca sessao={s} titulo="Criptograma" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Nível"
-  tituloExtras="Cifra" resumoExtras={CIFRAS.find((c) => c.id === cifra)?.nome}
+<Casca sessao={s} titulo={TITULO} comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Nível"
   tituloFim={s.terminou === 'vitoria' ? 'Decifrou!' : 'Não foi dessa vez'}
-  textoFim={e ? `"${e.texto}"${e.autor ? ` (${e.autor})` : ''}` : ''} errosFim={e?.erros}>
-  {#snippet depoisDaEscolha()}
-    <div class="segmentado ja-segmentado-largo" role="group" aria-label="Cifra">
-      {#each CIFRAS as c (c.id)}<button type="button" aria-pressed={cifra === c.id} onclick={() => (cifra = c.id)}>{c.nome}</button>{/each}
-    </div>
-    <p class="ja-dica">{CIFRAS.find((c) => c.id === cifra)?.descricao}</p>
-  {/snippet}
+  {textoFim} errosFim={e?.erros}>
   {#snippet faixa()}
     {#if e}<span class="cripto-vidas" aria-label="{MAX_ERROS - e.erros} vidas">{#each { length: MAX_ERROS } as _, i (i)}<Icone nome="heart" preenchido={i < MAX_ERROS - e.erros} pequeno />{/each}</span>{/if}
   {/snippet}
@@ -136,7 +140,7 @@
     border-bottom: 2px solid var(--texto); font: 700 calc(var(--c) * 0.62) / 1 var(--font-interface); text-transform: uppercase;
   }
   .cripto-simbolo { font: 600 calc(var(--c) * 0.46) / 1 var(--font-mono, monospace); color: var(--texto-secundario, var(--texto)); opacity: 0.8; text-transform: uppercase; }
-  .cripto-frase[data-cifra="letras"] .cripto-simbolo, .cripto-frase[data-cifra="cesar"] .cripto-simbolo { color: var(--secundaria-texto); opacity: 1; }
+  .cripto-frase[data-cifra="cesar"] .cripto-simbolo { color: var(--secundaria-texto); opacity: 1; }
   .cripto-casa[data-aberta] .cripto-letra { color: var(--texto); border-bottom-color: color-mix(in oklab, var(--texto) 30%, transparent); }
   .cripto-casa[data-aberta] { cursor: default; }
   .cripto-casa[data-sel] .cripto-letra { background: var(--primaria-fundo); border-bottom-color: var(--primaria); box-shadow: inset 0 0 0 2px var(--primaria); }

@@ -182,6 +182,27 @@ icones.forca = [
   icones.ur = d;
 }
 
+// Cifra de César: "A → D", a letra deslocada três casas, com o alfabeto em pontos embaixo.
+{
+  const e = 40;
+  const A = [linha(50, 360, 120, 140, e), linha(120, 140, 190, 360, e), ret(78, 272, 84, 32, 6)];
+  const seta = [ret(214, 238, 74, 34, 10), `M280 206L336 255L280 304z`];
+  // D: haste e meia-volta (anel cortado ao meio, com retas em cima e embaixo).
+  const D = [ret(354, 140, e, 220, 10), `M374 140h20a110 110 0 0 1 0 220h-20v-${e}h20a70 70 0 0 0 0 -140h-20z`];
+  const pontos = [];
+  for (let k = 0; k < 7; k++) pontos.push(circ(70 + k * 62, 430, k === 0 || k === 3 ? 18 : 10));
+  icones.cesar = [...A, ...seta, ...D, ...pontos];
+}
+
+// Torre de Hanói: base, três hastes e a torre de discos na primeira, com um disco já na última.
+{
+  const d = [ret(16, 432, 480, 44, 14)];
+  for (const x of [112, 284, 420]) d.push(ret(x - 15, 96, 30, 340, 12));
+  const discos = [[112, 196, 370], [112, 152, 310], [112, 108, 250], [420, 140, 370]];
+  for (const [cx, w, y] of discos) d.push(ret(cx - w / 2, y, w, 54, 16));
+  icones.hanoi = d;
+}
+
 for (const [nome, d] of Object.entries(icones)) {
   const caminhos = (Array.isArray(d) ? d.filter(Boolean) : [d]).map((c) => (typeof c === 'string' ? { d: c } : c));
   const corpo = caminhos.map((c) => `<path fill="currentColor"${c.opacidade && c.opacidade !== 1 ? ` fill-opacity="${c.opacidade}"` : ''} fill-rule="evenodd" d="${c.d}"/>`).join('');

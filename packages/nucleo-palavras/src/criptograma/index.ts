@@ -1,12 +1,13 @@
 /*
- * Criptograma: uma frase com cada letra trocada por um símbolo (outra letra, um número ou a letra
- * deslocada da cifra de César). Acentos e cedilha não contam: Á, Ã e A viram o mesmo símbolo. O
+ * Criptograma e Cifra de César: uma frase com cada letra trocada por um símbolo (um número, no
+ * Criptograma, ou a letra deslocada, na César: todas as letras andam o mesmo tanto). Acentos e cedilha não contam: Á, Ã e A viram o mesmo símbolo. O
  * jogador escolhe um símbolo e diz que letra ele é; certo, a letra aparece em todos os lugares do
  * símbolo; errado, conta um erro (três erros acabam a partida).
  */
 import type { Aleatorio } from '@ja/contrato';
 
-export type Cifra = 'letras' | 'numeros' | 'cesar';
+/** A cifra de letras trocadas por letras sem ordem saiu em 07/12/2026 (igual à de números, só mais confusa). */
+export type Cifra = 'numeros' | 'cesar';
 export const MAX_ERROS = 3;
 const ALFABETO = 'abcdefghijklmnopqrstuvwxyz';
 
@@ -37,18 +38,20 @@ export function gerarCodigo(cifra: Cifra, rnd: Aleatorio): Record<string, string
   const c: Record<string, string> = {};
   const a = [...ALFABETO];
   if (cifra === 'cesar') {
+    // Um deslocamento só para o alfabeto inteiro (de 3 a 23, para não ficar óbvio).
     const k = 3 + rnd.inteiro(21);
     a.forEach((l, i) => (c[l] = a[(i + k) % 26]));
-  } else if (cifra === 'numeros') {
+  } else {
     const n = rnd.embaralhar(a.map((_, i) => String(i + 1)));
     a.forEach((l, i) => (c[l] = n[i]));
-  } else {
-    // Permutação sem ponto fixo: nenhuma letra vira ela mesma.
-    let p: string[];
-    do p = rnd.embaralhar([...a]); while (p.some((x, i) => x === a[i]));
-    a.forEach((l, i) => (c[l] = p[i]));
   }
   return c;
+}
+
+/** Deslocamento da cifra de César (quantas letras o A andou), ou null se não for César. */
+export function deslocamento(e: EstadoCripto): number | null {
+  if (e.cifra !== 'cesar') return null;
+  return (e.codigo.a.charCodeAt(0) - 97 + 26) % 26;
 }
 
 export type NivelCripto = 'facil' | 'medio' | 'dificil';

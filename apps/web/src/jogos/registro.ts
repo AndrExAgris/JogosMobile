@@ -57,6 +57,7 @@ export const GRUPOS: GrupoJogos[] = [
       j('rush', 'Desbloqueio', 'Deslize os blocos e liberte a peça', 'arrows-move', '1', () => import('./rush/Rush.svelte')),
       j('setas', 'Livre as Setas', 'Tire as setas na ordem certa', 'arrow-big-right', '1', () => import('./setas/Setas.svelte')),
       j('tijolos', 'Quebra-Tijolos', 'Rebata a bola e derrube a parede', 'arrows-move', '1', () => import('./tijolos/Tijolos.svelte')),
+      j('hanoi', 'Torre de Hanói', 'Leve a torre de uma haste para outra', 'stack-2', '1', () => import('./hanoi/Hanoi.svelte')),
       j('desembaraco', 'Desembaraço', 'Arraste até nenhuma linha cruzar', 'vector-triangle', '1', () => import('./desembaraco/Desembaraco.svelte')),
     ],
   },
@@ -67,7 +68,8 @@ export const GRUPOS: GrupoJogos[] = [
       j('roda', 'Roda de Letras', 'Forme palavras com as letras da roda', 'letter-case', '1', () => import('./palavras/Roda.svelte')),
       j('cruzadas', 'Palavras Cruzadas', 'Grade livre ou densa, com dicas curtas', 'keyboard', '1', () => import('./palavras/Cruzadas.svelte')),
       j('escada', 'Escada de Palavras', 'Troque uma letra por vez até a palavra final', 'stairs', '1', () => import('./escada/Escada.svelte')),
-      j('criptograma', 'Criptograma', 'Decifre a frase letra por letra', 'lock', '1', () => import('./criptograma/Criptograma.svelte')),
+      j('criptograma', 'Criptograma', 'Cada letra virou um número', 'lock', '1', () => import('./criptograma/Criptograma.svelte')),
+      j('cesar', 'Cifra de César', 'Todas as letras andaram o mesmo tanto', 'lock', '1', () => import('./criptograma/Cesar.svelte')),
     ],
   },
   {

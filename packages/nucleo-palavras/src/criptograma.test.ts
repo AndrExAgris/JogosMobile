@@ -1,15 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { criarAleatorio } from '@ja/contrato';
-import { gerarCodigo, letraDoSimbolo, letrasDa, lerFrases, novoCripto, palpite, resultado } from './criptograma/index.ts';
+import { base, deslocamento, gerarCodigo, letraDoSimbolo, letrasDa, lerFrases, novoCripto, palpite, resultado } from './criptograma/index.ts';
 
 const frases = lerFrases('Quem espera sempre alcança.|\nAo vencedor, as batatas.|Machado de Assis\nUma andorinha só não faz verão, mas ajuda a anunciar a primavera inteira.|');
 
 describe('criptograma', () => {
-  it('códigos: permutação sem ponto fixo, números distintos, César com deslocamento', () => {
+  it('códigos: números distintos, César com deslocamento', () => {
     const r = criarAleatorio('c');
-    const l = gerarCodigo('letras', r);
-    expect(new Set(Object.values(l)).size).toBe(26);
-    expect(Object.entries(l).some(([a, b]) => a === b)).toBe(false);
     const n = gerarCodigo('numeros', r);
     expect(new Set(Object.values(n)).size).toBe(26);
     const c = gerarCodigo('cesar', r);
@@ -22,11 +19,11 @@ describe('criptograma', () => {
     expect(['Quem espera sempre alcança.', 'Ao vencedor, as batatas.']).toContain(e.texto);
     expect(letrasDa('Alcança').sort()).toEqual(['a', 'c', 'l', 'n']);
     expect(e.descobertas.length).toBe(Math.round(letrasDa(e.texto).length * 0.4));
-    expect(novoCripto(frases, 'dificil', 'letras', criarAleatorio('a')).descobertas).toEqual([]);
+    expect(novoCripto(frases, 'dificil', 'numeros', criarAleatorio('a')).descobertas).toEqual([]);
   });
 
   it('palpites: certo revela, errado conta erro, três erros acabam', () => {
-    let e = novoCripto(frases, 'medio', 'letras', criarAleatorio('b'));
+    let e = novoCripto(frases, 'medio', 'numeros', criarAleatorio('b'));
     e = { ...e, descobertas: [] };
     const simA = e.codigo.a;
     const r1 = palpite(e, simA, 'a');
@@ -44,5 +41,21 @@ describe('criptograma', () => {
     for (const l of letrasDa(e.texto)) e = palpite(e, e.codigo[l], l).estado;
     expect(resultado(e)).toBe('vitoria');
     expect(e.erros).toBe(0);
+  });
+
+  it('César: cada letra da frase mostrada anda o mesmo tanto, e a resposta bate', () => {
+    for (let k = 0; k < 40; k++) {
+      const e = novoCripto(frases, 'medio', 'cesar', criarAleatorio(`cesar-${k}`));
+      const d = deslocamento(e)!;
+      expect(d).toBeGreaterThanOrEqual(3);
+      for (const c of e.texto) {
+        const b = base(c);
+        if (!b) continue;
+        const sim = e.codigo[b];
+        expect((sim.charCodeAt(0) - b.charCodeAt(0) + 26) % 26).toBe(d);
+        expect(letraDoSimbolo(e, sim)).toBe(b);
+        expect(palpite({ ...e, descobertas: [] }, sim, b).certo).toBe(true);
+      }
+    }
   });
 });

@@ -64,3 +64,36 @@ describe('desembaraço', () => {
     expect(cruzadas(g).size).toBeGreaterThan(0);
   });
 });
+
+import { minimoHanoi, moverHanoi, novaHanoi, podeMover, resolvidaHanoi, solucaoHanoi } from './hanoi/index.ts';
+describe('torre de hanói', () => {
+  it('não põe disco maior sobre menor nem move de haste vazia', () => {
+    let e = novaHanoi(3);
+    expect(e.hastes).toEqual([[3, 2, 1], [], []]);
+    expect(podeMover(e, 1, 0)).toBe(false);
+    e = moverHanoi(e, 0, 1);
+    expect(podeMover(e, 0, 1)).toBe(false);
+    expect(moverHanoi(e, 0, 1)).toBe(e);
+    expect(e.movimentos).toBe(1);
+  });
+  it('a solução mínima tem 2^n − 1 movimentos e termina a torre', () => {
+    for (let n = 1; n <= 8; n++) {
+      let e = novaHanoi(n);
+      const passos = solucaoHanoi(n);
+      expect(passos.length).toBe(minimoHanoi(n));
+      for (const [de, para] of passos) {
+        expect(resolvidaHanoi(e)).toBe(false);
+        const novo = moverHanoi(e, de, para);
+        expect(novo).not.toBe(e);
+        e = novo;
+      }
+      expect(resolvidaHanoi(e)).toBe(true);
+      expect(e.movimentos).toBe(minimoHanoi(n));
+    }
+  });
+  it('vale terminar na haste do meio', () => {
+    let e = novaHanoi(2);
+    for (const [de, para] of solucaoHanoi(2, 0, 1, 2)) e = moverHanoi(e, de, para);
+    expect(resolvidaHanoi(e)).toBe(true);
+  });
+});
