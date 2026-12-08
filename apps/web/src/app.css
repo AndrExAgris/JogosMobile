@@ -109,17 +109,37 @@ body { overscroll-behavior: none; }
 .ja-campos-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--e-3) * var(--fator)); }
 
 /* Componentes comuns dos jogos */
-.ja-escolha, .ja-fim, .ja-faixa { display: flex; flex-direction: column; gap: calc(var(--e-3) * var(--fator)); padding-inline: var(--grade-margem-compacta); }
-.ja-fim .grupo-acoes { justify-content: center; }
-/* Fim de jogo: preso ao pé da tela (acima da barra do sistema), por cima do que estiver embaixo; nada acima se mexe. */
-.ja-jogo > .ja-fim { order: 60; position: sticky; bottom: 0; z-index: 4; margin-top: auto; flex-direction: row; align-items: center; gap: var(--e-3); padding-block: var(--e-3) calc(var(--e-3) + var(--ja-seguro-baixo)); background: var(--fundo); box-shadow: 0 -1px 0 var(--borda), 0 -8px 16px color-mix(in oklab, var(--fundo) 80%, transparent); }
-.ja-jogo > .ja-fim .aviso { flex: 1; min-width: 0; }
-.ja-jogo > .ja-fim .grupo-acoes { flex: none; }
-.tela-conteudo.ja-livre:has(.ja-jogo > .ja-fim) { padding-bottom: 0; }
-.ja-jogo > .ja-fim.ja-fim-multi { flex-direction: column; align-items: stretch; max-height: 70dvh; overflow-y: auto; }
-.ja-jogo > .ja-fim.ja-fim-multi .grupo-acoes { justify-content: flex-end; }
+.ja-escolha, .ja-faixa { display: flex; flex-direction: column; gap: calc(var(--e-3) * var(--fator)); padding-inline: var(--grade-margem-compacta); }
+/*
+ * Fim de partida: pop-up no centro (pedido de 08/12/2026). Fundo escurecido sem desfoque (leve no
+ * celular), cartão neutro, cabeçalho grande na cor do resultado e os botões dentro do cartão.
+ */
+.ja-fim-fundo { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: var(--e-4) var(--e-4) calc(var(--e-4) + var(--ja-seguro-baixo)); background: rgb(0 0 0 / 0.45); animation: ja-aparecer 0.2s var(--curva) both; }
+.ja-fim { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; width: min(100%, 360px); max-height: calc(100dvh - 48px); overflow-y: auto; box-sizing: border-box; padding: var(--e-5) var(--e-4) var(--e-3); border-radius: var(--raio-painel); background: var(--superficie-elevada); box-shadow: 0 12px 40px rgb(0 0 0 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.06); text-align: center; color: var(--texto); }
+.ja-fim-cabecalho { margin: 0; font: 700 32px/38px var(--font-editorial); letter-spacing: -0.01em; color: var(--texto); }
+.ja-fim-fundo[data-tipo="vitoria"] .ja-fim-cabecalho { color: var(--sucesso-texto); }
+.ja-fim-fundo[data-tipo="derrota"] .ja-fim-cabecalho { color: var(--erro-texto); }
+.ja-fim-titulo { margin: 0; font: 600 17px/23px var(--font-interface); }
+.ja-fim-texto { margin: 0; font: 400 15px/21px var(--font-interface); color: var(--texto-2); }
+.ja-fim-detalhes { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--e-2); margin: 4px 0 0; }
+.ja-fim-detalhes span { display: flex; flex-direction: column; align-items: center; min-width: 72px; padding: 6px 12px; border-radius: var(--raio-controle); background: var(--superficie); }
+.ja-fim-detalhes small { font: 500 12px/16px var(--font-interface); color: var(--texto-2); }
+.ja-fim-detalhes strong { font: 700 18px/24px var(--font-interface); font-variant-numeric: tabular-nums; }
+.ja-fim-acoes { display: flex; gap: var(--e-2); width: 100%; margin-top: var(--e-3); }
+.ja-fim-acoes .botao { flex: 1; justify-content: center; min-height: 44px; }
+.ja-fim-ver { align-self: center; }
+.ja-fim .ja-resumo-sala { width: 100%; text-align: left; }
+.ja-fim-reabrir { position: fixed; z-index: 30; left: 50%; bottom: calc(var(--e-4) + var(--ja-seguro-baixo)); transform: translateX(-50%); box-shadow: 0 6px 20px rgb(0 0 0 / 0.3); }
+.ja-fim-reabrir:not(:disabled):active { transform: translateX(-50%) scale(0.97); }
+.ja-fim-reabrir[data-tipo="vitoria"] .icone { color: var(--sucesso-texto); }
+@keyframes ja-aparecer { from { opacity: 0; } }
 .ja-resumo-sala .linha-config[data-destaque] .linha-titulo { color: var(--primaria-texto); }
-@media (max-width: 420px) { .ja-jogo > .ja-fim { flex-direction: column; align-items: stretch; } .ja-jogo > .ja-fim .grupo-acoes .botao { width: 100%; justify-content: center; } }
+/* Carregando: roda girando, que só aparece depois de 150 ms (o que é rápido não pisca). */
+.ja-carregando { display: flex; align-items: center; justify-content: center; gap: var(--e-3); padding: var(--e-5) var(--e-4); color: var(--texto-2); font: 500 15px/20px var(--font-interface); animation: ja-aparecer 0.2s var(--curva) 0.15s both; }
+.ja-carregando-tela { display: grid; place-items: center; min-height: 60dvh; }
+.ja-girando { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 3px solid color-mix(in oklab, var(--primaria) 25%, transparent); border-top-color: var(--primaria); animation: ja-girar 0.8s linear infinite; }
+.linha-config .ja-girando { width: 18px; height: 18px; border-width: 2px; }
+@keyframes ja-girar { to { transform: rotate(360deg); } }
 .ja-faixa { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 .ja-centro { display: flex; justify-content: center; }
 .ja-jogadores { display: flex; gap: var(--e-2); padding-inline: var(--grade-margem-compacta); flex-wrap: wrap; }
@@ -838,7 +858,7 @@ button.ja-termo-letra { cursor: pointer; -webkit-tap-highlight-color: transparen
 svg [tabindex]:focus, svg [tabindex]:focus-visible, svg [role="button"]:focus { outline: none; }
 svg, svg * { -webkit-tap-highlight-color: transparent; }
 
-/* Início: recentes e categorias em 2 colunas */
+/* Início: recentes e categorias em 3 colunas */
 .ja-inicio, .ja-categoria-tela { display: flex; flex-direction: column; gap: calc(var(--e-5) * var(--fator)); }
 .ja-todos-jogos { width: 100%; justify-content: center; }
 .ja-secao { display: flex; flex-direction: column; gap: calc(var(--e-3) * var(--fator)); }
@@ -848,8 +868,8 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
 .ja-recente:active { background: var(--superficie); }
 .ja-recente-mini { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; }
 .ja-recente-nome { font: 500 12px/15px var(--font-interface); text-align: center; max-width: 100%; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-.ja-categorias { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--e-3) * var(--fator)); }
-@media (min-width: 720px) { .ja-categorias { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } }
+.ja-categorias { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--e-2) * var(--fator) + 2px); }
+@media (min-width: 720px) { .ja-categorias { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } }
 .ja-categoria, .ja-cartao-jogo {
   display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; min-width: 0; width: 100%; height: 100%;
   padding: var(--e-3) var(--e-2); box-sizing: border-box;
@@ -861,10 +881,37 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
 .ja-categoria:active, .ja-cartao-jogo:not(:disabled):active { transform: scale(0.97); box-shadow: none; background-image: linear-gradient(var(--sobreposicao-pressionado), var(--sobreposicao-pressionado)); }
 .ja-categoria:focus-visible, .ja-cartao-jogo:focus-visible { outline: none; box-shadow: 0 0 0 var(--anel-foco) color-mix(in oklab, var(--foco) 55%, transparent); }
 .ja-cartao-jogo:disabled { opacity: 0.5; cursor: default; }
-.ja-categoria-icone { display: block; flex: none; width: 84px; height: 84px; margin-bottom: 6px; border-radius: 22px; }
-.ja-categoria-texto { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
 .ja-categoria-nome, .ja-cartao-nome, .ja-linha-jogo-nome { font: 600 16px/20px var(--font-editorial); }
-.ja-categoria-conta { font: 400 12px/16px var(--font-interface); color: var(--texto-2); }
+/*
+ * Cartões na cor da categoria (tela inicial e tela da categoria, pedido de 08/12/2026): o cartão
+ * inteiro com a cor e um gradiente leve, ícone e texto quase pretos, como o estilo "Fundo colorido"
+ * do ícone. Com "cor do acento" nas preferências, todos ficam na primária.
+ */
+.ja-cartao-cor { --cor-cartao: var(--primaria); }
+:root[data-ja-cor-icone="categoria"] .ja-cartao-cor { --cor-cartao: var(--cor-categoria); }
+.ja-categoria.ja-cartao-cor, .ja-cartao-jogo.ja-cartao-cor {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--cor-cartao) 84%, #fff), var(--cor-cartao));
+  color: color-mix(in oklab, var(--cor-cartao) 10%, #121417);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 2px 6px rgb(0 0 0 / 0.22);
+}
+.ja-cartao-cor svg { display: block; width: 100%; height: 100%; }
+.ja-categoria.ja-cartao-cor { justify-content: center; gap: 4px; padding: 10px 4px 8px; }
+.ja-categoria-icone { display: grid; place-items: center; flex: none; width: 68px; height: 68px; }
+.ja-categoria-icone > .icone { width: 60%; height: 60%; }
+.ja-categoria.ja-cartao-cor .ja-categoria-nome { display: grid; place-items: center; min-height: 36px; font: 650 14px/18px var(--font-editorial); }
+.ja-cartao-jogo.ja-cartao-cor { padding: 10px var(--e-2) 10px; gap: 2px; }
+.ja-cartao-jogo.ja-cartao-cor .ja-icone-jogo { width: 56px; height: 56px; margin-bottom: 2px; }
+.ja-cartao-jogo.ja-cartao-cor .ja-cartao-descricao { color: inherit; opacity: 0.78; font-size: 13px; line-height: 17px; -webkit-line-clamp: 2; margin-bottom: 4px; }
+.ja-cartao-jogo.ja-cartao-cor .ja-selo-jogadores { background: rgb(0 0 0 / 0.12); color: inherit; }
+/* Título no centro nas telas de primeiro nível; a ação (lupa) fica à direita sem empurrar o título. */
+.barra-superior.ja-barra-centro { position: relative; justify-content: center; }
+.barra-superior.ja-barra-centro .contexto { flex: none; align-items: center; }
+.barra-superior.ja-barra-centro > :not(.contexto) { position: absolute; right: calc(var(--e-3) * var(--fator)); top: 50%; transform: translateY(-50%); }
+/* Estado vazio: ícone grande, título e uma linha de ajuda. */
+.ja-vazio { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: var(--e-6, 32px) var(--e-4); text-align: center; color: var(--texto-2); font: 400 14px/20px var(--font-interface); }
+.ja-vazio > .icone { width: 40px; height: 40px; margin-bottom: 4px; opacity: 0.6; }
+.ja-vazio strong { color: var(--texto); font: 600 16px/22px var(--font-interface); }
+.ja-vazio .botao { margin-top: var(--e-2); }
 /* Todos os jogos: busca, filtro de jogadores e lista com favoritos. */
 .ja-busca { display: flex; align-items: center; gap: var(--e-2); padding: 0 var(--e-3); min-height: 44px; border-radius: var(--raio-controle); background: var(--superficie); box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.15); color: var(--texto-2); }
 .ja-busca input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--texto); font: 400 15px/20px var(--font-interface); outline: none; }
@@ -881,7 +928,6 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
 .ja-linha-jogo-desc { font: 400 12px/16px var(--font-interface); color: var(--texto-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ja-favorito { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border: 0; background: transparent; color: var(--texto-3, var(--texto-2)); cursor: pointer; }
 .ja-favorito[aria-pressed="true"] { color: var(--primaria-texto); }
-.ja-lista-vazia { padding: var(--e-4); text-align: center; color: var(--texto-2); }
 .ja-categoria-descricao { margin: 0; color: var(--texto-2); }
 /* Jogos de uma categoria: grid de 2 colunas, ícone quase quadrado com cantos arredondados. */
 .ja-grade-jogos-cat { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--e-3) * var(--fator)); }
@@ -1195,7 +1241,7 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
 /* Seta do grupo gira ao abrir. */
 .ja-grupo-seta { transition: transform var(--duracao) var(--curva); }
 /* Fim de jogo e retomar aparecem com um leve salto. */
-.ja-fim, .ja-retomar { animation: ja-saltar 0.35s cubic-bezier(.2, .9, .3, 1.25) both; }
+.ja-fim, .ja-retomar { animation: ja-saltar 0.3s cubic-bezier(.2, .9, .3, 1.2) both; }
 @keyframes ja-saltar { from { opacity: 0; transform: translateY(10px) scale(0.97); } }
 @media (prefers-reduced-motion: reduce) {
   .tela-conteudo, .ja-escolha .linha-config, .ja-fim, .ja-retomar, .ja-regra, .ja-categoria { animation: none; }
@@ -1636,10 +1682,8 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 .ja-sala-pe { padding-inline: 0; margin-top: var(--e-3); }
 
 /* Fim de partida: detalhes, confete curto na vitória e tremida de erro. */
-.ja-fim-detalhes { display: flex; flex-wrap: wrap; gap: 4px var(--e-3); margin: 2px 0 0; }
-.ja-fim-detalhes strong { font-variant-numeric: tabular-nums; }
-.ja-fim { position: relative; }
 .ja-confete { position: absolute; inset: 0 0 auto; height: 0; pointer-events: none; }
+.ja-fim-fundo > .ja-confete { inset: 45% 0 auto; z-index: 1; }
 .ja-confete i { position: absolute; left: calc(6% + var(--k) * 6.5%); top: 0; width: 7px; height: 11px; border-radius: 2px;
   background: var(--cor, var(--primaria)); opacity: 0; animation: ja-confete 0.9s cubic-bezier(.2, .7, .4, 1) calc(var(--k) * 25ms) both; }
 .ja-confete i:nth-child(3n) { --cor: var(--secundaria); }

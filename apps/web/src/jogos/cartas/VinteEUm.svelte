@@ -63,7 +63,7 @@
 
 {#snippet total(n: number)}<span class="ja-cassino-total" data-estourou={n > 21 || undefined} data-21={n === 21 || undefined}>{n}</span>{/snippet}
 
-<Casca sessao={s} titulo="Vinte e Um" comoJogar={COMO} opcoes={[{ id: 'n', titulo: 'Sentar à mesa', descricao: 'Começa com 100 fichas' }]} aoEscolher={comecar} semRelogio semDesfazer
+<Casca fimNeutro sessao={s} titulo="Vinte e Um" comoJogar={COMO} opcoes={[{ id: 'n', titulo: 'Sentar à mesa', descricao: 'Começa com 100 fichas' }]} aoEscolher={comecar} semRelogio semDesfazer
   tituloFim={e && e.fichas <= 0 ? 'As fichas acabaram' : s.recorde ? 'Novo recorde!' : 'Você saiu da mesa'} textoFim={e ? `Terminou com ${e.fichas} fichas.` : ''}>
   {#snippet faixa()}{#if e}<span class="ja-faixa-texto">Mão {Math.max(1, e.rodada)}</span>{/if}{/snippet}
   {#if e && s.quebra}

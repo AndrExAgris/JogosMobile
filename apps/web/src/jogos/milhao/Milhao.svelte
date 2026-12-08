@@ -184,7 +184,7 @@
   onDestroy(() => { clearInterval(temporizador); s.destruir(); });
 </script>
 
-<Casca sessao={s} titulo="Quem Quer Ter um Milhão" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} tituloEscolha="Quem Quer Ter um Milhão" semRelogio semDesfazer
+<Casca fimNeutro sessao={s} titulo="Quem Quer Ter um Milhão" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} tituloEscolha="Quem Quer Ter um Milhão" semRelogio semDesfazer
   tituloFim={s.estado?.fim === 'milhao' ? 'Um milhão!' : s.recorde ? 'Novo recorde!' : s.estado?.fim === 'errou' ? 'Errou!' : 'Fim de jogo'} {textoFim}>
   {#snippet faixa()}{#if s.estado}<span class="ja-placar-item">Pergunta <span class="ja-numero">{s.estado.nivel + 1}</span> / 15</span>{/if}{/snippet}
   {#if s.estado && !s.terminou}

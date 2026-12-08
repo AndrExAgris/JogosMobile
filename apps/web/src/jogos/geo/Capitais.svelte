@@ -51,7 +51,7 @@
   onDestroy(() => s.destruir());
 </script>
 
-<Casca sessao={s} titulo="Capitais do Mundo" comoJogar={COMO} opcoes={OPCOES} aoEscolher={(id) => s.comecar(id, OPCOES.find((o) => o.id === id)!.titulo, () => ({ quebra: { modo: id, rodadas: montar(id, sementeNova()) }, estado: { atual: 0, acertos: 0, resposta: null } }))} semDesfazer tituloFim={s.recorde ? 'Novo recorde!' : 'Fim da rodada'} textoFim={s.estado && s.quebra ? `Você acertou ${s.estado.acertos} de ${s.quebra.rodadas.length}.` : ''}>
+<Casca fimNeutro sessao={s} titulo="Capitais do Mundo" comoJogar={COMO} opcoes={OPCOES} aoEscolher={(id) => s.comecar(id, OPCOES.find((o) => o.id === id)!.titulo, () => ({ quebra: { modo: id, rodadas: montar(id, sementeNova()) }, estado: { atual: 0, acertos: 0, resposta: null } }))} semDesfazer tituloFim={s.recorde ? 'Novo recorde!' : 'Fim da rodada'} textoFim={s.estado && s.quebra ? `Você acertou ${s.estado.acertos} de ${s.quebra.rodadas.length}.` : ''}>
   {#snippet faixa()}{#if s.estado && s.quebra}<span class="ja-placar-item">{s.estado.atual + 1} / {s.quebra.rodadas.length} · <span class="ja-numero">{s.estado.acertos}</span> acertos</span>{/if}{/snippet}
   {#if rodada && s.estado && !s.terminou}
     <div class="ja-centro ja-capitais-pais">

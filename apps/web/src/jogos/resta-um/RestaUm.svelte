@@ -44,7 +44,7 @@
   onDestroy(() => s.destruir());
 </script>
 
-<Casca sessao={s} titulo="Resta Um" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Escolha o tabuleiro" textoFim={texto} tituloFim={restam === 1 ? 'Resta um!' : 'Fim de jogo'}>
+<Casca fimNeutro sessao={s} titulo="Resta Um" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Escolha o tabuleiro" textoFim={texto} tituloFim={restam === 1 ? 'Resta um!' : 'Fim de jogo'}>
   {#snippet faixa()}<span class="ja-placar-item"><span class="ja-numero">{restam}</span> peças</span>{/snippet}
   {#if s.estado}
     <div class="ja-centro">

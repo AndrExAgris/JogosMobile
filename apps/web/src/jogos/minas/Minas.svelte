@@ -357,7 +357,7 @@
       {#if acabou}
         <Fim
           tipo={estado.resultado === 'vitoria' ? 'vitoria' : 'derrota'}
-          titulo={estado.resultado === 'vitoria' ? (recorde ? 'Novo recorde!' : 'Você venceu!') : 'Uma mina explodiu'}
+          titulo={estado.resultado === 'vitoria' ? (recorde ? 'Novo recorde!' : '') : 'Uma mina explodiu'}
           texto={estado.resultado === 'vitoria' ? `${nomes[variante]}, tempo ${formatarTempo(relogio.ms)}.` : 'As minas que faltavam estão à mostra.'}
           aoNova={voltarParaEscolha}
           aoDeNovo={() => escolher(variante)}

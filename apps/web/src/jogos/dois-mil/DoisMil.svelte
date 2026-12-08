@@ -67,7 +67,7 @@
 
 <svelte:window onkeydown={tecla} />
 
-<Casca sessao={s} titulo="2048" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Escolha a grade" semRelogio
+<Casca fimNeutro sessao={s} titulo="2048" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Escolha a grade" semRelogio
   tituloFim={s.terminou === 'vitoria' ? (s.recorde ? 'Novo recorde!' : 'Fim de jogo') : 'Sem jogadas'}
   textoFim={e ? `${e.pontos.toLocaleString('pt-BR')} pontos. Maior peça: ${e.maior}.` : ''}>
   {#snippet faixa()}

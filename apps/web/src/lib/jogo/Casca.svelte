@@ -6,6 +6,8 @@
   import Faixa from './Faixa.svelte';
   import type { Opcao } from './tipos.ts';
   import Fim from './Fim.svelte';
+  import Carregando from '../Carregando.svelte';
+  import Dialogo from './Dialogo.svelte';
   import type { Sessao } from './sessao.svelte.ts';
   import { formatarTempo } from '../estatisticas.ts';
   import { rota } from '../rotas.svelte.ts';
@@ -29,6 +31,8 @@
     /** Texto do fim de jogo (o tempo aparece sempre, salvo semRelogio). */
     textoFim?: string;
     tituloFim?: string;
+    /** Jogos de pontuação: sem vitória, o fim diz "Fim de jogo" em vez de "Derrota". */
+    fimNeutro?: boolean;
     semDesfazer?: boolean;
     /** Desfazer próprio (ex.: contra o computador, volta dois lances). */
     aoDesfazer?: () => void;
@@ -44,7 +48,7 @@
     children: Snippet;
   }
   let {
-    sessao, titulo, comoJogar, opcoes, aoEscolher, tituloEscolha, antesDaEscolha, depoisDaEscolha, tituloExtras, resumoExtras, opcaoPadrao, errosFim, textoFim, tituloFim,
+    sessao, titulo, comoJogar, opcoes, aoEscolher, tituloEscolha, antesDaEscolha, depoisDaEscolha, tituloExtras, resumoExtras, opcaoPadrao, errosFim, textoFim, tituloFim, fimNeutro = false,
     semDesfazer = false, aoDesfazer, semRelogio = false, faixa, centro, rodape, exemplo, children,
   }: Props = $props();
   let ajuda = $state(false);
@@ -64,6 +68,12 @@
     if (sessao.fase === 'retomar') sessao.nova();
     aoEscolher(id);
   }
+  /** Reiniciar no meio da partida perde o que foi feito: pede confirmação (sem jogada ou já no fim, vai direto). */
+  let confirmarReinicio = $state(false);
+  function reiniciar() {
+    if (sessao.terminou || !sessao.podeDesfazer) sessao.nova();
+    else confirmarReinicio = true;
+  }
   /** "De novo": mesma opção da última partida (guardada pela Escolha), sem passar pela tela de escolha. */
   const idJogo = rota.caminho.replace(/^\/jogo\//, '').split('?')[0];
   function aoDeNovo() {
@@ -75,7 +85,7 @@
   }
 </script>
 
-<TelaJogo {titulo} {comoJogar} {exemplo} bind:ajudaAberta={ajuda} aoNova={sessao.fase === 'jogo' ? () => sessao.nova() : undefined}>
+<TelaJogo {titulo} {comoJogar} {exemplo} bind:ajudaAberta={ajuda} aoNova={sessao.fase === 'jogo' ? reiniciar : undefined}>
   {#if (sessao.fase === 'retomar' && sessao.pendente) || (sessao.fase === 'escolha' && (!unica || sessao.erro))}
     <Escolha titulo={tituloEscolha} {opcoes} aoEscolher={escolherNova} aoComoJogar={() => (ajuda = true)} noPe={antesDaEscolha} extras={depoisDaEscolha} {tituloExtras} {resumoExtras} {opcaoPadrao}>
       {#snippet antes()}
@@ -99,7 +109,7 @@
       {/snippet}
     </Escolha>
   {:else if sessao.fase === 'gerando'}
-    <p class="ja-dica" aria-busy="true">Montando a partida…</p>
+    <Carregando texto="Montando a partida…" />
   {:else if sessao.fase === 'jogo'}
     <Faixa tempo={semRelogio ? undefined : sessao.relogio.ms} aoAjuda={() => (ajuda = true)} {centro}>
       {#snippet esquerda()}
@@ -115,11 +125,11 @@
         {@render rodape?.()}
       </div>
     {/if}
-    <!-- Fim de jogo: cartão preso ao pé da tela, sem empurrar o tabuleiro. -->
+    <!-- Fim de jogo: pop-up no centro, com "Ver tabuleiro" para olhar o tabuleiro final. -->
     {#if sessao.terminou}
       <Fim
-        tipo={sessao.terminou}
-        titulo={tituloFim ?? (sessao.terminou === 'vitoria' ? (sessao.recorde ? 'Novo recorde!' : 'Resolvido!') : 'Não foi dessa vez')}
+        tipo={fimNeutro && sessao.terminou !== 'vitoria' ? 'info' : sessao.terminou}
+        titulo={tituloFim ?? (sessao.recorde ? 'Novo recorde!' : '')}
         texto={textoFim}
         detalhes={[...(semRelogio ? [] : [['Tempo', formatarTempo(sessao.relogio.ms)] as [string, string]]), ...(errosFim != null ? [['Erros', String(errosFim)] as [string, string]] : [])]}
         aoNova={() => sessao.nova()}
@@ -128,3 +138,11 @@
     {/if}
   {/if}
 </TelaJogo>
+
+<Dialogo bind:aberto={confirmarReinicio} titulo="Começar outra partida?">
+  <p>{sessao.guardaUltimo ? 'A partida atual fica guardada como "jogo anterior": dá para voltar a ela na tela de escolha.' : 'A partida atual será descartada.'}</p>
+  {#snippet acoes()}
+    <button class="botao botao-terciario" type="button" onclick={() => (confirmarReinicio = false)}><span>Continuar jogando</span></button>
+    <button class="botao botao-primario" type="button" onclick={() => { confirmarReinicio = false; sessao.nova(); }}><Icone nome="refresh" /><span>Outra partida</span></button>
+  {/snippet}
+</Dialogo>

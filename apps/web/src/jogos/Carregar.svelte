@@ -3,6 +3,7 @@
   import { acharJogo } from './registro.ts';
   import NaoEncontrada from '../telas/NaoEncontrada.svelte';
   import { inicio } from '../lib/inicio.svelte.ts';
+  import Carregando from '../lib/Carregando.svelte';
 
   let { id }: { id: string } = $props();
   const item = $derived(acharJogo(id));
@@ -23,4 +24,6 @@
   <NaoEncontrada />
 {:else if Comp}
   <Comp />
+{:else}
+  <div class="ja-carregando-tela"><Carregando texto="Abrindo o jogo…" /></div>
 {/if}

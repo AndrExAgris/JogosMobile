@@ -50,6 +50,8 @@ export class Sessao<Q, E> {
     if (this.opcoes.venceu(this.quebra, this.estado)) void this.terminar('vitoria');
   }
 
+  /** O jogo guarda a partida sem terminar como "jogo anterior" ao começar outra. */
+  get guardaUltimo() { return !!this.opcoes.guardarUltimo; }
   private get chaveUltimo() { return `${this.id}-ultimo`; }
 
   async carregar(): Promise<boolean> {

@@ -171,7 +171,7 @@
 
 <svelte:window onkeydown={tecla} />
 
-<Casca sessao={s} titulo="Quebra-Tijolos" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Nível" semRelogio semDesfazer
+<Casca fimNeutro sessao={s} titulo="Quebra-Tijolos" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Nível" semRelogio semDesfazer
   tituloFim={s.terminou === 'vitoria' ? (s.recorde ? 'Novo recorde!' : 'Todas as fases!') : s.recorde ? 'Novo recorde!' : 'Fim de jogo'}
   textoFim={`${placar.pontos.toLocaleString('pt-BR')} pontos, até a fase ${placar.fase} de ${FASES.length}.`}>
   {#snippet faixa()}

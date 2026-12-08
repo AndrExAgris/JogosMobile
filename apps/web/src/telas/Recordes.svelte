@@ -1,5 +1,8 @@
 <script lang="ts">
+  import { Icone } from '@ja/ui';
   import Tela from '../lib/Tela.svelte';
+  import Carregando from '../lib/Carregando.svelte';
+  import { ir } from '../lib/rotas.svelte.ts';
   import { formatarTempo, lerEstatisticas, type EstatisticasJogo } from '../lib/estatisticas.ts';
   import { GRUPOS } from '../jogos/registro.ts';
 
@@ -12,8 +15,15 @@
 </script>
 
 <Tela titulo="Recordes" voltarPara="/mais">
-  {#if dados && dados.length === 0}
-    <p class="ui texto-2 ja-sem-margem">Nenhuma partida terminada ainda. Os recordes aparecem aqui depois da primeira.</p>
+  {#if !dados}
+    <Carregando />
+  {:else if dados.length === 0}
+    <div class="ja-vazio">
+      <Icone nome="trophy" />
+      <strong>Nenhum recorde ainda</strong>
+      <span>Termine uma partida de qualquer jogo: vitórias, sequências e melhores tempos aparecem aqui.</span>
+      <button class="botao botao-primario" type="button" onclick={() => ir('/')}><Icone nome="device-gamepad-2" /><span>Escolher um jogo</span></button>
+    </div>
   {/if}
   {#each dados ?? [] as jogo (jogo.id)}
     <section class="ja-grupo" aria-labelledby="r-{jogo.id}">

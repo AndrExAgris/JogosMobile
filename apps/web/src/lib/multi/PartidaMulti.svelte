@@ -14,6 +14,7 @@
   import { ir } from '../rotas.svelte.ts';
   import AvisoConexao from './AvisoConexao.svelte';
   import ResumoSala from './ResumoSala.svelte';
+  import Fim from '../jogo/Fim.svelte';
   import { TABULEIROS, type PropsTabuleiro } from './tabuleiros.ts';
 
   let { partida, fim, aoVoltar }: { partida: Partida; fim: FimPartida | null | undefined; aoVoltar: () => void } = $props();
@@ -67,11 +68,11 @@
 
   const resultado = $derived.by(() => {
     if (!terminou) return null;
-    if (!fim) return { tipo: 'info', titulo: 'Partida encerrada', texto: 'A partida acabou sem resultado.' };
-    if (fim.empate || !fim.vencedores.length) return { tipo: 'info', titulo: 'Empate', texto: fim.motivo ?? '' };
+    if (!fim) return { tipo: 'info', tipoFim: 'info' as const, titulo: 'Partida encerrada', texto: 'A partida acabou sem resultado.' };
+    if (fim.empate || !fim.vencedores.length) return { tipo: 'info', tipoFim: 'empate' as const, titulo: 'Empate', texto: fim.motivo ?? '' };
     const venci = fim.vencedores.includes(assento);
     const nomesV = fim.vencedores.map((a) => perfis[a]?.perfil.apelido ?? `Jogador ${a + 1}`).join(' e ');
-    return { tipo: venci ? 'sucesso' : 'info', titulo: venci ? 'Você venceu!' : `${nomesV} venceu`, texto: fim.motivo ?? '' };
+    return { tipo: venci ? 'sucesso' : 'info', tipoFim: venci ? ('vitoria' as const) : assento >= 0 ? ('derrota' as const) : ('info' as const), titulo: venci ? 'Você venceu!' : `${nomesV} venceu`, texto: fim.motivo ?? '' };
   });
 </script>
 
@@ -115,17 +116,13 @@
       {/if}
     {/if}
     {#if resultado}
-      <div class="ja-fim ja-fim-multi">
-        <div class="aviso" data-tipo={resultado.tipo} role="status">
-          <Icone nome={resultado.tipo === 'sucesso' ? 'circle-check' : 'info-circle'} />
-          <div><p class="aviso-titulo">{resultado.titulo}</p>{#if resultado.texto}<p>{resultado.texto}</p>{/if}</div>
-        </div>
+      <Fim tipo={resultado.tipoFim} titulo={resultado.titulo} texto={resultado.texto}>
         {#if v?.saguao}<ResumoSala saguao={v.saguao} membro={membro} destacar={(fim?.vencedores ?? []).map((a) => partida.assentos[a])} />{/if}
-        <div class="grupo-acoes">
+        {#snippet acoes()}
           <button class="botao" type="button" onclick={() => ir('/multi/placar')}><Icone nome="list" /><span>Partidas</span></button>
           <button class="botao botao-primario" type="button" onclick={aoVoltar}><Icone nome="users" /><span>Voltar ao saguão</span></button>
-        </div>
-      </div>
+        {/snippet}
+      </Fim>
     {/if}
   </div>
 </Tela>

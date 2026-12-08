@@ -50,6 +50,53 @@ function openDesign(): Plugin {
   };
 }
 
+/*
+ * Regras de cada jogo para a busca (módulo virtual `virtual:regras`, carregado só quando a busca é
+ * usada): lê o registro, abre o arquivo de cada jogo e junta os textos do "Como jogar" (`const COMO`
+ * ou `const comoJogar`). Fica sempre em dia com o código, sem arquivo gerado no repositório.
+ */
+function textosComo(fonte: string): string[] {
+  const m = /const (?:COMO|comoJogar)\s*=/.exec(fonte);
+  if (!m) return [];
+  let i = fonte.indexOf('[', m.index);
+  if (i < 0) return [];
+  const textos: string[] = [];
+  let prof = 0;
+  for (; i < fonte.length; i++) {
+    const c = fonte[i];
+    if (c === '[') prof++;
+    else if (c === ']') { if (--prof === 0) break; }
+    else if (c === "'" || c === '"' || c === '`') {
+      let t = '';
+      for (i++; i < fonte.length && fonte[i] !== c; i++) t += fonte[i] === '\\' ? fonte[++i] : fonte[i];
+      if (t.length > 3) textos.push(t.replace(/\$\{[^}]*\}/g, ' '));
+    }
+  }
+  return textos;
+}
+function regras(): Plugin {
+  const id = 'virtual:regras';
+  const pastaJogos = fileURLToPath(new URL('./src/jogos/', import.meta.url));
+  return {
+    name: 'ja-regras',
+    resolveId: (x) => (x === id ? '\0' + id : null),
+    load(x) {
+      if (x !== '\0' + id) return null;
+      const registro = readFileSync(join(pastaJogos, 'registro.ts'), 'utf8');
+      const mapa: Record<string, string> = {};
+      for (const [, jogo, arq] of registro.matchAll(/j\('([^']+)'[^\n]*?import\('\.\/([^']+)'\)/g)) {
+        let fonte = readFileSync(join(pastaJogos, arq), 'utf8');
+        // Telas que só repassam para outra (Cifra de César → Criptograma).
+        const repassa = /import \w+ from '\.\/(\w+\.svelte)'/.exec(fonte);
+        if (!textosComo(fonte).length && repassa) fonte = readFileSync(join(pastaJogos, arq, '..', repassa[1]), 'utf8');
+        this.addWatchFile(join(pastaJogos, arq));
+        mapa[jogo] = textosComo(fonte).join(' ');
+      }
+      return `export default ${JSON.stringify(mapa)};`;
+    },
+  };
+}
+
 export default defineConfig({
   base: './',
   define: {
@@ -57,6 +104,7 @@ export default defineConfig({
   },
   plugins: [
     openDesign(),
+    regras(),
     svelte(),
     VitePWA({
       registerType: 'autoUpdate',

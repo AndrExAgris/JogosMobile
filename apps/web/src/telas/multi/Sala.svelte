@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Carregando from '../../lib/Carregando.svelte';
   /**
    * Sala: saguão (jogadores, QR, escolha do jogo) e, durante a partida, a partida. Ao
    * terminar, mostra o fim até a pessoa voltar ao saguão.
@@ -63,7 +64,7 @@
 {:else if c}
   <Tela titulo="Sala" voltarPara="/multi">
     {#if c.situacao === 'conectando'}
-      <p class="ui texto-2 ja-sem-margem">Entrando na sala…</p>
+      <Carregando texto="Entrando na sala…" />
     {:else if c.situacao === 'desconectado'}
       <AvisoConexao />
     {:else if c.situacao === 'recusado' || c.situacao === 'encerrada'}

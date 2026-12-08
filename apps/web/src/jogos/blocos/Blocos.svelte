@@ -120,7 +120,7 @@
 
 <svelte:window onpointermove={mover} onpointerup={soltar} onpointercancel={() => (arrasto = null)} onresize={() => grade && medir()} />
 
-<Casca sessao={s} titulo="Blocos" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Blocos" semRelogio semDesfazer
+<Casca fimNeutro sessao={s} titulo="Blocos" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Blocos" semRelogio semDesfazer
   tituloFim={s.recorde ? 'Novo recorde!' : 'Sem espaço'} textoFim={e ? `${e.pontos.toLocaleString('pt-BR')} pontos.` : ''}>
   {#snippet faixa()}{#if e}<span class="ja-placar-item"><span class="ja-numero">{e.pontos.toLocaleString('pt-BR')}</span> pontos</span>{/if}{/snippet}
   {#snippet centro()}{#if e}<span class="ja-placar-item">Recorde <span class="ja-numero">{Math.max(recorde, e.pontos).toLocaleString('pt-BR')}</span></span>{/if}{/snippet}

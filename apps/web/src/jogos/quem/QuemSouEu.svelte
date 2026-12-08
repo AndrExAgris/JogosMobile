@@ -107,7 +107,7 @@
 
 <svelte:window ondevicemotion={aoMover} onresize={medir} />
 
-<Casca sessao={s} titulo="Quem Sou Eu" comoJogar={COMO} aoEscolher={comecar} opcoes={OPCOES} tituloEscolha="Tema" semRelogio semDesfazer
+<Casca fimNeutro sessao={s} titulo="Quem Sou Eu" comoJogar={COMO} aoEscolher={comecar} opcoes={OPCOES} tituloEscolha="Tema" semRelogio semDesfazer
   tituloFim={`${acertos} ${acertos === 1 ? 'acerto' : 'acertos'}`} textoFim={s.recorde ? 'Novo recorde nesta categoria!' : ''}>
   {#snippet antesDaEscolha()}
     <div class="segmentado ja-segmentado-largo" role="group" aria-label="Tempo da rodada">

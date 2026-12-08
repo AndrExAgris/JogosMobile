@@ -28,3 +28,9 @@ declare module 'sql.js/dist/sql-wasm.js' {
   import initSqlJs from 'sql.js';
   export default initSqlJs;
 }
+
+/** Textos do "Como jogar" de cada jogo, por id (plugin `regras` do vite.config.ts). */
+declare module 'virtual:regras' {
+  const regras: Record<string, string>;
+  export default regras;
+}

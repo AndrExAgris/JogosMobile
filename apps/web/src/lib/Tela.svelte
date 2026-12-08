@@ -16,7 +16,8 @@
   let { titulo, voltarPara, acoes, livre = false, children }: Props = $props();
 </script>
 
-<header class="barra-superior">
+<!-- Telas de primeiro nível (sem voltar: Multiplayer, Jogos, Mais) têm o título no centro. -->
+<header class="barra-superior" class:ja-barra-centro={voltarPara === undefined}>
   {#if voltarPara !== undefined}
     <button class="botao botao-terciario botao-icone" type="button" aria-label="Voltar" title="Voltar" onclick={() => voltar(voltarPara)}>
       <Icone nome="chevron-left" />
