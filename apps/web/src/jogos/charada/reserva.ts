@@ -8,13 +8,13 @@ import type { NivelCharada, QuebraCharada } from '@ja/nucleo-grade/charada';
 import { gravar, ler } from '../../lib/armazenamento.ts';
 import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
 
-// v2 (07/12/2026): dicas por nível; as charadas guardadas antes não respeitavam a faixa de cada nível.
-const CHAVE = 'charada-reserva-v2';
+// v3 (08/12/2026): categorias, valores e dicas em ordem fixa, e categorias novas.
+const CHAVE = 'charada-reserva-v3';
 const TAMANHO = 5;
 export const NIVEIS_COM_RESERVA = ['5', '6'];
 type Reserva = Record<string, QuebraCharada[]>;
 
-const NIVEL: Record<string, NivelCharada> = { '3': 'facil', '5': 'medio', '6': 'dificil' };
+const NIVEL: Record<string, NivelCharada> = { '4': 'facil', '5': 'medio', '6': 'dificil' };
 /** Casas, categorias e nível de cada opção. */
 export const parametros = (id: string): [number, number, NivelCharada] => [Number(id), Number(id), NIVEL[id] ?? 'dificil'];
 

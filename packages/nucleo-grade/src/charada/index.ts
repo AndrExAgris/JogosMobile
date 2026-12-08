@@ -10,13 +10,14 @@ import { criarAleatorio, type Aleatorio } from '@ja/contrato';
 export interface Categoria { nome: string; valores: string[]; pred: (v: string) => string }
 
 export type Item = [number, number];
+/** `inv`: a mesma dica escrita do outro lado ("b mora logo à direita de a"). */
 export type Dica =
   | { tipo: 'igual'; a: Item; b: Item }
   | { tipo: 'diferente'; a: Item; b: Item }
   | { tipo: 'posicao'; a: Item; casa: number }
-  | { tipo: 'esquerda'; a: Item; b: Item } // a logo à esquerda de b
+  | { tipo: 'esquerda'; a: Item; b: Item; inv?: boolean } // a logo à esquerda de b
   | { tipo: 'vizinho'; a: Item; b: Item }
-  | { tipo: 'antes'; a: Item; b: Item } // a em algum lugar à esquerda de b
+  | { tipo: 'antes'; a: Item; b: Item; inv?: boolean } // a em algum lugar à esquerda de b
   | { tipo: 'ponta'; a: Item }; // a numa das pontas
 
 export interface QuebraCharada {
@@ -27,14 +28,32 @@ export interface QuebraCharada {
   dicas: Dica[];
 }
 
+const FEMININO = new Set(['tartaruga', 'chácara', 'televisão']);
+const um = (v: string) => (FEMININO.has(v) ? 'uma' : 'um');
+const o = (v: string) => (FEMININO.has(v) ? 'a' : 'o');
+
+/**
+ * Nome e Cor da casa entram sempre (Nome na primeira linha, Cor na última); as do meio são sorteadas
+ * e ficam em ordem alfabética. Nenhum valor se repete entre categorias (o texto da dica acha o símbolo
+ * pelo nome do valor).
+ */
 export const BANCO: Categoria[] = [
   { nome: 'Nome', valores: ['Ana', 'Bruno', 'Carla', 'Davi', 'Elisa', 'Fábio'], pred: (v) => `se chama ${v}` },
   { nome: 'Cor da casa', valores: ['azul', 'verde', 'amarela', 'vermelha', 'branca', 'roxa'], pred: (v) => `mora na casa ${v}` },
-  { nome: 'Bicho', valores: ['gato', 'cachorro', 'peixe', 'papagaio', 'tartaruga', 'coelho'], pred: (v) => `tem ${v === 'tartaruga' ? 'uma' : 'um'} ${v}` },
+  { nome: 'Bicho', valores: ['gato', 'cachorro', 'peixe', 'papagaio', 'tartaruga', 'coelho'], pred: (v) => `tem ${um(v)} ${v}` },
   { nome: 'Bebida', valores: ['café', 'chá', 'suco', 'leite', 'água', 'refrigerante'], pred: (v) => `bebe ${v}` },
   { nome: 'Esporte', valores: ['futebol', 'vôlei', 'natação', 'xadrez', 'corrida', 'basquete'], pred: (v) => (v === 'natação' || v === 'corrida' ? `faz ${v}` : `joga ${v}`) },
   { nome: 'Fruta', valores: ['manga', 'banana', 'uva', 'abacaxi', 'maçã', 'morango'], pred: (v) => `gosta de ${v}` },
+  { nome: 'Moradia', valores: ['apartamento', 'sobrado', 'chácara', 'chalé', 'trailer', 'castelo'], pred: (v) => `mora ${um(v) === 'uma' ? 'numa' : 'num'} ${v}` },
+  { nome: 'Hobby', valores: ['leitura', 'pintura', 'jardinagem', 'fotografia', 'crochê', 'jogos de tabuleiro'], pred: (v) => `curte ${v}` },
+  { nome: 'Comida favorita', valores: ['pizza', 'hambúrguer', 'sushi', 'macarrão', 'churrasco', 'pastel'], pred: (v) => `adora ${v}` },
+  { nome: 'Eletrônico', valores: ['celular', 'notebook', 'computador', 'videogame', 'televisão', 'rádio'], pred: (v) => `usa mais ${o(v)} ${v}` },
+  { nome: 'Transporte', valores: ['carro', 'bicicleta', 'moto', 'ônibus', 'metrô', 'patinete'], pred: (v) => `anda de ${v}` },
+  { nome: 'Instrumento', valores: ['violão', 'piano', 'bateria', 'saxofone', 'trompete', 'violino'], pred: (v) => `toca ${v}` },
 ];
+const NOME = BANCO[0];
+const COR = BANCO[1];
+const alfabetica = (x: string, y: string) => x.localeCompare(y, 'pt-BR', { sensitivity: 'base' });
 
 // --- Solucionador: casa de cada valor, com permutação por categoria ---
 
@@ -252,29 +271,72 @@ export function medirDificuldade(n: number, ncat: number, dicas: Dica[]): Dificu
 export const FAIXAS: Record<NivelCharada, [number, number]> = { facil: [0, 0], medio: [2, 6], dificil: [12, 30] };
 export type NivelCharada = 'facil' | 'medio' | 'dificil';
 
+/**
+ * Peso de cada tipo de dica no sorteio. As de posição preferem "logo à esquerda/direita"; "ao lado" e
+ * "em algum lugar à esquerda/direita" aparecem menos (pedido de 08/12/2026).
+ */
+const PESOS: [Dica['tipo'], number][] = [['igual', 34], ['esquerda', 9], ['diferente', 8], ['posicao', 8], ['ponta', 2], ['vizinho', 2], ['antes', 2]];
+const SOMA_PESOS = PESOS.reduce((t, [, p]) => t + p, 0);
+
 function dicaVerdadeira(a: Aleatorio, sol: number[][], n: number): Dica {
   const ncat = sol.length;
-  const item = (): Item => [a.inteiro(ncat), a.inteiro(n)];
-  const casa = (it: Item) => sol[it[0]][it[1]];
-  for (;;) {
-    const x = item();
-    const r = a.inteiro(100);
-    if (r < 34) {
-      // Igual: outro valor de outra categoria na mesma casa.
-      const c = (x[0] + 1 + a.inteiro(ncat - 1)) % ncat;
-      const v = sol[c].indexOf(casa(x));
-      return { tipo: 'igual', a: x, b: [c, v] };
+  const naCasa = (c: number, h: number): Item => [c, sol[c].indexOf(h)];
+  const outraCat = (c: number) => (c + 1 + a.inteiro(ncat - 1)) % ncat;
+  let r = a.inteiro(SOMA_PESOS);
+  let tipo = PESOS[0][0];
+  for (const [t, p] of PESOS) { if (r < p) { tipo = t; break; } r -= p; }
+  const c1 = a.inteiro(ncat);
+  switch (tipo) {
+    case 'igual': { const h = a.inteiro(n); return { tipo, a: naCasa(c1, h), b: naCasa(outraCat(c1), h) }; }
+    case 'esquerda': case 'vizinho': {
+      const h = a.inteiro(n - 1);
+      const x = naCasa(c1, h), y = naCasa(a.inteiro(ncat), h + 1);
+      if (tipo === 'vizinho') return a.inteiro(2) ? { tipo, a: x, b: y } : { tipo, a: y, b: x };
+      return { tipo, a: x, b: y, ...(a.inteiro(2) ? { inv: true } : {}) };
     }
-    const y = item();
-    if (y[0] === x[0] && y[1] === x[1]) continue;
-    const px = casa(x), py = casa(y);
-    if (r < 50 && px === py - 1) return { tipo: 'esquerda', a: x, b: y };
-    if (r < 64 && Math.abs(px - py) === 1) return { tipo: 'vizinho', a: x, b: y };
-    if (r < 72 && px < py && y[0] !== x[0]) return { tipo: 'antes', a: x, b: y };
-    if (r < 82 && px !== py && y[0] !== x[0]) return { tipo: 'diferente', a: x, b: y };
-    if (r < 90) return { tipo: 'posicao', a: x, casa: px };
-    if (r < 96 && (px === 0 || px === n - 1)) return { tipo: 'ponta', a: x };
+    case 'antes': {
+      const h1 = a.inteiro(n - 1), h2 = h1 + 1 + a.inteiro(n - 1 - h1);
+      return { tipo, a: naCasa(c1, h1), b: naCasa(outraCat(c1), h2), ...(a.inteiro(2) ? { inv: true } : {}) };
+    }
+    case 'diferente': {
+      const h1 = a.inteiro(n), h2 = (h1 + 1 + a.inteiro(n - 1)) % n;
+      return { tipo, a: naCasa(c1, h1), b: naCasa(outraCat(c1), h2) };
+    }
+    case 'posicao': { const h = a.inteiro(n); return { tipo, a: naCasa(c1, h), casa: h }; }
+    case 'ponta': return { tipo: 'ponta', a: naCasa(c1, a.inteiro(2) ? 0 : n - 1) };
   }
+}
+
+/** Mesma dica escrita de outro jeito dá a mesma chave (para não repetir dica na lista). */
+function chaveDica(d: Dica): string {
+  const it = (x: Item) => `${x[0]}.${x[1]}`;
+  if (d.tipo === 'posicao') return `p${it(d.a)}@${d.casa}`;
+  if (d.tipo === 'ponta') return `t${it(d.a)}`;
+  const [x, y] = [it(d.a), it(d.b)];
+  if (d.tipo === 'igual' || d.tipo === 'diferente' || d.tipo === 'vizinho') return `${d.tipo}${[x, y].sort().join('|')}`;
+  return `${d.tipo}${x}|${y}`;
+}
+
+const ORDEM_POSICAO: Partial<Record<Dica['tipo'], number>> = { posicao: 0, ponta: 1, esquerda: 2, antes: 3, vizinho: 4 };
+
+/**
+ * Ordem da lista (pedido de 08/12/2026), para o jogador ter uma linha de raciocínio: primeiro as de
+ * posição (casa N, pontas, logo ao lado, à esquerda ou à direita, ao lado); depois as que ligam duas
+ * categorias, pelo par na ordem das linhas: Nome com a 2.ª, Nome com a 3.ª... 2.ª com a 3.ª... até a
+ * penúltima com a última. Nas de duas categorias, a de cima vem primeiro na frase.
+ */
+export function ordenarDicas(dicas: Dica[]): Dica[] {
+  const norm = dicas.map((d): Dica => ((d.tipo === 'igual' || d.tipo === 'diferente') && d.a[0] > d.b[0] ? { ...d, a: d.b, b: d.a } : d));
+  const chave = (d: Dica): number[] => {
+    const pos = ORDEM_POSICAO[d.tipo];
+    if (pos !== undefined) return [0, pos, d.tipo === 'posicao' ? d.casa : 0, d.a[0], 'b' in d ? d.b[0] : 0];
+    const b = (d as { b: Item }).b;
+    return [1, d.a[0], b[0], d.tipo === 'igual' ? 0 : 1, d.a[1]];
+  };
+  return norm.map((d) => ({ d, k: chave(d) })).sort((x, y) => {
+    for (let i = 0; i < x.k.length; i++) if (x.k[i] !== y.k[i]) return x.k[i] - y.k[i];
+    return 0;
+  }).map((x) => x.d);
 }
 
 /**
@@ -298,14 +360,22 @@ export function gerarCharada(n: number, ncat: number, semente: string, nivel: Ni
 
 function tentarCharada(n: number, ncat: number, semente: string, minimo: number, maximo: number): QuebraCharada {
   const a = criarAleatorio(semente);
-  const cats = a.embaralhar(BANCO.slice(1)).slice(0, ncat - 1);
-  const categorias = [BANCO[0], ...cats].map((c) => ({ nome: c.nome, valores: a.embaralhar(c.valores.slice()).slice(0, n) }));
+  // Nome em cima, Cor embaixo, as do meio sorteadas e em ordem alfabética; valores em ordem alfabética.
+  const meio = a.embaralhar(BANCO.filter((c) => c !== NOME && c !== COR)).slice(0, Math.max(0, ncat - 2)).sort((x, y) => alfabetica(x.nome, y.nome));
+  const escolhidas = ncat < 2 ? [NOME] : [NOME, ...meio, COR];
+  const categorias = escolhidas.map((c) => ({ nome: c.nome, valores: a.embaralhar(c.valores.slice()).slice(0, n).sort(alfabetica) }));
   // Nomes em ordem nas casas ficam fáceis demais de ler: a primeira categoria também é embaralhada.
   const solucao = categorias.map(() => a.embaralhar(Array.from({ length: n }, (_, i) => i)));
   const serve = (lista: Dica[]) => { const m = medirDificuldade(n, ncat, lista); return m.resolve && m.pontos <= maximo; };
   let dicas: Dica[] = [];
+  const vistas = new Set<string>();
   while (!serve(dicas) && dicas.length < n * ncat * 6) {
-    for (let k = 0; k < n; k++) dicas.push(dicaVerdadeira(a, solucao, n));
+    // Mais n dicas novas por rodada (repetidas são descartadas).
+    for (let novas = 0, k = 0; novas < n && k < n * 10; k++) {
+      const d = dicaVerdadeira(a, solucao, n);
+      const chave = chaveDica(d);
+      if (!vistas.has(chave)) { vistas.add(chave); dicas.push(d); novas++; }
+    }
   }
   // Tira dicas sobrando, sem passar do teto do nível (as de posição primeiro, que entregam demais).
   const ordem = a.embaralhar(dicas.map((_, i) => i)).sort((x, y) => Number(dicas[y].tipo === 'posicao') - Number(dicas[x].tipo === 'posicao'));
@@ -315,15 +385,16 @@ function tentarCharada(n: number, ncat: number, semente: string, minimo: number,
     if (!serve(dicas.filter((_, k) => fica.has(k)))) fica.add(i);
   }
   // Mais dicas do que o mínimo (pedido de 07/12/2026): volta até 30% das que saíram, desde que o
-  // raciocínio continue na faixa do nível. A ordem da lista é a do sorteio (já embaralhada).
-  const meta = Math.ceil(fica.size * 1.3);
+  // raciocínio continue na faixa do nível. No fim a lista é posta na ordem de `ordenarDicas`.
+  // O Fácil fica no mínimo (pedido de 08/12/2026: 4 × 4 com poucas dicas, para ter o que deduzir).
+  const meta = minimo === 0 && maximo === 0 ? fica.size : Math.ceil(fica.size * 1.3);
   for (const i of a.embaralhar([...ordem].filter((k) => !fica.has(k)))) {
     if (fica.size >= meta) break;
     fica.add(i);
     const m = medirDificuldade(n, ncat, dicas.filter((_, k) => fica.has(k)));
     if (!m.resolve || m.pontos < minimo || m.pontos > maximo) fica.delete(i);
   }
-  dicas = dicas.filter((_, k) => fica.has(k));
+  dicas = ordenarDicas(dicas.filter((_, k) => fica.has(k)));
   return { casas: n, categorias, solucao, dicas };
 }
 
@@ -347,9 +418,9 @@ export function textoDica(q: QuebraCharada, d: Dica): string {
       if (ehNome(d.a)) return `${valor(d.a)} não ${pred(d.b)}.`;
       return `${suj(d.a)} não ${pred(d.b)}.`;
     case 'posicao': return `${suj(d.a)} mora na ${ord[d.casa]} casa.`;
-    case 'esquerda': return `${suj(d.a)} mora logo à esquerda de ${obj(d.b)}.`;
+    case 'esquerda': return d.inv ? `${suj(d.b)} mora logo à direita de ${obj(d.a)}.` : `${suj(d.a)} mora logo à esquerda de ${obj(d.b)}.`;
     case 'vizinho': return `${suj(d.a)} mora ao lado de ${obj(d.b)}.`;
-    case 'antes': return `${suj(d.a)} mora em algum lugar à esquerda de ${obj(d.b)}.`;
+    case 'antes': return d.inv ? `${suj(d.b)} mora em algum lugar à direita de ${obj(d.a)}.` : `${suj(d.a)} mora em algum lugar à esquerda de ${obj(d.b)}.`;
     case 'ponta': return `${suj(d.a)} mora numa das pontas.`;
   }
 }

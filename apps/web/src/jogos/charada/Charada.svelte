@@ -18,13 +18,14 @@
   interface Estado { atrib: number[][]; riscadas: number[]; desc?: number[][] }
   const s = new Sessao<QuebraCharada, Estado>('charada', { guardarUltimo: true });
   const OPCOES = [
-    { id: '3', titulo: 'Fácil', descricao: '3 casas, 3 categorias' },
+    { id: '4', titulo: 'Fácil', descricao: '4 casas, 4 categorias' },
     { id: '5', titulo: 'Médio', descricao: '5 casas, 5 categorias' },
     { id: '6', titulo: 'Difícil', descricao: '6 casas, 6 categorias' },
   ];
   const COMO = [
-    'Há casas em fila, numeradas da esquerda para a direita. Em cada casa mora uma pessoa, e cada pessoa tem um valor de cada categoria (nome, cor da casa, bicho, bebida...), sem repetir. Cada linha do tabuleiro é uma categoria, indicada pelo ícone à esquerda.',
+    'Há casas em fila, numeradas da esquerda para a direita. Em cada casa mora uma pessoa, e cada pessoa tem um valor de cada categoria (nome, cor da casa, bicho, comida...), sem repetir. Cada linha do tabuleiro é uma categoria, indicada pelo ícone à esquerda: o nome fica sempre em cima, a cor da casa sempre embaixo e as outras em ordem alfabética, com os valores também em ordem alfabética.',
     'Toque numa célula do tabuleiro para escolhê-la: embaixo aparece a célula ampliada, com as opções grandes. Toque numa opção para colocá-la; segure para descartá-la naquela célula (segure de novo para devolver).',
+    'As dicas vêm em ordem: primeiro as de posição, depois as que ligam o nome a cada categoria, e assim por diante, linha com linha.',
     'Acima da célula ampliada fica uma dica por vez (só as que faltam). Deslize para o lado ou use as setas para ver outra. Quando o tabuleiro cumpre uma dica, ela sai da fila sozinha.',
     'O botão de lista mostra todas as dicas de uma vez; as cumpridas ficam apagadas, no fim. Escolher uma célula de novo volta para a dica única.',
     'Toque no ícone de uma linha (ou no número de uma casa) para destacar as dicas que falam dela. O sinal da dica mostra se o que você preencheu cumpre (✓) ou quebra (✗) a dica.',

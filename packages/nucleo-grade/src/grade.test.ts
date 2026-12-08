@@ -135,7 +135,7 @@ describe('charada', () => {
   });
 
   it('cada nível fica na sua faixa de raciocínio, com solução única', () => {
-    for (const [n, nivel] of [[3, 'facil'], [5, 'medio'], [6, 'dificil']] as const) {
+    for (const [n, nivel] of [[4, 'facil'], [5, 'medio'], [6, 'dificil']] as const) {
       for (let k = 0; k < 4; k++) {
         const q = gerarCharada(n, n, `faixa-${k}`, nivel);
         const m = medirDificuldade(n, n, q.dicas);
@@ -146,6 +146,26 @@ describe('charada', () => {
       }
     }
   }, 60000);
+
+  it('categorias, valores e dicas em ordem fixa, sem dica repetida', () => {
+    const tipoPos = ['posicao', 'ponta', 'esquerda', 'antes', 'vizinho'];
+    for (let k = 0; k < 6; k++) {
+      const q = gerarCharada(6, 6, `ordem-${k}`, 'dificil');
+      const nomes = q.categorias.map((c) => c.nome);
+      expect(nomes[0]).toBe('Nome');
+      expect(nomes.at(-1)).toBe('Cor da casa');
+      const meio = nomes.slice(1, -1);
+      expect(meio).toEqual([...meio].sort((x, y) => x.localeCompare(y, 'pt-BR')));
+      for (const c of q.categorias) expect(c.valores).toEqual([...c.valores].sort((x, y) => x.localeCompare(y, 'pt-BR', { sensitivity: 'base' })));
+      const textos = q.dicas.map((d) => textoDica(q, d));
+      expect(new Set(textos).size).toBe(textos.length);
+      // Posição primeiro; depois os pares de categorias em ordem crescente.
+      const primeiraRel = q.dicas.findIndex((d) => !tipoPos.includes(d.tipo));
+      expect(q.dicas.slice(primeiraRel).every((d) => !tipoPos.includes(d.tipo))).toBe(true);
+      const pares = q.dicas.slice(primeiraRel).map((d) => { const b = (d as { b: [number, number] }).b; return d.a[0] * 10 + b[0]; });
+      expect(pares).toEqual([...pares].sort((x, y) => x - y));
+    }
+  });
 
   it('6 × 6 gera rápido (o antigo levava minutos)', () => {
     for (let k = 0; k < 5; k++) {
