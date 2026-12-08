@@ -172,7 +172,7 @@
 
 <style>
   .forca { display: flex; flex-direction: column; align-items: center; gap: 10px; padding-inline: var(--grade-margem-compacta); }
-  .forca-desenho { width: min(50vw, 210px, calc((var(--altura-tela, 100dvh) - 470px))); min-width: 110px; height: auto; }
+  .forca-desenho { width: min(68vw, 290px, calc((var(--altura-tela, 100dvh) - 440px))); min-width: 110px; height: auto; }
   .forca-estrutura { fill: none; stroke: var(--texto); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; opacity: 0.55; }
   .forca-boneco { fill: none; stroke: var(--primaria-texto); stroke-width: 4; stroke-linecap: round; animation: forca-entra 0.25s ease-out; }
   .forca-desenho[data-fim="derrota"] .forca-boneco { stroke: var(--erro-texto); }

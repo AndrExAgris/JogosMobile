@@ -54,7 +54,7 @@ body { overscroll-behavior: none; }
 .ja-segmentado-largo { align-self: stretch; }
 .ja-segmentado-largo > button { flex: 1; }
 .ja-placar { display: flex; align-items: center; gap: calc(var(--e-4) * var(--fator)); flex-wrap: wrap; }
-.ja-placar-item { display: inline-flex; align-items: center; gap: var(--e-2); color: var(--texto-2); }
+.ja-placar-item { display: inline-flex; align-items: center; gap: var(--e-2); color: var(--texto-2); font: 500 15px/20px var(--font-interface); }
 .ja-placar-item .leitura-numero { color: var(--texto); font: 600 18px/24px var(--font-interface); font-variant-numeric: tabular-nums; }
 .ja-placar .segmentado { margin-left: auto; }
 .ja-placar .segmentado button { display: inline-flex; align-items: center; gap: var(--e-1); }
@@ -107,6 +107,12 @@ body { overscroll-behavior: none; }
 /* Formulários em folhas */
 .ja-form { display: flex; flex-direction: column; gap: calc(var(--e-3) * var(--fator)); }
 .ja-campos-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--e-3) * var(--fator)); }
+
+/*
+ * Legibilidade no celular (revisão de 08/12/2026): textos secundários do Open Design sobem de 12 para
+ * 13 px; nada de informação abaixo de 11 px fora dos tabuleiros.
+ */
+.linha-descricao, .ui-pequeno { font-size: 13px; line-height: 18px; }
 
 /* Componentes comuns dos jogos */
 .ja-escolha, .ja-faixa { display: flex; flex-direction: column; gap: calc(var(--e-3) * var(--fator)); padding-inline: var(--grade-margem-compacta); }
@@ -167,7 +173,7 @@ body { overscroll-behavior: none; }
 .ja-pensando span:nth-child(3) { animation-delay: 0.3s; }
 @keyframes ja-pensar { 0%, 80%, 100% { opacity: 0.25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
 .ja-jogador-pontos { font-weight: 600; color: var(--texto); }
-.ja-dica { margin: 0; padding-inline: var(--grade-margem-compacta); color: var(--texto-2); font: 400 14px/20px var(--font-interface); text-align: center; }
+.ja-dica { margin: 0; padding-inline: var(--grade-margem-compacta); color: var(--texto-2); font: 400 15px/21px var(--font-interface); text-align: center; }
 .ja-botoes { display: flex; gap: var(--e-2); flex-wrap: wrap; justify-content: center; padding-inline: var(--grade-margem-compacta); }
 
 /* Campo Minado: faixa, área com zoom e rolagem nos dois sentidos */
@@ -722,7 +728,7 @@ body { overscroll-behavior: none; }
 .ja-campo-limpar { position: absolute; right: 2px; top: 50%; transform: translateY(-50%); }
 .ja-sugestoes-chips { display: flex; flex-wrap: wrap; gap: var(--e-2); }
 .ja-sugestao { flex: 1 1 auto; min-height: 44px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; padding-block: 4px; text-align: left; }
-.ja-sugestao small { font: 400 12px/14px var(--font-interface); color: var(--texto-2); }
+.ja-sugestao small { font: 400 13px/16px var(--font-interface); color: var(--texto-2); }
 .ja-mapa-area { position: relative; margin-inline: var(--grade-margem-compacta); }
 .ja-mapa-zoom { touch-action: none; cursor: grab; }
 .ja-mapa-botoes { position: absolute; right: var(--e-2); bottom: var(--e-2); display: flex; flex-direction: column; gap: var(--e-1); }
@@ -744,7 +750,7 @@ body { overscroll-behavior: none; }
 .ja-palpite-nome { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ja-palpite-valor { font-variant-numeric: tabular-nums; color: var(--texto-2); }
 .ja-seta { font: 700 18px/1 var(--font-interface); color: var(--primaria-texto); width: 20px; text-align: center; }
-.ja-silhueta { width: min(70vw, 300px); height: min(56vw, 240px); }
+.ja-silhueta { width: min(86vw, 360px); height: min(70vw, 300px, calc(var(--altura-tela, 100dvh) - 470px)); min-height: 180px; }
 .ja-silhueta path { fill: var(--texto); }
 .ja-bandeira { display: block; width: min(calc(100vw - 2 * var(--grade-margem-compacta)), 360px); aspect-ratio: 4 / 3; border-radius: var(--raio-controle); box-shadow: var(--sombra-painel); border: var(--borda-fina) solid var(--borda); object-fit: cover; }
 .ja-bandeira-coberta { position: relative; width: min(calc(100vw - 2 * var(--grade-margem-compacta)), 360px); aspect-ratio: 4 / 3; }
@@ -764,7 +770,7 @@ body { overscroll-behavior: none; }
 .ja-pista-dist { flex: none; font: 500 13px/18px var(--font-interface); color: var(--texto-2); font-variant-numeric: tabular-nums; }
 .ja-pista-itens { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
 .ja-pista { display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 0; padding: 4px 2px; border-radius: var(--raio-indicador); background: var(--superficie-elevada); font: 600 12px/15px var(--font-interface); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ja-pista small { font: 400 10px/12px var(--font-interface); color: var(--texto-2); }
+.ja-pista small { font: 400 11px/13px var(--font-interface); color: var(--texto-2); }
 .ja-pista[data-certo] { background: var(--primaria-fundo); color: var(--primaria-texto); box-shadow: inset 0 0 0 1px var(--primaria-texto); }
 
 /* Palavras */
@@ -840,7 +846,7 @@ button.ja-termo-letra { cursor: pointer; -webkit-tap-highlight-color: transparen
 .ja-faixa-esq { justify-self: start; min-width: 0; max-width: 100%; display: flex; align-items: center; gap: var(--e-2); color: var(--texto-2); }
 .ja-faixa-centro { justify-self: center; }
 .ja-faixa-dir { justify-self: end; }
-.ja-faixa-texto { min-width: 0; font: 500 14px/20px var(--font-interface); color: var(--texto-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ja-faixa-texto { min-width: 0; font: 500 15px/20px var(--font-interface); color: var(--texto-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ja-botao-ajuda { width: 44px; height: 44px; }
 .ja-botao-ajuda .icone { width: 28px; height: 28px; }
 .ja-rodape-jogo { display: flex; gap: var(--e-2); flex-wrap: wrap; justify-content: center; padding-inline: var(--grade-margem-compacta); }
@@ -865,9 +871,10 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
 .ja-secao-titulo { margin: 0; font: 600 13px/18px var(--font-interface); letter-spacing: 0.04em; text-transform: uppercase; color: var(--texto-2); }
 .ja-recentes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e-2); }
 .ja-recente { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding: var(--e-2) 4px; border: 0; border-radius: var(--raio-painel); background: transparent; color: var(--texto); cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.ja-recente:active { background: var(--superficie); }
+.ja-recente { transition: transform 0.1s var(--curva); }
+.ja-recente:active { background: var(--superficie); transform: scale(0.96); }
 .ja-recente-mini { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; }
-.ja-recente-nome { font: 500 12px/15px var(--font-interface); text-align: center; max-width: 100%; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.ja-recente-nome { font: 500 13px/16px var(--font-interface); text-align: center; max-width: 100%; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .ja-categorias { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--e-2) * var(--fator) + 2px); }
 @media (min-width: 720px) { .ja-categorias { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } }
 .ja-categoria, .ja-cartao-jogo {
@@ -894,7 +901,7 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
   color: color-mix(in oklab, var(--cor-cartao) 10%, #121417);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 2px 6px rgb(0 0 0 / 0.22);
 }
-.ja-cartao-cor svg { display: block; width: 100%; height: 100%; }
+.ja-cartao-cor .ja-categoria-icone > svg, .ja-cartao-cor .ja-icone-jogo > svg { display: block; width: 100%; height: 100%; }
 .ja-categoria.ja-cartao-cor { justify-content: center; gap: 4px; padding: 10px 4px 8px; }
 .ja-categoria-icone { display: grid; place-items: center; flex: none; width: 68px; height: 68px; }
 .ja-categoria-icone > .icone { width: 60%; height: 60%; }
@@ -925,7 +932,7 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
 .ja-linha-jogo-abrir:active { transform: scale(0.97); }
 .ja-linha-jogo-icone { display: block; flex: none; width: 48px; height: 48px; border-radius: 13px; }
 .ja-linha-jogo-texto { display: flex; flex-direction: column; min-width: 0; }
-.ja-linha-jogo-desc { font: 400 12px/16px var(--font-interface); color: var(--texto-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ja-linha-jogo-desc { font: 400 13px/18px var(--font-interface); color: var(--texto-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ja-favorito { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border: 0; background: transparent; color: var(--texto-3, var(--texto-2)); cursor: pointer; }
 .ja-favorito[aria-pressed="true"] { color: var(--primaria-texto); }
 .ja-categoria-descricao { margin: 0; color: var(--texto-2); }
@@ -935,8 +942,8 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
 .ja-grade-jogos-cat > li { display: flex; min-width: 0; }
 .ja-icone-jogo { flex: none; display: grid; place-items: center; width: 76px; height: 76px; margin-bottom: 6px; border-radius: 20px; }
 .ja-icone-jogo > .icone { width: 36px; height: 36px; }
-.ja-cartao-descricao { font: 400 12px/16px var(--font-interface); color: var(--texto-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.ja-selo-jogadores { display: inline-flex; align-items: center; gap: 4px; margin-top: auto; padding: 2px 8px; border-radius: var(--raio-controle); background: color-mix(in oklab, var(--secundaria) 14%, transparent); font: 600 11px/16px var(--font-interface); color: var(--secundaria-texto); white-space: nowrap; }
+.ja-cartao-descricao { font: 400 13px/17px var(--font-interface); color: var(--texto-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ja-selo-jogadores { display: inline-flex; align-items: center; gap: 4px; margin-top: auto; padding: 2px 8px; border-radius: var(--raio-controle); background: color-mix(in oklab, var(--secundaria) 14%, transparent); font: 600 12px/16px var(--font-interface); color: var(--secundaria-texto); white-space: nowrap; }
 .ja-cartao-jogo .ja-selo-jogadores { margin-top: auto; }
 .ja-cartao-jogo .ja-cartao-descricao { margin-bottom: 6px; }
 
@@ -1211,7 +1218,7 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
 .ja-milhao-rodape .ja-milhao-ajudas { padding-inline: 0; }
 .ja-milhao-valores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e-2); padding-inline: var(--grade-margem-compacta); max-width: 520px; margin-inline: auto; width: 100%; box-sizing: border-box; }
 .ja-milhao-valores span { display: flex; flex-direction: column; align-items: center; padding: 4px; border-radius: var(--raio-indicador); background: var(--superficie); font: 600 13px/18px var(--font-interface); color: var(--texto); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.ja-milhao-valores small { font: 500 11px/14px var(--font-interface); color: var(--texto-2); }
+.ja-milhao-valores small { font: 500 12px/15px var(--font-interface); color: var(--texto-2); }
 .ja-milhao-valores span[data-acertar] { background: var(--primaria-fundo); color: var(--primaria-texto); }
 .ja-milhao-palpite { flex: none; display: inline-flex; align-items: center; gap: 3px; padding: 2px 6px; border-radius: var(--raio-indicador); background: var(--secundaria-fundo); color: var(--secundaria-texto); font: 600 11px/14px var(--font-interface); }
 .ja-milhao-palpite[data-assistente] { background: var(--primaria-fundo); color: var(--primaria-texto); }
@@ -1563,7 +1570,7 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 .ja-segredo-palavra { margin: 0; font: 800 clamp(30px, 10vw, 46px)/1.1 var(--font-interface); color: var(--texto); overflow-wrap: anywhere; }
 .ja-impostor-palavras { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-2); align-self: stretch; }
 .ja-impostor-palavras > span { display: flex; flex-direction: column; gap: 4px; padding: var(--e-3); border-radius: var(--raio-controle); background: var(--superficie); border: var(--borda-fina) solid var(--borda); }
-.ja-impostor-palavras small { color: var(--texto-2); font-size: 12px; }
+.ja-impostor-palavras small { color: var(--texto-2); font-size: 13px; }
 .ja-impostor-palavras strong { font-size: 20px; }
 .ja-mimica-tempo { font: 800 72px/1 var(--font-interface); font-variant-numeric: tabular-nums; color: var(--primaria-texto); }
 .ja-mimica-tempo[data-pouco] { color: var(--erro-texto); }
@@ -1618,7 +1625,7 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 .ja-sala-jogo[aria-checked="true"] { background: var(--primaria-fundo); border-color: var(--primaria-texto); }
 .ja-sala-jogo:disabled { opacity: .4; cursor: default; }
 .ja-sala-jogo-nome { font: 600 13px/16px var(--font-interface); overflow-wrap: anywhere; }
-.ja-sala-jogo-qtd { font: 400 11px/14px var(--font-interface); color: var(--texto-2); }
+.ja-sala-jogo-qtd { font: 400 12px/15px var(--font-interface); color: var(--texto-2); }
 .ja-sala-escolhido { display: flex; align-items: center; gap: var(--e-3); }
 .ja-sala-escolhido .ja-icone-jogo { width: 56px; height: 56px; border-radius: 14px; margin: 0; }
 .ja-mentiroso-mesa { display: flex; flex-wrap: wrap; gap: var(--e-2); justify-content: center; }
@@ -1662,7 +1669,7 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
   border: 0; border-radius: var(--raio-controle); background: var(--superficie); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 1px 3px rgb(0 0 0 / 0.16);
   color: var(--texto); text-align: left; font: inherit; cursor: pointer; transition: transform 0.12s var(--curva); -webkit-tap-highlight-color: transparent; }
 .ja-chip-opcao:active { transform: scale(0.97); }
-.ja-chip-opcao small { grid-column: 1; font: 500 11px/14px var(--font-interface); color: var(--texto-2); }
+.ja-chip-opcao small { grid-column: 1; font: 500 12px/15px var(--font-interface); color: var(--texto-2); }
 .ja-chip-opcao span { grid-column: 1; font: 600 14px/18px var(--font-interface); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ja-chip-opcao .icone { grid-column: 2; grid-row: 1 / 3; width: 18px; height: 18px; color: var(--texto-2); }
 .ja-escolha-pe > .segmentado { align-self: stretch; }
@@ -1674,7 +1681,7 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
   background: var(--superficie); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 1px 4px rgb(0 0 0 / 0.16); color: var(--texto); text-align: left; font: inherit; cursor: pointer; transition: transform 0.12s var(--curva); }
 .ja-cartao-opcao:active { transform: scale(0.97); }
 .ja-cartao-opcao strong { font: 600 15px/19px var(--font-interface); }
-.ja-cartao-opcao small { font: 400 12px/16px var(--font-interface); color: var(--texto-2); }
+.ja-cartao-opcao small { font: 400 13px/18px var(--font-interface); color: var(--texto-2); }
 .ja-cartao-opcao[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--primaria), 0 1px 4px rgb(0 0 0 / 0.16); }
 .ja-escolha-extras { display: flex; flex-direction: column; gap: var(--e-3); }
 .ja-grupo-tela:has(> .ja-escolha) { flex: 1 0 auto; padding: 0; max-width: none; }

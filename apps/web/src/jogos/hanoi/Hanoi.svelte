@@ -82,7 +82,7 @@
 
 <style>
   .hanoi {
-    --alto: clamp(14px, calc(260px / (var(--n) + 1)), 30px);
+    --alto: clamp(16px, calc((var(--altura-tela, 100dvh) - 340px) / (var(--n) + 3.7)), 46px);
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; max-width: 520px; margin-inline: auto;
     padding-inline: var(--grade-margem-compacta); box-sizing: border-box;
   }
