@@ -106,7 +106,7 @@ describe('luzes e nonograma', () => {
   }, 30000);
 });
 
-import { contarSolucoes as contarCharada, contarSolucoesBruto, gerarCharada, textoDica, type Dica } from './charada/index.ts';
+import { FAIXAS, contarSolucoes as contarCharada, contarSolucoesBruto, gerarCharada, medirDificuldade, textoDica, type Dica } from './charada/index.ts';
 describe('charada', () => {
   it('gera com solução única em 3, 4 e 5 casas', () => {
     for (const [n, c] of [[3, 3], [4, 4], [5, 5]]) {
@@ -133,6 +133,19 @@ describe('charada', () => {
       for (const limite of [2, 1000]) expect(contarCharada(n, c, dicas, limite)).toBe(contarSolucoesBruto(n, c, dicas, limite));
     }
   });
+
+  it('cada nível fica na sua faixa de raciocínio, com solução única', () => {
+    for (const [n, nivel] of [[3, 'facil'], [5, 'medio'], [6, 'dificil']] as const) {
+      for (let k = 0; k < 4; k++) {
+        const q = gerarCharada(n, n, `faixa-${k}`, nivel);
+        const m = medirDificuldade(n, n, q.dicas);
+        expect(m.resolve).toBe(true);
+        expect(contarCharada(n, n, q.dicas)).toBe(1);
+        expect(m.pontos).toBeGreaterThanOrEqual(FAIXAS[nivel][0]);
+        expect(m.pontos).toBeLessThanOrEqual(FAIXAS[nivel][1]);
+      }
+    }
+  }, 60000);
 
   it('6 × 6 gera rápido (o antigo levava minutos)', () => {
     for (let k = 0; k < 5; k++) {

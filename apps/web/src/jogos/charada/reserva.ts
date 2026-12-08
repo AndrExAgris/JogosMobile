@@ -4,16 +4,19 @@
  * (num worker só dela) para repor. Fica no IndexedDB, junto das preferências.
  */
 import { sementeNova } from '@ja/contrato';
-import type { QuebraCharada } from '@ja/nucleo-grade/charada';
+import type { NivelCharada, QuebraCharada } from '@ja/nucleo-grade/charada';
 import { gravar, ler } from '../../lib/armazenamento.ts';
 import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
 
-const CHAVE = 'charada-reserva-6x6';
+// v2 (07/12/2026): dicas por nível; as charadas guardadas antes não respeitavam a faixa de cada nível.
+const CHAVE = 'charada-reserva-v2';
 const TAMANHO = 5;
 export const NIVEIS_COM_RESERVA = ['5', '6'];
 type Reserva = Record<string, QuebraCharada[]>;
 
-export const parametros = (id: string): [number, number] => [Number(id), Number(id)];
+const NIVEL: Record<string, NivelCharada> = { '3': 'facil', '5': 'medio', '6': 'dificil' };
+/** Casas, categorias e nível de cada opção. */
+export const parametros = (id: string): [number, number, NivelCharada] => [Number(id), Number(id), NIVEL[id] ?? 'dificil'];
 
 let memoria: Reserva | null = null;
 let enchendo = false;
@@ -42,8 +45,8 @@ export async function encherReserva(): Promise<void> {
       const r = await carregar();
       const id = NIVEIS_COM_RESERVA.find((k) => (r[k]?.length ?? 0) < TAMANHO);
       if (!id) return;
-      const [n, c] = parametros(id);
-      const q = await gerarNoFundo<QuebraCharada>('charada', () => [n, c, sementeNova()], 'reserva');
+      const [n, c, nivel] = parametros(id);
+      const q = await gerarNoFundo<QuebraCharada>('charada', () => [n, c, sementeNova(), nivel], 'reserva');
       (r[id] ??= []).push(q);
       await gravar('preferencias', CHAVE, r);
     }

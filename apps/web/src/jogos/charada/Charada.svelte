@@ -38,12 +38,12 @@
   let indiceDica = $state(0);
 
   function escolher(id: string) {
-    const [n, c] = parametros(id);
+    const [n, c, nivel] = parametros(id);
     sel = null;
     painel = 'lista';
     indiceDica = 0;
     void s.comecar(id, OPCOES.find((o) => o.id === id)!.titulo, async () => {
-      const quebra = (await tirarDaReserva(id)) ?? (await gerarNoFundo<QuebraCharada>('charada', () => [n, c, sementeNova()]));
+      const quebra = (await tirarDaReserva(id)) ?? (await gerarNoFundo<QuebraCharada>('charada', () => [n, c, sementeNova(), nivel]));
       return { quebra, estado: { atrib: quebra.categorias.map(() => new Array(n).fill(-1)), riscadas: [], desc: quebra.categorias.map(() => new Array(n).fill(0)) } };
     });
   }

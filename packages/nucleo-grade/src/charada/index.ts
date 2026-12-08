@@ -92,6 +92,81 @@ export function contarSolucoesBruto(n: number, ncat: number, dicas: Dica[], limi
   return total;
 }
 
+// --- Propagação por casas possíveis (bits): serve ao contador de soluções e à medida de dificuldade ---
+
+const bitsEm = (m: number) => { let c = 0; while (m) { m &= m - 1; c++; } return c; };
+const unico = (m: number) => m !== 0 && (m & (m - 1)) === 0;
+const kItem = (n: number, it: Item) => it[0] * n + it[1];
+
+/**
+ * Corta casas com uma dica. `forte` usa a dica por inteiro (ex.: "logo à esquerda" tira a última casa de
+ * quem está à esquerda, mesmo sem saber onde mora o outro); a fraca só tira o que a dica diz direto:
+ * posição, ponta, "mora com" (as duas ficam com as mesmas casas possíveis) e as relações quando
+ * um dos dois já tem casa certa. Devolve se mudou algo.
+ */
+function podarDica(d: Dica, D: number[], n: number, forte: boolean): boolean {
+  const cheio = (1 << n) - 1;
+  if (d.tipo === 'posicao') { const a = kItem(n, d.a), nv = D[a] & (1 << d.casa); if (nv !== D[a]) { D[a] = nv; return true; } return false; }
+  if (d.tipo === 'ponta') { const a = kItem(n, d.a), nv = D[a] & (1 | (1 << (n - 1))); if (nv !== D[a]) { D[a] = nv; return true; } return false; }
+  const a = kItem(n, d.a), b = kItem(n, d.b);
+  // Dica de um item com ele mesmo (o gerador não faz, mas não pode travar): "igual" não diz nada; o resto é impossível.
+  if (a === b) { if (d.tipo === 'igual' || !D[a]) return false; D[a] = 0; return true; }
+  let na = D[a], nb = D[b];
+  const fixoA = unico(na), fixoB = unico(nb);
+  const menor = (m: number) => m & -m;
+  const maiorBit = (m: number) => (m ? 1 << (31 - Math.clz32(m)) : 0);
+  switch (d.tipo) {
+    case 'igual': na = nb = na & nb; break;
+    case 'diferente': if (fixoB) na &= ~nb; if (fixoA) nb &= ~na; break;
+    case 'esquerda':
+      if (forte || fixoB) na &= nb >> 1;
+      if (forte || fixoA) nb &= (na << 1) & cheio;
+      break;
+    case 'vizinho':
+      if (forte || fixoB) na &= ((nb << 1) | (nb >> 1)) & cheio;
+      if (forte || fixoA) nb &= ((na << 1) | (na >> 1)) & cheio;
+      break;
+    case 'antes':
+      if (forte || fixoB) na &= maiorBit(nb) - 1;
+      if (forte || fixoA) nb &= cheio & ~((menor(na) << 1) - 1);
+      break;
+  }
+  if (na !== D[a] || nb !== D[b]) { D[a] = na; D[b] = nb; return true; }
+  return false;
+}
+
+/** Cada casa tem um valor de cada categoria: casa certa sai dos outros; casa que só um valor pode ter fica com ele. */
+function unicos(D: number[], n: number, ncat: number): boolean | null {
+  let mudou = false;
+  for (let c = 0; c < ncat; c++) {
+    for (let v = 0; v < n; v++) {
+      const m = D[c * n + v];
+      if (!m) return null;
+      if (unico(m)) for (let w = 0; w < n; w++) if (w !== v && D[c * n + w] & m) { D[c * n + w] &= ~m; mudou = true; }
+    }
+    for (let casa = 0; casa < n; casa++) {
+      const b = 1 << casa;
+      let quem = -1, vezes = 0;
+      for (let v = 0; v < n; v++) if (D[c * n + v] & b) { quem = v; vezes++; }
+      if (vezes === 0) return null;
+      if (vezes === 1 && D[c * n + quem] !== b) { D[c * n + quem] = b; mudou = true; }
+    }
+  }
+  return mudou;
+}
+
+/** Propaga até parar; false se algum item ficou sem casa. */
+function propagar(D: number[], n: number, ncat: number, dicas: Dica[], forte: boolean): boolean {
+  for (let mudou = true; mudou;) {
+    mudou = false;
+    for (const d of dicas) if (podarDica(d, D, n, forte)) mudou = true;
+    const u = unicos(D, n, ncat);
+    if (u === null) return false;
+    if (u) mudou = true;
+  }
+  return D.every((m) => m !== 0);
+}
+
 /**
  * Conta soluções até `limite`. Cada item (categoria, valor) guarda as casas possíveis num conjunto de
  * bits; as dicas e o "cada casa tem um valor de cada categoria" cortam casas até parar de mudar, e a
@@ -99,61 +174,14 @@ export function contarSolucoesBruto(n: number, ncat: number, dicas: Dica[], limi
  * 157 s no computador) e travava o worker de todos os jogos.
  */
 export function contarSolucoes(n: number, ncat: number, dicas: Dica[], limite = 2): number {
-  const cheio = (1 << n) - 1;
-  const bits = (m: number) => { let c = 0; while (m) { m &= m - 1; c++; } return c; };
-  const k = (it: Item) => it[0] * n + it[1];
-  const unico = (m: number) => m !== 0 && (m & (m - 1)) === 0;
-  // Casas de b compatíveis com casas possíveis de a, para cada tipo (a relação vista do lado de a).
-  const menor = (m: number) => m & -m;
-  const maiorBit = (m: number) => (m ? 1 << (31 - Math.clz32(m)) : 0);
-  function podar(d: Dica, D: number[]): boolean {
-    if (d.tipo === 'posicao') { const a = k(d.a), nv = D[a] & (1 << d.casa); if (nv !== D[a]) { D[a] = nv; return true; } return false; }
-    if (d.tipo === 'ponta') { const a = k(d.a), nv = D[a] & (1 | (1 << (n - 1))); if (nv !== D[a]) { D[a] = nv; return true; } return false; }
-    const a = k(d.a), b = k(d.b);
-    // Dica de um item com ele mesmo (o gerador não faz, mas não pode travar): "igual" não diz nada; o resto é impossível.
-    if (a === b) { if (d.tipo === 'igual' || !D[a]) return false; D[a] = 0; return true; }
-    let na = D[a], nb = D[b];
-    switch (d.tipo) {
-      case 'igual': na = nb = na & nb; break;
-      case 'diferente': if (unico(nb)) na &= ~nb; if (unico(na)) nb &= ~na; break;
-      case 'esquerda': na &= nb >> 1; nb &= (na << 1) & cheio; break;
-      case 'vizinho': na &= ((nb << 1) | (nb >> 1)) & cheio; nb &= ((na << 1) | (na >> 1)) & cheio; break;
-      case 'antes': na &= maiorBit(nb) - 1; nb &= cheio & ~((menor(na) << 1) - 1); break;
-    }
-    if (na !== D[a] || nb !== D[b]) { D[a] = na; D[b] = nb; return true; }
-    return false;
-  }
-  /** Propaga até parar; false se algum item ficou sem casa. */
-  function propagar(D: number[]): boolean {
-    for (let mudou = true; mudou;) {
-      mudou = false;
-      for (const d of dicas) if (podar(d, D)) mudou = true;
-      for (let c = 0; c < ncat; c++) {
-        // Casa fixada sai dos outros valores da categoria; casa que só um valor pode ter fica com ele.
-        for (let v = 0; v < n; v++) {
-          const m = D[c * n + v];
-          if (!m) return false;
-          if (unico(m)) for (let w = 0; w < n; w++) if (w !== v && D[c * n + w] & m) { D[c * n + w] &= ~m; mudou = true; }
-        }
-        for (let casa = 0; casa < n; casa++) {
-          const b = 1 << casa;
-          let quem = -1, vezes = 0;
-          for (let v = 0; v < n; v++) if (D[c * n + v] & b) { quem = v; vezes++; }
-          if (vezes === 0) return false;
-          if (vezes === 1 && D[c * n + quem] !== b) { D[c * n + quem] = b; mudou = true; }
-        }
-      }
-    }
-    return true;
-  }
   let total = 0;
   const busca = (D: number[]): boolean => {
-    if (!propagar(D)) return false;
+    if (!propagar(D, n, ncat, dicas, true)) return false;
     let alvo = -1, menos = 99;
-    for (let i = 0; i < D.length; i++) { const b = bits(D[i]); if (b > 1 && b < menos) { menos = b; alvo = i; } }
+    for (let i = 0; i < D.length; i++) { const b = bitsEm(D[i]); if (b > 1 && b < menos) { menos = b; alvo = i; } }
     if (alvo < 0) {
-      // Tudo fixado: confere as dicas (a propagação já garante, mas "diferente" só poda com casa fixada).
-      const pos = (it: Item) => 31 - Math.clz32(D[k(it)]);
+      // Tudo fixado: confere as dicas ("diferente" só poda com casa fixada).
+      const pos = (it: Item) => 31 - Math.clz32(D[kItem(n, it)]);
       for (const d of dicas) {
         const r = d.tipo === 'ponta' ? pos(d.a) === 0 || pos(d.a) === n - 1 : confere(d, pos);
         if (r === false) return false;
@@ -168,9 +196,61 @@ export function contarSolucoes(n: number, ncat: number, dicas: Dica[], limite = 
     }
     return false;
   };
-  busca(new Array(ncat * n).fill(cheio));
+  busca(new Array(ncat * n).fill((1 << n) - 1));
   return total;
 }
+
+/** Quanto raciocínio a charada pede de uma pessoa. */
+export interface Dificuldade {
+  /** Resolve só com raciocínio (sem chute)? Se sim, a solução também é única. */
+  resolve: boolean;
+  /** Saltos lógicos: vezes em que seguir as dicas ao pé da letra não bastou e foi preciso usar uma dica inteira. */
+  saltos: number;
+  /** Vezes em que foi preciso supor um valor e ver que dava contradição. */
+  hipoteses: number;
+  /** saltos + 3 × hipóteses. */
+  pontos: number;
+}
+
+/**
+ * Resolve como uma pessoa: segue as dicas ao pé da letra (fraca) e, quando trava, dá um salto (uma dica
+ * usada por inteiro, a que corta mais casas) e volta a seguir as dicas. Sem salto possível, tenta
+ * uma hipótese (supor um valor e chegar a uma contradição). Sem nada disso, precisaria chutar.
+ */
+export function medirDificuldade(n: number, ncat: number, dicas: Dica[]): Dificuldade {
+  const D = new Array(ncat * n).fill((1 << n) - 1);
+  let saltos = 0, hipoteses = 0;
+  const fim = (resolve: boolean): Dificuldade => ({ resolve, saltos, hipoteses, pontos: saltos + 3 * hipoteses });
+  for (;;) {
+    if (!propagar(D, n, ncat, dicas, false)) return fim(false);
+    if (D.every(unico)) return fim(true);
+    // O salto mais natural: a dica que, usada por inteiro, corta mais casas (não depende da ordem das dicas).
+    let melhor: number[] | null = null, cortou = 0;
+    for (const d of dicas) {
+      const E = D.slice();
+      if (!podarDica(d, E, n, true)) continue;
+      let c = 0;
+      for (let i = 0; i < E.length; i++) c += bitsEm(D[i]) - bitsEm(E[i]);
+      if (c > cortou) { cortou = c; melhor = E; }
+    }
+    if (melhor) { for (let i = 0; i < D.length; i++) D[i] = melhor[i]; saltos++; continue; }
+    let achou = false;
+    for (let i = 0; i < D.length && !achou; i++) {
+      if (unico(D[i])) continue;
+      for (let m = D[i]; m; m &= m - 1) {
+        const E = D.slice();
+        E[i] = m & -m;
+        if (!propagar(E, n, ncat, dicas, true)) { D[i] &= ~(m & -m); achou = true; break; }
+      }
+    }
+    if (!achou) return fim(false);
+    hipoteses++;
+  }
+}
+
+/** Pontos de raciocínio (saltos + 3 × hipóteses) de cada nível: Fácil é só seguir as dicas. */
+export const FAIXAS: Record<NivelCharada, [number, number]> = { facil: [0, 0], medio: [2, 6], dificil: [12, 30] };
+export type NivelCharada = 'facil' | 'medio' | 'dificil';
 
 function dicaVerdadeira(a: Aleatorio, sol: number[][], n: number): Dica {
   const ncat = sol.length;
@@ -197,24 +277,53 @@ function dicaVerdadeira(a: Aleatorio, sol: number[][], n: number): Dica {
   }
 }
 
-export function gerarCharada(n: number, ncat: number, semente: string): QuebraCharada {
+/**
+ * Gera a charada do nível. A solução é sorteada; depois entram dicas verdadeiras até dar para resolver
+ * só raciocinando e com o raciocínio dentro do teto do nível; daí saem as dicas que sobram, sem passar
+ * do teto. Se no fim ficou fácil demais para o nível, tenta de novo (outra solução e outras dicas) e
+ * fica com a mais perto da faixa.
+ */
+export function gerarCharada(n: number, ncat: number, semente: string, nivel: NivelCharada = 'dificil'): QuebraCharada {
+  const [minimo, maximo] = FAIXAS[nivel] ?? [0, Infinity];
+  let melhor: { q: QuebraCharada; falta: number } | null = null;
+  for (let tentativa = 0; tentativa < 12; tentativa++) {
+    const q = tentarCharada(n, ncat, `${semente}#${tentativa}`, minimo, maximo);
+    const pontos = medirDificuldade(n, ncat, q.dicas).pontos;
+    const falta = Math.max(0, minimo - pontos);
+    if (!falta) return q;
+    if (!melhor || falta < melhor.falta) melhor = { q, falta };
+  }
+  return melhor!.q;
+}
+
+function tentarCharada(n: number, ncat: number, semente: string, minimo: number, maximo: number): QuebraCharada {
   const a = criarAleatorio(semente);
   const cats = a.embaralhar(BANCO.slice(1)).slice(0, ncat - 1);
   const categorias = [BANCO[0], ...cats].map((c) => ({ nome: c.nome, valores: a.embaralhar(c.valores.slice()).slice(0, n) }));
-  const solucao = categorias.map(() => a.embaralhar(Array.from({ length: n }, (_, i) => i)));
   // Nomes em ordem nas casas ficam fáceis demais de ler: a primeira categoria também é embaralhada.
+  const solucao = categorias.map(() => a.embaralhar(Array.from({ length: n }, (_, i) => i)));
+  const serve = (lista: Dica[]) => { const m = medirDificuldade(n, ncat, lista); return m.resolve && m.pontos <= maximo; };
   let dicas: Dica[] = [];
-  while (contarSolucoes(n, ncat, dicas) > 1) {
+  while (!serve(dicas) && dicas.length < n * ncat * 6) {
     for (let k = 0; k < n; k++) dicas.push(dicaVerdadeira(a, solucao, n));
   }
-  // Tira dicas sobrando (as de posição primeiro, que entregam demais).
+  // Tira dicas sobrando, sem passar do teto do nível (as de posição primeiro, que entregam demais).
   const ordem = a.embaralhar(dicas.map((_, i) => i)).sort((x, y) => Number(dicas[y].tipo === 'posicao') - Number(dicas[x].tipo === 'posicao'));
   const fica = new Set(dicas.map((_, i) => i));
   for (const i of ordem) {
     fica.delete(i);
-    if (contarSolucoes(n, ncat, dicas.filter((_, k) => fica.has(k))) !== 1) fica.add(i);
+    if (!serve(dicas.filter((_, k) => fica.has(k)))) fica.add(i);
   }
-  dicas = a.embaralhar(dicas.filter((_, k) => fica.has(k)));
+  // Mais dicas do que o mínimo (pedido de 07/12/2026): volta até 30% das que saíram, desde que o
+  // raciocínio continue na faixa do nível. A ordem da lista é a do sorteio (já embaralhada).
+  const meta = Math.ceil(fica.size * 1.3);
+  for (const i of a.embaralhar([...ordem].filter((k) => !fica.has(k)))) {
+    if (fica.size >= meta) break;
+    fica.add(i);
+    const m = medirDificuldade(n, ncat, dicas.filter((_, k) => fica.has(k)));
+    if (!m.resolve || m.pontos < minimo || m.pontos > maximo) fica.delete(i);
+  }
+  dicas = dicas.filter((_, k) => fica.has(k));
   return { casas: n, categorias, solucao, dicas };
 }
 
