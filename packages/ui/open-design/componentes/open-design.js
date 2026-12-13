@@ -365,7 +365,7 @@
     if (!alvo.closest('[data-od-restaurar]')) return;
     var antes = copia();
     restaurar();
-    toast({ texto: 'Aparência restaurada.', acao: { rotulo: 'Desfazer', ao: function () { definir(antes); } } });
+    toast({ texto: tx().restaurada, acao: { rotulo: tx().desfazer, ao: function () { definir(antes); } } });
   });
 
   function abrir(painel, botao) {
@@ -384,8 +384,23 @@
   /* Aparência pronta, igual em todo projeto (seção 13 da especificação):
      <div data-od-aparencia></div>                                   recebe os controles (num menu de configurações, numa subtela ou numa página);
      <div class="lista-config" data-od-linha-aparencia="id-da-tela"></div>  recebe a linha que abre a subtela da Aparência. */
-  var FAMILIAS = [['orange', 'Laranja'], ['teal', 'Verde-petróleo'], ['violet', 'Violeta'], ['plum', 'Ameixa'], ['emerald', 'Esmeralda'], ['fern', 'Samambaia'],
-    ['copper', 'Cobre'], ['gold', 'Dourado'], ['steel', 'Aço'], ['graphite', 'Grafite'], ['wine', 'Vinho'], ['abyssal', 'Azul abissal']];
+  var FAMILIAS = ['orange', 'teal', 'violet', 'plum', 'emerald', 'fern', 'copper', 'gold', 'steel', 'graphite', 'wine', 'abyssal'];
+  /* Textos da Aparência em português e inglês, pelo lang do <html>. Página que troca de idioma chama OpenDesign.montarAparencia(true). */
+  var TEXTOS = {
+    pt: { familias: ['Laranja', 'Verde-petróleo', 'Violeta', 'Ameixa', 'Esmeralda', 'Samambaia', 'Cobre', 'Dourado', 'Aço', 'Grafite', 'Vinho', 'Azul abissal'],
+      destaque: 'Cor de destaque', oled: 'Modo OLED', oledDescricao: 'Fundo preto puro, que economiza bateria em telas OLED',
+      toque: 'Profundidade ao toque', toqueDescricao: 'Botões e cartões afundam de leve ao serem pressionados',
+      animacoes: 'Animações', nenhum: 'Sem animação', reduzido: 'Reduzidas', completo: 'Completas',
+      densidade: 'Densidade', compacta: 'Compacta', equilibrada: 'Padrão', arejada: 'Confortável',
+      restaurar: 'Restaurar o padrão', restaurada: 'Aparência restaurada.', desfazer: 'Desfazer', aparencia: 'Aparência', resumoDensidade: 'densidade' },
+    en: { familias: ['Orange', 'Teal', 'Violet', 'Plum', 'Emerald', 'Fern', 'Copper', 'Gold', 'Steel', 'Graphite', 'Wine', 'Abyssal blue'],
+      destaque: 'Accent color', oled: 'OLED mode', oledDescricao: 'Pure black background, which saves battery on OLED screens',
+      toque: 'Press depth', toqueDescricao: 'Buttons and cards sink slightly when pressed',
+      animacoes: 'Animations', nenhum: 'No animation', reduzido: 'Reduced', completo: 'Full',
+      densidade: 'Density', compacta: 'Compact', equilibrada: 'Default', arejada: 'Comfortable',
+      restaurar: 'Restore defaults', restaurada: 'Appearance restored.', desfazer: 'Undo', aparencia: 'Appearance', resumoDensidade: 'density' }
+  };
+  function tx() { return /^en/i.test(raiz.getAttribute('lang') || '') ? TEXTOS.en : TEXTOS.pt; }
   function svg(d, cls) { return '<svg class="icone' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
   var MARCA = '<path d="M5 12l5 5l10 -10"/>';
   function segmentado(rotulo, chave, ops) {
@@ -396,32 +411,34 @@
     return '<label class="linha-config"><span class="linha-texto"><span class="linha-titulo">' + titulo + '</span><span class="linha-descricao">' + descricao + '</span></span>' +
       '<input class="interruptor" type="checkbox" role="switch" data-od-definir="' + chave + '=' + ligado + '" data-od-desligado="' + desligado + '"></label>';
   }
-  function montarAparencia() {
+  /* refazer: monta de novo mesmo onde já há controles (depois de trocar o lang do <html>). */
+  function montarAparencia(refazer) {
+    var x = tx();
     var telas = document.querySelectorAll('[data-od-aparencia]');
     for (var i = 0; i < telas.length; i++) {
-      if (telas[i].children.length) continue;
+      if (telas[i].children.length && refazer !== true) continue;
       telas[i].innerHTML =
-        '<div class="config-grupo"><span class="rotulo">Cor de destaque: <span data-od-valor="familia">Laranja</span></span><div class="amostras-cor" role="group" aria-label="Cor de destaque">' +
-        FAMILIAS.map(function (f) { return '<button type="button" class="amostra-cor" data-od-definir="familia=' + f[0] + '" style="--cor:var(--primitive-color-' + f[0] + '-action);--sobre:var(--primitive-color-' + f[0] + '-on-action)" aria-label="' + f[1] + '" title="' + f[1] + '">' + svg(MARCA, 'icone-p') + '</button>'; }).join('') + '</div></div>' +
+        '<div class="config-grupo"><span class="rotulo">' + x.destaque + ': <span data-od-valor="familia">' + x.familias[0] + '</span></span><div class="amostras-cor" role="group" aria-label="' + x.destaque + '">' +
+        FAMILIAS.map(function (f, k) { var nome = x.familias[k]; return '<button type="button" class="amostra-cor" data-od-definir="familia=' + f + '" style="--cor:var(--primitive-color-' + f + '-action);--sobre:var(--primitive-color-' + f + '-on-action)" aria-label="' + nome + '" title="' + nome + '">' + svg(MARCA, 'icone-p') + '</button>'; }).join('') + '</div></div>' +
         '<div class="lista-config">' +
-        interruptor('Modo OLED', 'Fundo preto puro, que economiza bateria em telas OLED', 'superficie', 'oled', 'padrao') +
-        interruptor('Profundidade ao toque', 'Botões e cartões afundam de leve ao serem pressionados', 'toque', 'afunda', 'fixo') +
+        interruptor(x.oled, x.oledDescricao, 'superficie', 'oled', 'padrao') +
+        interruptor(x.toque, x.toqueDescricao, 'toque', 'afunda', 'fixo') +
         '</div>' +
-        segmentado('Animações', 'movimento', [['nenhum', 'Sem animação'], ['reduzido', 'Reduzidas'], ['completo', 'Completas']]) +
-        segmentado('Densidade', 'densidade', [['compacta', 'Compacta'], ['equilibrada', 'Padrão'], ['arejada', 'Confortável']]) +
-        '<div class="rodape-config"><button class="botao botao-terciario" type="button" data-od-restaurar>' + svg('<path d="M3.06 13a9 9 0 1 0 .49 -4.087"/><path d="M3 4.001v5h5"/>') + '<span>Restaurar o padrão</span></button></div>';
+        segmentado(x.animacoes, 'movimento', [['nenhum', x.nenhum], ['reduzido', x.reduzido], ['completo', x.completo]]) +
+        segmentado(x.densidade, 'densidade', [['compacta', x.compacta], ['equilibrada', x.equilibrada], ['arejada', x.arejada]]) +
+        '<div class="rodape-config"><button class="botao botao-terciario" type="button" data-od-restaurar>' + svg('<path d="M3.06 13a9 9 0 1 0 .49 -4.087"/><path d="M3 4.001v5h5"/>') + '<span>' + x.restaurar + '</span></button></div>';
     }
     var linhas = document.querySelectorAll('[data-od-linha-aparencia]');
     for (var j = 0; j < linhas.length; j++) {
-      if (linhas[j].children.length) continue;
+      if (linhas[j].children.length && refazer !== true) continue;
       linhas[j].innerHTML = '<button class="linha-config" type="button" data-od-ir="' + linhas[j].getAttribute('data-od-linha-aparencia') + '">' +
         svg('<path d="M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25"/><path d="M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M11.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M15.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/>') +
-        '<span class="linha-texto"><span class="linha-titulo">Aparência</span><span class="linha-descricao"><span data-od-valor="familia">Laranja</span>, densidade <span data-od-valor="densidade">Padrão</span></span></span>' +
+        '<span class="linha-texto"><span class="linha-titulo">' + x.aparencia + '</span><span class="linha-descricao"><span data-od-valor="familia">' + x.familias[0] + '</span>, ' + x.resumoDensidade + ' <span data-od-valor="densidade">' + x.equilibrada + '</span></span></span>' +
         svg('<path d="M9 6l6 6l-6 6"/>', 'linha-seta') + '</button>';
     }
     marcar();
   }
-  document.addEventListener('DOMContentLoaded', montarAparencia);
+  document.addEventListener('DOMContentLoaded', function () { montarAparencia(false); });
 
   /* Deslizantes: o preenchimento da trilha (--valor) acompanha o valor, sem script na página. */
   function deslizantes(raizEl) {

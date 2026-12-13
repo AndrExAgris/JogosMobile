@@ -434,7 +434,8 @@ dialog.folha-inferior[open] { animation: od-folha-subir var(--duracao-lenta) var
 .config-grupo { display: flex; flex-direction: column; gap: 8px; }
 .config-grupo > .rotulo { font-size: 12px; line-height: 16px; color: var(--texto-2); font-weight: 500; }
 .config-grupo .segmentado { display: flex; }
-.config-grupo .segmentado button { flex: 1 1 auto; padding: 0 6px; white-space: nowrap; }
+/* Num painel estreito (menu de 300 px), o rótulo quebra em duas linhas em vez de vazar; nunca reticências. */
+.config-grupo .segmentado button { flex: 1 1 auto; padding: 4px 6px; white-space: normal; line-height: 16px; }
 .amostras-cor { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .amostra-cor { aspect-ratio: 1; min-height: 32px; padding: 0; border-radius: var(--raio-controle); border: 2px solid transparent; background: var(--cor); cursor: pointer; box-shadow: inset 0 0 0 1px #0000001f; display: grid; place-items: center; color: var(--sobre); }
 .amostra-cor .icone { opacity: 0; }

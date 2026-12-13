@@ -1,6 +1,6 @@
 # Open Design 2.0
 
-Cópia do design system [OpenDesign](https://github.com/AndrExAgris/OpenDesign), tag `v2.0.1`, commit `66779043cccd`.
+Cópia do design system [OpenDesign](https://github.com/AndrExAgris/OpenDesign), tag `v2.0.3`, commit `8e85b5efd0b7`.
 
 Não edite estes arquivos: as mudanças do design system são feitas no repositório OpenDesign. Para atualizar, rode na raiz dele:
 
@@ -11,14 +11,14 @@ Registro da cópia (usado pelo script para detectar edições locais):
 ```json
 {
  "versao": "2.0",
- "tag": "v2.0.1",
- "commit": "66779043cccd6ee49bd98246d16463c933073b49",
+ "tag": "v2.0.3",
+ "commit": "8e85b5efd0b7af7b8d9fd4c8afe81c30e2c7d592",
  "parte": "web",
  "arquivos": {
   "tokens/tokens.css": "c52523fc065b57f1",
   "tokens/tokens.json": "490034f75477ccba",
-  "componentes/open-design.css": "369c4ae030dc6864",
-  "componentes/open-design.js": "132ed8f2896f5fbd",
+  "componentes/open-design.css": "145f83cafd4c133f",
+  "componentes/open-design.js": "07cce5d65254afc9",
   "fontes/JetBrainsMono-Italic-latin.woff2": "a8afa085e9ca5e53",
   "fontes/JetBrainsMono-latin-ext.woff2": "79bfdab9ba467e26",
   "fontes/JetBrainsMono-latin.woff2": "18be452724bfdc23",
