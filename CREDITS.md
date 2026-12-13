@@ -4,12 +4,12 @@ Código, dados e recursos de terceiros usados no Minijogos. Cada item vem com a 
 
 | Item | Autor | Licença | Link |
 | --- | --- | --- | --- |
-| Open Design (tokens, componentes CSS, script de preferências) | André (AndrExAgris) | Do autor, usado neste projeto | `packages/ui/open-design/` |
+| Open Design 2.0 (tokens, componentes CSS, script de preferências) | André (AndrExAgris) | GPL-3.0 | https://github.com/AndrExAgris/OpenDesign (cópia em `packages/ui/open-design/`) |
 | Tabler Icons 3.50.0 (SVG copiados para `packages/ui/icones/`) | Paweł Kuna | MIT | https://github.com/tabler/tabler-icons |
 | Ícones dos jogos e categorias (`apps/web/src/assets/icones/`, sem o fundo e com `currentColor`; lista por autor em `AUTORES.json`) | game-icons.net: Lorc, Delapouite, Skoll, Quoting, Carl Olsen, Cathelineau, Faithtoken | CC BY 3.0 | https://game-icons.net |
 | Ícones próprios (`apps/web/src/assets/icones/proprio-*.svg`, de `tools/icones/desenhar.mjs`) | Minijogos | GPL-3.0 | este repositório |
-| Geist | Vercel | SIL OFL 1.1 | https://github.com/vercel/geist-font |
-| Literata | TypeTogether | SIL OFL 1.1 | https://github.com/googlefonts/literata |
+| Inter | Rasmus Andersson | SIL OFL 1.1 | https://github.com/rsms/inter |
+| Source Serif 4 | Adobe | SIL OFL 1.1 | https://github.com/adobe-fonts/source-serif |
 | JetBrains Mono | JetBrains | SIL OFL 1.1 | https://github.com/JetBrains/JetBrainsMono |
 | Symbols Nerd Font 3.4.0 | Ryan L McIntyre e colaboradores | MIT (os conjuntos de ícones incluídos têm licenças próprias) | https://github.com/ryanoasis/nerd-fonts |
 | Gerador e solucionador do Minas, portados de `mines.c` | Simon Tatham e colaboradores | MIT | https://www.chiark.greenend.org.uk/~sgtatham/puzzles/ |
@@ -35,6 +35,6 @@ Código, dados e recursos de terceiros usados no Minijogos. Cada item vem com a 
 
 O ícone do app (`tools/icones/icone.svg`) e as miniaturas dos jogos (`apps/web/src/jogos/Miniatura.svelte`) são desenhos próprios do projeto, sob GPL-3.0. As cartas do Quem Sou Eu (`data/quem-sou-eu/`) também foram escritas para o projeto.
 
-Os textos das licenças das fontes e dos ícones estão em `packages/ui/open-design/licencas/` e `packages/ui/icones/LICENSE`. O aviso de copyright do Simon Tatham está no topo de `packages/nucleo-grade/src/minas/gerador.ts`.
+Os textos das licenças das fontes e dos ícones estão em `packages/ui/open-design/fontes/licencas/` e `packages/ui/icones/LICENSE`. O aviso de copyright do Simon Tatham está no topo de `packages/nucleo-grade/src/minas/gerador.ts`.
 
 Bibliotecas usadas no build e no app (Svelte, Vite, Capacitor, Workbox e outras) vêm pelo npm, cada uma com sua licença no próprio pacote; todas são MIT, Apache 2.0, BSD ou ISC.

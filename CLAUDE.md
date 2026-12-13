@@ -23,7 +23,7 @@ Uso pessoal, código aberto sob GPL-3.0.
 | Licença | GPL-3.0. Código de terceiros só se for MIT, BSD, ISC, Apache 2.0, LGPL ou GPL |
 | Idioma | Só português do Brasil (interface, textos, README, mensagens de commit podem ser em português) |
 | Stack | TypeScript + Vite + Svelte; PWA; monorepo com pnpm workspaces |
-| UI | Design system **Open Design** (CSS próprio do André). Sem Ionic, sem outro kit de componentes |
+| UI | Design system **Open Design 2.0**, do repositório [AndrExAgris/OpenDesign](https://github.com/AndrExAgris/OpenDesign). Sem Ionic, sem outro kit de componentes |
 | Android | Capacitor 8 (minSdk 24, target SDK 36). APK universal, sem divisão por ABI |
 | Hospedagem | Só arquivos estáticos no GitHub Pages. O Docker (nginx, compose e alvos do Makefile) saiu em 05/12/2026 |
 | Progresso | Salvo no aparelho (IndexedDB), com exportar e importar em arquivo |
@@ -44,7 +44,7 @@ JogosMobile/                 (raiz do repositório)
     web/                     Svelte + Vite (PWA) e projeto Capacitor (android/)
   packages/
     contrato/                tipos comuns dos jogos
-    ui/                      componentes Svelte sobre o Open Design (+ open-design/)
+    ui/                      componentes Svelte sobre o Open Design (+ open-design/, cópia instalada; não editar)
     nucleo-grade/            Sudoku, Minas, Lâmpadas, Tendas, Pontes...
     nucleo-cartas/           baralho, paciências, Blackjack
     nucleo-dados/            General, Dado do Mentiroso
@@ -83,15 +83,15 @@ export interface Jogo<Estado, Jogada, Config> {
 
 ## Visual: Open Design
 
-Siga o `README.md` do Open Design. Resumo do que vale aqui:
-
-- `<html lang="pt-BR" data-theme="escuro" data-primaria="laranja" data-secundaria="teal">`, densidade `equilibrada`.
-- Carregar `tokens.css` e depois `bundle.css`. Fontes locais: Geist na interface, Literata só em leitura longa (regras completas dos jogos), JetBrains Mono em valores técnicos.
-- Nunca usar cor de destaque pelo nome: só `primaria`, `secundaria` e as cores de estado, sempre por variável.
+- **Origem:** o design system vem do repositório [AndrExAgris/OpenDesign](https://github.com/AndrExAgris/OpenDesign) (clone local em `../OpenDesign`). `packages/ui/open-design/` é uma cópia feita pelo instalador de lá; `OPEN-DESIGN.md` dentro dela registra a tag, o commit e o hash de cada arquivo. O Vite serve a pasta em `/open-design/` e a copia no build (plugin `ja-open-design`).
+- **Não edite `packages/ui/open-design/`.** Componente que falta ou ajuste do design system: faça no OpenDesign (commit e tag nova) e atualize a cópia, na raiz do OpenDesign, com `python3 ferramentas/instalar.py web ../JogosMobile/packages/ui/open-design`. O instalador para se algum arquivo da cópia tiver sido editado aqui.
+- **Migração para a 2.0 (13/12/2026):** só tema escuro, com OLED opcional. A Aparência é a do Open Design (`<div data-od-aparencia>` + `OpenDesign.montarAparencia()`: cor de destaque, OLED, profundidade ao toque, animações e densidade); a seção "Ícones dos jogos" continua do app. Cartões de categoria e de jogo são os `.cartao-atalho` do Open Design (`data-categoria` com o id da família) e as miniaturas usam `.quadro-icone`.
+- `<html lang="pt-BR" data-familia="orange" data-superficie="padrao" data-od-toque="afunda" data-densidade="equilibrada" data-od-chave="jogos-abertos">`. Carregar `tokens/tokens.css`, `componentes/open-design.css` e `componentes/open-design.js`, nesta ordem. Fontes locais: Inter na interface, Source Serif 4 só em leitura longa e títulos editoriais, JetBrains Mono em valores técnicos.
+- Nunca usar cor de destaque pelo nome: só `primaria`, `secundaria` e as cores de estado, sempre por variável. Cores fixas (categorias, peças, paletas dos jogos) usam as famílias da 2.0: `var(--primitive-color-<família>-action)` e `-on-action`, ou `data-categoria`. Ids: orange, teal, violet, plum, emerald, fern, copper, gold, steel, graphite, wine, abyssal (das cores antigas: Índigo → abyssal, Malva → plum, Lima → emerald, Fúcsia → wine, Oliva → fern, Bronze → copper).
 - Cantos de 8 px, sem pílulas; botões com relevo; um botão principal (laranja) por tela.
-- Secundária (teal) para etiquetas, categorias e para o segundo jogador.
+- Secundária (a tonal da 2.0) para etiquetas e para o segundo jogador.
 - Celular: navegação inferior (com "Mais" abrindo uma página). Desktop: navegação lateral. Configurações sempre no lugar que o README indica.
-- Tema (sistema, claro, escuro) só muda nas configurações. Nada de botão de sol e lua no cabeçalho.
+- Sem tema claro na 2.0. A aparência só muda nas configurações (Mais → Aparência).
 - Ícones: Tabler Icons (outline), SVG inline copiado para o projeto.
 - Peças próprias dos jogos (tabuleiro, célula, carta, teclado) viram classes com prefixo `ja-`, usando só variáveis do sistema.
 

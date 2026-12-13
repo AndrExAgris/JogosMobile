@@ -6,7 +6,7 @@
 const CHAVE = 'ja-preferencias';
 
 export interface Preferencias {
-  /** 'escuro': fundo grafite com um toque da cor e ícone vivo; 'colorido': fundo na cor e ícone quase preto. */
+  /** 'escuro': o quadro do Open Design (container da família, ícone em acento); 'colorido': fundo na cor e ícone quase preto. */
   estiloIcone: 'escuro' | 'colorido';
   /** 'acento': todos na cor principal; 'categoria': cada categoria com a sua cor. */
   corIcone: 'acento' | 'categoria';
@@ -32,6 +32,7 @@ function aplicar() {
   const r = document.documentElement;
   r.dataset.jaIcone = pref.estiloIcone;
   r.dataset.jaCorIcone = pref.corIcone;
+  r.dataset.odCorCategorias = pref.corIcone;
 }
 aplicar();
 

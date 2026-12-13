@@ -28,10 +28,10 @@ export const ICONE_CATEGORIA: Record<string, string> = {
   grupo: 'three-friends', geografia: 'world', paciencia: 'card-random', cartas: 'card-joker', tabuleiro: 'chess-queen',
 };
 
-/** Cor fixa de cada categoria (uma das 10 do Open Design; grafite fica de fora, some no fundo escuro). */
+/** Cor fixa de cada categoria: o id de uma família do Open Design 2.0 (data-categoria). Grafite e aço ficam de fora, somem no fundo escuro. */
 export const COR_CATEGORIA: Record<string, string> = {
-  logica: 'indigo', numeros: 'teal', encaixar: 'lima', palavras: 'malva', conhecimento: 'roxo',
-  grupo: 'fucsia', geografia: 'oliva', paciencia: 'teal', cartas: 'bronze', tabuleiro: 'laranja',
+  logica: 'abyssal', numeros: 'teal', encaixar: 'emerald', palavras: 'plum', conhecimento: 'violet',
+  grupo: 'wine', geografia: 'fern', paciencia: 'teal', cartas: 'copper', tabuleiro: 'orange',
 };
 
 export const svgIcone = (nome: string | undefined) => (nome ? porNome[nome] ?? '' : '');

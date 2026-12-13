@@ -11,9 +11,9 @@
   let { id = '', icone = 'device-gamepad-2', categoria = '' }: { id?: string; icone?: string; categoria?: string } = $props();
   const cat = $derived(categoria || grupoDoJogo(id)?.id || '');
   const svg = $derived(svgIcone(categoria ? ICONE_CATEGORIA[categoria] : ICONE_JOGO[id]));
-  const cor = $derived(COR_CATEGORIA[cat] ?? 'laranja');
+  const cor = $derived(COR_CATEGORIA[cat] ?? 'orange');
 </script>
 
-<span class="ja-icone-quadro" style="--cor-categoria: var(--{cor})" aria-hidden="true">
+<span class="quadro-icone ja-icone-quadro" data-categoria={cor} style="--cor-categoria: var(--primitive-color-{cor}-action)" aria-hidden="true">
   {#if svg}{@html svg}{:else}<Icone nome={icone} />{/if}
 </span>

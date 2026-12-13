@@ -17,7 +17,7 @@ const EMOJI: Record<string, string> = {
   guitarra: '🎸', violão: '🎸', piano: '🎹', bateria: '🥁', saxofone: '🎷', trompete: '🎺', violino: '🎻',
 };
 const COR: Record<string, string> = {
-  azul: 'var(--info)', verde: 'var(--sucesso)', amarela: 'var(--aviso)', vermelha: 'var(--erro)', branca: 'var(--ja-branca)', roxa: 'var(--roxo)',
+  azul: 'var(--info)', verde: 'var(--sucesso)', amarela: 'var(--aviso)', vermelha: 'var(--erro)', branca: 'var(--ja-branca)', roxa: 'var(--primitive-color-violet-action)',
 };
 
 export function simbolo(categoria: string, valor: string): Simbolo {

@@ -3,18 +3,20 @@
 
 declare const __VERSAO__: string;
 
+/** Preferências do Open Design 2.0 (componentes/open-design.js). */
 interface PreferenciasOD {
-  tema: string;
-  primaria: string;
-  secundaria: string;
-  densidade: string;
+  familia: string;
+  superficie: 'padrao' | 'oled';
+  toque: 'afunda' | 'fixo';
   movimento: string;
-  temaAplicado: 'claro' | 'escuro';
+  densidade: string;
+  movimentoAplicado: 'completo' | 'reduzido' | 'nenhum';
 }
 
 interface Window {
   OpenDesign: {
     preferencias(): PreferenciasOD;
+    montarAparencia(refazer?: boolean): void;
     definir(p: Partial<Record<keyof PreferenciasOD, string>>): void;
     restaurar(): void;
     toast(op: { tipo?: 'sucesso' | 'erro' | 'aviso' | 'info'; texto: string; acao?: { rotulo: string; ao?: () => void } }): void;

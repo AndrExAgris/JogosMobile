@@ -19,15 +19,15 @@
   <Tela titulo={grupo.nome} voltarPara="/">
     <div class="ja-categoria-tela" use:lembrarRolagem={`/categoria/${grupo.id}`}>
       <p class="ja-categoria-descricao">{grupo.descricao}</p>
-      <ul class="ja-grade-jogos-cat" style="--cor-categoria: var(--{COR_CATEGORIA[grupo.id] ?? 'laranja'})">
+      <ul class="grade-atalhos" data-categoria={COR_CATEGORIA[grupo.id] ?? 'orange'} style="--cor-categoria: var(--primitive-color-{COR_CATEGORIA[grupo.id] ?? 'orange'}-action)">
         {#each grupo.jogos as jogo (jogo.id)}
           <li>
-            <button class="ja-cartao-jogo ja-cartao-cor" type="button" disabled={!jogo.carregar} onclick={() => ir(`/jogo/${jogo.id}`)}
+            <button class="cartao-atalho" type="button" disabled={!jogo.carregar} onclick={() => ir(`/jogo/${jogo.id}`)}
               aria-label="{jogo.nome}: {jogo.carregar ? jogo.descricao : 'em breve'}{rotuloJogadores[jogo.jogadores] ? `, ${rotuloJogadores[jogo.jogadores]}` : ''}">
-              <span class="ja-icone-jogo" aria-hidden="true">{#if svgIcone(ICONE_JOGO[jogo.id])}{@html svgIcone(ICONE_JOGO[jogo.id])}{:else}<Icone nome={jogo.icone} />{/if}</span>
-              <span class="ja-cartao-nome">{jogo.nome}</span>
+              <span class="cartao-atalho-icone" aria-hidden="true">{#if svgIcone(ICONE_JOGO[jogo.id])}{@html svgIcone(ICONE_JOGO[jogo.id])}{:else}<Icone nome={jogo.icone} />{/if}</span>
+              <span class="cartao-atalho-nome">{jogo.nome}</span>
               {#if rotuloJogadores[jogo.jogadores]}
-                <span class="ja-cartao-multi" title={rotuloJogadores[jogo.jogadores]}><Icone nome="users" pequeno /></span>
+                <span class="cartao-atalho-canto" title={rotuloJogadores[jogo.jogadores]}><Icone nome="users" pequeno /></span>
               {/if}
             </button>
           </li>

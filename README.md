@@ -77,7 +77,7 @@ Estrutura:
 ```text
 apps/web/              app Svelte + Vite (PWA) e projeto Android do Capacitor (android/)
 packages/contrato/     tipos comuns dos jogos e gerador aleatório com semente
-packages/ui/           Open Design (visual), ícones e peças de xadrez
+packages/ui/           Open Design 2.0 (cópia em open-design/), ícones e peças de xadrez
 packages/nucleo-*/     lógica pura de cada família de jogos (grade, cartas, dados, palavras, trivia, tabuleiro, estado, números)
 packages/geo/          países, mapas e bandeiras
 tools/dados/           scripts que montam os bancos de data/
@@ -85,6 +85,16 @@ tools/icones/          ícones do app e dos jogos (game-icons.net e desenhos pr�
 ```
 
 Cada jogo tem um núcleo de lógica pura (regras, gerador, solucionador e testes), separado da interface. Geradores lentos (Sudoku com regras, Nonograma, Charada) e o computador rodam num Web Worker.
+
+## Design system
+
+O visual vem do **Open Design 2.0**, do repositório [AndrExAgris/OpenDesign](https://github.com/AndrExAgris/OpenDesign) (GPL-3.0). A pasta `packages/ui/open-design/` é uma cópia feita pelo instalador de lá (tokens, componentes CSS, script de preferências e fontes); o arquivo `OPEN-DESIGN.md` dentro dela registra a versão, a tag, o commit e o hash de cada arquivo. Não edite a cópia: mude no OpenDesign, publique uma tag nova e atualize, na raiz do OpenDesign, com:
+
+```sh
+python3 ferramentas/instalar.py web ../JogosMobile/packages/ui/open-design
+```
+
+O que é só deste app (tabuleiros, peças, cartas, teclados, a mesa de feltro e as artes dos jogos) fica em `apps/web/src/app.css` e nos componentes, com prefixo `ja-`.
 
 ## Publicação
 

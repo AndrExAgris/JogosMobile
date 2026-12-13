@@ -88,11 +88,14 @@
   function lerCores() {
     if (!tela) return;
     const st = getComputedStyle(tela);
-    for (const c of ['laranja', 'fucsia', 'roxo', 'indigo', 'teal', 'lima', 'oliva', 'primaria', 'texto', 'superficie', 'borda', 'secundaria', 'fundo']) {
+    for (const c of ['wine', 'orange', 'violet', 'abyssal', 'teal', 'emerald', 'fern']) {
+      cores[c] = st.getPropertyValue(`--primitive-color-${c}-action`).trim() || '#888';
+    }
+    for (const c of ['primaria', 'texto', 'superficie', 'borda', 'secundaria', 'fundo']) {
       cores[c] = st.getPropertyValue(`--${c}`).trim() || '#888';
     }
   }
-  const LINHAS = ['fucsia', 'laranja', 'roxo', 'indigo', 'teal', 'lima', 'oliva'];
+  const LINHAS = ['wine', 'orange', 'violet', 'abyssal', 'teal', 'emerald', 'fern'];
 
   function desenhar() {
     if (!tela || !jogo) return;
@@ -157,7 +160,7 @@
 
   onMount(async () => {
     document.addEventListener('visibilitychange', aoEsconder);
-    aoTema.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-primaria', 'data-secundaria'] });
+    aoTema.observe(document.documentElement, { attributes: true, attributeFilter: ['data-familia', 'data-superficie'] });
     await s.carregar();
   });
   onDestroy(() => {

@@ -14,6 +14,12 @@
   let copiaPendente = $state<Copia | null>(null);
   let ocupado = $state(false);
 
+  // Nomes das famílias de cor do Open Design 2.0, na ordem da Aparência dele.
+  const FAMILIAS = [
+    ['orange', 'Laranja'], ['teal', 'Verde-petróleo'], ['violet', 'Violeta'], ['plum', 'Ameixa'], ['emerald', 'Esmeralda'], ['fern', 'Samambaia'],
+    ['copper', 'Cobre'], ['gold', 'Dourado'], ['steel', 'Aço'], ['graphite', 'Grafite'], ['wine', 'Vinho'], ['abyssal', 'Azul abissal'],
+  ] as const;
+
   // Mantém o resumo da linha Aparência (data-od-valor) atualizado.
   onMount(() => window.OpenDesign.definir({}));
 
@@ -83,7 +89,7 @@
         <Icone nome="palette" />
         <span class="linha-texto">
           <span class="linha-titulo">Aparência</span>
-          <span class="linha-descricao"><span data-od-valor="tema">Sistema</span>, <span data-od-valor="primaria">Laranja</span>, <span data-od-valor="densidade">Equilibrada</span></span>
+          <span class="linha-descricao"><span data-od-valor="familia">Laranja</span>, densidade <span data-od-valor="densidade">Padrão</span></span>
         </span>
         <Icone nome="chevron-right" classe="linha-seta" />
       </button>
@@ -148,11 +154,8 @@
   </section>
   <!-- Opções escondidas para o script do Open Design achar os nomes do resumo acima. -->
   <div hidden>
-    <button type="button" data-od-definir="tema=sistema">Sistema</button><button type="button" data-od-definir="tema=claro">Claro</button><button type="button" data-od-definir="tema=escuro">Escuro</button>
-    {#each [['laranja', 'Laranja'], ['teal', 'Teal'], ['roxo', 'Roxo'], ['indigo', 'Índigo'], ['malva', 'Malva'], ['lima', 'Lima'], ['fucsia', 'Fúcsia'], ['oliva', 'Oliva'], ['bronze', 'Bronze'], ['grafite', 'Grafite']] as [id, nome] (id)}
-      <button type="button" data-od-definir="primaria={id}">{nome}</button>
-    {/each}
-    <button type="button" data-od-definir="densidade=compacta">Compacta</button><button type="button" data-od-definir="densidade=equilibrada">Equilibrada</button><button type="button" data-od-definir="densidade=arejada">Arejada</button>
+    {#each FAMILIAS as [id, nome] (id)}<button type="button" data-od-definir="familia={id}">{nome}</button>{/each}
+    <button type="button" data-od-definir="densidade=compacta">Compacta</button><button type="button" data-od-definir="densidade=equilibrada">Padrão</button><button type="button" data-od-definir="densidade=arejada">Confortável</button>
   </div>
 </Tela>
 

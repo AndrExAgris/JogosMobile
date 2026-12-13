@@ -8,13 +8,14 @@ import { fileURLToPath } from 'node:url';
 const versao = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).version as string;
 
 /*
- * O Open Design é carregado como o README dele manda: <link> e <script> no
+ * O Open Design (repositório AndrExAgris/OpenDesign, cópia instalada em packages/ui/open-design,
+ * ver OPEN-DESIGN.md lá dentro) é carregado como o README dele manda: <link> e <script> no
  * <head>, sem passar pelo bundler. Este plugin serve a pasta no
  * desenvolvimento e copia os arquivos para /open-design/ no build.
  */
 const pastaOD = fileURLToPath(new URL('../../packages/ui/open-design', import.meta.url));
 const tipos: Record<string, string> = {
-  '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.txt': 'text/plain', '.md': 'text/markdown',
+  '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.txt': 'text/plain', '.md': 'text/markdown', '.json': 'application/json',
 };
 function listar(dir: string): string[] {
   return readdirSync(dir).flatMap((n) => {

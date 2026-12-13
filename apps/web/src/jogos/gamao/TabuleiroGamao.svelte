@@ -109,7 +109,7 @@
 
 <style>
   .gamao { width: min(calc(100vw - 2 * var(--grade-margem-compacta)), 620px); height: auto; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
-  .gamao-mesa { fill: color-mix(in oklab, var(--bronze, var(--primaria)) 16%, var(--superficie)); stroke: var(--borda); stroke-width: 1; }
+  .gamao-mesa { fill: color-mix(in oklab, var(--primitive-color-copper-action, var(--primaria)) 16%, var(--superficie)); stroke: var(--borda); stroke-width: 1; }
   .gamao-ponto[data-tom="0"] { fill: color-mix(in oklab, var(--primaria) 70%, var(--superficie)); }
   .gamao-ponto[data-tom="1"] { fill: color-mix(in oklab, var(--secundaria) 60%, var(--superficie)); }
   .gamao-ponto[data-destino] { stroke: var(--texto); stroke-width: 1.6; stroke-dasharray: 3 2; filter: brightness(1.15); }

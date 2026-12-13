@@ -28,11 +28,11 @@
     {#if recentes.length}
       <section class="ja-secao" aria-labelledby="t-recentes">
         <h2 class="ja-secao-titulo" id="t-recentes">Jogados por último</h2>
-        <div class="ja-recentes">
+        <div class="atalhos-recentes">
           {#each recentes as jogo (jogo!.id)}
-            <button class="ja-recente" type="button" onclick={() => ir(`/jogo/${jogo!.id}`)}>
+            <button class="atalho" type="button" onclick={() => ir(`/jogo/${jogo!.id}`)}>
               <span class="ja-recente-mini"><Miniatura id={jogo!.id} icone={jogo!.icone} /></span>
-              <span class="ja-recente-nome">{jogo!.nome}</span>
+              <span class="atalho-nome">{jogo!.nome}</span>
             </button>
           {/each}
         </div>
@@ -40,11 +40,11 @@
     {/if}
     <section class="ja-secao" aria-labelledby="t-categorias">
       <h2 class="ja-secao-titulo" id="t-categorias">Categorias</h2>
-      <div class="ja-categorias">
+      <div class="grade-atalhos ja-categorias">
         {#each GRUPOS as g (g.id)}
-          <button class="ja-categoria ja-cartao-cor" type="button" style="--cor-categoria: var(--{COR_CATEGORIA[g.id] ?? 'laranja'})" onclick={() => ir(`/categoria/${g.id}`)}>
-            <span class="ja-categoria-icone" aria-hidden="true">{#if svgIcone(ICONE_CATEGORIA[g.id])}{@html svgIcone(ICONE_CATEGORIA[g.id])}{:else}<Icone nome={g.icone} />{/if}</span>
-            <span class="ja-categoria-nome">{g.nome}</span>
+          <button class="cartao-atalho" type="button" data-categoria={COR_CATEGORIA[g.id] ?? 'orange'} style="--cor-categoria: var(--primitive-color-{COR_CATEGORIA[g.id] ?? 'orange'}-action)" onclick={() => ir(`/categoria/${g.id}`)}>
+            <span class="cartao-atalho-icone" aria-hidden="true">{#if svgIcone(ICONE_CATEGORIA[g.id])}{@html svgIcone(ICONE_CATEGORIA[g.id])}{:else}<Icone nome={g.icone} />{/if}</span>
+            <span class="cartao-atalho-nome">{g.nome}</span>
           </button>
         {/each}
       </div>
