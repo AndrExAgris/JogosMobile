@@ -14,8 +14,7 @@
   const souDador = $derived(r.dador === assento);
   const etapa = $derived(estado.fase === 'marca2' || estado.fase === 'pista2' ? 1 : 0);
   let escolhida = $state<number | null>(null);
-  let vendoAlvo = $state(false);
-  $effect(() => { void estado.fase; void estado.atual; escolhida = null; vendoAlvo = false; });
+  $effect(() => { void estado.fase; void estado.atual; escolhida = null; });
   const revelado = $derived(estado.fase === 'revelado');
   const curto = (i: number) => (i === assento ? 'Eu' : (nomes[i] ?? `J${i + 1}`).slice(0, 2));
   // Marcas de etapas já fechadas (todos marcaram), as minhas sempre.
