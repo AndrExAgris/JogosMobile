@@ -86,6 +86,8 @@ export const GRUPOS: GrupoJogos[] = [
       j('impostor', 'Impostor', 'Todos com a mesma palavra, menos um', 'spy', '3+', () => import('./grupo/Impostor.svelte')),
       j('mimica', 'Mímica e Desenho', 'Desenhe, imite ou explique sem dizer a palavra', 'brush', '2+', () => import('./grupo/Mimica.svelte')),
       j('stop', 'Stop', 'Categorias e sorteio de letra para a Adedanha', 'alphabet-latin', '2+', () => import('./grupo/Stop.svelte')),
+      j('termometro', 'Termômetro', 'Dê uma dica para achar o ponto certo da escala', 'thermometer', '2+', () => import('./escala/JogoTermometro.svelte')),
+      j('dois-eixos', 'Dois Eixos', 'Uma dica que caiba em duas escalas ao mesmo tempo', 'grid-4x4', '2+', () => import('./escala/JogoEixos.svelte')),
     ],
   },
   {

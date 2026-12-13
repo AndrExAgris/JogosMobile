@@ -1,0 +1,199 @@
+# Pares de extremos do Termômetro: esquerda (azul) | direita (vermelho). Escritos para o projeto (GPL-3.0).
+# Linhas com # são comentários. Grupos só para organizar.
+@ pessoas e personagens
+Personagem fraco|Personagem forte
+Vilão|Herói
+Personagem esquecível|Personagem marcante
+Famoso só no Brasil|Famoso no mundo todo
+Pessoa calma|Pessoa explosiva
+Mau exemplo|Bom exemplo
+Celebridade odiada|Celebridade amada
+Personagem burro|Personagem gênio
+Desenho para criança|Desenho para adulto
+Coadjuvante|Protagonista
+Personagem feio|Personagem bonito
+Pessoa tímida|Pessoa extrovertida
+Pessoa desorganizada|Pessoa organizada
+Mentiroso|Sincero
+Atleta ruim|Atleta lendário
+Cantor desafinado|Cantor afinado
+Parceiro ruim de viagem|Parceiro ótimo de viagem
+Personagem triste|Personagem alegre
+Pessoa antiquada|Pessoa moderna
+@ comida e bebida
+Comida sem graça|Comida deliciosa
+Comida saudável|Comida gordurosa
+Comida barata|Comida cara
+Comida de criança|Comida de adulto
+Lanche rápido|Banquete
+Doce|Salgado
+Sobremesa leve|Sobremesa pesada
+Comida que todo mundo come|Comida exótica
+Bebida fraca|Bebida forte
+Comida de verão|Comida de inverno
+Comida fácil de fazer|Comida difícil de fazer
+Comida que não suja|Comida que faz sujeira
+Café da manhã|Jantar
+Fruta azeda|Fruta doce
+Prato do dia a dia|Prato de domingo
+Comida sem cheiro|Comida de cheiro forte
+@ objetos e coisas
+Objeto inútil|Objeto essencial
+Objeto barato|Objeto caro
+Objeto leve|Objeto pesado
+Objeto pequeno|Objeto enorme
+Coisa frágil|Coisa resistente
+Objeto antigo|Objeto moderno
+Presente ruim|Presente ótimo
+Coisa que dura pouco|Coisa que dura para sempre
+Objeto seguro|Objeto perigoso
+Coisa macia|Coisa dura
+Coisa silenciosa|Coisa barulhenta
+Coisa sem cheiro|Coisa fedida
+Coisa fria|Coisa quente
+Coisa simples|Coisa complicada
+Invenção sem importância|Invenção que mudou o mundo
+Objeto feio|Objeto bonito
+Coisa natural|Coisa artificial
+Brinquedo chato|Brinquedo divertido
+Coisa que se usa todo dia|Coisa que se usa uma vez na vida
+Objeto fácil de perder|Objeto impossível de perder
+@ animais
+Animal fofo|Animal assustador
+Animal lento|Animal rápido
+Animal pequeno|Animal gigante
+Animal inofensivo|Animal mortal
+Animal de estimação ruim|Animal de estimação ótimo
+Animal burro|Animal inteligente
+Animal feio|Animal bonito
+Animal comum|Animal raro
+Animal solitário|Animal que vive em bando
+Animal silencioso|Animal barulhento
+@ lugares e viagens
+Lugar frio|Lugar quente
+Lugar tranquilo|Lugar agitado
+Lugar perto|Lugar longe
+Destino barato|Destino caro
+Lugar feio|Lugar lindo
+Lugar seguro|Lugar perigoso
+Lugar chato|Lugar divertido
+Lugar limpo|Lugar sujo
+Cidade pequena|Cidade grande
+Viagem curta|Viagem longa
+Lugar para ir sozinho|Lugar para ir em grupo
+Lugar para ir de dia|Lugar para ir à noite
+Lugar comum|Lugar exótico
+Praia ruim|Praia perfeita
+@ filmes, música e cultura
+Filme ruim|Filme ótimo
+Filme para dormir|Filme para ficar acordado
+Filme leve|Filme pesado
+Filme triste|Filme alegre
+Filme de baixo orçamento|Superprodução
+Música para dormir|Música para dançar
+Música ruim|Música ótima
+Música antiga|Música nova
+Música triste|Música feliz
+Série curta|Série longa
+Livro fácil|Livro difícil
+Jogo fácil|Jogo difícil
+Jogo de tabuleiro chato|Jogo de tabuleiro divertido
+Desenho animado bobo|Desenho animado genial
+Final previsível|Final surpreendente
+Sequência pior que o original|Sequência melhor que o original
+Clássico superestimado|Clássico merecido
+Filme de terror leve|Filme de terror apavorante
+Novela fraca|Novela que parou o Brasil
+Meme velho|Meme do momento
+@ esportes e lazer
+Esporte fácil|Esporte difícil
+Esporte seguro|Esporte perigoso
+Esporte chato de assistir|Esporte emocionante de assistir
+Esporte barato|Esporte caro
+Exercício leve|Exercício puxado
+Hobby barato|Hobby caro
+Hobby de casa|Hobby ao ar livre
+Hobby relaxante|Hobby estressante
+Passatempo de criança|Passatempo de idoso
+Esporte individual|Esporte de equipe
+@ trabalho e escola
+Profissão fácil|Profissão difícil
+Profissão mal paga|Profissão bem paga
+Profissão chata|Profissão divertida
+Profissão segura|Profissão arriscada
+Matéria fácil|Matéria difícil
+Matéria chata|Matéria legal
+Trabalho de escritório|Trabalho braçal
+Profissão que não precisa estudar|Profissão que exige muito estudo
+Profissão do passado|Profissão do futuro
+Chefe ruim|Chefe ótimo
+@ sentimentos e situações
+Situação tranquila|Situação desesperadora
+Momento vergonhoso|Momento de orgulho
+Notícia ruim|Notícia ótima
+Coisa irritante|Coisa relaxante
+Coisa assustadora|Coisa reconfortante
+Desculpa esfarrapada|Desculpa convincente
+Pedido de casamento ruim|Pedido de casamento perfeito
+Primeiro encontro desastroso|Primeiro encontro perfeito
+Problema pequeno|Problema enorme
+Coisa que dá sono|Coisa que dá energia
+Crime leve|Crime grave
+Mentira inocente|Mentira grave
+Medo bobo|Medo justificado
+Hábito ruim|Hábito saudável
+Coisa que irrita pouco|Coisa que tira do sério
+Superpoder inútil|Superpoder incrível
+Talento inútil|Talento útil
+Má ideia|Ótima ideia
+Plano de domingo ruim|Plano de domingo perfeito
+Fofoca sem graça|Fofoca bombástica
+@ opiniões e escalas abertas
+Superestimado|Subestimado
+Normal|Estranho
+Coisa de rico|Coisa de pobre
+Coisa de criança|Coisa de adulto
+Coisa de cidade|Coisa de interior
+Pouco importante|Muito importante
+Fácil de explicar|Difícil de explicar
+Fácil de desenhar|Difícil de desenhar
+Fácil de lembrar|Difícil de lembrar
+Pouco famoso|Muito famoso
+Prazer culposo|Orgulho de gostar
+Moda passageira|Clássico eterno
+Ético|Antiético
+Legal|Ilegal
+Coisa que só acontece no Brasil|Coisa que acontece no mundo todo
+Tecnologia ultrapassada|Tecnologia de ponta
+Barulho agradável|Barulho insuportável
+Cheiro bom|Cheiro ruim
+Textura gostosa|Textura nojenta
+Cor fria|Cor quente
+Palavra feia|Palavra bonita
+Nome comum|Nome raro
+Coisa redonda|Coisa pontuda
+Coisa molhada|Coisa seca
+Coisa clara|Coisa escura
+Coisa lisa|Coisa áspera
+Pouca gente sabe|Todo mundo sabe
+Vale a pena esperar|Não vale a espera
+Arrependimento pequeno|Arrependimento enorme
+Feito para durar|Feito para jogar fora
+Mais engraçado|Mais sério
+Coisa calma|Coisa caótica
+Coisa nojenta|Coisa apetitosa
+Romântico|Nada romântico
+Dá para fazer em casa|Precisa sair de casa
+Coisa do futuro|Coisa do passado
+Ruim no começo e bom depois|Bom no começo e ruim depois
+Sobrevive ao apocalipse|Não dura um dia no apocalipse
+Fácil de achar|Difícil de achar
+Precisa de sorte|Precisa de habilidade
+Precisa de força|Precisa de cérebro
+Pouco tempo|Muito tempo
+Inverno|Verão
+Manhã|Noite
+Coisa rápida|Coisa demorada
+Lugar onde se fala baixo|Lugar onde se fala alto
+Tranquilo de dirigir|Estressante de dirigir
+Brasileiro raiz|Brasileiro nutella

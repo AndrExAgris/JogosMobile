@@ -1769,3 +1769,53 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 .ja-dica-nav { display: flex; gap: var(--e-2); justify-content: flex-end; flex-wrap: wrap; }
 .ja-dica-nav .botao { flex: 1 1 0; justify-content: center; }
 
+
+/* Termômetro (13/12/2026): escala do frio ao quente. */
+.ja-termo { display: flex; flex-direction: column; gap: var(--e-2); width: 100%; }
+.ja-termo-pontas { display: flex; justify-content: space-between; gap: var(--e-3); font: 600 15px/20px var(--font-interface); color: var(--texto); }
+.ja-termo-pontas span:last-child { text-align: right; }
+.ja-termo-tubo { display: flex; align-items: center; padding-block: 30px 6px; }
+.ja-termo-bulbo { flex: none; width: 34px; height: 34px; margin-right: -10px; border-radius: 50%; background: var(--primitive-color-abyssal-action); z-index: 1; box-shadow: 0 0 0 3px var(--fundo); }
+.ja-termo-barra { position: relative; flex: 1; height: 56px; border-radius: 0 var(--raio-controle) var(--raio-controle) 0; touch-action: none;
+  background: linear-gradient(90deg, var(--primitive-color-abyssal-action), var(--primitive-color-teal-action) 28%, var(--primitive-color-gold-action) 55%, var(--primitive-color-orange-action) 78%, var(--primitive-color-wine-action)); }
+.ja-termo-barra[data-interativo] { cursor: pointer; }
+.ja-termo-barra:focus-visible { outline: 2px solid var(--primaria-texto); outline-offset: 3px; }
+.ja-termo-faixa { position: absolute; top: 0; bottom: 0; display: grid; place-items: center; font: 800 14px/1 var(--font-interface); color: var(--texto); background: color-mix(in oklab, var(--fundo) 62%, transparent); border-inline: 1px solid color-mix(in oklab, var(--texto) 35%, transparent); pointer-events: none; }
+.ja-termo-faixa[data-p="4"] { background: color-mix(in oklab, var(--fundo) 25%, transparent); color: var(--texto); }
+.ja-termo-faixa[data-p="3"] { background: color-mix(in oklab, var(--fundo) 40%, transparent); }
+.ja-termo-faixa[data-p="2"] { background: color-mix(in oklab, var(--fundo) 52%, transparent); }
+.ja-termo-marca { position: absolute; top: -28px; bottom: -4px; width: 3px; margin-left: -1.5px; background: var(--texto); border-radius: 2px; pointer-events: none; }
+.ja-termo-marca b { position: absolute; top: 0; left: 50%; transform: translateX(-50%); min-width: 24px; height: 22px; padding-inline: 5px; display: grid; place-items: center; border-radius: 6px; background: var(--superficie-elevada); color: var(--texto); font: 700 12px/1 var(--font-interface); white-space: nowrap; box-shadow: var(--sombra-menu); }
+.ja-termo-marca[data-minha] b, .ja-termo-palpite b { background: var(--primaria); color: var(--primaria-sobre, #fff); }
+.ja-termo-palpite { background: var(--primaria-texto); width: 4px; }
+
+/* Dois Eixos (13/12/2026). */
+.ja-eixos { width: 100%; max-width: min(100%, calc(var(--altura-tela, 100dvh) * 0.5)); margin-inline: auto; }
+.ja-eixos-quadro { position: relative; aspect-ratio: 1; border-radius: var(--raio-controle); background: var(--superficie); border: var(--borda-fina) solid var(--borda); touch-action: none; overflow: hidden; }
+.ja-eixos-quadro[data-interativo] { cursor: crosshair; }
+.ja-eixos-quadro:focus-visible { outline: 2px solid var(--primaria-texto); outline-offset: 3px; }
+.ja-eixos-quadro svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ja-eixos-grade { stroke: var(--borda); stroke-width: 0.4; fill: none; }
+.ja-eixos-eixo, .ja-eixos-seta { stroke: var(--texto-2); stroke-width: 0.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ja-eixos-anel { stroke: var(--fundo); stroke-width: 0.5; }
+.ja-eixos-anel[data-p="1"] { fill: var(--primitive-color-abyssal-action); }
+.ja-eixos-anel[data-p="2"] { fill: var(--primitive-color-teal-action); }
+.ja-eixos-anel[data-p="3"] { fill: var(--primitive-color-gold-action); }
+.ja-eixos-anel[data-p="4"] { fill: var(--primitive-color-wine-action); }
+.ja-eixos-alvo { fill: var(--texto); }
+.ja-eixos-rotulo { position: absolute; padding: 3px 7px; border-radius: 6px; background: color-mix(in oklab, var(--fundo) 80%, transparent); font: 600 13px/16px var(--font-interface); color: var(--texto); pointer-events: none; max-width: 42%; text-align: center; }
+.ja-eixos-cima { top: 6px; left: 50%; transform: translateX(-50%); }
+.ja-eixos-baixo { bottom: 6px; left: 50%; transform: translateX(-50%); }
+.ja-eixos-esq { left: 6px; top: 50%; transform: translateY(-50%); text-align: left; max-width: 30%; }
+.ja-eixos-dir { right: 6px; top: 50%; transform: translateY(-50%); text-align: right; max-width: 30%; }
+.ja-eixos-marca { position: absolute; width: 0; height: 0; pointer-events: none; }
+.ja-eixos-marca b { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); min-width: 26px; height: 26px; padding-inline: 5px; display: grid; place-items: center; border-radius: 13px; background: var(--superficie-elevada); color: var(--texto); font: 700 12px/1 var(--font-interface); white-space: nowrap; box-shadow: 0 0 0 2px var(--texto), var(--sombra-menu); }
+.ja-eixos-marca[data-minha] b, .ja-eixos-palpite b { background: var(--primaria); color: var(--primaria-sobre, #fff); box-shadow: 0 0 0 2px var(--fundo), var(--sombra-menu); }
+.ja-escala-tela { display: flex; flex-direction: column; gap: var(--e-3); padding: var(--e-3) var(--grade-margem-compacta) calc(var(--e-5) + var(--ja-seguro-baixo)); max-width: 560px; width: 100%; margin-inline: auto; box-sizing: border-box; }
+.ja-escala-tela:has(> .ja-escolha) { flex: 1 0 auto; padding: 0; max-width: none; }
+.ja-escala-topo { display: flex; align-items: baseline; justify-content: space-between; gap: var(--e-2); font: 500 13px/18px var(--font-interface); color: var(--texto-2); }
+.ja-escala-topo strong { color: var(--texto); font: 600 15px/20px var(--font-interface); }
+.ja-escala-instrucao { margin: 0; font: 500 16px/22px var(--font-interface); color: var(--texto); text-align: center; }
+.ja-ver-alvo { user-select: none; -webkit-user-select: none; touch-action: none; }
+.ja-escala-ganho { text-align: center; font: 700 28px/34px var(--font-interface); color: var(--primaria-texto); }
+.ja-escala-acoes { display: flex; flex-direction: column; gap: var(--e-2); }

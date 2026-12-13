@@ -23,8 +23,10 @@ import { mahjongMulti } from './mahjong.ts';
 import { gamaoMulti } from './gamao.ts';
 import { pifeMulti } from './pife.ts';
 import { canastraMulti } from './canastra.ts';
+import { termometroMulti, doisEixosMulti } from './escala.ts';
 
-export { damasMulti, generalMulti, goMulti, impostorMulti, ludoMulti, mentirosoMulti, navalMulti, poquerMulti, poquerFechadoMulti, quizMulti, quatroMulti, reversiMulti, trilhaMulti, trucoMulti, urMulti, xadrezMulti, velhaMulti, pontinhosMulti, dominoMulti, mahjongMulti, gamaoMulti, pifeMulti, canastraMulti };
+export { damasMulti, generalMulti, goMulti, impostorMulti, ludoMulti, mentirosoMulti, navalMulti, poquerMulti, poquerFechadoMulti, quizMulti, quatroMulti, reversiMulti, trilhaMulti, trucoMulti, urMulti, xadrezMulti, velhaMulti, pontinhosMulti, dominoMulti, mahjongMulti, gamaoMulti, pifeMulti, canastraMulti, termometroMulti, doisEixosMulti };
+export type { AcaoEscala, EstadoEscala, RodadaEscala, Ponto } from './escala.ts';
 export type { EstadoMahjongMulti } from './mahjong.ts';
 export type { AcaoVelha } from './velha.ts';
 export type { AcaoPontinhos } from './pontinhos.ts';
@@ -46,5 +48,5 @@ export type { AcaoLudo, EstadoLudoMulti } from './ludo.ts';
 export { frotaValida } from './naval.ts';
 
 export const JOGOS_MULTI: Record<string, QualquerJogo> = Object.fromEntries(
-  [trilhaMulti, xadrezMulti, damasMulti, quatroMulti, reversiMulti, goMulti, urMulti, navalMulti, mentirosoMulti, generalMulti, quizMulti, impostorMulti, trucoMulti, poquerMulti, poquerFechadoMulti, ludoMulti, velhaMulti, pontinhosMulti, dominoMulti, mahjongMulti, gamaoMulti, pifeMulti, canastraMulti].map((j) => [j.id, j]),
+  [trilhaMulti, xadrezMulti, damasMulti, quatroMulti, reversiMulti, goMulti, urMulti, navalMulti, mentirosoMulti, generalMulti, quizMulti, impostorMulti, trucoMulti, poquerMulti, poquerFechadoMulti, ludoMulti, velhaMulti, pontinhosMulti, dominoMulti, mahjongMulti, gamaoMulti, pifeMulti, canastraMulti, termometroMulti, doisEixosMulti].map((j) => [j.id, j]),
 );

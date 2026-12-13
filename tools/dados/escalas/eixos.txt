@@ -1,0 +1,81 @@
+# Eixos do Dois Eixos, por domínio. Formato: tag|menor|maior
+# A tag diz a dimensão; a partida sorteia dois eixos do mesmo domínio com tags diferentes
+# e fora da lista de dimensões ligadas (ver CORRELATAS no gerador). Escritos para o projeto (GPL-3.0).
+@ personagens|Personagens (filmes, séries, desenhos, livros)
+forca|Fraco|Forte
+tamanho|Pequeno|Grande
+bondade|Mau|Bom
+inteligencia|Burro|Gênio
+humor|Sério|Engraçado
+idade|Jovem|Velho
+fama|Desconhecido|Famoso
+realismo|Realista|Fantasioso
+coragem|Medroso|Corajoso
+beleza|Feio|Bonito
+riqueza|Pobre|Rico
+@ animais|Animais
+tamanho|Pequeno|Grande
+perigo|Inofensivo|Perigoso
+velocidade|Lento|Rápido
+fofura|Nojento|Fofo
+inteligencia|Burro|Inteligente
+raridade|Comum|Raro
+barulho|Silencioso|Barulhento
+habitat|Da água|Da terra
+domestico|Selvagem|Doméstico
+@ comidas|Comidas e bebidas
+sabor|Doce|Salgado
+saude|Gordurosa|Saudável
+preco|Barata|Cara
+temperatura|Fria|Quente
+gosto|Ruim|Deliciosa
+preparo|Fácil de fazer|Difícil de fazer
+tamanho|Pequena|Grande
+popularidade|Exótica|Do dia a dia
+textura|Mole|Crocante
+cheiro|Sem cheiro|Cheiro forte
+@ objetos|Objetos
+tamanho|Pequeno|Grande
+preco|Barato|Caro
+utilidade|Inútil|Essencial
+idade|Antigo|Moderno
+perigo|Seguro|Perigoso
+dureza|Macio|Duro
+barulho|Silencioso|Barulhento
+beleza|Feio|Bonito
+frequencia|Usado todo dia|Usado raramente
+@ lugares|Lugares
+temperatura|Frio|Quente
+agito|Tranquilo|Agitado
+distancia|Perto|Longe
+preco|Barato|Caro
+perigo|Seguro|Perigoso
+beleza|Feio|Lindo
+tamanho|Pequeno|Enorme
+natureza|Natural|Urbano
+diversao|Chato|Divertido
+@ cultura|Filmes, séries, músicas e jogos
+qualidade|Ruim|Ótimo
+humor|Triste|Alegre
+idade|Antigo|Recente
+fama|Desconhecido|Famoso
+publico|Para crianças|Para adultos
+intensidade|Leve|Pesado
+duracao|Curto|Longo
+seriedade|Bobo|Sério
+@ profissoes|Profissões
+salario|Mal paga|Bem paga
+dificuldade|Fácil|Difícil
+perigo|Segura|Perigosa
+diversao|Chata|Divertida
+estudo|Pouco estudo|Muito estudo
+fisico|Intelectual|Braçal
+status|Pouco respeitada|Muito respeitada
+@ esportes|Esportes e atividades
+dificuldade|Fácil|Difícil
+perigo|Seguro|Perigoso
+preco|Barato|Caro
+emocao|Chato de ver|Emocionante de ver
+esforco|Leve|Puxado
+popularidade|Pouco praticado|Muito praticado
+grupo|Individual|Em equipe
