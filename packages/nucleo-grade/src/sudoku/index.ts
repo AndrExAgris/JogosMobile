@@ -636,166 +636,347 @@ export const NOMES_REGRAS: Record<Regra, { nome: string; descricao: string }> = 
   termometro: { nome: 'Termômetro', descricao: 'Os dígitos sobem do bulbo (bola) até a ponta do termômetro.' },
 };
 
-// --- Dica: a próxima jogada, com o raciocínio ---
+// --- Dica inteligente (13/12/2026): a próxima jogada em passos curtos e visuais ---
+
+/** Um passo da dica: o que olhar no tabuleiro e quais candidatos saem (ou, no último, o número a colocar). */
+export interface PassoDica {
+  /** Nome curto da técnica ("Único lugar", "Par", "X-wing"...). */
+  tecnica: string;
+  /** Uma ou duas frases curtas, ditas olhando para o tabuleiro ("nesta linha", "estas casas"). */
+  frase: string;
+  /** Áreas em destaque (linha, coluna, caixa ou diagonal): fundo suave. */
+  unidades: number[][];
+  /** Casas do raciocínio (o par, o retângulo do X-wing): anel. */
+  chave: number[];
+  /** Candidatos que sustentam o raciocínio: [casa, dígito], em verde. */
+  marcados: [number, number][];
+  /** Candidatos que o passo elimina: [casa, dígito], em vermelho e riscados. */
+  eliminadas: [number, number][];
+  /** Candidatos de cada casa vazia antes do passo (bit d = dígito d). */
+  candidatos: number[];
+  /** Último passo: o número que a dedução coloca. */
+  colocar?: { casa: number; digito: number };
+}
 
 export interface DicaSudoku {
   casa: number;
   digito: number;
-  /** Nome curto da técnica ("Último candidato", "Único lugar na linha"...). */
+  /** Técnica do último passo (ou "Dica direta"). */
   tecnica: string;
-  /** Por que essa jogada vale, em uma ou duas frases. */
+  passos: PassoDica[];
+  /** As frases dos passos juntas (para leitores de tela e testes). */
   explicacao: string;
-  /** Casas que ajudam a ver o raciocínio (a unidade, o par, o X-wing). */
+  /** Todas as casas-chave dos passos. */
   destaque: number[];
-  /** Candidatos de cada casa vazia antes do raciocínio (máscara de bits, bit d = dígito d): as notas certas. */
+  /** Candidatos de cada casa vazia antes do primeiro passo. */
   candidatos: number[];
-  /** Notas que o raciocínio elimina: [casa, dígito]. */
+  /** Todas as notas eliminadas pelos passos. */
   eliminadas: [number, number][];
 }
 
-const nomeCasa = (i: number) => `linha ${Math.floor(i / 9) + 1}, coluna ${(i % 9) + 1}`;
-const UNIDADES: { nome: string; casas: number[] }[] = [
-  ...Array.from({ length: 9 }, (_, l) => ({ nome: `linha ${l + 1}`, casas: Array.from({ length: 9 }, (_, c) => l * 9 + c) })),
-  ...Array.from({ length: 9 }, (_, c) => ({ nome: `coluna ${c + 1}`, casas: Array.from({ length: 9 }, (_, l) => l * 9 + c) })),
+type TipoUnidade = 'linha' | 'coluna' | 'caixa' | 'diagonal';
+interface Unidade { tipo: TipoUnidade; casas: number[] }
+const UNIDADES: Unidade[] = [
+  ...Array.from({ length: 9 }, (_, l) => ({ tipo: 'linha' as const, casas: Array.from({ length: 9 }, (_, c) => l * 9 + c) })),
+  ...Array.from({ length: 9 }, (_, c) => ({ tipo: 'coluna' as const, casas: Array.from({ length: 9 }, (_, l) => l * 9 + c) })),
   ...Array.from({ length: 9 }, (_, b) => ({
-    nome: `caixa ${b + 1}`,
+    tipo: 'caixa' as const,
     casas: Array.from({ length: 9 }, (_, k) => (Math.floor(b / 3) * 3 + Math.floor(k / 3)) * 9 + (b % 3) * 3 + (k % 3)),
   })),
 ];
+const LINHAS = UNIDADES.slice(0, 9), COLUNAS = UNIDADES.slice(9, 18), CAIXAS = UNIDADES.slice(18);
+const DIAGONAIS: Unidade[] = [
+  { tipo: 'diagonal', casas: Array.from({ length: 9 }, (_, k) => k * 10) },
+  { tipo: 'diagonal', casas: Array.from({ length: 9 }, (_, k) => k * 8 + 8) },
+];
 const digitosDe = (m: number) => [1, 2, 3, 4, 5, 6, 7, 8, 9].filter((d) => m & bit(d));
+const nesta = (t: TipoUnidade) => (t === 'linha' ? 'nesta linha' : t === 'coluna' ? 'nesta coluna' : t === 'caixa' ? 'nesta caixa' : 'nesta diagonal');
+const da = (t: TipoUnidade) => (t === 'linha' ? 'da linha' : t === 'coluna' ? 'da coluna' : t === 'caixa' ? 'da caixa' : 'da diagonal');
+const lista = (ds: number[]) => (ds.length === 1 ? `${ds[0]}` : `${ds.slice(0, -1).join(', ')} e ${ds[ds.length - 1]}`);
+
+type Passo = Omit<PassoDica, 'candidatos'>;
 
 /**
- * Próxima jogada para quem travou: último candidato de uma casa ou único lugar de um dígito
- * numa linha, coluna ou caixa. Sem nenhum, corta candidatos com par nu, apontamento,
- * redução caixa-linha e X-wing e procura de novo; por fim, dá o número da solução.
- * A grade não pode ter número errado (o app bloqueia antes).
+ * Dica inteligente: parte dos candidatos de cada casa (pelos números da grade e pelas regras extras),
+ * procura uma dedução válida e a devolve em passos. Cada passo de eliminação usa uma técnica
+ * (apontamento, caixa-linha, par, trio, par escondido, X-wing, Swordfish, XY-wing); a cada volta
+ * escolhe, entre as eliminações possíveis, a mais simples que já destrava um número, senão a mais
+ * simples de todas. O último passo coloca o número (único lugar numa unidade ou último candidato).
+ * Sem dedução ao alcance, dá o número da solução ("Dica direta"). A grade não pode ter número errado.
  */
 export function dicaSudoku(regras: Regra[], grade: number[], pistas: Pistas | Gaiola[], solucao: number[]): DicaSudoku | null {
   if (grade.every((v) => v)) return null;
-  const base = candidatos([], grade);
-  const cand = candidatos(regras, grade, pistas);
-  const extras = regras.length ? ` (as regras extras, ${regras.map((r) => NOMES_REGRAS[r].nome.toLowerCase()).join(', ')}, cortam o resto)` : '';
-  const passos: { tecnica: string; texto: string; destaque: number[] }[] = [];
-  // Com a regra das diagonais, cada diagonal também é uma unidade (não repete dígito).
-  const unidades = regras.includes('diagonais')
-    ? [...UNIDADES, { nome: 'diagonal principal', casas: Array.from({ length: 9 }, (_, k) => k * 10) }, { nome: 'diagonal secundária', casas: Array.from({ length: 9 }, (_, k) => k * 8 + 8) }]
-    : UNIDADES;
+  const inicial = candidatos(regras, grade, pistas);
+  const classico = candidatos(regras.includes('diagonais') ? ['diagonais'] : [], grade);
+  const unidades = regras.includes('diagonais') ? [...UNIDADES, ...DIAGONAIS] : UNIDADES;
+  const vazia = (c: number) => !grade[c];
+  // Casas que se veem pelas regras básicas (linha, coluna, caixa e diagonais): bastam para XY-wing.
+  const unidadesDe: Unidade[][] = Array.from({ length: 81 }, (_, i) => unidades.filter((u) => u.casas.includes(i)));
+  const veem = (a: number, b: number) => a !== b && unidadesDe[a].some((u) => u.casas.includes(b));
+  const extras = regras.length > 0;
 
-  const procurar = (m: number[]): Omit<DicaSudoku, 'candidatos' | 'eliminadas'> | null => {
-    const antes = passos.length ? `${passos.map((p) => p.texto).join(' ')} Com isso, ` : '';
-    const tecnicaAntes = passos.length ? `${passos[passos.length - 1].tecnica} → ` : '';
-    const dest = passos.flatMap((p) => p.destaque);
-    for (let i = 0; i < 81; i++) {
-      if (grade[i] || contar(m[i]) !== 1) continue;
-      const d = menorDigito(m[i]);
-      if (d !== solucao[i]) continue;
-      const porRegra = !passos.length && contar(base[i]) > 1;
-      return {
-        casa: i, digito: d, tecnica: `${tecnicaAntes}Último candidato`, destaque: dest,
-        explicacao: `${antes}na ${nomeCasa(i)} só cabe o ${d}: os outros dígitos já estão na mesma linha, coluna ou caixa${porRegra ? extras : ''}.`,
-      };
-    }
-    for (const u of unidades) {
+  /** Número que dá para colocar com os candidatos `m`, ou null. Ordem: único lugar na caixa, na linha ou coluna, último candidato. */
+  function colocacao(m: number[], depois: boolean): Passo | null {
+    const ordem = [...CAIXAS, ...LINHAS, ...COLUNAS, ...(regras.includes('diagonais') ? DIAGONAIS : [])];
+    for (const u of ordem) {
       for (let d = 1; d <= 9; d++) {
         if (u.casas.some((c) => grade[c] === d)) continue;
-        const onde = u.casas.filter((c) => !grade[c] && m[c] & bit(d));
+        const onde = u.casas.filter((c) => vazia(c) && m[c] & bit(d));
         if (onde.length !== 1 || solucao[onde[0]] !== d) continue;
-        const tipo = u.nome.startsWith('diagonal') ? 'diagonal' : u.nome.split(' ')[0];
+        const c = onde[0];
+        // As regras extras ajudam quando, só com linha, coluna e caixa, haveria outro lugar.
+        const porRegra = !depois && extras && u.casas.filter((x) => vazia(x) && classico[x] & bit(d)).length > 1;
         return {
-          casa: onde[0], digito: d, tecnica: `${tecnicaAntes}Único lugar na ${tipo}`, destaque: [...dest, ...u.casas],
-          explicacao: `${antes}o ${d} só pode ficar num lugar da ${u.nome}: na ${nomeCasa(onde[0])}. Nas outras casas vazias da ${tipo}, o ${d} já aparece na linha, coluna ou caixa delas${regras.length ? ' ou é proibido pelas regras extras' : ''}.`,
+          tecnica: `Único lugar ${da(u.tipo).replace('da ', 'na ')}`,
+          frase: `${depois ? 'Agora, este' : 'Este'} é o único lugar possível para o ${d} ${nesta(u.tipo)}${porRegra ? ', contando as regras extras' : ''}.`,
+          unidades: [u.casas], chave: [c], marcados: [[c, d]], eliminadas: [], colocar: { casa: c, digito: d },
         };
       }
     }
-    return null;
-  };
-
-  const m = Array.from(cand);
-  const completar = (r: Omit<DicaSudoku, 'candidatos' | 'eliminadas'>): DicaSudoku => {
-    const eliminadas: [number, number][] = [];
-    for (let i = 0; i < 81; i++) for (let d = 1; d <= 9; d++) if (cand[i] & bit(d) && !(m[i] & bit(d))) eliminadas.push([i, d]);
-    return { ...r, candidatos: Array.from(cand), eliminadas };
-  };
-  let achou = procurar(m);
-  // Técnicas que só cortam candidatos, uma por vez, até aparecer uma jogada simples.
-  for (let volta = 0; !achou && volta < 12; volta++) {
-    const passo = parNu(m) ?? apontamento(m) ?? caixaLinha(m) ?? xWing(m);
-    if (!passo) break;
-    passos.push(passo);
-    achou = procurar(m);
-  }
-  if (achou) return completar(achou);
-  // Nada simples: o número da solução na casa com menos candidatos.
-  let melhor = -1;
-  for (let i = 0; i < 81; i++) if (!grade[i] && (melhor < 0 || contar(cand[i]) < contar(cand[melhor]))) melhor = i;
-  return completar({
-    casa: melhor, digito: solucao[melhor], tecnica: 'Dica direta', destaque: [],
-    explicacao: `Daqui para a frente só com técnicas avançadas (cadeias ou interação entre regras). Para destravar: na ${nomeCasa(melhor)} vai o ${solucao[melhor]}.`,
-  });
-
-  function parNu(k: number[]) {
-    for (const u of unidades) {
-      const vazias = u.casas.filter((c) => !grade[c]);
-      for (let a = 0; a < vazias.length; a++) for (let b = a + 1; b < vazias.length; b++) {
-        const x = vazias[a], y = vazias[b];
-        if (contar(k[x]) !== 2 || k[x] !== k[y]) continue;
-        const outras = vazias.filter((c) => c !== x && c !== y && k[c] & k[x]);
-        if (!outras.length) continue;
-        for (const c of outras) k[c] &= ~k[x];
-        const [d1, d2] = digitosDe(k[x]);
-        return { tecnica: 'Par', destaque: [x, y], texto: `Na ${u.nome}, a ${nomeCasa(x)} e a ${nomeCasa(y)} só podem ter ${d1} ou ${d2}: esses dois ficam com elas, e saem das outras casas da ${u.nome.split(' ')[0]}.` };
-      }
+    for (let i = 0; i < 81; i++) {
+      if (!vazia(i) || contar(m[i]) !== 1) continue;
+      const d = menorDigito(m[i]);
+      if (d !== solucao[i]) continue;
+      const porRegra = !depois && extras && contar(classico[i]) > 1;
+      return {
+        tecnica: 'Último candidato',
+        frase: depois ? `Agora só o ${d} cabe nesta casa.`
+          : `Só o ${d} cabe nesta casa: os outros números já estão na linha, na coluna ou na caixa${porRegra ? ', ou as regras extras proíbem' : ''}.`,
+        unidades: unidadesDe[i].filter((u) => u.tipo !== 'diagonal').map((u) => u.casas), chave: [i], marcados: [[i, d]], eliminadas: [], colocar: { casa: i, digito: d },
+      };
     }
     return null;
   }
-  function apontamento(k: number[]) {
-    for (const cx of UNIDADES.slice(18)) for (let d = 1; d <= 9; d++) {
-      const onde = cx.casas.filter((c) => !grade[c] && k[c] & bit(d));
+
+  /** O mesmo número no mesmo lugar ainda sai com os candidatos `m`? (único lugar numa unidade da casa ou último candidato) */
+  function colocacaoEm(m: number[], casa: number, d: number): Passo | null {
+    const ordem = [...unidadesDe[casa]].sort((a, b) => ['caixa', 'linha', 'coluna', 'diagonal'].indexOf(a.tipo) - ['caixa', 'linha', 'coluna', 'diagonal'].indexOf(b.tipo));
+    for (const u of ordem) {
+      const onde = u.casas.filter((c) => vazia(c) && m[c] & bit(d));
+      if (onde.length === 1 && onde[0] === casa) {
+        return { tecnica: `Único lugar ${da(u.tipo).replace('da ', 'na ')}`, frase: `Agora, este é o único lugar possível para o ${d} ${nesta(u.tipo)}.`, unidades: [u.casas], chave: [casa], marcados: [[casa, d]], eliminadas: [], colocar: { casa, digito: d } };
+      }
+    }
+    if (m[casa] === bit(d)) {
+      return { tecnica: 'Último candidato', frase: `Agora só o ${d} cabe nesta casa.`, unidades: unidadesDe[casa].filter((u) => u.tipo !== 'diagonal').map((u) => u.casas), chave: [casa], marcados: [[casa, d]], eliminadas: [], colocar: { casa, digito: d } };
+    }
+    return null;
+  }
+
+  // --- Técnicas que só eliminam candidatos. Cada uma devolve todos os casos possíveis. ---
+  function* apontamento(m: number[]): Generator<Passo> {
+    for (const cx of CAIXAS) for (let d = 1; d <= 9; d++) {
+      const onde = cx.casas.filter((c) => vazia(c) && m[c] & bit(d));
       if (onde.length < 2) continue;
-      for (const tipo of ['linha', 'coluna'] as const) {
-        const f = tipo === 'linha' ? (c: number) => Math.floor(c / 9) : (c: number) => c % 9;
-        if (!onde.every((c) => f(c) === f(onde[0]))) continue;
-        const u = UNIDADES[(tipo === 'linha' ? 0 : 9) + f(onde[0])];
-        const fora = u.casas.filter((c) => !grade[c] && !cx.casas.includes(c) && k[c] & bit(d));
+      for (const u of [...LINHAS, ...COLUNAS]) {
+        if (!onde.every((c) => u.casas.includes(c))) continue;
+        const fora = u.casas.filter((c) => vazia(c) && !cx.casas.includes(c) && m[c] & bit(d));
         if (!fora.length) continue;
-        for (const c of fora) k[c] &= ~bit(d);
-        return { tecnica: 'Apontamento', destaque: onde, texto: `Na ${cx.nome}, o ${d} só cabe na ${u.nome}: então ele sai do resto da ${u.nome}.` };
+        yield {
+          tecnica: 'Apontamento',
+          frase: `Nesta caixa, o ${d} só cabe ${nesta(u.tipo)}. Então ele sai do resto ${da(u.tipo)}.`,
+          unidades: [cx.casas, u.casas], chave: onde, marcados: onde.map((c) => [c, d]), eliminadas: fora.map((c) => [c, d]),
+        };
       }
     }
-    return null;
   }
-  function caixaLinha(k: number[]) {
-    for (const u of UNIDADES.slice(0, 18)) for (let d = 1; d <= 9; d++) {
-      const onde = u.casas.filter((c) => !grade[c] && k[c] & bit(d));
+  function* caixaLinha(m: number[]): Generator<Passo> {
+    for (const u of [...LINHAS, ...COLUNAS]) for (let d = 1; d <= 9; d++) {
+      const onde = u.casas.filter((c) => vazia(c) && m[c] & bit(d));
       if (onde.length < 2) continue;
-      const cx = UNIDADES.slice(18).find((b) => onde.every((c) => b.casas.includes(c)));
+      const cx = CAIXAS.find((b) => onde.every((c) => b.casas.includes(c)));
       if (!cx) continue;
-      const fora = cx.casas.filter((c) => !grade[c] && !u.casas.includes(c) && k[c] & bit(d));
+      const fora = cx.casas.filter((c) => vazia(c) && !u.casas.includes(c) && m[c] & bit(d));
       if (!fora.length) continue;
-      for (const c of fora) k[c] &= ~bit(d);
-      return { tecnica: 'Redução caixa-linha', destaque: onde, texto: `Na ${u.nome}, o ${d} só cabe dentro da ${cx.nome}: então ele sai das outras casas dessa caixa.` };
+      yield {
+        tecnica: 'Redução caixa-linha',
+        frase: `${nesta(u.tipo)[0].toUpperCase()}${nesta(u.tipo).slice(1)}, o ${d} só cabe dentro desta caixa. Então ele sai das outras casas da caixa.`,
+        unidades: [u.casas, cx.casas], chave: onde, marcados: onde.map((c) => [c, d]), eliminadas: fora.map((c) => [c, d]),
+      };
     }
-    return null;
   }
-  function xWing(k: number[]) {
+  /** Par ou trio nu: N casas de uma unidade que, juntas, só aceitam N dígitos. */
+  function* conjuntoNu(m: number[], n: 2 | 3): Generator<Passo> {
+    for (const u of unidades) {
+      const vazias = u.casas.filter((c) => vazia(c) && contar(m[c]) >= 2 && contar(m[c]) <= n);
+      const escolher = (ini: number, sel: number[]): number[][] => (sel.length === n ? [sel] : vazias.slice(ini).flatMap((c, k) => escolher(ini + k + 1, [...sel, c])));
+      for (const sel of escolher(0, [])) {
+        const uniao = sel.reduce((t, c) => t | m[c], 0);
+        if (contar(uniao) !== n) continue;
+        const ds = digitosDe(uniao);
+        const elim: [number, number][] = [];
+        for (const c of u.casas) if (vazia(c) && !sel.includes(c)) for (const d of ds) if (m[c] & bit(d)) elim.push([c, d]);
+        if (!elim.length) continue;
+        yield {
+          tecnica: n === 2 ? 'Par' : 'Trio',
+          frase: `${n === 2 ? 'Estas duas casas' : 'Estas três casas'} só aceitam ${lista(ds)}. Então ${n === 2 ? 'esses dois números saem' : 'esses números saem'} do resto ${da(u.tipo)}.`,
+          unidades: [u.casas], chave: sel, marcados: sel.flatMap((c) => digitosDe(m[c]).map((d) => [c, d] as [number, number])), eliminadas: elim,
+        };
+      }
+    }
+  }
+  /** Par escondido: dois dígitos que, numa unidade, só cabem nas mesmas duas casas. */
+  function* parEscondido(m: number[]): Generator<Passo> {
+    for (const u of unidades) {
+      const lugares = new Map<number, number[]>();
+      for (let d = 1; d <= 9; d++) {
+        if (u.casas.some((c) => grade[c] === d)) continue;
+        const onde = u.casas.filter((c) => vazia(c) && m[c] & bit(d));
+        if (onde.length === 2) lugares.set(d, onde);
+      }
+      const ds = [...lugares.keys()];
+      for (let a = 0; a < ds.length; a++) for (let b = a + 1; b < ds.length; b++) {
+        const [x, y] = lugares.get(ds[a])!;
+        const [x2, y2] = lugares.get(ds[b])!;
+        if (x !== x2 || y !== y2) continue;
+        const par = bit(ds[a]) | bit(ds[b]);
+        const elim: [number, number][] = [];
+        for (const c of [x, y]) for (const d of digitosDe(m[c] & ~par)) elim.push([c, d]);
+        if (!elim.length) continue;
+        yield {
+          tecnica: 'Par escondido',
+          frase: `${nesta(u.tipo)[0].toUpperCase()}${nesta(u.tipo).slice(1)}, o ${ds[a]} e o ${ds[b]} só cabem nestas duas casas. Então os outros candidatos saem delas.`,
+          unidades: [u.casas], chave: [x, y], marcados: [x, y].flatMap((c) => [[c, ds[a]], [c, ds[b]]] as [number, number][]), eliminadas: elim,
+        };
+      }
+    }
+  }
+  /** X-wing (2) e Swordfish (3): o dígito, em N linhas, só cabe nas mesmas N colunas (ou o contrário). */
+  function* peixe(m: number[], n: 2 | 3): Generator<Passo> {
     for (const porLinha of [true, false]) for (let d = 1; d <= 9; d++) {
-      const lugares: number[][] = [];
-      for (let a = 0; a < 9; a++) {
-        const u = UNIDADES[(porLinha ? 0 : 9) + a];
-        lugares.push(u.casas.filter((c) => !grade[c] && k[c] & bit(d)).map((c) => (porLinha ? c % 9 : Math.floor(c / 9))));
-      }
-      for (let a = 0; a < 9; a++) for (let b = a + 1; b < 9; b++) {
-        if (lugares[a].length !== 2 || lugares[b].join() !== lugares[a].join()) continue;
-        const [p, q] = lugares[a];
-        const casa = (x: number, y: number) => (porLinha ? x * 9 + y : y * 9 + x);
-        const fora: number[] = [];
-        for (let o = 0; o < 9; o++) if (o !== a && o !== b) for (const y of [p, q]) { const c = casa(o, y); if (!grade[c] && k[c] & bit(d)) fora.push(c); }
-        if (!fora.length) continue;
-        for (const c of fora) k[c] &= ~bit(d);
+      const base = porLinha ? LINHAS : COLUNAS, cruz = porLinha ? COLUNAS : LINHAS;
+      const pos = base.map((u) => u.casas.filter((c) => vazia(c) && m[c] & bit(d)).map((c) => (porLinha ? c % 9 : Math.floor(c / 9))));
+      const aptas = pos.map((p, k) => (p.length >= 2 && p.length <= n ? k : -1)).filter((k) => k >= 0);
+      const escolher = (ini: number, sel: number[]): number[][] => (sel.length === n ? [sel] : aptas.slice(ini).flatMap((k, j) => escolher(ini + j + 1, [...sel, k])));
+      for (const sel of escolher(0, [])) {
+        const cols = [...new Set(sel.flatMap((k) => pos[k]))];
+        if (cols.length !== n) continue;
+        const elim: [number, number][] = [];
+        for (const k of cols) for (const c of cruz[k].casas) {
+          const b = porLinha ? Math.floor(c / 9) : c % 9;
+          if (!sel.includes(b) && vazia(c) && m[c] & bit(d)) elim.push([c, d]);
+        }
+        if (!elim.length) continue;
+        const chave = sel.flatMap((k) => base[k].casas.filter((c) => vazia(c) && m[c] & bit(d)));
         const t = porLinha ? 'linhas' : 'colunas', o = porLinha ? 'colunas' : 'linhas';
-        return { tecnica: 'X-wing', destaque: [casa(a, p), casa(a, q), casa(b, p), casa(b, q)], texto: `X-wing do ${d}: nas ${t} ${a + 1} e ${b + 1}, ele só cabe nas ${o} ${p + 1} e ${q + 1}, formando um retângulo. Então o ${d} sai do resto dessas ${o}.` };
+        yield {
+          tecnica: n === 2 ? 'X-wing' : 'Swordfish',
+          frase: `Pela técnica ${n === 2 ? 'X-wing' : 'Swordfish'}: nestas ${n === 2 ? 'duas' : 'três'} ${t}, o ${d} só cabe nas mesmas ${n === 2 ? 'duas' : 'três'} ${o}. Então ele sai do resto dessas ${o}.`,
+          unidades: [...sel.map((k) => base[k].casas), ...cols.map((k) => cruz[k].casas)], chave, marcados: chave.map((c) => [c, d]), eliminadas: elim,
+        };
       }
     }
-    return null;
   }
+  /** XY-wing: o pivô (X ou Y) vê duas pontas (X ou Z, Y ou Z); de todo jeito uma ponta é Z. */
+  function* xyWing(m: number[]): Generator<Passo> {
+    const duplas = Array.from({ length: 81 }, (_, i) => i).filter((i) => vazia(i) && contar(m[i]) === 2);
+    for (const p of duplas) {
+      const [x, y] = digitosDe(m[p]);
+      const vistas = duplas.filter((c) => veem(p, c));
+      for (const a of vistas) for (const b of vistas) {
+        if (a >= b) continue;
+        const ma = m[a], mb = m[b];
+        if (ma === m[p] || mb === m[p] || ma === mb) continue;
+        const z = ma & mb & ~m[p];
+        if (contar(z) !== 1) continue;
+        if (!((ma & bit(x) && mb & bit(y)) || (ma & bit(y) && mb & bit(x)))) continue;
+        if ((ma | mb | m[p]) !== (m[p] | z)) continue;
+        const dz = menorDigito(z);
+        const elim: [number, number][] = [];
+        for (let c = 0; c < 81; c++) if (c !== a && c !== b && c !== p && vazia(c) && m[c] & z && veem(c, a) && veem(c, b)) elim.push([c, dz]);
+        if (!elim.length) continue;
+        yield {
+          tecnica: 'XY-wing',
+          frase: `Pela técnica XY-wing: esta casa do meio é ${x} ou ${y}, e de um jeito ou de outro uma das pontas vira ${dz}. Então o ${dz} sai das casas que veem as duas pontas.`,
+          unidades: [], chave: [p, a, b], marcados: [[a, dz], [b, dz], [p, x], [p, y]], eliminadas: elim,
+        };
+      }
+    }
+  }
+
+  const tecnicas = [
+    (m: number[]) => apontamento(m), (m: number[]) => caixaLinha(m), (m: number[]) => conjuntoNu(m, 2), (m: number[]) => parEscondido(m),
+    (m: number[]) => conjuntoNu(m, 3), (m: number[]) => peixe(m, 2), (m: number[]) => xyWing(m), (m: number[]) => peixe(m, 3),
+  ];
+  const aplicar = (m: number[], p: Passo) => { const n = m.slice(); for (const [c, d] of p.eliminadas) n[c] &= ~bit(d); return n; };
+
+  let m = Array.from(inicial);
+  const passos: PassoDica[] = [];
+  let final: Passo | null = colocacao(m, false);
+  for (let volta = 0; !final && volta < 20; volta++) {
+    // Entre todas as eliminações, a mais simples que já destrava um número; senão, a mais simples.
+    let escolhido: Passo | null = null, primeiro: Passo | null = null, vistos = 0;
+    for (const t of tecnicas) {
+      for (const p of t(m)) {
+        primeiro ??= p;
+        if (++vistos > 400) break;
+        if (colocacao(aplicar(m, p), true)) { escolhido = p; break; }
+      }
+      if (escolhido) break;
+    }
+    const p = escolhido ?? primeiro;
+    if (!p) break;
+    passos.push({ ...p, candidatos: m });
+    m = aplicar(m, p);
+    final = colocacao(m, true);
+  }
+
+  // Poda: tira cada passo que não faz falta. Os seguintes são refeitos sobre os candidatos sem ele
+  // (o mesmo padrão tem de continuar valendo e eliminando algo), e o número final tem de continuar saindo.
+  if (final && passos.length > 1) {
+    const porNome: Record<string, (m: number[]) => Generator<Passo>> = {
+      Apontamento: tecnicas[0], 'Redução caixa-linha': tecnicas[1], Par: tecnicas[2], 'Par escondido': tecnicas[3],
+      Trio: tecnicas[4], 'X-wing': tecnicas[5], 'XY-wing': tecnicas[6], Swordfish: tecnicas[7],
+    };
+    const chaveDe = (p: Passo) => `${p.tecnica}|${[...p.chave].sort((a, b) => a - b).join(',')}|${[...new Set(p.marcados.map((x) => x[1]))].sort().join(',')}`;
+    const refazer = (lista: Passo[]): { passos: PassoDica[]; m: number[] } | null => {
+      let mm = Array.from(inicial);
+      const out: PassoDica[] = [];
+      for (const p of lista) {
+        const k = chaveDe(p);
+        let achado: Passo | null = null;
+        for (const q2 of porNome[p.tecnica](mm)) if (chaveDe(q2) === k) { achado = q2; break; }
+        if (!achado) return null;
+        out.push({ ...achado, candidatos: mm });
+        mm = aplicar(mm, achado);
+      }
+      return { passos: out, m: mm };
+    };
+    const alvo = final.colocar!;
+    let atuais: Passo[] = passos.slice();
+    for (let i = atuais.length - 1; i >= 0; i--) {
+      const tentativa = atuais.filter((_, k) => k !== i);
+      const r = refazer(tentativa);
+      if (!r) continue;
+      const f = colocacaoEm(r.m, alvo.casa, alvo.digito);
+      if (!f) continue;
+      atuais = tentativa;
+      passos.length = 0;
+      passos.push(...r.passos);
+      m = r.m;
+      final = f;
+    }
+  }
+
+  if (!final) {
+    // Nada ao alcance: o número da solução na casa com menos candidatos, sem os passos.
+    let melhor = -1;
+    for (let i = 0; i < 81; i++) if (vazia(i) && (melhor < 0 || contar(inicial[i]) < contar(inicial[melhor]))) melhor = i;
+    passos.length = 0;
+    m = Array.from(inicial);
+    final = {
+      tecnica: 'Dica direta',
+      frase: `Daqui em diante só com técnicas mais avançadas. Para destravar: aqui vai o ${solucao[melhor]}.`,
+      unidades: [], chave: [melhor], marcados: [], eliminadas: [], colocar: { casa: melhor, digito: solucao[melhor] },
+    };
+  }
+  passos.push({ ...final, candidatos: m });
+  const alvo = final.colocar!;
+  return {
+    casa: alvo.casa, digito: alvo.digito, tecnica: final.tecnica, passos,
+    explicacao: passos.map((p) => p.frase).join(' '),
+    destaque: [...new Set(passos.flatMap((p) => p.chave))],
+    candidatos: Array.from(inicial),
+    eliminadas: passos.flatMap((p) => p.eliminadas),
+  };
 }

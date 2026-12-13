@@ -2,19 +2,23 @@
   import { onDestroy, onMount } from 'svelte';
   import { Icone } from '@ja/ui';
   import { sementeNova } from '@ja/contrato';
-  import { NOMES_REGRAS, candidatos, casasProibidas, dicaSudoku, type DicaSudoku, type Dificuldade, type Quebra, type Regra } from '@ja/nucleo-grade/sudoku';
+  import { NOMES_REGRAS, candidatos, casasProibidas, conflitos, dicaSudoku, type DicaSudoku, type Dificuldade, type Quebra, type Regra } from '@ja/nucleo-grade/sudoku';
   import Casca from '../../lib/jogo/Casca.svelte';
   import Dialogo from '../../lib/jogo/Dialogo.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
   import { lerPreferencias, salvarPreferencias, vibrar, sentir, tremer } from '../../lib/jogo/partida.ts';
+  import { TEMPO_SEGURAR } from '../../lib/jogo/segurar.ts';
 
-  interface Estado { grade: number[]; notas: number[]; erros: number }
+  /** `semVidas`: regra extra "Sem vidas" (13/12/2026). `dicas`: quantas dicas foram pedidas (contam mesmo sem aplicar). */
+  interface Estado { grade: number[]; notas: number[]; erros: number; semVidas?: boolean; dicas?: number }
 
   const ID = 'sudoku';
   /** Vidas (pedido do André, 02/12/2026): o terceiro erro acaba a partida; desfazer não devolve a vida. */
   const VIDAS = 3;
-  const s = new Sessao<Quebra, Estado>(ID, { manter: (atual, volta) => ({ ...volta, erros: Math.max(atual.erros, volta.erros) }) });
+  const s = new Sessao<Quebra, Estado>(ID, { manter: (atual, volta) => ({ ...volta, erros: Math.max(atual.erros, volta.erros), dicas: Math.max(atual.dicas ?? 0, volta.dicas ?? 0) }) });
+  /** Regra extra sem efeito no gerador: a partida não tem vidas (erros não contam nem travam; só os conflitos com as regras ficam em vermelho). */
+  const SEM_VIDAS = 'sem-vidas';
   const TODAS: Regra[] = ['diagonais', 'anti-rei', 'anti-cavalo', 'nao-consecutivo', 'killer', 'kropki', 'xv', 'par-impar', 'termometro'];
   const DIFS: { id: Dificuldade; nome: string }[] = [
     { id: 'facil', nome: 'Fácil' }, { id: 'medio', nome: 'Médio' }, { id: 'dificil', nome: 'Difícil' },
@@ -33,8 +37,8 @@
   let modoNotas = $state(false);
   /** Regra aberta na folha de explicação. */
   let regraAberta = $state<Regra | null>(null);
-  /** Regras marcadas na escolha. */
-  let marcadas = $state<Regra[]>([]);
+  /** Regras marcadas na escolha (as do gerador e o "Sem vidas"). */
+  let marcadas = $state<(Regra | typeof SEM_VIDAS)[]>([]);
   /** Dígito travado (tocar e segurar no teclado): cada casa tocada recebe o número ou a nota, conforme o modo Notas. */
   let travado = $state(0);
   let segurou = false;
@@ -43,25 +47,52 @@
   const q = $derived(s.quebra);
   const e = $derived(s.estado);
   /** Números do jogador que não são os da solução: ficam em vermelho e travam o resto até sumirem. */
-  const erradas = $derived(q && e ? new Set(e.grade.map((v, i) => (v && !q.dadas[i] && v !== q.solucao[i] ? i : -1)).filter((i) => i >= 0)) : new Set<number>());
-  /** Com um número errado na grade, só a casa dele aceita mudança (apagar, desfazer ou trocar o número). */
+  const semVidas = $derived(!!e?.semVidas);
+  /** Sem vidas, o app não conta o número errado: só mostra os conflitos com as regras (repetido na linha, soma passada...). */
+  const erradas = $derived(q && e ? (e.semVidas
+    ? new Set([...conflitos(q.regras, e.grade, q)].filter((i) => !q.dadas[i]))
+    : new Set(e.grade.map((v, i) => (v && !q.dadas[i] && v !== q.solucao[i] ? i : -1)).filter((i) => i >= 0))) : new Set<number>());
+  /** Com um número errado na grade, só a casa dele aceita mudança (apagar, desfazer ou trocar o número). Sem vidas, nada trava. */
   function travadoPorErro(casa = -1): boolean {
-    if (!erradas.size || erradas.has(casa)) return false;
+    if (semVidas || !erradas.size || erradas.has(casa)) return false;
     window.OpenDesign.toast({ texto: 'Apague ou desfaça o número errado (em vermelho) antes de continuar.' });
     vibrar(30);
     return true;
   }
+  /*
+   * Dica inteligente (13/12/2026): a dedução vem em passos, mostrados no próprio tabuleiro (candidatos de
+   * cada casa, áreas e casas do raciocínio, candidatos que saem riscados em vermelho). No último passo, o
+   * jogador aplica a jogada ou não; a dica conta como usada nos dois casos. Sem vidas e com número errado
+   * na grade, a dica aponta o número errado.
+   */
   let dica = $state<DicaSudoku | null>(null);
-  const destaqueDica = $derived(new Set(dica?.destaque ?? []));
+  let dicaErro = $state(-1);
+  let passoDica = $state(0);
+  const passo = $derived(dica?.passos[passoDica] ?? null);
+  const emDica = $derived(!!dica || dicaErro >= 0);
+  const areaDica = $derived(new Set(passo?.unidades.flat() ?? []));
+  const chaveDica = $derived(new Set(passo?.chave ?? (dicaErro >= 0 ? [dicaErro] : [])));
+  const elimDica = $derived(new Set((passo?.eliminadas ?? []).map(([c, d]) => c * 10 + d)));
+  const marcDica = $derived(new Set((passo?.marcados ?? []).map(([c, d]) => c * 10 + d)));
   function pedirDica() {
     if (!q || !e || s.terminou || travadoPorErro()) return;
-    dica = dicaSudoku(q.regras, e.grade, q, q.solucao);
-    if (dica) { selecionada = dica.casa; grupo = [dica.casa]; }
+    const errada = e.grade.findIndex((v, i) => v && !q.dadas[i] && v !== q.solucao[i]);
+    const d = errada >= 0 ? null : dicaSudoku(q.regras, e.grade, q, q.solucao);
+    if (errada < 0 && !d) return;
+    s.mudar({ ...e, dicas: (e.dicas ?? 0) + 1 }, false);
+    travado = 0;
+    grupo = [];
+    selecionada = -1;
+    passoDica = 0;
+    dicaErro = errada;
+    dica = d;
   }
+  function fecharDica() { dica = null; dicaErro = -1; }
   function usarDica() {
-    const d = dica;
-    dica = null;
-    if (d) { modoNotas = false; escrever(d.digito, d.casa, true); }
+    const d = dica, err = dicaErro;
+    fecharDica();
+    if (err >= 0 && e) { selecionada = err; grupo = [err]; apagar(); return; }
+    if (d) { modoNotas = false; selecionada = d.casa; grupo = [d.casa]; escrever(d.digito, d.casa, true); }
   }
   /** Quantos de cada dígito ainda faltam na grade. */
   const faltam = $derived(DIGITOS.map((d) => (e ? Math.max(0, 9 - e.grade.filter((v) => v === d).length) : 9)));
@@ -77,7 +108,9 @@
     'Ao escolher uma casa, ficam em cinza todas as casas que não podem ter o mesmo número que ela, pelas regras da partida.',
     'O dígito escolhido fica destacado no tabuleiro, nos números e nas notas.',
     `Você tem ${VIDAS} vidas: cada número que não é o da solução fica em vermelho e custa uma vida (desfazer não devolve). Com um número errado na grade, apague ou desfaça antes de continuar. No terceiro erro, a partida acaba.`,
-    'Travou? O botão Dica mostra a próxima jogada possível e o raciocínio que leva a ela.',
+    'Travou? O botão Dica analisa o tabuleiro e mostra, no próprio tabuleiro, uma dedução que leva ao próximo número: em passos, quando ela precisa de mais de uma técnica. No fim, você escolhe se aplica a jogada; a dica conta como usada de qualquer jeito.',
+    'Para escolher várias casas, arraste o dedo por elas ou toque e segure numa casa e depois em outras (mesmo longe). Com várias casas escolhidas, o número ou a nota vai para todas.',
+    'Regras: sem nada marcado, é o jogo normal. Cada regra marcada (incluindo "Sem vidas", em que os erros não contam) modifica a partida.',
     'O botão de notas preenche as anotações de todas as casas vazias: só os candidatos possíveis (pelos números da grade e pelas regras extras, como a ordem do termômetro e as somas do killer) ou de 1 a 9.',
   ]);
 
@@ -87,27 +120,29 @@
   /** Casas que não podem repetir o dígito de cada casa (linha, coluna, caixa e regras extras). */
   const proibidas = $derived(q ? casasProibidas(q.regras, q).map((v) => new Set(v)) : []);
   function relacionada(i: number, casa = selecionada) {
-    if (casa < 0 || i === casa || varias) return false;
+    if (casa < 0 || i === casa || varias || emDica) return false;
     return proibidas[casa]?.has(i) ?? (linha(i) === linha(casa) || coluna(i) === coluna(casa) || caixa(i) === caixa(casa));
   }
   const editavel = $derived(!!q && !!e && selecionada >= 0 && !q.dadas[selecionada] && !s.terminou);
 
-  function escolher(id: string) {
-    const regras: Regra[] = id === 'combinado' ? TODAS.filter((r) => marcadas.includes(r)) : PREDEF[id] ?? [];
-    void salvarPreferencias(ID, { dificuldade, marcadas: [...marcadas] });
+  function escolher() {
+    const regras: Regra[] = TODAS.filter((r) => marcadas.includes(r));
+    const sv = marcadas.includes(SEM_VIDAS);
+    void salvarPreferencias(ID, { dificuldade, marcadas: [...marcadas], modoNovo: true });
     const nomeDif = DIFS.find((d) => d.id === dificuldade)!.nome;
-    const nome = regras.length ? regras.map((r) => NOMES_REGRAS[r].nome).join(' + ') : 'Clássico';
+    const nome = [...(regras.length ? regras.map((r) => NOMES_REGRAS[r].nome) : ['Clássico']), ...(sv ? ['Sem vidas'] : [])].join(' + ');
     selecionada = -1;
     grupo = [];
     ativo = 0;
     travado = 0;
-    void s.comecar(`${regras.length ? regras.join('+') : 'classico'}-${dificuldade}`, `${nome}, ${nomeDif}`, async () => {
+    fecharDica();
+    void s.comecar(`${regras.length ? regras.join('+') : 'classico'}${sv ? '+sem-vidas' : ''}-${dificuldade}`, `${nome}, ${nomeDif}`, async () => {
       const quebra = await gerarNoFundo<Quebra>('sudoku', () => ({ regras, dificuldade, semente: sementeNova(), prazo: 5000 }));
-      return { quebra, estado: { grade: quebra.dadas.slice(), notas: new Array(81).fill(0), erros: 0 } };
+      return { quebra, estado: { grade: quebra.dadas.slice(), notas: new Array(81).fill(0), erros: 0, semVidas: sv, dicas: 0 } };
     });
   }
 
-  function alternarRegra(r: Regra) {
+  function alternarRegra(r: Regra | typeof SEM_VIDAS) {
     marcadas = marcadas.includes(r) ? marcadas.filter((x) => x !== r) : [...marcadas, r];
   }
 
@@ -125,17 +160,17 @@
     else {
       grade[casa] = d;
       notas[casa] = 0;
-      if (q.solucao[casa] !== d) { erros++; sentir('erro'); tremer(document.querySelector('.ja-sudoku')); } else sentir('peca');
+      if (q.solucao[casa] !== d && !e.semVidas) { erros++; sentir('erro'); tremer(document.querySelector('.ja-sudoku')); } else sentir('peca');
       // Tira a nota desse dígito das casas que não podem repetir o número.
       for (let i = 0; i < 81; i++) if (relacionada(i, casa)) notas[i] &= ~(1 << d);
     }
-    s.mudar({ grade, notas, erros }, guardar);
+    s.mudar({ ...e, grade, notas, erros }, guardar);
     fimDaJogada(grade, erros);
   }
 
   function fimDaJogada(grade: number[], erros: number) {
     if (!q) return;
-    if (erros >= VIDAS) void s.terminar('derrota');
+    if (erros >= VIDAS && !e?.semVidas) void s.terminar('derrota');
     else if (grade.every((v, i) => v === q.solucao[i])) void s.terminar('vitoria');
   }
 
@@ -168,19 +203,42 @@
         if (grade[c] === d) continue;
         grade[c] = d;
         notas[c] = 0;
-        if (q.solucao[c] !== d) erros++;
+        if (q.solucao[c] !== d && !e.semVidas) erros++;
         for (const v of proibidas[c] ?? []) notas[v] &= ~(1 << d);
       }
       if (erros > e.erros) vibrar(40);
     }
-    s.mudar({ grade, notas, erros });
+    s.mudar({ ...e, grade, notas, erros });
     fimDaJogada(grade, erros);
   }
 
-  // Arrastar sem dígito travado: escolhe as casas do caminho (seleção livre).
+  /*
+   * Seleção de várias casas (13/12/2026):
+   *  - arrastar o dedo (com ou sem segurar antes) escolhe as casas do caminho;
+   *  - tocar e segurar numa casa a soma à seleção (ou tira, se já estava); segurar em outra, mesmo longe, soma também;
+   *  - depois de um toque longo, o arrasto soma o caminho à seleção em vez de começar outra.
+   * Com várias casas, o dígito escrito vale para todas e a seleção continua.
+   */
   let escolhendo = false;
   let arrastou = false;
   let inicioEscolha = -1;
+  let somar = false;
+  let temporizadorCasa: ReturnType<typeof setTimeout> | undefined;
+  function seguraCasa(i: number) {
+    temporizadorCasa = undefined;
+    if (!escolhendo || arrastou || !q || !e) return;
+    vibrar(25);
+    ignorarClique = true;
+    somar = true;
+    const base = grupo.length ? grupo : selecionada >= 0 ? [selecionada] : [];
+    if (base.includes(i) && base.length > 1) {
+      grupo = base.filter((c) => c !== i);
+      selecionada = grupo[grupo.length - 1];
+    } else {
+      grupo = base.includes(i) ? base : [...base, i];
+      selecionada = i;
+    }
+  }
   // Arrastar com um dígito travado: aplica (ou apaga, se a primeira casa já tinha) em todas as casas do caminho.
   let arrasto: { quer: boolean; feitas: Set<number>; guardou: boolean } | null = null;
   let ignorarClique = false;
@@ -201,10 +259,14 @@
     if (!e || !q || s.terminou || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
     const i = casaNoPonto(ev.clientX, ev.clientY);
     if (i < 0) return;
+    if (emDica) return;
     if (!travado) {
       escolhendo = true;
       arrastou = false;
+      somar = false;
       inicioEscolha = i;
+      clearTimeout(temporizadorCasa);
+      temporizadorCasa = setTimeout(() => seguraCasa(i), TEMPO_SEGURAR);
       (ev.currentTarget as HTMLElement).setPointerCapture(ev.pointerId);
       return;
     }
@@ -218,8 +280,13 @@
     if (escolhendo) {
       const i = casaNoPonto(ev.clientX, ev.clientY);
       if (i < 0 || (arrastou && grupo.includes(i)) || (!arrastou && i === inicioEscolha)) return;
-      // Só vira seleção múltipla quando o dedo sai da primeira casa.
-      if (!arrastou) { arrastou = true; grupo = [inicioEscolha]; }
+      // Só vira seleção múltipla quando o dedo sai da primeira casa. Depois de um toque longo, o caminho soma à seleção.
+      if (!arrastou) {
+        arrastou = true;
+        clearTimeout(temporizadorCasa);
+        grupo = somar ? (grupo.includes(inicioEscolha) ? grupo : [...grupo, inicioEscolha]) : [inicioEscolha];
+      }
+      if (grupo.includes(i)) return;
       grupo = [...grupo, i];
       selecionada = i;
       ignorarClique = true;
@@ -229,7 +296,14 @@
     const i = casaNoPonto(ev.clientX, ev.clientY);
     if (i >= 0) aplicarTravado(i);
   }
-  function fimArrasto() {
+  function fimArrasto(ev?: PointerEvent) {
+    clearTimeout(temporizadorCasa);
+    // Toque simples (sem arrastar nem segurar): com a captura do ponteiro na grade, o clique pode não chegar à casa.
+    if (ev?.type === 'pointerup' && escolhendo && !arrastou && !somar && inicioEscolha >= 0) {
+      ignorarClique = false;
+      tocarCasa(inicioEscolha);
+      ignorarClique = true;
+    }
     escolhendo = false;
     arrasto = null;
     // O clique que vem depois do toque já foi tratado pelo arrasto.
@@ -261,6 +335,7 @@
 
   function tocarCasa(i: number) {
     if (ignorarClique) { ignorarClique = false; return; }
+    if (emDica) return;
     selecionada = i;
     grupo = [i];
     if (travado) {
@@ -299,7 +374,7 @@
   }
 
   function aoTecla(ev: KeyboardEvent) {
-    if (s.fase !== 'jogo') return;
+    if (s.fase !== 'jogo' || emDica) return;
     if (/^[1-9]$/.test(ev.key) && varias) { aplicarNoGrupo(Number(ev.key), modoNotas || ev.shiftKey || ev.altKey); return; }
     if (/^[1-9]$/.test(ev.key)) { if (ev.shiftKey || ev.altKey) anotar(Number(ev.key)); else escrever(Number(ev.key)); return; }
     if (ev.key === 'Backspace' || ev.key === 'Delete' || ev.key === '0') { apagar(); return; }
@@ -347,36 +422,27 @@
     termometro: 'Do bulbo para a ponta, cada dígito é maior que o anterior: 2, 5, 8.',
   };
 
-  // Predefinições (pedido de 03/12/2026) e a combinação livre, cujas regras ficam na folha "Combinação".
-  const resumoRegras = $derived(marcadas.length ? `${marcadas.length} ${marcadas.length === 1 ? 'regra' : 'regras'}` : 'Nenhuma');
-  const PREDEF: Record<string, Regra[]> = { classico: [], diagonal: ['diagonais'], killer: ['killer'], 'anti-cavalo': ['anti-cavalo'] };
-  const opcoes = [
-    { id: 'classico', titulo: 'Clássico', descricao: 'Linha, coluna e caixa sem repetir' },
-    { id: 'diagonal', titulo: 'Diagonal', descricao: 'As duas diagonais também sem repetir' },
-    { id: 'killer', titulo: 'Killer', descricao: 'Grupos com a soma indicada' },
-    { id: 'anti-cavalo', titulo: 'Anti-cavalo', descricao: 'Iguais nunca a um pulo de cavalo' },
-    { id: 'combinado', titulo: 'Combinar regras', descricao: 'Você marca as regras em "Combinação"' },
-  ];
+  /*
+   * Escolha do modo (13/12/2026): uma opção só ("Jogar"); à esquerda do botão Regras, um rótulo diz
+   * "Jogo normal" ou quantas modificações a partida terá. Marcou regras, a partida já sai modificada;
+   * para jogar uma regra sozinha, basta marcar só ela.
+   */
+  const nModificacoes = $derived(marcadas.length);
+  const rotuloModo = $derived({ titulo: 'Partida', valor: nModificacoes === 0 ? 'Jogo normal' : nModificacoes === 1 ? '1 modificação' : `${nModificacoes} modificações` });
+  const resumoRegras = $derived(marcadas.length ? [...TODAS.filter((r) => marcadas.includes(r)).map((r) => NOMES_REGRAS[r].nome), ...(marcadas.includes(SEM_VIDAS) ? ['Sem vidas'] : [])].join(', ') : 'Nenhuma');
+  const opcoes = [{ id: 'jogar', titulo: 'Sudoku', descricao: 'Com as regras marcadas' }];
 
   // Desenho das pistas: pontos, termômetros e marcas de par e ímpar.
   const centroCasa = (c: number): [number, number] => [coluna(c) + 0.5, linha(c) + 0.5];
 
-  // Clássico por padrão (pedido de 05/12/2026). Uma vez só, esquece a escolha guardada de antes,
-  // que quase sempre era o Killer (a opção do meio, padrão antigo).
-  try {
-    if (!localStorage.getItem('ja-escolha:sudoku:classico')) {
-      localStorage.removeItem('ja-escolha:sudoku');
-      localStorage.setItem('ja-escolha:sudoku:classico', '1');
-    }
-  } catch { /* sem armazenamento */ }
-
   onMount(async () => {
-    const pref = await lerPreferencias(ID, { dificuldade: 'medio' as Dificuldade, marcadas: [] as Regra[] });
+    const pref = await lerPreferencias(ID, { dificuldade: 'medio' as Dificuldade, marcadas: [] as (Regra | typeof SEM_VIDAS)[], modoNovo: false });
     dificuldade = pref.dificuldade;
-    marcadas = (pref.marcadas ?? []).filter((r) => TODAS.includes(r));
+    // As marcas antigas eram da "Combinação", que só valia quando escolhida; no modo novo, marcar já modifica a partida.
+    marcadas = pref.modoNovo ? (pref.marcadas ?? []).filter((r) => r === SEM_VIDAS || TODAS.includes(r as Regra)) : [];
     await s.carregar();
   });
-  onDestroy(() => { clearTimeout(temporizador); s.destruir(); });
+  onDestroy(() => { clearTimeout(temporizador); clearTimeout(temporizadorCasa); s.destruir(); });
 </script>
 
 <svelte:window onkeydown={aoTecla} />
@@ -420,7 +486,8 @@
   </svg>
 {/snippet}
 
-<Casca sessao={s} titulo="Sudoku" errosFim={e?.erros} {comoJogar} {opcoes} aoEscolher={escolher} tituloEscolha="Regras" tituloExtras="Combinação" resumoExtras={resumoRegras} opcaoPadrao="classico" semDesfazer>
+<Casca sessao={s} titulo="Sudoku" errosFim={semVidas ? undefined : e?.erros} {comoJogar} {opcoes} aoEscolher={escolher} tituloExtras="Regras" resumoExtras={resumoRegras} rotuloExtras={rotuloModo} semDesfazer
+  detalhesFim={e?.dicas ? [['Dicas', String(e.dicas)]] : []}>
   {#snippet antesDaEscolha()}
     <div class="segmentado ja-segmentado-largo" role="group" aria-label="Dificuldade">
       {#each DIFS as d (d.id)}
@@ -429,8 +496,12 @@
     </div>
   {/snippet}
   {#snippet depoisDaEscolha()}
-    <p class="ja-dica ja-sem-margem">Valem quando a partida é "Combinar regras".</p>
+    <p class="ja-dica ja-sem-margem">Sem nada marcado, é o jogo normal. Cada regra marcada modifica a partida; para jogar uma regra sozinha, marque só ela.</p>
     <div class="ja-regras-lista">
+      <label class="ja-regra">
+        <span class="escolha"><input type="checkbox" checked={marcadas.includes(SEM_VIDAS)} onchange={() => alternarRegra(SEM_VIDAS)} /></span>
+        <span class="linha-texto"><span class="linha-titulo">Sem vidas</span><span class="linha-descricao">Erros não custam vida nem são avisados: só ficam em vermelho os números que quebram uma regra.</span></span>
+      </label>
       {#each TODAS as r (r)}
         <label class="ja-regra">
           <span class="escolha"><input type="checkbox" checked={marcadas.includes(r)} onchange={() => alternarRegra(r)} /></span>
@@ -442,9 +513,13 @@
   {#snippet faixa()}
     {#if e}
       <span class="ja-faixa-texto">{nomeDificuldade || 'Sudoku'}</span>
-      <span class="ja-vidas" aria-label="Vidas: {Math.max(0, VIDAS - e.erros)} de {VIDAS}">
-        {#each Array(VIDAS) as _, k (k)}<span class="ja-vida" data-perdida={k >= VIDAS - e.erros || undefined}><Icone nome="heart" preenchido={k < VIDAS - e.erros} /></span>{/each}
-      </span>
+      {#if e.semVidas}
+        <span class="ja-faixa-texto texto-2">Sem vidas</span>
+      {:else}
+        <span class="ja-vidas" aria-label="Vidas: {Math.max(0, VIDAS - e.erros)} de {VIDAS}">
+          {#each Array(VIDAS) as _, k (k)}<span class="ja-vida" data-perdida={k >= VIDAS - e.erros || undefined}><Icone nome="heart" preenchido={k < VIDAS - e.erros} /></span>{/each}
+        </span>
+      {/if}
     {/if}
   {/snippet}
   {#if q && e}
@@ -458,7 +533,7 @@
       </div>
     {/if}
     <div class="ja-centro">
-      <div class="ja-sudoku" role="grid" tabindex="-1" aria-label="Grade do Sudoku" data-travado={travado ? '' : undefined}
+      <div class="ja-sudoku" role="grid" tabindex="-1" aria-label="Grade do Sudoku" data-travado={travado ? '' : undefined} data-em-dica={emDica || undefined}
         onpointerdown={iniciarArrasto} onpointermove={moverArrasto} onpointerup={fimArrasto} onpointercancel={fimArrasto}>
         {#each e.grade as v, i (i)}
           {@const dada = q.dadas[i] > 0}
@@ -469,10 +544,12 @@
             data-selecionada={selecionada === i || (varias && grupo.includes(i)) || undefined}
             data-relacionada={relacionada(i) || undefined}
             data-i={i}
-            data-mesmo={(v && ativo === v) || undefined}
+            data-mesmo={(v && ativo === v && !emDica) || undefined}
             data-dada={dada || undefined}
             data-erro={erradas.has(i) || undefined}
-            data-dica={destaqueDica.has(i) || undefined}
+            data-dica-area={areaDica.has(i) || undefined}
+            data-dica-chave={chaveDica.has(i) || undefined}
+            data-dica-alvo={(passo?.colocar?.casa === i) || undefined}
             data-soma={soma !== undefined || undefined}
             data-bd={(coluna(i) % 3 === 2 && coluna(i) < 8) || undefined}
             data-bb={(linha(i) % 3 === 2 && linha(i) < 8) || undefined}
@@ -480,8 +557,15 @@
             onclick={() => tocarCasa(i)}
           >
             {#if soma !== undefined}<span class="ja-sudoku-soma">{soma}</span>{/if}
-            {#if v}
+            {#if passo && passo.colocar?.casa === i}
+              <span class="ja-sudoku-valor ja-dica-numero">{passo.colocar.digito}</span>
+            {:else if v}
               <span class="ja-sudoku-valor">{v}</span>
+            {:else if passo}
+              <!-- Na dica, as notas são os candidatos calculados; os que saem neste passo ficam riscados em vermelho. -->
+              <span class="ja-sudoku-notas ja-dica-notas">
+                {#each DIGITOS as d (d)}<span data-elim={elimDica.has(i * 10 + d) || undefined} data-marcado={marcDica.has(i * 10 + d) || undefined}>{passo.candidatos[i] & (1 << d) ? d : ''}</span>{/each}
+              </span>
             {:else if e.notas[i]}
               <span class="ja-sudoku-notas">
                 {#each DIGITOS as d (d)}<span data-ativa={(ativo === d && e.notas[i] & (1 << d)) || undefined}>{e.notas[i] & (1 << d) ? d : ''}</span>{/each}
@@ -520,6 +604,39 @@
       </div>
     </div>
 
+    {#if emDica}
+      <div class="ja-dica-painel" role="region" aria-label="Dica">
+        {#if dica && passo}
+          {@const ultimo = passoDica === dica.passos.length - 1}
+          <div class="ja-dica-topo">
+            <span class="etiqueta">{dica.passos.length > 1 ? `Passo ${passoDica + 1} de ${dica.passos.length} · ` : ''}{passo.tecnica}</span>
+            <button class="botao botao-terciario botao-icone" type="button" aria-label="Fechar a dica sem aplicar" onclick={fecharDica}><Icone nome="x" /></button>
+          </div>
+          <p class="ja-dica-frase">{passo.frase}</p>
+          {#if passo.eliminadas.length}<p class="ja-dica-legenda"><span class="ja-dica-amostra" data-elim>4</span> sai · <span class="ja-dica-amostra" data-marcado>4</span> mostra o motivo</p>{/if}
+          {#if dica.passos.length > 1}
+            <div class="ja-dica-pontos" aria-hidden="true">{#each dica.passos as _, k (k)}<span data-atual={k === passoDica || undefined}></span>{/each}</div>
+          {/if}
+          <div class="ja-dica-nav">
+            {#if passoDica > 0}<button class="botao" type="button" onclick={() => passoDica--}><Icone nome="chevron-left" /><span>Anterior</span></button>{/if}
+            {#if !ultimo}
+              <button class="botao botao-primario" type="button" onclick={() => passoDica++}><span>Próximo</span><Icone nome="chevron-right" /></button>
+            {:else}
+              <button class="botao" type="button" onclick={fecharDica}><span>Não aplicar</span></button>
+              <button class="botao botao-primario" type="button" onclick={usarDica}><Icone nome="check" /><span>Aplicar o {dica.digito}</span></button>
+            {/if}
+          </div>
+        {:else if dicaErro >= 0}
+          <div class="ja-dica-topo"><span class="etiqueta">Número errado</span>
+            <button class="botao botao-terciario botao-icone" type="button" aria-label="Fechar a dica" onclick={fecharDica}><Icone nome="x" /></button></div>
+          <p class="ja-dica-frase">Este número está errado: não é o da solução. Apague antes de seguir.</p>
+          <div class="ja-dica-nav">
+            <button class="botao" type="button" onclick={fecharDica}><span>Deixar</span></button>
+            <button class="botao botao-primario" type="button" onclick={usarDica}><Icone nome="eraser" /><span>Apagar</span></button>
+          </div>
+        {/if}
+      </div>
+    {:else}
     <div class="ja-sudoku-controles">
       <div class="ja-sudoku-acoes">
         <button class="ja-sudoku-acao" type="button" disabled={!s.podeDesfazer || !!s.terminou} onclick={() => s.desfazer()}><Icone nome="arrow-back-up" /><span>Desfazer</span></button>
@@ -541,6 +658,7 @@
         {/each}
       </div>
     </div>
+    {/if}
   {/if}
 </Casca>
 
@@ -550,35 +668,6 @@
       {@render desenhoRegra(regraAberta, true)}
       <p>{NOMES_REGRAS[regraAberta].descricao}</p>
       <p class="ja-dica">{EXEMPLOS[regraAberta]}</p>
-    </div>
-  {/if}
-</Dialogo>
-
-<Dialogo aberto={dica !== null} titulo={dica ? dica.tecnica : ''} folha aoFechar={() => (dica = null)}>
-  {#if dica && e}
-    {@const elim = new Set(dica.eliminadas.map(([c, d]) => c * 10 + d))}
-    <!-- Mini tabuleiro da dica: as notas certas em todas as casas vazias, o número a colocar em destaque
-         e, em vermelho e riscadas, as notas que o raciocínio elimina. -->
-    <div class="ja-dica-grade" aria-hidden="true">
-      {#each e.grade as v, i (i)}
-        <span class="ja-dica-casa" data-alvo={i === dica.casa || undefined} data-destaque={destaqueDica.has(i) || undefined}
-          data-borda-d={i % 9 === 2 || i % 9 === 5 || undefined} data-borda-b={Math.floor(i / 9) === 2 || Math.floor(i / 9) === 5 || undefined}>
-          {#if v}<b>{v}</b>
-          {:else if i === dica.casa}<b class="ja-dica-numero">{dica.digito}</b>
-          {:else}
-            <span class="ja-dica-notas">
-              {#each DIGITOS as d (d)}<i data-elim={elim.has(i * 10 + d) || undefined}>{dica.candidatos[i] & (1 << d) || elim.has(i * 10 + d) ? d : ''}</i>{/each}
-            </span>
-          {/if}
-        </span>
-      {/each}
-    </div>
-    <p>{dica.explicacao}</p>
-    {#if dica.eliminadas.length}<p class="ja-dica ja-sem-margem">Em vermelho, as notas que saem pelo raciocínio.</p>{/if}
-    <p class="ja-sem-margem"><strong>Colocar o {dica.digito} na casa destacada?</strong></p>
-    <div class="grupo-acoes">
-      <button class="botao" type="button" onclick={() => (dica = null)}><span>Agora não</span></button>
-      <button class="botao botao-primario" type="button" onclick={usarDica}><Icone nome="pencil" /><span>Colocar o {dica.digito}</span></button>
     </div>
   {/if}
 </Dialogo>

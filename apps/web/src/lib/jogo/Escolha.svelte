@@ -31,8 +31,10 @@
     resumoExtras?: string;
     /** Opção que vem marcada sem escolha guardada (o normal é a do meio). */
     opcaoPadrao?: string;
+    /** Rótulo (não botão) à esquerda do botão das opções extras: diz como a partida vai ser ("Jogo normal", "2 modificações"). */
+    rotuloExtras?: { titulo: string; valor: string };
   }
-  let { titulo = 'Partida', opcoes, aoEscolher, aoComoJogar, antes, noPe, extras, tituloExtras = 'Opções', resumoExtras = '', opcaoPadrao }: Props = $props();
+  let { titulo = 'Partida', opcoes, aoEscolher, aoComoJogar, antes, noPe, extras, tituloExtras = 'Opções', resumoExtras = '', opcaoPadrao, rotuloExtras }: Props = $props();
   const id = rota.caminho.replace(/^\/jogo\//, '').split('?')[0];
 
   /*
@@ -128,6 +130,9 @@
         <button class="ja-chip-opcao" type="button" onclick={() => (folha = 'sub')}>
           <small>{modoAtual.subTitulo}</small><span>{subAtual?.titulo}</span><Icone nome="chevron-up" />
         </button>
+      {/if}
+      {#if rotuloExtras}
+        <div class="ja-rotulo-opcao" aria-live="polite"><small>{rotuloExtras.titulo}</small><span>{rotuloExtras.valor}</span></div>
       {/if}
       {#if extras}
         <button class="ja-chip-opcao" type="button" onclick={() => (folha = 'extras')}>

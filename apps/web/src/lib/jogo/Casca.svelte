@@ -26,6 +26,10 @@
     resumoExtras?: string;
     /** Opção que vem marcada sem escolha guardada (o normal é a do meio). */
     opcaoPadrao?: string;
+    /** Rótulo à esquerda do botão de extras na tela antes do jogo. */
+    rotuloExtras?: { titulo: string; valor: string };
+    /** Linhas a mais no fim de jogo (ex.: dicas usadas). */
+    detalhesFim?: [string, string][];
     /** Erros da partida, mostrados no fim (jogos que contam erros). */
     errosFim?: number;
     /** Texto do fim de jogo (o tempo aparece sempre, salvo semRelogio). */
@@ -48,7 +52,7 @@
     children: Snippet;
   }
   let {
-    sessao, titulo, comoJogar, opcoes, aoEscolher, tituloEscolha, antesDaEscolha, depoisDaEscolha, tituloExtras, resumoExtras, opcaoPadrao, errosFim, textoFim, tituloFim, fimNeutro = false,
+    sessao, titulo, comoJogar, opcoes, aoEscolher, tituloEscolha, antesDaEscolha, depoisDaEscolha, tituloExtras, resumoExtras, opcaoPadrao, rotuloExtras, detalhesFim = [], errosFim, textoFim, tituloFim, fimNeutro = false,
     semDesfazer = false, aoDesfazer, semRelogio = false, faixa, centro, rodape, exemplo, children,
   }: Props = $props();
   let ajuda = $state(false);
@@ -87,7 +91,7 @@
 
 <TelaJogo {titulo} {comoJogar} {exemplo} bind:ajudaAberta={ajuda} aoNova={sessao.fase === 'jogo' ? reiniciar : undefined}>
   {#if (sessao.fase === 'retomar' && sessao.pendente) || (sessao.fase === 'escolha' && (!unica || sessao.erro))}
-    <Escolha titulo={tituloEscolha} {opcoes} aoEscolher={escolherNova} aoComoJogar={() => (ajuda = true)} noPe={antesDaEscolha} extras={depoisDaEscolha} {tituloExtras} {resumoExtras} {opcaoPadrao}>
+    <Escolha titulo={tituloEscolha} {opcoes} aoEscolher={escolherNova} aoComoJogar={() => (ajuda = true)} noPe={antesDaEscolha} extras={depoisDaEscolha} {tituloExtras} {resumoExtras} {opcaoPadrao} {rotuloExtras}>
       {#snippet antes()}
         {#if sessao.fase === 'retomar' && sessao.pendente}
           <div class="ja-continuar-meio">
@@ -131,7 +135,7 @@
         tipo={fimNeutro && sessao.terminou !== 'vitoria' ? 'info' : sessao.terminou}
         titulo={tituloFim ?? (sessao.recorde ? 'Novo recorde!' : '')}
         texto={textoFim}
-        detalhes={[...(semRelogio ? [] : [['Tempo', formatarTempo(sessao.relogio.ms)] as [string, string]]), ...(errosFim != null ? [['Erros', String(errosFim)] as [string, string]] : [])]}
+        detalhes={[...(semRelogio ? [] : [['Tempo', formatarTempo(sessao.relogio.ms)] as [string, string]]), ...(errosFim != null ? [['Erros', String(errosFim)] as [string, string]] : []), ...detalhesFim]}
         aoNova={() => sessao.nova()}
         {aoDeNovo}
       />
