@@ -1879,3 +1879,26 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 .ja-lt .ja-lt-cartao + .ja-lt-cartao { margin-top: var(--e-1); }
 @keyframes ja-lt-entra { from { transform: scale(0.96); box-shadow: 0 0 0 3px var(--primaria-texto); } }
 @media (prefers-reduced-motion: reduce) { .ja-lt-cartao[data-novo] { animation: none; } }
+
+/* Conexões (13/12/2026): cores por dificuldade, do amarelo ao roxo. */
+.ja-cx-grupos { display: flex; flex-direction: column; gap: var(--e-1); }
+.ja-cx-grupo { --cx: var(--primitive-color-gold-action); --cx-sobre: var(--primitive-color-gold-on-action); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: var(--e-2) var(--e-3); border-radius: var(--raio-controle); background: var(--cx); color: var(--cx-sobre); text-align: center; animation: ja-cx-entra 0.35s ease-out; }
+.ja-cx-grupo[data-cor="2"] { --cx: var(--primitive-color-emerald-action); --cx-sobre: var(--primitive-color-emerald-on-action); }
+.ja-cx-grupo[data-cor="3"] { --cx: var(--primitive-color-abyssal-action); --cx-sobre: var(--primitive-color-abyssal-on-action); }
+.ja-cx-grupo[data-cor="4"] { --cx: var(--primitive-color-violet-action); --cx-sobre: var(--primitive-color-violet-on-action); }
+.ja-cx-grupo[data-revelado] { opacity: 0.6; }
+.ja-cx-grupo strong { font: 700 14px/18px var(--font-interface); text-transform: uppercase; letter-spacing: 0.02em; }
+.ja-cx-grupo span { font: 500 14px/18px var(--font-interface); }
+@keyframes ja-cx-entra { from { transform: scale(0.94); opacity: 0.4; } }
+.ja-cx-mesa { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e-1); }
+.ja-cx-mesa[data-tremendo] { animation: ja-cx-treme 0.35s; }
+@keyframes ja-cx-treme { 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); } }
+@media (prefers-reduced-motion: reduce) { .ja-cx-mesa[data-tremendo], .ja-cx-grupo { animation: none; } }
+.ja-cx-palavra { min-width: 0; aspect-ratio: 1 / 0.8; padding: 2px; border: 0; border-radius: var(--raio-controle); background: var(--superficie-elevada); color: var(--texto); font: 700 13px/15px var(--font-interface); text-transform: uppercase; overflow-wrap: anywhere; hyphens: auto; cursor: pointer; box-shadow: var(--sombra-relevo); }
+.ja-cx-palavra[data-longa] { font-size: 11px; line-height: 13px; }
+.ja-cx-palavra[aria-pressed="true"] { background: var(--texto-2); color: var(--fundo); }
+.ja-cx-erros { display: flex; align-items: center; justify-content: center; gap: var(--e-1); font: 500 14px/20px var(--font-interface); color: var(--texto-2); }
+.ja-cx-erros i { width: 12px; height: 12px; border-radius: 50%; background: var(--texto-2); }
+.ja-cx-erros i[data-gasta] { background: var(--borda); }
+.ja-cx-aviso { min-height: 20px; margin: 0; text-align: center; font: 600 15px/20px var(--font-interface); color: var(--texto); }
+.ja-cx-acoes { display: flex; justify-content: center; gap: var(--e-2); }

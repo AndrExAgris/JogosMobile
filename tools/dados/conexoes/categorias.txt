@@ -1,0 +1,178 @@
+# Conexões: categorias. Linha "nível|nome" e, na linha seguinte, as palavras separadas por vírgula.
+# Nível 1 (amarelo, fácil) a 4 (roxo, difícil: jogo de palavras). Uma palavra pode estar em várias
+# categorias: é daí que saem as armadilhas. Liste a palavra em TODAS as categorias a que ela pertence,
+# porque o gerador usa essa lista para garantir que só há uma solução.
+1|Frutas
+Laranja, Manga, Banana, Uva, Maçã, Pera, Limão, Morango, Abacaxi, Melancia, Caju, Goiaba, Kiwi, Coco, Cereja, Ameixa, Pêssego, Amora, Lima, Figo, Jaca, Mamão, Acerola, Framboesa
+1|Cores
+Laranja, Rosa, Vinho, Creme, Salmão, Azul, Verde, Amarelo, Vermelho, Roxo, Lilás, Bege, Cinza, Marrom, Preto, Branco, Violeta, Caramelo, Dourado, Prata, Cereja, Chocolate, Grafite, Mostarda, Coral, Areia
+1|Flores
+Rosa, Margarida, Violeta, Lírio, Tulipa, Orquídea, Girassol, Cravo, Jasmim, Hortênsia, Begônia, Azaleia, Lavanda, Camélia
+1|Animais da fazenda
+Vaca, Porco, Galinha, Cavalo, Ovelha, Cabra, Pato, Peru, Burro, Boi, Coelho, Ganso, Bode
+1|Animais da selva
+Leão, Tigre, Macaco, Onça, Elefante, Girafa, Zebra, Gorila, Hipopótamo, Rinoceronte, Jacaré, Cobra, Tucano, Arara, Anta, Preguiça
+1|Peixes
+Atum, Salmão, Tilápia, Sardinha, Bacalhau, Pescada, Robalo, Dourado, Pintado, Tambaqui, Tubarão, Pirarucu, Truta, Linguado, Badejo, Tainha
+1|Instrumentos musicais
+Violão, Guitarra, Piano, Bateria, Flauta, Violino, Saxofone, Trompete, Cavaquinho, Pandeiro, Sanfona, Harpa, Teclado, Baixo, Tamborim, Viola, Triângulo, Cuíca, Berimbau, Órgão
+1|Partes do corpo
+Braço, Perna, Cabeça, Mão, Pé, Joelho, Cotovelo, Ombro, Pescoço, Nariz, Boca, Olho, Orelha, Dedo, Barriga, Costas, Peito, Língua, Coração, Palma, Tornozelo, Testa, Unha, Queixo
+1|Móveis
+Mesa, Cadeira, Sofá, Cama, Armário, Estante, Poltrona, Banco, Cômoda, Rack, Escrivaninha, Criado-mudo, Guarda-roupa, Banqueta
+1|Esportes
+Futebol, Vôlei, Basquete, Tênis, Natação, Handebol, Judô, Boxe, Surfe, Ciclismo, Atletismo, Golfe, Xadrez, Remo, Esgrima, Rúgbi, Skate, Polo, Karatê
+1|Meios de transporte
+Carro, Ônibus, Trem, Avião, Navio, Bicicleta, Moto, Metrô, Barco, Helicóptero, Caminhão, Táxi, Patinete, Bonde, Canoa, Jangada
+1|Profissões
+Médico, Professor, Advogado, Pedreiro, Padeiro, Bombeiro, Enfermeiro, Dentista, Engenheiro, Cozinheiro, Motorista, Carteiro, Piloto, Pintor, Jardineiro, Policial, Juiz, Garçom, Arquiteto, Músico
+1|Peças de roupa
+Camisa, Calça, Saia, Vestido, Blusa, Bermuda, Meia, Casaco, Jaqueta, Shorts, Regata, Moletom, Pijama, Biquíni, Sunga, Cueca, Gravata, Cachecol
+1|Calçados
+Tênis, Sandália, Chinelo, Bota, Sapato, Tamanco, Mocassim, Salto, Sapatilha, Pantufa, Rasteirinha, Galocha
+1|Temperos
+Sal, Pimenta, Orégano, Alho, Cebola, Cominho, Canela, Cravo, Louro, Manjericão, Salsa, Cebolinha, Coentro, Açafrão, Páprica, Noz-moscada, Gengibre, Alecrim, Hortelã
+1|Doces de festa
+Brigadeiro, Beijinho, Cajuzinho, Bem-casado, Quindim, Olho-de-sogra, Pé-de-moleque, Paçoca, Cocada, Bombom, Casadinho, Pudim
+1|Comidas de festa junina
+Pamonha, Canjica, Curau, Quentão, Paçoca, Pé-de-moleque, Pipoca, Milho, Cocada, Pinhão, Arroz-doce, Cuscuz, Maçã do amor, Bolo de fubá
+1|Planetas
+Mercúrio, Vênus, Terra, Marte, Júpiter, Saturno, Urano, Netuno
+1|Meses do ano
+Janeiro, Fevereiro, Março, Abril, Maio, Junho, Julho, Agosto, Setembro, Outubro, Novembro, Dezembro
+1|Estados brasileiros
+Bahia, Pará, Amazonas, Paraná, Goiás, Sergipe, Alagoas, Ceará, Piauí, Maranhão, Acre, Roraima, Amapá, Tocantins, Pernambuco, Rondônia, Paraíba, Minas Gerais, Mato Grosso, Espírito Santo, Santa Catarina, São Paulo, Rio de Janeiro, Rio Grande do Sul, Rio Grande do Norte, Mato Grosso do Sul
+1|Países da América do Sul
+Brasil, Argentina, Chile, Peru, Colômbia, Uruguai, Paraguai, Bolívia, Equador, Venezuela, Guiana, Suriname
+1|Utensílios de cozinha
+Panela, Frigideira, Concha, Escumadeira, Espátula, Colher, Garfo, Faca, Ralador, Peneira, Rolo, Tábua, Chaleira, Leiteira, Forma, Batedor, Abridor, Saleiro
+1|Cômodos da casa
+Sala, Cozinha, Quarto, Banheiro, Varanda, Garagem, Lavanderia, Escritório, Porão, Sótão, Corredor, Quintal, Despensa, Closet
+1|Bebidas
+Café, Chá, Suco, Refrigerante, Água, Leite, Cerveja, Vinho, Cachaça, Caipirinha, Quentão, Chimarrão, Tereré, Vitamina, Limonada, Guaraná, Mate, Achocolatado
+2|Material escolar
+Lápis, Caneta, Borracha, Régua, Caderno, Mochila, Estojo, Apontador, Tesoura, Cola, Compasso, Esquadro, Transferidor, Grampeador, Fichário, Agenda, Giz
+2|Ferramentas
+Martelo, Chave de fenda, Alicate, Serrote, Furadeira, Trena, Prego, Parafuso, Lixa, Formão, Marreta, Esquadro, Nível, Torquês, Enxada, Pá, Serra, Machado
+2|Jogos de cartas
+Truco, Pôquer, Buraco, Canastra, Paciência, Pife, Sueca, Burro, Rouba-monte, Mau-mau, Copas, Vinte e um, Uno, Tranca
+2|Jogos de tabuleiro
+Xadrez, Damas, Ludo, Gamão, Dominó, Trilha, Banco Imobiliário, War, Detetive, Jogo da Vida, Go, Resta Um
+2|Signos do zodíaco
+Áries, Touro, Gêmeos, Câncer, Leão, Virgem, Libra, Escorpião, Sagitário, Capricórnio, Aquário, Peixes
+2|Times de futebol do Brasil
+Flamengo, Corinthians, Palmeiras, São Paulo, Santos, Grêmio, Internacional, Cruzeiro, Atlético, Vasco, Fluminense, Botafogo, Bahia, Sport, Vitória, Fortaleza, Ceará, Coritiba, Goiás, Náutico, Paraná, Guarani
+2|Personagens da Turma da Mônica
+Mônica, Cebolinha, Cascão, Magali, Chico Bento, Franjinha, Anjinho, Bidu, Rosinha, Horácio, Penadinho, Piteco, Xaveco, Marina, Milena, Do Contra
+2|Moedas
+Real, Dólar, Euro, Libra, Peso, Iene, Rublo, Franco, Rúpia, Yuan, Lira, Coroa, Cruzeiro, Escudo, Florim, Marco
+2|Danças
+Samba, Forró, Frevo, Axé, Tango, Valsa, Salsa, Bolero, Funk, Balé, Xote, Baião, Lambada, Quadrilha, Maracatu, Sertanejo, Pagode, Carimbó, Rock, Bachata
+2|Ritmos musicais
+Samba, Forró, Frevo, Axé, Tango, Valsa, Salsa, Bolero, Funk, Xote, Baião, Lambada, Maracatu, Sertanejo, Pagode, Carimbó, Rock, Bachata, Rap, Jazz, Blues, Reggae, Bossa nova, MPB, Choro, Pop
+2|Tipos de massa
+Espaguete, Lasanha, Penne, Talharim, Nhoque, Ravióli, Fusilli, Capeletti, Macarrão, Canelone, Parafuso, Rondelli, Farfalle, Pizza
+2|Sabores de pizza
+Calabresa, Mussarela, Portuguesa, Margherita, Frango com catupiry, Quatro queijos, Napolitana, Atum, Marguerita, Pepperoni, Chocolate, Banana, Palmito, Bacon
+2|Aves
+Galinha, Pato, Peru, Ganso, Tucano, Arara, Papagaio, Pomba, Coruja, Águia, Gavião, Pinguim, Avestruz, Ema, Beija-flor, Canário, Sabiá, Bem-te-vi, Urubu, Periquito, Pavão, Flamingo, Cisne, Andorinha, Pardal, Falcão, Garça, Curió, João-de-barro, Corvo
+2|Insetos
+Formiga, Abelha, Mosca, Mosquito, Barata, Borboleta, Grilo, Gafanhoto, Joaninha, Besouro, Cupim, Libélula, Vespa, Pulga, Cigarra, Mariposa, Vaga-lume, Louva-a-deus, Piolho
+2|Árvores
+Ipê, Pau-brasil, Jacarandá, Mangueira, Jabuticabeira, Araucária, Eucalipto, Pinheiro, Carvalho, Palmeira, Coqueiro, Cedro, Mogno, Jequitibá, Figueira, Bananeira, Laranjeira, Salgueiro, Castanheira, Seringueira, Cerejeira
+2|Pedras preciosas
+Diamante, Esmeralda, Rubi, Safira, Ametista, Topázio, Turmalina, Água-marinha, Opala, Jade, Granada, Pérola, Ônix, Quartzo, Citrino, Turquesa
+2|Metais
+Ouro, Prata, Ferro, Cobre, Bronze, Alumínio, Chumbo, Zinco, Níquel, Estanho, Platina, Aço, Titânio, Mercúrio, Latão, Lítio
+2|Notas musicais
+Dó, Ré, Mi, Fá, Sol, Lá, Si
+2|Formas geométricas
+Círculo, Quadrado, Triângulo, Retângulo, Losango, Trapézio, Pentágono, Hexágono, Esfera, Cubo, Cilindro, Cone, Pirâmide, Prisma, Oval, Estrela, Coração, Elipse
+2|Super-heróis
+Batman, Super-Homem, Homem-Aranha, Mulher-Maravilha, Flash, Hulk, Thor, Capitão América, Homem de Ferro, Aquaman, Lanterna Verde, Pantera Negra, Wolverine, Robin, Viúva Negra, Gavião Arqueiro, Ciclope, Tempestade, Demolidor, Homem-Formiga
+2|Personagens do Sítio do Picapau Amarelo
+Emília, Narizinho, Pedrinho, Dona Benta, Tia Nastácia, Visconde, Saci, Cuca, Rabicó, Quindim, Tio Barnabé, Conselheiro
+2|Seres do folclore brasileiro
+Saci, Curupira, Cuca, Boitatá, Iara, Mula sem cabeça, Boto, Lobisomem, Caipora, Negrinho do Pastoreio, Mapinguari, Boi-bumbá, Mãe-d'água, Corpo-seco
+2|Matérias da escola
+Português, Matemática, História, Geografia, Ciências, Física, Química, Biologia, Inglês, Artes, Filosofia, Sociologia, Educação Física, Espanhol, Religião
+2|Línguas
+Português, Inglês, Espanhol, Francês, Alemão, Italiano, Japonês, Chinês, Russo, Árabe, Hebraico, Grego, Latim, Tupi, Coreano, Mandarim, Libras, Esperanto, Holandês, Sueco, Turco, Hindi
+2|Cartas do baralho
+Ás, Rei, Dama, Valete, Coringa, Curinga, Copas, Espadas, Ouros, Paus
+2|Peças do xadrez
+Rei, Dama, Rainha, Torre, Bispo, Cavalo, Peão
+2|Partes de uma árvore
+Raiz, Tronco, Galho, Folha, Flor, Fruto, Copa, Casca, Semente, Seiva, Caule
+2|Naipes
+Copas, Espadas, Ouros, Paus
+3|___ de futebol
+Bola, Campo, Time, Juiz, Torcida, Chuteira, Trave, Escola, Craque, Jogador, Técnico, Mesa, Estádio, Camisa, Pelada, Partida
+3|Coisas que têm teclas
+Piano, Teclado, Computador, Celular, Calculadora, Controle remoto, Sanfona, Máquina de escrever, Órgão, Interfone, Notebook, Caixa eletrônico
+3|Coisas que têm asas
+Avião, Pássaro, Borboleta, Anjo, Morcego, Abelha, Mosca, Dragão, Pégaso, Helicóptero, Hospital, Moinho, Galinha, Barata, Pato, Libélula, Mosquito, Joaninha
+3|Coisas que têm agulha
+Relógio, Bússola, Seringa, Pinheiro, Toca-discos, Ouriço, Porco-espinho, Máquina de costura, Tricô, Crochê, Vitrola, Injeção, Velocímetro
+3|Coisas que têm chaves
+Porta, Carro, Cadeado, Piano, Cofre, Mapa, Programa, Gaveta, Armário, Torneira, Senha, Chaveiro, Partitura, Música, Tabela, Campeonato, Teclado
+3|Coisas redondas
+Bola, Pizza, Moeda, Roda, Lua, Sol, Planeta, Laranja, Pneu, Anel, Prato, Relógio, Botão, Globo, Rosquinha, Bolha, Disco, Biscoito, Bambolê, Ovo
+3|Coisas que se usam na praia
+Guarda-sol, Toalha, Protetor, Biquíni, Sunga, Chinelo, Óculos de sol, Boia, Prancha, Canga, Cadeira, Balde, Pá, Cooler, Chapéu, Esteira, Raquete, Frescobol
+3|Coisas que têm dentes
+Pente, Serra, Garfo, Zíper, Engrenagem, Tubarão, Jacaré, Boca, Alho, Ancinho, Serrote, Cachorro, Leão, Dentista, Rastelo, Grampo
+3|Coisas que têm pernas
+Mesa, Cadeira, Banco, Calça, Compasso, Aranha, Cama, Tripé, Escada, Sofá, Pessoa, Cachorro, Polvo, Formiga, Barata, Gafanhoto, Grilo, Rack
+3|Coisas que têm cabeça
+Alho, Prego, Alfinete, Fósforo, Martelo, Repolho, Parafuso, Brócolis, Fila, Lista, Cabeça de bagre, Cebola, Time, Pessoa, Cachorro, Cobra, Leão, Iceberg, Turma
+3|Coisas que têm olho
+Agulha, Furacão, Batata, Rosto, Tempestade, Peixe, Pavão, Gato, Coruja, Olho mágico, Fechadura, Câmera, Ciclone, Ciclope, Sapo
+3|Coisas que têm pé
+Mesa, Cadeira, Cama, Montanha, Página, Pé de moleque, Pé de valsa, Pé de pato, Pé de alface, Pé de cabra, Galinha, Pessoa, Escada, Morro, Serra, Pé de vento, Pé de meia, Pé de manga
+3|Coisas que têm casca
+Ovo, Banana, Laranja, Árvore, Amendoim, Noz, Batata, Pão, Ferida, Tartaruga, Caramujo, Coco, Abacaxi, Melancia, Cebola, Pinhão, Castanha, Siri, Caranguejo, Camarão, Ostra, Manga, Limão, Mamão, Abóbora
+3|Coisas que têm escamas
+Peixe, Cobra, Lagarto, Jacaré, Dragão, Pangolim, Sereia, Tilápia, Sardinha, Pirarucu, Tainha, Iguana, Camaleão, Lagartixa, Robalo, Tambaqui, Dourado, Truta, Pintado, Bacalhau, Atum, Salmão, Pescada, Badejo, Linguado
+3|Coisas de aniversário
+Bolo, Vela, Balão, Presente, Parabéns, Convite, Brigadeiro, Docinho, Salgadinho, Chapéu, Confete, Lembrancinha, Língua de sogra, Beijinho, Cajuzinho
+3|Palavras antes de "de ouro"
+Bola, Medalha, Coração, Galinha dos ovos, Bodas, Chave, Mão, Menino, Lei, Idade, Disco, Ovo, Boca, Ponto
+3|Coisas do Natal
+Árvore, Presépio, Papai Noel, Rena, Trenó, Peru, Panetone, Pisca-pisca, Estrela, Bola, Meia, Sino, Guirlanda, Presente, Rabanada, Chester, Amigo secreto, Neve
+3|Coisas que se abrem
+Porta, Janela, Livro, Guarda-chuva, Olho, Boca, Presente, Cortina, Gaveta, Garrafa, Lata, Cadeado, Envelope, Caixa, Torneira, Flor, Conta, Coração, Paraquedas, Mão
+3|Coisas que se apertam
+Botão, Parafuso, Mão, Cinto, Sapato, Tecla, Interruptor, Gatilho, Campainha, Laço, Nó, Abraço, Seringa, Tubo de pasta, Esponja, Limão, Laranja
+3|Coisas que piscam
+Olho, Semáforo, Farol, Vaga-lume, Estrela, Pisca-pisca, Seta, Cursor, Lâmpada, Luz, Sirene, Alarme, Sinal
+3|Coisas com rodas
+Carro, Bicicleta, Ônibus, Trem, Skate, Patins, Carrinho, Cadeira de rodas, Mala, Moto, Caminhão, Patinete, Carrinho de bebê, Carrinho de mão, Avião, Bonde, Metrô, Táxi, Carroça, Cadeira
+3|Coisas que dão choque
+Tomada, Fio, Raio, Enguia, Poraquê, Arraia, Taser, Cerca elétrica, Desfibrilador, Pilha, Bateria, Ímã, Tempestade, Água-viva, Lâmpada
+3|Coisas que têm cauda ou rabo
+Cachorro, Gato, Macaco, Cavalo, Pipa, Cometa, Avião, Vestido de noiva, Piano, Lagarto, Peixe, Rato, Escorpião, Sereia, Dragão, Pavão, Jacaré, Vaca, Boi, Porco, Leão, Tigre, Zebra, Onça, Arara, Tucano, Tubarão, Cobra, Raposa, Lobo
+3|Coisas que têm botão
+Camisa, Calça, Controle remoto, Elevador, Celular, Campainha, Rosa, Teclado, Calculadora, Casaco, Jaqueta, Interruptor, Rádio, Televisão, Máquina de lavar, Micro-ondas, Blusa, Vestido, Bermuda, Moletom, Pijama
+3|Coisas que voam
+Avião, Helicóptero, Pipa, Balão, Pássaro, Borboleta, Drone, Foguete, Disco voador, Abelha, Mosca, Morcego, Tempo, Bruxa, Papagaio, Águia, Coruja, Pomba, Beija-flor, Andorinha, Gavião, Falcão, Arara, Tucano, Urubu, Mosquito, Libélula, Joaninha, Vespa, Barata, Gafanhoto, Mariposa, Vaga-lume, Cigarra, Canário, Sabiá, Bem-te-vi, Periquito, Garça, Pardal, Corvo, Pato, Ganso, Flamingo, Cisne, Curió, João-de-barro
+# Categorias de nível 4 com "|regra" no fim: além da lista, o gerador aplica a regra a todas as 16 palavras
+# (com a lista de palavras do teclado do Android), para não deixar passar uma palavra que também se encaixe.
+4|Sem a primeira letra, viram outra palavra|sem-primeira
+Bola, Cama, Mala, Pato, Prato, Bala, Vela, Gelo, Sala, Tela, Grato, Selo, Sopa, Fato, Rato, Gato, Brasa, Trato, Cela, Mamar
+4|Trocando a primeira letra por P, viram outra palavra|troca-p
+Bato, Mala, Rato, Fato, Gato, Mato, Lata, Mata, Gata, Bolo, Lote, Mesa, Galha, Sapo, Mano, Cena
+4|Começam com o nome de uma nota musical|nota
+Dominó, Ressaca, Mineiro, Fábrica, Solteiro, Lagarto, Sino, Dourado, Relógio, Sílaba, Fada, Lápis, Doce, Remo, Mímica, Solidão, Sítio, Dólar, Faca, Rede, Milho, Laranja, Fato, Sola, Lata, Domingo
+4|Lidas de trás para frente, formam outra palavra|reverso
+Amor, Roma, Atar, Rata, Missa, Assim, Ator, Rota, Sala, Lava, Aval, Alas, Socorro
+4|Palíndromos: iguais lidos de trás para frente|palindromo
+Ovo, Arara, Osso, Radar, Reler, Rir, Mirim, Asa, Oco, Socos, Ama, Ele, Esse, Matam
+4|Terminam com o nome de um animal|fim-animal
+Sapato, Barato, Retrato, Contrato, Prato, Planta, Garganta, Manta, Santa, Problema, Sistema, Poema, Cinema, Regalo, Fórmula, Célula, Discurso, Percurso, Concurso, Globo, Cômico
+4|Também são nomes de pessoa
+Rosa, Margarida, Violeta, Jasmim, Dália, Pérola, Safira, Esmeralda, Rubi, Celeste, Aurora, Vitória, Luz, Glória, Graça, Paz, Clara, Flora, Bento, Franco, Lírio, Prata, Mel, Sol, Dora, Cravo, Coral, Marina, Mônica, Rosinha, Milena, Jade, Ametista, Cristal, Mercedes, Hortênsia, Camélia, Lavanda, Diamante, Estrela, Iara, Narizinho, Emília, Magali, Valente, Celso, Romeu
+4|Bicho de ___
+Pé, Sete cabeças, Goiaba, Estimação, Seda, Pelúcia
+4|___ de galinha
+Pé, Pele, Canja, Ovo, Coxa, Peito, Asa, Moela, Pescoço, Caldo, Pena

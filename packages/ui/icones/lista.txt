@@ -87,6 +87,7 @@ keyboard
 layout-grid
 letter-case
 line-dashed
+link
 list
 list-details
 list-numbers
