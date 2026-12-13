@@ -46,7 +46,7 @@
     <div class="ja-escala-acoes">
       {#if estado.fase === 'dica' && souDador}
         <button class="botao ja-botao-alto ja-botao-largo ja-ver-alvo" type="button"
-          onpointerdown={(e) => { e.preventDefault(); vendoAlvo = true; vibrar(15); }} onpointerup={() => (vendoAlvo = false)} onpointerleave={() => (vendoAlvo = false)} onpointercancel={() => (vendoAlvo = false)} oncontextmenu={(e) => e.preventDefault()}>
+          onpointerdown={(e) => { e.preventDefault(); (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); vendoAlvo = true; vibrar(15); }} onpointerup={() => (vendoAlvo = false)} onpointerleave={() => (vendoAlvo = false)} onpointercancel={() => (vendoAlvo = false)} oncontextmenu={(e) => e.preventDefault()}>
           <Icone nome={vendoAlvo ? 'eye' : 'eye-off'} /><span>{vendoAlvo ? 'Solte para esconder' : 'Segure para ver o alvo'}</span>
         </button>
         <button class="botao botao-primario ja-botao-alto ja-botao-largo" type="button" onclick={() => agir({ tipo: 'dei-dica' })}><Icone nome="message-circle" /><span>Dei a dica</span></button>

@@ -47,10 +47,16 @@ export const TABULEIROS: Record<string, Carregar> = {
   canastra: () => import('../../jogos/cartas/canastra/CanastraMulti.svelte'),
   termometro: () => import('../../jogos/escala/EscalaMulti.svelte'),
   'dois-eixos': () => import('../../jogos/escala/EscalaMulti.svelte'),
+  'pistas-cor': () => import('../../jogos/cores/CoresMulti.svelte'),
+  de1a10: () => import('../../jogos/de1a10/De1a10Multi.svelte'),
 };
 
 /** Ícone de cada jogo (o mesmo do catálogo). */
 import { acharJogo as acharNoCatalogo } from '../../jogos/registro.ts';
 /** Jogos da sala com id diferente do catálogo. */
 const NO_CATALOGO: Record<string, string> = { quiz: 'perguntas' };
-export const acharJogo = (id: string) => acharNoCatalogo(NO_CATALOGO[id] ?? id);
+/** Jogos que só existem no multiplayer (fora do catálogo de jogos). */
+const SO_MULTI: Record<string, { id: string; nome: string; icone: string }> = {
+  de1a10: { id: 'de1a10', nome: 'De 1 a 10', icone: 'sort-ascending-numbers' },
+};
+export const acharJogo = (id: string) => acharNoCatalogo(NO_CATALOGO[id] ?? id) ?? SO_MULTI[id];

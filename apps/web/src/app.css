@@ -1819,3 +1819,38 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 .ja-ver-alvo { user-select: none; -webkit-user-select: none; touch-action: none; }
 .ja-escala-ganho { text-align: center; font: 700 28px/34px var(--font-interface); color: var(--primaria-texto); }
 .ja-escala-acoes { display: flex; flex-direction: column; gap: var(--e-2); }
+
+/* Pistas de Cor (13/12/2026). */
+.ja-cores { display: grid; grid-template-columns: 16px repeat(var(--colunas), minmax(0, 1fr)); gap: 2px; width: 100%; max-width: min(100%, calc((var(--altura-tela, 100dvh) - 300px) * var(--colunas) / var(--linhas) + 18px)); margin-inline: auto; touch-action: manipulation; }
+.ja-cores-rotulo { display: grid; place-items: center; font: 600 10px/1 var(--font-interface); color: var(--texto-2); }
+.ja-cores-casa { position: relative; aspect-ratio: 1; min-width: 0; padding: 0; border: 0; border-radius: 3px; cursor: pointer; }
+.ja-cores-casa:disabled { cursor: default; opacity: 1; }
+.ja-cores-casa[data-anel] { box-shadow: 0 0 0 1.5px var(--fundo), 0 0 0 3px color-mix(in oklab, var(--texto) 55%, transparent); z-index: 1; }
+.ja-cores-casa[data-anel="2"] { box-shadow: 0 0 0 1.5px var(--fundo), 0 0 0 3px var(--texto); }
+.ja-cores-casa[data-alvo] { box-shadow: 0 0 0 2px var(--fundo), 0 0 0 4px var(--texto), 0 0 0 6px var(--fundo); z-index: 2; }
+.ja-cores-casa[data-escolhida] { box-shadow: 0 0 0 2px var(--fundo), 0 0 0 4px var(--primaria-texto); z-index: 3; }
+.ja-cores-casa b { position: absolute; inset: 12%; display: grid; place-items: center; border-radius: 50%; background: var(--superficie-elevada); color: var(--texto); font: 700 9px/1 var(--font-interface); box-shadow: 0 0 0 1.5px var(--texto); overflow: hidden; }
+.ja-cores-casa b[data-minha] { background: var(--primaria); color: var(--primaria-sobre); }
+.ja-cor-alvo { display: flex; align-items: center; gap: var(--e-3); padding: var(--e-2) var(--e-3); border-radius: var(--raio-controle); background: var(--superficie); border: var(--borda-fina) solid var(--borda); }
+.ja-cor-alvo i { width: 44px; height: 44px; border-radius: 8px; flex: none; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--texto) 25%, transparent); }
+.ja-cor-alvo span { display: flex; flex-direction: column; gap: 2px; font: 500 13px/18px var(--font-interface); color: var(--texto-2); }
+.ja-cor-alvo strong { font: 700 16px/20px var(--font-interface); color: var(--texto); }
+.ja-ganhos { display: flex; flex-wrap: wrap; gap: var(--e-1) var(--e-3); justify-content: center; font: 500 14px/20px var(--font-interface); color: var(--texto-2); }
+.ja-ganhos b { color: var(--texto); }
+.ja-cor-escondida { background: repeating-linear-gradient(45deg, var(--superficie-elevada) 0 6px, var(--borda) 6px 12px); }
+
+/* De 1 a 10 (13/12/2026). */
+.ja-d10-cartao { display: flex; flex-direction: column; gap: var(--e-2); padding: var(--e-3); border-radius: var(--raio-controle); background: var(--superficie); border: var(--borda-fina) solid var(--borda); }
+.ja-d10-titulo { margin: 0; font: 700 18px/24px var(--font-interface); color: var(--texto); }
+.ja-d10-pergunta { margin: 0; font: 500 17px/25px var(--font-leitura, var(--font-interface)); color: var(--texto); }
+.ja-d10-numero { align-items: center; text-align: center; padding-block: var(--e-5); }
+.ja-d10-numero strong { font: 800 96px/1 var(--font-interface); color: var(--primaria-texto); }
+.ja-d10-ordem { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--e-1); }
+.ja-d10-ordem button { justify-content: flex-start; }
+.ja-d10-ordem b { min-width: 24px; font: 700 15px/1 var(--font-interface); color: var(--primaria-texto); }
+.ja-d10-ordem button span { flex: 1; text-align: left; }
+.ja-d10-faltam { display: flex; flex-wrap: wrap; gap: var(--e-1); }
+.ja-d10-revelado { display: flex; align-items: center; gap: var(--e-2); padding: var(--e-2) var(--e-3); border-radius: var(--raio-controle); background: var(--superficie); border: var(--borda-fina) solid var(--borda); color: var(--erro-texto); }
+.ja-d10-revelado[data-certo] { color: var(--sucesso-texto); }
+.ja-d10-revelado span { flex: 1; color: var(--texto); font: 500 15px/20px var(--font-interface); }
+.ja-d10-revelado strong { font: 700 18px/1 var(--font-interface); color: var(--texto); }

@@ -32,3 +32,32 @@ describe('Termômetro e Dois Eixos', () => {
     expect(e.ganhos).toEqual([2, 4, 0]);
   });
 });
+
+import { coresMulti } from './jogos/index.ts';
+import { CORES, pontosMarca, distancia, COLUNAS } from '@ja/nucleo-trivia/cores';
+describe('Pistas de Cor', () => {
+  it('grade com cores distintas e pontos por distância', () => {
+    expect(new Set(CORES).size).toBe(CORES.length);
+    expect(pontosMarca(30, 30)).toBe(3);
+    expect(pontosMarca(30, 31)).toBe(2);
+    expect(pontosMarca(30, 30 + 2 * COLUNAS)).toBe(1);
+    expect(distancia(0, 3 * COLUNAS + 3)).toBe(3);
+  });
+  it('partidas inteiras com robôs', () => {
+    for (let i = 0; i < 6; i++) expect(partidaComBots({ jogo: coresMulti, jogadores: 3 + (i % 4), semente: `c${i}`, quedas: i % 2 ? 0.1 : 0 }).fim).not.toBeNull();
+  });
+});
+
+import { de1a10Multi } from './jogos/index.ts';
+describe('De 1 a 10', () => {
+  it('números sem repetir, ordem certa pontua e partidas terminam', () => {
+    let e = de1a10Multi.setup(4, { voltas: '1' }, 'z');
+    const r = e.rodadas[0];
+    const nums = r.numeros.filter((x) => x !== null);
+    expect(new Set(nums).size).toBe(3);
+    const certa = [0, 1, 2, 3].filter((i) => i !== r.mestre).sort((a, b) => r.numeros[a]! - r.numeros[b]!);
+    e = (de1a10Multi.aplicarAcao(e, r.mestre, { tipo: 'ordem', assentos: certa }) as { estado: typeof e }).estado;
+    expect(e.ganhos[r.mestre]).toBe(3);
+    for (let i = 0; i < 6; i++) expect(partidaComBots({ jogo: de1a10Multi, jogadores: 3 + (i % 5), semente: `d${i}`, quedas: i % 2 ? 0.1 : 0 }).fim).not.toBeNull();
+  });
+});

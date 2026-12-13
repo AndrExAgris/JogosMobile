@@ -81,3 +81,7 @@ export function sortearMimica(modo: string, semente: string, usadas: string[] = 
   const lista = livres.length ? livres : todas;
   return { modo: m, ...lista[a.inteiro(lista.length)] };
 }
+
+import de1a10 from '../../../../data/grupo/de1a10.json';
+/** Sugestões de pergunta do De 1 a 10 (o mestre pode inventar a própria). */
+export const PERGUNTAS_DE1A10: string[] = de1a10;

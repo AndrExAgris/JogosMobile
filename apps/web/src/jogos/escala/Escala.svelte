@@ -148,7 +148,7 @@
         {@render escala(vendoAlvo ? r.alvo : null, false)}
         <div class="ja-escala-acoes">
           <button class="botao ja-botao-alto ja-botao-largo ja-ver-alvo" type="button"
-            onpointerdown={(e) => { e.preventDefault(); vendoAlvo = true; vibrar(15); }} onpointerup={() => (vendoAlvo = false)} onpointerleave={() => (vendoAlvo = false)} onpointercancel={() => (vendoAlvo = false)}
+            onpointerdown={(e) => { e.preventDefault(); (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); vendoAlvo = true; vibrar(15); }} onpointerup={() => (vendoAlvo = false)} onpointerleave={() => (vendoAlvo = false)} onpointercancel={() => (vendoAlvo = false)}
             oncontextmenu={(e) => e.preventDefault()} onkeydown={(e) => { if (e.key === ' ' || e.key === 'Enter') vendoAlvo = true; }} onkeyup={() => (vendoAlvo = false)}>
             <Icone nome={vendoAlvo ? 'eye' : 'eye-off'} /><span>{vendoAlvo ? 'Solte para esconder' : 'Segure para ver o alvo'}</span>
           </button>

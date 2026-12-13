@@ -88,6 +88,7 @@ export const GRUPOS: GrupoJogos[] = [
       j('stop', 'Stop', 'Categorias e sorteio de letra para a Adedanha', 'alphabet-latin', '2+', () => import('./grupo/Stop.svelte')),
       j('termometro', 'Termômetro', 'Dê uma dica para achar o ponto certo da escala', 'thermometer', '2+', () => import('./escala/JogoTermometro.svelte')),
       j('dois-eixos', 'Dois Eixos', 'Uma dica que caiba em duas escalas ao mesmo tempo', 'grid-4x4', '2+', () => import('./escala/JogoEixos.svelte')),
+      j('pistas-cor', 'Pistas de Cor', 'Uma palavra para achar a cor na grade', 'color-swatch', '3+', () => import('./cores/PistasCor.svelte')),
     ],
   },
   {
