@@ -74,6 +74,7 @@ export const GRUPOS: GrupoJogos[] = [
   },
   {
     id: 'conhecimento', icone: 'brain', nome: 'Conhecimento e memória', descricao: 'Perguntas, filmes e memória', jogos: [
+      j('linha-tempo', 'Linha do Tempo', 'Ponha os acontecimentos históricos na ordem', 'timeline', '1', () => import('./linha-tempo/LinhaTempo.svelte')),
       j('perguntas', 'Quiz', 'Escolha o tema e responda; três erros e acaba', 'message-question', '1-4', () => import('./conhecimento/Perguntas.svelte')),
       j('milhao', 'Quem Quer Ter um Milhão', '15 perguntas até o milhão', 'trophy', '1', () => import('./milhao/Milhao.svelte')),
       j('filme', 'Adivinhe o Filme', 'Até seis pistas para acertar', 'movie', '1', () => import('./conhecimento/Filme.svelte')),

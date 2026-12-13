@@ -1,5 +1,6 @@
 abc
 access-point
+adjustments
 adjustments-horizontal
 alert-triangle
 alphabet-latin
@@ -25,9 +26,11 @@ brush
 building-bridge-2
 bulb
 bulb-off
+calendar
 camera
 cards
 cat
+chart-bar
 check
 checks
 chess-knight
@@ -68,7 +71,10 @@ flag-question
 flame
 flask
 grid-3x3
+grid-4x4
 grid-dots
+grip-vertical
+hand-click
 hand-finger
 hand-stop
 heart
@@ -80,8 +86,10 @@ info-circle
 keyboard
 layout-grid
 letter-case
+line-dashed
 list
 list-details
+list-numbers
 logout
 map
 map-pin
@@ -93,6 +101,7 @@ minus
 mood-happy
 movie
 music
+number-1
 palette
 paw
 pencil
@@ -122,6 +131,7 @@ search
 send
 settings
 ship
+sort-ascending-numbers
 spade
 sparkles
 spider
@@ -136,6 +146,8 @@ sum
 target
 tent
 test-pipe
+thermometer
+timeline
 tools
 tools-kitchen-2
 trash

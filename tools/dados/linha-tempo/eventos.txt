@@ -1,0 +1,149 @@
+# Linha do Tempo: ano|acontecimento|artigo da Wikipédia em português (para conferir o ano no Wikidata)
+# Ano negativo = antes de Cristo. Só acontecimentos que qualquer pessoa no Brasil já ouviu falar.
+# Artigo com "=" no fim (ex.: Pessoa=morte) confere a data de morte (P570) ou nascimento (P569) da pessoa.
+-2560|Construção da Grande Pirâmide de Gizé|Grande Pirâmide de Gizé
+-776|Primeiros Jogos Olímpicos da Grécia Antiga|Jogos Olímpicos da Antiguidade
+-753|Fundação de Roma, segundo a tradição|Fundação de Roma
+-490|Batalha de Maratona|Batalha de Maratona
+-399|Morte de Sócrates|Sócrates=morte
+-323|Morte de Alexandre, o Grande|Alexandre, o Grande=morte
+-221|Unificação da China por Qin Shi Huang|Dinastia Qin
+-44|Assassinato de Júlio César|Assassinato de Júlio César
+79|Erupção do Vesúvio soterra Pompeia|Erupção do Vesúvio em 79
+80|Inauguração do Coliseu de Roma|Coliseu!
+476|Queda do Império Romano do Ocidente|Queda do Império Romano do Ocidente
+622|Hégira: Maomé vai de Meca a Medina|Hégira
+800|Carlos Magno é coroado imperador|Carlos Magno!
+1066|Batalha de Hastings|Batalha de Hastings
+1096|Início da Primeira Cruzada|Primeira Cruzada
+1215|Assinatura da Magna Carta|Magna Carta
+1346|Começa a epidemia de Peste Negra|Peste negra
+1453|Queda de Constantinopla|Queda de Constantinopla
+1492|Cristóvão Colombo chega à América|Primeira viagem de Cristóvão Colombo!
+1498|Vasco da Gama chega à Índia|Descoberta do caminho marítimo para a Índia
+1500|Pedro Álvares Cabral chega ao Brasil|Descobrimento do Brasil
+1503|Leonardo da Vinci começa a pintar a Mona Lisa|Mona Lisa
+1508|Michelangelo começa a pintar o teto da Capela Sistina|Teto da Capela Sistina
+1517|Lutero publica as 95 teses|95 Teses
+1519|Fernão de Magalhães parte para a volta ao mundo|Viagem de circum-navegação de Fernão de Magalhães;Expedição de Magalhães-Elcano;Primeira viagem de circum-navegação!
+1532|Fundação de São Vicente, primeira vila do Brasil|São Vicente (São Paulo)
+1554|Fundação de São Paulo|São Paulo
+1565|Fundação do Rio de Janeiro|Rio de Janeiro
+1588|Derrota da Invencível Armada espanhola|Armada Invencível
+1605|Publicação da primeira parte do Dom Quixote|Dom Quixote
+1620|Viagem do navio Mayflower|Mayflower!
+1630|Holandeses invadem Pernambuco|Brasil Holandês
+1687|Newton publica a lei da gravitação universal|Philosophiæ Naturalis Principia Mathematica
+1695|Morte de Zumbi dos Palmares|Zumbi dos Palmares=morte
+1755|Terremoto de Lisboa|Sismo de Lisboa de 1755
+1776|Independência dos Estados Unidos|Declaração de Independência dos Estados Unidos
+1789|Queda da Bastilha, marco da Revolução Francesa|Queda da Bastilha
+1792|Execução de Tiradentes|Tiradentes=morte
+1804|Napoleão é coroado imperador|Coroação de Napoleão I;Coroação de Napoleão;A Coroação de Napoleão!
+1808|Família real portuguesa chega ao Brasil|Transferência da corte portuguesa para o Brasil!
+1815|Batalha de Waterloo|Batalha de Waterloo
+1822|Independência do Brasil|Independência do Brasil
+1824|Primeira Constituição do Brasil|Constituição brasileira de 1824
+1835|Início da Revolução Farroupilha|Revolução Farroupilha
+1859|Darwin publica A Origem das Espécies|A Origem das Espécies
+1861|Início da Guerra Civil Americana|Guerra Civil Americana
+1864|Início da Guerra do Paraguai|Guerra do Paraguai
+1865|Assassinato de Abraham Lincoln|Assassinato de Abraham Lincoln
+1869|Inauguração do Canal de Suez|Canal de Suez
+1876|Graham Bell patenteia o telefone|Telefone
+1886|Criação da Coca-Cola|Coca-Cola
+1888|Lei Áurea abole a escravidão no Brasil|Lei Áurea
+1889|Proclamação da República do Brasil|Proclamação da República do Brasil
+1889|Inauguração da Torre Eiffel|Torre Eiffel
+1895|Primeira sessão de cinema dos irmãos Lumière|Irmãos Lumière!
+1896|Primeiros Jogos Olímpicos da era moderna, em Atenas|Jogos Olímpicos de Verão de 1896
+1897|Fim da Guerra de Canudos|Guerra de Canudos
+1903|Primeiro voo dos irmãos Wright|Wright Flyer!
+1904|Revolta da Vacina no Rio de Janeiro|Revolta da Vacina!
+1905|Einstein publica a teoria da relatividade restrita|Relatividade restrita
+1906|Santos Dumont voa com o 14-bis|14-bis!
+1908|Lançamento do Ford Modelo T|Ford Modelo T
+1910|Revolta da Chibata|Revolta da Chibata
+1912|Naufrágio do Titanic|Naufrágio do Titanic
+1914|Início da Primeira Guerra Mundial|Primeira Guerra Mundial
+1917|Revolução Russa|Revolução Russa de 1917
+1918|Fim da Primeira Guerra Mundial|Armistício de Compiègne (1918);Armistício de 11 de novembro de 1918;Armistício de Compiègne!
+1918|Gripe espanhola se espalha pelo mundo|Gripe espanhola
+1922|Semana de Arte Moderna em São Paulo|Semana de Arte Moderna
+1928|Fleming descobre a penicilina|Penicilina
+1929|Quebra da Bolsa de Nova York|Crash da Bolsa de Nova York de 1929;Quebra da Bolsa de Nova Iorque de 1929;Grande Depressão!
+1930|Primeira Copa do Mundo de futebol, no Uruguai|Copa do Mundo FIFA de 1930
+1930|Revolução de 1930 leva Getúlio Vargas ao poder|Revolução de 1930
+1931|Inauguração do Cristo Redentor|Cristo Redentor
+1937|Início do Estado Novo de Getúlio Vargas|Estado Novo (Brasil)
+1939|Início da Segunda Guerra Mundial|Invasão da Polônia
+1943|Criação da CLT no Brasil|Consolidação das Leis do Trabalho!
+1945|Bombas atômicas em Hiroshima e Nagasaki|Bombardeamentos de Hiroshima e Nagasaki
+1945|Fundação da ONU|Organização das Nações Unidas
+1947|Independência da Índia|Independência da Índia!
+1948|Declaração Universal dos Direitos Humanos|Declaração Universal dos Direitos Humanos
+1949|Fundação da República Popular da China|Proclamação da República Popular da China
+1950|Maracanazo: Uruguai vence o Brasil na final da Copa|Maracanaço
+1953|Descoberta da estrutura do DNA|Ácido desoxirribonucleico!
+1953|Primeira escalada do Monte Everest|Monte Everest!
+1954|Morte de Getúlio Vargas|Getúlio Vargas=morte
+1955|Rosa Parks se recusa a ceder o lugar no ônibus|Boicote aos ônibus de Montgomery
+1957|Lançamento do Sputnik, primeiro satélite artificial|Sputnik 1
+1958|Brasil ganha sua primeira Copa do Mundo|Copa do Mundo FIFA de 1958
+1959|Revolução Cubana|Revolução Cubana
+1960|Inauguração de Brasília|Brasília
+1961|Yuri Gagarin, primeiro ser humano no espaço|Vostok 1
+1961|Construção do Muro de Berlim|Muro de Berlim
+1962|Crise dos Mísseis de Cuba|Crise dos mísseis de Cuba
+1962|Brasil bicampeão mundial de futebol|Copa do Mundo FIFA de 1962
+1963|Assassinato de John F. Kennedy|Assassinato de John F. Kennedy
+1963|Discurso "Eu tenho um sonho", de Martin Luther King|I Have a Dream
+1964|Golpe militar no Brasil|Golpe de Estado no Brasil em 1964
+1967|Primeiro transplante de coração|Transplante de coração!
+1968|Assassinato de Martin Luther King|Assassinato de Martin Luther King Jr.
+1968|Decretação do AI-5 no Brasil|Ato Institucional n.º 5
+1969|Chegada do homem à Lua|Apollo 11
+1969|Festival de Woodstock|Festival de Woodstock
+1970|Brasil tricampeão mundial de futebol|Copa do Mundo FIFA de 1970
+1974|Inauguração da Ponte Rio-Niterói|Ponte Rio-Niterói
+1975|Fundação da Microsoft|Microsoft
+1976|Fundação da Apple|Apple
+1977|Estreia do primeiro filme de Star Wars|Star Wars Episódio IV: Uma Nova Esperança
+1978|Nascimento do primeiro bebê de proveta|Louise Brown=nascimento
+1979|Lei da Anistia no Brasil|Lei da Anistia (Brasil);Lei da Anistia (1979);Lei da Anistia!
+1981|Lançamento do primeiro PC da IBM|IBM PC
+1984|Votação das Diretas Já no Congresso|Diretas Já!
+1985|Fim da ditadura militar no Brasil|Eleição presidencial no Brasil em 1985
+1986|Acidente nuclear de Chernobyl|Acidente nuclear de Chernobil
+1987|Acidente com o césio-137 em Goiânia|Acidente radiológico de Goiânia
+1988|Promulgação da atual Constituição brasileira|Constituição brasileira de 1988
+1989|Queda do Muro de Berlim|Queda do Muro de Berlim
+1989|Criação da World Wide Web|World Wide Web
+1990|Nelson Mandela sai da prisão|Nelson Mandela!
+1991|Fim da União Soviética|Dissolução da União Soviética
+1992|Impeachment de Fernando Collor|Impeachment de Fernando Collor!
+1992|Rio-92, conferência da ONU sobre o meio ambiente|ECO-92
+1994|Lançamento do Plano Real|Plano Real!
+1994|Morte de Ayrton Senna|Ayrton Senna=morte
+1994|Brasil tetracampeão mundial de futebol|Copa do Mundo FIFA de 1994
+1996|Nascimento da ovelha Dolly, primeiro mamífero clonado|Ovelha Dolly=nascimento
+1997|Morte da princesa Diana|Diana, Princesa de Gales=morte
+1998|Fundação do Google|Google
+2001|Ataques de 11 de setembro nos Estados Unidos|Ataques de 11 de setembro de 2001
+2002|Brasil pentacampeão mundial de futebol|Copa do Mundo FIFA de 2002
+2003|Conclusão do Projeto Genoma Humano|Projeto Genoma Humano!
+2004|Fundação do Facebook|Facebook
+2004|Tsunami no Oceano Índico|Sismo e tsunâmi do Índico de 2004;Sismo e tsunami do Oceano Índico de 2004;Sismo do Oceano Índico de 2004!
+2005|Criação do YouTube|YouTube
+2007|Lançamento do primeiro iPhone|iPhone (1.ª geração)
+2008|Crise financeira mundial|Crise financeira de 2007–2008!
+2010|Terremoto no Haiti|Sismo do Haiti de 2010
+2011|Terremoto e tsunami no Japão e acidente de Fukushima|Acidente nuclear de Fukushima I
+2013|Eleição do papa Francisco|Conclave de 2013
+2014|Copa do Mundo no Brasil e o 7 a 1|Copa do Mundo FIFA de 2014
+2016|Olimpíadas do Rio de Janeiro|Jogos Olímpicos de Verão de 2016
+2016|Impeachment de Dilma Rousseff|Impeachment de Dilma Rousseff!
+2019|Incêndio na Catedral de Notre-Dame de Paris|Incêndio da Catedral de Notre-Dame de Paris
+2020|OMS declara a pandemia de covid-19|Pandemia de COVID-19!
+2022|Argentina ganha a Copa do Mundo no Catar|Copa do Mundo FIFA de 2022
+2022|Morte da rainha Elizabeth II|Isabel II do Reino Unido=morte
