@@ -9,7 +9,8 @@
   import { rota } from '../rotas.svelte.ts';
   import { acharJogo, rotuloJogadores } from '../../jogos/registro.ts';
   import Miniatura from '../../jogos/Miniatura.svelte';
-  import { formatarTempo, lerEstatisticas, type EstatisticasJogo } from '../estatisticas.ts';
+  import { formatarDuracao, formatarTempo, lerEstatisticas, lerHistorico, resumir, type EstatisticasJogo, type Resumo } from '../estatisticas.ts';
+  import { ir } from '../rotas.svelte.ts';
 
   interface Props {
     aoComoJogar?: () => void;
@@ -27,11 +28,17 @@
   const jogo = acharJogo(rota.caminho.replace(/^\/jogo\//, '').split('?')[0]);
 
   let estats = $state<EstatisticasJogo>({});
-  if (jogo) lerEstatisticas(jogo.id).then((e) => (estats = e)).catch(() => {});
-  const jogadas = $derived(Object.values(estats).reduce((t, e) => t + e.jogadas, 0));
-  const vitorias = $derived(Object.values(estats).reduce((t, e) => t + e.vitorias, 0));
+  let hist = $state<Resumo | null>(null);
+  if (jogo) {
+    lerEstatisticas(jogo.id).then((e) => (estats = e)).catch(() => {});
+    lerHistorico(jogo.id).then((h) => (hist = resumir(h))).catch(() => {});
+  }
+  // As estatísticas por opção existem desde o começo; o histórico, desde 13/12/2026 (e cobre também os jogos a dois).
+  const jogadas = $derived(Math.max(Object.values(estats).reduce((t, e) => t + e.jogadas, 0), hist?.partidas ?? 0));
+  const vitorias = $derived(Math.max(Object.values(estats).reduce((t, e) => t + e.vitorias, 0), hist?.vitorias ?? 0));
   const daOpcao = $derived(estats[variante]);
-  const recorde = $derived(daOpcao?.melhorPontuacao != null ? `${daOpcao.melhorPontuacao} pontos` : daOpcao?.melhorTempo != null ? formatarTempo(daOpcao.melhorTempo) : '');
+  const recorde = $derived(daOpcao?.melhorPontuacao != null ? `${daOpcao.melhorPontuacao} pts` : daOpcao?.melhorTempo != null ? formatarTempo(daOpcao.melhorTempo) : '');
+  const rotuloRecorde = $derived(daOpcao?.melhorPontuacao != null ? 'Maior pontuação' : 'Melhor tempo');
 </script>
 
 <div class="ja-escolha">
@@ -45,19 +52,22 @@
           {#if rotuloJogadores[jogo.jogadores]}<span class="ja-selo-jogadores"><Icone nome="users" pequeno />{rotuloJogadores[jogo.jogadores]}</span>{/if}
         </span>
       </header>
-      <div class="ja-escolha-info">
-        {#if aoComoJogar}
+      {#if aoComoJogar}
+        <div class="ja-escolha-info">
           <button class="botao" type="button" onclick={aoComoJogar}><Icone nome="help" /><span>Como jogar</span></button>
+        </div>
+      {/if}
+      <!-- Números rápidos (13/12/2026): caixa na largura da tela; tocar abre as estatísticas do jogo. -->
+      <button class="ja-numeros-rapidos" type="button" onclick={() => ir(`/estatisticas/${jogo.id}`)} aria-label="Ver as estatísticas de {jogo.nome}">
+        <span><strong>{jogadas}</strong><small>{jogadas === 1 ? 'Partida' : 'Partidas'}</small></span>
+        <span><strong>{vitorias}</strong><small>{vitorias === 1 ? 'Vitória' : 'Vitórias'}</small></span>
+        {#if Object.keys(estats).length}
+          <span><strong>{recorde || '—'}</strong><small>{rotuloRecorde}</small></span>
+        {:else}
+          <!-- Jogos sem recorde (a dois, contra o computador): o tempo jogado no lugar. -->
+          <span><strong>{formatarDuracao(hist?.tempoTotal ?? 0)}</strong><small>Tempo jogado</small></span>
         {/if}
-        <span class="ja-escolha-estats">
-          {#if jogadas}
-            <span>{jogadas} {jogadas === 1 ? 'partida' : 'partidas'}{vitorias ? ` · ${vitorias} ${vitorias === 1 ? 'vitória' : 'vitórias'}` : ''}</span>
-            {#if recorde}<span>Recorde nesta opção: <strong>{recorde}</strong></span>{/if}
-          {:else}
-            <span>Ainda não jogado</span>
-          {/if}
-        </span>
-      </div>
+      </button>
     {/if}
     {@render children?.()}
   </div>

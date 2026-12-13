@@ -16,6 +16,7 @@
   import ResumoSala from './ResumoSala.svelte';
   import Fim from '../jogo/Fim.svelte';
   import { TABULEIROS, type PropsTabuleiro } from './tabuleiros.ts';
+  import { registrarHistorico } from '../estatisticas.ts';
 
   let { partida, fim, aoVoltar }: { partida: Partida; fim: FimPartida | null | undefined; aoVoltar: () => void } = $props();
   const v = $derived(sala.vista);
@@ -28,6 +29,19 @@
   const nomesCurtos = $derived(perfis.map((p, i) => (i === assento ? 'Você' : partida.assentos[i] < 0 ? 'Saiu' : (p?.perfil.apelido ?? `Jogador ${i + 1}`))));
   const vez = $derived(terminou ? [] : jogo.vez(partida.estado));
   const minhaVez = $derived(!terminou && !partida.pausada && vez.includes(assento));
+  /*
+   * Histórico do jogo (13/12/2026): a partida que termina com quem estava nela entra nas estatísticas do jogo,
+   * com a duração desde que a tela abriu. Partida sem resultado (fechada no meio) não conta.
+   */
+  const ID_CATALOGO: Record<string, string> = { quiz: 'perguntas' };
+  const abertaEm = Date.now();
+  let registrada = false;
+  $effect(() => {
+    if (!terminou || registrada || assento < 0 || !fim) return;
+    registrada = true;
+    const r = fim.empate || !fim.vencedores.length ? 'empate' : fim.vencedores.includes(assento) ? 'vitoria' : 'derrota';
+    void registrarHistorico(ID_CATALOGO[partida.jogo] ?? partida.jogo, r, Date.now() - abertaEm).catch(() => {});
+  });
   const caidos = $derived(perfis.filter((p) => p && !p.conectado).map((p) => p!.perfil.apelido));
 
   let Tabuleiro = $state<Component<PropsTabuleiro> | null>(null);

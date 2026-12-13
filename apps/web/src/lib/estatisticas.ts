@@ -61,3 +61,79 @@ export function formatarTempo(ms: number): string {
   const dois = (n: number) => String(n).padStart(2, '0');
   return h > 0 ? `${h}:${dois(m % 60)}:${dois(s % 60)}` : `${m}:${dois(s % 60)}`;
 }
+
+/*
+ * Histórico de partidas terminadas (pedido de 13/12/2026): uma linha por partida que chegou ao fim
+ * (vitória, derrota ou empate), com o momento do fim, a duração e o resultado. Partida abandonada
+ * ou trocada no meio não entra. Fica na mesma loja das estatísticas, na chave `historico:<jogo>`,
+ * então entra no exportar, no importar e no apagar progresso sem mudar o formato da cópia.
+ */
+export interface Registro {
+  /** Fim da partida (ms desde 1970, hora do aparelho). */
+  t: number;
+  /** Duração, em milissegundos (tempo de jogo com o app aberto). */
+  d: number;
+  /** v = vitória, d = derrota, e = empate. */
+  r: 'v' | 'd' | 'e';
+}
+
+const MAX_REGISTROS = 5000;
+const chaveHistorico = (jogo: string) => `historico:${jogo}`;
+
+export async function lerHistorico(jogo: string): Promise<Registro[]> {
+  return (await ler<Registro[]>('estatisticas', chaveHistorico(jogo))) ?? [];
+}
+
+let filaHistorico: Promise<unknown> = Promise.resolve();
+
+/** Acrescenta uma partida terminada ao histórico do jogo (em fila, para dois fins seguidos não se atropelarem). */
+export function registrarHistorico(jogo: string, resultado: 'vitoria' | 'derrota' | 'empate', duracao: number): Promise<void> {
+  const r: Registro = { t: Date.now(), d: Math.max(0, Math.round(duracao)), r: resultado === 'vitoria' ? 'v' : resultado === 'derrota' ? 'd' : 'e' };
+  const tarefa = filaHistorico.then(async () => {
+    const lista = await lerHistorico(jogo);
+    lista.push(r);
+    if (lista.length > MAX_REGISTROS) lista.splice(0, lista.length - MAX_REGISTROS);
+    await gravar('estatisticas', chaveHistorico(jogo), lista);
+  });
+  filaHistorico = tarefa.catch(() => {});
+  return tarefa;
+}
+
+/** Resumo do histórico para as telas de estatísticas. */
+export interface Resumo {
+  partidas: number;
+  vitorias: number;
+  derrotas: number;
+  empates: number;
+  tempoTotal: number;
+  ultima: number | null;
+  /** Partidas por hora do dia (0 a 23). */
+  porHora: number[];
+  /** Partidas por dia da semana (0 = domingo). */
+  porDia: number[];
+}
+
+export function resumir(lista: Registro[]): Resumo {
+  const res: Resumo = { partidas: 0, vitorias: 0, derrotas: 0, empates: 0, tempoTotal: 0, ultima: null, porHora: Array(24).fill(0), porDia: Array(7).fill(0) };
+  for (const x of lista) {
+    res.partidas++;
+    if (x.r === 'v') res.vitorias++; else if (x.r === 'd') res.derrotas++; else res.empates++;
+    res.tempoTotal += x.d;
+    if (res.ultima === null || x.t > res.ultima) res.ultima = x.t;
+    // Conta a partida na hora e no dia em que ela começou.
+    const inicio = new Date(x.t - x.d);
+    res.porHora[inicio.getHours()]++;
+    res.porDia[inicio.getDay()]++;
+  }
+  return res;
+}
+
+/** Duração longa por extenso curto: "3 h 05 min", "12 min", "40 s". */
+export function formatarDuracao(ms: number): string {
+  const s = Math.round(ms / 1000);
+  if (s < 60) return `${s} s`;
+  const m = Math.floor(s / 60);
+  if (m < 60) return `${m} min`;
+  const h = Math.floor(m / 60);
+  return `${h} h ${String(m % 60).padStart(2, '0')} min`;
+}

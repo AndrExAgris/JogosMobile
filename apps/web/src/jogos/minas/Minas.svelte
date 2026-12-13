@@ -14,7 +14,7 @@
   import { Relogio } from '../../lib/jogo/relogio.svelte.ts';
   import { apagarPartida, lerPartida, lerPreferencias, salvarPartida, salvarPreferencias, vibrar } from '../../lib/jogo/partida.ts';
   import { layout } from '../../lib/layout.svelte.ts';
-  import { formatarTempo, registrarPartida } from '../../lib/estatisticas.ts';
+  import { formatarTempo, registrarHistorico, registrarPartida } from '../../lib/estatisticas.ts';
 
   type Variante = NivelMinas | 'personalizado';
   interface Salvo { estado: string; tempo: number; variante: Variante; casa?: number }
@@ -99,6 +99,7 @@
   async function terminar(e: EstadoMinas) {
     relogio.parar();
     await apagarPartida(ID);
+    void registrarHistorico(ID, e.resultado === 'vitoria' ? 'vitoria' : 'derrota', relogio.ms).catch(() => {});
     recorde = await registrarPartida(ID, variante, e.resultado === 'vitoria', relogio.ms, nomeVariante());
     vibrar(e.resultado === 'vitoria' ? [30, 60, 30] : 200);
   }

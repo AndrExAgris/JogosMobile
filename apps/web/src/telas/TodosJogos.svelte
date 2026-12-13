@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { segurarLongo } from '../lib/jogo/segurar.ts';
   /**
    * Todos os jogos: busca sem acento (nome, categoria, descrição e regras do "Como jogar"), filtro pelo
    * número de jogadores e favoritos no topo. A lupa da tela inicial abre aqui com o campo já focado.
@@ -61,7 +62,7 @@
       <ul class="ja-lista-jogos">
         {#each lista as jogo (jogo.id)}
           <li class="ja-linha-jogo">
-            <button class="ja-linha-jogo-abrir" type="button" onclick={() => ir(`/jogo/${jogo.id}`)}>
+            <button class="ja-linha-jogo-abrir" type="button" onclick={() => ir(`/jogo/${jogo.id}`)} use:segurarLongo={() => ir(`/estatisticas/${jogo.id}`)}>
               <span class="ja-linha-jogo-icone"><Miniatura id={jogo.id} icone={jogo.icone} /></span>
               <span class="ja-linha-jogo-texto">
                 <span class="ja-linha-jogo-nome">{jogo.nome}</span>

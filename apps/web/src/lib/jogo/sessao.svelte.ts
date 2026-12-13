@@ -4,7 +4,7 @@
  */
 import { Relogio } from './relogio.svelte.ts';
 import { apagarPartida, lerPartida, salvarPartida, vibrar } from './partida.ts';
-import { registrarPartida } from '../estatisticas.ts';
+import { registrarHistorico, registrarPartida } from '../estatisticas.ts';
 
 interface Salvo<Q, E> {
   quebra: Q;
@@ -97,7 +97,7 @@ export class Sessao<Q, E> {
     this.podeRefazer = false;
     this.terminou = null;
     this.relogio.zerar(s.tempo);
-    if (!this.opcoes.semRelogio) this.relogio.iniciar();
+    this.relogio.iniciar();
     this.fase = 'jogo';
     this.conferir();
   }
@@ -119,7 +119,7 @@ export class Sessao<Q, E> {
       this.terminou = null;
       this.recorde = false;
       this.relogio.zerar();
-      if (!this.opcoes.semRelogio) this.relogio.iniciar();
+      this.relogio.iniciar();
       this.fase = 'jogo';
       void this.salvar();
     } catch (e) {
@@ -173,9 +173,11 @@ export class Sessao<Q, E> {
     this.relogio.parar();
     vibrar(resultado === 'vitoria' ? [30, 60, 30] : 200);
     await apagarPartida(this.id);
+    // O relógio corre mesmo nos jogos sem relógio à vista: é a duração do histórico.
+    void registrarHistorico(this.id, resultado, this.relogio.ms).catch(() => {});
     if (this.opcoes.semEstatisticas) return;
     const pontos = this.opcoes.pontuacao && this.estado ? this.opcoes.pontuacao(this.estado) : undefined;
-    this.recorde = await registrarPartida(this.id, this.variante, resultado === 'vitoria', this.relogio.ms, this.nomeVariante, pontos);
+    this.recorde = await registrarPartida(this.id, this.variante, resultado === 'vitoria', this.opcoes.semRelogio ? 0 : this.relogio.ms, this.nomeVariante, pontos);
   }
 
   nova() {

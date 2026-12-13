@@ -69,3 +69,55 @@ export function segurar(no: HTMLElement, aoSegurar: (() => void) | null | undefi
     },
   };
 }
+
+/**
+ * Toque bem longo (2 s) num cartão de jogo abre as estatísticas dele (pedido de 13/12/2026: tempo
+ * longo o bastante para não abrir sem querer). Diferente do `segurar`, ignora o menu de contexto
+ * que o Android manda por volta de 0,5 s, e o cartão ganha `data-segurando` enquanto o dedo está
+ * nele (o CSS mostra o tempo enchendo). Rolar a lista cancela.
+ */
+export const TEMPO_SEGURAR_LONGO = 2000;
+
+export function segurarLongo(no: HTMLElement, aoSegurar: (() => void) | null | undefined) {
+  let acao = aoSegurar;
+  let temporizador: ReturnType<typeof setTimeout> | null = null;
+  let disparou = false;
+  let x0 = 0, y0 = 0;
+  const cancelar = () => {
+    if (temporizador) clearTimeout(temporizador);
+    temporizador = null;
+    no.removeAttribute('data-segurando');
+  };
+  const baixo = (e: PointerEvent) => {
+    if (!acao || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    disparou = false;
+    x0 = e.clientX; y0 = e.clientY;
+    cancelar();
+    no.setAttribute('data-segurando', '');
+    temporizador = setTimeout(() => {
+      cancelar();
+      disparou = true;
+      vibrar(30);
+      acao?.();
+    }, TEMPO_SEGURAR_LONGO);
+  };
+  const mover = (e: PointerEvent) => {
+    if (temporizador && Math.hypot(e.clientX - x0, e.clientY - y0) > FOLGA) cancelar();
+  };
+  const clique = (e: MouseEvent) => {
+    if (!disparou) return;
+    disparou = false;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  };
+  const menu = (e: MouseEvent) => { if (acao) e.preventDefault(); };
+  const eventos: [string, EventListener, boolean?][] = [
+    ['pointerdown', baixo as EventListener], ['pointermove', mover as EventListener], ['pointerup', cancelar], ['pointercancel', cancelar],
+    ['pointerleave', cancelar], ['click', clique as EventListener, true], ['contextmenu', menu as EventListener],
+  ];
+  for (const [n, f, c] of eventos) no.addEventListener(n, f, c);
+  return {
+    update(nova: (() => void) | null | undefined) { acao = nova; },
+    destroy() { cancelar(); for (const [n, f, c] of eventos) no.removeEventListener(n, f, c); },
+  };
+}

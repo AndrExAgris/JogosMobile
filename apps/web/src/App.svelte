@@ -12,6 +12,8 @@
   import Carregar from './jogos/Carregar.svelte';
   import Categoria from './telas/Categoria.svelte';
   import TodosJogos from './telas/TodosJogos.svelte';
+  import Estatisticas from './telas/Estatisticas.svelte';
+  import EstatisticasJogo from './telas/EstatisticasJogo.svelte';
   import Avisos from './lib/Avisos.svelte';
 
   type Area = 'multi' | 'jogos' | 'mais';
@@ -40,14 +42,16 @@
     '/mais': { componente: Mais, area: 'mais' },
     '/mais/aparencia': { componente: Aparencia, area: 'mais', subtela: true },
     '/mais/sobre': { componente: Sobre, area: 'mais', subtela: true },
+    '/mais/estatisticas': { componente: Estatisticas, area: 'mais', subtela: true },
   };
 
   // Parâmetros depois de "?" (ex.: /multi/perfil?depois=/multi/criar) não mudam a tela.
   const caminho = $derived(rota.caminho.split('?')[0]);
   const idJogo = $derived(caminho.startsWith('/jogo/') ? caminho.slice(6) : null);
   const idCategoria = $derived(caminho.startsWith('/categoria/') ? caminho.slice(11) : null);
+  const idEstat = $derived(caminho.startsWith('/estatisticas/') ? caminho.slice(14) : null);
   const atual = $derived(
-    idJogo ? { componente: NaoEncontrada as Component, area: 'jogos' as Area, subtela: true }
+    idJogo || idEstat ? { componente: NaoEncontrada as Component, area: 'jogos' as Area, subtela: true }
     : idCategoria ? { componente: NaoEncontrada as Component, area: 'jogos' as Area, subtela: false }
     : telas[caminho] ?? { componente: NaoEncontrada as Component, area: 'jogos' as Area, subtela: true },
   );
@@ -77,12 +81,12 @@
       </div>
     </nav>
     <div class="principal ja-principal">
-      {#key rota.caminho}{#if idJogo}<Carregar id={idJogo} />{:else if idCategoria}<Categoria id={idCategoria} />{:else if carga}{#await carga then m}<m.default />{/await}{:else}<Componente />{/if}{/key}
+      {#key rota.caminho}{#if idJogo}<Carregar id={idJogo} />{:else if idEstat}<EstatisticasJogo id={idEstat} />{:else if idCategoria}<Categoria id={idCategoria} />{:else if carga}{#await carga then m}<m.default />{/await}{:else}<Componente />{/if}{/key}
     </div>
   </div>
 {:else}
   <div class="tela-app">
-    {#key rota.caminho}{#if idJogo}<Carregar id={idJogo} />{:else if idCategoria}<Categoria id={idCategoria} />{:else if carga}{#await carga then m}<m.default />{/await}{:else}<Componente />{/if}{/key}
+    {#key rota.caminho}{#if idJogo}<Carregar id={idJogo} />{:else if idEstat}<EstatisticasJogo id={idEstat} />{:else if idCategoria}<Categoria id={idCategoria} />{:else if carga}{#await carga then m}<m.default />{/await}{:else}<Componente />{/if}{/key}
     {#if !atual.subtela}
       <nav class="nav-inferior" aria-label="Principal">
         {#each [...areas, { id: 'mais' as Area, nome: 'Mais', caminho: '/mais', icone: 'dots' }] as a (a.id)}

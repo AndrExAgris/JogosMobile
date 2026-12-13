@@ -1724,3 +1724,33 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 .ja-pistas-campo[data-vazio] { margin-block: auto; padding-bottom: 12vh; }
 .ja-pistas-campo .ja-campo-pais { padding-top: var(--e-2); }
 .ja-pistas-dica { margin: var(--e-2) var(--grade-margem-compacta) 0; text-align: center; }
+
+/* Estatísticas de um jogo (13/12/2026). */
+.ja-est-cabeca { display: flex; align-items: center; gap: var(--e-3); }
+.ja-est-mini { width: 56px; flex: none; }
+.ja-est-titulo { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ja-est-titulo strong { font: 600 18px/24px var(--font-interface); color: var(--texto); }
+.ja-est-titulo small { font: 400 13px/18px var(--font-interface); color: var(--texto-2); }
+.ja-est-metricas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-2); }
+.ja-est-metricas .metrica { padding: var(--e-3) var(--e-4); }
+.ja-est-metricas .metrica-valor { font-size: 22px; line-height: 28px; }
+.ja-est-metricas .ja-est-data { font-size: 15px; line-height: 28px; }
+.ja-est-secao { display: flex; flex-direction: column; gap: var(--e-2); }
+.ja-grafico-barras { margin: 0; }
+.ja-grafico-valor { margin: 0 0 var(--e-1); min-height: 18px; color: var(--texto-2); font-variant-numeric: tabular-nums; }
+.ja-grafico-valor strong { color: var(--texto); }
+.ja-grafico-barra { fill: var(--primaria); }
+.ja-grafico-barra.ativa { fill: var(--primaria-texto); }
+.ja-grafico-alvo { fill: transparent; cursor: pointer; }
+/* Números rápidos na tela antes do jogo: caixa na largura da tela com 3 valores. */
+.ja-numeros-rapidos { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; padding: var(--e-3) var(--e-2); background: var(--superficie); border: var(--borda-fina) solid var(--borda); border-radius: var(--raio-painel); text-align: center; color: inherit; font: inherit; cursor: pointer; }
+.ja-numeros-rapidos > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ja-numeros-rapidos > span + span { border-left: var(--borda-fina) solid var(--borda); }
+.ja-numeros-rapidos strong { font: 600 20px/26px var(--font-interface); color: var(--texto); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ja-numeros-rapidos small { font: 500 12px/16px var(--font-interface); color: var(--texto-2); }
+.ja-est-linha-mini { width: 36px; flex: none; }
+/* Segurar o cartão do jogo por 2 s abre as estatísticas: uma faixa enche por baixo enquanto o dedo está nele. */
+.cartao-atalho, .atalho, .ja-linha-jogo-abrir { position: relative; }
+.cartao-atalho[data-segurando]::after, .atalho[data-segurando]::after, .ja-linha-jogo-abrir[data-segurando]::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 0; border-radius: 0 2px 2px 0; background: var(--primaria-texto); animation: ja-enchendo 2s linear forwards; pointer-events: none; }
+@keyframes ja-enchendo { from { width: 0; } to { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .cartao-atalho[data-segurando]::after { animation-duration: 2s; animation-timing-function: steps(4); } }

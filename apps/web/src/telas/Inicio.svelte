@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { segurarLongo } from '../lib/jogo/segurar.ts';
   /*
    * Tela inicial: jogos jogados por último (atalho) e as categorias em 3 colunas, cada cartão com a cor
    * da categoria (pedido de 08/12/2026). A lupa no topo abre a busca de "Todos os jogos".
@@ -30,7 +31,7 @@
         <h2 class="ja-secao-titulo" id="t-recentes">Jogados por último</h2>
         <div class="atalhos-recentes">
           {#each recentes as jogo (jogo!.id)}
-            <button class="atalho" type="button" onclick={() => ir(`/jogo/${jogo!.id}`)}>
+            <button class="atalho" type="button" onclick={() => ir(`/jogo/${jogo!.id}`)} use:segurarLongo={() => ir(`/estatisticas/${jogo!.id}`)}>
               <span class="ja-recente-mini"><Miniatura id={jogo!.id} icone={jogo!.icone} /></span>
               <span class="atalho-nome">{jogo!.nome}</span>
             </button>

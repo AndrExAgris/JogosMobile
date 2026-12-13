@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { segurarLongo } from '../lib/jogo/segurar.ts';
   /**
    * Jogos de uma categoria. Cartões quadrados, 3 por linha, no estilo da tela inicial (08/12/2026): só ícone e nome; o ícone de
    * pessoas no canto marca os jogos para mais de um.
@@ -22,7 +23,7 @@
       <ul class="grade-atalhos" data-categoria={COR_CATEGORIA[grupo.id] ?? 'orange'} style="--cor-categoria: var(--primitive-color-{COR_CATEGORIA[grupo.id] ?? 'orange'}-action)">
         {#each grupo.jogos as jogo (jogo.id)}
           <li>
-            <button class="cartao-atalho" type="button" disabled={!jogo.carregar} onclick={() => ir(`/jogo/${jogo.id}`)}
+            <button class="cartao-atalho" type="button" disabled={!jogo.carregar} onclick={() => ir(`/jogo/${jogo.id}`)} use:segurarLongo={() => ir(`/estatisticas/${jogo.id}`)}
               aria-label="{jogo.nome}: {jogo.carregar ? jogo.descricao : 'em breve'}{rotuloJogadores[jogo.jogadores] ? `, ${rotuloJogadores[jogo.jogadores]}` : ''}">
               <span class="cartao-atalho-icone" aria-hidden="true">{#if svgIcone(ICONE_JOGO[jogo.id])}{@html svgIcone(ICONE_JOGO[jogo.id])}{:else}<Icone nome={jogo.icone} />{/if}</span>
               <span class="cartao-atalho-nome">{jogo.nome}</span>

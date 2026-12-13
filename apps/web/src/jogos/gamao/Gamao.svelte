@@ -96,7 +96,7 @@
   onDestroy(() => s.destruir());
 </script>
 
-<Casca sessao={s} titulo="Gamão" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} tituloEscolha="Computador" semDesfazer
+<Casca sessao={s} titulo="Gamão" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} tituloEscolha="Computador" semDesfazer semRelogio
   tituloFim={s.terminou === 'vitoria' ? (pontosFim === 3 ? 'Gamão duplo!' : pontosFim === 2 ? 'Gamão!' : 'Vitória!') : 'O computador venceu'}
   textoFim={pontosFim > 1 ? `Vale ${pontosFim} pontos: ${s.terminou === 'vitoria' ? 'o computador' : 'você'} não tirou nenhuma peça.` : 'Todas as peças fora.'}>
   {#snippet faixa()}

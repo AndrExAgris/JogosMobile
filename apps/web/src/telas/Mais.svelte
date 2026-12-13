@@ -120,6 +120,11 @@
         <span class="linha-texto"><span class="linha-titulo">Recordes</span><span class="linha-descricao">Vitórias, sequências e melhores tempos de cada jogo</span></span>
         <Icone nome="chevron-right" classe="linha-seta" />
       </button>
+      <button class="linha-config" type="button" onclick={() => ir('/mais/estatisticas')}>
+        <Icone nome="chart-bar" />
+        <span class="linha-texto"><span class="linha-titulo">Estatísticas</span><span class="linha-descricao">Tempo jogado, partidas e os horários e dias em que mais joga, por jogo</span></span>
+        <Icone nome="chevron-right" classe="linha-seta" />
+      </button>
       <button class="linha-config" type="button" onclick={() => arquivo.click()}>
         <Icone nome="upload" />
         <span class="linha-texto"><span class="linha-titulo">Importar progresso</span><span class="linha-descricao">Troca o progresso deste aparelho pelo de um arquivo</span></span>
