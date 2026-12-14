@@ -25,7 +25,7 @@
   const lampadas = $derived(new Set(s.estado?.lampadas ?? []));
   const marcas = $derived(new Set(s.estado?.marcas ?? []));
   const podeMarcar = (i: number) => s.quebra?.casas[i] === LIVRE;
-  const analise = $derived(s.quebra ? analisar(s.quebra, lampadas) : null);
+  const analise = $derived(s.quebra ? analisar(s.quebra, lampadas, marcas) : null);
 
   function escolher(op: string) {
     const n = pers.tamanho(Number(op));
@@ -84,7 +84,7 @@
               {/if}
             </button>
           {:else}
-            <div class="ja-grade-casa ja-parede" data-erro={analise.paredesErradas.has(i) || undefined} role="img" aria-label={v === PAREDE ? 'Parede' : `Parede ${v}`}>
+            <div class="ja-grade-casa ja-parede" data-erro={analise.paredesErradas.has(i) || undefined} data-certa={analise.paredesCertas.has(i) || undefined} role="img" aria-label={v === PAREDE ? 'Parede' : `Parede ${v}${analise.paredesErradas.has(i) ? ', impossível' : analise.paredesCertas.has(i) ? ', completa' : ''}`}>
               {v === PAREDE ? '' : v}
             </div>
           {/if}

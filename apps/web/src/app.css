@@ -314,7 +314,10 @@ body { overscroll-behavior: none; }
 /* Akari */
 .ja-grade-casa[data-acesa] { background: color-mix(in oklab, var(--primaria) 22%, var(--fundo)); }
 .ja-parede { background: var(--texto); color: var(--fundo); cursor: default; }
-.ja-parede[data-erro] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; color: var(--erro); }
+/* Parede numerada: vermelha quando já não tem como ficar certa (lâmpadas demais ou lugares de menos), verde quando
+   tem exatamente as lâmpadas certas. O sublinhado do erro mantém o estado sem depender só da cor. */
+.ja-parede[data-erro] { background: var(--erro); color: var(--erro-sobre); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.ja-parede[data-certa] { background: var(--sucesso); color: var(--sucesso-sobre); }
 
 /* Tendas */
 .ja-grade-bordas { background: transparent; border-color: transparent; gap: 1px; }

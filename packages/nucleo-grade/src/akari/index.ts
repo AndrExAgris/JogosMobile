@@ -44,12 +44,18 @@ export interface Analise {
   iluminadas: Set<number>;
   /** Lâmpadas que se veem. */
   conflitos: Set<number>;
-  /** Paredes numeradas com lâmpadas demais (ou de menos, quando já não cabe mais). */
+  /**
+   * Paredes numeradas que já não têm como ficar certas: lâmpadas demais ao redor, ou menos vizinhas que ainda
+   * podem receber lâmpada do que as lâmpadas que faltam (iluminada, parede, borda e casa marcada sem lâmpada
+   * não podem).
+   */
   paredesErradas: Set<number>;
+  /** Paredes numeradas com exatamente a quantidade certa de lâmpadas ao redor. */
+  paredesCertas: Set<number>;
   resolvido: boolean;
 }
 
-export function analisar(q: QuebraAkari, lampadas: Set<number>): Analise {
+export function analisar(q: QuebraAkari, lampadas: Set<number>, marcas: Set<number> = new Set()): Analise {
   const iluminadas = new Set<number>();
   const conflitos = new Set<number>();
   for (const l of lampadas) {
@@ -59,15 +65,20 @@ export function analisar(q: QuebraAkari, lampadas: Set<number>): Analise {
     }
   }
   const paredesErradas = new Set<number>();
+  const paredesCertas = new Set<number>();
   let numerosOk = true;
   q.casas.forEach((v, i) => {
     if (v < 0 || v > 4) return;
-    const n = vizinhos4(q.largura, q.altura, i).filter((c) => lampadas.has(c)).length;
+    const viz = vizinhos4(q.largura, q.altura, i); // a borda do tabuleiro já fica de fora
+    const n = viz.filter((c) => lampadas.has(c)).length;
+    // Onde ainda cabe lâmpada: casa livre, apagada, sem lâmpada e sem a marca de "sem lâmpada".
+    const possiveis = viz.filter((c) => q.casas[c] === LIVRE && !lampadas.has(c) && !iluminadas.has(c) && !marcas.has(c)).length;
     if (n !== v) numerosOk = false;
-    if (n > v) paredesErradas.add(i);
+    if (n > v || possiveis < v - n) paredesErradas.add(i);
+    else if (n === v) paredesCertas.add(i);
   });
   const livres = q.casas.filter((v) => v === LIVRE).length;
-  return { iluminadas, conflitos, paredesErradas, resolvido: numerosOk && conflitos.size === 0 && iluminadas.size === livres };
+  return { iluminadas, conflitos, paredesErradas, paredesCertas, resolvido: numerosOk && conflitos.size === 0 && iluminadas.size === livres };
 }
 
 /** Conta soluções até `limite` (backtracking com segmentos e paredes numeradas). */

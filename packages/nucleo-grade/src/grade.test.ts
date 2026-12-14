@@ -1,11 +1,33 @@
 import { describe, expect, it } from 'vitest';
-import { analisar, contarSolucoesAkari, gerarAkari } from './akari/index.ts';
+import { LIVRE, analisar, contarSolucoesAkari, gerarAkari } from './akari/index.ts';
 import { analisarTendas, contarSolucoesTendas, gerarTendas } from './tendas/index.ts';
 import { gerarPontes, resolvido as pontesResolvido } from './pontes/index.ts';
 import { analisarRainhas, contarSolucoesRainhas, gerarRainhas } from './rainhas/index.ts';
 import { gerarLigue, resolvidoLigue } from './ligue/index.ts';
 
 describe('akari', () => {
+  it('parede numerada: vermelha com lâmpadas demais ou lugares de menos, verde quando certa', () => {
+    // 3 × 3 com um 3 no meio; vizinhas 1, 3, 5 e 7.
+    const L = LIVRE;
+    const q = { largura: 3, altura: 3, casas: [L, L, L, L, 3, L, L, L, L] };
+    const tres = (l: number[], m: number[] = []) => analisar(q, new Set(l), new Set(m));
+    expect(tres([]).paredesErradas.has(4)).toBe(false);
+    // A lâmpada do canto acende as vizinhas 1 e 3: sobram 5 e 7 para 3 lâmpadas.
+    expect(tres([0]).paredesErradas.has(4)).toBe(true);
+    // Casas marcadas sem lâmpada também não contam.
+    expect(tres([], [1]).paredesErradas.has(4)).toBe(false);
+    expect(tres([], [1, 7]).paredesErradas.has(4)).toBe(true);
+    // Exatamente 3: certa, não errada.
+    expect(tres([1, 3, 5]).paredesCertas.has(4)).toBe(true);
+    expect(tres([1, 3, 5]).paredesErradas.has(4)).toBe(false);
+    expect(tres([1, 3]).paredesCertas.has(4)).toBe(false);
+    // Lâmpadas demais.
+    const um = { largura: 3, altura: 3, casas: [L, L, L, L, 1, L, L, L, L] };
+    expect(analisar(um, new Set([1, 3])).paredesErradas.has(4)).toBe(true);
+    // Na borda: um 2 no canto só tem duas vizinhas; marcando uma, fica impossível.
+    const canto = { largura: 3, altura: 3, casas: [2, L, L, L, L, L, L, L, L] };
+    expect(analisar(canto, new Set(), new Set([1])).paredesErradas.has(0)).toBe(true);
+  });
   it('gera com solução única que passa na análise', () => {
     for (const s of ['a', 'b', 'c']) {
       const q = gerarAkari(7, 7, s);
