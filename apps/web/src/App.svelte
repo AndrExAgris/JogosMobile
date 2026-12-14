@@ -4,16 +4,11 @@
   import { rota, ir } from './lib/rotas.svelte.ts';
   import { layout } from './lib/layout.svelte.ts';
   import Inicio from './telas/Inicio.svelte';
-  import Recordes from './telas/Recordes.svelte';
   import Mais from './telas/Mais.svelte';
-  import Aparencia from './telas/Aparencia.svelte';
-  import Sobre from './telas/Sobre.svelte';
   import NaoEncontrada from './telas/NaoEncontrada.svelte';
   import Carregar from './jogos/Carregar.svelte';
   import Categoria from './telas/Categoria.svelte';
   import TodosJogos from './telas/TodosJogos.svelte';
-  import Estatisticas from './telas/Estatisticas.svelte';
-  import EstatisticasJogo from './telas/EstatisticasJogo.svelte';
   import Avisos from './lib/Avisos.svelte';
 
   type Area = 'multi' | 'jogos' | 'mais';
@@ -38,11 +33,11 @@
     '/multi/entrar': { carregar: () => import('./telas/multi/Entrar.svelte'), area: 'multi', subtela: true },
     '/multi/sala': { carregar: () => import('./telas/multi/Sala.svelte'), area: 'multi', subtela: true },
     '/multi/placar': { carregar: () => import('./telas/multi/Placar.svelte'), area: 'multi', subtela: true },
-    '/recordes': { componente: Recordes, area: 'mais', subtela: true },
+    '/recordes': { carregar: () => import('./telas/Recordes.svelte'), area: 'mais', subtela: true },
     '/mais': { componente: Mais, area: 'mais' },
-    '/mais/aparencia': { componente: Aparencia, area: 'mais', subtela: true },
-    '/mais/sobre': { componente: Sobre, area: 'mais', subtela: true },
-    '/mais/estatisticas': { componente: Estatisticas, area: 'mais', subtela: true },
+    '/mais/aparencia': { carregar: () => import('./telas/Aparencia.svelte'), area: 'mais', subtela: true },
+    '/mais/sobre': { carregar: () => import('./telas/Sobre.svelte'), area: 'mais', subtela: true },
+    '/mais/estatisticas': { carregar: () => import('./telas/Estatisticas.svelte'), area: 'mais', subtela: true },
   };
 
   // Parâmetros depois de "?" (ex.: /multi/perfil?depois=/multi/criar) não mudam a tela.
@@ -81,12 +76,12 @@
       </div>
     </nav>
     <div class="principal ja-principal">
-      {#key rota.caminho}{#if idJogo}<Carregar id={idJogo} />{:else if idEstat}<EstatisticasJogo id={idEstat} />{:else if idCategoria}<Categoria id={idCategoria} />{:else if carga}{#await carga then m}<m.default />{/await}{:else}<Componente />{/if}{/key}
+      {#key rota.caminho}{#if idJogo}<Carregar id={idJogo} />{:else if idEstat}{#await import('./telas/EstatisticasJogo.svelte') then m}<m.default id={idEstat} />{/await}{:else if idCategoria}<Categoria id={idCategoria} />{:else if carga}{#await carga then m}<m.default />{/await}{:else}<Componente />{/if}{/key}
     </div>
   </div>
 {:else}
   <div class="tela-app">
-    {#key rota.caminho}{#if idJogo}<Carregar id={idJogo} />{:else if idEstat}<EstatisticasJogo id={idEstat} />{:else if idCategoria}<Categoria id={idCategoria} />{:else if carga}{#await carga then m}<m.default />{/await}{:else}<Componente />{/if}{/key}
+    {#key rota.caminho}{#if idJogo}<Carregar id={idJogo} />{:else if idEstat}{#await import('./telas/EstatisticasJogo.svelte') then m}<m.default id={idEstat} />{/await}{:else if idCategoria}<Categoria id={idCategoria} />{:else if carga}{#await carga then m}<m.default />{/await}{:else}<Componente />{/if}{/key}
     {#if !atual.subtela}
       <nav class="nav-inferior" aria-label="Principal">
         {#each [...areas, { id: 'mais' as Area, nome: 'Mais', caminho: '/mais', icone: 'dots' }] as a (a.id)}
