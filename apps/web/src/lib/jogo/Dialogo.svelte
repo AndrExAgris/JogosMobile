@@ -15,7 +15,12 @@
 
   $effect(() => {
     if (!el) return;
-    if (aberto && !el.open) el.showModal();
+    if (aberto && !el.open) {
+      el.showModal();
+      // O foco automático vai para o botão do pé e rolava o conteúdo comprido até o fim: abre no topo.
+      el.scrollTop = 0;
+      requestAnimationFrame(() => { if (el) el.scrollTop = 0; });
+    }
     if (!aberto && el.open) el.close();
   });
 </script>

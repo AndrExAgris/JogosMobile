@@ -24,6 +24,10 @@
   const grupo = grupoDoJogo(idJogo);
   const item = acharJogo(idJogo);
   const voltarPara = grupo ? `/categoria/${grupo.id}` : '/';
+  // Exemplo de partida de cada jogo (no Difícil, quando há níveis), capturado por tools/como-jogar/capturar.mjs.
+  // Só os endereços entram no pacote; a imagem carrega quando o "Como jogar" abre.
+  const IMAGENS = import.meta.glob<string>('../../assets/como-jogar/*.webp', { eager: true, query: '?url', import: 'default' });
+  const imagem = item ? IMAGENS[`../../assets/como-jogar/${item.id}.webp`] : undefined;
 </script>
 
 <Tela {titulo} {voltarPara} livre>
@@ -43,6 +47,9 @@
       <div class="ja-como-exemplo">{@render exemplo()}</div>
     {:else if item}
       <div class="ja-como-topo"><Miniatura id={item.id} icone={item.icone} /><span><strong>{item.nome}</strong><small>{item.descricao}</small></span></div>
+      {#if imagem && ajudaAberta}
+        <figure class="ja-como-imagem"><img src={imagem} alt="Exemplo de partida de {item.nome}" width="360" height="454" loading="lazy" decoding="async" /><figcaption>Exemplo de partida</figcaption></figure>
+      {/if}
     {/if}
     {#each comoJogar as p, i (i)}<p>{p}</p>{/each}
   </div>
