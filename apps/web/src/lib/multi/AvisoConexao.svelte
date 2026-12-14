@@ -51,7 +51,7 @@
   </div>
   <div class="grupo-acoes">
     <button class="botao botao-terciario" type="button" onclick={sair}><span>Sair da sala</span></button>
-    {#if r.lerQr}<button class="botao botao-primario" type="button" onclick={() => ir('/multi/entrar')}><Icone nome="scan" /><span>Ler o QR novo</span></button>{/if}
+    {#if r.lerQr}<button data-od-navega class="botao botao-primario" type="button" onclick={() => ir('/multi/entrar')}><Icone nome="scan" /><span>Ler o QR novo</span></button>{/if}
   </div>
 {/if}
 

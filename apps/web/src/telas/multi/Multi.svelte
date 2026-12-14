@@ -41,18 +41,18 @@
           <p>{sala.souHost ? 'Você é o host.' : 'A sala continua aberta enquanto o app estiver aberto.'}</p>
         </div>
       </div>
-      <div class="grupo-acoes"><button class="botao botao-primario" type="button" onclick={() => ir('/multi/sala')}><Icone nome="arrow-right" /><span>Voltar para a sala</span></button></div>
+      <div class="grupo-acoes"><button data-od-navega class="botao botao-primario" type="button" onclick={() => ir('/multi/sala')}><Icone nome="arrow-right" /><span>Voltar para a sala</span></button></div>
     {/if}
     <p class="ui texto-2 ja-sem-margem">Jogue com quem está perto: um celular abre a sala e os outros entram lendo o QR. Não precisa de internet.</p>
     <div class="ja-multi-inicio">
-      <button class="ja-multi-perfil" type="button" onclick={() => ir('/multi/perfil')} aria-label="Editar perfil">
+      <button data-od-navega class="ja-multi-perfil" type="button" onclick={() => ir('/multi/perfil')} aria-label="Editar perfil">
         {#if perfil?.apelido}<Avatar {perfil} tamanho={96} />{:else}<span class="ja-multi-sem-foto"><Icone nome="user-edit" /></span>{/if}
         <strong>{carregado ? (perfil?.apelido || 'Criar perfil') : ''}</strong>
         <small>{perfil?.apelido ? 'Toque para editar' : 'Escolha um apelido e uma imagem'}</small>
       </button>
       <div class="ja-multi-botoes">
-        <button class="botao botao-primario" type="button" disabled={sala.ativa} onclick={() => seguir('/multi/criar')}><Icone nome="qrcode" /><span>Criar sala</span></button>
-        <button class="botao botao-secundario" type="button" disabled={sala.ativa} onclick={() => seguir('/multi/entrar')}><Icone nome="scan" /><span>Entrar na sala</span></button>
+        <button data-od-navega class="botao botao-primario" type="button" disabled={sala.ativa} onclick={() => seguir('/multi/criar')}><Icone nome="qrcode" /><span>Criar sala</span></button>
+        <button data-od-navega class="botao botao-secundario" type="button" disabled={sala.ativa} onclick={() => seguir('/multi/entrar')}><Icone nome="scan" /><span>Entrar na sala</span></button>
       </div>
     </div>
   {/if}

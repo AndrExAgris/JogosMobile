@@ -70,7 +70,7 @@
         <Icone nome="chart-bar" />
         <strong>Nenhuma partida terminada</strong>
         <span>As estatísticas contam as partidas que chegam ao fim, com vitória ou derrota. Partidas abandonadas não entram.</span>
-        <button class="botao botao-primario" type="button" onclick={() => ir(`/jogo/${jogo.id}`)}><Icone nome="player-play" /><span>Jogar {jogo.nome}</span></button>
+        <button data-od-navega class="botao botao-primario" type="button" onclick={() => ir(`/jogo/${jogo.id}`)}><Icone nome="player-play" /><span>Jogar {jogo.nome}</span></button>
       </div>
     {:else}
       {@const r = dados.resumo}

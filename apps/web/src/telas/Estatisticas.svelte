@@ -44,7 +44,7 @@
           <h2 class="grupo-config-titulo" id="e-{g.id}">{g.nome}</h2>
           <div class="lista-config">
             {#each lista as j (j.id)}
-              <button class="linha-config" type="button" onclick={() => ir(`/estatisticas/${j.id}`)}>
+              <button data-od-navega class="linha-config" type="button" onclick={() => ir(`/estatisticas/${j.id}`)}>
                 <span class="ja-est-linha-mini"><Miniatura id={j.id} icone={j.icone} /></span>
                 <span class="linha-texto"><span class="linha-titulo">{j.nome}</span>
                   <span class="linha-descricao">{j.partidas ? `${j.partidas} ${j.partidas === 1 ? 'partida' : 'partidas'} · ${formatarDuracao(j.tempo)}` : 'Nenhuma partida terminada'}</span></span>

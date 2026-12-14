@@ -1,35 +1,12 @@
 /*
  * Jogos em grupo, presenciais, com um celular só: o app só sorteia (sem placar).
- *  - Stop: lista de categorias (das mais usadas às menos) e sorteio de letra com letras excluídas.
  *  - Impostor: todos recebem a mesma palavra, menos o impostor, que recebe uma parecida.
  *  - Mímica e Desenho: sorteia o que representar, no modo escolhido.
  * Listas próprias do projeto, em data/grupo.
  */
-import { criarAleatorio, type Aleatorio } from '@ja/contrato';
-import stop from '../../../../data/grupo/stop.json';
+import { criarAleatorio } from '@ja/contrato';
 import impostor from '../../../../data/grupo/impostor.json';
 import mimica from '../../../../data/grupo/mimica.json';
-
-// --- Stop ---
-export interface GrupoStop { nome: string; itens: string[] }
-export const CATEGORIAS_STOP = stop as GrupoStop[];
-export const ALFABETO = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-/** Letras difíceis que costumam ficar de fora. */
-export const EXCLUIDAS_PADRAO = ['K', 'W', 'Y', 'X', 'Q'];
-
-/**
- * Sorteia uma letra fora das excluídas, evitando as que já saíram (quando todas já saíram, recomeça).
- * Devolve null se todas estiverem excluídas.
- */
-export function sortearLetra(excluidas: string[], saidas: string[], a: Aleatorio): string | null {
-  const fora = new Set(excluidas);
-  const possiveis = ALFABETO.filter((l) => !fora.has(l));
-  if (!possiveis.length) return null;
-  const ja = new Set(saidas);
-  const novas = possiveis.filter((l) => !ja.has(l));
-  const lista = novas.length ? novas : possiveis;
-  return lista[a.inteiro(lista.length)];
-}
 
 // --- Impostor ---
 export interface TemaImpostor { id: string; nome: string; icone: string; pares: [string, string][] }

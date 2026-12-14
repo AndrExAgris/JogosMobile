@@ -85,7 +85,7 @@
   <section class="grupo-config">
     <h2 class="grupo-config-titulo">Aparência</h2>
     <div class="lista-config">
-      <button class="linha-config" type="button" onclick={() => ir('/mais/aparencia')}>
+      <button data-od-navega class="linha-config" type="button" onclick={() => ir('/mais/aparencia')}>
         <Icone nome="palette" />
         <span class="linha-texto">
           <span class="linha-titulo">Aparência</span>
@@ -115,12 +115,12 @@
   <section class="grupo-config">
     <h2 class="grupo-config-titulo">Progresso</h2>
     <div class="lista-config">
-      <button class="linha-config" type="button" onclick={() => ir('/recordes')}>
+      <button data-od-navega class="linha-config" type="button" onclick={() => ir('/recordes')}>
         <Icone nome="trophy" />
         <span class="linha-texto"><span class="linha-titulo">Recordes</span><span class="linha-descricao">Vitórias, sequências e melhores tempos de cada jogo</span></span>
         <Icone nome="chevron-right" classe="linha-seta" />
       </button>
-      <button class="linha-config" type="button" onclick={() => ir('/mais/estatisticas')}>
+      <button data-od-navega class="linha-config" type="button" onclick={() => ir('/mais/estatisticas')}>
         <Icone nome="chart-bar" />
         <span class="linha-texto"><span class="linha-titulo">Estatísticas</span><span class="linha-descricao">Tempo jogado, partidas e os horários e dias em que mais joga, por jogo</span></span>
         <Icone nome="chevron-right" classe="linha-seta" />
@@ -150,7 +150,7 @@
         <span class="linha-texto"><span class="linha-titulo">Versão</span></span>
         <span class="linha-valor">{__VERSAO__}</span>
       </div>
-      <button class="linha-config" type="button" onclick={() => ir('/mais/sobre')}>
+      <button data-od-navega class="linha-config" type="button" onclick={() => ir('/mais/sobre')}>
         <Icone nome="license" />
         <span class="linha-texto"><span class="linha-titulo">Créditos e licenças</span><span class="linha-descricao">Quem fez, código aberto e materiais de terceiros</span></span>
         <Icone nome="chevron-right" classe="linha-seta" />

@@ -22,7 +22,7 @@
       <Icone nome="trophy" />
       <strong>Nenhum recorde ainda</strong>
       <span>Termine uma partida de qualquer jogo: vitórias, sequências e melhores tempos aparecem aqui.</span>
-      <button class="botao botao-primario" type="button" onclick={() => ir('/')}><Icone nome="device-gamepad-2" /><span>Escolher um jogo</span></button>
+      <button data-od-navega class="botao botao-primario" type="button" onclick={() => ir('/')}><Icone nome="device-gamepad-2" /><span>Escolher um jogo</span></button>
     </div>
   {/if}
   {#each dados ?? [] as jogo (jogo.id)}

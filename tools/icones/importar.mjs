@@ -11,7 +11,7 @@ export const USADOS = [
   // Jogos
   'land-mine', 'sherlock-holmes', 'old-lantern', 'camping-tent', 'stone-bridge', 'queen-crown', 'path-distance', 'light-bulb',
   'stone-block', 'calculator', 'cubes', 'marbles', 'test-tubes', 'race-car', 'arrow-cluster', 'knot', 'quill-ink',
-  'talk', 'money-stack', 'clapperboard', 'id-card', 'spy', 'drama-masks', 'stop-sign', 'radar-sweep', 'position-marker',
+  'talk', 'money-stack', 'clapperboard', 'id-card', 'spy', 'drama-masks', 'radar-sweep', 'position-marker',
   'south-america', 'flying-flag', 'flag-objective', 'treasure-map', 'magnifying-glass', 'card-pickup', 'spider-alt', 'card-exchange',
   'card-play', 'poker-hand', 'ace', 'chess-knight', 'tic-tac-toe', 'pawn', 'backgammon', 'battleship', 'domino-tiles', 'rolling-dices',
   'rolling-dice-cup', 'brick-wall', 'secret-book', 'stairs-goal', 'card-draw', 'card-pick',

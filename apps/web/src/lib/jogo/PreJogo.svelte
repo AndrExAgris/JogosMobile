@@ -58,7 +58,7 @@
         </div>
       {/if}
       <!-- Números rápidos (13/12/2026): caixa na largura da tela; tocar abre as estatísticas do jogo. -->
-      <button class="ja-numeros-rapidos" type="button" onclick={() => ir(`/estatisticas/${jogo.id}`)} aria-label="Ver as estatísticas de {jogo.nome}">
+      <button data-od-navega class="ja-numeros-rapidos" type="button" onclick={() => ir(`/estatisticas/${jogo.id}`)} aria-label="Ver as estatísticas de {jogo.nome}">
         <span><strong>{jogadas}</strong><small>{jogadas === 1 ? 'Partida' : 'Partidas'}</small></span>
         <span><strong>{vitorias}</strong><small>{vitorias === 1 ? 'Vitória' : 'Vitórias'}</small></span>
         {#if Object.keys(estats).length}
@@ -74,7 +74,7 @@
 
   <div class="ja-escolha-pe">
     {@render pe?.()}
-    <button class="botao botao-primario ja-botao-jogar" type="button" disabled={desativado} onclick={aoJogar}>
+    <button data-od-navega class="botao botao-primario ja-botao-jogar" type="button" disabled={desativado} onclick={aoJogar}>
       <Icone nome="player-play" /><span>{textoJogar}</span>
     </button>
   </div>

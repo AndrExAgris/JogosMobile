@@ -107,7 +107,7 @@
         </div>
       </section>
       <div class="grupo-acoes">
-        <button class="botao" type="button" onclick={() => ir('/multi/placar')}><Icone nome="trophy" /><span>Placar{partidas ? ` (${partidas} ${partidas === 1 ? 'partida' : 'partidas'})` : ''}</span></button>
+        <button data-od-navega class="botao" type="button" onclick={() => ir('/multi/placar')}><Icone nome="trophy" /><span>Placar{partidas ? ` (${partidas} ${partidas === 1 ? 'partida' : 'partidas'})` : ''}</span></button>
       </div>
 
       <section class="grupo-config">

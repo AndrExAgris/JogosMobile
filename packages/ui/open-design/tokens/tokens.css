@@ -289,6 +289,9 @@
 /* Opção OLED (3.2): escala própria, com degraus como os do padrão (1,15; 1,11; 1,21) a partir do preto.
    A primeira camada fica acima da faixa em que a tela OLED esmaga os pretos. Sem sombra visível no preto, o contorno do que flutua sobe para 16%. */
 :root[data-superficie="oled"] { --surface-base: #000000; --surface-container: #151515; --surface-container-high: #1F1F1F; --surface-elevated: #2E2E2E; --border-overlay: rgb(255 255 255 / 0.16); }
+/* Opção Ardósia (3.2): cinza azulado, nos mesmos degraus de luminosidade (OKLCH L) do padrão, com croma de 0,009 a 0,014 no matiz 255.
+   Superfícies e contornos mudam juntos; texto e famílias continuam os mesmos, e os contrastes ficam a menos de 1% dos do padrão. */
+:root[data-superficie="ardosia"] { --surface-base: #15181C; --surface-container: #272A2F; --surface-container-high: #30343A; --surface-elevated: #3C4147; --border-subtle: #373C41; --border-default: #4D5359; --border-control: #757B83; --border-emphasis: #989FA7; }
 /* Cor de categoria: data-categoria com o id da família (violet). */
 [data-categoria="orange"] { --category-background: var(--primitive-color-orange-container); --category-foreground: var(--primitive-color-orange-on-container); --category-accent: var(--primitive-color-orange-accent); --category-action: var(--primitive-color-orange-action); }
 [data-categoria="teal"] { --category-background: var(--primitive-color-teal-container); --category-foreground: var(--primitive-color-teal-on-container); --category-accent: var(--primitive-color-teal-accent); --category-action: var(--primitive-color-teal-action); }

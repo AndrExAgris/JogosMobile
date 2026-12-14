@@ -133,7 +133,7 @@
       <Fim tipo={resultado.tipoFim} titulo={resultado.titulo} texto={resultado.texto}>
         {#if v?.saguao}<ResumoSala saguao={v.saguao} membro={membro} destacar={(fim?.vencedores ?? []).map((a) => partida.assentos[a])} />{/if}
         {#snippet acoes()}
-          <button class="botao" type="button" onclick={() => ir('/multi/placar')}><Icone nome="list" /><span>Partidas</span></button>
+          <button data-od-navega class="botao" type="button" onclick={() => ir('/multi/placar')}><Icone nome="list" /><span>Partidas</span></button>
           <button class="botao botao-primario" type="button" onclick={aoVoltar}><Icone nome="users" /><span>Voltar ao saguão</span></button>
         {/snippet}
       </Fim>

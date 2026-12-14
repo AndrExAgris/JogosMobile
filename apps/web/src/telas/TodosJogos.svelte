@@ -62,7 +62,7 @@
       <ul class="ja-lista-jogos">
         {#each lista as jogo (jogo.id)}
           <li class="ja-linha-jogo">
-            <button class="ja-linha-jogo-abrir" type="button" onclick={() => ir(`/jogo/${jogo.id}`)} use:segurarLongo={() => ir(`/estatisticas/${jogo.id}`)}>
+            <button data-od-navega class="ja-linha-jogo-abrir" type="button" onclick={() => ir(`/jogo/${jogo.id}`)} use:segurarLongo={() => ir(`/estatisticas/${jogo.id}`)}>
               <span class="ja-linha-jogo-icone"><Miniatura id={jogo.id} icone={jogo.icone} /></span>
               <span class="ja-linha-jogo-texto">
                 <span class="ja-linha-jogo-nome">{jogo.nome}</span>

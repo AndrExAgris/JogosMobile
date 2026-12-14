@@ -12,7 +12,7 @@ export const ICONE_JOGO: Record<string, string> = {
   sumplete: 'proprio-sumplete', '2048': 'stone-block', conta: 'calculator', blocos: 'cubes', 'resta-um': 'marbles',
   separe: 'test-tubes', rush: 'race-car', setas: 'arrow-cluster', desembaraco: 'knot', hanoi: 'proprio-hanoi', tijolos: 'brick-wall', termo: 'proprio-termo', forca: 'proprio-forca', escada: 'stairs-goal', criptograma: 'secret-book', cesar: 'proprio-cesar', slitherlink: 'proprio-slitherlink',
   roda: 'proprio-roda', cruzadas: 'quill-ink', perguntas: 'talk', milhao: 'money-stack', filme: 'clapperboard',
-  sequencia: 'proprio-sequencia', quem: 'id-card', impostor: 'spy', mimica: 'drama-masks', stop: 'stop-sign',
+  sequencia: 'proprio-sequencia', quem: 'id-card', impostor: 'spy', mimica: 'drama-masks',
   'pais-distancia': 'radar-sweep', capitais: 'position-marker', 'pais-contorno': 'south-america',
   'bandeira-revelada': 'flying-flag', 'descobre-bandeiras': 'flag-objective', 'viagem-fronteiras': 'treasure-map', 'pais-pistas': 'magnifying-glass',
   paciencia: 'card-pickup', spider: 'spider-alt', freecell: 'card-exchange', 'mahjong-paciencia': 'proprio-mahjong-paciencia',

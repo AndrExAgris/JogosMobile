@@ -6,7 +6,7 @@ declare const __VERSAO__: string;
 /** Preferências do Open Design 2.0 (componentes/open-design.js). */
 interface PreferenciasOD {
   familia: string;
-  superficie: 'padrao' | 'oled';
+  superficie: 'padrao' | 'ardosia' | 'oled';
   toque: 'afunda' | 'fixo';
   movimento: string;
   densidade: string;

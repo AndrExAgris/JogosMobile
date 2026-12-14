@@ -19,7 +19,7 @@ Requer Android 7.0 ou mais novo.
 
 ## Jogos
 
-75 jogos (mais o De 1 a 10, só no multiplayer), em 10 categorias (Lógica, Números, Mover e encaixar, Palavras, Conhecimento e memória, Em grupo, Geografia, Paciência, Cartas e peças, Tabuleiro e dados). Os dez principais:
+74 jogos (mais o De 1 a 10, só no multiplayer), em 10 categorias (Lógica, Números, Mover e encaixar, Palavras, Conhecimento e memória, Em grupo, Geografia, Paciência, Cartas e peças, Tabuleiro e dados). Os dez principais:
 
 1. **Sudoku**, clássico ou com regras combinadas (killer, termômetro, Kropki, XV, anti-cavalo e outras), com dica que explica a próxima jogada.
 2. **Campo Minado**, sem chute: todo tabuleiro tem solução lógica.
@@ -38,7 +38,7 @@ E mais 59, entre eles:
 - **Palavras:** Forca (sozinho ou a dois), Escada de Palavras, Criptograma, Cifra de César, Roda de Letras.
 - **Mover e encaixar:** Quebra-Tijolos, Torre de Hanói, Resta Um, Separe as Cores.
 - **Conhecimento:** Quem Quer Ter um Milhão, Adivinhe o Filme e sete jogos de geografia.
-- **Em grupo:** Impostor, Quem Sou Eu, Mímica e Desenho, Stop.
+- **Em grupo:** Impostor, Quem Sou Eu, Mímica e Desenho.
 - **Cartas e tabuleiro:** Pôquer (Texas Hold'em e Fechado), Mahjong, Gamão, Go, Damas, Ludo, Batalha Naval, General, Dado Mentiroso.
 
 Contra o computador (fácil, médio e difícil) em quase todos os jogos para dois ou mais. O computador é próprio do projeto (minimax com poda alfa-beta num Web Worker nos jogos de tabuleiro; regras e simulação nas cartas), sem motor externo.

@@ -21,7 +21,7 @@
 
 <Tela titulo="Jogos">
   {#snippet acoes()}
-    <button class="botao botao-terciario botao-icone" type="button" aria-label="Buscar jogo" title="Buscar jogo" onclick={() => ir('/todos?busca=1')}>
+    <button data-od-navega class="botao botao-terciario botao-icone" type="button" aria-label="Buscar jogo" title="Buscar jogo" onclick={() => ir('/todos?busca=1')}>
       <Icone nome="search" />
     </button>
   {/snippet}
@@ -31,7 +31,7 @@
         <h2 class="ja-secao-titulo" id="t-recentes">Jogados por último</h2>
         <div class="atalhos-recentes">
           {#each recentes as jogo (jogo!.id)}
-            <button class="atalho" type="button" onclick={() => ir(`/jogo/${jogo!.id}`)} use:segurarLongo={() => ir(`/estatisticas/${jogo!.id}`)}>
+            <button data-od-navega class="atalho" type="button" onclick={() => ir(`/jogo/${jogo!.id}`)} use:segurarLongo={() => ir(`/estatisticas/${jogo!.id}`)}>
               <span class="ja-recente-mini"><Miniatura id={jogo!.id} icone={jogo!.icone} /></span>
               <span class="atalho-nome">{jogo!.nome}</span>
             </button>
@@ -43,14 +43,14 @@
       <h2 class="ja-secao-titulo" id="t-categorias">Categorias</h2>
       <div class="grade-atalhos ja-categorias">
         {#each GRUPOS as g (g.id)}
-          <button class="cartao-atalho" type="button" data-categoria={COR_CATEGORIA[g.id] ?? 'orange'} style="--cor-categoria: var(--primitive-color-{COR_CATEGORIA[g.id] ?? 'orange'}-action)" onclick={() => ir(`/categoria/${g.id}`)}>
+          <button data-od-navega class="cartao-atalho" type="button" data-categoria={COR_CATEGORIA[g.id] ?? 'orange'} style="--cor-categoria: var(--primitive-color-{COR_CATEGORIA[g.id] ?? 'orange'}-action)" onclick={() => ir(`/categoria/${g.id}`)}>
             <span class="cartao-atalho-icone" aria-hidden="true">{#if svgIcone(ICONE_CATEGORIA[g.id])}{@html svgIcone(ICONE_CATEGORIA[g.id])}{:else}<Icone nome={g.icone} />{/if}</span>
             <span class="cartao-atalho-nome">{g.nome}</span>
           </button>
         {/each}
       </div>
     </section>
-    <button class="botao botao-primario ja-todos-jogos" type="button" onclick={() => ir('/todos')}>
+    <button data-od-navega class="botao botao-primario ja-todos-jogos" type="button" onclick={() => ir('/todos')}>
       <Icone nome="list" /><span>Todos os jogos</span>
     </button>
   </div>

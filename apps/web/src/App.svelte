@@ -64,13 +64,13 @@
     <nav class="nav-lateral" aria-label="Principal">
       <div class="nav-lista">
         {#each areas as a (a.id)}
-          <a class="nav-item" href="#{a.caminho}" data-dica={a.nome} aria-current={atual.area === a.id ? 'page' : undefined} onclick={(e) => navegar(e, a.caminho)}>
+          <a data-od-navega class="nav-item" href="#{a.caminho}" data-dica={a.nome} aria-current={atual.area === a.id ? 'page' : undefined} onclick={(e) => navegar(e, a.caminho)}>
             <Icone nome={a.icone} /><span class="nav-rotulo">{a.nome}</span>
           </a>
         {/each}
       </div>
       <div class="nav-rodape">
-        <a class="nav-item" href="#/mais" data-dica="Configurações" aria-current={atual.area === 'mais' ? 'page' : undefined} onclick={(e) => navegar(e, '/mais')}>
+        <a data-od-navega class="nav-item" href="#/mais" data-dica="Configurações" aria-current={atual.area === 'mais' ? 'page' : undefined} onclick={(e) => navegar(e, '/mais')}>
           <Icone nome="settings" /><span class="nav-rotulo">Configurações</span>
         </a>
       </div>
@@ -85,7 +85,7 @@
     {#if !atual.subtela}
       <nav class="nav-inferior" aria-label="Principal">
         {#each [...areas, { id: 'mais' as Area, nome: 'Mais', caminho: '/mais', icone: 'dots' }] as a (a.id)}
-          <a href="#{a.caminho}" aria-current={atual.area === a.id ? 'page' : undefined} onclick={(e) => navegar(e, a.caminho)}>
+          <a data-od-navega href="#{a.caminho}" aria-current={atual.area === a.id ? 'page' : undefined} onclick={(e) => navegar(e, a.caminho)}>
             <span class="marca-icone"><Icone nome={a.icone} classe="icone-repouso" /><Icone nome={a.icone} preenchido classe="icone-ativo" /></span>{a.nome}
           </a>
         {/each}
