@@ -22,7 +22,7 @@
   const anel = (c: number) => {
     if (alvo === null) return 0;
     const d = Math.max(Math.abs(Math.floor(c / COLUNAS) - Math.floor(alvo / COLUNAS)), Math.abs((c % COLUNAS) - (alvo % COLUNAS)));
-    return d <= 2 ? 3 - d : 0;
+    return d === 1 ? 1 : 0;
   };
 </script>
 

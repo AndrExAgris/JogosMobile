@@ -11,7 +11,7 @@
 
   const s = new Sessao<{ jogadores: number; ia?: NivelIA; coringa?: boolean }, EstadoMentiroso>('mentiroso', { semRelogio: true, semEstatisticas: true });
   const OPCOES = [
-    ...opcoesIA('Você contra dois computadores'),
+    ...opcoesIA('Você contra o computador'),
   ];
   const COMO = [
     'Cada jogador tem cinco dados escondidos. Na sua vez, aposte que há pelo menos tantos dados de uma face entre todos os dados da mesa, ou diga "Duvido" da aposta anterior.',
@@ -29,13 +29,15 @@
   let rodada = $state(0);
   /** Modo escolhido antes de começar: o 1 é coringa ou não. */
   let coringa = $state(true);
+  /** Quantos computadores na mesa (1 a 5; 14/12/2026). */
+  let adversarios = $state(2);
   function comecar(id: string) {
     const ia = nivelDoId(id);
-    const n = ia ? 3 : Number(id);
+    const n = ia ? adversarios + 1 : Number(id);
     rodada++;
-    void salvarPreferencias('mentiroso', { coringa });
-    const titulo = `${OPCOES.find((o) => o.id === id)!.titulo}, ${coringa ? 'com coringa' : 'sem coringa'}`;
-    void s.comecar(`${id}-${coringa ? 'c' : 's'}`, titulo, () => ({ quebra: { jogadores: n, ia, coringa }, estado: novoMentiroso(n, sorteio, coringa) }));
+    void salvarPreferencias('mentiroso', { coringa, adversarios });
+    const titulo = `${OPCOES.find((o) => o.id === id)!.titulo}, ${adversarios} ${adversarios === 1 ? 'adversário' : 'adversários'}, ${coringa ? 'com coringa' : 'sem coringa'}`;
+    void s.comecar(`${id}-${n}-${coringa ? 'c' : 's'}`, titulo, () => ({ quebra: { jogadores: n, ia, coringa }, estado: novoMentiroso(n, sorteio, coringa) }));
   }
   $effect(() => {
     if (!vezIA || !s.estado || !s.quebra?.ia) return;
@@ -98,7 +100,9 @@
     else if (n.vencedor !== null) void s.terminar(contraIA && n.vencedor !== 0 ? 'derrota' : 'vitoria');
   }
   onMount(async () => {
-    coringa = (await lerPreferencias('mentiroso', { coringa: true })).coringa;
+    const p = await lerPreferencias('mentiroso', { coringa: true, adversarios: 2 });
+    coringa = p.coringa;
+    adversarios = [1, 2, 3, 4, 5].includes(p.adversarios) ? p.adversarios : 2;
     await s.carregar();
   });
   onDestroy(() => s.destruir());
@@ -109,6 +113,9 @@
     <div class="segmentado ja-segmentado-largo" role="group" aria-label="Coringa">
       <button type="button" aria-pressed={coringa} onclick={() => (coringa = true)}>O 1 é coringa</button>
       <button type="button" aria-pressed={!coringa} onclick={() => (coringa = false)}>Sem coringa</button>
+    </div>
+    <div class="segmentado ja-segmentado-largo" role="group" aria-label="Computadores na mesa">
+      {#each [1, 2, 3, 4, 5] as n (n)}<button type="button" aria-pressed={adversarios === n} onclick={() => (adversarios = n)}>{n} PC</button>{/each}
     </div>
   {/snippet}
   {#if s.estado}

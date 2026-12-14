@@ -1,36 +1,34 @@
 <script lang="ts">
   import { onDestroy, onMount, untrack } from 'svelte';
   import { Icone } from '@ja/ui';
-  import { ALTURA, FASES, GEOMETRIA, LARGURA, avancar, lancar, moverRaquete, novoBreakout, type EstadoBreakout, type Nivel } from '@ja/nucleo-acao/breakout';
+  import { criarAleatorio, sementeNova } from '@ja/contrato';
+  import { ALTURA, GEOMETRIA, LARGURA, avancar, lancar, moverRaquete, novoBreakout, type EstadoBreakout } from '@ja/nucleo-acao/breakout';
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { sentir, vibrar } from '../../lib/jogo/partida.ts';
   import { lerEstatisticas } from '../../lib/estatisticas.ts';
 
   const ID = 'tijolos';
-  const s = new Sessao<{ nivel: Nivel }, EstadoBreakout>(ID, { semRelogio: true, pontuacao: (e) => e.pontos });
-  const OPCOES = [
-    { id: 'facil', titulo: 'Fácil', descricao: 'Bola lenta, raquete larga, 5 vidas' },
-    { id: 'medio', titulo: 'Médio', descricao: '3 vidas' },
-    { id: 'dificil', titulo: 'Difícil', descricao: 'Bola rápida, raquete curta' },
-  ];
+  // Arcade (14/12/2026): sempre o mesmo jogo, sem níveis nem fases; a parede é sorteada a cada partida.
+  const s = new Sessao<Record<string, never>, EstadoBreakout>(ID, { semRelogio: true, pontuacao: (e) => e.pontos });
+  const OPCOES = [{ id: 'classico', titulo: 'Nova partida', descricao: 'Parede sorteada, 3 vidas' }];
   const COMO = [
-    'Derrube todos os tijolos com a bola, sem deixá-la cair. São 5 fases, cada uma um pouco mais rápida.',
+    'Derrube todos os tijolos com a bola, sem deixá-la cair. Cada partida tem uma parede diferente, e você tem 3 vidas.',
     'Arraste o dedo em qualquer lugar do campo: a raquete segue o dedo de um lado para o outro. Toque para soltar a bola.',
     'O ângulo da bola depende de onde ela bate na raquete: no meio sobe reto, nas pontas sai bem inclinada.',
-    'Os tijolos com borda grossa aguentam duas batidas. Os de cima valem mais, e cada vida que sobra no fim de uma fase dá 100 pontos.',
+    'Os tijolos com borda grossa aguentam duas batidas. Os de cima valem mais, e cada vida que sobra quando a parede cai dá 100 pontos.',
   ];
 
   let jogo: EstadoBreakout | null = null;
   /** Cópia para a interface (pontos, vidas, fase), atualizada só quando muda. */
-  let placar = $state({ pontos: 0, vidas: 0, fase: 1, presa: true });
+  let placar = $state({ pontos: 0, vidas: 0, presa: true });
   let pausado = $state(false);
   let recorde = $state(0);
   let tela = $state<HTMLCanvasElement>();
   let cores: Record<string, string> = {};
 
-  function escolher(id: string) {
-    void s.comecar(id, OPCOES.find((o) => o.id === id)!.titulo, () => ({ quebra: { nivel: id as Nivel }, estado: novoBreakout(id as Nivel) }));
+  function escolher() {
+    void s.comecar('classico', 'Quebra-Tijolos', () => ({ quebra: {}, estado: novoBreakout(criarAleatorio(sementeNova())) }));
   }
 
   $effect(() => {
@@ -50,8 +48,8 @@
 
   function sincronizar() {
     if (!jogo) return;
-    if (placar.pontos !== jogo.pontos || placar.vidas !== jogo.vidas || placar.fase !== jogo.fase || placar.presa !== jogo.bola.presa) {
-      placar = { pontos: jogo.pontos, vidas: jogo.vidas, fase: jogo.fase, presa: jogo.bola.presa };
+    if (placar.pontos !== jogo.pontos || placar.vidas !== jogo.vidas || placar.presa !== jogo.bola.presa) {
+      placar = { pontos: jogo.pontos, vidas: jogo.vidas, presa: jogo.bola.presa };
     }
   }
   function guardar() {
@@ -76,7 +74,6 @@
         if (ev.includes('quebrou')) sentir('peca');
         else if (ev.includes('tijolo') || ev.includes('raquete')) vibrar(8);
         if (ev.includes('perdeu')) { sentir('erro'); guardar(); }
-        if (ev.includes('fase')) { sentir('vitoria'); guardar(); }
         sincronizar();
         if (jogo.fim) { guardar(); void s.terminar(jogo.fim); }
       }
@@ -174,14 +171,14 @@
 
 <svelte:window onkeydown={tecla} />
 
-<Casca fimNeutro sessao={s} titulo="Quebra-Tijolos" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Nível" semRelogio semDesfazer
-  tituloFim={s.terminou === 'vitoria' ? (s.recorde ? 'Novo recorde!' : 'Todas as fases!') : s.recorde ? 'Novo recorde!' : 'Fim de jogo'}
-  textoFim={`${placar.pontos.toLocaleString('pt-BR')} pontos, até a fase ${placar.fase} de ${FASES.length}.`}>
+<Casca fimNeutro sessao={s} titulo="Quebra-Tijolos" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Quebra-Tijolos" semRelogio semDesfazer
+  tituloFim={s.recorde ? 'Novo recorde!' : s.terminou === 'vitoria' ? 'Parede no chão!' : 'Fim de jogo'}
+  textoFim={`${placar.pontos.toLocaleString('pt-BR')} pontos${s.terminou === 'vitoria' ? `, com ${placar.vidas} ${placar.vidas === 1 ? 'vida sobrando' : 'vidas sobrando'}` : ''}.`}>
   {#snippet faixa()}
     <span class="ja-placar-item"><span class="ja-numero">{placar.pontos.toLocaleString('pt-BR')}</span> pontos</span>
   {/snippet}
   {#snippet centro()}
-    <span class="ja-placar-item">Fase <span class="ja-numero">{placar.fase}</span> · <span class="tij-vidas" aria-label="{placar.vidas} vidas">{#each { length: placar.vidas } as _, i (i)}<Icone nome="heart" preenchido pequeno />{/each}</span></span>
+    <span class="ja-placar-item"><span class="tij-vidas" aria-label="{placar.vidas} vidas">{#each { length: placar.vidas } as _, i (i)}<Icone nome="heart" preenchido pequeno />{/each}</span></span>
   {/snippet}
   {#snippet rodape()}
     <button class="botao" type="button" disabled={!!s.terminou} onclick={pausar}>

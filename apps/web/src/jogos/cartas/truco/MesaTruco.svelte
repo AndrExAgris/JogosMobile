@@ -5,7 +5,7 @@
    * meio; a mão de quem está vendo embaixo; ações (truco, aceitar, correr...) no pé.
    */
   import { Icone } from '@ja/ui';
-  import { NOME_PEDIDO, forca, manilhaDa, podePedir, proximoValor, timeDe, vezTruco, type AcaoTruco, type CartaTruco, type Jogada, type VisaoTruco } from '@ja/nucleo-cartas/truco';
+  import { NOME_PEDIDO, forcaJogada, manilhaDa, podeCobrir, podePedir, proximoValor, timeDe, vezTruco, type AcaoTruco, type CartaTruco, type Jogada, type VisaoTruco } from '@ja/nucleo-cartas/truco';
   import CartaEspanhola from './CartaEspanhola.svelte';
 
   interface Props {
@@ -30,6 +30,10 @@
   const vez = $derived(vezTruco(e));
   const minhaVez = $derived(ativo && vez === eu);
   const minhaMao = $derived(Array.isArray(e.maos[eu]) ? (e.maos[eu] as CartaTruco[]) : []);
+  /** Próxima carta sai coberta (virada para baixo, não vale nada). Desliga sozinho depois de jogar. */
+  let cobrir = $state(false);
+  $effect(() => { if (!minhaVez || !podeCobrir(e) || e.pedido || e.onze) cobrir = false; });
+  function jogar(c: CartaTruco) { const coberta = cobrir; cobrir = false; agir({ tipo: 'jogar', carta: c, ...(coberta ? { coberta: true } : {}) }); }
   const nome = (s: number) => (s === eu ? 'Você' : nomes[s] ?? `Jogador ${s + 1}`);
   const time = (t: number | null) => (t === null ? '' : t === meu ? (n === 4 ? 'Nós' : 'Você') : n === 4 ? 'Eles' : nome(1 - eu));
 
@@ -44,7 +48,7 @@
   const maisForte = $derived.by(() => {
     if (!meio.jogadas.length) return -1;
     const m = meio.antiga && !e.mesa.length && !e.rodadas.length ? (e.ultimaMao ? manilhaDa(e.ultimaMao.vira) : e.manilha) : e.manilha;
-    const fs = meio.jogadas.map((j) => forca(j.carta, m));
+    const fs = meio.jogadas.map((j) => forcaJogada(j, m));
     const max = Math.max(...fs);
     return fs.filter((f) => f === max).length === 1 ? meio.jogadas[fs.indexOf(max)].assento : -1;
   });
@@ -100,7 +104,7 @@
       {/each}
       <div class="ja-truco-centro">
         {#each meio.jogadas as j (`${j.assento}-${j.carta.n}-${j.carta.v}`)}
-          <div class="ja-truco-jogada" data-pos={posicao(j.assento)}><CartaEspanhola carta={j.carta} apagada={meio.antiga} destaque={j.assento === maisForte && meio.jogadas.length > 1} /></div>
+          <div class="ja-truco-jogada" data-pos={posicao(j.assento)}><CartaEspanhola carta={j.coberta ? null : j.carta} rotulo={j.coberta ? 'Carta coberta' : undefined} apagada={meio.antiga} destaque={j.assento === maisForte && meio.jogadas.length > 1} /></div>
         {/each}
       </div>
       <div class="ja-truco-vira" aria-label="Vira e manilha">
@@ -116,7 +120,7 @@
         {#each minhaMao as _, k (k)}<CartaEspanhola />{/each}
       {:else}
         {#each minhaMao as c (`${c.n}-${c.v}`)}
-          <CartaEspanhola carta={c} desabilitada={!minhaVez || !!e.pedido || !!e.onze} aoTocar={() => agir({ tipo: 'jogar', carta: c })} />
+          <CartaEspanhola carta={c} desabilitada={!minhaVez || !!e.pedido || !!e.onze} aoTocar={() => jogar(c)} />
         {/each}
       {/if}
     </div>
@@ -138,6 +142,7 @@
         </div>
       {:else}
         <div class="ja-cassino-botoes">
+          {#if podeCobrir(e)}<button class="botao" type="button" aria-pressed={cobrir} data-ligado={cobrir || undefined} onclick={() => (cobrir = !cobrir)}><Icone nome={cobrir ? 'eye-off' : 'eye'} /><span>{cobrir ? 'Coberta' : 'Cobrir'}</span></button>{/if}
           <button class="botao botao-primario" type="button" disabled={!podePedir(e, eu)} onclick={() => agir({ tipo: 'truco' })}><Icone nome="flame" /><span>{proximoValor(e.valor) ? `${NOME_PEDIDO[proximoValor(e.valor)!]}!` : 'Truco!'}</span></button>
         </div>
       {/if}

@@ -31,6 +31,8 @@ export interface FimPartida {
   empate?: boolean;
   /** Texto curto para a tela de fim ("Xeque-mate", "Frota afundada"). */
   motivo?: string;
+  /** A partida acabou sem vencedor e sem empate (adversário removido pelo host numa partida de 2). */
+  semVencedor?: boolean;
 }
 
 export interface JogoMulti<E = unknown, A = unknown, O extends Record<string, string> = Record<string, string>, V = E> {
@@ -47,8 +49,11 @@ export interface JogoMulti<E = unknown, A = unknown, O extends Record<string, st
   turno: ModeloTurno;
   opcoes?: OpcaoRegra[];
   opcoesPadrao: O;
-  /** Estado inicial. A mesma semente dá o mesmo jogo. */
-  setup(jogadores: number, opcoes: O, semente: string): E;
+  /**
+   * Estado inicial. A mesma semente dá o mesmo jogo. `extra.host`: assento do aparelho que é o host
+   * (para jogos em que ele conduz a partida, como o Cidade Dorme).
+   */
+  setup(jogadores: number, opcoes: O, semente: string, extra?: { host: number }): E;
   /** Valida e aplica. `jogador` -1 é o próprio host (fim de prazo). */
   aplicarAcao(estado: E, jogador: number, acao: A): ResultadoAcao<E>;
   /** O que esse jogador vê: tabuleiro do lado dele, só as próprias cartas. */

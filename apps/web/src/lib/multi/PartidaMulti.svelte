@@ -39,6 +39,7 @@
   $effect(() => {
     if (!terminou || registrada || assento < 0 || !fim) return;
     registrada = true;
+    if (fim.semVencedor) return;
     const r = fim.empate || !fim.vencedores.length ? 'empate' : fim.vencedores.includes(assento) ? 'vitoria' : 'derrota';
     void registrarHistorico(ID_CATALOGO[partida.jogo] ?? partida.jogo, r, Date.now() - abertaEm).catch(() => {});
   });
@@ -83,6 +84,7 @@
   const resultado = $derived.by(() => {
     if (!terminou) return null;
     if (!fim) return { tipo: 'info', tipoFim: 'info' as const, titulo: 'Partida encerrada', texto: 'A partida acabou sem resultado.' };
+    if (fim.semVencedor) return { tipo: 'info', tipoFim: 'info' as const, titulo: 'Partida encerrada', texto: fim.motivo ?? 'A partida acabou sem vencedor.' };
     if (fim.empate || !fim.vencedores.length) return { tipo: 'info', tipoFim: 'empate' as const, titulo: 'Empate', texto: fim.motivo ?? '' };
     const venci = fim.vencedores.includes(assento);
     const nomesV = fim.vencedores.map((a) => perfis[a]?.perfil.apelido ?? `Jogador ${a + 1}`).join(' e ');

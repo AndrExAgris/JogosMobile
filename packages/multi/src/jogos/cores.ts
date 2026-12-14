@@ -2,7 +2,7 @@
  * Pistas de Cor no multiplayer (13/12/2026); a mesma regra serve ao jogo num aparelho só (passando o celular).
  * Em cada rodada, quem dá a dica (rodízio) vê a cor-alvo e diz uma palavra; cada um marca uma casa. Depois,
  * uma segunda dica de até duas palavras, e cada um marca mais uma casa. Revelado o alvo: 3 pontos na casa
- * exata, 2 no anel em volta, 1 no segundo anel; quem deu a dica ganha 1 por marca no 3 × 3 em volta do alvo.
+ * exata, 1 em qualquer das 8 em volta (14/12/2026); quem deu a dica ganha 1 por marca no 3 × 3 em volta do alvo.
  * As marcas de uma etapa só aparecem para os outros quando todos marcaram.
  */
 import { criarAleatorio } from '@ja/contrato';

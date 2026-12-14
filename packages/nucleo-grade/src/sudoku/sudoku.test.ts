@@ -27,11 +27,15 @@ describe('sudoku', () => {
     valida(['killer'], q);
   }, 30000);
   it('gera com pistas de Kropki, XV, par e ímpar e termômetro, e tudo junto', () => {
-    for (const regras of [['kropki'], ['xv'], ['par-impar'], ['termometro'], ['killer', 'kropki', 'xv', 'par-impar', 'termometro', 'diagonais', 'anti-rei']] as Regra[][]) {
+    for (const regras of [['kropki'], ['xv'], ['par-impar'], ['termometro'], ['palindromo'], ['killer', 'kropki', 'xv', 'par-impar', 'termometro', 'palindromo', 'diagonais', 'anti-rei']] as Regra[][]) {
       const t = Date.now();
       const q = gerarSudoku({ regras, dificuldade: 'dificil', semente: regras.join('+'), prazo: 4000 });
       valida(regras, q);
       if (regras.includes('termometro')) for (const th of q.termometros!) for (let k = 1; k < th.length; k++) expect(q.solucao[th[k]]).toBeGreaterThan(q.solucao[th[k - 1]]);
+      if (regras.includes('palindromo')) {
+        expect(q.palindromos!.length).toBeGreaterThan(0);
+        for (const l of q.palindromos!) expect(l.map((c) => q.solucao[c])).toEqual(l.map((c) => q.solucao[c]).reverse());
+      }
       console.log(regras.join('+'), Date.now() - t, 'ms', q.dadas.filter(Boolean).length, 'dadas');
     }
   }, 60000);

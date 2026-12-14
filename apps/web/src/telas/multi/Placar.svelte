@@ -13,7 +13,7 @@
   const historico = $derived([...(saguao?.historico ?? [])].reverse());
   const nome = (m: number) => (m === v?.membro ? 'Você' : saguao?.jogadores.find((j) => j.membro === m)?.perfil.apelido ?? 'Alguém que saiu');
   const texto = (r: NonNullable<typeof saguao>['historico'] extends (infer R)[] | undefined ? R : never) =>
-    r.semResultado ? 'Sem resultado' : r.empate || !r.vencedores.length ? 'Empate' : `${r.vencedores.map(nome).join(' e ')} ${r.vencedores.length === 1 && r.vencedores[0] === v?.membro ? 'venceu' : r.vencedores.length > 1 ? 'venceram' : 'venceu'}`;
+    r.semResultado ? 'Sem resultado' : r.semVencedor ? 'Sem vencedor' : r.empate || !r.vencedores.length ? 'Empate' : `${r.vencedores.map(nome).join(' e ')} ${r.vencedores.length === 1 && r.vencedores[0] === v?.membro ? 'venceu' : r.vencedores.length > 1 ? 'venceram' : 'venceu'}`;
   $effect(() => { if (!sala.vista) ir('/multi', true); });
 </script>
 

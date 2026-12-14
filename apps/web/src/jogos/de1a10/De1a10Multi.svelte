@@ -1,8 +1,8 @@
 <script lang="ts">
   /**
    * De 1 a 10, só no multiplayer (13/12/2026). O mestre faz a pergunta (com sugestões, se quiser); cada um
-   * dos outros vê o próprio número e responde com aquela intensidade. O mestre põe os nomes em ordem,
-   * do menor ao maior, tocando um por um, e envia. Os números aparecem no fim da rodada.
+   * dos outros vê o próprio número e responde com aquela intensidade. O mestre arrasta os nomes para pôr em
+   * ordem, do menor ao maior (14/12/2026; antes tocava um por um), e envia. Os números aparecem no fim.
    */
   import { Icone } from '@ja/ui';
   import { ordemCerta, respondem, type AcaoDe1a10, type EstadoDe1a10 } from '@ja/multi/jogos';
@@ -20,10 +20,50 @@
   let ordem = $state<number[]>([]);
   let sugestao = $state(-1);
   $effect(() => { void estado.atual; ordem = []; sugestao = -1; });
-  const faltam = $derived(quem.filter((i) => !ordem.includes(i)));
+  // A lista começa com todos, na ordem dos assentos; arrastar reordena.
+  $effect(() => { if (estado.fase === 'pergunta' && (ordem.length !== quem.length || !quem.every((i) => ordem.includes(i)))) ordem = [...quem]; });
+
+  /** Arrasto: o item segue o dedo e troca de lugar ao passar do meio do vizinho. */
+  let lista = $state<HTMLOListElement>();
+  let arrastado = $state(-1);
+  let deslocamento = $state(0);
+  let origemY = 0;
+  function pegar(ev: PointerEvent, i: number) {
+    ev.preventDefault();
+    (ev.currentTarget as HTMLElement).setPointerCapture(ev.pointerId);
+    arrastado = i;
+    origemY = ev.clientY;
+    deslocamento = 0;
+    if (navigator.vibrate) navigator.vibrate(10);
+  }
+  function mover(ev: PointerEvent) {
+    if (arrastado < 0 || !lista) return;
+    deslocamento = ev.clientY - origemY;
+    const itens = [...lista.children] as HTMLElement[];
+    const k = ordem.indexOf(arrastado);
+    const alto = (itens[k]?.offsetHeight ?? 48) + 6;
+    if (deslocamento > alto / 2 && k < ordem.length - 1) trocar(k, k + 1, alto);
+    else if (deslocamento < -alto / 2 && k > 0) trocar(k, k - 1, -alto);
+  }
+  function trocar(k: number, alvo: number, passo: number) {
+    const n = ordem.slice();
+    [n[k], n[alvo]] = [n[alvo], n[k]];
+    ordem = n;
+    origemY += passo;
+    deslocamento -= passo;
+  }
+  function soltar() { arrastado = -1; deslocamento = 0; }
+  /** Teclado e leitor de tela: subir ou descer um item. */
+  function passo(i: number, d: number) {
+    const k = ordem.indexOf(i), alvo = k + d;
+    if (alvo < 0 || alvo >= ordem.length) return;
+    const n = ordem.slice();
+    [n[k], n[alvo]] = [n[alvo], n[k]];
+    ordem = n;
+  }
   const outra = () => { let k; do k = Math.floor(Math.random() * PERGUNTAS_DE1A10.length); while (k === sugestao && PERGUNTAS_DE1A10.length > 1); sugestao = k; };
   const certa = $derived(estado.fase === 'revelado' ? ordemCerta(estado) : []);
-  const texto = $derived(acabou ? '' : estado.fase === 'revelado' ? `${estado.certos.length} de ${quem.length} na posição certa.` : souMestre ? '' : `${nome(r.mestre)} faz a pergunta.`);
+  const texto = $derived(acabou ? '' : estado.fase === 'revelado' ? `${estado.certos.length} de ${quem.length} na posição certa${estado.perto?.length ? `, ${estado.perto.length} a uma posição` : ''}.` : souMestre ? '' : `${nome(r.mestre)} faz a pergunta.`);
 </script>
 
 <div class="ja-escala-tela">
@@ -37,18 +77,19 @@
         {#if sugestao >= 0}<p class="ja-d10-pergunta">{PERGUNTAS_DE1A10[sugestao]}</p>{/if}
         <button class="botao ja-botao-largo" type="button" onclick={outra}><Icone nome="bulb" /><span>{sugestao >= 0 ? 'Outra sugestão' : 'Sugerir uma pergunta'}</span></button>
       </div>
-      <p class="ja-escala-instrucao">Toque nos nomes do menor para o maior número.</p>
-      <ol class="ja-d10-ordem">
+      <p class="ja-escala-instrucao">Arraste os nomes: o menor número em cima, o maior embaixo.</p>
+      <ol class="ja-d10-ordem ja-d10-arrastar" bind:this={lista}>
         {#each ordem as i, k (i)}
-          <li><button class="botao ja-botao-largo" type="button" onclick={() => (ordem = ordem.filter((x) => x !== i))} aria-label="Tirar {nome(i)} da posição {k + 1}"><b>{k + 1}</b><span>{nome(i)}</span><Icone nome="x" /></button></li>
+          <li class="ja-d10-item" data-arrastando={arrastado === i || undefined} style={arrastado === i ? `transform: translateY(${deslocamento}px)` : ''}
+            onpointerdown={(ev) => pegar(ev, i)} onpointermove={mover} onpointerup={soltar} onpointercancel={soltar}>
+            <b>{k + 1}</b><span>{nome(i)}</span>
+            <button class="botao botao-icone" type="button" aria-label="Subir {nome(i)}" disabled={k === 0} onpointerdown={(ev) => ev.stopPropagation()} onclick={() => passo(i, -1)}><Icone nome="arrow-up" /></button>
+            <button class="botao botao-icone" type="button" aria-label="Descer {nome(i)}" disabled={k === ordem.length - 1} onpointerdown={(ev) => ev.stopPropagation()} onclick={() => passo(i, 1)}><Icone nome="arrow-down" /></button>
+            <span class="ja-d10-pegador" aria-hidden="true"><Icone nome="grip-vertical" /></span>
+          </li>
         {/each}
       </ol>
-      {#if faltam.length}
-        <div class="ja-d10-faltam">
-          {#each faltam as i (i)}<button class="botao" type="button" onclick={() => (ordem = [...ordem, i])}>{nome(i)}</button>{/each}
-        </div>
-      {/if}
-      <button class="botao botao-primario ja-botao-alto ja-botao-largo" type="button" disabled={faltam.length > 0} onclick={() => agir({ tipo: 'ordem', assentos: ordem })}><Icone nome="check" /><span>Enviar a ordem</span></button>
+      <button class="botao botao-primario ja-botao-alto ja-botao-largo" type="button" disabled={ordem.length !== quem.length} onclick={() => agir({ tipo: 'ordem', assentos: ordem })}><Icone nome="check" /><span>Enviar a ordem</span></button>
     {:else if assento >= 0}
       <div class="ja-d10-cartao ja-d10-numero">
         <p class="ja-d10-titulo">Responda com esta intensidade</p>
@@ -60,8 +101,9 @@
     <p class="ja-escala-ganho">{assento >= 0 && estado.ganhos[assento] ? `+${estado.ganhos[assento]} ${estado.ganhos[assento] === 1 ? 'ponto' : 'pontos'}` : 'Nenhum ponto'}</p>
     <ol class="ja-d10-ordem">
       {#each estado.ordem as i, k (i)}
-        <li class="ja-d10-revelado" data-certo={estado.certos.includes(i) || undefined}>
-          <b>{k + 1}</b><span>{nome(i)}</span><strong>{r.numeros[i]}</strong><Icone nome={estado.certos.includes(i) ? 'check' : 'x'} />
+        {@const perto = estado.perto?.includes(i)}
+        <li class="ja-d10-revelado" data-certo={estado.certos.includes(i) || undefined} data-perto={perto || undefined}>
+          <b>{k + 1}</b><span>{nome(i)}</span><strong>{r.numeros[i]}</strong><Icone nome={estado.certos.includes(i) ? 'check' : perto ? 'arrows-shuffle' : 'x'} />
         </li>
       {/each}
     </ol>

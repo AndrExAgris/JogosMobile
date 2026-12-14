@@ -318,7 +318,8 @@ export class Host {
     const semente = this.aleatorio();
     // Quem senta onde (e quem começa) sai da semente.
     const assentos = criarAleatorio(`${semente}:assentos`).embaralhar(presentes.map((x) => x.membro));
-    const estado = jogo.setup(assentos.length, this.opcoes, semente);
+    const hostMembro = this.membros.find((x) => x.host)?.membro ?? -1;
+    const estado = jogo.setup(assentos.length, this.opcoes, semente, { host: assentos.indexOf(hostMembro) });
     this.partida = {
       jogo: jogo.id, versaoJogo: jogo.versao, opcoes: { ...this.opcoes }, semente, assentos, jogaram: [...assentos], estado, versao: 0, pausada: false, restanteMs: null, empate: null,
     };
@@ -394,6 +395,7 @@ export class Host {
       empate: !!fim?.empate,
       ...(fim?.motivo ? { motivo: fim.motivo } : {}),
       ...(fim ? {} : { semResultado: true }),
+      ...(fim?.semVencedor ? { semVencedor: true } : {}),
     });
     if (this.historico.length > 100) this.historico.shift();
     this.partida = null;
@@ -403,10 +405,11 @@ export class Host {
 
   /**
    * Alguém deixou a partida (removido pelo host ou saiu). Numa partida de 2, quem fica
-   * ganha por abandono; com mais gente, a partida segue sem ele, se o jogo sabe tirar um
+   * ganha por abandono, menos quando o host removeu o outro: aí a partida acaba sem vencedor
+   * (14/12/2026). Com mais gente, a partida segue sem ele, se o jogo sabe tirar um
    * assento (`retirar`), e acaba sem placar se não sabe (decidido com o André em 02/12/2026).
    */
-  private abandono(x: Membro, motivo = `${x.perfil.apelido} saiu da partida`) {
+  private abandono(x: Membro, motivo = `${x.perfil.apelido} saiu da partida`, removido = false) {
     const p = this.partida;
     if (!p) return;
     const assento = p.assentos.indexOf(x.membro);
@@ -414,6 +417,7 @@ export class Host {
     const jogo = this.jogos[p.jogo];
     const ficam = p.assentos.filter((a, i) => a >= 0 && i !== assento).length;
     if (ficam === 1) {
+      if (removido) { this.encerrarPartida({ vencedores: [], semVencedor: true, motivo: `${x.perfil.apelido} foi removido da sala. A partida acabou sem vencedor.` }); return; }
       this.encerrarPartida({ vencedores: [p.assentos.findIndex((a, i) => a >= 0 && i !== assento)], motivo });
       return;
     }
@@ -477,7 +481,7 @@ export class Host {
     const x = this.membros.find((y) => y.membro === alvo);
     if (!x || x.host) return;
     this.pararEspera(x);
-    this.abandono(x);
+    this.abandono(x, `${x.perfil.apelido} foi removido da sala`, true);
     this.removidos.add(x.token);
     if (x.canal) {
       this.enviar(x, { t: 'erro', codigo: 'removido', texto: 'O host tirou você desta sala.' });

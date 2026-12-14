@@ -20,7 +20,7 @@
   const COMO = [
     'Uma grade grande de cores, com letras nas linhas e números nas colunas. Em cada rodada, alguém dá a dica: segura "Ver alvo" sem ninguém olhar, vê a cor sorteada e diz uma palavra só (sem nomes de cor básicos como "vermelho", nem posição na grade).',
     'Cada um, na sua vez, marca a casa que acha ser a cor. Depois, quem deu a dica pode dar uma segunda dica, de até duas palavras, e todos marcam mais uma casa.',
-    'O alvo aparece com dois anéis em volta: casa exata vale 3 pontos, o primeiro anel 2 e o segundo 1, para cada marca. Quem deu a dica ganha 1 ponto por marca no quadrado 3 × 3 em volta do alvo.',
+    'O alvo aparece com o quadrado 3 × 3 em volta: a casa exata vale 3 pontos e qualquer uma das 8 em volta vale 1, para cada marca. Quem deu a dica ganha 1 ponto por marca no quadrado 3 × 3 em volta do alvo.',
     'Cada pessoa dá a dica uma ou duas vezes. Vence quem somar mais. No multiplayer, o alvo só aparece no celular de quem dá a dica, e cada um marca no próprio.',
   ];
 

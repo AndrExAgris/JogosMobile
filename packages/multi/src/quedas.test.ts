@@ -34,7 +34,7 @@ function comecar(jogos: Record<string, JogoMulti<any, any, any, any>>, n: number
 }
 
 describe('quedas e troca de host', () => {
-  it('espera vencida: o host vê e escolhe esperar mais; removido numa partida de 2, quem fica ganha', () => {
+  it('espera vencida: o host vê e escolhe esperar mais; removido numa partida de 2, acaba sem vencedor', () => {
     const { rede, relogio, host, clientes } = comecar({ quatro: quatroMulti }, 2, 'espera', 'quatro');
     const esvaziar = () => rede.esvaziar();
     sumir(clientes[1]);
@@ -49,14 +49,15 @@ describe('quedas e troca de host', () => {
     expect(clientes[0].saguao!.jogadores.find((j) => j.membro === clientes[1].membro)!.esperaVencida).toBeFalsy();
     relogio.avancar(TEMPOS.espera + 10, esvaziar);
     expect(clientes[0].saguao!.jogadores.find((j) => j.membro === clientes[1].membro)!.esperaVencida).toBe(true);
-    // Remover: vitória por abandono para o host.
+    // Remover: a partida acaba sem vencedor e ninguém pontua (14/12/2026).
     clientes[0].remover(clientes[1].membro!);
     esvaziar();
     expect(host.partidaAtual).toBeNull();
     const fim = clientes[0].ultimaPartida!;
-    expect(fim.fim!.vencedores).toEqual([fim.partida.assentos.indexOf(clientes[0].membro!)]);
-    expect(fim.fim!.motivo).toMatch(/Bot 2 saiu/);
-    expect(clientes[0].placar.quatro[clientes[0].membro!]).toBe(1);
+    expect(fim.fim!.vencedores).toEqual([]);
+    expect(fim.fim!.semVencedor).toBe(true);
+    expect(fim.fim!.motivo).toMatch(/Bot 2 foi removido/);
+    expect(clientes[0].placar.quatro?.[clientes[0].membro!] ?? 0).toBe(0);
   });
 
   it('quem sai no meio de uma partida de 2 perde por abandono', () => {

@@ -18,6 +18,7 @@
     'Truco paulista com o baralho espanhol de 40 cartas (sem 8 e 9). Cada um recebe três cartas e uma carta fica virada no meio: a vira.',
     'A manilha é a carta seguinte à vira, na ordem 4, 5, 6, 7, 10, 11, 12, Ás, 2, 3 (depois do 3 volta ao 4). As manilhas são as mais fortes, por naipe: paus, copas, espadas e ouros. As outras valem pela mesma ordem, e cartas iguais de times diferentes empatam.',
     'A mão é melhor de três rodadas: em cada uma, cada um joga uma carta e a mais forte leva. Empatou a primeira, leva quem vencer a segunda; venceu a primeira e empatou a segunda, leva quem venceu a primeira.',
+    'Carta coberta: da segunda rodada em diante, toque em Cobrir antes de escolher a carta para jogá-la virada para baixo. Ela não vale nada (perde para qualquer carta aberta), mas ninguém fica sabendo qual era.',
     'A mão vale 1 ponto. Na sua vez, peça Truco (3 pontos); o outro aceita, corre (você marca o valor anterior) ou aumenta para Seis, depois Nove e Doze.',
     'Mão de onze: com 11 pontos, o time vê as cartas e decide se joga (vale 3, sem truco) ou corre (o outro marca 1). Vence quem chegar a 12.',
     'Em 2 contra 2, os parceiros ficam um de frente para o outro.',

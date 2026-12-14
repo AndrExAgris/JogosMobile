@@ -15,12 +15,16 @@
     ...opcoesIA('Você contra o computador, passando a vez'),
     ...[2, 3, 4].map((n) => ({ id: String(n), titulo: `${n} jogadores`, descricao: 'No mesmo aparelho, passando a vez' })),
   ];
+  /** Contra o computador: quantos adversários (1 a 3; 14/12/2026). */
+  let adversarios = $state(1);
   function comecar(id: string) {
     const ia = nivelDoId(id);
-    const n = ia ? 2 : Number(id);
-    void s.comecar(id, OPCOES.find((o) => o.id === id)!.titulo, () => ({ quebra: { jogadores: n, ia }, estado: novoGeneral(n, regra) }));
+    const n = ia ? adversarios + 1 : Number(id);
+    if (ia) void salvarPreferencias('general', { regra, adversarios });
+    const titulo = ia ? `${OPCOES.find((o) => o.id === id)!.titulo}, ${adversarios} ${adversarios === 1 ? 'adversário' : 'adversários'}` : OPCOES.find((o) => o.id === id)!.titulo;
+    void s.comecar(ia ? `${id}-${n}` : id, titulo, () => ({ quebra: { jogadores: n, ia }, estado: novoGeneral(n, regra) }));
   }
-  const vezIA = $derived(!!s.quebra?.ia && s.estado?.vez === 1 && !s.estado.fim && !s.terminou);
+  const vezIA = $derived(!!s.quebra?.ia && !!s.estado && s.estado.vez !== 0 && !s.estado.fim && !s.terminou);
   // O computador joga sozinho na vez dele, um passo de cada vez.
   $effect(() => {
     if (!vezIA || !s.estado || !s.quebra?.ia) return;
@@ -36,7 +40,11 @@
     }, e.lancamentos === 0 ? 700 : 1000);
   });
   let regra = $state<RegraGeneral>('seguida40');
-  onMount(async () => { regra = (await lerPreferencias('general', { regra: 'seguida40' as RegraGeneral })).regra; });
+  onMount(async () => {
+    const p = await lerPreferencias('general', { regra: 'seguida40' as RegraGeneral, adversarios: 1 });
+    regra = p.regra;
+    adversarios = [1, 2, 3].includes(p.adversarios) ? p.adversarios : 1;
+  });
   const regraJogo = $derived(s.estado?.regra ?? 'classica');
   const v = $derived(VALORES_REGRA[s.estado ? regraJogo : regra]);
   const COMO = $derived([
@@ -45,7 +53,7 @@
     'Feitas no primeiro lançamento ("de boca"), Seguida, Full e Quadra valem 5 a mais e o General vale 100. Se nada servir, marque zero numa jogada. Ganha quem somar mais.',
     'Há duas tabelas, escolhidas antes da partida: "Seguida maior" (Seguida 40, Quadra 35, Full 30) e a clássica (Seguida 20, Full 30, Quadra 40).',
   ]);
-  const nomes = $derived(s.estado ? Array.from({ length: s.estado.jogadores }, (_, i) => (s.quebra?.ia ? (i === 0 ? 'Você' : 'Computador') : `Jogador ${i + 1}`)) : []);
+  const nomes = $derived(s.estado ? Array.from({ length: s.estado.jogadores }, (_, i) => (s.quebra?.ia ? (i === 0 ? 'Você' : s.estado!.jogadores === 2 ? 'Computador' : `PC ${i}`) : `Jogador ${i + 1}`)) : []);
   const textoFim = $derived.by(() => {
     if (!s.estado) return '';
     const t = s.estado.tabelas.map(total);
@@ -53,7 +61,7 @@
     const max = Math.max(...t);
     const v = t.map((x, i) => (x === max ? i + 1 : 0)).filter(Boolean);
     if (v.length > 1) return `Empate com ${max} pontos.`;
-    if (s.quebra?.ia) return v[0] === 1 ? `Você venceu com ${max} pontos!` : `O computador venceu com ${max} pontos.`;
+    if (s.quebra?.ia) return v[0] === 1 ? `Você venceu com ${max} pontos!` : t.length === 2 ? `O computador venceu com ${max} pontos.` : `${nomes[v[0] - 1]} venceu com ${max} pontos.`;
     return `Jogador ${v[0]} venceu com ${max} pontos!`;
   });
 
@@ -77,6 +85,9 @@
     <div class="segmentado ja-segmentado-largo" role="group" aria-label="Tabela de pontos">
       <button type="button" aria-pressed={regra === 'seguida40'} onclick={() => { regra = 'seguida40'; void salvarPreferencias('general', { regra }); }}>Seguida maior (40)</button>
       <button type="button" aria-pressed={regra === 'classica'} onclick={() => { regra = 'classica'; void salvarPreferencias('general', { regra }); }}>Clássica (20)</button>
+    </div>
+    <div class="segmentado ja-segmentado-largo" role="group" aria-label="Adversários do computador">
+      {#each [1, 2, 3] as n (n)}<button type="button" aria-pressed={adversarios === n} onclick={() => (adversarios = n)}>Contra {n} PC</button>{/each}
     </div>
   {/snippet}
   {#if s.estado}

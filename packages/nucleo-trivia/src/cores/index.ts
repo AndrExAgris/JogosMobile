@@ -3,7 +3,7 @@
  * baixo, dando a volta no círculo de cores) por COLUNAS tons (do escuro ao claro, com a saturação maior no
  * meio). As cores saem do espaço OKLCH, que dá passos parecidos aos olhos, convertidas para sRGB aqui
  * mesmo (sem depender do suporte a oklch() no WebView).
- * Pontos: casa exata 3, anel em volta 2, segundo anel 1 (distância em casas, contando diagonais).
+ * Pontos (14/12/2026): área 3 × 3 em volta do alvo; casa exata 3, qualquer uma das 8 em volta 1.
  * Quem dá a dica ganha 1 ponto por marca no quadrado 3 × 3 em volta do alvo.
  */
 import type { Aleatorio } from '@ja/contrato';
@@ -51,8 +51,8 @@ export const CORES: string[] = Array.from({ length: LINHAS * COLUNAS }, (_, i) =
 export const distancia = (a: number, b: number) =>
   Math.max(Math.abs(Math.floor(a / COLUNAS) - Math.floor(b / COLUNAS)), Math.abs((a % COLUNAS) - (b % COLUNAS)));
 
-/** Pontos de uma marca: 3 na casa exata, 2 no anel em volta, 1 no segundo anel. */
-export const pontosMarca = (alvo: number, marca: number) => Math.max(0, 3 - distancia(alvo, marca));
+/** Pontos de uma marca: 3 na casa exata, 1 em qualquer das 8 em volta. */
+export const pontosMarca = (alvo: number, marca: number) => { const d = distancia(alvo, marca); return d === 0 ? 3 : d === 1 ? 1 : 0; };
 
 /** Pontos de quem deu a dica: 1 por marca a até uma casa do alvo. */
 export const pontosDador = (alvo: number, marcas: number[]) => marcas.filter((m) => distancia(alvo, m) <= 1).length;

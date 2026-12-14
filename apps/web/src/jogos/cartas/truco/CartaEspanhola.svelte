@@ -3,9 +3,9 @@
   import { NAIPES_TRUCO, NOME_NAIPE_TRUCO, type CartaTruco } from '@ja/nucleo-cartas/truco';
   import { arteEspanhol, versoEspanhol } from '../../../lib/cartas/artes.ts';
 
-  interface Props { carta?: CartaTruco | null; aoTocar?: () => void; desabilitada?: boolean; destaque?: boolean; apagada?: boolean }
-  let { carta = null, aoTocar, desabilitada = false, destaque = false, apagada = false }: Props = $props();
-  const nome = $derived(carta ? `${carta.v === 1 ? 'Ás' : carta.v} de ${NOME_NAIPE_TRUCO[carta.n]}` : 'Carta virada');
+  interface Props { carta?: CartaTruco | null; aoTocar?: () => void; desabilitada?: boolean; destaque?: boolean; apagada?: boolean; rotulo?: string }
+  let { carta = null, aoTocar, desabilitada = false, destaque = false, apagada = false, rotulo }: Props = $props();
+  const nome = $derived(rotulo ?? (carta ? `${carta.v === 1 ? 'Ás' : carta.v} de ${NOME_NAIPE_TRUCO[carta.n]}` : 'Carta virada'));
 </script>
 
 {#if aoTocar}

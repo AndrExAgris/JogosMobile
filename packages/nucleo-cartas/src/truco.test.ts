@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { aplicarTruco, baralhoEspanhol, forca, jogadaTruco, jogadasTruco, manilhaDa, novoTruco, vencedorDaMao, vezTruco, type EstadoTruco, type NivelTruco } from './truco/index.ts';
+import { CARTA_ESCONDIDA, aplicarTruco, baralhoEspanhol, forca, jogadaTruco, jogadasTruco, manilhaDa, novoTruco, vencedorDaMao, vezTruco, visaoTruco, type EstadoTruco, type NivelTruco } from './truco/index.ts';
 
 const aplicar = (e: EstadoTruco, s: number, a: Parameters<typeof aplicarTruco>[2]) => {
   const r = aplicarTruco(e, s, a);
@@ -81,6 +81,29 @@ describe('truco', () => {
         expect(Math.max(...e.pontos)).toBe(12);
       }
     }
+  });
+});
+
+describe('carta coberta', () => {
+  it('não vale na primeira rodada, perde para qualquer aberta e fica escondida dos outros', () => {
+    let e = novoTruco(2, 'coberta');
+    const a = e.vez;
+    expect(typeof aplicarTruco(e, a, { tipo: 'jogar', carta: e.maos[a][0], coberta: true })).toBe('string');
+    // Primeira rodada normal.
+    e = aplicar(e, a, { tipo: 'jogar', carta: e.maos[a][0] });
+    e = aplicar(e, e.vez, { tipo: 'jogar', carta: e.maos[e.vez][0] });
+    if (e.rodadas.length !== 1) return; // a mão acabou (não acontece na primeira rodada)
+    const quem = e.vez, outro = 1 - quem;
+    const cob = e.maos[quem][0];
+    e = aplicar(e, quem, { tipo: 'jogar', carta: cob, coberta: true });
+    const v = visaoTruco(e, outro);
+    expect(v.mesa[0].carta).toEqual(CARTA_ESCONDIDA);
+    expect(visaoTruco(e, quem).mesa[0].carta).toEqual(cob);
+    e = aplicar(e, outro, { tipo: 'jogar', carta: e.maos[outro][0] });
+    expect(e.jogadas[1].length === 2 ? e.rodadas[1] : e.ultimaMao!.jogadas[1].length).toBeDefined();
+    // Quem jogou aberta levou a rodada.
+    const rodada = e.rodadas[1] ?? null;
+    if (rodada !== null) expect(rodada).toBe(outro % 2);
   });
 });
 

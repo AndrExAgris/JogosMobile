@@ -1,14 +1,15 @@
 <script lang="ts">
   /*
-   * Termômetro e Dois Eixos num aparelho só (13/12/2026). O grupo joga junto: a cada rodada, alguém dá a dica
-   * (o app sugere o rodízio), vê o alvo segurando "Ver alvo" e diz algo que caiba naquela posição; o grupo
-   * combina o palpite e marca na escala. Revelado o alvo, os pontos (4 a 0) somam no placar do grupo.
+   * Termômetro e Dois Eixos num aparelho só: sempre Jogador 1 contra Jogador 2, que podem ser equipes
+   * (14/12/2026; antes era um placar só do grupo). As vezes alternam: na vez de um lado, alguém dele vê o
+   * alvo segurando "Ver alvo" e dá a dica, e o outro da equipe marca o palpite (jogando um contra um, quem
+   * marca é o adversário). Os pontos do palpite (3, 2, 1 ou 0) vão para o lado da vez.
    * No multiplayer, cada um marca no próprio celular (EscalaMulti.svelte).
    */
   import { onMount } from 'svelte';
   import { Icone } from '@ja/ui';
   import { sementeNova, criarAleatorio } from '@ja/contrato';
-  import { PARES_TERMOMETRO, pontosEixos, pontosTermometro, sortearAlvo, sortearEixos, sortearPar, sortearPonto, type SorteioEixos } from '@ja/nucleo-trivia/escala';
+  import { MAXIMO, PARES_TERMOMETRO, pontosEixos, pontosTermometro, sortearAlvo, sortearEixos, sortearPar, sortearPonto, type SorteioEixos } from '@ja/nucleo-trivia/escala';
   import TelaJogo from '../../lib/jogo/TelaJogo.svelte';
   import PreJogo from '../../lib/jogo/PreJogo.svelte';
   import { lerPreferencias, salvarPreferencias, vibrar } from '../../lib/jogo/partida.ts';
@@ -22,25 +23,26 @@
   const NOME = $derived(tipo === 'termometro' ? 'Termômetro' : 'Dois Eixos');
 
   const COMO = $derived(tipo === 'termometro' ? [
-    'Uma escala vai do frio (azul) ao quente (vermelho), com uma frase em cada ponta, como "Personagem fraco" e "Personagem forte". Em algum lugar dela está escondido o alvo: o centro vale 4 pontos e, em volta, faixas de 3, 2 e 1.',
-    'Quem dá a dica segura o botão "Ver alvo" sem ninguém olhar (soltou, o alvo some) e diz em voz alta algo que se encaixe naquela posição. Perto do "forte", por exemplo, "Thor".',
-    'Depois de "Dei a dica", o grupo conversa e marca na escala onde acha que está o alvo. O alvo aparece, e os pontos vão para o placar do grupo.',
+    'Uma escala vai do frio (azul) ao quente (vermelho), com uma frase em cada ponta, como "Personagem fraco" e "Personagem forte". Em algum lugar dela está escondido o alvo: o centro vale 3 pontos e, em volta, faixas de 2 e 1.',
+    'Jogador 1 contra Jogador 2 (cada lado pode ser uma equipe), em vezes alternadas. Na sua vez, você segura o botão "Ver alvo" sem ninguém olhar (soltou, o alvo some) e diz em voz alta algo que se encaixe naquela posição. Perto do "forte", por exemplo, "Thor".',
+    'Depois de "Dei a dica", a sua equipe marca na escala onde acha que está o alvo (um contra um, quem marca é o outro jogador). O alvo aparece e os pontos vão para o lado da vez. Ganha quem somar mais.',
     'No modo livre não há frases: vocês inventam o tema da rodada (por exemplo, "do pior ao melhor sabor de sorvete").',
     'No multiplayer, só o celular de quem dá a dica mostra o alvo, e cada um marca o próprio palpite.',
   ] : [
-    'Um quadro com dois eixos, cada um com um par de extremos: por exemplo, de baixo para cima "Fraco → Forte" e da esquerda para a direita "Pequeno → Grande". Um ponto-alvo está escondido no quadro, com anéis de 4, 3, 2 e 1 ponto em volta.',
-    'Quem dá a dica segura "Ver alvo" sem ninguém olhar e diz algo que combine as duas posições. Forte e pequeno: "Homem-Formiga". Fraco e grande: "Gulliver".',
-    'Depois de "Dei a dica", o grupo marca no quadro onde acha que está o alvo. O alvo aparece, e os pontos vão para o placar do grupo.',
+    'Um quadro com dois eixos, cada um com um par de extremos: por exemplo, de baixo para cima "Fraco → Forte" e da esquerda para a direita "Pequeno → Grande". Um ponto-alvo está escondido no quadro, com anéis de 3, 2 e 1 ponto em volta.',
+    'Jogador 1 contra Jogador 2 (cada lado pode ser uma equipe), em vezes alternadas. Na sua vez, segure "Ver alvo" sem ninguém olhar e diga algo que combine as duas posições. Forte e pequeno: "Homem-Formiga". Fraco e grande: "Gulliver".',
+    'Depois de "Dei a dica", a sua equipe marca no quadro onde acha que está o alvo (um contra um, quem marca é o outro jogador). O alvo aparece e os pontos vão para o lado da vez. Ganha quem somar mais.',
     'Os dois eixos saem do mesmo assunto (personagens, animais, comidas, objetos...) e não dependem um do outro. No modo livre, só o quadro: vocês inventam os eixos.',
     'No multiplayer, só o celular de quem dá a dica mostra o alvo, e cada um marca o próprio palpite.',
   ]);
 
   let modo = $state<'frases' | 'livre'>('frases');
-  let total = $state(7);
-  let jogadores = $state(4);
+  /** Rodadas no total (metade para cada lado). */
+  let total = $state(8);
   onMount(async () => {
-    const p = await lerPreferencias(ID, { modo: 'frases' as 'frases' | 'livre', total: 7, jogadores: 4 });
-    ({ modo, total, jogadores } = p);
+    const p = await lerPreferencias(ID, { modo: 'frases' as 'frases' | 'livre', total: 8 });
+    modo = p.modo;
+    total = [6, 8, 10].includes(p.total) ? p.total : 8;
   });
 
   interface Rodada { par: [string, string]; eixos: SorteioEixos | null; alvo: number | Ponto }
@@ -49,13 +51,13 @@
   let atual = $state(0);
   let palpite = $state<number | Ponto | null>(null);
   let ganho = $state(0);
-  let placar = $state(0);
+  let placar = $state<[number, number]>([0, 0]);
   let vendoAlvo = $state(false);
   let inicio = 0;
   let ajuda = $state(false);
 
   function comecar() {
-    void salvarPreferencias(ID, { modo, total, jogadores });
+    void salvarPreferencias(ID, { modo, total });
     const a = criarAleatorio(sementeNova());
     const usados: number[] = [];
     rodadas = Array.from({ length: total }, () => {
@@ -67,26 +69,27 @@
       return { par: ['', ''] as [string, string], eixos: modo === 'livre' ? null : sortearEixos(a), alvo: sortearPonto(a) };
     });
     atual = 0;
-    placar = 0;
+    placar = [0, 0];
     palpite = null;
     inicio = Date.now();
     etapa = 'dica';
   }
   const r = $derived(rodadas[atual]);
-  const dador = $derived((atual % Math.max(1, jogadores)) + 1);
+  /** Lado da vez (0 = Jogador 1, 1 = Jogador 2). */
+  const lado = $derived(atual % 2);
 
   function confirmar() {
     if (palpite === null || !r) return;
     ganho = tipo === 'termometro' ? pontosTermometro(r.alvo as number, palpite as number) : pontosEixos(r.alvo as Ponto, palpite as Ponto);
-    placar += ganho;
+    placar[lado] += ganho;
     vibrar(ganho >= 3 ? [30, 60, 30] : 30);
     etapa = 'revelado';
   }
   function proxima() {
     if (atual + 1 >= rodadas.length) {
       etapa = 'fim';
-      // Entra nas estatísticas como vitória quando o grupo faz metade dos pontos possíveis ou mais.
-      void registrarHistorico(ID, placar * 2 >= rodadas.length * 4 ? 'vitoria' : 'derrota', Date.now() - inicio).catch(() => {});
+      // Partida a dois no mesmo aparelho: entra nas estatísticas como vitória de alguém ou empate.
+      void registrarHistorico(ID, placar[0] === placar[1] ? 'empate' : 'vitoria', Date.now() - inicio).catch(() => {});
       return;
     }
     atual++;
@@ -94,10 +97,7 @@
     vendoAlvo = false;
     etapa = 'dica';
   }
-  const avaliacao = $derived.by(() => {
-    const max = rodadas.length * 4, f = max ? placar / max : 0;
-    return f >= 0.75 ? 'Sintonia perfeita!' : f >= 0.55 ? 'Mandaram muito bem.' : f >= 0.35 ? 'Boa partida.' : 'Dá para afinar a sintonia.';
-  });
+  const resultado = $derived(placar[0] === placar[1] ? 'Empate!' : `Jogador ${placar[0] > placar[1] ? 1 : 2} venceu!`);
   const ex = $derived(r?.eixos ? r.eixos : null);
 </script>
 
@@ -120,31 +120,24 @@
             <button type="button" aria-pressed={modo === 'livre'} onclick={() => (modo = 'livre')}>Livre</button>
           </div>
           <div class="segmentado ja-segmentado-largo" role="group" aria-label="Rodadas">
-            {#each [5, 7, 10] as n (n)}<button type="button" aria-pressed={total === n} onclick={() => (total = n)}>{n} rodadas</button>{/each}
+            {#each [6, 8, 10] as n (n)}<button type="button" aria-pressed={total === n} onclick={() => (total = n)}>{n} rodadas</button>{/each}
           </div>
-          <div class="ja-grupo-linha">
-            <span><strong>Jogadores</strong><small>Para o rodízio de quem dá a dica</small></span>
-            <div class="ja-contador-botoes">
-              <button class="botao botao-icone" type="button" aria-label="Menos jogadores" disabled={jogadores <= 2} onclick={() => jogadores--}><Icone nome="minus" /></button>
-              <span class="ja-numero">{jogadores}</span>
-              <button class="botao botao-icone" type="button" aria-label="Mais jogadores" disabled={jogadores >= 12} onclick={() => jogadores++}><Icone nome="plus" /></button>
-            </div>
-          </div>
+          <p class="ja-dica ja-sem-margem">Jogador 1 contra Jogador 2, cada lado com {total / 2} vezes. Dá para jogar em equipes.</p>
         {/snippet}
       </PreJogo>
     {:else if etapa === 'fim'}
       <div class="ja-passar">
         <Icone nome="trophy" />
-        <p class="ui-subtitulo">{placar} de {rodadas.length * 4} pontos</p>
-        <p class="ja-dica">{avaliacao}</p>
+        <p class="ui-subtitulo">{resultado}</p>
+        <p class="ja-dica">Jogador 1: {placar[0]} · Jogador 2: {placar[1]} (máximo de {(rodadas.length / 2) * MAXIMO} para cada um)</p>
         <button class="botao botao-primario ja-botao-alto ja-botao-largo" type="button" onclick={comecar}><Icone nome="refresh" /><span>Jogar de novo</span></button>
         <button class="botao ja-botao-largo" type="button" onclick={() => (etapa = 'config')}><Icone nome="settings" /><span>Mudar opções</span></button>
       </div>
     {:else if r}
-      <div class="ja-escala-topo"><span>Rodada {atual + 1} de {rodadas.length}</span><span>Placar do grupo: <strong>{placar}</strong></span></div>
+      <div class="ja-escala-topo"><span>Rodada {atual + 1} de {rodadas.length}</span><span>J1 <strong>{placar[0]}</strong> × <strong>{placar[1]}</strong> J2</span></div>
       {#if ex}<p class="ja-dica ja-sem-margem ja-centro-texto">Assunto: {ex.dominio}</p>{/if}
       {#if etapa === 'dica'}
-        <p class="ja-escala-instrucao">Jogador {dador} dá a dica. Os outros não olham.</p>
+        <p class="ja-escala-instrucao">Vez do Jogador {lado + 1}: dê a dica. Os outros não olham.</p>
         {@render escala(vendoAlvo ? r.alvo : null, false)}
         <div class="ja-escala-acoes">
           <button class="botao ja-botao-alto ja-botao-largo ja-ver-alvo" type="button"
@@ -155,11 +148,11 @@
           <button class="botao botao-primario ja-botao-alto ja-botao-largo" type="button" onclick={() => { vendoAlvo = false; etapa = 'palpite'; }}><Icone nome="message-circle" /><span>Dei a dica</span></button>
         </div>
       {:else if etapa === 'palpite'}
-        <p class="ja-escala-instrucao">{tipo === 'termometro' ? 'Toque na escala onde vocês acham que está o alvo.' : 'Toque no quadro onde vocês acham que está o alvo.'}</p>
+        <p class="ja-escala-instrucao">{tipo === 'termometro' ? `Marque na escala onde está o alvo (vale para o Jogador ${lado + 1}).` : `Marque no quadro onde está o alvo (vale para o Jogador ${lado + 1}).`}</p>
         {@render escala(null, true)}
         <button class="botao botao-primario ja-botao-alto ja-botao-largo" type="button" disabled={palpite === null} onclick={confirmar}><Icone nome="check" /><span>Revelar o alvo</span></button>
       {:else}
-        <p class="ja-escala-ganho">{ganho === 0 ? 'Nenhum ponto' : `+${ganho} ${ganho === 1 ? 'ponto' : 'pontos'}`}</p>
+        <p class="ja-escala-ganho">{ganho === 0 ? 'Nenhum ponto' : `+${ganho} ${ganho === 1 ? 'ponto' : 'pontos'} para o Jogador ${lado + 1}`}</p>
         {@render escala(r.alvo, false)}
         <button class="botao botao-primario ja-botao-alto ja-botao-largo" type="button" onclick={proxima}>
           <Icone nome={atual + 1 >= rodadas.length ? 'trophy' : 'arrow-right'} /><span>{atual + 1 >= rodadas.length ? 'Ver o resultado' : 'Próxima rodada'}</span>

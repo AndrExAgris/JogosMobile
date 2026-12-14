@@ -40,9 +40,9 @@
     if (e.key === 'ArrowLeft') { e.preventDefault(); aoMudar?.(Math.max(0, (palpite ?? 0.5) - passo)); }
     if (e.key === 'ArrowRight') { e.preventDefault(); aoMudar?.(Math.min(1, (palpite ?? 0.5) + passo)); }
   }
-  // Faixas do alvo: 1, 2, 3, 4, 3, 2, 1 (cada uma com largura FAIXA), cortadas nas pontas.
-  const faixas = $derived(alvo === null ? [] : [1, 2, 3, 4, 3, 2, 1].map((p, k) => {
-    const ini = alvo! - FAIXA * 3.5 + k * FAIXA;
+  // Faixas do alvo: 1, 2, 3, 2, 1 (cada uma com largura FAIXA), cortadas nas pontas.
+  const faixas = $derived(alvo === null ? [] : [1, 2, 3, 2, 1].map((p, k) => {
+    const ini = alvo! - FAIXA * 2.5 + k * FAIXA;
     const a = Math.max(0, ini), b = Math.min(1, ini + FAIXA);
     return { p, a, b };
   }).filter((f) => f.b > f.a));

@@ -8,9 +8,9 @@
  */
 import { criarAleatorio, type Aleatorio } from '@ja/contrato';
 
-export type Regra = 'diagonais' | 'anti-rei' | 'anti-cavalo' | 'nao-consecutivo' | 'killer' | 'kropki' | 'xv' | 'par-impar' | 'termometro';
+export type Regra = 'diagonais' | 'anti-rei' | 'anti-cavalo' | 'nao-consecutivo' | 'killer' | 'kropki' | 'xv' | 'par-impar' | 'termometro' | 'palindromo';
 /** Regras que só existem por pistas desenhadas (não mudam a solução). */
-export const REGRAS_PISTA: Regra[] = ['killer', 'kropki', 'xv', 'par-impar', 'termometro'];
+export const REGRAS_PISTA: Regra[] = ['killer', 'kropki', 'xv', 'par-impar', 'termometro', 'palindromo'];
 export type Dificuldade = 'facil' | 'medio' | 'dificil';
 
 export interface Gaiola {
@@ -33,6 +33,8 @@ export interface Pistas {
   termometros?: number[][];
   /** Casas marcadas: 1 = ímpar (círculo), 2 = par (quadrado). */
   paridade?: [number, 1 | 2][];
+  /** Palíndromos: linhas que se leem igual nos dois sentidos. */
+  palindromos?: number[][];
 }
 
 export interface Quebra extends Pistas {
@@ -43,7 +45,7 @@ export interface Quebra extends Pistas {
   dificuldade: Dificuldade;
 }
 
-type Par = { a: number; b: number; tipo: Ponto['tipo'] | 'menor' };
+type Par = { a: number; b: number; tipo: Ponto['tipo'] | 'menor' | 'igual' };
 
 function normalizar(p: Pistas | Gaiola[] | undefined): Pistas {
   if (!p) return {};
@@ -58,6 +60,7 @@ function compativeis(tipo: Par['tipo'], d: number, ladoA: boolean): number {
     case 'x': return d !== 5 ? bit(10 - d) : 0;
     case 'v': return d < 5 ? bit(5 - d) : 0;
     case 'menor': return ladoA ? TODOS & ~((bit(d + 1)) - 1) : (bit(d) - 1) & TODOS;
+    case 'igual': return bit(d);
   }
 }
 
@@ -128,6 +131,7 @@ function modelo(regras: Regra[], pistasOuGaiolas: Pistas | Gaiola[] = []): Model
   const gaiolas = pistas.gaiolas ?? [];
   const pares: Par[] = [...(pistas.pontos ?? [])];
   for (const t of pistas.termometros ?? []) for (let k = 0; k + 1 < t.length; k++) pares.push({ a: t[k], b: t[k + 1], tipo: 'menor' });
+  for (const l of pistas.palindromos ?? []) for (let k = 0; k < Math.floor(l.length / 2); k++) pares.push({ a: l[k], b: l[l.length - 1 - k], tipo: 'igual' });
   const inicial = new Int32Array(81).fill(TODOS);
   for (const [c, p] of pistas.paridade ?? []) inicial[c] = p === 1 ? IMPARES : PARES;
   const gaiolaDe = new Int16Array(81).fill(-1);
@@ -498,6 +502,43 @@ function gerarTermometros(solucao: number[], a: Aleatorio): number[][] {
   return res;
 }
 
+/**
+ * Palíndromos: linhas de casas vizinhas (até na diagonal) que se leem igual nos dois sentidos. Crescem a
+ * partir da casa do meio, uma casa em cada ponta por vez, sempre com o mesmo dígito nas duas pontas.
+ */
+function gerarPalindromos(solucao: number[], a: Aleatorio, ocupadas: Set<number>): number[][] {
+  const usado = new Uint8Array(81);
+  for (const c of ocupadas) usado[c] = 1;
+  const viz = (i: number) => {
+    const r = Math.floor(i / 9), c = i % 9, v: number[] = [];
+    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+      const nr = r + dr, nc = c + dc;
+      if ((dr || dc) && nr >= 0 && nr < 9 && nc >= 0 && nc < 9) v.push(nr * 9 + nc);
+    }
+    return v;
+  };
+  const res: number[][] = [];
+  for (let tent = 0; tent < 400 && res.length < 4; tent++) {
+    const meio = a.inteiro(81);
+    if (usado[meio]) continue;
+    let linha = [meio];
+    const alvo = 2 + a.inteiro(3); // 2 a 4 pares: 5 a 9 casas
+    for (let k = 0; k < alvo; k++) {
+      const ini = linha[0], fim = linha[linha.length - 1];
+      const opcoes: [number, number][] = [];
+      for (const x of viz(ini)) {
+        if (usado[x] || linha.includes(x)) continue;
+        for (const y of viz(fim)) if (y !== x && !usado[y] && !linha.includes(y) && solucao[x] === solucao[y]) opcoes.push([x, y]);
+      }
+      if (!opcoes.length) break;
+      const [x, y] = opcoes[a.inteiro(opcoes.length)];
+      linha = [x, ...linha, y];
+    }
+    if (linha.length >= 5) { linha.forEach((c) => (usado[c] = 1)); res.push(linha); }
+  }
+  return res;
+}
+
 export interface PedidoSudoku {
   regras: Regra[];
   dificuldade: Dificuldade;
@@ -507,6 +548,19 @@ export interface PedidoSudoku {
 }
 
 export const ERRO_IMPOSSIVEL = 'Não foi possível montar um puzzle com essas regras. Tire uma ou mais e tente de novo.';
+
+/**
+ * Combinações de regras globais sem nenhuma solução (conferido em 14/12/2026 com busca completa, sem prazo,
+ * pelo contarSolucoes): qualquer partida que inclua uma delas é impossível.
+ */
+export const COMBINACOES_IMPOSSIVEIS: Regra[][] = [
+  ['diagonais', 'anti-rei', 'anti-cavalo'],
+  ['diagonais', 'anti-cavalo', 'nao-consecutivo'],
+  ['diagonais', 'anti-rei', 'nao-consecutivo'],
+];
+/** A primeira combinação impossível contida nas regras, ou null. */
+export const combinacaoImpossivel = (regras: readonly string[]): Regra[] | null =>
+  COMBINACOES_IMPOSSIVEIS.find((c) => c.every((r) => regras.includes(r))) ?? null;
 
 /**
  * Gera um Sudoku com solução única. A dificuldade pedida é perseguida
@@ -519,29 +573,49 @@ export function gerarSudoku(p: PedidoSudoku): Quebra {
   const killer = p.regras.includes('killer');
   const comPistas = p.regras.some((r) => REGRAS_PISTA.includes(r));
   const globais = p.regras.filter((r) => !REGRAS_PISTA.includes(r));
+  if (combinacaoImpossivel(p.regras)) throw new Error(ERRO_IMPOSSIVEL);
 
+  /** Fecha o puzzle: garante a dedução e devolve. */
+  const finalizar = (dadas: number[], solucao: number[], pistas: Pistas, n: Dificuldade): Quebra => {
+    // 4. Toda dica tem de ter explicação: onde a dedução trava, volta um número da solução.
+    const antes = dadas.filter(Boolean).length;
+    garantirLogica(p.regras, pistas, dadas, solucao, Date.now() + 4000);
+    const nf = dadas.filter(Boolean).length === antes ? n : notaDificuldade(p.regras, dadas, pistas);
+    return { regras: p.regras, dadas, solucao, dificuldade: nf, ...pistas, gaiolas: pistas.gaiolas ?? [] };
+  };
+  let ultima: [number[], number[], Pistas, Dificuldade] | null = null;
   for (let tentativa = 0; ; tentativa++) {
+    // Sem tempo para outra tentativa inteira: fica com a anterior (nunca devolve a grade cheia).
+    if (ultima && Date.now() > fim - 300) return finalizar(...ultima);
     // 1. Solução completa que respeita as regras globais.
+    // A busca com ordem sorteada às vezes cai num caminho muito longo (regras fortes como o não
+    // consecutivo): recomeça com outra ordem em vez de desistir.
     const vazio = new Array<number>(81).fill(0);
-    const s = new Solucionador(modelo(globais));
-    if (!s.carregar(vazio)) throw new Error(ERRO_IMPOSSIVEL);
     const solucao = new Array<number>(81).fill(0);
-    try {
-      if (!s.contar(1, a, solucao, Date.now() + 2500)) throw new Error(ERRO_IMPOSSIVEL);
-    } catch (e) {
-      if ((e as Error).message === 'prazo') throw new Error(ERRO_IMPOSSIVEL, { cause: e });
-      throw e;
+    let achou = false;
+    for (let recomeco = 0; recomeco < 4 && !achou; recomeco++) {
+      const s = new Solucionador(modelo(globais));
+      if (!s.carregar(vazio)) throw new Error(ERRO_IMPOSSIVEL);
+      try {
+        if (!s.contar(1, a, solucao, Date.now() + 1200)) throw new Error(ERRO_IMPOSSIVEL);
+        achou = true;
+      } catch (e) {
+        if ((e as Error).message !== 'prazo') throw e;
+      }
     }
+    if (!achou) throw new Error(ERRO_IMPOSSIVEL);
 
     // 2. Pistas desenhadas, coerentes com a solução.
     const pistas: Pistas = {
       gaiolas: killer ? gerarGaiolas(solucao, a) : [],
       pontos: p.regras.includes('kropki') || p.regras.includes('xv') ? gerarPontos(solucao, p.regras, a) : [],
       termometros: p.regras.includes('termometro') ? gerarTermometros(solucao, a) : [],
+      palindromos: [],
       paridade: p.regras.includes('par-impar')
         ? a.embaralhar(Array.from({ length: 81 }, (_, i) => i)).slice(0, 14).map((c) => [c, solucao[c] % 2 ? 1 : 2] as [number, 1 | 2])
         : [],
     };
+    if (p.regras.includes('palindromo')) pistas.palindromos = gerarPalindromos(solucao, a, new Set((pistas.termometros ?? []).flat()));
     const m = modelo(p.regras, pistas);
     const unica = (dadas: number[]) => {
       const sol = new Solucionador(m);
@@ -575,22 +649,19 @@ export function gerarSudoku(p: PedidoSudoku): Quebra {
         dadas[i] = vi; dadas[j] = vj;
       }
     }
-    if (!unica(dadas)) {
-      // Raro: o prazo estourou no meio. Volta ao resolvido.
-      if (Date.now() > fim + 4000) throw new Error(ERRO_IMPOSSIVEL);
-      continue;
-    }
+    // Cada número só saiu depois de a solução continuar única (se a conferência estoura o prazo, ele volta),
+    // então a grade aqui é sempre de solução única: não precisa conferir de novo.
     const n = nota(dadas);
     const aceita = p.dificuldade === 'facil' ? n === 'facil'
       : p.dificuldade === 'medio' ? n === 'medio'
       : n === 'dificil';
-    if (aceita || Date.now() > fim || tentativa > 30) {
-      // 4. Toda dica tem de ter explicação: onde a dedução trava, volta um número da solução.
-      const antes = dadas.filter(Boolean).length;
-      garantirLogica(p.regras, pistas, dadas, solucao, Date.now() + 4000);
-      const nf = dadas.filter(Boolean).length === antes ? n : nota(dadas);
-      return { regras: p.regras, dadas, solucao, dificuldade: nf, ...pistas, gaiolas: pistas.gaiolas ?? [] };
+    if (aceita || tentativa > 30) return finalizar(dadas, solucao, pistas, n);
+    if (Date.now() > fim) {
+      // O tempo acabou no meio desta: fica com a que ficou mais perto (menos números dados).
+      const conta = (d: number[]) => d.filter(Boolean).length;
+      return ultima && conta(ultima[0]) < conta(dadas) ? finalizar(...ultima) : finalizar(dadas, solucao, pistas, n);
     }
+    ultima = [dadas, solucao, pistas, n];
   }
 }
 
@@ -683,6 +754,7 @@ export const NOMES_REGRAS: Record<Regra, { nome: string; descricao: string }> = 
   xv: { nome: 'XV', descricao: 'X entre duas casas: elas somam 10. V: somam 5.' },
   'par-impar': { nome: 'Par e ímpar', descricao: 'Casa com círculo tem dígito ímpar; com quadrado, par.' },
   termometro: { nome: 'Termômetro', descricao: 'Os dígitos sobem do bulbo (bola) até a ponta do termômetro.' },
+  palindromo: { nome: 'Palíndromo', descricao: 'A linha roxa se lê igual nos dois sentidos: casas à mesma distância das pontas têm o mesmo dígito.' },
 };
 
 // --- Dica inteligente: a próxima jogada em passos curtos e visuais, sempre com a técnica explicada ---
@@ -746,6 +818,7 @@ export const RESUMOS: Record<string, string> = {
   Termômetro: 'Os números sobem do bulbo até a ponta. Um candidato que não tem como ser maior que a casa anterior (ou menor que a seguinte) sai.',
   Kropki: 'Bolinha branca: números seguidos. Bolinha preta: um é o dobro do outro. Um candidato sem parceiro possível na outra casa sai.',
   XV: 'X: as duas casas somam 10. V: somam 5. Um candidato sem parceiro possível na outra casa sai.',
+  Palíndromo: 'A linha roxa se lê igual nos dois sentidos: as casas espelhadas têm o mesmo número. Um candidato que a casa espelhada não pode ter sai.',
   Killer: 'A gaiola soma o número do canto, sem repetir. Um candidato que não entra em nenhuma conta que feche a soma sai.',
   'Não consecutivo': 'Casas lado a lado nunca têm números seguidos. Se toda opção da vizinha proíbe um número, ele sai.',
   Contradição: 'Supõe um número numa casa e segue só as consequências obrigatórias, em que um número puxa o outro. Se isso termina em algo impossível, aquele número não pode estar ali.',
@@ -970,10 +1043,11 @@ export function dicaSudoku(regras: Regra[], grade: number[], pistas: Pistas | Ga
   }
   /** Regras extras sobre os candidatos atuais: termômetro, Kropki, XV, gaiolas do killer e não consecutivo. */
   function* regraExtra(m: number[]): Generator<SemT> {
-    const NOME: Record<Par['tipo'], string> = { menor: 'Termômetro', branco: 'Kropki', preto: 'Kropki', x: 'XV', v: 'XV' };
+    const NOME: Record<Par['tipo'], string> = { menor: 'Termômetro', branco: 'Kropki', preto: 'Kropki', x: 'XV', v: 'XV', igual: 'Palíndromo' };
     const REL: Record<Par['tipo'], string> = {
       menor: 'os números sobem do bulbo até a ponta', branco: 'na bolinha branca, as duas casas têm números seguidos',
       preto: 'na bolinha preta, um número é o dobro do outro', x: 'no X, as duas casas somam 10', v: 'no V, as duas casas somam 5',
+      igual: 'no palíndromo, as casas espelhadas têm o mesmo número',
     };
     const ladoDe = (m: number[], c: number) => (grade[c] ? bit(grade[c]) : m[c]);
     for (const p of M.pares) {
@@ -986,7 +1060,9 @@ export function dicaSudoku(regras: Regra[], grade: number[], pistas: Pistas | Ga
         if (!sai.length) continue;
         const ds = digitosDe(ladoDe(m, y));
         let motivo: string;
-        if (p.tipo === 'menor') {
+        if (p.tipo === 'igual') {
+          motivo = `a casa espelhada só pode ser ${listaOu(ds)}, então esta não pode ser ${lista(sai)}`;
+        } else if (p.tipo === 'menor') {
           motivo = ladoA ? `a casa seguinte é no máximo ${Math.max(...ds)}, então esta não pode ser ${lista(sai)}`
             : `a casa anterior é no mínimo ${Math.min(...ds)}, então esta não pode ser ${lista(sai)}`;
         } else {
@@ -1260,7 +1336,7 @@ export function dicaSudoku(regras: Regra[], grade: number[], pistas: Pistas | Ga
       }
       case 'repetido': return { frase: `Mas aí o ${f.digito} apareceria duas vezes em casas que se veem.`, casas: f.casas };
       case 'consecutivo': return { frase: 'Mas aí duas casas lado a lado teriam números seguidos.', casas: f.casas };
-      case 'par': return { frase: `Mas aí estas duas casas não cumpririam ${f.par === 'menor' ? 'o termômetro' : f.par === 'branco' || f.par === 'preto' ? 'a bolinha entre elas' : `o ${f.par.toUpperCase()} entre elas`}.`, casas: f.casas };
+      case 'par': return { frase: `Mas aí estas duas casas não cumpririam ${f.par === 'igual' ? 'o palíndromo' : f.par === 'menor' ? 'o termômetro' : f.par === 'branco' || f.par === 'preto' ? 'a bolinha entre elas' : `o ${f.par.toUpperCase()} entre elas`}.`, casas: f.casas };
       case 'gaiola': return { frase: `Mas aí esta gaiola não fecharia a soma ${f.soma}.`, casas: [], unidade: f.casas };
       case 'semLugar': {
         const u = unidades.find((x) => x.casas === f.casas);

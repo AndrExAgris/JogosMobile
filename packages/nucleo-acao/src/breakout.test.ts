@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { ALTURA, LARGURA, avancar, lancar, moverRaquete, novoBreakout, type EstadoBreakout } from './breakout/index.ts';
+import { criarAleatorio } from '@ja/contrato';
+import { ALTURA, LARGURA, avancar, lancar, moverRaquete, novoBreakout as novo, sortearParede, type EstadoBreakout } from './breakout/index.ts';
 
+const novoBreakout = (s: string) => novo(criarAleatorio(s));
 const copia = (e: EstadoBreakout): EstadoBreakout => structuredClone(e);
 
 describe('breakout', () => {
@@ -32,7 +34,7 @@ describe('breakout', () => {
       expect(e.bola.x).toBeLessThanOrEqual(LARGURA);
       expect(e.bola.y).toBeGreaterThanOrEqual(0);
     }
-    expect(e.tijolos.length < antes || e.fase > 1).toBe(true);
+    expect(e.tijolos.length < antes || e.fim === 'vitoria').toBe(true);
     expect(e.vidas).toBe(3);
   });
 
@@ -47,9 +49,19 @@ describe('breakout', () => {
     expect(e.fim).toBe('derrota');
   });
 
-  it('limpar a última fase dá vitória', () => {
+  it('paredes sorteadas: espelhadas, variadas e com tijolos suficientes', () => {
+    const vistas = new Set<string>();
+    for (let i = 0; i < 30; i++) {
+      const m = sortearParede(criarAleatorio(`p${i}`));
+      for (const l of m) expect(l).toBe([...l].reverse().join(''));
+      expect(m.join('').replace(/\./g, '').length).toBeGreaterThanOrEqual(24);
+      vistas.add(m.join('/'));
+    }
+    expect(vistas.size).toBe(30);
+  });
+
+  it('limpar a parede dá vitória', () => {
     const e = lancar(novoBreakout('facil'));
-    e.fase = 5;
     e.tijolos = [{ x: 100, y: 100, w: 30, h: 14, vida: 1, linha: 0 }];
     e.bola = { x: 115, y: 125, vx: 0, vy: -200, presa: false };
     for (let k = 0; k < 30 && !e.fim; k++) avancar(e, 1 / 60);

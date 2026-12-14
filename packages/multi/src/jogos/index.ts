@@ -26,9 +26,12 @@ import { canastraMulti } from './canastra.ts';
 import { termometroMulti, doisEixosMulti } from './escala.ts';
 import { coresMulti } from './cores.ts';
 import { de1a10Multi } from './de1a10.ts';
+import { cidadeMulti } from './cidade.ts';
 
-export { damasMulti, generalMulti, goMulti, impostorMulti, ludoMulti, mentirosoMulti, navalMulti, poquerMulti, poquerFechadoMulti, quizMulti, quatroMulti, reversiMulti, trilhaMulti, trucoMulti, urMulti, xadrezMulti, velhaMulti, pontinhosMulti, dominoMulti, mahjongMulti, gamaoMulti, pifeMulti, canastraMulti, termometroMulti, doisEixosMulti, coresMulti, de1a10Multi };
+export { damasMulti, generalMulti, goMulti, impostorMulti, ludoMulti, mentirosoMulti, navalMulti, poquerMulti, poquerFechadoMulti, quizMulti, quatroMulti, reversiMulti, trilhaMulti, trucoMulti, urMulti, xadrezMulti, velhaMulti, pontinhosMulti, dominoMulti, mahjongMulti, gamaoMulti, pifeMulti, canastraMulti, termometroMulti, doisEixosMulti, coresMulti, de1a10Multi, cidadeMulti };
 export type { AcaoDe1a10, EstadoDe1a10 } from './de1a10.ts';
+export type { AcaoCidade, EstadoCidade, VisaoCidade, PapelCidade, TemaCidade, FaseCidade } from './cidade.ts';
+export { NOMES_TEMA, alvosNoite, quantosViloes, vivosDe } from './cidade.ts';
 export { respondem, ordemCerta } from './de1a10.ts';
 export type { AcaoCores, EstadoCores } from './cores.ts';
 export type { AcaoEscala, EstadoEscala, RodadaEscala, Ponto } from './escala.ts';
@@ -53,5 +56,5 @@ export type { AcaoLudo, EstadoLudoMulti } from './ludo.ts';
 export { frotaValida } from './naval.ts';
 
 export const JOGOS_MULTI: Record<string, QualquerJogo> = Object.fromEntries(
-  [trilhaMulti, xadrezMulti, damasMulti, quatroMulti, reversiMulti, goMulti, urMulti, navalMulti, mentirosoMulti, generalMulti, quizMulti, impostorMulti, trucoMulti, poquerMulti, poquerFechadoMulti, ludoMulti, velhaMulti, pontinhosMulti, dominoMulti, mahjongMulti, gamaoMulti, pifeMulti, canastraMulti, termometroMulti, doisEixosMulti, coresMulti, de1a10Multi].map((j) => [j.id, j]),
+  [trilhaMulti, xadrezMulti, damasMulti, quatroMulti, reversiMulti, goMulti, urMulti, navalMulti, mentirosoMulti, generalMulti, quizMulti, impostorMulti, trucoMulti, poquerMulti, poquerFechadoMulti, ludoMulti, velhaMulti, pontinhosMulti, dominoMulti, mahjongMulti, gamaoMulti, pifeMulti, canastraMulti, termometroMulti, doisEixosMulti, coresMulti, de1a10Multi, cidadeMulti].map((j) => [j.id, j]),
 );

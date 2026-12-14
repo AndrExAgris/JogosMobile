@@ -1,5 +1,7 @@
 /*
- * Quebra-Tijolos (estilo Breakout): uma bola, uma raquete e paredes de tijolos em 5 fases. Física
+ * Quebra-Tijolos (estilo Breakout, categoria Arcade): uma bola, uma raquete e uma parede de tijolos
+ * sorteada a cada partida. Sempre o mesmo jogo (14/12/2026): sem níveis nem fases; limpou a parede, venceu.
+ * Física
  * simples, em unidades lógicas (300 × 400): a bola anda em passos menores que o raio, quica nas
  * paredes e nos tijolos pelo lado em que entrou, e o ângulo de saída da raquete depende do ponto
  * em que ela bate (no centro sobe reto; nas pontas sai a até 60°). Sem relógio aqui: quem chama
@@ -14,39 +16,43 @@ const COLUNAS = 8;
 const ALT_TIJOLO = 14;
 const TOPO = 44;
 
-export type Nivel = 'facil' | 'medio' | 'dificil';
-export type Evento = 'tijolo' | 'quebrou' | 'parede' | 'raquete' | 'perdeu' | 'fase';
+export type Evento = 'tijolo' | 'quebrou' | 'parede' | 'raquete' | 'perdeu';
 
 export interface Tijolo { x: number; y: number; w: number; h: number; vida: number; linha: number }
 export interface EstadoBreakout {
-  nivel: Nivel;
   raquete: { x: number; w: number };
   bola: { x: number; y: number; vx: number; vy: number; presa: boolean };
   tijolos: Tijolo[];
   vidas: number;
   pontos: number;
-  fase: number;
   fim: null | 'vitoria' | 'derrota';
 }
 
-/** Fases: '.' vazio, '1' tijolo comum, '2' tijolo que aguenta duas batidas. */
-export const FASES: string[][] = [
-  ['11111111', '11111111', '11111111', '11111111', '11111111'],
-  ['...11...', '..1111..', '.111111.', '11111111', '11111111', '22222222'],
-  ['2.2.2.2.', '.1.1.1.1', '1.1.1.1.', '.2.2.2.2', '1.1.1.1.', '.1.1.1.1'],
-  ['22222222', '21111112', '21....12', '21....12', '21111112', '22222222'],
-  ['22222222', '22222222', '11111111', '11111111', '11111111', '11111111', '11111111'],
-];
+/** Velocidade da bola e largura da raquete, iguais em toda partida. */
+export const VELOCIDADE = 260;
+const LARG_RAQUETE = 56;
+export const VIDAS = 3;
+export const velocidade = () => VELOCIDADE;
 
-const CONF: Record<Nivel, { v: number; w: number; vidas: number }> = {
-  facil: { v: 210, w: 66, vidas: 5 },
-  medio: { v: 260, w: 54, vidas: 3 },
-  dificil: { v: 310, w: 44, vidas: 3 },
-};
-export const velocidade = (e: Pick<EstadoBreakout, 'nivel' | 'fase'>) => CONF[e.nivel].v * (1 + 0.08 * (e.fase - 1));
+/**
+ * Parede sorteada: 5 a 7 linhas, espelhada (fica bonita), com buracos e tijolos de duas batidas.
+ * '.' vazio, '1' tijolo comum, '2' tijolo que aguenta duas batidas. No mínimo 24 tijolos.
+ */
+export function sortearParede(a: { real(): number }): string[] {
+  for (;;) {
+    const linhas = 5 + Math.floor(a.real() * 3);
+    const buraco = 0.08 + a.real() * 0.22, duplo = 0.05 + a.real() * 0.2;
+    const mapa: string[] = [];
+    for (let y = 0; y < linhas; y++) {
+      const meia: string[] = [];
+      for (let x = 0; x < COLUNAS / 2; x++) meia.push(a.real() < buraco ? '.' : a.real() < duplo ? '2' : '1');
+      mapa.push([...meia, ...meia.slice().reverse()].join(''));
+    }
+    if (mapa.join('').replace(/\./g, '').length >= 24) return mapa;
+  }
+}
 
-function montar(fase: number): Tijolo[] {
-  const mapa = FASES[fase - 1];
+function montar(mapa: string[]): Tijolo[] {
   const w = LARGURA / COLUNAS;
   const t: Tijolo[] = [];
   mapa.forEach((linha, y) => [...linha].forEach((c, x) => {
@@ -59,15 +65,15 @@ function presa(raqueteX: number) {
   return { x: raqueteX, y: Y_RAQUETE - RAIO - 1, vx: 0, vy: 0, presa: true };
 }
 
-export function novoBreakout(nivel: Nivel): EstadoBreakout {
+export function novoBreakout(a: { real(): number }): EstadoBreakout {
   const x = LARGURA / 2;
-  return { nivel, raquete: { x, w: CONF[nivel].w }, bola: presa(x), tijolos: montar(1), vidas: CONF[nivel].vidas, pontos: 0, fase: 1, fim: null };
+  return { raquete: { x, w: LARG_RAQUETE }, bola: presa(x), tijolos: montar(sortearParede(a)), vidas: VIDAS, pontos: 0, fim: null };
 }
 
 /** Solta a bola presa na raquete, um pouco inclinada para o lado em que a raquete está. */
 export function lancar(e: EstadoBreakout): EstadoBreakout {
   if (!e.bola.presa || e.fim) return e;
-  const v = velocidade(e);
+  const v = velocidade();
   const ang = (e.raquete.x < LARGURA / 2 ? 1 : -1) * (Math.PI / 9);
   return { ...e, bola: { ...e.bola, presa: false, vx: v * Math.sin(ang), vy: -v * Math.cos(ang) } };
 }
@@ -100,7 +106,7 @@ export function avancar(e: EstadoBreakout, dt: number): Evento[] {
     if (b.vy > 0 && py + RAIO <= Y_RAQUETE + 2 && b.y + RAIO >= Y_RAQUETE && Math.abs(b.x - r.x) <= r.w / 2 + RAIO) {
       const off = Math.max(-1, Math.min(1, (b.x - r.x) / (r.w / 2)));
       const ang = off * (Math.PI / 3);
-      const v = velocidade(e);
+      const v = velocidade();
       b.vx = v * Math.sin(ang);
       b.vy = -v * Math.cos(ang);
       b.y = Y_RAQUETE - RAIO;
@@ -119,15 +125,14 @@ export function avancar(e: EstadoBreakout, dt: number): Evento[] {
       t.vida--;
       if (t.vida <= 0) {
         e.tijolos.splice(i, 1);
-        e.pontos += 10 * (1 + Math.max(0, 6 - t.linha) / 3 | 0) * e.fase;
+        e.pontos += 10 * (1 + Math.max(0, 6 - t.linha) / 3 | 0);
         ev.push('quebrou');
       } else { e.pontos += 5; ev.push('tijolo'); }
       break;
     }
     if (!e.tijolos.length) {
       e.pontos += 100 * e.vidas;
-      if (e.fase >= FASES.length) { e.fim = 'vitoria'; }
-      else { e.fase++; e.tijolos = montar(e.fase); e.bola = presa(e.raquete.x); ev.push('fase'); }
+      e.fim = 'vitoria';
       return ev;
     }
     if (b.y - RAIO > ALTURA) {

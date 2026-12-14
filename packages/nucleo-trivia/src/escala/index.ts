@@ -1,8 +1,9 @@
 /*
  * Termômetro e Dois Eixos (13/12/2026): jogos de dica numa escala, inspirados no Wavelength.
  *  - Termômetro: uma escala de 0 a 1 entre dois extremos; o alvo é uma faixa escondida.
- *    Centro vale 4 pontos, e em volta faixas de 3, 2 e 1 (cada uma com largura FAIXA).
- *  - Dois Eixos: um quadro de 0 a 1 nos dois eixos; o alvo é um ponto com anéis de 4, 3, 2 e 1.
+ *    Centro vale 3 pontos, e em volta faixas de 2 e 1 (cada uma com largura FAIXA).
+ *  - Dois Eixos: um quadro de 0 a 1 nos dois eixos; o alvo é um ponto com anéis de 3, 2 e 1.
+ *  Pontuação 3, 2 e 1 decidida com o André em 14/12/2026 (antes ia até 4).
  * Bancos próprios em data/grupo/escalas.json (tools/dados/escalas.mjs).
  */
 import { criarAleatorio, type Aleatorio } from '@ja/contrato';
@@ -15,23 +16,25 @@ export interface Dominio { id: string; nome: string; eixos: Eixo[] }
 export const PARES_TERMOMETRO = dados.pares as Par[];
 export const DOMINIOS_EIXOS = dados.dominios as Dominio[];
 
-/** Largura de cada faixa de pontos do Termômetro (a de 4 pontos inteira; as outras, de cada lado). */
-export const FAIXA = 0.05;
-/** Raios dos anéis de 4, 3, 2 e 1 ponto no Dois Eixos (lado do quadro = 1). */
-export const RAIOS = [0.06, 0.12, 0.18, 0.25];
+/** Pontos máximos de um palpite. */
+export const MAXIMO = 3;
+/** Largura de cada faixa de pontos do Termômetro (a de 3 pontos inteira; as outras, de cada lado). */
+export const FAIXA = 0.06;
+/** Raios dos anéis de 3, 2 e 1 ponto no Dois Eixos (lado do quadro = 1). */
+export const RAIOS = [0.07, 0.14, 0.22];
 
-/** Pontos do palpite no Termômetro (0 a 4). */
+/** Pontos do palpite no Termômetro (0 a 3). */
 export function pontosTermometro(alvo: number, palpite: number): number {
   const d = Math.abs(alvo - palpite);
-  for (let p = 4; p >= 1; p--) if (d <= FAIXA / 2 + (4 - p) * FAIXA) return p;
+  for (let p = MAXIMO; p >= 1; p--) if (d <= FAIXA / 2 + (MAXIMO - p) * FAIXA) return p;
   return 0;
 }
 
-/** Pontos do palpite no Dois Eixos (0 a 4), pela distância ao ponto-alvo. */
+/** Pontos do palpite no Dois Eixos (0 a 3), pela distância ao ponto-alvo. */
 export function pontosEixos(alvo: { x: number; y: number }, palpite: { x: number; y: number }): number {
   const d = Math.hypot(alvo.x - palpite.x, alvo.y - palpite.y);
   const k = RAIOS.findIndex((r) => d <= r);
-  return k < 0 ? 0 : 4 - k;
+  return k < 0 ? 0 : MAXIMO - k;
 }
 
 /** Posição do alvo no Termômetro: longe das pontas o bastante para a faixa de 4 caber inteira. */

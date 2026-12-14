@@ -11,6 +11,9 @@
  * marca o valor anterior) ou aumenta. Mão de onze: o time com 11 vê as cartas e decide se
  * joga (vale 3, sem truco) ou corre (o outro marca 1). Os dois com 11: mão normal, sem truco.
  * Vence quem chegar a 12. Com 4, duplas: assentos 0 e 2 contra 1 e 3.
+ *
+ * Carta coberta (14/12/2026): da segunda rodada em diante, dá para jogar uma carta virada para
+ * baixo. Ela não vale nada (perde para qualquer carta aberta) e ninguém mais vê qual era.
  */
 import { criarAleatorio } from '@ja/contrato';
 
@@ -27,7 +30,8 @@ export const PONTOS_PARA_VENCER = 12;
 export const VALORES_MAO = [1, 3, 6, 9, 12];
 export const NOME_PEDIDO: Record<number, string> = { 3: 'Truco', 6: 'Seis', 9: 'Nove', 12: 'Doze' };
 
-export interface Jogada { assento: number; carta: CartaTruco }
+/** `coberta`: jogada virada para baixo, não vale nada. */
+export interface Jogada { assento: number; carta: CartaTruco; coberta?: boolean }
 
 export interface EstadoTruco {
   semente: string;
@@ -65,7 +69,7 @@ export interface EstadoTruco {
 }
 
 export type AcaoTruco =
-  | { tipo: 'jogar'; carta: CartaTruco }
+  | { tipo: 'jogar'; carta: CartaTruco; coberta?: boolean }
   | { tipo: 'truco' }
   | { tipo: 'aceitar' }
   | { tipo: 'correr' }
@@ -77,6 +81,10 @@ export const iguais = (a: CartaTruco, b: CartaTruco) => a.n === b.n && a.v === b
 export const manilhaDa = (vira: CartaTruco) => ORDEM_TRUCO[(ORDEM_TRUCO.indexOf(vira.v) + 1) % ORDEM_TRUCO.length];
 /** Força da carta: 0 a 9 pela ordem; manilhas de 11 a 14. */
 export const forca = (c: CartaTruco, manilha: number) => (c.v === manilha ? 10 + NAIPE_MANILHA[c.n] : ORDEM_TRUCO.indexOf(c.v));
+/** Força de uma carta jogada: a coberta perde para todas. */
+export const forcaJogada = (j: Jogada, manilha: number) => (j.coberta ? -1 : forca(j.carta, manilha));
+/** Carta coberta só da segunda rodada em diante. */
+export const podeCobrir = (e: Pick<EstadoTruco, 'rodadas'>) => e.rodadas.length >= 1;
 export const proximoValor = (v: number) => VALORES_MAO[VALORES_MAO.indexOf(v) + 1] ?? null;
 
 export function baralhoEspanhol(): CartaTruco[] {
@@ -128,7 +136,7 @@ function fecharMao(e: EstadoTruco, time: number | null, pontos: number, motivo: 
 }
 
 function fecharRodada(e: EstadoTruco): EstadoTruco {
-  const fs = e.mesa.map((j) => forca(j.carta, e.manilha));
+  const fs = e.mesa.map((j) => forcaJogada(j, e.manilha));
   const max = Math.max(...fs);
   const topo = e.mesa.filter((_, i) => fs[i] === max);
   const times = new Set(topo.map((j) => timeDe(j.assento)));
@@ -182,9 +190,10 @@ export function aplicarTruco(e: EstadoTruco, assento: number, a: AcaoTruco): Est
     const mao = e.maos[assento];
     const i = mao.findIndex((c) => iguais(c, a.carta));
     if (i < 0) return 'Essa carta não está na sua mão.';
+    if (a.coberta && !podeCobrir(e)) return 'Na primeira rodada não dá para jogar coberta.';
     const maos = e.maos.slice();
     maos[assento] = mao.filter((_, k) => k !== i);
-    const mesa = [...e.mesa, { assento, carta: a.carta }];
+    const mesa = [...e.mesa, { assento, carta: a.carta, ...(a.coberta ? { coberta: true } : {}) }];
     const n = { ...e, maos, mesa };
     if (mesa.length === e.jogadores) return fecharRodada(n);
     return { ...n, vez: (assento + 1) % e.jogadores };
@@ -199,7 +208,7 @@ export function jogadasTruco(e: EstadoTruco, assento: number): AcaoTruco[] {
   if (e.vencedor !== null || vezTruco(e) !== assento) return [];
   if (e.onze) return [{ tipo: 'onze', joga: true }, { tipo: 'onze', joga: false }];
   if (e.pedido) return [{ tipo: 'aceitar' }, { tipo: 'correr' }, ...(proximoValor(e.pedido.valor) ? [{ tipo: 'aumentar' as const }] : [])];
-  return [...e.maos[assento].map((carta) => ({ tipo: 'jogar' as const, carta })), ...(podePedir(e, assento) ? [{ tipo: 'truco' as const }] : [])];
+  return [...e.maos[assento].map((carta) => ({ tipo: 'jogar' as const, carta })), ...(podeCobrir(e) ? e.maos[assento].map((carta) => ({ tipo: 'jogar' as const, carta, coberta: true })) : []), ...(podePedir(e, assento) ? [{ tipo: 'truco' as const }] : [])];
 }
 
 // --- Computador ---
@@ -239,17 +248,19 @@ export function jogadaTruco(e: EstadoTruco, assento: number, nivel: NivelTruco, 
     const c = e.rodadas.length === 0 && ordem.length === 3 ? ordem[1].c : ordem[ordem.length - 1].c;
     return { tipo: 'jogar', carta: c };
   }
-  const fMesa = e.mesa.map((j) => forca(j.carta, e.manilha));
+  const fMesa = e.mesa.map((j) => forcaJogada(j, e.manilha));
   const max = Math.max(...fMesa);
   const quemGanha = e.mesa[fMesa.indexOf(max)].assento;
   const parceiroGanha = timeDe(quemGanha) === meu && e.mesa.filter((_, i) => fMesa[i] === max).every((j) => timeDe(j.assento) === meu);
-  if (parceiroGanha) return { tipo: 'jogar', carta: ordem[0].c };
+  // Jogando a mais fraca sem chance de levar, cobre (esconde a carta) a partir da segunda rodada.
+  const fraca = (): AcaoTruco => ({ tipo: 'jogar', carta: ordem[0].c, ...(nivel !== 'facil' && podeCobrir(e) && ordem.length > 1 ? { coberta: true } : {}) });
+  if (parceiroGanha) return fraca();
   const vence = ordem.find((x) => x.f > max);
   if (vence) return { tipo: 'jogar', carta: vence.c };
   // Empatar a primeira ainda vale (quem vence a segunda leva).
   const empata = ordem.find((x) => x.f === max);
   if (empata && nivel === 'dificil' && e.rodadas.length > 0) return { tipo: 'jogar', carta: empata.c };
-  return { tipo: 'jogar', carta: ordem[0].c };
+  return fraca();
 }
 
 // --- Visão de um jogador ---
@@ -257,10 +268,18 @@ export function jogadaTruco(e: EstadoTruco, assento: number, nivel: NivelTruco, 
 /** O que um jogador vê: as próprias cartas e, na mão de onze, as do parceiro; dos outros, só quantas são. */
 export type VisaoTruco = Omit<EstadoTruco, 'maos'> & { maos: (CartaTruco[] | number)[] };
 
+/** Carta que fica no lugar da coberta na visão dos outros (v 0 não existe no baralho). */
+export const CARTA_ESCONDIDA: CartaTruco = { n: 'oros', v: 0 };
+
 export function visaoTruco(e: EstadoTruco, assento: number): VisaoTruco {
   const meu = timeDe(assento);
+  const tapar = (js: Jogada[]) => js.map((j) => (j.coberta && j.assento !== assento ? { ...j, carta: CARTA_ESCONDIDA } : j));
   return {
     ...e,
+    mesa: tapar(e.mesa),
+    jogadas: e.jogadas.map(tapar),
+    ultimaRodada: e.ultimaRodada && { ...e.ultimaRodada, jogadas: tapar(e.ultimaRodada.jogadas) },
+    ultimaMao: e.ultimaMao && { ...e.ultimaMao, jogadas: e.ultimaMao.jogadas.map(tapar) },
     maos: e.maos.map((m, i) => (i === assento || (e.onze?.time === meu && timeDe(i) === meu) || e.vencedor !== null ? m : m.length)),
   };
 }

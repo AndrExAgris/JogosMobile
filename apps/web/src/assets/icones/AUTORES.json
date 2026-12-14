@@ -16,6 +16,7 @@
     "poker-hand",
     "ace",
     "pawn",
+    "snake",
     "brain",
     "jigsaw-piece",
     "open-book",
@@ -46,10 +47,14 @@
     "brick-wall",
     "secret-book",
     "stairs-goal",
+    "t-brick",
+    "pinball-flipper",
+    "night-sleep",
     "abacus",
     "graduate-cap",
     "three-friends",
-    "card-joker"
+    "card-joker",
+    "joystick"
   ],
   "skoll": [
     "race-car",

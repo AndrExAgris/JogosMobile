@@ -32,18 +32,19 @@ Requer Android 7.0 ou mais novo.
 9. **Xadrez**, contra o computador, no mesmo aparelho ou em rede.
 10. **Dominó**, de 2 a 4, com duplas.
 
-E mais 59, entre eles:
+E mais 67, entre eles:
 
 - **Lógica e números:** Nonograma, Charada de Einstein, Akari, Tendas, Pontes, Rainhas, Slitherlink, Sumplete, 2048, Blocos.
 - **Palavras:** Forca (sozinho ou a dois), Escada de Palavras, Criptograma, Cifra de César, Roda de Letras.
-- **Mover e encaixar:** Quebra-Tijolos, Torre de Hanói, Resta Um, Separe as Cores.
+- **Arcade:** Cobrinha, Despenca (blocos que caem), Quebra-Tijolos e Pinball.
+- **Mover e encaixar:** Torre de Hanói, Resta Um, Separe as Cores.
 - **Conhecimento:** Quem Quer Ter um Milhão, Adivinhe o Filme e sete jogos de geografia.
 - **Em grupo:** Impostor, Quem Sou Eu, Mímica e Desenho.
 - **Cartas e tabuleiro:** Pôquer (Texas Hold'em e Fechado), Mahjong, Gamão, Go, Damas, Ludo, Batalha Naval, General, Dado Mentiroso.
 
 Contra o computador (fácil, médio e difícil) em quase todos os jogos para dois ou mais. O computador é próprio do projeto (minimax com poda alfa-beta num Web Worker nos jogos de tabuleiro; regras e simulação nas cartas), sem motor externo.
 
-Multiplayer local, cada um no seu celular, na mesma rede Wi-Fi ou numa rede criada pelo host, sem internet: tabuleiros, cartas (Truco, Canastra, Pife, Pôquer, Mahjong, Dominó), dados, Quiz e Impostor.
+Multiplayer local, cada um no seu celular, na mesma rede Wi-Fi ou numa rede criada pelo host, sem internet: tabuleiros, cartas (Truco, Canastra, Pife, Pôquer, Mahjong, Dominó), dados, Quiz, Impostor e Cidade Dorme.
 
 ## Bancos de dados
 

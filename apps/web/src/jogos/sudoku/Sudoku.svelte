@@ -2,7 +2,7 @@
   import { onDestroy, onMount } from 'svelte';
   import { Icone } from '@ja/ui';
   import { sementeNova } from '@ja/contrato';
-  import { NOMES_REGRAS, candidatos, casasProibidas, conflitos, dicaSudoku, type DicaSudoku, type Dificuldade, type Quebra, type Regra } from '@ja/nucleo-grade/sudoku';
+  import { NOMES_REGRAS, candidatos, combinacaoImpossivel, casasProibidas, conflitos, dicaSudoku, type DicaSudoku, type Dificuldade, type Quebra, type Regra } from '@ja/nucleo-grade/sudoku';
   import Casca from '../../lib/jogo/Casca.svelte';
   import Dialogo from '../../lib/jogo/Dialogo.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
@@ -17,9 +17,9 @@
   /** Vidas (pedido do André, 02/12/2026): o terceiro erro acaba a partida; desfazer não devolve a vida. */
   const VIDAS = 3;
   const s = new Sessao<Quebra, Estado>(ID, { manter: (atual, volta) => ({ ...volta, erros: Math.max(atual.erros, volta.erros), dicas: Math.max(atual.dicas ?? 0, volta.dicas ?? 0) }) });
-  /** Regra extra sem efeito no gerador: a partida não tem vidas (erros não contam nem travam; só os conflitos com as regras ficam em vermelho). */
+  /** Regra extra sem efeito no gerador: modo tranquilo, sem vidas. Os erros ficam em vermelho, mas não contam nem travam (14/12/2026). */
   const SEM_VIDAS = 'sem-vidas';
-  const TODAS: Regra[] = ['diagonais', 'anti-rei', 'anti-cavalo', 'nao-consecutivo', 'killer', 'kropki', 'xv', 'par-impar', 'termometro'];
+  const TODAS: Regra[] = ['diagonais', 'anti-rei', 'anti-cavalo', 'nao-consecutivo', 'killer', 'kropki', 'xv', 'par-impar', 'termometro', 'palindromo'];
   const DIFS: { id: Dificuldade; nome: string }[] = [
     { id: 'facil', nome: 'Fácil' }, { id: 'medio', nome: 'Médio' }, { id: 'dificil', nome: 'Difícil' },
   ];
@@ -48,10 +48,12 @@
   const e = $derived(s.estado);
   /** Números do jogador que não são os da solução: ficam em vermelho e travam o resto até sumirem. */
   const semVidas = $derived(!!e?.semVidas);
-  /** Sem vidas, o app não conta o número errado: só mostra os conflitos com as regras (repetido na linha, soma passada...). */
-  const erradas = $derived(q && e ? (e.semVidas
-    ? new Set([...conflitos(q.regras, e.grade, q)].filter((i) => !q.dadas[i]))
-    : new Set(e.grade.map((v, i) => (v && !q.dadas[i] && v !== q.solucao[i] ? i : -1)).filter((i) => i >= 0))) : new Set<number>());
+  /** Sem vidas, ficam em vermelho os conflitos com as regras (repetido na linha, soma passada...) e os números diferentes da solução, sem custar nada. */
+  const erradas = $derived.by(() => {
+    if (!q || !e) return new Set<number>();
+    const diferentes = e.grade.map((v, i) => (v && !q.dadas[i] && v !== q.solucao[i] ? i : -1)).filter((i) => i >= 0);
+    return e.semVidas ? new Set([...[...conflitos(q.regras, e.grade, q)].filter((i) => !q.dadas[i]), ...diferentes]) : new Set(diferentes);
+  });
   /** Com um número errado na grade, só a casa dele aceita mudança (apagar, desfazer ou trocar o número). Sem vidas, nada trava. */
   function travadoPorErro(casa = -1): boolean {
     if (semVidas || !erradas.size || erradas.has(casa)) return false;
@@ -110,7 +112,7 @@
     `Você tem ${VIDAS} vidas: cada número que não é o da solução fica em vermelho e custa uma vida (desfazer não devolve). Com um número errado na grade, apague ou desfaça antes de continuar. No terceiro erro, a partida acaba.`,
     'Travou? O botão Dica analisa o tabuleiro e mostra, no próprio tabuleiro, uma dedução que leva ao próximo número: o nome da técnica, como ela funciona e as casas e notas envolvidas, em passos quando precisa de mais de uma. Todo puzzle sai só com lógica, sem chute. No fim, você escolhe se aplica a jogada; a dica conta como usada de qualquer jeito.',
     'Para escolher várias casas, arraste o dedo por elas ou toque e segure numa casa e depois em outras (mesmo longe). Com várias casas escolhidas, o número ou a nota vai para todas.',
-    'Regras: sem nada marcado, é o jogo normal. Cada regra marcada (incluindo "Sem vidas", em que os erros não contam) modifica a partida.',
+    'Regras: sem nada marcado, é o jogo normal. Cada regra marcada modifica a partida. "Sem vidas" é o modo tranquilo: os erros aparecem em vermelho, mas não custam vida nem travam o jogo.',
     'O botão de notas preenche as anotações de todas as casas vazias: só os candidatos possíveis (pelos números da grade e pelas regras extras, como a ordem do termômetro e as somas do killer) ou de 1 a 9.',
   ]);
 
@@ -420,6 +422,7 @@
     xv: 'Em cima, 3 + 7 = 10 (X). Embaixo, 1 + 4 = 5 (V).',
     'par-impar': 'O 7 está no círculo (ímpar) e o 4, no quadrado (par).',
     termometro: 'Do bulbo para a ponta, cada dígito é maior que o anterior: 2, 5, 8.',
+    palindromo: 'A linha lida de uma ponta à outra dá 3, 7, 3: o mesmo nos dois sentidos.',
   };
 
   /*
@@ -428,6 +431,8 @@
    * para jogar uma regra sozinha, basta marcar só ela.
    */
   const nModificacoes = $derived(marcadas.length);
+  /** Regras marcadas que juntas não têm solução nenhuma (aviso na lista de regras). */
+  const impossivel = $derived(combinacaoImpossivel(marcadas));
   const rotuloModo = $derived({ titulo: 'Partida', valor: nModificacoes === 0 ? 'Jogo normal' : nModificacoes === 1 ? '1 modificação' : `${nModificacoes} modificações` });
   const resumoRegras = $derived(marcadas.length ? [...TODAS.filter((r) => marcadas.includes(r)).map((r) => NOMES_REGRAS[r].nome), ...(marcadas.includes(SEM_VIDAS) ? ['Sem vidas'] : [])].join(', ') : 'Nenhuma');
   const opcoes = [{ id: 'jogar', titulo: 'Sudoku', descricao: 'Com as regras marcadas' }];
@@ -482,6 +487,9 @@
     {:else if r === 'termometro'}
       <rect x="1" y="1" width="28" height="28" class="rd-grade" /><path d="M10 1V29M20 1V29M1 10H29M1 20H29" class="rd-fina" /><path d="M5 25L5 5L25 5" class="rd-termo" /><circle cx="5" cy="25" r="4.2" class="rd-bulbo" />
       {#if grande}<text x="5" y="25.5" class="rd-num">2</text><text x="5" y="5.5" class="rd-num">5</text><text x="25" y="5.5" class="rd-num">8</text>{/if}
+    {:else if r === 'palindromo'}
+      <rect x="1" y="1" width="28" height="28" class="rd-grade" /><path d="M10 1V29M20 1V29M1 10H29M1 20H29" class="rd-fina" /><path d="M5 25L15 15L25 5" class="rd-palindromo" />
+      {#if grande}<text x="5" y="25.5" class="rd-num">3</text><text x="15" y="15.5" class="rd-num">7</text><text x="25" y="5.5" class="rd-num">3</text>{/if}
     {/if}
   </svg>
 {/snippet}
@@ -497,10 +505,16 @@
   {/snippet}
   {#snippet depoisDaEscolha()}
     <p class="ja-dica ja-sem-margem">Sem nada marcado, é o jogo normal. Cada regra marcada modifica a partida; para jogar uma regra sozinha, marque só ela.</p>
+    {#if impossivel}
+      <div class="aviso" data-tipo="erro" role="alert">
+        <Icone nome="alert-triangle" />
+        <div><p class="aviso-titulo">Essas regras não cabem juntas</p><p>{impossivel.map((r) => NOMES_REGRAS[r].nome).join(', ')}: não existe nenhum Sudoku que cumpra as três ao mesmo tempo. Desmarque uma delas.</p></div>
+      </div>
+    {/if}
     <div class="ja-regras-lista">
       <label class="ja-regra">
         <span class="escolha"><input type="checkbox" checked={marcadas.includes(SEM_VIDAS)} onchange={() => alternarRegra(SEM_VIDAS)} /></span>
-        <span class="linha-texto"><span class="linha-titulo">Sem vidas</span><span class="linha-descricao">Erros não custam vida nem são avisados: só ficam em vermelho os números que quebram uma regra.</span></span>
+        <span class="linha-texto"><span class="linha-titulo">Sem vidas</span><span class="linha-descricao">Modo tranquilo: os números errados e os que quebram uma regra ficam em vermelho, mas não custam vida nem travam o jogo.</span></span>
       </label>
       {#each TODAS as r (r)}
         <label class="ja-regra">
@@ -583,6 +597,9 @@
               <circle cx={bx} cy={by} r="0.36" />
               <polyline points={t.map((c) => centroCasa(c).join(',')).join(' ')} />
             </g>
+          {/each}
+          {#each q.palindromos ?? [] as l, k (k)}
+            <polyline class="ja-sudoku-palindromo" points={l.map((c) => centroCasa(c).join(',')).join(' ')} />
           {/each}
           {#each q.paridade ?? [] as [c, p] (c)}
             {@const [x, y] = centroCasa(c)}

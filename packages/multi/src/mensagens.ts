@@ -42,6 +42,8 @@ export interface ResultadoSala {
   motivo?: string;
   /** Acabou sem resultado (encerrada pelo host ou por saída). */
   semResultado?: boolean;
+  /** Acabou sem vencedor (adversário removido numa partida de 2). */
+  semVencedor?: boolean;
 }
 
 /** Proposta de empate em andamento: quem propôs e quem já aceitou (assentos). */

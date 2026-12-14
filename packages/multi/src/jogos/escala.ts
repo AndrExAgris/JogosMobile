@@ -2,7 +2,7 @@
  * Termômetro e Dois Eixos no multiplayer (13/12/2026). Cada rodada tem quem dá a dica (rodízio pela ordem
  * dos assentos): só o celular dele mostra o alvo. Ele diz a dica em voz alta e toca em "Dei a dica"; cada um
  * dos outros marca o palpite no próprio celular. Quando todos marcaram, o alvo aparece: cada um ganha os
- * pontos do próprio palpite (4 a 0) e quem deu a dica ganha a média dos palpites (arredondada para cima).
+ * pontos do próprio palpite (3 a 0) e quem deu a dica ganha a média dos palpites (arredondada para cima).
  * Ao fim das rodadas (uma ou duas voltas), vence quem somou mais.
  */
 import { criarAleatorio } from '@ja/contrato';
