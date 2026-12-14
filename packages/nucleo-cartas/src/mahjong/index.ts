@@ -331,11 +331,18 @@ function melhorDescarte(e: EstadoMahjong, j: number, nivel: NivelMahjong, rnd: (
   const tipos = [...new Set(mao)];
   if (nivel === 'facil' && rnd() < 0.35) return mao[Math.floor(rnd() * mao.length)];
   const vis = nivel === 'dificil' ? visiveis(e, j) : null;
-  let melhor = tipos[0], mv = Infinity;
+  const restos = new Map<number, { resto: number[]; s: number }>();
   for (const t of tipos) {
     const resto = mao.slice();
     resto.splice(resto.indexOf(t), 1);
-    const s = shanten(resto, exp);
+    restos.set(t, { resto, s: shanten(resto, exp) });
+  }
+  const minimo = Math.min(...[...restos.values()].map((r) => r.s));
+  let melhor = tipos[0], mv = Infinity;
+  for (const t of tipos) {
+    const { resto, s } = restos.get(t)!;
+    // Só os descartes que deixam a mão mais perto de fechar disputam (as peças úteis valem menos que 100).
+    if (s > minimo) continue;
     let v = s * 100;
     if (vis) {
       // Peças que melhoram a mão e ainda podem sair.
