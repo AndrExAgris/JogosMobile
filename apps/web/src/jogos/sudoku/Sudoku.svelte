@@ -108,7 +108,7 @@
     'Ao escolher uma casa, ficam em cinza todas as casas que não podem ter o mesmo número que ela, pelas regras da partida.',
     'O dígito escolhido fica destacado no tabuleiro, nos números e nas notas.',
     `Você tem ${VIDAS} vidas: cada número que não é o da solução fica em vermelho e custa uma vida (desfazer não devolve). Com um número errado na grade, apague ou desfaça antes de continuar. No terceiro erro, a partida acaba.`,
-    'Travou? O botão Dica analisa o tabuleiro e mostra, no próprio tabuleiro, uma dedução que leva ao próximo número: em passos, quando ela precisa de mais de uma técnica. No fim, você escolhe se aplica a jogada; a dica conta como usada de qualquer jeito.',
+    'Travou? O botão Dica analisa o tabuleiro e mostra, no próprio tabuleiro, uma dedução que leva ao próximo número: o nome da técnica, como ela funciona e as casas e notas envolvidas, em passos quando precisa de mais de uma. Todo puzzle sai só com lógica, sem chute. No fim, você escolhe se aplica a jogada; a dica conta como usada de qualquer jeito.',
     'Para escolher várias casas, arraste o dedo por elas ou toque e segure numa casa e depois em outras (mesmo longe). Com várias casas escolhidas, o número ou a nota vai para todas.',
     'Regras: sem nada marcado, é o jogo normal. Cada regra marcada (incluindo "Sem vidas", em que os erros não contam) modifica a partida.',
     'O botão de notas preenche as anotações de todas as casas vazias: só os candidatos possíveis (pelos números da grade e pelas regras extras, como a ordem do termômetro e as somas do killer) ou de 1 a 9.',
@@ -612,6 +612,9 @@
             <span class="etiqueta">{dica.passos.length > 1 ? `Passo ${passoDica + 1} de ${dica.passos.length} · ` : ''}{passo.tecnica}</span>
             <button class="botao botao-terciario botao-icone" type="button" aria-label="Fechar a dica sem aplicar" onclick={fecharDica}><Icone nome="x" /></button>
           </div>
+          {#if passo.resumo && (passoDica === 0 || dica.passos[passoDica - 1].tecnica !== passo.tecnica)}
+            <p class="ja-dica-resumo">{passo.resumo}</p>
+          {/if}
           <p class="ja-dica-frase">{passo.frase}</p>
           {#if passo.eliminadas.length}<p class="ja-dica-legenda"><span class="ja-dica-amostra" data-elim>4</span> sai · <span class="ja-dica-amostra" data-marcado>4</span> mostra o motivo</p>{/if}
           {#if dica.passos.length > 1}

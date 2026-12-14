@@ -1,7 +1,9 @@
 <script lang="ts">
   /**
    * Escala do Termômetro: barra com gradiente do frio (azul, à esquerda) ao quente (vermelho, à direita),
-   * uma frase em cada ponta, o alvo (faixas 1-2-3-4-3-2-1) quando visível e as marcas dos palpites.
+   * com "−" na ponta azul e "+" na vermelha (14/12/2026: saiu o bulbo), uma frase em cada ponta, o alvo
+   * (faixas 1-2-3-4-3-2-1) quando visível e as marcas dos palpites. A raiz é `.ja-termometro` (a `.ja-termo`
+   * é do jogo Termo).
    * Interativa: tocar ou arrastar na barra move o palpite.
    */
   import { FAIXA } from '@ja/nucleo-trivia/escala';
@@ -46,10 +48,10 @@
   }).filter((f) => f.b > f.a));
 </script>
 
-<div class="ja-termo">
+<div class="ja-termometro">
   <div class="ja-termo-pontas"><span>{esquerda}</span><span>{direita}</span></div>
   <div class="ja-termo-tubo">
-    <span class="ja-termo-bulbo" aria-hidden="true"></span>
+    <span class="ja-termo-sinal" aria-hidden="true">−</span>
     <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
     <div class="ja-termo-barra" bind:this={barra} data-interativo={interativo || undefined}
       role={interativo ? 'slider' : 'img'} tabindex={interativo ? 0 : undefined}
@@ -66,5 +68,6 @@
         <span class="ja-termo-marca ja-termo-palpite" style="left: {palpite * 100}%" aria-hidden="true"><b>?</b></span>
       {/if}
     </div>
+    <span class="ja-termo-sinal" aria-hidden="true">+</span>
   </div>
 </div>

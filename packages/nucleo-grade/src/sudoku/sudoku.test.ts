@@ -67,24 +67,60 @@ describe('sudoku', () => {
 
 import { dicaSudoku, gerarSudoku as gerarParaDica } from './index.ts';
 describe('dica do Sudoku', () => {
-  it('cada dica é o número certo da solução; seguindo as dicas, a grade fecha', () => {
-    for (const [regras, sem] of [[[], 'd1'], [['killer'], 'd2'], [['diagonais', 'anti-rei'], 'd3']] as const) {
-      const q = gerarParaDica({ regras: [...regras], dificuldade: 'dificil', semente: sem, prazo: 5000 });
+  it('toda dica explica a técnica, é o número certo e, seguindo as dicas, a grade fecha', () => {
+    const casos: [Regra[], string][] = [
+      [[], 'd1'], [[], 'd4'], [['killer'], 'd2'], [['diagonais', 'anti-rei'], 'd3'], [['kropki'], 'd5'], [['termometro', 'xv'], 'd6'], [['nao-consecutivo'], 'd7'],
+    ];
+    for (const [regras, sem] of casos) {
+      // O Não consecutivo no Difícil às vezes não sai no prazo (falha antiga do gerador); aqui vai no Médio.
+      const dificuldade = regras.includes('nao-consecutivo') ? 'medio' : 'dificil';
+      const q = gerarParaDica({ regras: [...regras], dificuldade, semente: sem, prazo: 5000 });
       const grade = q.dadas.slice();
-      let diretas = 0;
       for (let k = 0; k < 81 && grade.some((v) => !v); k++) {
         const d = dicaSudoku([...regras], grade, q, q.solucao)!;
         expect(grade[d.casa]).toBe(0);
         expect(d.digito).toBe(q.solucao[d.casa]);
-        expect(d.explicacao.length).toBeGreaterThan(20);
+        // Nunca só "o número vai aqui": cada passo tem técnica, resumo de como ela funciona e frase.
+        expect(d.tecnica).not.toBe('Tentativa');
+        expect(d.passos.length).toBeLessThanOrEqual(6);
+        for (const p of d.passos) {
+          expect(p.resumo.length).toBeGreaterThan(30);
+          expect(p.frase.length).toBeGreaterThan(20);
+          expect(p.frase).not.toMatch(/avançad/);
+          expect(p.tecnica).not.toBe('Tentativa');
+        }
         // O número da dica está entre as notas certas, e nenhuma nota eliminada é da solução.
         expect(d.candidatos[d.casa] & (1 << d.digito)).toBeTruthy();
         for (const [c, dig] of d.eliminadas) expect(q.solucao[c]).not.toBe(dig);
-        if (d.tecnica === 'Dica direta') diretas++;
         grade[d.casa] = d.digito;
       }
       expect(grade).toEqual(q.solucao);
-      expect(diretas).toBeLessThan(10);
     }
-  });
+  }, 120000);
+
+  it('contradição: supõe o número, mostra a cadeia e o impossível em passos separados', () => {
+    // Killer e Kropki difíceis, quase sem números dados, pedem contradição logo no começo.
+    let viu = false;
+    for (const [regras, sem] of [[['killer'], 'c5'], [['kropki'], 'c2'], [['killer'], 'c3'], [['kropki'], 'c4']] as [Regra[], string][]) {
+      const q = gerarParaDica({ regras, dificuldade: 'dificil', semente: sem, prazo: 5000 });
+      const grade = q.dadas.slice();
+      for (let k = 0; k < 81 && grade.some((v) => !v) && !viu; k++) {
+        const d = dicaSudoku(regras, grade, q, q.solucao)!;
+        const i = d.passos.findIndex((p) => p.tecnica === 'Contradição' && p.eliminadas.length === 0);
+        if (i >= 0) {
+          viu = true;
+          const suposicao = d.passos[i], conclusao = d.passos[i + 1];
+          expect(suposicao.frase).toMatch(/^Suponha o \d nesta casa/);
+          expect(suposicao.marcados.length).toBeGreaterThan(1);
+          expect(conclusao.tecnica).toBe('Contradição');
+          expect(conclusao.eliminadas).toHaveLength(1);
+          expect(conclusao.frase).toMatch(/não pode ficar onde foi suposto/);
+        }
+        grade[d.casa] = d.digito;
+      }
+      if (viu) break;
+    }
+    expect(viu).toBe(true);
+  }, 60000);
+
 });

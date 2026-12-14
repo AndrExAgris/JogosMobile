@@ -1753,6 +1753,7 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 /* Painel da dica do Sudoku, no lugar do teclado (13/12/2026). */
 .ja-dica-painel { display: flex; flex-direction: column; gap: var(--e-2); width: 100%; max-width: 560px; margin-inline: auto; box-sizing: border-box; padding: var(--e-2) var(--grade-margem-compacta) calc(var(--e-3) + var(--ja-seguro-baixo)); }
 .ja-dica-topo { display: flex; align-items: center; justify-content: space-between; gap: var(--e-2); }
+.ja-dica-resumo { margin: 0; font: 400 13px/18px var(--font-interface); color: var(--texto-2); }
 .ja-dica-frase { margin: 0; font: 500 16px/23px var(--font-interface); color: var(--texto); min-height: 46px; }
 .ja-dica-legenda { margin: 0; font: 400 13px/18px var(--font-interface); color: var(--texto-2); }
 .ja-dica-amostra { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 3px; font-weight: 800; }
@@ -1766,12 +1767,12 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 
 
 /* Termômetro (13/12/2026): escala do frio ao quente. */
-.ja-termo { display: flex; flex-direction: column; gap: var(--e-2); width: 100%; }
+.ja-termometro { display: flex; flex-direction: column; gap: var(--e-2); width: 100%; }
 .ja-termo-pontas { display: flex; justify-content: space-between; gap: var(--e-3); font: 600 15px/20px var(--font-interface); color: var(--texto); }
 .ja-termo-pontas span:last-child { text-align: right; }
-.ja-termo-tubo { display: flex; align-items: center; padding-block: 30px 6px; }
-.ja-termo-bulbo { flex: none; width: 34px; height: 34px; margin-right: -10px; border-radius: 50%; background: var(--primitive-color-abyssal-action); z-index: 1; box-shadow: 0 0 0 3px var(--fundo); }
-.ja-termo-barra { position: relative; flex: 1; height: 56px; border-radius: 0 var(--raio-controle) var(--raio-controle) 0; touch-action: none;
+.ja-termo-tubo { display: flex; align-items: center; gap: 6px; padding-block: 30px 6px; }
+.ja-termo-sinal { flex: none; width: 22px; text-align: center; font: 700 24px/1 var(--font-interface); color: var(--texto-2); }
+.ja-termo-barra { position: relative; flex: 1; height: 56px; border-radius: var(--raio-controle); touch-action: none;
   background: linear-gradient(90deg, var(--primitive-color-abyssal-action), var(--primitive-color-teal-action) 28%, var(--primitive-color-gold-action) 55%, var(--primitive-color-orange-action) 78%, var(--primitive-color-wine-action)); }
 .ja-termo-barra[data-interativo] { cursor: pointer; }
 .ja-termo-barra:focus-visible { outline: 2px solid var(--primaria-texto); outline-offset: 3px; }
