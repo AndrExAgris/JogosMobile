@@ -19,7 +19,7 @@ Requer Android 7.0 ou mais novo.
 
 ## Jogos
 
-70 jogos, em 10 categorias (Lógica, Números, Mover e encaixar, Palavras, Conhecimento e memória, Em grupo, Geografia, Paciência, Cartas e peças, Tabuleiro e dados). Os dez principais:
+75 jogos (mais o De 1 a 10, só no multiplayer), em 10 categorias (Lógica, Números, Mover e encaixar, Palavras, Conhecimento e memória, Em grupo, Geografia, Paciência, Cartas e peças, Tabuleiro e dados). Os dez principais:
 
 1. **Sudoku**, clássico ou com regras combinadas (killer, termômetro, Kropki, XV, anti-cavalo e outras), com dica que explica a próxima jogada.
 2. **Campo Minado**, sem chute: todo tabuleiro tem solução lógica.
