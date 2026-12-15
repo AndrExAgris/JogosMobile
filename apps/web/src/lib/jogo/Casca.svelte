@@ -62,13 +62,18 @@
    * do jogo com "Continuar partida" no meio e o Jogar começando outra (vale para todos os jogos).
    */
   const unica = $derived(opcoes.length === 1 && !antesDaEscolha && !depoisDaEscolha);
+  /** "Mudar opções" no fim (15/12/2026): volta sempre para a tela inicial do jogo (estatísticas, Como jogar,
+   * opções), inclusive nos jogos de um modo só, que fora isso começam direto. */
+  let naTelaInicial = $state(false);
+  function mudarOpcoes() { naTelaInicial = true; sessao.nova(); }
   $effect(() => {
-    if (!unica) return;
+    if (!unica || naTelaInicial) return;
     const fase = sessao.fase;
     untrack(() => { if (fase === 'escolha' && !sessao.erro) aoEscolher(opcoes[0].id); });
   });
   /** Jogar com partida guardada: ela vira o "jogo anterior" (quando o jogo guarda) e começa outra. */
   function escolherNova(id: string) {
+    naTelaInicial = false;
     if (sessao.fase === 'retomar') sessao.nova();
     aoEscolher(id);
   }
@@ -90,7 +95,7 @@
 </script>
 
 <TelaJogo {titulo} {comoJogar} {exemplo} bind:ajudaAberta={ajuda} aoNova={sessao.fase === 'jogo' ? reiniciar : undefined}>
-  {#if (sessao.fase === 'retomar' && sessao.pendente) || (sessao.fase === 'escolha' && (!unica || sessao.erro))}
+  {#if (sessao.fase === 'retomar' && sessao.pendente) || (sessao.fase === 'escolha' && (!unica || naTelaInicial || sessao.erro))}
     <Escolha titulo={tituloEscolha} {opcoes} aoEscolher={escolherNova} aoComoJogar={() => (ajuda = true)} noPe={antesDaEscolha} extras={depoisDaEscolha} {tituloExtras} {resumoExtras} {opcaoPadrao} {rotuloExtras}>
       {#snippet antes()}
         {#if sessao.fase === 'retomar' && sessao.pendente}
@@ -136,7 +141,7 @@
         titulo={tituloFim ?? (sessao.recorde ? 'Novo recorde!' : '')}
         texto={textoFim}
         detalhes={[...(semRelogio ? [] : [['Tempo', formatarTempo(sessao.relogio.ms)] as [string, string]]), ...(errosFim != null ? [['Erros', String(errosFim)] as [string, string]] : []), ...detalhesFim]}
-        aoNova={() => sessao.nova()}
+        aoNova={mudarOpcoes}
         {aoDeNovo}
       />
     {/if}

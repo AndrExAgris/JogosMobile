@@ -1,8 +1,9 @@
 <script lang="ts">
+  import CartoesCategoria from './CartoesCategoria.svelte';
   import { onDestroy, onMount } from 'svelte';
   import { Icone } from '@ja/ui';
   import { sementeNova } from '@ja/contrato';
-  import { CATEGORIAS, aleatorioDaRodada, chave, sortearPergunta, type Pergunta } from '@ja/nucleo-trivia/perguntas';
+  import { aleatorioDaRodada, chave, sortearPergunta, type Pergunta } from '@ja/nucleo-trivia/perguntas';
   import ImagemPergunta from './ImagemPergunta.svelte';
   import Casca from '../../lib/jogo/Casca.svelte';
   import Jogadores from '../../lib/jogo/Jogadores.svelte';
@@ -34,9 +35,6 @@
     'Com dois ou mais jogadores, cada um joga na sua vez, passando o aparelho. Quem erra três vezes sai; quando todos saem, ganha quem fez mais pontos.',
     'As perguntas misturam modelos com dados do Wikidata, um banco escrito à mão e perguntas traduzidas de bancos abertos (OpenTriviaQA e Open Trivia Database), com temas variados; algumas mostram uma bandeira ou o contorno de um país. Variedades também traz perguntas fáceis das outras categorias.',
   ];
-  const ICONES: Record<string, string> = {
-    Mundo: 'world', 'Artes e Entretenimento': 'movie', Sociedade: 'users', 'Ciência e Tecnologia': 'flask', 'Esporte e Lazer': 'ball-football', Variedades: 'sparkles',
-  };
   const nomes = $derived(s.quebra ? Array.from({ length: s.quebra.jogadores }, (_, i) => `Jogador ${i + 1}`) : []);
   const textoFim = $derived.by(() => {
     if (!s.estado || !s.quebra) return '';
@@ -101,9 +99,7 @@
     {#if s.quebra.jogadores > 1}<Jogadores nomes={nomes} vez={e.vez} pontos={e.pontos} />{/if}
     {#if !e.pergunta}
       <p class="ja-dica">{s.quebra.jogadores > 1 ? `Jogador ${e.vez + 1}, escolha` : 'Escolha'} uma categoria:</p>
-      <div class="ja-temas">
-        {#each CATEGORIAS as c (c)}<button class="botao ja-tema" type="button" onclick={() => escolherCategoria(c)}><Icone nome={ICONES[c]} /><span>{c}</span></button>{/each}
-      </div>
+      <CartoesCategoria aoEscolher={escolherCategoria} />
     {:else}
       <div class="ja-pergunta">
         <span class="etiqueta" data-cor="secundaria">{e.categoria}</span>

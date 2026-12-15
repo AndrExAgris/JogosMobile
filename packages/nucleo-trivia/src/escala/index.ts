@@ -18,10 +18,11 @@ export const DOMINIOS_EIXOS = dados.dominios as Dominio[];
 
 /** Pontos máximos de um palpite. */
 export const MAXIMO = 3;
-/** Largura de cada faixa de pontos do Termômetro (a de 3 pontos inteira; as outras, de cada lado). */
-export const FAIXA = 0.06;
-/** Raios dos anéis de 3, 2 e 1 ponto no Dois Eixos (lado do quadro = 1). */
-export const RAIOS = [0.07, 0.14, 0.22];
+/** Largura de cada faixa de pontos do Ponto Certo (a de 3 pontos inteira; as outras, de cada lado).
+ * 15/12/2026: as 5 faixas juntas são 15% da escala (antes 30%, fácil demais). */
+export const FAIXA = 0.03;
+/** Raios dos anéis de 3, 2 e 1 ponto no Dois Eixos (lado do quadro = 1); 15/12/2026: 3/4 dos de antes. */
+export const RAIOS = [0.0525, 0.105, 0.165];
 
 /** Pontos do palpite no Termômetro (0 a 3). */
 export function pontosTermometro(alvo: number, palpite: number): number {
@@ -38,7 +39,7 @@ export function pontosEixos(alvo: { x: number; y: number }, palpite: { x: number
 }
 
 /** Posição do alvo no Termômetro: longe das pontas o bastante para a faixa de 4 caber inteira. */
-export const sortearAlvo = (a: Aleatorio) => 0.04 + a.real() * 0.92;
+export const sortearAlvo = (a: Aleatorio) => 0.03 + a.real() * 0.94;
 export const sortearPonto = (a: Aleatorio) => ({ x: 0.06 + a.real() * 0.88, y: 0.06 + a.real() * 0.88 });
 
 /** Um par de extremos, evitando os já usados (índices); sem nenhum novo, recomeça. */

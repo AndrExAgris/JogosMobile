@@ -27,4 +27,15 @@ describe('Linha do Tempo', () => {
     expect(e.erros + e.acertos).toBe(e.linha.length - 1);
     for (let i = 1; i < e.linha.length; i++) expect(e.linha[i].ano).toBeGreaterThanOrEqual(e.linha[i - 1].ano);
   });
+  it('deixa para o fim os acontecimentos vistos nas últimas partidas', () => {
+    const vistos = ACONTECIMENTOS.slice(0, 300).map((x) => x.texto);
+    const e = novaLinha(criarAleatorio('v'), vistos);
+    const primeiros = [...e.linha, ...e.baralho.slice(0, 40)].map((x) => x.texto);
+    expect(primeiros.some((t) => vistos.includes(t))).toBe(false);
+    expect(e.baralho.length + e.linha.length).toBe(ACONTECIMENTOS.length);
+  });
+  it('banco grande e sem textos repetidos', () => {
+    expect(ACONTECIMENTOS.length).toBeGreaterThanOrEqual(400);
+    expect(new Set(ACONTECIMENTOS.map((x) => x.texto)).size).toBe(ACONTECIMENTOS.length);
+  });
 });

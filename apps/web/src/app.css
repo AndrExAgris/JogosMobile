@@ -1608,7 +1608,7 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 .ja-escolha-texto { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
 .ja-escolha-nome { font: 650 22px/27px var(--font-editorial); }
 .ja-escolha-descricao { font: 400 14px/19px var(--font-interface); color: var(--texto-2); }
-.ja-escolha-info { display: flex; align-items: center; gap: var(--e-3); flex-wrap: wrap; }
+.ja-escolha-info { display: flex; align-items: center; justify-content: center; gap: var(--e-3); flex-wrap: wrap; }
 .ja-escolha-estats { display: flex; flex-direction: column; gap: 2px; font: 400 13px/18px var(--font-interface); color: var(--texto-2); }
 .ja-escolha-estats strong { color: var(--texto); font-weight: 600; }
 .ja-escolha-pe { position: sticky; bottom: 0; z-index: 4; margin-top: auto; display: flex; flex-direction: column; gap: var(--e-2);
@@ -1768,23 +1768,33 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 .ja-dica-nav .botao { flex: 1 1 0; justify-content: center; }
 
 
-/* Termômetro (13/12/2026): escala do frio ao quente. */
+/* Ponto Certo, antes Termômetro (15/12/2026): escala vertical à esquerda, "+" em cima, botões à direita. */
 .ja-termometro { display: flex; flex-direction: column; gap: var(--e-2); width: 100%; }
-.ja-termo-pontas { display: flex; justify-content: space-between; gap: var(--e-3); font: 600 15px/20px var(--font-interface); color: var(--texto); }
-.ja-termo-pontas span:last-child { text-align: right; }
-.ja-termo-tubo { display: flex; align-items: center; gap: 6px; padding-block: 30px 6px; }
-.ja-termo-sinal { flex: none; width: 22px; text-align: center; font: 700 24px/1 var(--font-interface); color: var(--texto-2); }
-.ja-termo-barra { position: relative; flex: 1; height: 56px; border-radius: var(--raio-controle); touch-action: none;
-  background: linear-gradient(90deg, var(--primitive-color-abyssal-action), var(--primitive-color-teal-action) 28%, var(--primitive-color-gold-action) 55%, var(--primitive-color-orange-action) 78%, var(--primitive-color-wine-action)); }
-.ja-termo-barra[data-interativo] { cursor: pointer; }
+.ja-termo-frase { margin: 0; font: 700 18px/24px var(--font-interface); color: var(--texto); }
+.ja-termo-corpo { display: grid; grid-template-columns: minmax(120px, 44%) 1fr; gap: var(--e-3); align-items: center; }
+.ja-termo-coluna { display: flex; flex-direction: column; align-items: center; gap: 4px; height: clamp(300px, calc(var(--altura-tela, 100dvh) - 330px), 620px); padding-inline-end: 56px; }
+.ja-termo-sinal { flex: none; font: 700 26px/1 var(--font-interface); color: var(--texto-2); }
+.ja-termo-barra { position: relative; flex: 1; width: 64px; border-radius: var(--raio-controle); touch-action: none;
+  background: linear-gradient(0deg, var(--primitive-color-abyssal-action), var(--primitive-color-teal-action) 28%, var(--primitive-color-gold-action) 55%, var(--primitive-color-orange-action) 78%, var(--primitive-color-wine-action)); }
+.ja-termo-barra[data-interativo] { cursor: ns-resize; }
 .ja-termo-barra:focus-visible { outline: 2px solid var(--primaria-texto); outline-offset: 3px; }
-.ja-termo-faixa { position: absolute; top: 0; bottom: 0; display: grid; place-items: center; font: 800 14px/1 var(--font-interface); color: var(--texto); background: color-mix(in oklab, var(--fundo) 62%, transparent); border-inline: 1px solid color-mix(in oklab, var(--texto) 35%, transparent); pointer-events: none; }
-.ja-termo-faixa[data-p="3"] { background: color-mix(in oklab, var(--fundo) 25%, transparent); color: var(--texto); }
+/* Régua: traços saindo da direita da barra (grande em 50%, médios em 25% e 75%, pequenos nos oitavos). */
+.ja-termo-regua { position: absolute; right: 0; height: 2px; margin-bottom: -1px; background: color-mix(in oklab, var(--fundo) 70%, transparent); pointer-events: none; }
+.ja-termo-regua[data-t="p"] { width: 12px; }
+.ja-termo-regua[data-t="m"] { width: 22px; }
+.ja-termo-regua[data-t="g"] { width: 64px; height: 3px; }
+.ja-termo-faixa { position: absolute; left: 0; right: 0; display: grid; place-items: center; font: 800 12px/1 var(--font-interface); color: var(--texto); background: color-mix(in oklab, var(--fundo) 62%, transparent); border-block: 1px solid color-mix(in oklab, var(--texto) 35%, transparent); pointer-events: none; overflow: hidden; }
+.ja-termo-faixa[data-p="3"] { background: color-mix(in oklab, var(--fundo) 25%, transparent); }
 .ja-termo-faixa[data-p="2"] { background: color-mix(in oklab, var(--fundo) 45%, transparent); }
-.ja-termo-marca { position: absolute; top: -28px; bottom: -4px; width: 3px; margin-left: -1.5px; background: var(--texto); border-radius: 2px; pointer-events: none; }
-.ja-termo-marca b { position: absolute; top: 0; left: 50%; transform: translateX(-50%); min-width: 24px; height: 22px; padding-inline: 5px; display: grid; place-items: center; border-radius: 6px; background: var(--superficie-elevada); color: var(--texto); font: 700 12px/1 var(--font-interface); white-space: nowrap; box-shadow: var(--sombra-menu); }
-.ja-termo-marca[data-minha] b, .ja-termo-palpite b { background: var(--primaria); color: var(--primaria-sobre, #fff); }
-.ja-termo-palpite { background: var(--primaria-texto); width: 4px; }
+/* Marcas dos palpites (multiplayer) e o marcador que se arrasta: linha atravessando a barra com etiqueta à direita. */
+.ja-termo-marca, .ja-termo-marcador { position: absolute; left: -6px; right: -6px; height: 3px; margin-bottom: -1.5px; background: var(--texto); border-radius: 2px; pointer-events: none; }
+.ja-termo-marca b, .ja-termo-marcador b { position: absolute; left: calc(100% + 4px); top: 50%; transform: translateY(-50%); min-width: 26px; height: 24px; padding-inline: 6px; display: grid; place-items: center; border-radius: 6px; background: var(--superficie-elevada); color: var(--texto); font: 700 12px/1 var(--font-interface); white-space: nowrap; box-shadow: var(--sombra-menu); }
+.ja-termo-marca[data-minha] b { background: var(--primaria); color: var(--primaria-sobre, #fff); }
+.ja-termo-marcador { height: 4px; margin-bottom: -2px; background: var(--primaria-texto); box-shadow: 0 0 0 1px var(--fundo); }
+.ja-termo-marcador b { background: var(--primaria); color: var(--primaria-sobre, #fff); font-size: 15px; height: 30px; min-width: 30px; }
+.ja-termo-marcador[data-solto] { opacity: 0.7; }
+.ja-termo-acoes { display: flex; flex-direction: column; gap: var(--e-2); align-self: center; }
+.ja-termo-acoes .botao { white-space: normal; text-align: left; justify-content: flex-start; }
 
 /* Dois Eixos (13/12/2026). */
 .ja-eixos { width: 100%; max-width: min(100%, calc(var(--altura-tela, 100dvh) * 0.5)); margin-inline: auto; }
@@ -1866,11 +1876,13 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 .ja-lt-fim strong { font: 700 24px/30px var(--font-interface); color: var(--texto); }
 .ja-lt-linha { list-style: none; margin: 0; padding: 0 0 var(--e-3); flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; overscroll-behavior: contain; }
 .ja-lt-espaco-item { display: flex; }
-.ja-lt-espaco { flex: 1; height: 22px; margin: 0; padding: 0; border: 0; background: none; position: relative; cursor: pointer; }
+.ja-lt-espaco { flex: 1; height: 18px; margin: 0; padding: 0; border: 0; background: none; position: relative; cursor: pointer; }
 .ja-lt-espaco::before { content: ""; position: absolute; left: 14px; right: 14px; top: 50%; height: 2px; margin-top: -1px; border-radius: 1px; background: var(--borda); }
 .ja-lt-espaco[data-alvo]::before, .ja-lt-espaco:focus-visible::before { height: 6px; margin-top: -3px; background: var(--primaria-texto); }
-.ja-lt-cartao { display: flex; align-items: center; gap: var(--e-3); padding: var(--e-2) var(--e-3); border-radius: var(--raio-controle); background: var(--superficie); border: var(--borda-fina) solid var(--borda); font: 500 15px/20px var(--font-interface); color: var(--texto); }
-.ja-lt-cartao b { flex: none; min-width: 64px; font: 700 15px/20px var(--font-mono, var(--font-interface)); color: var(--primaria-texto); }
+.ja-lt-cartao { display: flex; align-items: center; gap: var(--e-2); padding: 6px var(--e-3); border-radius: var(--raio-controle); background: var(--superficie); border: var(--borda-fina) solid var(--borda); font: 500 14px/18px var(--font-interface); color: var(--texto); }
+.ja-lt-cartao b { flex: none; min-width: 58px; font: 700 14px/18px var(--font-mono, var(--font-interface)); color: var(--primaria-texto); }
+.ja-lt-ponta { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 2px 0; font: 600 12px/16px var(--font-interface); color: var(--texto-2); }
+.ja-lt-intervalo { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); padding: 3px 8px; border-radius: 6px; background: var(--primaria); color: var(--primaria-sobre, #fff); font: 700 13px/18px var(--font-interface); white-space: nowrap; }
 .ja-lt-cartao span { flex: 1; }
 .ja-lt-cartao[data-errado] { border-color: var(--erro); background: var(--erro-fundo); }
 .ja-lt-cartao[data-errado] b, .ja-lt-cartao[data-errado] svg { color: var(--erro-texto); }
@@ -1956,3 +1968,22 @@ button.ja-cidade-pessoa:disabled:not([aria-pressed="true"]) { opacity: 0.5; }
 .ja-cidade-pessoa[data-vilao] { border-color: var(--tema); background: color-mix(in oklab, var(--tema) 25%, var(--superficie)); }
 .ja-segurar { position: relative; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
 .ja-segurar::before { content: ''; position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--p, 0)); background: color-mix(in oklab, var(--texto) 22%, transparent); pointer-events: none; }
+/* Pinball (15/12/2026): o canvas é opaco e pinta a própria mesa; sem canto arredondado nem sombra por cima, que obrigam o navegador a recompor a tela inteira a cada quadro. */
+.ja-pinball .ja-arcade-tela { border-radius: 0; box-shadow: none; background: var(--fundo); }
+/* Arcade (15/12/2026): pausa como ícone no topo, junto do placar; controles da Cobrinha. */
+.ja-arcade-pausa { margin-right: var(--e-2); }
+.ja-arcade[role="application"] { touch-action: none; user-select: none; -webkit-user-select: none; }
+.ja-cobra-campo[data-sem-paredes] .ja-arcade-tela { box-shadow: inset 0 0 0 2px transparent; outline: 2px dashed var(--borda); outline-offset: -2px; }
+.ja-cobra-controle { display: flex; flex-direction: column; align-items: center; gap: var(--e-2); width: 100%; }
+.ja-cobra-deslize { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--e-1); width: min(calc(100vw - 2 * var(--grade-margem-compacta)), 460px); height: 168px; border-radius: var(--raio-painel); border: 2px dashed var(--borda); color: var(--texto-2); font: 500 14px/20px var(--font-interface); }
+.ja-cobra-deslize svg { width: 32px; height: 32px; }
+.ja-cobra-troca { min-height: 36px; }
+.ja-despenca-botoes[data-esquema="botoes"] { grid-template-columns: repeat(12, 1fr); }
+.ja-despenca-botoes[data-esquema="botoes"] > .botao { grid-column: span 3; }
+.ja-despenca-botoes[data-esquema="botoes"] > .ja-despenca-seta { grid-column: span 4; min-height: 64px; }
+.ja-despenca-seta svg { width: 28px; height: 28px; }
+.ja-despenca-coluna { display: flex; flex-direction: column; gap: var(--e-3); }
+.ja-despenca-recorde { width: 64px; text-align: center; font: 600 11px/14px var(--font-interface); color: var(--texto-2); }
+/* Quiz (15/12/2026): cartões de categoria iguais aos da tela inicial, três por linha, texto claro. */
+.ja-temas:has(.ja-tema-cartao) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ja-tema-cartao .cartao-atalho-nome { color: var(--texto); }

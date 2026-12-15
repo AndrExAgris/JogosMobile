@@ -64,7 +64,7 @@ const valido = (tipo: EstadoEscala['tipo'], v: unknown): boolean => {
 function criar(tipo: EstadoEscala['tipo']): JogoMulti<EstadoEscala, AcaoEscala, { modo: string; voltas: string }> {
   return {
     id: tipo === 'termometro' ? 'termometro' : 'dois-eixos',
-    nome: tipo === 'termometro' ? 'Termômetro' : 'Dois Eixos',
+    nome: tipo === 'termometro' ? 'Ponto Certo' : 'Dois Eixos',
     versao: 1,
     min: 2,
     max: 8,

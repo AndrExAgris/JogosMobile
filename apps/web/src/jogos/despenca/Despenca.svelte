@@ -21,8 +21,8 @@
   const OPCOES = [{ id: 'classico', titulo: 'Nova partida', descricao: 'Encaixe as peças e feche linhas' }];
   const COMO = [
     'As peças caem no poço. Encaixe-as para completar linhas inteiras, que somem. A partida acaba quando a pilha chega ao topo.',
-    'No poço: arraste para os lados e a peça vai junto, uma coluna por casa; arraste para baixo para descer mais rápido; deslize rápido para baixo e ela cai direto. Um toque curto gira a peça; deslizar para cima guarda a peça para depois (uma troca por peça).',
-    'Os botões embaixo fazem o mesmo: Guardar, girar para um lado ou para o outro e Cair. No teclado: setas, Z e X para girar, espaço para cair e C para guardar.',
+    'Dois controles, à escolha no botão embaixo. Gestos: em qualquer lugar da tela de jogo (no poço ou embaixo dele, onde o dedo não cobre nada), arraste para os lados e a peça vai junto, uma coluna por vez; arraste para baixo para descer mais rápido; deslize rápido para baixo e ela cai direto. Um toque curto gira a peça (na metade esquerda para a esquerda, na direita para a direita); deslizar para cima guarda a peça (uma troca por peça).',
+    'Botões: setas para os lados e para baixo (segurar repete, como num controle), girar para cada lado, Cair e Guardar. No teclado: setas, Z e X para girar, espaço para cair e C para guardar.',
     'A sombra mostra onde a peça vai parar, e as três próximas ficam à direita. Fechar 1, 2, 3 ou 4 linhas de uma vez vale 100, 300, 500 ou 800 pontos, vezes a velocidade. A cada 10 linhas, as peças caem mais rápido.',
   ];
 
@@ -182,26 +182,56 @@
     jogo.proximas.slice(0, 3).forEach((t, i) => mini(t, 4 + i * 2.2, i === 0 ? 0.8 : 0.62, 1));
   }
 
-  // Gestos no poço, com o eixo decidido nos primeiros pixels.
-  let gesto: { id: number; x0: number; y0: number; t0: number; eixo: '' | 'x' | 'y'; usadoX: number; usadoY: number; hist: [number, number][] } | null = null;
-  function tamCasa() { return tela ? tela.getBoundingClientRect().width / COLUNAS : 30; }
+  // Esquema de controle (15/12/2026): Gestos (padrão, como no Tetris oficial de celular) ou Botões.
+  const CHAVE_CONTROLE = 'ja-despenca-controle';
+  let controle = $state<'gestos' | 'botoes'>((() => { try { return localStorage.getItem(CHAVE_CONTROLE) === 'botoes' ? 'botoes' : 'gestos'; } catch { return 'gestos'; } })());
+  function trocarControle() {
+    controle = controle === 'gestos' ? 'botoes' : 'gestos';
+    try { localStorage.setItem(CHAVE_CONTROLE, controle); } catch { /* sem armazenamento */ }
+  }
+  // Botões com repetição ao segurar: espera DAS e depois repete a cada ARR (valores comuns dos jogos de blocos).
+  const DAS = 170, ARR = 50;
+  let repete: ReturnType<typeof setTimeout> | undefined;
+  function segurarBotao(ev: PointerEvent, f: () => void, repetir = true) {
+    ev.preventDefault();
+    ev.stopPropagation();
+    if (pausado) { pausado = false; return; }
+    f();
+    clearTimeout(repete);
+    if (!repetir) return;
+    (ev.currentTarget as HTMLElement).setPointerCapture(ev.pointerId);
+    const rodar = () => { f(); repete = setTimeout(rodar, ARR); };
+    repete = setTimeout(rodar, DAS);
+  }
+  function soltarBotao() { clearTimeout(repete); }
+
+  // Gestos na área de jogo inteira (poço e espaço embaixo), com o eixo decidido nos primeiros pixels. Se o dedo
+  // anda bem na outra direção depois, o eixo troca (dá para descer e depois ajustar para o lado sem soltar).
+  let area = $state<HTMLDivElement>();
+  let gesto: { id: number; x0: number; y0: number; t0: number; xIni: number; eixo: '' | 'x' | 'y'; usadoX: number; usadoY: number; hist: [number, number][]; mexeu: boolean } | null = null;
+  /** Passo do arrasto: uma casa do poço, mas nunca menos de 20 px (casas pequenas deixavam a peça nervosa). */
+  function tamCasa() { return Math.max(20, tela ? tela.getBoundingClientRect().width / COLUNAS : 30); }
   function baixo(ev: PointerEvent) {
-    if (!tela || !jogo) return;
+    if (!area || !jogo || s.terminou) return;
     ev.preventDefault();
     if (pausado) { pausado = false; return; }
-    tela.setPointerCapture(ev.pointerId);
-    gesto = { id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, t0: performance.now(), eixo: '', usadoX: 0, usadoY: 0, hist: [[performance.now(), ev.clientY]] };
+    area.setPointerCapture(ev.pointerId);
+    gesto = { id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, t0: performance.now(), xIni: ev.clientX, eixo: '', usadoX: 0, usadoY: 0, hist: [[performance.now(), ev.clientY]], mexeu: false };
   }
   function moverDedo(ev: PointerEvent) {
     const g = gesto;
     if (!g || ev.pointerId !== g.id || !jogo) return;
-    const dx = ev.clientX - g.x0, dy = ev.clientY - g.y0, c = tamCasa();
+    const c = tamCasa();
+    let dx = ev.clientX - g.x0, dy = ev.clientY - g.y0;
     g.hist.push([performance.now(), ev.clientY]);
     if (g.hist.length > 8) g.hist.shift();
-    if (!g.eixo && Math.hypot(dx, dy) > Math.min(12, c * 0.4)) g.eixo = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    if (!g.eixo && Math.hypot(dx, dy) > 12) { g.eixo = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'; g.mexeu = true; }
+    // Troca de eixo: a outra direção passou de 1,5 casa desde a última origem.
+    if (g.eixo === 'y' && Math.abs(dx) > c * 1.5 && Math.abs(dx) > Math.abs(dy - g.usadoY * c)) { g.eixo = 'x'; g.x0 = ev.clientX - Math.sign(dx) * c; g.usadoX = 0; dx = ev.clientX - g.x0; }
+    else if (g.eixo === 'x' && dy > c * 1.5 && dy > Math.abs(dx - g.usadoX * c)) { g.eixo = 'y'; g.y0 = ev.clientY - c; g.usadoY = 0; dy = ev.clientY - g.y0; }
     if (g.eixo === 'x') {
-      // Uma coluna a cada 0,85 casa arrastada: a peça acompanha o dedo.
-      const alvo = Math.trunc(dx / (c * 0.85));
+      // Uma coluna por casa arrastada: a peça acompanha o dedo.
+      const alvo = Math.trunc(dx / c);
       while (g.usadoX < alvo) { acao.direita(); g.usadoX++; }
       while (g.usadoX > alvo) { acao.esquerda(); g.usadoX--; }
     } else if (g.eixo === 'y' && dy > 0) {
@@ -214,7 +244,14 @@
     if (!g || ev.pointerId !== g.id) return;
     gesto = null;
     const agora = performance.now(), dy = ev.clientY - g.y0, c = tamCasa();
-    if (!g.eixo) { if (agora - g.t0 < 350) acao.horario(); return; }
+    if (!g.mexeu) {
+      if (agora - g.t0 < 350) {
+        // Toque: gira para o lado da metade tocada.
+        const r = area!.getBoundingClientRect();
+        if (g.xIni < r.left + r.width / 2) acao.antihorario(); else acao.horario();
+      }
+      return;
+    }
     if (g.eixo !== 'y') return;
     // Velocidade nos últimos ~100 ms.
     const antigo = g.hist.find(([t]) => agora - t <= 110) ?? g.hist[0];
@@ -261,35 +298,50 @@
   tituloFim={s.recorde ? 'Novo recorde!' : 'Fim de jogo'}
   textoFim={`${placar.pontos.toLocaleString('pt-BR')} pontos, ${placar.linhas} ${placar.linhas === 1 ? 'linha' : 'linhas'}.`}>
   {#snippet faixa()}
+    <button class="botao botao-icone ja-arcade-pausa" type="button" disabled={!!s.terminou} onclick={pausar} aria-label={pausado ? 'Continuar' : 'Pausar'}>
+      <Icone nome={pausado ? 'player-play' : 'player-pause'} />
+    </button>
     <span class="ja-placar-item"><span class="ja-numero">{placar.pontos.toLocaleString('pt-BR')}</span> pontos</span>
   {/snippet}
   {#snippet centro()}
     <span class="ja-placar-item"><span class="ja-numero">{placar.linhas}</span> linhas · vel. {placar.velocidade + 1}</span>
   {/snippet}
-  {#snippet rodape()}
-    <button class="botao" type="button" disabled={!!s.terminou} onclick={pausar}>
-      <Icone nome={pausado ? 'player-play' : 'player-pause'} /><span>{pausado ? 'Continuar' : 'Pausar'}</span>
-    </button>
-    <span class="ja-arcade-recorde">Recorde {Math.max(recorde, placar.pontos).toLocaleString('pt-BR')}</span>
-  {/snippet}
-  <div class="ja-arcade">
+  <div class="ja-arcade" bind:this={area} role="application" aria-label="Despenca: arraste para mover, toque para girar, deslize para baixo para cair"
+    onpointerdown={controle === 'gestos' ? baixo : undefined} onpointermove={moverDedo} onpointerup={cima} onpointercancel={() => (gesto = null)} oncontextmenu={(e) => e.preventDefault()}>
     <div class="ja-despenca">
       <div class="ja-despenca-poco">
-        <canvas bind:this={tela} class="ja-arcade-tela" aria-label="Poço do Despenca: arraste para mover, toque para girar, deslize para baixo para cair"
-          onpointerdown={baixo} onpointermove={moverDedo} onpointerup={cima} onpointercancel={() => (gesto = null)} oncontextmenu={(e) => e.preventDefault()}></canvas>
+        <canvas bind:this={tela} class="ja-arcade-tela" aria-hidden="true"></canvas>
         {#if pausado && !s.terminou}<span class="ja-arcade-aviso">Pausado: toque para continuar</span>{/if}
       </div>
+      <div class="ja-despenca-coluna">
       <div class="ja-despenca-lado">
         <canvas bind:this={lado} aria-label="Peça guardada e próximas peças"></canvas>
         <span style="top: 0">Guardada</span>
         <span style="top: 28.6%">Próximas</span>
       </div>
+      <span class="ja-despenca-recorde">Recorde<br />{Math.max(recorde, placar.pontos).toLocaleString('pt-BR')}</span>
+      </div>
     </div>
-    <div class="ja-despenca-botoes">
-      <button class="botao" type="button" aria-label="Guardar a peça" onpointerdown={(e) => { e.preventDefault(); acao.guardar(); }}><Icone nome="transfer" /></button>
-      <button class="botao" type="button" aria-label="Girar para a esquerda" onpointerdown={(e) => { e.preventDefault(); acao.antihorario(); }}><Icone nome="rotate" /></button>
-      <button class="botao" type="button" aria-label="Girar para a direita" onpointerdown={(e) => { e.preventDefault(); acao.horario(); }}><Icone nome="rotate-clockwise" /></button>
-      <button class="botao botao-primario" type="button" aria-label="Cair direto" onpointerdown={(e) => { e.preventDefault(); acao.cair(); }}><Icone nome="arrow-bar-to-down" /></button>
-    </div>
+    {#if controle === 'botoes'}
+      <div class="ja-despenca-botoes" data-esquema="botoes">
+        <button class="botao" type="button" aria-label="Guardar a peça" onpointerdown={(e) => segurarBotao(e, acao.guardar, false)}><Icone nome="transfer" /></button>
+        <button class="botao" type="button" aria-label="Girar para a esquerda" onpointerdown={(e) => segurarBotao(e, acao.antihorario, false)}><Icone nome="rotate" /></button>
+        <button class="botao" type="button" aria-label="Girar para a direita" onpointerdown={(e) => segurarBotao(e, acao.horario, false)}><Icone nome="rotate-clockwise" /></button>
+        <button class="botao botao-primario" type="button" aria-label="Cair direto" onpointerdown={(e) => segurarBotao(e, acao.cair, false)}><Icone nome="arrow-bar-to-down" /></button>
+        <button class="botao ja-despenca-seta" type="button" aria-label="Para a esquerda" onpointerdown={(e) => segurarBotao(e, acao.esquerda)} onpointerup={soltarBotao} onpointercancel={soltarBotao}><Icone nome="chevron-left" /></button>
+        <button class="botao ja-despenca-seta" type="button" aria-label="Descer" onpointerdown={(e) => segurarBotao(e, acao.descer)} onpointerup={soltarBotao} onpointercancel={soltarBotao}><Icone nome="chevron-down" /></button>
+        <button class="botao ja-despenca-seta" type="button" aria-label="Para a direita" onpointerdown={(e) => segurarBotao(e, acao.direita)} onpointerup={soltarBotao} onpointercancel={soltarBotao}><Icone nome="chevron-right" /></button>
+      </div>
+    {:else}
+      <div class="ja-despenca-botoes">
+        <button class="botao" type="button" aria-label="Guardar a peça" onpointerdown={(e) => segurarBotao(e, acao.guardar, false)}><Icone nome="transfer" /></button>
+        <button class="botao" type="button" aria-label="Girar para a esquerda" onpointerdown={(e) => segurarBotao(e, acao.antihorario, false)}><Icone nome="rotate" /></button>
+        <button class="botao" type="button" aria-label="Girar para a direita" onpointerdown={(e) => segurarBotao(e, acao.horario, false)}><Icone nome="rotate-clockwise" /></button>
+        <button class="botao botao-primario" type="button" aria-label="Cair direto" onpointerdown={(e) => segurarBotao(e, acao.cair, false)}><Icone nome="arrow-bar-to-down" /></button>
+      </div>
+    {/if}
+    <button class="botao ja-cobra-troca" type="button" onclick={trocarControle} onpointerdown={(e) => e.stopPropagation()}>
+      <Icone nome={controle === 'gestos' ? 'device-gamepad-2' : 'hand-move'} /><span>{controle === 'gestos' ? 'Usar botões' : 'Usar gestos'}</span>
+    </button>
   </div>
 </Casca>

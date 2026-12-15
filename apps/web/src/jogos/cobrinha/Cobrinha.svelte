@@ -17,12 +17,15 @@
 
   const ID = 'cobrinha';
   const s = new Sessao<Record<string, never>, EstadoCobrinha>(ID, { semRelogio: true, pontuacao: (e) => e.pontos });
-  const OPCOES = [{ id: 'classico', titulo: 'Nova partida', descricao: 'Coma e cresça sem bater' }];
+  const OPCOES = [
+    { id: 'classico', titulo: 'Com paredes', descricao: 'Bater na borda acaba a partida' },
+    { id: 'sem-paredes', titulo: 'Sem paredes', descricao: 'Sair por um lado volta pelo outro' },
+  ];
   const COMO = [
     'Guie a cobrinha até a comida. Cada comida vale 1 ponto, aumenta a cobra uma casa e deixa o passo um pouco mais rápido.',
-    'Bater na parede ou no próprio corpo acaba a partida. Dá para seguir o próprio rabo, porque ele sai do lugar no mesmo passo.',
-    'Use a rodinha embaixo do campo: a direção muda no instante do toque, e dá para deslizar o dedo de uma seta para outra sem levantar. Duas viradas rápidas seguidas (para fazer um "U") ficam guardadas.',
-    'A partida começa no primeiro toque numa seta. Sair do app pausa sozinho.',
+    'Com paredes, bater na borda ou no próprio corpo acaba a partida. Sem paredes, sair por um lado faz a cobra aparecer do lado oposto, e só o próprio corpo é perigoso. Dá para seguir o próprio rabo, porque ele sai do lugar no mesmo passo.',
+    'Dois controles, à escolha no botão embaixo do campo. Deslizar: passe o dedo na direção que quiser, no campo ou na área de baixo; dá para encadear viradas sem levantar o dedo. Rodinha: a direção muda no instante do toque, e dá para deslizar de uma seta para outra.',
+    'Duas viradas rápidas seguidas (para fazer um "U") ficam guardadas. A partida começa no primeiro movimento. Sair do app pausa sozinho.',
   ];
 
   let jogo: EstadoCobrinha | null = null;
@@ -36,9 +39,38 @@
   /** Hora (performance.now) do último passo. */
   let ultimoPasso = 0;
 
-  function escolher() {
-    void s.comecar('classico', 'Cobrinha', () => ({ quebra: {}, estado: novaCobrinha(criarAleatorio(sementeNova())) }));
+  function escolher(id: string) {
+    const sem = id === 'sem-paredes';
+    void s.comecar(sem ? 'sem-paredes' : 'classico', sem ? 'Sem paredes' : 'Com paredes', () => ({ quebra: {}, estado: novaCobrinha(criarAleatorio(sementeNova()), sem) }));
   }
+
+  // Esquema de controle (15/12/2026): Deslizar (padrão, como nos Snake de celular mais bem avaliados) ou
+  // Rodinha. Guardado no aparelho.
+  const CHAVE_CONTROLE = 'ja-cobrinha-controle';
+  let controle = $state<'deslizar' | 'rodinha'>((() => { try { return localStorage.getItem(CHAVE_CONTROLE) === 'rodinha' ? 'rodinha' : 'deslizar'; } catch { return 'deslizar'; } })());
+  function trocarControle() {
+    controle = controle === 'deslizar' ? 'rodinha' : 'deslizar';
+    try { localStorage.setItem(CHAVE_CONTROLE, controle); } catch { /* sem armazenamento */ }
+  }
+  // Deslizar: basta o dedo andar LIMIAR px; a direção é a do eixo dominante. A origem passa para o ponto
+  // atual a cada virada, então dá para fazer um "U" sem levantar o dedo.
+  const LIMIAR = 22;
+  let deslize: { id: number; x: number; y: number } | null = null;
+  function deslizeBaixo(ev: PointerEvent) {
+    if (controle !== 'deslizar' || s.terminou) return;
+    ev.preventDefault();
+    (ev.currentTarget as HTMLElement).setPointerCapture(ev.pointerId);
+    deslize = { id: ev.pointerId, x: ev.clientX, y: ev.clientY };
+  }
+  function deslizeMover(ev: PointerEvent) {
+    if (!deslize || ev.pointerId !== deslize.id) return;
+    const dx = ev.clientX - deslize.x, dy = ev.clientY - deslize.y;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < LIMIAR) return;
+    const d: Direcao = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'direita' : 'esquerda') : dy > 0 ? 'baixo' : 'cima';
+    deslize.x = ev.clientX; deslize.y = ev.clientY;
+    aoVirar(d);
+  }
+  function deslizeCima(ev: PointerEvent) { if (deslize && ev.pointerId === deslize.id) deslize = null; }
 
   $effect(() => {
     const e = s.estado, fase = s.fase;
@@ -136,24 +168,39 @@
     // Corpo: um tubo pelos centros das casas, com a cabeça e o rabo andando entre os passos.
     const a = jogo.anterior, k = jogo.corpo;
     const lerp = (u: [number, number], v: [number, number]) => [u[0] + (v[0] - u[0]) * p + 0.5, u[1] + (v[1] - u[1]) * p + 0.5];
-    const pts: number[][] = [lerp(a[0], k[0]), ...a.slice(0, -1).map(([x, y]) => [x + 0.5, y + 0.5])];
-    if (a.length >= 2) pts.push(lerp(a[a.length - 1], a[a.length - 2]));
+    // Sem paredes, um passo pode atravessar a borda: os pontos são "desembrulhados" (cada um fica a uma casa
+    // do anterior) e o tubo é desenhado também deslocado de uma grade inteira, para aparecer dos dois lados.
+    const perto = (u: [number, number], v: [number, number]): [number, number] => {
+      if (!jogo!.semParedes) return v;
+      let [x, y] = v;
+      while (x - u[0] > 1) x -= COLUNAS; while (u[0] - x > 1) x += COLUNAS;
+      while (y - u[1] > 1) y -= LINHAS; while (u[1] - y > 1) y += LINHAS;
+      return [x, y];
+    };
+    const pts: number[][] = [lerp(a[0], perto(a[0], k[0]))];
+    let ult: [number, number] = a[0];
+    for (const c of a.slice(0, -1)) { ult = perto(ult, c); pts.push([ult[0] + 0.5, ult[1] + 0.5]); }
+    if (a.length >= 2) pts.push(lerp(perto(ult, a[a.length - 1]), ult));
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     ctx.strokeStyle = jogo.fim && s.terminou === 'derrota' ? cores.erro : cores.corpo;
     ctx.lineWidth = 0.72;
-    ctx.beginPath();
-    pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
-    ctx.stroke();
-    // Olhos na direção do movimento.
-    const [hx, hy] = pts[0];
+    const copias = jogo.semParedes ? [-1, 0, 1].flatMap((i) => [-1, 0, 1].map((j) => [i * COLUNAS, j * LINHAS])) : [[0, 0]];
     const d = jogo.direcao;
     const [dx, dy] = d === 'cima' ? [0, -1] : d === 'baixo' ? [0, 1] : d === 'esquerda' ? [-1, 0] : [1, 0];
-    ctx.fillStyle = cores.fundo;
-    for (const lado of [-1, 1]) {
+    for (const [ox, oy] of copias) {
       ctx.beginPath();
-      ctx.arc(hx + dx * 0.12 + dy * 0.17 * lado, hy + dy * 0.12 + dx * 0.17 * lado, 0.09, 0, Math.PI * 2);
-      ctx.fill();
+      pts.forEach(([x, y], i) => (i ? ctx.lineTo(x + ox, y + oy) : ctx.moveTo(x + ox, y + oy)));
+      ctx.stroke();
+      // Olhos na direção do movimento.
+      const [hx, hy] = [pts[0][0] + ox, pts[0][1] + oy];
+      ctx.fillStyle = cores.fundo;
+      for (const lado of [-1, 1]) {
+        ctx.beginPath();
+        ctx.arc(hx + dx * 0.12 + dy * 0.17 * lado, hy + dy * 0.12 + dx * 0.17 * lado, 0.09, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.strokeStyle = jogo.fim && s.terminou === 'derrota' ? cores.erro : cores.corpo;
     }
   }
 
@@ -193,20 +240,28 @@
   tituloFim={s.recorde ? 'Novo recorde!' : 'Fim de jogo'}
   textoFim={`${pontos} ${pontos === 1 ? 'ponto' : 'pontos'}.`}>
   {#snippet faixa()}
+    <button class="botao botao-icone ja-arcade-pausa" type="button" disabled={!!s.terminou || esperando} onclick={pausar} aria-label={pausado ? 'Continuar' : 'Pausar'}>
+      <Icone nome={pausado ? 'player-play' : 'player-pause'} />
+    </button>
     <span class="ja-placar-item"><span class="ja-numero">{pontos}</span> {pontos === 1 ? 'ponto' : 'pontos'}</span>
   {/snippet}
-  {#snippet rodape()}
-    <button class="botao" type="button" disabled={!!s.terminou || esperando} onclick={pausar}>
-      <Icone nome={pausado ? 'player-play' : 'player-pause'} /><span>{pausado ? 'Continuar' : 'Pausar'}</span>
-    </button>
-    <span class="ja-arcade-recorde">Recorde {Math.max(recorde, pontos)}</span>
-  {/snippet}
-  <div class="ja-arcade">
-    <div class="ja-cobra-campo">
+  {#snippet centro()}<span class="ja-arcade-recorde">Recorde {Math.max(recorde, pontos)}</span>{/snippet}
+  <div class="ja-arcade" role="application" aria-label="Cobrinha: deslize para virar"
+    onpointerdown={deslizeBaixo} onpointermove={deslizeMover} onpointerup={deslizeCima} onpointercancel={deslizeCima}>
+    <div class="ja-cobra-campo" data-sem-paredes={s.variante === 'sem-paredes' || undefined}>
       <canvas bind:this={tela} class="ja-arcade-tela" aria-label="Campo da Cobrinha"></canvas>
-      {#if esperando && !s.terminou}<span class="ja-arcade-aviso">Toque numa seta para começar</span>
-      {:else if pausado && !s.terminou}<span class="ja-arcade-aviso">Pausado: toque numa seta</span>{/if}
+      {#if esperando && !s.terminou}<span class="ja-arcade-aviso">{controle === 'deslizar' ? 'Deslize para começar' : 'Toque numa seta para começar'}</span>
+      {:else if pausado && !s.terminou}<span class="ja-arcade-aviso">Pausado: {controle === 'deslizar' ? 'deslize' : 'toque numa seta'}</span>{/if}
     </div>
-    <Rodinha {aoVirar} desabilitada={!!s.terminou} />
+    <div class="ja-cobra-controle">
+      {#if controle === 'rodinha'}
+        <Rodinha {aoVirar} desabilitada={!!s.terminou} />
+      {:else}
+        <div class="ja-cobra-deslize" aria-hidden="true"><Icone nome="hand-move" /><span>Deslize aqui ou no campo</span></div>
+      {/if}
+      <button class="botao ja-cobra-troca" type="button" onclick={trocarControle} onpointerdown={(e) => e.stopPropagation()}>
+        <Icone nome={controle === 'deslizar' ? 'circle-dot' : 'hand-move'} /><span>{controle === 'deslizar' ? 'Usar rodinha' : 'Usar deslize'}</span>
+      </button>
+    </div>
   </div>
 </Casca>

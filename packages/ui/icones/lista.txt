@@ -187,3 +187,5 @@ sword
 user-shield
 moon-stars
 user-x
+arrows-horizontal
+hand-move

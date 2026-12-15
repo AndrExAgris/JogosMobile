@@ -1,15 +1,12 @@
 <script lang="ts">
+  import CartoesCategoria from './CartoesCategoria.svelte';
   /** Quiz em grupo: categoria, pergunta, responder ou passar; o resultado da última fica à vista. */
   import { Icone } from '@ja/ui';
-  import { CATEGORIAS } from '@ja/nucleo-trivia/perguntas';
   import { PONTOS_QUIZ, type AcaoQuiz, type EstadoQuiz } from '@ja/multi/jogos';
   import type { PropsTabuleiro } from '../../lib/multi/tabuleiros.ts';
   import ImagemPergunta from './ImagemPergunta.svelte';
 
   let { visao: e, minhaVez, agir, terminou, nomes }: PropsTabuleiro<EstadoQuiz, EstadoQuiz, AcaoQuiz> = $props();
-  const ICONES: Record<string, string> = {
-    Mundo: 'world', 'Artes e Entretenimento': 'movie', Sociedade: 'users', 'Ciência e Tecnologia': 'flask', 'Esporte e Lazer': 'ball-football', Variedades: 'sparkles',
-  };
   const nome = (j: number | null) => (j === null ? '' : nomes[j] ?? `Jogador ${j + 1}`);
   const u = $derived(e.ultimo);
   const passou = $derived(e.passaram.length > 0);
@@ -37,9 +34,7 @@
   {#if !e.categoria}
     <p class="ja-dica">{minhaVez ? 'Sua vez: escolha uma categoria.' : `${nome(e.vez)} está escolhendo a categoria.`}</p>
     {#if minhaVez}
-      <div class="ja-temas">
-        {#each CATEGORIAS as c (c)}<button class="botao ja-tema" type="button" onclick={() => agir({ tipo: 'categoria', c })}><Icone nome={ICONES[c]} /><span>{c}</span></button>{/each}
-      </div>
+      <CartoesCategoria aoEscolher={(c) => agir({ tipo: 'categoria', c })} />
     {/if}
   {:else if !e.pergunta}
     <p class="ja-dica">Sorteando a pergunta…</p>

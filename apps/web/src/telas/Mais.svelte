@@ -115,14 +115,9 @@
   <section class="grupo-config">
     <h2 class="grupo-config-titulo">Progresso</h2>
     <div class="lista-config">
-      <button data-od-navega class="linha-config" type="button" onclick={() => ir('/recordes')}>
-        <Icone nome="trophy" />
-        <span class="linha-texto"><span class="linha-titulo">Recordes</span><span class="linha-descricao">Vitórias, sequências e melhores tempos de cada jogo</span></span>
-        <Icone nome="chevron-right" classe="linha-seta" />
-      </button>
       <button data-od-navega class="linha-config" type="button" onclick={() => ir('/mais/estatisticas')}>
         <Icone nome="chart-bar" />
-        <span class="linha-texto"><span class="linha-titulo">Estatísticas</span><span class="linha-descricao">Tempo jogado, partidas e os horários e dias em que mais joga, por jogo</span></span>
+        <span class="linha-texto"><span class="linha-titulo">Estatísticas e recordes</span><span class="linha-descricao">Partidas, recordes, tempo jogado e os horários e dias em que mais joga, por jogo</span></span>
         <Icone nome="chevron-right" classe="linha-seta" />
       </button>
       <button class="linha-config" type="button" onclick={() => arquivo.click()}>

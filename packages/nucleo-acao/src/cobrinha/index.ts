@@ -6,7 +6,10 @@
  * Resposta imediata: as mudanças de direção entram numa fila de até 3 (duas viradas rápidas, como
  * cima e depois esquerda, não se perdem), e a primeira da fila vale já no passo seguinte. Virar para trás
  * é ignorado. A interface adianta o passo quando a virada chega depois da metade do intervalo, para o
- * toque nunca parecer atrasado (ADIANTAR).
+ * toque nunca parecer atrasado (ADIANTAR). Com 0,7 o salto do desenho fica em no máximo 30% de uma casa
+ * (com 0,5 a cabeça pulava meia casa, o que dava a sensação estranha) e o atraso, no máximo 30% do passo.
+ *
+ * Sem paredes (15/12/2026): sair por um lado faz a cobra aparecer do lado oposto.
  */
 import type { Aleatorio } from '@ja/contrato';
 
@@ -19,7 +22,7 @@ const OPOSTA: Record<Direcao, Direcao> = { cima: 'baixo', baixo: 'cima', esquerd
 /** Tempo de um passo, em ms: começa em INICIAL e cai PASSO_MS a cada comida, até MINIMO. */
 export const VELOCIDADE = { INICIAL: 150, MINIMO: 75, PASSO_MS: 2 };
 /** Fração do intervalo a partir da qual uma virada adianta o passo. */
-export const ADIANTAR = 0.5;
+export const ADIANTAR = 0.7;
 
 export interface EstadoCobrinha {
   /** Casas do corpo, da cabeça (0) ao rabo, como [coluna, linha]. */
@@ -31,6 +34,8 @@ export interface EstadoCobrinha {
   comida: [number, number];
   pontos: number;
   fim: boolean;
+  /** Sair por um lado volta pelo outro. */
+  semParedes?: boolean;
 }
 
 function sortearComida(corpo: [number, number][], a: Aleatorio): [number, number] {
@@ -41,10 +46,10 @@ function sortearComida(corpo: [number, number][], a: Aleatorio): [number, number
   return [i % COLUNAS, Math.floor(i / COLUNAS)];
 }
 
-export function novaCobrinha(a: Aleatorio): EstadoCobrinha {
+export function novaCobrinha(a: Aleatorio, semParedes = false): EstadoCobrinha {
   const y = Math.floor(LINHAS * 0.62), x = Math.floor(COLUNAS / 2);
   const corpo: [number, number][] = [[x, y], [x, y + 1], [x, y + 2]];
-  return { corpo, anterior: corpo.map((c) => [...c] as [number, number]), direcao: 'cima', fila: [], comida: sortearComida(corpo, a), pontos: 0, fim: false };
+  return { corpo, anterior: corpo.map((c) => [...c] as [number, number]), direcao: 'cima', fila: [], comida: sortearComida(corpo, a), pontos: 0, fim: false, ...(semParedes ? { semParedes: true } : {}) };
 }
 
 /** Pede uma mudança de direção. Devolve falso se não muda nada (mesma direção ou para trás). */
@@ -66,7 +71,8 @@ export function passo(e: EstadoCobrinha, a: Aleatorio): EventoCobrinha {
   if (e.fila.length) e.direcao = e.fila.shift()!;
   const [dx, dy] = DELTA[e.direcao];
   const [hx, hy] = e.corpo[0];
-  const nx = hx + dx, ny = hy + dy;
+  let nx = hx + dx, ny = hy + dy;
+  if (e.semParedes) { nx = (nx + COLUNAS) % COLUNAS; ny = (ny + LINHAS) % LINHAS; }
   e.anterior = e.corpo.map((c) => [...c] as [number, number]);
   const come = nx === e.comida[0] && ny === e.comida[1];
   // O rabo sai antes de conferir a batida (dá para seguir o próprio rabo), a não ser que coma.

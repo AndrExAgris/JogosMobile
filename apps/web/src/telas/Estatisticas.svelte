@@ -1,11 +1,12 @@
 <script lang="ts">
-  /** Mais → Estatísticas: todos os jogos, com as partidas terminadas de cada um; tocar abre as estatísticas do jogo. */
+  /** Mais → Estatísticas: todos os jogos, com as partidas terminadas de cada um; tocar abre as estatísticas do jogo
+   * (onde ficam também os recordes, desde 15/12/2026). */
   import { Icone } from '@ja/ui';
   import Tela from '../lib/Tela.svelte';
   import Carregando from '../lib/Carregando.svelte';
   import Miniatura from '../jogos/Miniatura.svelte';
   import { ir } from '../lib/rotas.svelte.ts';
-  import { formatarDuracao, lerHistorico, resumir } from '../lib/estatisticas.ts';
+  import { formatarDuracao, juntarTotais, lerEstatisticas, lerHistorico, resumir } from '../lib/estatisticas.ts';
   import { GRUPOS } from '../jogos/registro.ts';
 
   type Linha = { id: string; nome: string; icone: string; partidas: number; tempo: number; ultima: number };
@@ -15,8 +16,10 @@
   Promise.all(GRUPOS.map(async (g) => ({
     id: g.id, nome: g.nome,
     jogos: await Promise.all(g.jogos.map(async (j) => {
-      const r = resumir(await lerHistorico(j.id));
-      return { id: j.id, nome: j.nome, icone: j.icone, partidas: r.partidas, tempo: r.tempoTotal, ultima: r.ultima ?? 0 };
+      const [h, est] = await Promise.all([lerHistorico(j.id), lerEstatisticas(j.id)]);
+      const r = resumir(h);
+      // Conta também as partidas de antes do histórico detalhado (15/12/2026).
+      return { id: j.id, nome: j.nome, icone: j.icone, partidas: juntarTotais(r, est).partidas, tempo: r.tempoTotal, ultima: r.ultima ?? 0 };
     })),
   }))).then((r) => (grupos = r));
 

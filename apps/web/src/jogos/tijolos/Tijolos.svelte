@@ -14,7 +14,7 @@
   const OPCOES = [{ id: 'classico', titulo: 'Nova partida', descricao: 'Parede sorteada, 3 vidas' }];
   const COMO = [
     'Derrube todos os tijolos com a bola, sem deixá-la cair. Cada partida tem uma parede diferente, e você tem 3 vidas.',
-    'Arraste o dedo em qualquer lugar do campo: a raquete segue o dedo de um lado para o outro. Toque para soltar a bola.',
+    'Arraste o dedo na faixa embaixo da raquete (ou em qualquer lugar do campo): a raquete anda o quanto o dedo anda, sem pular para onde você tocou, então o dedo nunca cobre a raquete. Toque para soltar a bola.',
     'O ângulo da bola depende de onde ela bate na raquete: no meio sobe reto, nas pontas sai bem inclinada.',
     'Os tijolos com borda grossa aguentam duas batidas. Os de cima valem mais, e cada vida que sobra quando a parede cai dá 100 pontos.',
   ];
@@ -119,22 +119,26 @@
     ctx.beginPath(); ctx.arc(jogo.bola.x, jogo.bola.y, GEOMETRIA.RAIO, 0, Math.PI * 2); ctx.fill();
   }
 
-  // Toque: a raquete segue o dedo; um toque curto (sem arrastar) solta a bola.
-  let dedo: { id: number; x0: number; arrastou: boolean } | null = null;
-  function xLogico(ev: PointerEvent) {
-    const r = tela!.getBoundingClientRect();
-    return ((ev.clientX - r.left) / r.width) * LARGURA;
-  }
+  // Toque (15/12/2026, como nos Breakout de celular): a raquete anda o quanto o dedo anda (movimento
+  // relativo, com um pequeno ganho para chegar às bordas sem atravessar a tela), em qualquer lugar do campo
+  // ou na faixa livre embaixo dela, onde o dedo não cobre nada. Um toque curto, sem arrastar, solta a bola.
+  const GANHO = 1.2;
+  let dedo: { id: number; x0: number; ultimo: number; arrastou: boolean } | null = null;
+  let campo = $state<HTMLDivElement>();
   function baixo(ev: PointerEvent) {
-    if (!jogo || !tela) return;
-    dedo = { id: ev.pointerId, x0: ev.clientX, arrastou: false };
-    tela.setPointerCapture(ev.pointerId);
+    if (!jogo || !campo) return;
+    if (dedo) return; // um dedo de cada vez
+    ev.preventDefault();
+    dedo = { id: ev.pointerId, x0: ev.clientX, ultimo: ev.clientX, arrastou: false };
+    campo.setPointerCapture(ev.pointerId);
     if (pausado) pausado = false;
   }
   function mover(ev: PointerEvent) {
-    if (!jogo || !dedo || ev.pointerId !== dedo.id) return;
+    if (!jogo || !dedo || !tela || ev.pointerId !== dedo.id) return;
     if (Math.abs(ev.clientX - dedo.x0) > 6) dedo.arrastou = true;
-    jogo = moverRaquete(jogo, xLogico(ev));
+    const dx = ((ev.clientX - dedo.ultimo) / tela.getBoundingClientRect().width) * LARGURA * GANHO;
+    dedo.ultimo = ev.clientX;
+    if (dx) jogo = moverRaquete(jogo, jogo.raquete.x + dx);
   }
   function cima(ev: PointerEvent) {
     if (!jogo || !dedo || ev.pointerId !== dedo.id) return;
@@ -175,21 +179,22 @@
   tituloFim={s.recorde ? 'Novo recorde!' : s.terminou === 'vitoria' ? 'Parede no chão!' : 'Fim de jogo'}
   textoFim={`${placar.pontos.toLocaleString('pt-BR')} pontos${s.terminou === 'vitoria' ? `, com ${placar.vidas} ${placar.vidas === 1 ? 'vida sobrando' : 'vidas sobrando'}` : ''}.`}>
   {#snippet faixa()}
+    <button class="botao botao-icone tij-pausa" type="button" disabled={!!s.terminou} onclick={pausar} aria-label={pausado ? 'Continuar' : 'Pausar'}>
+      <Icone nome={pausado ? 'player-play' : 'player-pause'} />
+    </button>
     <span class="ja-placar-item"><span class="ja-numero">{placar.pontos.toLocaleString('pt-BR')}</span> pontos</span>
   {/snippet}
   {#snippet centro()}
     <span class="ja-placar-item"><span class="tij-vidas" aria-label="{placar.vidas} vidas">{#each { length: placar.vidas } as _, i (i)}<Icone nome="heart" preenchido pequeno />{/each}</span></span>
   {/snippet}
-  {#snippet rodape()}
-    <button class="botao" type="button" disabled={!!s.terminou} onclick={pausar}>
-      <Icone nome={pausado ? 'player-play' : 'player-pause'} /><span>{pausado ? 'Continuar' : 'Pausar'}</span>
-    </button>
-    <span class="tij-recorde">Recorde {Math.max(recorde, placar.pontos).toLocaleString('pt-BR')}</span>
-  {/snippet}
   <div class="ja-centro">
-    <div class="tij-campo">
-      <canvas bind:this={tela} class="tij-tela" aria-label="Campo do Quebra-Tijolos: arraste para mover a raquete, toque para soltar a bola"
-        onpointerdown={baixo} onpointermove={mover} onpointerup={cima} onpointercancel={() => (dedo = null)}></canvas>
+    <div class="tij-campo" bind:this={campo} role="application" aria-label="Campo do Quebra-Tijolos: arraste para mover a raquete, toque para soltar a bola"
+      onpointerdown={baixo} onpointermove={mover} onpointerup={cima} onpointercancel={() => (dedo = null)} oncontextmenu={(e) => e.preventDefault()}>
+      <canvas bind:this={tela} class="tij-tela"></canvas>
+      <div class="tij-faixa" aria-hidden="true">
+        <span class="tij-pegador"><Icone nome="arrows-horizontal" /></span>
+        <span class="tij-recorde">Recorde {Math.max(recorde, placar.pontos).toLocaleString('pt-BR')}</span>
+      </div>
       {#if pausado && !s.terminou}<span class="tij-aviso">Pausado: toque para continuar</span>
       {:else if placar.presa && !s.terminou}<span class="tij-aviso">Toque para soltar a bola</span>{/if}
     </div>
@@ -199,18 +204,23 @@
 <style>
   .tij-campo {
     --w: min(calc(100vw - 2 * var(--grade-margem-compacta)), calc((var(--altura-tela, 100dvh) - 250px) * 0.75), 480px);
-    position: relative; width: var(--w); aspect-ratio: 3 / 4;
+    position: relative; width: var(--w); touch-action: none; user-select: none; -webkit-user-select: none;
+    border-radius: var(--raio-painel); overflow: hidden; box-shadow: inset 0 0 0 2px var(--borda);
+    background: linear-gradient(color-mix(in oklab, var(--texto) 4%, var(--superficie)), var(--superficie) 85%, color-mix(in oklab, var(--fundo) 50%, var(--superficie)));
   }
-  .tij-tela {
-    display: block; width: 100%; height: 100%; border-radius: var(--raio-painel); touch-action: none;
-    background: linear-gradient(color-mix(in oklab, var(--texto) 4%, var(--superficie)), var(--superficie));
-    box-shadow: inset 0 0 0 2px var(--borda);
+  .tij-tela { display: block; width: 100%; aspect-ratio: 3 / 4; touch-action: none; }
+  /* Faixa livre para o dedo, ainda dentro do campo, logo abaixo da raquete. */
+  .tij-faixa {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 84px;
+    border-top: 1px dashed var(--borda); color: var(--texto-2);
   }
+  .tij-pegador { display: inline-flex; opacity: 0.7; }
+  .tij-pausa { margin-right: var(--e-2); }
   .tij-aviso {
     position: absolute; left: 50%; top: 62%; translate: -50% 0; pointer-events: none; white-space: nowrap;
     padding: 6px 12px; border-radius: var(--raio-controle); background: color-mix(in oklab, var(--fundo) 85%, transparent);
     font: 600 0.9rem/1.3 var(--font-interface); color: var(--texto);
   }
   .tij-vidas { display: inline-flex; gap: 2px; vertical-align: -2px; color: var(--erro); }
-  .tij-recorde { color: var(--texto-secundario, var(--texto)); font: 500 0.9rem/1 var(--font-interface); align-self: center; }
+  .tij-recorde { color: var(--texto-2); font: 500 13px/1 var(--font-interface); }
 </style>

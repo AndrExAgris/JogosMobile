@@ -94,7 +94,7 @@ export const GRUPOS: GrupoJogos[] = [
       j('quem', 'Quem Sou Eu', 'Adivinhe com o celular na testa', 'mood-happy', '2-4', () => import('./quem/QuemSouEu.svelte')),
       j('impostor', 'Impostor', 'Todos com a mesma palavra, menos um', 'spy', '3+', () => import('./grupo/Impostor.svelte')),
       j('mimica', 'Mímica e Desenho', 'Desenhe, imite ou explique sem dizer a palavra', 'brush', '2+', () => import('./grupo/Mimica.svelte')),
-      j('termometro', 'Termômetro', 'Dê uma dica para achar o ponto certo da escala', 'thermometer', '2+', () => import('./escala/JogoTermometro.svelte')),
+      j('termometro', 'Ponto Certo', 'Dê uma dica para achar o ponto certo da escala', 'thermometer', '2+', () => import('./escala/JogoTermometro.svelte')),
       j('dois-eixos', 'Dois Eixos', 'Uma dica que caiba em duas escalas ao mesmo tempo', 'grid-4x4', '2+', () => import('./escala/JogoEixos.svelte')),
       j('pistas-cor', 'Pistas de Cor', 'Uma palavra para achar a cor na grade', 'color-swatch', '3+', () => import('./cores/PistasCor.svelte')),
     ],

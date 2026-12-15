@@ -36,28 +36,30 @@
   {#if estado.tipo === 'termometro'}
     <Termometro esquerda={r.par?.[0] ?? ''} direita={r.par?.[1] ?? ''} alvo={alvoVisivel ? (r.alvo as number) : null}
       palpite={!revelado && !souDador ? ((enviado ?? palpite) as number | null) : null} marcas={marcas as { valor: number; rotulo: string; minha?: boolean }[]}
-      interativo={estado.fase === 'palpite' && !souDador && enviado === null && !terminou} aoMudar={(v) => (palpite = v)} />
+      interativo={estado.fase === 'palpite' && !souDador && enviado === null && !terminou} aoMudar={(v) => (palpite = v)} acoes={botoes} />
   {:else}
     <Quadro x={{ menor: r.eixos?.x.menor ?? '', maior: r.eixos?.x.maior ?? '' }} y={{ menor: r.eixos?.y.menor ?? '', maior: r.eixos?.y.maior ?? '' }}
       alvo={alvoVisivel ? (r.alvo as Ponto) : null} palpite={!revelado && !souDador ? ((enviado ?? palpite) as Ponto | null) : null} marcas={marcas as { valor: Ponto; rotulo: string; minha?: boolean }[]}
       interativo={estado.fase === 'palpite' && !souDador && enviado === null && !terminou} aoMudar={(p) => (palpite = p)} />
-  {/if}
-  {#if !terminou && !fimDasRodadas}
-    <div class="ja-escala-acoes">
-      {#if estado.fase === 'dica' && souDador}
-        <button class="botao ja-botao-alto ja-botao-largo ja-ver-alvo" type="button"
-          onpointerdown={(e) => { e.preventDefault(); (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); vendoAlvo = true; vibrar(15); }} onpointerup={() => (vendoAlvo = false)} onpointerleave={() => (vendoAlvo = false)} onpointercancel={() => (vendoAlvo = false)} oncontextmenu={(e) => e.preventDefault()}>
-          <Icone nome={vendoAlvo ? 'eye' : 'eye-off'} /><span>{vendoAlvo ? 'Solte para esconder' : 'Segure para ver o alvo'}</span>
-        </button>
-        <button class="botao botao-primario ja-botao-alto ja-botao-largo" type="button" onclick={() => agir({ tipo: 'dei-dica' })}><Icone nome="message-circle" /><span>Dei a dica</span></button>
-      {:else if estado.fase === 'palpite' && !souDador && enviado === null && assento >= 0}
-        <button class="botao botao-primario ja-botao-alto ja-botao-largo" type="button" disabled={palpite === null} onclick={() => palpite !== null && agir({ tipo: 'palpite', valor: palpite })}><Icone nome="check" /><span>Enviar palpite</span></button>
-      {:else if revelado}
-        {#if assento >= 0}<p class="ja-escala-ganho">{estado.ganhos[assento] === 0 ? 'Nenhum ponto' : `+${estado.ganhos[assento]} ${estado.ganhos[assento] === 1 ? 'ponto' : 'pontos'}`}</p>{/if}
-        {#if souDador}
-          <button class="botao botao-primario ja-botao-alto ja-botao-largo" type="button" onclick={() => agir({ tipo: 'proxima' })}><Icone nome="arrow-right" /><span>{estado.atual + 1 >= estado.rodadas.length ? 'Terminar' : 'Próxima rodada'}</span></button>
-        {/if}
-      {/if}
-    </div>
+    <div class="ja-escala-acoes">{@render botoes()}</div>
   {/if}
 </div>
+
+{#snippet botoes()}
+  {#if !terminou && !fimDasRodadas}
+    {#if estado.fase === 'dica' && souDador}
+      <button class="botao ja-botao-alto ja-botao-largo ja-ver-alvo" type="button"
+        onpointerdown={(e) => { e.preventDefault(); (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); vendoAlvo = true; vibrar(15); }} onpointerup={() => (vendoAlvo = false)} onpointerleave={() => (vendoAlvo = false)} onpointercancel={() => (vendoAlvo = false)} oncontextmenu={(e) => e.preventDefault()}>
+        <Icone nome={vendoAlvo ? 'eye' : 'eye-off'} /><span>{vendoAlvo ? 'Solte para esconder' : 'Segure para ver o alvo'}</span>
+      </button>
+      <button class="botao botao-primario ja-botao-alto ja-botao-largo" type="button" onclick={() => agir({ tipo: 'dei-dica' })}><Icone nome="message-circle" /><span>Já dei a dica</span></button>
+    {:else if estado.fase === 'palpite' && !souDador && enviado === null && assento >= 0}
+      <button class="botao botao-primario ja-botao-alto ja-botao-largo" type="button" disabled={palpite === null} onclick={() => palpite !== null && agir({ tipo: 'palpite', valor: palpite })}><Icone nome="check" /><span>Confirmar</span></button>
+    {:else if revelado}
+      {#if assento >= 0}<p class="ja-escala-ganho">{estado.ganhos[assento] === 0 ? 'Nenhum ponto' : `+${estado.ganhos[assento]} ${estado.ganhos[assento] === 1 ? 'ponto' : 'pontos'}`}</p>{/if}
+      {#if souDador}
+        <button class="botao botao-primario ja-botao-alto ja-botao-largo" type="button" onclick={() => agir({ tipo: 'proxima' })}><Icone nome="arrow-right" /><span>{estado.atual + 1 >= estado.rodadas.length ? 'Terminar' : 'Próxima rodada'}</span></button>
+      {/if}
+    {/if}
+  {/if}
+{/snippet}

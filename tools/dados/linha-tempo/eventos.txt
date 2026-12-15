@@ -147,3 +147,315 @@
 2020|OMS declara a pandemia de covid-19|Pandemia de COVID-19!
 2022|Argentina ganha a Copa do Mundo no Catar|Copa do Mundo FIFA de 2022
 2022|Morte da rainha Elizabeth II|Isabel II do Reino Unido=morte
+# Ampliação de 15/12/2026 (pedido do André: muitos repetidos em poucas partidas).
+-3200|Surge a escrita cuneiforme na Mesopotâmia|Escrita cuneiforme!
+-2500|Erguidas as grandes pedras de Stonehenge|Stonehenge!
+-1754|Código de Hamurabi é escrito na Babilônia|Código de Hamurabi!
+-1323|Morte do faraó Tutancâmon|Tutancâmon=morte!
+-509|Fundação da República Romana|República Romana
+-480|Batalha das Termópilas|Batalha das Termópilas
+-447|Começa a construção do Partenon, em Atenas|Partenon!
+-551|Nascimento de Confúcio|Confúcio=nascimento
+-384|Nascimento de Aristóteles|Aristóteles=nascimento
+-356|Nascimento de Alexandre, o Grande|Alexandre, o Grande=nascimento
+-218|Aníbal atravessa os Alpes com elefantes|Segunda Guerra Púnica!
+-212|Morte de Arquimedes|Arquimedes=morte
+-100|Nascimento de Júlio César|Júlio César=nascimento!
+-69|Nascimento de Cleópatra|Cleópatra=nascimento
+-30|Morte de Cleópatra|Cleópatra=morte
+-27|Augusto se torna o primeiro imperador romano|Augusto=nascimento!
+33|Crucificação de Jesus, segundo a tradição cristã|Crucificação de Jesus!
+64|Grande Incêndio de Roma, no tempo de Nero|Grande Incêndio de Roma
+122|Começa a construção da Muralha de Adriano|Muralha de Adriano
+313|Édito de Milão dá liberdade de culto aos cristãos|Édito de Milão
+330|Constantinopla vira capital do Império Romano|Constantinopla!
+537|Inauguração da Basílica de Santa Sofia|Santa Sofia
+570|Nascimento de Maomé|Maomé=nascimento!
+711|Muçulmanos entram na Península Ibérica|Conquista muçulmana da Península Ibérica
+1054|Grande Cisma separa as igrejas católica e ortodoxa|Grande Cisma do Oriente
+1088|Fundação da Universidade de Bolonha, a mais antiga do Ocidente|Universidade de Bolonha
+1143|Reconhecimento da independência de Portugal|Tratado de Zamora
+1163|Começa a construção da Catedral de Notre-Dame de Paris|Catedral de Notre-Dame de Paris!
+1206|Gêngis Khan funda o Império Mongol|Império Mongol!
+1271|Marco Polo parte para a China|Marco Polo!
+1254|Nascimento de Marco Polo|Marco Polo=nascimento
+1265|Nascimento de Dante Alighieri|Dante Alighieri=nascimento
+1337|Começa a Guerra dos Cem Anos|Guerra dos Cem Anos
+1431|Joana d'Arc morre na fogueira|Joana d'Arc=morte
+1440|Gutenberg cria a prensa de tipos móveis|Prensa móvel!
+1452|Nascimento de Leonardo da Vinci|Leonardo da Vinci=nascimento
+1475|Nascimento de Michelangelo|Michelangelo=nascimento
+1494|Tratado de Tordesilhas divide o mundo entre Portugal e Espanha|Tratado de Tordesilhas
+1506|Começa a construção da nova Basílica de São Pedro|Basílica de São Pedro!
+1519|Morte de Leonardo da Vinci|Leonardo da Vinci=morte
+1521|Hernán Cortés conquista o Império Asteca|Queda de Tenochtitlán!
+1532|Pizarro captura o imperador inca Atahualpa|Batalha de Cajamarca
+1534|Criação das capitanias hereditárias no Brasil|Capitanias do Brasil!
+1543|Copérnico publica que a Terra gira em volta do Sol|De revolutionibus orbium coelestium
+1549|Fundação de Salvador, primeira capital do Brasil|Salvador!
+1549|Chegada dos jesuítas ao Brasil|Companhia de Jesus!
+1564|Nascimento de William Shakespeare|William Shakespeare=nascimento!
+1564|Nascimento de Galileu Galilei|Galileu Galilei=nascimento
+1572|Publicação de Os Lusíadas, de Camões|Os Lusíadas
+1580|Começa a União Ibérica, com Portugal sob o rei da Espanha|União Ibérica
+1597|Primeira publicação de Romeu e Julieta, de Shakespeare|Romeu e Julieta!
+1603|Fim da era Tudor com a morte de Elizabeth I da Inglaterra|Isabel I de Inglaterra=morte
+1609|Galileu aponta uma luneta para o céu|Galileu Galilei!
+1616|Morte de William Shakespeare|William Shakespeare=morte
+1616|Morte de Miguel de Cervantes|Miguel de Cervantes=morte
+1637|Descartes publica o Discurso do Método|Discurso do Método
+1642|Morte de Galileu Galilei|Galileu Galilei=morte
+1642|Nascimento de Isaac Newton|Isaac Newton=nascimento!
+1654|Holandeses são expulsos de Pernambuco|Insurreição Pernambucana!
+1665|Grande Peste de Londres|Grande Peste de Londres
+1666|Grande Incêndio de Londres|Grande Incêndio de Londres
+1682|Luís XIV muda a corte para o Palácio de Versalhes|Palácio de Versalhes!
+1694|Destruição do Quilombo dos Palmares|Quilombo dos Palmares!
+1709|Bartolomeu de Gusmão apresenta o balão Passarola|Passarola!
+1712|Nascimento de Jean-Jacques Rousseau|Jean-Jacques Rousseau=nascimento
+1756|Nascimento de Mozart|Wolfgang Amadeus Mozart=nascimento
+1763|Rio de Janeiro vira a capital do Brasil|Rio de Janeiro!
+1769|James Watt patenteia sua máquina a vapor|Máquina a vapor!
+1769|Nascimento de Napoleão Bonaparte|Napoleão Bonaparte=nascimento
+1770|Nascimento de Beethoven|Ludwig van Beethoven=nascimento!
+1789|Inconfidência Mineira é descoberta|Inconfidência Mineira!
+1791|Morte de Mozart|Wolfgang Amadeus Mozart=morte
+1793|Execução de Luís XVI na guilhotina|Luís XVI de França=morte
+1796|Jenner cria a vacina contra a varíola|Edward Jenner!
+1798|Nascimento de Dom Pedro I|Pedro I do Brasil=nascimento
+1800|Volta cria a pilha elétrica|Pilha voltaica!
+1803|Compra da Louisiana pelos Estados Unidos|Compra da Luisiana
+1810|Independência do México é proclamada|Independência do México!
+1812|Napoleão invade a Rússia|Invasão francesa da Rússia
+1815|Brasil é elevado a Reino Unido com Portugal e Algarves|Reino Unido de Portugal, Brasil e Algarves
+1816|Independência da Argentina|Independência da Argentina!
+1818|Mary Shelley publica Frankenstein|Frankenstein
+1821|Morte de Napoleão Bonaparte|Napoleão Bonaparte=morte
+1822|Dom Pedro I fica no Brasil: o Dia do Fico|Dia do Fico!
+1825|Nascimento de Dom Pedro II|Pedro II do Brasil=nascimento
+1825|Primeira ferrovia de passageiros, na Inglaterra|Stockton and Darlington Railway!
+1826|Primeira fotografia que se conhece, de Niépce|Vista da Janela em Le Gras!
+1827|Morte de Beethoven|Ludwig van Beethoven=morte
+1831|Abdicação de Dom Pedro I|Pedro I do Brasil!
+1834|Morte de Dom Pedro I|Pedro I do Brasil=morte
+1839|Nascimento de Machado de Assis|Machado de Assis=nascimento
+1840|Golpe da Maioridade: Dom Pedro II assume aos 14 anos|Golpe da Maioridade
+1844|Morse envia a primeira mensagem por telégrafo|Telégrafo!
+1845|Fim da Revolução Farroupilha|Revolução Farroupilha!
+1848|Marx e Engels publicam o Manifesto Comunista|Manifesto Comunista
+1848|Corrida do ouro na Califórnia|Corrida do ouro da Califórnia!
+1850|Lei Eusébio de Queirós proíbe o tráfico de escravizados|Lei Eusébio de Queirós
+1853|Nascimento de Vincent van Gogh|Vincent van Gogh=nascimento
+1854|Primeira ferrovia do Brasil, de Mauá|Estrada de Ferro Mauá
+1856|Nascimento de Sigmund Freud|Sigmund Freud=nascimento
+1856|Nascimento de Nikola Tesla|Nikola Tesla=nascimento
+1857|José de Alencar publica O Guarani|O Guarani (romance)
+1863|Abolição da escravidão nos Estados Unidos é proclamada|Proclamação de Emancipação
+1865|Lewis Carroll publica Alice no País das Maravilhas|Alice no País das Maravilhas
+1867|Nascimento de Marie Curie|Marie Curie=nascimento
+1869|Nascimento de Mahatma Gandhi|Mahatma Gandhi=nascimento
+1869|Mendeleiev cria a tabela periódica|Tabela periódica!
+1870|Fim da Guerra do Paraguai|Guerra do Paraguai!
+1871|Lei do Ventre Livre|Lei do Ventre Livre
+1872|Criação do Parque Nacional de Yellowstone, o primeiro do mundo|Parque Nacional de Yellowstone
+1873|Nascimento de Santos Dumont|Santos Dumont=nascimento
+1874|Primeira exposição dos pintores impressionistas, em Paris|Impressionismo!
+1877|Edison inventa o fonógrafo|Fonógrafo!
+1879|Edison apresenta a lâmpada elétrica|Lâmpada incandescente!
+1879|Nascimento de Albert Einstein|Albert Einstein=nascimento
+1881|Nascimento de Pablo Picasso|Pablo Picasso=nascimento
+1881|Machado de Assis publica Memórias Póstumas de Brás Cubas|Memórias Póstumas de Brás Cubas
+1883|Erupção do vulcão Krakatoa|Erupção do Krakatoa em 1883
+1885|Lei dos Sexagenários|Lei dos Sexagenários
+1886|Karl Benz patenteia o primeiro automóvel a gasolina|Benz Patent-Motorwagen!
+1886|Inauguração da Estátua da Liberdade|Estátua da Liberdade
+1887|Arthur Conan Doyle cria Sherlock Holmes|Sherlock Holmes!
+1890|Morte de Vincent van Gogh|Vincent van Gogh=morte
+1891|Primeira Constituição republicana do Brasil|Constituição brasileira de 1891
+1893|Nova Zelândia é o primeiro país a dar voto às mulheres|Sufrágio feminino!
+1894|Charles Miller traz o futebol para o Brasil|Charles Miller!
+1895|Röntgen descobre os raios X|Raios X!
+1897|Fundação da Academia Brasileira de Letras|Academia Brasileira de Letras
+1897|Inauguração de Belo Horizonte|Belo Horizonte!
+1899|Machado de Assis publica Dom Casmurro|Dom Casmurro
+1900|Freud publica A Interpretação dos Sonhos|A Interpretação dos Sonhos
+1901|Primeiro Prêmio Nobel|Prémio Nobel!
+1901|Marconi transmite sinais de rádio através do Atlântico|Guglielmo Marconi!
+1902|Euclides da Cunha publica Os Sertões|Os Sertões
+1902|Fundação do Fluminense|Fluminense Football Club
+1904|Fundação da FIFA|FIFA
+1906|Terremoto de São Francisco|Sismo de São Francisco de 1906
+1908|Morte de Machado de Assis|Machado de Assis=morte
+1908|Chegada do navio Kasato Maru com os primeiros imigrantes japoneses|Kasato Maru!
+1910|Fundação do Corinthians|Sport Club Corinthians Paulista
+1911|Roald Amundsen chega ao Polo Sul|Expedição de Amundsen ao Polo Sul!
+1911|Machu Picchu é revelada ao mundo por Hiram Bingham|Machu Picchu!
+1912|Fundação do Santos Futebol Clube|Santos Futebol Clube
+1914|Inauguração do Canal do Panamá|Canal do Panamá!
+1915|Einstein apresenta a relatividade geral|Relatividade geral!
+1916|Registro de Pelo Telefone, considerado o primeiro samba|Pelo Telefone!
+1917|Aparições de Nossa Senhora em Fátima, segundo a Igreja|Aparições de Fátima!
+1917|Greve geral em São Paulo|Greve geral de 1917
+1919|Assinatura do Tratado de Versalhes|Tratado de Versalhes!
+1920|Começa a Lei Seca nos Estados Unidos|Lei seca nos Estados Unidos!
+1922|Descoberta do túmulo de Tutancâmon|Tutancâmon!
+1922|Primeira transmissão de rádio no Brasil|Rádio no Brasil!
+1922|Revolta dos 18 do Forte de Copacabana|Revolta dos 18 do Forte de Copacabana
+1924|Morte de Lênin|Vladimir Lenin=morte
+1924|Primeiros Jogos Olímpicos de Inverno|Jogos Olímpicos de Inverno de 1924
+1925|Começa a Coluna Prestes|Coluna Prestes!
+1926|Primeira demonstração da televisão, por John Logie Baird|John Logie Baird!
+1927|Lindbergh atravessa o Atlântico sozinho de avião|Charles Lindbergh!
+1927|Primeiro filme falado, O Cantor de Jazz|The Jazz Singer
+1928|Estreia do Mickey Mouse, em Steamboat Willie|Steamboat Willie
+1928|Mário de Andrade publica Macunaíma|Macunaíma (livro)!
+1929|Primeira cerimônia do Oscar|1.ª cerimônia do Oscar!
+1930|Descoberta do planeta anão Plutão|Plutão!
+1932|Revolução Constitucionalista em São Paulo|Revolução Constitucionalista de 1932
+1932|Mulheres conquistam o direito de votar no Brasil|Sufrágio feminino no Brasil!
+1933|Hitler chega ao poder na Alemanha|Adolf Hitler!
+1933|Gilberto Freyre publica Casa-Grande & Senzala|Casa-Grande & Senzala
+1936|Começa a Guerra Civil Espanhola|Guerra Civil Espanhola
+1936|Jesse Owens ganha quatro ouros nas Olimpíadas de Berlim|Jesse Owens!
+1937|Explosão do dirigível Hindenburg|Desastre do Hindenburg
+1937|Estreia de Branca de Neve e os Sete Anões, da Disney|Branca de Neve e os Sete Anões (1937)
+1937|Picasso pinta Guernica|Guernica (quadro)
+1938|Lampião é morto no sertão de Sergipe|Lampião=morte!
+1938|Graciliano Ramos publica Vidas Secas|Vidas Secas!
+1939|Estreia de O Mágico de Oz no cinema|The Wizard of Oz (1939)!
+1940|Nascimento de Pelé|Pelé=nascimento
+1941|Ataque japonês a Pearl Harbor|Ataque a Pearl Harbor
+1942|Brasil entra na Segunda Guerra Mundial|Brasil na Segunda Guerra Mundial!
+1944|Desembarque na Normandia, o Dia D|Desembarque da Normandia
+1944|Pracinhas brasileiros chegam à Itália|Força Expedicionária Brasileira!
+1945|Fim da Segunda Guerra Mundial|Segunda Guerra Mundial!
+1945|Morte de Adolf Hitler|Adolf Hitler=morte
+1946|Primeiro computador eletrônico, o ENIAC, é apresentado|ENIAC!
+1947|Invenção do transistor|Transístor!
+1948|Assassinato de Mahatma Gandhi|Mahatma Gandhi=morte
+1948|Criação do Estado de Israel|Declaração de Independência de Israel!
+1949|Criação da OTAN|Organização do Tratado do Atlântico Norte
+1950|Copa do Mundo no Brasil e inauguração do Maracanã|Estádio do Maracanã!
+1950|Começa a Guerra da Coreia|Guerra da Coreia
+1950|Inauguração da TV Tupi, a primeira televisão do Brasil|TV Tupi!
+1953|Criação da Petrobras|Petrobras
+1953|Coroação da rainha Elizabeth II|Coroação de Isabel II do Reino Unido
+1955|Morte de Albert Einstein|Albert Einstein=morte
+1955|Inauguração da Disneylândia|Disneyland
+1955|Vacina contra a pólio de Jonas Salk é aprovada|Jonas Salk!
+1956|Elvis Presley lança Heartbreak Hotel|Elvis Presley!
+1956|Guimarães Rosa publica Grande Sertão: Veredas|Grande Sertão: Veredas
+1958|Fundação da NASA|NASA
+1958|João Gilberto grava Chega de Saudade, marco da bossa nova|Bossa nova!
+1959|Lançamento da boneca Barbie|Barbie
+1960|Lançamento da pílula anticoncepcional|Pílula anticoncepcional!
+1961|Renúncia de Jânio Quadros|Jânio Quadros!
+1962|Os Beatles lançam o primeiro disco, Love Me Do|Love Me Do
+1962|Lançamento do primeiro filme de James Bond, 007 contra o Satânico Dr. No|Dr. No (filme)
+1963|Valentina Tereshkova, primeira mulher no espaço|Valentina Tereshkova!
+1965|Inauguração da TV Globo|TV Globo!
+1966|Estreia de Jornada nas Estrelas na televisão|Star Trek!
+1967|Início do Tropicalismo|Tropicália!
+1968|Passeata dos Cem Mil no Rio de Janeiro|Passeata dos Cem Mil!
+1969|Primeiro voo do Concorde|Concorde!
+1969|Pelé marca o milésimo gol|Pelé!
+1970|Primeiro Dia da Terra|Dia da Terra!
+1971|Lançamento do primeiro microprocessador, o Intel 4004|Intel 4004
+1972|Escândalo de Watergate começa|Escândalo Watergate!
+1973|Inauguração das Torres Gêmeas em Nova York|World Trade Center (1973–2001)!
+1973|Primeira ligação de telefone celular|Telefone celular!
+1974|Renúncia de Richard Nixon|Richard Nixon!
+1974|Revolução dos Cravos em Portugal|Revolução dos Cravos
+1975|Fusão dos estados da Guanabara e do Rio de Janeiro|Estado da Guanabara!
+1975|Estreia de Tubarão, de Spielberg|Jaws (filme)!
+1976|Morte de Mao Tsé-Tung|Mao Tsé-Tung=morte
+1977|Morte de Elvis Presley|Elvis Presley=morte
+1977|Lançamento do videogame Atari 2600|Atari 2600
+1978|João Paulo II se torna papa|Papa João Paulo II!
+1979|Lançamento do Walkman, da Sony|Walkman
+1979|Revolução Islâmica no Irã|Revolução Iraniana
+1980|Assassinato de John Lennon|John Lennon=morte
+1980|Fundação do Partido dos Trabalhadores|Partido dos Trabalhadores
+1980|Lançamento do jogo Pac-Man|Pac-Man
+1981|Primeiro voo do ônibus espacial|Ônibus espacial!
+1981|Lançamento da MTV|MTV
+1982|Guerra das Malvinas|Guerra das Malvinas
+1982|Lançamento do álbum Thriller, de Michael Jackson|Thriller (álbum de Michael Jackson)!
+1983|Lançamento do Nintendinho (Famicom) no Japão|Nintendo Entertainment System!
+1984|Lançamento do Macintosh, da Apple|Macintosh!
+1985|Primeiro Rock in Rio|Rock in Rio!
+1985|Morte de Tancredo Neves|Tancredo Neves=morte
+1985|Lançamento do Super Mario Bros.|Super Mario Bros.
+1985|Primeira versão do Windows|Windows 1.0
+1986|Lançamento do Plano Cruzado|Plano Cruzado!
+1986|Explosão do ônibus espacial Challenger|Acidente do ônibus espacial Challenger!
+1988|Assassinato de Chico Mendes|Chico Mendes=morte
+1989|Primeira eleição direta para presidente depois da ditadura|Eleição presidencial no Brasil em 1989
+1989|Protestos na Praça da Paz Celestial, em Pequim|Protestos na Praça da Paz Celestial em 1989
+1990|Reunificação da Alemanha|Reunificação da Alemanha
+1990|Plano Collor confisca a poupança|Plano Collor!
+1990|Lançamento do telescópio espacial Hubble|Telescópio espacial Hubble
+1991|Operação Tempestade no Deserto, na Guerra do Golfo|Guerra do Golfo!
+1992|Massacre do Carandiru|Massacre do Carandiru
+1993|Plebiscito mantém a república presidencialista no Brasil|Plebiscito sobre a forma e o sistema de governo do Brasil!
+1994|Nelson Mandela é eleito presidente da África do Sul|Nelson Mandela!
+1994|Inauguração do Eurotúnel, sob o Canal da Mancha|Eurotúnel!
+1994|Genocídio em Ruanda|Genocídio em Ruanda
+1995|Lançamento de Toy Story, primeiro longa todo feito em computador|Toy Story
+1995|Internet comercial chega ao Brasil|Internet no Brasil!
+1996|Acidente de avião mata os Mamonas Assassinas|Mamonas Assassinas!
+1996|Primeiras urnas eletrônicas nas eleições brasileiras|Urna eletrônica brasileira!
+1997|Lançamento do primeiro livro de Harry Potter|Harry Potter e a Pedra Filosofal
+1997|Hong Kong volta a ser da China|Transferência da soberania de Hong Kong
+1997|Estreia de Titanic, de James Cameron|Titanic (filme de 1997)
+1998|Começa a construção da Estação Espacial Internacional|Estação Espacial Internacional!
+1999|Criação do euro|Euro!
+2000|Bug do milênio não acontece|Problema do ano 2000!
+2001|Lançamento da Wikipédia|Wikipédia!
+2001|Lançamento do iPod|iPod!
+2001|Lançamento do primeiro filme de Harry Potter|Harry Potter e a Pedra Filosofal (filme)
+2002|Lula é eleito presidente pela primeira vez|Eleição presidencial no Brasil em 2002!
+2003|Começa a Guerra do Iraque|Guerra do Iraque
+2003|Último voo comercial do Concorde|Concorde!
+2004|Lançamento do Orkut|Orkut
+2005|Morte do papa João Paulo II|Papa João Paulo II=morte
+2006|Plutão deixa de ser planeta|Plutão!
+2006|Criação do Twitter|Twitter!
+2006|Marcos Pontes, primeiro astronauta brasileiro, vai ao espaço|Marcos Pontes!
+2007|Cristo Redentor é eleito uma das sete maravilhas do mundo moderno|Sete novas maravilhas do mundo!
+2008|Lançamento do Android|Android!
+2008|Barack Obama é eleito presidente dos Estados Unidos|Barack Obama!
+2008|Usain Bolt quebra o recorde dos 100 metros em Pequim|Usain Bolt!
+2009|Morte de Michael Jackson|Michael Jackson=morte
+2009|Criação do Bitcoin|Bitcoin!
+2009|Lançamento do WhatsApp|WhatsApp!
+2010|Lançamento do Instagram|Instagram!
+2010|Lançamento do primeiro iPad|iPad!
+2010|Resgate dos 33 mineiros no Chile|Acidente na mina San José!
+2011|Morte de Steve Jobs|Steve Jobs=morte
+2011|Morte de Osama bin Laden|Osama bin Laden=morte
+2011|Primavera Árabe|Primavera Árabe!
+2012|Robô Curiosity chega a Marte|Curiosity!
+2013|Protestos de junho no Brasil|Protestos no Brasil em 2013!
+2013|Morte de Nelson Mandela|Nelson Mandela=morte
+2013|Incêndio na Boate Kiss, em Santa Maria|Incêndio na boate Kiss
+2015|Rompimento da barragem de Mariana|Rompimento de barragem em Mariana
+2015|Acordo de Paris sobre o clima|Acordo de Paris!
+2016|Reino Unido vota pela saída da União Europeia, o Brexit|Referendo sobre a permanência do Reino Unido na União Europeia!
+2016|Lançamento de Pokémon Go|Pokémon Go!
+2016|Queda do avião da Chapecoense|Voo LaMia 2933
+2018|Incêndio no Museu Nacional, no Rio de Janeiro|Incêndio no Museu Nacional
+2018|Morte de Stephen Hawking|Stephen Hawking=morte
+2019|Rompimento da barragem de Brumadinho|Rompimento de barragem em Brumadinho
+2019|Primeira foto de um buraco negro|Buraco negro!
+2020|Morte de Kobe Bryant|Kobe Bryant=morte
+2020|Lançamento do Pix no Brasil|Pix (sistema de pagamentos)!
+2021|Começa a vacinação contra a covid-19 no Brasil|Vacinação contra a COVID-19 no Brasil!
+2021|Lançamento do telescópio espacial James Webb|Telescópio espacial James Webb!
+2022|Começa a guerra da Rússia contra a Ucrânia|Invasão da Ucrânia pela Rússia em 2022
+2022|Lançamento do ChatGPT|ChatGPT!
+2022|Morte de Pelé|Pelé=morte
+2023|Ataques de 8 de janeiro em Brasília|Ataques às sedes dos Três Poderes!
+2023|Missão indiana Chandrayaan-3 pousa perto do polo sul da Lua|Chandrayaan-3!
+2024|Enchentes no Rio Grande do Sul|Enchentes no Rio Grande do Sul em 2024!
+2024|Olimpíadas de Paris|Jogos Olímpicos de Verão de 2024

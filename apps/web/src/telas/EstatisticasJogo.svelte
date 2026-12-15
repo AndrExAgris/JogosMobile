@@ -3,14 +3,16 @@
    * Estatísticas de um jogo (pedido de 13/12/2026), aberta segurando o cartão do jogo ou por Mais →
    * Estatísticas: tempo total, partidas, vitórias, recorde, última partida e dois gráficos de barras
    * (hora do dia e dia da semana em que a pessoa mais joga). Os números vêm do histórico de partidas
-   * terminadas; o recorde vem das estatísticas de cada opção (as mesmas da tela de recordes).
+   * terminadas; o recorde vem das estatísticas de cada opção.
+   * 15/12/2026: os recordes saíram da aba Mais e ficam aqui, por opção (pontuação ou tempo, vitórias e maior
+   * sequência). As partidas de antes do histórico detalhado (v0.26.0) contam nos totais, mas não nos gráficos.
    */
   import { Icone } from '@ja/ui';
   import Tela from '../lib/Tela.svelte';
   import Carregando from '../lib/Carregando.svelte';
   import Miniatura from '../jogos/Miniatura.svelte';
   import { acharJogo, grupoDoJogo } from '../jogos/registro.ts';
-  import { formatarDuracao, formatarTempo, lerEstatisticas, lerHistorico, resumir, type EstatisticasJogo, type Resumo } from '../lib/estatisticas.ts';
+  import { formatarDuracao, formatarTempo, juntarTotais, lerEstatisticas, lerHistorico, resumir, type EstatisticasJogo, type Resumo } from '../lib/estatisticas.ts';
   import { ir } from '../lib/rotas.svelte.ts';
   import NaoEncontrada from './NaoEncontrada.svelte';
   import GraficoBarras from '../lib/GraficoBarras.svelte';
@@ -26,12 +28,17 @@
     }).catch(() => (dados = { resumo: resumir([]), est: {} }));
   });
 
-  /** Recordes por opção: melhor pontuação ou melhor tempo de vitória. */
+  /** Recordes por opção: melhor pontuação ou melhor tempo de vitória, com vitórias e maior sequência. */
   const recordes = $derived(
     Object.entries(dados?.est ?? {})
-      .map(([v, e]) => ({ nome: e.nome ?? v, valor: e.melhorPontuacao != null ? `${e.melhorPontuacao} pts` : e.melhorTempo != null ? formatarTempo(e.melhorTempo) : '' }))
-      .filter((r) => r.valor),
+      .filter(([, e]) => e.jogadas > 0)
+      .map(([v, e]) => ({
+        nome: e.nome ?? v,
+        valor: e.melhorPontuacao != null ? `${e.melhorPontuacao} pts` : e.melhorTempo != null ? formatarTempo(e.melhorTempo) : '—',
+        detalhe: `${e.vitorias} de ${e.jogadas} ${e.jogadas === 1 ? 'vencida' : 'vencidas'} (${Math.round((100 * e.vitorias) / Math.max(1, e.jogadas))}%)${e.maiorSequencia > 1 ? `, maior sequência ${e.maiorSequencia}` : ''}`,
+      })),
   );
+  const totais = $derived(dados ? juntarTotais(dados.resumo, dados.est) : null);
 
   const DIAS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
   const DIAS_LONGOS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
@@ -65,7 +72,7 @@
     </header>
     {#if !dados}
       <Carregando />
-    {:else if dados.resumo.partidas === 0 && !recordes.length}
+    {:else if (totais?.partidas ?? 0) === 0 && !recordes.length}
       <div class="ja-vazio">
         <Icone nome="chart-bar" />
         <strong>Nenhuma partida terminada</strong>
@@ -74,10 +81,11 @@
       </div>
     {:else}
       {@const r = dados.resumo}
+      {@const tot = totais!}
       <div class="ja-est-metricas">
         <div class="metrica"><span class="metrica-rotulo"><Icone nome="clock" pequeno />Tempo jogado</span><span class="metrica-valor">{formatarDuracao(r.tempoTotal)}</span></div>
-        <div class="metrica"><span class="metrica-rotulo"><Icone nome="device-gamepad-2" pequeno />Partidas</span><span class="metrica-valor">{r.partidas}</span></div>
-        <div class="metrica"><span class="metrica-rotulo"><Icone nome="trophy" pequeno />Vitórias</span><span class="metrica-valor">{r.vitorias}{#if r.partidas}<small>{Math.round((100 * r.vitorias) / r.partidas)}%</small>{/if}</span></div>
+        <div class="metrica"><span class="metrica-rotulo"><Icone nome="device-gamepad-2" pequeno />Partidas</span><span class="metrica-valor">{tot.partidas}</span></div>
+        <div class="metrica"><span class="metrica-rotulo"><Icone nome="trophy" pequeno />Vitórias</span><span class="metrica-valor">{tot.vitorias}{#if tot.partidas}<small>{Math.round((100 * tot.vitorias) / tot.partidas)}%</small>{/if}</span></div>
         <div class="metrica"><span class="metrica-rotulo"><Icone nome="calendar" pequeno />Última partida</span><span class="metrica-valor ja-est-data">{r.ultima ? quando(r.ultima) : '—'}</span></div>
       </div>
 
@@ -86,18 +94,22 @@
       {/if}
 
       <section class="ja-est-secao" aria-labelledby="est-rec">
-        <h2 class="grupo-config-titulo" id="est-rec">Recorde</h2>
+        <h2 class="grupo-config-titulo" id="est-rec">Recordes</h2>
         {#if recordes.length}
           <div class="lista-config">
             {#each recordes as rec (rec.nome)}
-              <div class="linha-config"><span class="linha-texto"><span class="linha-titulo">{rec.nome}</span></span><span class="linha-valor numeros-tabulares">{rec.valor}</span></div>
+              <div class="linha-config"><span class="linha-texto"><span class="linha-titulo">{rec.nome}</span><span class="linha-descricao">{rec.detalhe}</span></span><span class="linha-valor numeros-tabulares">{rec.valor}</span></div>
             {/each}
           </div>
+          <p class="ui-pequeno texto-2">À direita, o melhor tempo de vitória ou a maior pontuação de cada opção.</p>
         {:else}
           <p class="ui-pequeno texto-2">Sem recorde ainda: vença uma partida para marcar o melhor tempo ou a maior pontuação.</p>
         {/if}
       </section>
 
+      {#if tot.semDetalhe > 0}
+        <p class="ui-pequeno texto-2">{tot.semDetalhe} {tot.semDetalhe === 1 ? 'partida jogada' : 'partidas jogadas'} antes das estatísticas detalhadas {tot.semDetalhe === 1 ? 'conta' : 'contam'} nos totais, mas não no tempo jogado nem nos gráficos de horário e dia.</p>
+      {/if}
       {#if r.partidas}
         <section class="ja-est-secao" aria-labelledby="est-hora">
           <h2 class="grupo-config-titulo" id="est-hora">Horário em que mais joga</h2>

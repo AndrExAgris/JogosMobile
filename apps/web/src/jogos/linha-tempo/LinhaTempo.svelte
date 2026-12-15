@@ -3,6 +3,9 @@
    * Linha do Tempo (13/12/2026). O acontecimento da vez fica no alto; o jogador arrasta o cartão até o espaço
    * da linha onde ele entra (ou toca no espaço). Certo: fica, com o ano. Errado: perde uma vida e o cartão
    * vai para o lugar certo, marcado. Três erros acabam a partida; vale o número de acertos.
+   * 15/12/2026: o mais recente em cima e o mais antigo embaixo (o núcleo continua em ordem crescente; só a tela
+   * inverte); cartões compactos, rolagem automática mais rápida perto das bordas e, durante o arrasto, o
+   * intervalo de anos do espaço escolhido; os acontecimentos das últimas partidas ficam para o fim do baralho.
    */
   import { tick } from 'svelte';
   import { Icone } from '@ja/ui';
@@ -16,7 +19,7 @@
   const ID = 'linha-tempo';
   const COMO = [
     'A linha começa com um acontecimento histórico e o ano dele. A cada vez aparece um acontecimento novo, sem o ano.',
-    'Arraste o cartão até o espaço da linha onde ele entra (antes, entre ou depois dos que já estão lá). Também dá para tocar no espaço.',
+    'A linha fica em pé: o mais recente em cima e o mais antigo embaixo. Arraste o cartão até o espaço onde ele entra (acima = depois, abaixo = antes). Perto da borda da lista, ela rola sozinha; também dá para tocar no espaço.',
     'Acertou: o cartão fica na linha, com o ano. Errou: perde uma vida e o cartão vai para o lugar certo, marcado em vermelho.',
     'Acontecimentos do mesmo ano podem ficar em qualquer ordem entre si. Com três erros a partida acaba; a pontuação é o número de acertos.',
   ];
@@ -28,8 +31,18 @@
   let inicio = 0;
   let lista = $state<HTMLOListElement>();
 
+  // Acontecimentos das últimas partidas, guardados no aparelho para não repetir logo.
+  const CHAVE_VISTOS = 'ja-linha-tempo-vistos';
+  const lerVistos = (): string[] => { try { const v = JSON.parse(localStorage.getItem(CHAVE_VISTOS) ?? '[]'); return Array.isArray(v) ? v : []; } catch { return []; } };
+  function guardarVistos() {
+    if (!e) return;
+    const novos = e.linha.map((x) => x.texto);
+    const todos = [...lerVistos().filter((t) => !novos.includes(t)), ...novos].slice(-300);
+    try { localStorage.setItem(CHAVE_VISTOS, JSON.stringify(todos)); } catch { /* sem armazenamento */ }
+  }
+
   function comecar() {
-    e = novaLinha(criarAleatorio(sementeNova()));
+    e = novaLinha(criarAleatorio(sementeNova()), lerVistos());
     ultimo = null;
     recorde = false;
     inicio = Date.now();
@@ -41,6 +54,7 @@
     e = r.estado;
     ultimo = { onde: r.onde, certo: r.certo };
     vibrar(r.certo ? 20 : [40, 60, 40]);
+    guardarVistos();
     if (acabou(e)) {
       const t = Date.now() - inicio;
       recorde = await registrarPartida(ID, 'padrao', e.erros < VIDAS, t, 'Linha do Tempo', e.acertos).catch(() => false);
@@ -76,12 +90,14 @@
     if (!arrasto) return;
     arrasto = { ...arrasto, x: ev.clientX, y: ev.clientY };
     alvo = espacoMaisPerto(ev.clientY);
-    // Perto das bordas da lista, rola sozinho.
+    // Perto das bordas da lista (ou fora dela), rola sozinho, mais rápido quanto mais perto da borda.
     const r = lista?.getBoundingClientRect();
     cancelAnimationFrame(rolando);
     if (r && lista) {
-      const v = ev.clientY < r.top + 50 ? -8 : ev.clientY > r.bottom - 50 ? 8 : 0;
-      if (v) {
+      const ZONA = 90;
+      const f = ev.clientY < r.top + ZONA ? -(r.top + ZONA - ev.clientY) / ZONA : ev.clientY > r.bottom - ZONA ? (ev.clientY - (r.bottom - ZONA)) / ZONA : 0;
+      if (f) {
+        const v = Math.sign(f) * (4 + 26 * Math.min(1.5, Math.abs(f)) ** 2);
         const passo = () => { lista!.scrollTop += v; alvo = arrasto ? espacoMaisPerto(arrasto.y) : alvo; rolando = requestAnimationFrame(passo); };
         rolando = requestAnimationFrame(passo);
       }
@@ -95,6 +111,16 @@
     if (a !== null) void escolher(a);
   }
   const ev = $derived(e ? atual(e) : null);
+  /** Texto do espaço sob o dedo: "entre 1500 e 1822", "depois de 2010", "antes de 1066". */
+  const intervalo = $derived.by(() => {
+    if (!e || alvo === null) return '';
+    const antes = e.linha[alvo - 1], depois = e.linha[alvo];
+    if (antes && depois) return `Entre ${formatarAno(antes.ano)} e ${formatarAno(depois.ano)}`;
+    if (antes) return `Depois de ${formatarAno(antes.ano)}`;
+    return depois ? `Antes de ${formatarAno(depois.ano)}` : '';
+  });
+  /** Índices da linha do mais recente ao mais antigo (a tela mostra invertido). */
+  const ordem = $derived(e ? e.linha.map((_, i) => e!.linha.length - 1 - i) : []);
   const fim = $derived(e ? acabou(e) : false);
 </script>
 
@@ -121,24 +147,28 @@
         </div>
       {/if}
       <ol class="ja-lt-linha" bind:this={lista}>
-        {#each e.linha as x, i (x.texto)}
-          {#if !fim}
-            <li class="ja-lt-espaco-item"><button type="button" class="ja-lt-espaco" data-espaco={i} data-alvo={alvo === i || undefined} aria-label={i === 0 ? `Antes de ${x.texto}` : `Entre ${e.linha[i - 1].texto} e ${x.texto}`} onclick={() => escolher(i)}></button></li>
-          {/if}
+        <li class="ja-lt-ponta"><Icone nome="arrow-up" pequeno />Mais recente (depois)</li>
+        {#if !fim}
+          <li class="ja-lt-espaco-item"><button type="button" class="ja-lt-espaco" data-espaco={e.linha.length} data-alvo={alvo === e.linha.length || undefined} aria-label="Depois de {e.linha[e.linha.length - 1].texto}" onclick={() => escolher(e!.linha.length)}></button></li>
+        {/if}
+        {#each ordem as i (e.linha[i].texto)}
+          {@const x = e.linha[i]}
           <li class="ja-lt-cartao" data-indice={i} data-errado={x.errado || undefined} data-novo={ultimo?.onde === i || undefined}>
             <b>{formatarAno(x.ano)}</b><span>{x.texto}</span>
             {#if x.errado}<Icone nome="x" />{/if}
           </li>
+          {#if !fim}
+            <li class="ja-lt-espaco-item"><button type="button" class="ja-lt-espaco" data-espaco={i} data-alvo={alvo === i || undefined} aria-label={i === 0 ? `Antes de ${x.texto}` : `Entre ${e.linha[i - 1].texto} e ${x.texto}`} onclick={() => escolher(i)}></button></li>
+          {/if}
         {/each}
-        {#if !fim}
-          <li class="ja-lt-espaco-item"><button type="button" class="ja-lt-espaco" data-espaco={e.linha.length} data-alvo={alvo === e.linha.length || undefined} aria-label="Depois de {e.linha[e.linha.length - 1].texto}" onclick={() => escolher(e!.linha.length)}></button></li>
-        {/if}
+        <li class="ja-lt-ponta"><Icone nome="arrow-down" pequeno />Mais antigo (antes)</li>
       </ol>
     {/if}
   </div>
   {#if arrasto && ev}
     <div class="ja-lt-novo ja-lt-fantasma" style="left: {arrasto.x - arrasto.dx}px; top: {arrasto.y - arrasto.dy}px; width: {arrasto.largura}px" aria-hidden="true">
       <Icone nome="grip-vertical" /><span>{ev.texto}</span><b>?</b>
+      {#if intervalo}<small class="ja-lt-intervalo">{intervalo}</small>{/if}
     </div>
   {/if}
 </TelaJogo>

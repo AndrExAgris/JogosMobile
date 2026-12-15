@@ -19,8 +19,14 @@ export interface EstadoLinha {
   erros: number;
 }
 
-export function novaLinha(a: Aleatorio): EstadoLinha {
-  const baralho = a.embaralhar([...ACONTECIMENTOS]);
+/**
+ * Partida nova. `vistos` (15/12/2026): textos que saíram nas últimas partidas deste aparelho; vão para o fim
+ * do baralho, então só voltam quando os outros acabarem (antes, em 4 partidas saíam uns 8 repetidos).
+ */
+export function novaLinha(a: Aleatorio, vistos: readonly string[] = []): EstadoLinha {
+  const ja = new Set(vistos);
+  const embaralhado = a.embaralhar([...ACONTECIMENTOS]);
+  const baralho = [...embaralhado.filter((x) => !ja.has(x.texto)), ...embaralhado.filter((x) => ja.has(x.texto))];
   const primeiro = baralho.shift()!;
   return { baralho, linha: [primeiro], acertos: 0, erros: 0 };
 }

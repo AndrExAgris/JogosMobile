@@ -8,7 +8,7 @@
    */
   import { onDestroy, onMount, untrack } from 'svelte';
   import { Icone } from '@ja/ui';
-  import { ALTURA, CURSO_MOLA, GEOMETRIA, LANCADOR, LARGURA, PAREDES, PORTA, RAIO, avancar, flipperAlto, novoPinball, pontaFlipper, puxar, type EstadoPinball } from '@ja/nucleo-acao/pinball';
+  import { ALTURA, CENTRO, CURSO_MOLA, GEOMETRIA, LANCADOR, LARGURA, PAREDES, PINO_DIR, PINO_ESQ, PORTA, RAIO, avancar, flipperAlto, novoPinball, pontaFlipper, puxar, type EstadoPinball } from '@ja/nucleo-acao/pinball';
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { sentir, vibrar } from '../../lib/jogo/partida.ts';
@@ -20,7 +20,7 @@
   const COMO = [
     'Mantenha a bola na mesa com os flippers e some pontos. São 3 bolas; quando a bola cai entre os flippers, vem a próxima.',
     'Toque e segure na metade esquerda da tela para levantar o flipper esquerdo, e na metade direita para o direito. Dá para usar os dois ao mesmo tempo. Rebater com a ponta do flipper manda a bola mais longe.',
-    'Para lançar, segure na metade direita da tela com a bola no lançador (embaixo, à direita) e solte: quanto mais tempo segurar, mais forte.',
+    'Para lançar, com a bola no lançador (embaixo, à direita), puxe o dedo para baixo na metade direita da tela e solte, como uma mola: quanto mais puxar, mais forte. Segurar parado também enche a mola com o tempo.',
     'Bumpers (os círculos) valem 100, os estilingues acima dos flippers 10. Acender as três luzes do alto vale 1.000 e sobe o multiplicador (até 5×), que volta a 1× quando a bola cai.',
   ];
 
@@ -62,96 +62,235 @@
   }
   function guardar() { if (jogo) s.mudar(structuredClone(jogo), false); }
 
-  let quadro = 0, anterior = 0, rodando = false;
+  // Laço: física em passo fixo (1/120 s, cada um com 4 subpassos no núcleo) com acumulador, e a bola
+  // desenhada interpolada entre os dois últimos passos. Assim a física não depende do ritmo da tela.
+  const PASSO = 1 / 120;
+  let quadro = 0, anterior = 0, rodando = false, acumulado = 0;
+  let bolaAntes = { x: 0, y: 0 };
+  let ultimaVibra = 0, ultimoPlacar = 0;
   function comecarLaco() {
     if (rodando) return;
     rodando = true;
     anterior = performance.now();
+    acumulado = 0;
+    redesenharTudo = true;
     quadro = requestAnimationFrame(laco);
   }
   function pararLaco() { rodando = false; cancelAnimationFrame(quadro); }
+  /** Vibração com intervalo mínimo: cada chamada no APK cruza a ponte nativa, e uma rajada de batidas engasga. */
+  function vibrarPouco(ms: number, agora: number) { if (agora - ultimaVibra > 90) { ultimaVibra = agora; vibrar(ms); } }
   function laco(t: number) {
     if (!rodando || !jogo) return;
-    const dt = Math.min((t - anterior) / 1000, 0.05);
+    quadro = requestAnimationFrame(laco);
+    acumulado += Math.min((t - anterior) / 1000, 0.1);
     anterior = t;
     if (!pausado && !s.terminou) {
-      const ev = avancar(jogo, dt);
-      if (ev.length) {
+      let mudou = false, perdeu = false;
+      while (acumulado >= PASSO) {
+        acumulado -= PASSO;
+        bolaAntes = { x: jogo.bola.x, y: jogo.bola.y };
+        const ev = avancar(jogo, PASSO);
+        if (!ev.length) continue;
+        mudou = true;
         if (ev.includes('luzes')) sentir('vitoria');
-        else if (ev.includes('bumper')) vibrar(14);
-        else if (ev.includes('estilingue')) vibrar(10);
-        if (ev.includes('perdeu')) { sentir('erro'); guardar(); }
-        sincronizar();
-        if (jogo.fim) { guardar(); void s.terminar('derrota'); }
-      } else if (placar.noLancador !== jogo.noLancador) sincronizar();
-    }
-    desenhar();
-    quadro = requestAnimationFrame(laco);
+        else if (ev.includes('bumper')) vibrarPouco(14, t);
+        else if (ev.includes('estilingue')) vibrarPouco(10, t);
+        if (ev.includes('perdeu')) { perdeu = true; bolaAntes = { x: jogo.bola.x, y: jogo.bola.y }; }
+        if (jogo.fim) break;
+      }
+      if (perdeu) { sentir('erro'); guardar(); }
+      if (jogo.fim) { acumulado = 0; sincronizar(); guardar(); void s.terminar('derrota'); }
+      // O placar (DOM) muda no máximo umas 8 vezes por segundo.
+      else if ((mudou || placar.noLancador !== jogo.noLancador) && (perdeu || t - ultimoPlacar > 120)) { ultimoPlacar = t; sincronizar(); }
+      else if (t - ultimoPlacar > 250) { ultimoPlacar = t; sincronizar(); }
+    } else acumulado = 0;
+    desenhar(pausado || s.terminou ? 1 : acumulado / PASSO);
   }
 
   function lerCores() {
     if (!tela) return;
     const st = getComputedStyle(tela);
-    for (const c of ['primaria', 'texto', 'texto-2', 'superficie', 'borda', 'fundo', 'secundaria']) cores[c] = st.getPropertyValue(`--${c}`).trim() || '#888';
-    for (const c of ['teal', 'gold', 'wine', 'violet', 'orange']) cores[c] = st.getPropertyValue(`--primitive-color-${c}-action`).trim() || '#888';
+    for (const c of ['primaria', 'primaria-texto', 'texto', 'texto-2', 'superficie', 'borda', 'fundo', 'secundaria']) cores[c] = st.getPropertyValue(`--${c}`).trim() || '#888';
+    for (const c of ['teal', 'gold', 'wine', 'violet', 'orange', 'abyssal', 'steel']) cores[c] = st.getPropertyValue(`--primitive-color-${c}-action`).trim() || '#888';
+    redesenharTudo = true;
   }
 
-  function desenhar() {
-    if (!tela || !jogo) return;
-    const ctx = tela.getContext('2d');
-    if (!ctx) return;
-    const dpr = window.devicePixelRatio || 1;
-    const w = Math.round(tela.clientWidth * dpr), h = Math.round(tela.clientHeight * dpr);
-    if (tela.width !== w || tela.height !== h) { tela.width = w; tela.height = h; lerCores(); }
-    const k = w / LARGURA;
-    ctx.setTransform(k, 0, 0, k, 0, 0);
-    ctx.clearRect(0, 0, LARGURA, ALTURA);
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    // Luzes do alto.
-    for (const l of jogo.luzes) {
-      ctx.fillStyle = l.acesa ? cores.gold : cores.borda;
-      ctx.beginPath(); ctx.arc(l.x, l.y, 7, 0, Math.PI * 2); ctx.fill();
+  // --- Desenho ---
+  // A mesa parada (fundo, paredes, estilingues, guias) é pintada uma vez numa camada fora da tela. A cada
+  // quadro só se repõem dessa camada os retângulos onde algo se mexe (bola, flippers, bumpers, luzes, mola)
+  // e se desenham por cima as peças móveis, a partir de imagens prontas.
+  let estatico: HTMLCanvasElement | null = null;
+  let spriteBola: HTMLCanvasElement | null = null;
+  const spriteBumper: HTMLCanvasElement[] = [];
+  const spriteLuz: HTMLCanvasElement[] = [];
+  let redesenharTudo = true;
+  let escala = 1;
+  let ctx: CanvasRenderingContext2D | null = null;
+  let bolaDesenhada: { x: number; y: number } | null = null;
+  type Caixa = [number, number, number, number];
+  const MARGEM_FLIPPER = GEOMETRIA.LARG_FLIPPER + 58;
+  const caixasFixas = (): Caixa[] => {
+    if (!jogo) return [];
+    const c: Caixa[] = [];
+    for (const f of jogo.flippers) c.push([f.px - MARGEM_FLIPPER, f.py - MARGEM_FLIPPER, MARGEM_FLIPPER * 2, MARGEM_FLIPPER * 2]);
+    for (const b of jogo.bumpers) c.push([b.x - b.r - 10, b.y - b.r - 10, b.r * 2 + 20, b.r * 2 + 20]);
+    for (const l of jogo.luzes) c.push([l.x - 16, l.y - 16, 32, 32]);
+    c.push([358, LANCADOR[1] - RAIO - 4, 34, ALTURA - LANCADOR[1] + RAIO + 4]); // mola
+    c.push([356, 222, 36, 44]); // porta
+    c.push([CENTRO - 70, 395, 140, 26]); // luzes do multiplicador
+    return c;
+  };
+
+  function camada(w: number, h: number) { const c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w)); c.height = Math.max(1, Math.ceil(h)); return c; }
+
+  function prepararSprites(k: number) {
+    const rb = RAIO * k;
+    spriteBola = camada(rb * 2 + 4, rb * 2 + 4);
+    let g = spriteBola.getContext('2d')!;
+    const cx = rb + 2;
+    const grad = g.createRadialGradient(cx - rb * 0.35, cx - rb * 0.4, rb * 0.1, cx, cx, rb);
+    grad.addColorStop(0, '#ffffff'); grad.addColorStop(0.35, '#d9dee6'); grad.addColorStop(1, '#6b7380');
+    g.fillStyle = grad; g.beginPath(); g.arc(cx, cx, rb, 0, Math.PI * 2); g.fill();
+    spriteBumper.length = 0;
+    for (const aceso of [false, true]) {
+      const r = 24 * k, m = 10 * k, c = camada(r * 2 + m * 2, r * 2 + m * 2);
+      g = c.getContext('2d')!;
+      const o = r + m;
+      if (aceso) { g.shadowColor = cores.gold; g.shadowBlur = 9 * k; }
+      g.fillStyle = aceso ? cores.gold : cores.teal;
+      g.beginPath(); g.arc(o, o, r, 0, Math.PI * 2); g.fill();
+      g.shadowBlur = 0;
+      g.lineWidth = 3 * k; g.strokeStyle = aceso ? '#fff' : cores['texto-2'];
+      g.beginPath(); g.arc(o, o, r - 1.5 * k, 0, Math.PI * 2); g.stroke();
+      const gi = g.createRadialGradient(o - r * 0.2, o - r * 0.25, 1, o, o, r * 0.5);
+      gi.addColorStop(0, aceso ? '#fff' : cores.superficie); gi.addColorStop(1, cores.fundo);
+      g.fillStyle = gi; g.beginPath(); g.arc(o, o, r * 0.5, 0, Math.PI * 2); g.fill();
+      spriteBumper.push(c);
     }
-    // Estilingues: triângulos preenchidos.
-    ctx.fillStyle = cores.violet;
+    spriteLuz.length = 0;
+    for (const acesa of [false, true]) {
+      const c = camada(32 * k, 32 * k);
+      g = c.getContext('2d')!;
+      const o = 16 * k;
+      if (acesa) { g.shadowColor = cores.gold; g.shadowBlur = 10 * k; }
+      g.fillStyle = acesa ? cores.gold : cores.fundo;
+      g.beginPath(); g.arc(o, o, 7 * k, 0, Math.PI * 2); g.fill();
+      g.shadowBlur = 0; g.lineWidth = 2 * k; g.strokeStyle = acesa ? '#fff' : cores.borda;
+      g.beginPath(); g.arc(o, o, 7 * k, 0, Math.PI * 2); g.stroke();
+      spriteLuz.push(c);
+    }
+  }
+
+  function pintarEstatico(w: number, h: number, k: number) {
+    estatico = camada(w, h);
+    const g = estatico.getContext('2d', { alpha: false })!;
+    g.fillStyle = cores.fundo; g.fillRect(0, 0, w, h);
+    g.setTransform(k, 0, 0, k, 0, 0);
+    // Tampo: arredondado no alto pelo próprio arco, gradiente escuro com um toque da cor da mesa.
+    const fundo = g.createLinearGradient(0, 0, 0, ALTURA);
+    fundo.addColorStop(0, cores.abyssal);
+    fundo.addColorStop(1, cores.superficie);
+    g.beginPath();
+    g.moveTo(10, ALTURA); g.lineTo(10, 205); g.arc(200, 205, 190, Math.PI, 0); g.lineTo(390, ALTURA); g.closePath();
+    g.save(); g.fillStyle = cores.superficie; g.fill(); g.globalAlpha = 0.35; g.fillStyle = fundo; g.fill(); g.restore();
+    // Setas decorativas apontando para as luzes do alto.
+    g.fillStyle = cores.borda;
+    for (const [x, y] of [[CENTRO, 190], [CENTRO, 214], [CENTRO, 238]]) {
+      g.beginPath(); g.moveTo(x, y - 10); g.lineTo(x + 12, y + 4); g.lineTo(x - 12, y + 4); g.closePath(); g.fill();
+    }
+    // Canaleta do lançador mais escura.
+    g.fillStyle = cores.fundo; g.fillRect(360, 262, 28, ALTURA - 262);
+    // Guias internas (até os flippers), estilingues e paredes.
+    g.lineCap = 'round'; g.lineJoin = 'round';
     for (const tri of [[[62, 455], [100, 540], [62, 515]], [[306, 455], [268, 540], [306, 515]]]) {
-      ctx.beginPath(); tri.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); ctx.fill();
+      g.fillStyle = cores.violet;
+      g.beginPath(); tri.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fill();
+      g.strokeStyle = '#fff'; g.lineWidth = 3;
+      g.beginPath(); g.moveTo(tri[0][0], tri[0][1]); g.lineTo(tri[1][0], tri[1][1]); g.stroke();
     }
-    // Paredes.
-    ctx.strokeStyle = cores['texto-2'];
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    for (const sg of PAREDES) { ctx.moveTo(sg.a[0], sg.a[1]); ctx.lineTo(sg.b[0], sg.b[1]); }
-    ctx.stroke();
+    g.shadowColor = cores.primaria; g.shadowBlur = 6;
+    g.strokeStyle = cores['texto-2']; g.lineWidth = 5;
+    g.beginPath();
+    for (const sg of PAREDES) { g.moveTo(sg.a[0], sg.a[1]); g.lineTo(sg.b[0], sg.b[1]); }
+    g.stroke();
+    g.shadowBlur = 0;
+    // Pinos dos flippers.
+    g.fillStyle = cores['texto-2'];
+    for (const [x, y] of [PINO_ESQ, PINO_DIR]) { g.beginPath(); g.arc(x, y, 4, 0, Math.PI * 2); g.fill(); }
+    // Luzes do multiplicador (apagadas; as acesas são desenhadas por cima).
+    g.font = '700 11px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (let m = 2; m <= 5; m++) { g.fillStyle = cores.borda; g.fillText(`${m}×`, CENTRO - 51 + (m - 2) * 34, 408); }
+  }
+
+  /** Repõe um retângulo (em unidades da mesa) a partir da camada estática. */
+  function repor(c: CanvasRenderingContext2D, [x, y, w, h]: Caixa) {
+    const k = escala;
+    const sx = Math.max(0, Math.floor(x * k) - 1), sy = Math.max(0, Math.floor(y * k) - 1);
+    const sw = Math.min(estatico!.width - sx, Math.ceil(w * k) + 3), sh = Math.min(estatico!.height - sy, Math.ceil(h * k) + 3);
+    if (sw > 0 && sh > 0) c.drawImage(estatico!, sx, sy, sw, sh, sx, sy, sw, sh);
+  }
+
+  function desenhar(alfa: number) {
+    if (!tela || !jogo) return;
+    // Resolução limitada a 2× (acima disso o custo de pintar cresce e não se vê diferença).
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.round(tela.clientWidth * dpr), h = Math.round(tela.clientHeight * dpr);
+    if (!w || !h) return;
+    if (tela.width !== w || tela.height !== h || !ctx) {
+      tela.width = w; tela.height = h;
+      ctx = tela.getContext('2d', { alpha: false, desynchronized: true });
+      if (!cores.fundo) lerCores();
+      redesenharTudo = true;
+    }
+    const c = ctx!;
+    if (redesenharTudo || !estatico) {
+      escala = w / LARGURA;
+      pintarEstatico(w, h, escala);
+      prepararSprites(escala);
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.drawImage(estatico!, 0, 0);
+      redesenharTudo = false;
+      bolaDesenhada = null;
+    }
+    const k = escala;
+    const bx = bolaAntes.x + (jogo.bola.x - bolaAntes.x) * alfa, by = bolaAntes.y + (jogo.bola.y - bolaAntes.y) * alfa;
+    // Bola fora de qualquer região conhecida (ex.: voltou ao lançador): interpola só se a distância for curta.
+    const bola = Math.hypot(jogo.bola.x - bolaAntes.x, jogo.bola.y - bolaAntes.y) > 40 ? { x: jogo.bola.x, y: jogo.bola.y } : { x: bx, y: by };
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    for (const cx of caixasFixas()) repor(c, cx);
+    const rb = RAIO + 3;
+    if (bolaDesenhada) repor(c, [bolaDesenhada.x - rb, bolaDesenhada.y - rb, rb * 2, rb * 2]);
+    repor(c, [bola.x - rb, bola.y - rb, rb * 2, rb * 2]);
+    // Peças móveis.
+    for (const l of jogo.luzes) { const sp = spriteLuz[l.acesa ? 1 : 0]; c.drawImage(sp, Math.round((l.x - 16) * k), Math.round((l.y - 16) * k)); }
+    for (const b of jogo.bumpers) { const sp = spriteBumper[b.aceso > 0 ? 1 : 0]; c.drawImage(sp, Math.round((b.x - b.r - 10) * k), Math.round((b.y - b.r - 10) * k)); }
+    c.setTransform(k, 0, 0, k, 0, 0);
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    if (jogo.multiplicador > 1) {
+      c.font = '700 11px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = cores.gold;
+      for (let m = 2; m <= jogo.multiplicador; m++) c.fillText(`${m}×`, CENTRO - 51 + (m - 2) * 34, 408);
+    }
     if (jogo.naMesa) {
-      ctx.strokeStyle = cores.borda;
-      ctx.beginPath(); ctx.moveTo(PORTA.a[0], PORTA.a[1]); ctx.lineTo(PORTA.b[0], PORTA.b[1]); ctx.stroke();
-    }
-    // Bumpers.
-    for (const b of jogo.bumpers) {
-      ctx.fillStyle = b.aceso > 0 ? cores.gold : cores.teal;
-      ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = cores.fundo;
-      ctx.beginPath(); ctx.arc(b.x, b.y, b.r * 0.45, 0, Math.PI * 2); ctx.fill();
+      c.strokeStyle = cores.borda; c.lineWidth = 4;
+      c.beginPath(); c.moveTo(PORTA.a[0], PORTA.a[1]); c.lineTo(PORTA.b[0], PORTA.b[1]); c.stroke();
     }
     // Mola do lançador.
     const yMola = LANCADOR[1] + RAIO + jogo.carga * CURSO_MOLA * (jogo.noLancador ? 1 : 0);
-    ctx.strokeStyle = cores.wine;
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    for (let i = 0; i <= 6; i++) { const y = yMola + ((700 - yMola) * i) / 6; ctx.lineTo(i % 2 ? 368 : 380, y); }
-    ctx.stroke();
-    // Flippers.
-    ctx.strokeStyle = cores.primaria;
+    c.strokeStyle = cores.wine; c.lineWidth = 3;
+    c.beginPath();
+    for (let i = 0; i <= 6; i++) { const y = yMola + ((ALTURA - yMola) * i) / 6; c.lineTo(i % 2 ? 368 : 380, y); }
+    c.stroke();
+    // Flippers: corpo na cor principal com borda clara.
     for (const f of jogo.flippers) {
       const [tx, ty] = pontaFlipper(f);
-      ctx.lineWidth = GEOMETRIA.LARG_FLIPPER * 2;
-      ctx.beginPath(); ctx.moveTo(f.px, f.py); ctx.lineTo(tx, ty); ctx.stroke();
+      c.strokeStyle = cores['primaria-texto'] || '#fff'; c.lineWidth = GEOMETRIA.LARG_FLIPPER * 2 + 3;
+      c.beginPath(); c.moveTo(f.px, f.py); c.lineTo(tx, ty); c.stroke();
+      c.strokeStyle = cores.primaria; c.lineWidth = GEOMETRIA.LARG_FLIPPER * 2 - 1;
+      c.beginPath(); c.moveTo(f.px, f.py); c.lineTo(tx, ty); c.stroke();
     }
-    // Bola.
-    ctx.fillStyle = cores.texto;
-    ctx.beginPath(); ctx.arc(jogo.bola.x, jogo.bola.y, RAIO, 0, Math.PI * 2); ctx.fill();
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    if (spriteBola) c.drawImage(spriteBola, Math.round((bola.x - RAIO) * k) - 2, Math.round((bola.y - RAIO) * k) - 2);
+    bolaDesenhada = bola;
   }
 
   // Toque: metade esquerda e direita da área do jogo, com vários dedos.
@@ -179,12 +318,22 @@
     if (pausado) { pausado = false; anterior = performance.now(); return; }
     area.setPointerCapture(ev.pointerId);
     const r = area.getBoundingClientRect();
-    dedos.set(ev.pointerId, ev.clientX - r.left < r.width / 2 ? 0 : 1);
+    const lado = ev.clientX - r.left < r.width / 2 ? 0 : 1;
+    dedos.set(ev.pointerId, lado);
+    if (lado === 1) inicioMola.set(ev.pointerId, ev.clientY);
     atualizarFlippers();
+  }
+  /** Lançador: além de segurar (a mola enche com o tempo), puxar o dedo para baixo enche na hora. */
+  const inicioMola = new Map<number, number>();
+  function mover(ev: PointerEvent) {
+    const y0 = inicioMola.get(ev.pointerId);
+    if (y0 === undefined || !jogo?.noLancador || !jogo.puxando) return;
+    jogo.carga = Math.max(jogo.carga, Math.min(1, (ev.clientY - y0) / 110));
   }
   function cima(ev: PointerEvent) {
     if (!dedos.has(ev.pointerId)) return;
     dedos.delete(ev.pointerId);
+    inicioMola.delete(ev.pointerId);
     atualizarFlippers();
   }
   const teclas = new Set<string>();
@@ -242,10 +391,10 @@
   {/snippet}
   <div class="ja-arcade">
     <div class="ja-pinball" bind:this={area} role="application" aria-label="Mesa do Pinball: segure à esquerda ou à direita para os flippers"
-      onpointerdown={baixo} onpointerup={cima} onpointercancel={cima} oncontextmenu={(e) => e.preventDefault()}>
+      onpointerdown={baixo} onpointermove={mover} onpointerup={cima} onpointercancel={cima} oncontextmenu={(e) => e.preventDefault()}>
       <canvas bind:this={tela} class="ja-arcade-tela"></canvas>
       {#if pausado && !s.terminou}<span class="ja-arcade-aviso">Pausado: toque para continuar</span>
-      {:else if placar.noLancador && !s.terminou}<span class="ja-arcade-aviso ja-pinball-dica">Segure à direita e solte para lançar</span>{/if}
+      {:else if placar.noLancador && !s.terminou}<span class="ja-arcade-aviso ja-pinball-dica">Puxe para baixo à direita e solte</span>{/if}
     </div>
   </div>
 </Casca>

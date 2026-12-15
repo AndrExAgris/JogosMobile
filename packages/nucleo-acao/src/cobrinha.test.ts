@@ -39,3 +39,26 @@ describe('Cobrinha', () => {
     expect(passo(e, a)).toBe('bateu');
   });
 });
+
+describe('cobrinha sem paredes', () => {
+  it('sai por cima e volta por baixo, e por um lado volta pelo outro', () => {
+    const a = criarAleatorio('sp');
+    const e = novaCobrinha(a, true);
+    e.corpo = [[3, 0], [3, 1], [3, 2]];
+    e.comida = [10, 10];
+    expect(passo(e, a)).toBeNull();
+    expect(e.corpo[0]).toEqual([3, LINHAS - 1]);
+    expect(e.fim).toBe(false);
+    virar(e, 'esquerda');
+    e.corpo = [[0, 5], [1, 5], [2, 5]];
+    passo(e, a);
+    expect(e.corpo[0]).toEqual([COLUNAS - 1, 5]);
+  });
+  it('com paredes, sair da grade acaba a partida', () => {
+    const a = criarAleatorio('cp');
+    const e = novaCobrinha(a);
+    e.corpo = [[3, 0], [3, 1], [3, 2]];
+    e.comida = [10, 10];
+    expect(passo(e, a)).toBe('bateu');
+  });
+});

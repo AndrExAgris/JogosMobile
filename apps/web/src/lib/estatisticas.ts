@@ -137,3 +137,16 @@ export function formatarDuracao(ms: number): string {
   const h = Math.floor(m / 60);
   return `${h} h ${String(m % 60).padStart(2, '0')} min`;
 }
+
+/**
+ * Totais de um jogo juntando as duas fontes (15/12/2026): as estatísticas por opção existem desde o começo e o
+ * histórico detalhado (hora, dia, duração) só desde a v0.26.0. As partidas de antes valem nos totais, mas não
+ * nos gráficos; `semDetalhe` diz quantas são.
+ */
+export interface Totais { partidas: number; vitorias: number; semDetalhe: number }
+export function juntarTotais(r: Resumo, est: EstatisticasJogo): Totais {
+  const jogadas = Object.values(est).reduce((t, e) => t + (e.jogadas ?? 0), 0);
+  const vitorias = Object.values(est).reduce((t, e) => t + (e.vitorias ?? 0), 0);
+  const partidas = Math.max(r.partidas, jogadas);
+  return { partidas, vitorias: Math.max(r.vitorias, vitorias), semDetalhe: partidas - r.partidas };
+}

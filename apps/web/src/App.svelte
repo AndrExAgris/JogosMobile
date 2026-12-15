@@ -33,7 +33,7 @@
     '/multi/entrar': { carregar: () => import('./telas/multi/Entrar.svelte'), area: 'multi', subtela: true },
     '/multi/sala': { carregar: () => import('./telas/multi/Sala.svelte'), area: 'multi', subtela: true },
     '/multi/placar': { carregar: () => import('./telas/multi/Placar.svelte'), area: 'multi', subtela: true },
-    '/recordes': { carregar: () => import('./telas/Recordes.svelte'), area: 'mais', subtela: true },
+    '/recordes': { carregar: () => import('./telas/Estatisticas.svelte'), area: 'mais', subtela: true },
     '/mais': { componente: Mais, area: 'mais' },
     '/mais/aparencia': { carregar: () => import('./telas/Aparencia.svelte'), area: 'mais', subtela: true },
     '/mais/sobre': { carregar: () => import('./telas/Sobre.svelte'), area: 'mais', subtela: true },

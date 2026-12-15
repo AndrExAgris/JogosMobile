@@ -20,12 +20,12 @@
   let { tipo }: { tipo: 'termometro' | 'eixos' } = $props();
   type Ponto = { x: number; y: number };
   const ID = $derived(tipo === 'termometro' ? 'termometro' : 'dois-eixos');
-  const NOME = $derived(tipo === 'termometro' ? 'Termômetro' : 'Dois Eixos');
+  const NOME = $derived(tipo === 'termometro' ? 'Ponto Certo' : 'Dois Eixos');
 
   const COMO = $derived(tipo === 'termometro' ? [
-    'Uma escala vai do frio (azul) ao quente (vermelho), com uma frase em cada ponta, como "Personagem fraco" e "Personagem forte". Em algum lugar dela está escondido o alvo: o centro vale 3 pontos e, em volta, faixas de 2 e 1.',
+    'Uma escala em pé vai do "−" (embaixo, azul) ao "+" (em cima, vermelho), com uma frase em cada ponta, como "Personagem fraco" e "Personagem forte". Em algum lugar dela está escondido o alvo, uma faixa estreita: o centro vale 3 pontos e, em volta, faixas de 2 e 1.',
     'Jogador 1 contra Jogador 2 (cada lado pode ser uma equipe), em vezes alternadas. Na sua vez, você segura o botão "Ver alvo" sem ninguém olhar (soltou, o alvo some) e diz em voz alta algo que se encaixe naquela posição. Perto do "forte", por exemplo, "Thor".',
-    'Depois de "Dei a dica", a sua equipe marca na escala onde acha que está o alvo (um contra um, quem marca é o outro jogador). O alvo aparece e os pontos vão para o lado da vez. Ganha quem somar mais.',
+    'Depois de "Já dei a dica", a sua equipe arrasta a linha-marcador para cima ou para baixo até onde acha que está o alvo e toca em "Confirmar" (um contra um, quem marca é o outro jogador). O alvo aparece e os pontos vão para o lado da vez. Ganha quem somar mais.',
     'No modo livre não há frases: vocês inventam o tema da rodada (por exemplo, "do pior ao melhor sabor de sorvete").',
     'No multiplayer, só o celular de quem dá a dica mostra o alvo, e cada um marca o próprio palpite.',
   ] : [
@@ -103,10 +103,29 @@
 
 {#snippet escala(alvo: number | Ponto | null, interativo: boolean)}
   {#if tipo === 'termometro'}
-    <Termometro esquerda={r.par[0]} direita={r.par[1]} alvo={alvo as number | null} palpite={palpite as number | null} {interativo} aoMudar={(v) => (palpite = v)} />
+    <Termometro esquerda={r.par[0]} direita={r.par[1]} alvo={alvo as number | null} palpite={palpite as number | null} {interativo} aoMudar={(v) => (palpite = v)} acoes={botoes} />
   {:else}
     <Quadro x={{ menor: ex?.x.menor ?? '', maior: ex?.x.maior ?? '' }} y={{ menor: ex?.y.menor ?? '', maior: ex?.y.maior ?? '' }}
       alvo={alvo as Ponto | null} palpite={palpite as Ponto | null} {interativo} aoMudar={(p) => (palpite = p)} />
+    <div class="ja-escala-acoes">{@render botoes()}</div>
+  {/if}
+{/snippet}
+
+{#snippet botoes()}
+  {#if etapa === 'dica'}
+    <button class="botao ja-botao-alto ja-botao-largo ja-ver-alvo" type="button"
+      onpointerdown={(e) => { e.preventDefault(); (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); vendoAlvo = true; vibrar(15); }} onpointerup={() => (vendoAlvo = false)} onpointerleave={() => (vendoAlvo = false)} onpointercancel={() => (vendoAlvo = false)}
+      oncontextmenu={(e) => e.preventDefault()} onkeydown={(e) => { if (e.key === ' ' || e.key === 'Enter') vendoAlvo = true; }} onkeyup={() => (vendoAlvo = false)}>
+      <Icone nome={vendoAlvo ? 'eye' : 'eye-off'} /><span>{vendoAlvo ? 'Solte para esconder' : 'Segure para ver o alvo'}</span>
+    </button>
+    <button class="botao botao-primario ja-botao-alto ja-botao-largo" type="button" onclick={() => { vendoAlvo = false; etapa = 'palpite'; }}><Icone nome="message-circle" /><span>Já dei a dica</span></button>
+  {:else if etapa === 'palpite'}
+    <button class="botao botao-primario ja-botao-alto ja-botao-largo" type="button" disabled={palpite === null} onclick={confirmar}><Icone nome="check" /><span>Confirmar</span></button>
+  {:else if etapa === 'revelado'}
+    {#if tipo === 'termometro'}<p class="ja-escala-ganho">{ganho === 0 ? 'Nenhum ponto' : `+${ganho}`}</p><p class="ja-dica ja-sem-margem ja-centro-texto">{ganho === 0 ? `para o Jogador ${lado + 1}` : `${ganho === 1 ? 'ponto' : 'pontos'} para o Jogador ${lado + 1}`}</p>{/if}
+    <button class="botao botao-primario ja-botao-alto ja-botao-largo" type="button" onclick={proxima}>
+      <Icone nome={atual + 1 >= rodadas.length ? 'trophy' : 'arrow-right'} /><span>{atual + 1 >= rodadas.length ? 'Ver o resultado' : 'Próxima rodada'}</span>
+    </button>
   {/if}
 {/snippet}
 
@@ -139,24 +158,12 @@
       {#if etapa === 'dica'}
         <p class="ja-escala-instrucao">Vez do Jogador {lado + 1}: dê a dica. Os outros não olham.</p>
         {@render escala(vendoAlvo ? r.alvo : null, false)}
-        <div class="ja-escala-acoes">
-          <button class="botao ja-botao-alto ja-botao-largo ja-ver-alvo" type="button"
-            onpointerdown={(e) => { e.preventDefault(); (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); vendoAlvo = true; vibrar(15); }} onpointerup={() => (vendoAlvo = false)} onpointerleave={() => (vendoAlvo = false)} onpointercancel={() => (vendoAlvo = false)}
-            oncontextmenu={(e) => e.preventDefault()} onkeydown={(e) => { if (e.key === ' ' || e.key === 'Enter') vendoAlvo = true; }} onkeyup={() => (vendoAlvo = false)}>
-            <Icone nome={vendoAlvo ? 'eye' : 'eye-off'} /><span>{vendoAlvo ? 'Solte para esconder' : 'Segure para ver o alvo'}</span>
-          </button>
-          <button class="botao botao-primario ja-botao-alto ja-botao-largo" type="button" onclick={() => { vendoAlvo = false; etapa = 'palpite'; }}><Icone nome="message-circle" /><span>Dei a dica</span></button>
-        </div>
       {:else if etapa === 'palpite'}
-        <p class="ja-escala-instrucao">{tipo === 'termometro' ? `Marque na escala onde está o alvo (vale para o Jogador ${lado + 1}).` : `Marque no quadro onde está o alvo (vale para o Jogador ${lado + 1}).`}</p>
+        <p class="ja-escala-instrucao">{tipo === 'termometro' ? `Arraste o marcador até onde está o alvo (vale para o Jogador ${lado + 1}).` : `Marque no quadro onde está o alvo (vale para o Jogador ${lado + 1}).`}</p>
         {@render escala(null, true)}
-        <button class="botao botao-primario ja-botao-alto ja-botao-largo" type="button" disabled={palpite === null} onclick={confirmar}><Icone nome="check" /><span>Revelar o alvo</span></button>
       {:else}
-        <p class="ja-escala-ganho">{ganho === 0 ? 'Nenhum ponto' : `+${ganho} ${ganho === 1 ? 'ponto' : 'pontos'} para o Jogador ${lado + 1}`}</p>
+        {#if tipo !== 'termometro'}<p class="ja-escala-ganho">{ganho === 0 ? 'Nenhum ponto' : `+${ganho} ${ganho === 1 ? 'ponto' : 'pontos'} para o Jogador ${lado + 1}`}</p>{:else}<p class="ja-escala-instrucao">Rodada do Jogador {lado + 1}</p>{/if}
         {@render escala(r.alvo, false)}
-        <button class="botao botao-primario ja-botao-alto ja-botao-largo" type="button" onclick={proxima}>
-          <Icone nome={atual + 1 >= rodadas.length ? 'trophy' : 'arrow-right'} /><span>{atual + 1 >= rodadas.length ? 'Ver o resultado' : 'Próxima rodada'}</span>
-        </button>
       {/if}
     {/if}
   </div>

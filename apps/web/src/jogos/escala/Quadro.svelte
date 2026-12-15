@@ -1,7 +1,7 @@
 <script lang="ts">
   /**
    * Quadro do Dois Eixos: horizontal (menor à esquerda, maior à direita) e vertical (menor embaixo, maior
-   * em cima), com grade leve, o ponto-alvo com os anéis de 4, 3, 2 e 1 ponto quando visível e as marcas.
+   * em cima), com grade leve, os anéis de 3, 2 e 1 ponto quando visível (sem o ponto branco no centro, 15/12/2026) e as marcas.
    * Tocar ou arrastar move o palpite. Coordenadas de 0 a 1 (y = 1 em cima).
    */
   import { RAIOS } from '@ja/nucleo-trivia/escala';
@@ -55,7 +55,6 @@
         {#each [...RAIOS].reverse() as r, k (k)}
           <circle class="ja-eixos-anel" data-p={k + 1} cx={alvo.x * 100} cy={(1 - alvo.y) * 100} r={r * 100} />
         {/each}
-        <circle class="ja-eixos-alvo" cx={alvo.x * 100} cy={(1 - alvo.y) * 100} r="1.6" />
       {/if}
     </svg>
     {#if y.maior}<span class="ja-eixos-rotulo ja-eixos-cima">{y.maior}</span>{/if}
