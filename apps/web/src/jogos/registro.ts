@@ -65,7 +65,6 @@ export const GRUPOS: GrupoJogos[] = [
       j('cobrinha', 'Cobrinha', 'Coma e cresça sem bater', 'arrows-move', '1', () => import('./cobrinha/Cobrinha.svelte')),
       j('despenca', 'Despenca', 'Encaixe as peças que caem e feche linhas', 'layout-grid', '1', () => import('./despenca/Despenca.svelte')),
       j('tijolos', 'Quebra-Tijolos', 'Rebata a bola e derrube a parede', 'arrows-move', '1', () => import('./tijolos/Tijolos.svelte')),
-      j('pinball', 'Pinball', 'Flippers, bumpers e três bolas', 'circle-dot', '1', () => import('./pinball/Pinball.svelte')),
     ],
   },
   {

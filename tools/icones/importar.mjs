@@ -15,7 +15,7 @@ export const USADOS = [
   'south-america', 'flying-flag', 'flag-objective', 'treasure-map', 'magnifying-glass', 'card-pickup', 'spider-alt', 'card-exchange',
   'card-play', 'poker-hand', 'ace', 'chess-knight', 'tic-tac-toe', 'pawn', 'backgammon', 'battleship', 'domino-tiles', 'rolling-dices',
   'rolling-dice-cup', 'brick-wall', 'secret-book', 'stairs-goal', 'card-draw', 'card-pick',
-  'snake', 't-brick', 'pinball-flipper', 'night-sleep',
+  'snake', 't-brick', 'night-sleep',
   // Categorias
   'brain', 'abacus', 'jigsaw-piece', 'open-book', 'graduate-cap', 'three-friends', 'world', 'card-joker', 'card-random', 'chess-queen', 'joystick',
 ];
