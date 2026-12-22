@@ -12,6 +12,7 @@ export const dominoMulti: JogoMulti<EstadoDomino, AcaoDomino, Record<string, str
   min: 2,
   max: 4,
   turno: 'sequencial',
+  oculto: true,
   opcoesPadrao: {},
   setup: (n, _o, semente) => novoDomino(n, semente),
   aplicarAcao(e, jogador, a) {

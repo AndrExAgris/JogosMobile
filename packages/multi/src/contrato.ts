@@ -4,9 +4,13 @@
  * para o disco) e as funções não guardam nada fora dele.
  *
  * "Assento" é o lugar do jogador na partida (0, 1, 2...), separado do aparelho: o host
- * guarda qual membro da sala ocupa cada assento. Na primeira versão, um aparelho tem um
- * assento; no futuro, um aparelho pode controlar dois, ou um bot ocupar um.
+ * guarda qual membro da sala ocupa cada assento. Um aparelho pode ter mais de um jogador
+ * (convidados, nos jogos sem nada escondido) e o host pode pôr o computador num lugar, nos
+ * jogos que têm `computador`.
  */
+
+/** Nível do computador num lugar da sala. */
+export type NivelComputador = 'facil' | 'medio' | 'dificil';
 
 /** Como os turnos andam. É informativo (a regra de quem pode agir fica em `aplicarAcao` e `vez`). */
 type ModeloTurno =
@@ -77,6 +81,20 @@ export interface JogoMulti<E = unknown, A = unknown, O extends Record<string, st
   automatica?(estado: E, recursos: unknown): A | null;
   /** Fase com tempo: o host é o relógio e, vencido o prazo, aplica `acao` como jogador -1. */
   prazo?(estado: E): { ms: number; acao: A } | null;
+  /**
+   * Cada jogador vê algo que os outros não podem ver (cartas na mão, navios, a palavra secreta):
+   * não dá para pôr dois jogadores no mesmo aparelho.
+   */
+  oculto?: boolean;
+  /**
+   * Lugar com o computador. `pedido` diz o que fazer na vez dele: uma ação direta (lançar os
+   * dados) ou o estado a mandar ao `jogarIA` do núcleo (com o id do jogo), que o app roda no
+   * Web Worker; `acao` transforma a resposta do `jogarIA` em ação.
+   */
+  computador?: {
+    pedido(estado: E, assento: number): { acao: A } | { ia: unknown };
+    acao(estado: E, assento: number, lance: unknown): A;
+  };
 }
 
 /** Qualquer jogo, para listas e registros. */

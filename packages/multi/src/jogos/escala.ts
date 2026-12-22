@@ -69,6 +69,7 @@ function criar(tipo: EstadoEscala['tipo']): JogoMulti<EstadoEscala, AcaoEscala, 
     min: 2,
     max: 8,
     turno: 'simultaneo',
+    oculto: true,
     opcoes: [
       { id: 'modo', titulo: 'Modo', valores: [{ id: 'frases', titulo: tipo === 'termometro' ? 'Com frases' : 'Com eixos' }, { id: 'livre', titulo: 'Livre (vocês inventam o tema)' }] },
       { id: 'voltas', titulo: 'Quantas vezes cada um dá a dica', valores: [{ id: '1', titulo: '1' }, { id: '2', titulo: '2' }] },

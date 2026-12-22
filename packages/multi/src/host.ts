@@ -5,7 +5,7 @@
  * jogo, iniciar e remover.
  */
 import { criarAleatorio } from '@ja/contrato';
-import { cabe, textoQuantidade, type FimPartida, type QualquerJogo } from './contrato.ts';
+import { cabe, textoQuantidade, type FimPartida, type NivelComputador, type QualquerJogo } from './contrato.ts';
 import {
   PROTOCOLO, codificar, decodificar,
   type CodigoErro, type InfoJogador, type MsgCliente, type MsgHost, type Partida, type Perfil, type Placar, type ResultadoSala, type Saguao, type Snapshot, type Sucessao,
@@ -35,9 +35,13 @@ interface Membro {
   latencias: number[];
   esperaVencida: boolean;
   cancelarEspera: (() => void) | null;
+  /** Jogador a mais no aparelho do membro `dono` (sem conexão própria). */
+  dono?: number;
+  /** Lugar com o computador (dono é o host). */
+  computador?: NivelComputador;
 }
 
-interface OpcoesHost {
+export interface OpcoesHost {
   /** Código da sala (vai no QR): o host só aceita quem o apresenta. */
   codigo: string;
   jogos: Record<string, QualquerJogo>;
@@ -55,6 +59,11 @@ interface OpcoesHost {
   aoSuperado?: () => void;
   /** Dados que só o host carrega, por jogo (ex.: banco de perguntas do Quiz), para `automatica`. */
   recursos?: (jogo: string) => unknown;
+  /**
+   * Lance do computador: chama o `jogarIA` do núcleo (no app, pelo Web Worker). Sem isso, a
+   * sala não aceita lugar com o computador.
+   */
+  pensar?: (jogo: string, estado: unknown, nivel: NivelComputador) => unknown;
 }
 
 export class Host {
@@ -83,6 +92,9 @@ export class Host {
   private fechado = false;
   private readonly aoSuperado?: () => void;
   private ordemAvisada = '';
+  private readonly pensar?: OpcoesHost['pensar'];
+  /** Versão do estado em que o computador está pensando (para não pedir duas vezes). */
+  private pensando: number | null = null;
 
   constructor(o: OpcoesHost) {
     this.codigo = o.codigo;
@@ -94,6 +106,7 @@ export class Host {
     this.mandato = 1;
     this.aoSuperado = o.aoSuperado;
     this.recursos = o.recursos;
+    this.pensar = o.pensar;
     if (o.continuar) this.retomar(o.continuar.snapshot, o.continuar.meuToken);
     this.vigiar();
   }
@@ -112,8 +125,12 @@ export class Host {
       this.membros.push({
         membro: j.membro, token, perfil: j.perfil, jogos: {}, host: token === meuToken, endereco: j.endereco,
         canal: null, seq: 0, conectado: false, ultimoSinal: 0, latencias: [], esperaVencida: false, cancelarEspera: null,
+        ...(j.dono !== undefined ? { dono: j.dono } : {}), ...(j.computador ? { computador: j.computador } : {}),
       });
     }
+    // O computador passa para o novo host (sem `pensar`, sai da sala).
+    const novoHost = this.membros.find((m) => m.host)?.membro;
+    for (const m of this.membros) if (m.computador && novoHost !== undefined) m.dono = novoHost;
     this.proximoMembro = Math.max(0, ...this.membros.map((m) => m.membro)) + 1;
     if (s.partida) {
       this.partida = { ...s.partida, pausada: true };
@@ -233,7 +250,7 @@ export class Host {
   /** Quem cai no meio da partida tem `espera` para voltar; depois, o host decide. */
   private comecarEspera(m: Membro) {
     this.pararEspera(m);
-    if (!this.partida?.assentos.includes(m.membro) || m.host) return;
+    if (!this.partida?.assentos.includes(m.membro) || m.host || m.dono !== undefined) return;
     m.cancelarEspera = this.relogio.depois(this.tempos.espera, () => {
       m.cancelarEspera = null;
       if (m.conectado || !this.partida?.assentos.includes(m.membro)) return;
@@ -253,7 +270,7 @@ export class Host {
     const passo = () => {
       if (this.fechado) return;
       const agora = this.relogio.agora();
-      for (const m of this.membros) if (m.conectado && agora - m.ultimoSinal > this.tempos.desconectado) this.marcarConexao(m, false);
+      for (const m of this.membros) if (m.dono === undefined && m.conectado && agora - m.ultimoSinal > this.tempos.desconectado) this.marcarConexao(m, false);
       // A ordem de sucessão mudou (latências): todos precisam saber quem assume.
       const ordem = this.ranking().map((r) => r.membro).join();
       if (ordem !== this.ordemAvisada) this.transmitirSaguao();
@@ -273,7 +290,9 @@ export class Host {
         }
         this.enviar(m, { t: 'vida', n: msg.n, envio: msg.envio });
         return;
-      case 'acao': return this.acao(m, msg.id, msg.acao);
+      case 'acao': return this.acao(m, msg.id, msg.acao, msg.assento);
+      case 'convidado': return this.convidado(m, msg.perfil, msg.computador);
+      case 'tirar-convidado': return this.tirarConvidado(m, msg.membro);
       case 'pedir-snapshot': this.enviar(m, { t: 'snapshot', snapshot: this.snapshot() }); return;
       case 'sair': return this.sair(m);
       case 'desistir': return this.desistir(m);
@@ -310,7 +329,15 @@ export class Host {
   private iniciar(m: Membro) {
     if (this.partida || !this.jogo) return;
     const jogo = this.jogos[this.jogo];
-    const presentes = this.membros.filter((x) => x.conectado);
+    const presentes = this.membros.filter((x) => this.presente(x));
+    if (jogo.oculto && presentes.some((x) => x.dono !== undefined && !x.computador)) {
+      this.enviar(m, { t: 'erro', codigo: 'jogo', texto: `${jogo.nome} esconde coisas de cada jogador: cada um precisa do próprio aparelho. Tire os jogadores a mais da sala ou escolha outro jogo.` });
+      return;
+    }
+    if (presentes.some((x) => x.computador) && (!jogo.computador || !this.pensar)) {
+      this.enviar(m, { t: 'erro', codigo: 'jogo', texto: `${jogo.nome} não tem computador. Tire o computador da sala para jogar.` });
+      return;
+    }
     if (!cabe(jogo, presentes.length)) {
       this.enviar(m, { t: 'erro', codigo: 'jogo', texto: `${jogo.nome} é para ${textoQuantidade(jogo)} jogadores.` });
       return;
@@ -327,16 +354,19 @@ export class Host {
     this.acoesSet.clear();
     this.prazoRestante = null;
     this.armarPrazo();
+    this.pensando = null;
     this.transmitir({ t: 'iniciar', partida: this.partidaParaEnvio()! });
     this.automatica();
+    this.vezDoComputador();
   }
 
-  private acao(m: Membro, id: string, acao: unknown) {
+  private acao(m: Membro, id: string, acao: unknown, pedido?: number) {
     if (typeof id !== 'string') return;
     if (this.acoesSet.has(id)) return; // reenviada depois de uma queda: já entrou
     const p = this.partida;
     if (!p) { this.enviar(m, { t: 'recusada', acaoId: id, motivo: 'Não há partida em andamento.' }); return; }
-    const assento = p.assentos.indexOf(m.membro);
+    // Aparelho com mais de um jogador diz por qual lugar joga; só vale um lugar dele.
+    const assento = typeof pedido === 'number' ? (this.controla(m, p.assentos[pedido]) ? pedido : -1) : p.assentos.indexOf(m.membro);
     if (assento < 0) { this.enviar(m, { t: 'recusada', acaoId: id, motivo: 'Você não está nesta partida.' }); return; }
     if (p.pausada) { this.enviar(m, { t: 'recusada', acaoId: id, motivo: 'A partida está pausada.' }); return; }
     const erro = this.aplicar(assento, acao, id);
@@ -362,8 +392,46 @@ export class Host {
     this.transmitir({ t: 'atualizacao', versao: p.versao, acaoId: id, assento, acao, estado: p.estado, restanteMs: p.restanteMs });
     const fim = jogo.fim(p.estado);
     if (fim) this.encerrarPartida(fim);
-    else this.automatica();
+    else { this.automatica(); this.vezDoComputador(); }
     return null;
+  }
+
+  /**
+   * Na vez de um lugar com o computador, pede o lance (`pensar`) e aplica depois de uma pausa
+   * curta. Se o estado mudou enquanto pensava, descarta.
+   */
+  private vezDoComputador() {
+    const p = this.partida;
+    if (!p || p.pausada || !this.pensar) return;
+    const jogo = this.jogos[p.jogo];
+    const comp = jogo.computador;
+    if (!comp) return;
+    const assento = jogo.vez(p.estado).find((a) => this.membros.find((x) => x.membro === p.assentos[a])?.computador);
+    if (assento === undefined || this.pensando === p.versao) return;
+    const nivel = this.membros.find((x) => x.membro === p.assentos[assento])!.computador!;
+    const versao = p.versao, inicio = this.relogio.agora();
+    this.pensando = versao;
+    const valida = () => this.partida === p && p.versao === versao;
+    const aplicar = (acao: unknown) => {
+      this.relogio.depois(Math.max(0, this.tempos.computador - (this.relogio.agora() - inicio)), () => {
+        if (!valida()) return;
+        this.pensando = null;
+        if (p.pausada) return; // ao voltar da pausa, pede de novo
+        if (this.aplicar(assento, acao, null)) {
+          // Lance recusado (não deveria acontecer): joga qualquer lance válido para a partida não parar.
+          const validas = jogo.jogadasValidas?.(p.estado, assento) ?? [];
+          if (validas.length) this.aplicar(assento, validas[0], null);
+        }
+      });
+    };
+    const falhou = () => { if (valida()) { this.pensando = null; this.relogio.depois(1000, () => this.vezDoComputador()); } };
+    let pedido;
+    try { pedido = comp.pedido(p.estado, assento); } catch { falhou(); return; }
+    if ('acao' in pedido) { aplicar(pedido.acao); return; }
+    const converter = (lance: unknown) => { if (valida()) aplicar(comp.acao(p.estado, assento, lance)); };
+    let r;
+    try { r = this.pensar(jogo.id, pedido.ia, nivel); } catch { falhou(); return; }
+    if (r instanceof Promise) r.then(converter, falhou); else converter(r);
   }
 
   /** Chegaram os recursos (ex.: o banco terminou de carregar): tenta de novo a ação automática. */
@@ -399,6 +467,7 @@ export class Host {
     });
     if (this.historico.length > 100) this.historico.shift();
     this.partida = null;
+    this.pensando = null;
     this.transmitir({ t: 'fim-partida', fim, placar: this.placar });
     this.transmitirSaguao();
   }
@@ -433,7 +502,7 @@ export class Host {
     this.transmitir({ t: 'atualizacao', versao: p.versao, acaoId: null, assento, acao: null, estado, restanteMs: p.restanteMs, assentos: p.assentos });
     const fim = jogo.fim(estado);
     if (fim) this.encerrarPartida(fim);
-    else { this.armarPrazo(); this.automatica(); }
+    else { this.armarPrazo(); this.automatica(); this.vezDoComputador(); }
   }
 
   /** Desistir: numa partida de 2, o outro vence; com mais gente, sai e a partida segue sem ele. */
@@ -453,8 +522,19 @@ export class Host {
       this.enviar(m, { t: 'erro', codigo: 'invalida', texto: 'O empate acabou de ser recusado. Dá para propor de novo daqui a pouco.' });
       return;
     }
-    p.empate = { de: assento, aceitos: [assento] };
+    if (p.assentos.some((a) => this.membros.find((x) => x.membro === a)?.computador)) {
+      this.enviar(m, { t: 'erro', codigo: 'invalida', texto: 'O computador não aceita empate.' });
+      return;
+    }
+    // Os lugares do mesmo aparelho propõem juntos.
+    p.empate = { de: assento, aceitos: this.assentosDe(m) };
     this.transmitir({ t: 'empate', proposta: p.empate });
+  }
+
+  /** Lugares da partida que este aparelho controla (o próprio e os jogadores a mais). */
+  private assentosDe(m: Membro): number[] {
+    const p = this.partida;
+    return p ? p.assentos.map((a, i) => (this.controla(m, a) ? i : -1)).filter((i) => i >= 0) : [];
   }
 
   private responderEmpate(m: Membro, aceita: boolean) {
@@ -468,7 +548,7 @@ export class Host {
       this.transmitir({ t: 'empate', proposta: null, recusaEmpate: p.versao });
       return;
     }
-    p.empate = { ...p.empate, aceitos: [...p.empate.aceitos, assento] };
+    p.empate = { ...p.empate, aceitos: [...new Set([...p.empate.aceitos, ...this.assentosDe(m)])] };
     const ativos = p.assentos.map((a, i) => (a >= 0 ? i : -1)).filter((i) => i >= 0);
     if (ativos.every((i) => p.empate!.aceitos.includes(i))) {
       this.encerrarPartida({ vencedores: [], empate: true, motivo: 'Empate combinado' });
@@ -477,9 +557,11 @@ export class Host {
     this.transmitir({ t: 'empate', proposta: p.empate });
   }
 
-  private remover(_m: Membro, alvo: number) {
+  private remover(m: Membro, alvo: number) {
     const x = this.membros.find((y) => y.membro === alvo);
     if (!x || x.host) return;
+    if (x.dono !== undefined) { this.tirarConvidado(m, alvo); return; }
+    for (const c of this.convidadosDe(x)) this.tirarConvidado(m, c.membro);
     this.pararEspera(x);
     this.abandono(x, `${x.perfil.apelido} foi removido da sala`, true);
     this.removidos.add(x.token);
@@ -493,12 +575,62 @@ export class Host {
 
   private sair(m: Membro) {
     if (m.host) { this.fechar('O host encerrou a sala.'); return; }
+    for (const c of this.convidadosDe(m)) this.tirarConvidado(m, c.membro);
     this.pararEspera(m);
     this.abandono(m);
     this.membros = this.membros.filter((y) => y !== m);
     const c = m.canal;
     m.canal = null;
     c?.fechar();
+    this.atualizarPausa();
+    this.transmitirSaguao();
+  }
+
+  /** Jogadores a mais do aparelho deste membro (sem o computador). */
+  private convidadosDe(m: Membro): Membro[] {
+    return this.membros.filter((x) => x.dono === m.membro && !x.computador);
+  }
+
+  /** O membro `alvo` joga por este aparelho (é ele mesmo ou um jogador a mais dele)? */
+  private controla(m: Membro, alvo: number | undefined): boolean {
+    if (alvo === undefined || alvo < 0) return false;
+    if (alvo === m.membro) return true;
+    const x = this.membros.find((y) => y.membro === alvo);
+    return !!x && x.dono === m.membro && !x.computador;
+  }
+
+  /** Está na sala de verdade: conectado; jogador a mais, se o aparelho dele está; computador, sempre. */
+  private presente(m: Membro): boolean {
+    if (m.computador) return true;
+    if (m.dono !== undefined) return !!this.membros.find((x) => x.membro === m.dono)?.conectado;
+    return m.conectado;
+  }
+
+  /** Mais um jogador no aparelho de `m`, ou (só o host) um lugar com o computador. */
+  private convidado(m: Membro, perfil: unknown, computador?: NivelComputador) {
+    const erro = (codigo: CodigoErro, texto: string) => this.enviar(m, { t: 'erro', codigo, texto });
+    if (this.partida) { erro('invalida', 'Espere a partida acabar para mudar os jogadores.'); return; }
+    if (computador !== undefined) {
+      if (!m.host) { erro('nao-host', 'Só o host pode pôr o computador na sala.'); return; }
+      if (!this.pensar || !['facil', 'medio', 'dificil'].includes(computador)) { erro('invalida', 'Este aparelho não tem computador.'); return; }
+    }
+    const pf = perfil as Perfil | undefined;
+    if (!pf || typeof pf.apelido !== 'string' || !pf.apelido.trim() || typeof pf.cor !== 'number') { erro('invalida', 'Jogador sem nome.'); return; }
+    if (this.membros.length >= this.max) { erro('invalida', `A sala está cheia (máximo de ${this.max}).`); return; }
+    this.membros.push({
+      membro: this.proximoMembro++, token: this.aleatorio(), perfil: { apelido: pf.apelido.trim().slice(0, 16), cor: pf.cor }, jogos: {}, host: false,
+      canal: null, seq: 0, conectado: true, ultimoSinal: this.relogio.agora(), latencias: [], esperaVencida: false, cancelarEspera: null,
+      dono: m.membro, ...(computador ? { computador } : {}),
+    });
+    this.transmitirSaguao();
+  }
+
+  /** Tira um jogador a mais (o dono ou o host). No meio da partida, conta como saída. */
+  private tirarConvidado(m: Membro, alvo: number) {
+    const x = this.membros.find((y) => y.membro === alvo && y.dono !== undefined);
+    if (!x || (x.dono !== m.membro && !m.host)) return;
+    this.abandono(x);
+    this.membros = this.membros.filter((y) => y !== x);
     this.atualizarPausa();
     this.transmitirSaguao();
   }
@@ -518,11 +650,12 @@ export class Host {
   private atualizarPausa() {
     const p = this.partida;
     if (!p) return;
-    const pausada = p.assentos.some((a) => a >= 0 && !this.membros.find((x) => x.membro === a)?.conectado);
+    const pausada = p.assentos.some((a) => { const x = this.membros.find((y) => y.membro === a); return a >= 0 && (!x || !this.presente(x)); });
     if (pausada === p.pausada) return;
     p.pausada = pausada;
     if (pausada) this.cancelarPrazo(); else this.armarPrazo();
     this.transmitir({ t: 'pausa', pausada, restanteMs: p.restanteMs });
+    if (!pausada) this.vezDoComputador();
   }
 
   private cancelarPrazo() {
@@ -556,13 +689,14 @@ export class Host {
   private jogosComuns(): string[] {
     // Depois de uma troca de host, quem ainda não voltou não sabe dizer os jogos: conta só quem está.
     return Object.values(this.jogos)
-      .filter((j) => this.membros.every((m) => !m.conectado && !Object.keys(m.jogos).length ? true : m.jogos[j.id] === j.versao))
+      .filter((j) => this.membros.every((m) => m.dono !== undefined || (!m.conectado && !Object.keys(m.jogos).length) || m.jogos[j.id] === j.versao))
       .map((j) => j.id);
   }
 
   private infoJogadores(): InfoJogador[] {
     return this.membros.map((m) => ({
-      membro: m.membro, perfil: m.perfil, conectado: m.conectado, host: m.host, endereco: m.endereco, esperaVencida: m.esperaVencida || undefined,
+      membro: m.membro, perfil: m.perfil, conectado: this.presente(m), host: m.host, endereco: m.endereco, esperaVencida: m.esperaVencida || undefined,
+      ...(m.dono !== undefined ? { dono: m.dono } : {}), ...(m.computador ? { computador: m.computador } : {}),
       latencia: m.latencias.length ? Math.round(m.latencias.reduce((a, b) => a + b, 0) / m.latencias.length) : null,
     }));
   }
@@ -591,7 +725,7 @@ export class Host {
   private ranking(): Snapshot['ranking'] {
     const ordem = new Map(this.membros.map((m, i) => [m.membro, i]));
     return this.infoJogadores()
-      .filter((j) => !j.host)
+      .filter((j) => !j.host && j.dono === undefined)
       .sort((a, b) => Number(b.conectado) - Number(a.conectado) || (a.latencia ?? Infinity) - (b.latencia ?? Infinity) || ordem.get(a.membro)! - ordem.get(b.membro)!)
       .map((j) => ({ membro: j.membro, endereco: j.endereco, latencia: j.latencia }));
   }

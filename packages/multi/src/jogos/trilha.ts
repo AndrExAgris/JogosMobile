@@ -51,4 +51,5 @@ export const trilhaMulti: JogoMulti<EstadoTrilhaMulti, AcaoTrilha> = {
     if (fase(e) === 'colocar') return e.casas.flatMap((c, i) => (c ? [] : [{ tipo: 'colocar' as const, i }]));
     return e.casas.flatMap((c, de) => (c === e.vez ? destinos(e, de).map((para) => ({ tipo: 'mover' as const, de, para })) : []));
   },
+  computador: { pedido: (e) => ({ ia: e }), acao: (_e, _a, l) => l as AcaoTrilha },
 };

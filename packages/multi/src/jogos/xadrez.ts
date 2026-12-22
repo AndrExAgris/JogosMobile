@@ -26,4 +26,5 @@ export const xadrezMulti: JogoMulti<EstadoXadrez, AcaoXadrez> = {
   fim: (e) => (!e.fim ? null : e.fim.vencedor ? { vencedores: [e.fim.vencedor === 'b' ? 0 : 1], motivo: MOTIVOS[e.fim.tipo] } : { vencedores: [], empate: true, motivo: MOTIVOS[e.fim.tipo] }),
   jogadasValidas: (e, jogador) =>
     e.fim || (e.vez === 'b' ? 0 : 1) !== jogador ? [] : lancesXadrez(e).map((l) => ({ de: l.de, para: l.para, ...(l.promocao ? { promocao: l.promocao } : {}) })),
+  computador: { pedido: (e) => ({ ia: e }), acao: (_e, _a, l) => { const x = l as AcaoXadrez; return { de: x.de, para: x.para, ...(x.promocao ? { promocao: x.promocao } : {}) }; } },
 };

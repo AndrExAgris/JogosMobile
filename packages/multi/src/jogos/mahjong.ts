@@ -15,6 +15,7 @@ export const mahjongMulti: JogoMulti<EstadoMahjongMulti, AcaoMahjong, { nivel: s
   min: 2,
   max: 4,
   turno: 'sequencial',
+  oculto: true,
   opcoes: [{ id: 'nivel', titulo: 'Computador nos lugares vazios', valores: [{ id: 'facil', titulo: 'Fácil' }, { id: 'medio', titulo: 'Médio' }, { id: 'dificil', titulo: 'Difícil' }] }],
   opcoesPadrao: { nivel: 'medio' },
   setup: (n, o, semente) => ({

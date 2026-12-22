@@ -15,6 +15,7 @@ export const trucoMulti: JogoMulti<EstadoTruco, AcaoTruco, Record<string, string
   quantidades: [2, 4],
   duplas: true,
   turno: 'sequencial',
+  oculto: true,
   opcoesPadrao: {},
   setup: (n, _o, semente) => novoTruco(n === 4 ? 4 : 2, semente),
   aplicarAcao(e, jogador, a) {

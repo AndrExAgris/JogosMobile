@@ -31,6 +31,7 @@ export const mentirosoMulti: JogoMulti<EstadoMentirosoMulti, AcaoMentiroso, { co
   min: 2,
   max: 6,
   turno: 'sequencial',
+  oculto: true,
   opcoes: [{ id: 'coringa', titulo: 'O 1', valores: [{ id: 'sim', titulo: 'É coringa' }, { id: 'nao', titulo: 'Sem coringa' }] }],
   opcoesPadrao: { coringa: 'sim' },
   setup: (n, o, semente) => ({ ...novoMentiroso(n, sorteio(semente, 0), o.coringa !== 'nao'), semente, rodada: 0, saiu: [] }),

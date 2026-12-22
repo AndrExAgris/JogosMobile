@@ -29,4 +29,5 @@ export const reversiMulti: JogoMulti<EstadoReversiMulti, AcaoReversi> = {
     return a === b ? { vencedores: [], empate: true, motivo } : { vencedores: [a > b ? 0 : 1], motivo };
   },
   jogadasValidas: (e, jogador) => (e.fim || e.vez !== jogador + 1 ? [] : lancesReversi(e).map((i) => ({ i }))),
+  computador: { pedido: (e) => ({ ia: e }), acao: (_e, _a, l) => ({ i: l as number }) },
 };

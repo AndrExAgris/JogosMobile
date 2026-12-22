@@ -12,6 +12,7 @@ export const canastraMulti: JogoMulti<EstadoCanastra, AcaoCanastra, Record<strin
   min: 4,
   max: 4,
   turno: 'sequencial',
+  oculto: true,
   opcoesPadrao: {},
   setup: (_n, _o, semente) => novaCanastra(semente),
   aplicarAcao(e, jogador, a) {

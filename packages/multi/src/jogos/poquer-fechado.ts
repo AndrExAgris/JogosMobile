@@ -12,6 +12,7 @@ export const poquerFechadoMulti: JogoMulti<EstadoFechado, AcaoFechado, Record<st
   min: 2,
   max: 6,
   turno: 'sequencial',
+  oculto: true,
   opcoesPadrao: {},
   setup: (n, _o, semente) => novoFechado(n, semente),
   aplicarAcao(e, jogador, a) {

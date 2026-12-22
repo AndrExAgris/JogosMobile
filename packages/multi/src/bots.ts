@@ -6,7 +6,7 @@
 import { criarAleatorio } from '@ja/contrato';
 import { Cliente } from './cliente.ts';
 import type { FimPartida, QualquerJogo } from './contrato.ts';
-import { Host } from './host.ts';
+import { Host, type OpcoesHost } from './host.ts';
 import { RedeMemoria, RelogioFalso } from './memoria.ts';
 
 interface OpcoesBots {
@@ -33,13 +33,13 @@ interface ResultadoBots {
 
 const ENDERECO = '10.0.0.1:8765';
 
-export function montarSala(jogos: Record<string, QualquerJogo>, jogadores: number, semente: string, recursos?: (jogo: string) => unknown) {
+export function montarSala(jogos: Record<string, QualquerJogo>, jogadores: number, semente: string, recursos?: (jogo: string) => unknown, pensar?: OpcoesHost['pensar']) {
   const rede = new RedeMemoria();
   const relogio = new RelogioFalso();
   const rnd = criarAleatorio(semente);
   let n = 0;
   const aleatorio = () => `${semente}-${++n}-${rnd.bits31().toString(36)}`;
-  const host = new Host({ codigo: 'sala', jogos, relogio, aleatorio, recursos });
+  const host = new Host({ codigo: 'sala', jogos, relogio, aleatorio, recursos, pensar });
   rede.servir(ENDERECO, (c) => host.aceitar(c, false));
   const clientes: Cliente[] = [];
   for (let i = 0; i < jogadores; i++) {

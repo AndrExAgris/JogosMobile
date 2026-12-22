@@ -63,6 +63,7 @@ export const impostorMulti: JogoMulti<EstadoImpostor, AcaoImpostor, { tema: stri
   min: 3,
   max: 8,
   turno: 'simultaneo',
+  oculto: true,
   opcoes: [
     { id: 'tema', titulo: 'Tema', valores: TEMAS },
     { id: 'impostores', titulo: 'Impostores (2 só com 6 ou mais)', valores: [{ id: '1', titulo: '1' }, { id: '2', titulo: '2' }] },

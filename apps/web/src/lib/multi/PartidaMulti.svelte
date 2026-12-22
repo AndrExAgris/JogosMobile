@@ -23,11 +23,17 @@
   const jogo = $derived(JOGOS_MULTI[partida.jogo]);
   const terminou = $derived(fim !== undefined);
   const membro = $derived(v?.membro ?? null);
-  const assento = $derived(membro === null ? -1 : partida.assentos.indexOf(membro));
+  /** Lugar do dono do aparelho. */
+  const proprio = $derived(membro === null ? -1 : partida.assentos.indexOf(membro));
   const perfis = $derived(partida.assentos.map((m) => v?.saguao?.jogadores.find((j) => j.membro === m)));
-  const nomes = $derived(perfis.map((p, i) => (partida.assentos[i] < 0 ? 'Saiu' : (p?.perfil.apelido ?? `Jogador ${i + 1}`) + (i === assento ? ' (você)' : ''))));
-  const nomesCurtos = $derived(perfis.map((p, i) => (i === assento ? 'Você' : partida.assentos[i] < 0 ? 'Saiu' : (p?.perfil.apelido ?? `Jogador ${i + 1}`))));
+  /** Lugares deste aparelho: o próprio e os dos jogadores a mais (passando o celular). */
+  const meus = $derived(partida.assentos.map((m, i) => (m >= 0 && (m === membro || (membro !== null && perfis[i]?.dono === membro && !perfis[i]?.computador)) ? i : -1)).filter((i) => i >= 0));
+  const variosAqui = $derived(meus.length > 1);
   const vez = $derived(terminou ? [] : jogo.vez(partida.estado));
+  /** Lugar mostrado e por onde se joga: com vários no aparelho, o de quem está na vez. */
+  const assento = $derived(variosAqui ? (meus.find((a) => vez.includes(a)) ?? (proprio >= 0 ? proprio : meus[0])) : proprio);
+  const nomes = $derived(perfis.map((p, i) => (partida.assentos[i] < 0 ? 'Saiu' : (p?.perfil.apelido ?? `Jogador ${i + 1}`) + (i === proprio && !variosAqui ? ' (você)' : ''))));
+  const nomesCurtos = $derived(perfis.map((p, i) => (i === assento && !variosAqui ? 'Você' : partida.assentos[i] < 0 ? 'Saiu' : (p?.perfil.apelido ?? `Jogador ${i + 1}`))));
   const minhaVez = $derived(!terminou && !partida.pausada && vez.includes(assento));
   /*
    * Histórico do jogo (13/12/2026): a partida que termina com quem estava nela entra nas estatísticas do jogo,
@@ -37,10 +43,10 @@
   const abertaEm = Date.now();
   let registrada = false;
   $effect(() => {
-    if (!terminou || registrada || assento < 0 || !fim) return;
+    if (!terminou || registrada || proprio < 0 || !fim) return;
     registrada = true;
     if (fim.semVencedor) return;
-    const r = fim.empate || !fim.vencedores.length ? 'empate' : fim.vencedores.includes(assento) ? 'vitoria' : 'derrota';
+    const r = fim.empate || !fim.vencedores.length ? 'empate' : fim.vencedores.includes(proprio) ? 'vitoria' : 'derrota';
     void registrarHistorico(ID_CATALOGO[partida.jogo] ?? partida.jogo, r, Date.now() - abertaEm).catch(() => {});
   });
   const caidos = $derived(perfis.filter((p) => p && !p.conectado).map((p) => p!.perfil.apelido));
@@ -55,7 +61,7 @@
   let dialogoDesistir = $state<HTMLDialogElement>();
   const ativos = $derived(partida.assentos.filter((a) => a >= 0).length);
   const proposta = $derived(terminou ? null : partida.empate ?? null);
-  const souDaPartida = $derived(assento >= 0 && !terminou);
+  const souDaPartida = $derived(proprio >= 0 && !terminou);
   /** Recusado há pouco: espera dois lances para propor de novo. */
   const podePropor = $derived(souDaPartida && !proposta && (partida.recusaEmpate === undefined || partida.versao >= partida.recusaEmpate + 2));
   const nomeDe = (a: number) => perfis[a]?.perfil.apelido ?? `Jogador ${a + 1}`;
@@ -78,7 +84,7 @@
   }
 
   const textoVez = $derived(
-    terminou ? '' : partida.pausada ? '' : minhaVez ? 'Sua vez' : vez.length === 1 ? `Vez de ${perfis[vez[0]]?.perfil.apelido ?? 'outro jogador'}` : vez.length ? 'Esperando os outros' : '',
+    terminou ? '' : partida.pausada ? '' : minhaVez ? (variosAqui ? `Vez de ${nomeDe(assento)}` : 'Sua vez') : vez.length === 1 ? `Vez de ${perfis[vez[0]]?.perfil.apelido ?? 'outro jogador'}` : vez.length ? 'Esperando os outros' : '',
   );
 
   const resultado = $derived.by(() => {
@@ -86,9 +92,14 @@
     if (!fim) return { tipo: 'info', tipoFim: 'info' as const, titulo: 'Partida encerrada', texto: 'A partida acabou sem resultado.' };
     if (fim.semVencedor) return { tipo: 'info', tipoFim: 'info' as const, titulo: 'Partida encerrada', texto: fim.motivo ?? 'A partida acabou sem vencedor.' };
     if (fim.empate || !fim.vencedores.length) return { tipo: 'info', tipoFim: 'empate' as const, titulo: 'Empate', texto: fim.motivo ?? '' };
-    const venci = fim.vencedores.includes(assento);
     const nomesV = fim.vencedores.map((a) => perfis[a]?.perfil.apelido ?? `Jogador ${a + 1}`).join(' e ');
-    return { tipo: venci ? 'sucesso' : 'info', tipoFim: venci ? ('vitoria' as const) : assento >= 0 ? ('derrota' as const) : ('info' as const), titulo: venci ? 'Você venceu!' : `${nomesV} venceu`, texto: fim.motivo ?? '' };
+    // Vários no aparelho: diz quem venceu pelo nome.
+    if (variosAqui) {
+      const daqui = fim.vencedores.some((a) => meus.includes(a));
+      return { tipo: daqui ? 'sucesso' : 'info', tipoFim: daqui ? ('vitoria' as const) : ('derrota' as const), titulo: `${nomesV} venceu`, texto: fim.motivo ?? '' };
+    }
+    const venci = fim.vencedores.includes(proprio);
+    return { tipo: venci ? 'sucesso' : 'info', tipoFim: venci ? ('vitoria' as const) : proprio >= 0 ? ('derrota' as const) : ('info' as const), titulo: venci ? 'Você venceu!' : `${nomesV} venceu`, texto: fim.motivo ?? '' };
   });
 </script>
 
@@ -116,11 +127,11 @@
       <Tabuleiro estado={partida.estado} visao={jogo.visao(partida.estado, assento)} {assento} {minhaVez} {agir} {terminou} nomes={nomesCurtos} />
     {/if}
     {#if proposta}
-      {const jaAceitei = $derived(proposta.aceitos.includes(assento))}
+      {const jaAceitei = $derived(proposta.aceitos.includes(proprio))}
       <div class="aviso" role="alert">
         <Icone nome="scale" />
         <div>
-          <p class="aviso-titulo">{proposta.de === assento ? 'Você propôs empate' : `${nomeDe(proposta.de)} propôs empate`}</p>
+          <p class="aviso-titulo">{proposta.de === proprio ? 'Você propôs empate' : `${nomeDe(proposta.de)} propôs empate`}</p>
           <p>{jaAceitei ? (ativos > 2 ? `Esperando os outros (${proposta.aceitos.length} de ${ativos} aceitaram).` : 'Esperando a resposta.') : 'Se aceitar, a partida acaba e ninguém ganha vitória.'}</p>
         </div>
       </div>

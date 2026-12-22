@@ -59,6 +59,7 @@ export const coresMulti: JogoMulti<EstadoCores, AcaoCores, { voltas: string }> =
   min: 3,
   max: 10,
   turno: 'simultaneo',
+  oculto: true,
   opcoes: [{ id: 'voltas', titulo: 'Quantas vezes cada um dá a dica', valores: [{ id: '1', titulo: '1' }, { id: '2', titulo: '2' }] }],
   opcoesPadrao: { voltas: '1' },
   setup(n, o, semente) {

@@ -22,6 +22,7 @@ import { conectarWs } from './ws.ts';
 import { RedeSala, motivo, type DadosRede } from './rede.ts';
 import { servicoHost, telaLigada } from './aparelho.ts';
 import { perguntasDoQuiz } from '../banco.ts';
+import { gerarNoFundo } from '../jogo/gerar.ts';
 import type { Pergunta } from '@ja/nucleo-trivia/perguntas';
 
 /** Situação da reconexão, para a tela. */
@@ -152,6 +153,7 @@ class SalaApp {
     const host = new Host({
       codigo, jogos: JOGOS_MULTI,
       recursos: (jogo) => (jogo === 'quiz' ? this.bancoQuiz ?? undefined : undefined),
+      pensar: (jogo, estado, nivel) => gerarNoFundo('ia', [jogo, estado, nivel], 'ia'),
       continuar: continuar ? { snapshot: continuar.snapshot, meuToken: continuar.token } : undefined,
       aoSuperado: () => void this.rebaixar(),
     });

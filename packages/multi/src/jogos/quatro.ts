@@ -25,4 +25,5 @@ export const quatroMulti: JogoMulti<EstadoQuatro, AcaoQuatro> = {
   fim: (e) => (!e.vencedor ? null : e.vencedor === 'empate' ? { vencedores: [], empate: true, motivo: 'Tabuleiro cheio' } : { vencedores: [e.vencedor - 1], motivo: 'Quatro em linha' }),
   jogadasValidas: (e, jogador) =>
     e.vencedor || e.vez !== jogador + 1 ? [] : Array.from({ length: COLUNAS }, (_, coluna) => ({ coluna })).filter(({ coluna }) => !e.casas[coluna]),
+  computador: { pedido: (e) => ({ ia: e }), acao: (_e, _a, l) => ({ coluna: l as number }) },
 };

@@ -50,6 +50,7 @@ export const de1a10Multi: JogoMulti<EstadoDe1a10, AcaoDe1a10, { voltas: string }
   min: 3,
   max: 10,
   turno: 'simultaneo',
+  oculto: true,
   opcoes: [{ id: 'voltas', titulo: 'Quantas vezes cada um é o mestre', valores: [{ id: '1', titulo: '1' }, { id: '2', titulo: '2' }] }],
   opcoesPadrao: { voltas: '1' },
   setup(n, o, semente) {

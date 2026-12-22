@@ -13,6 +13,8 @@ export interface Tempos {
   espera: number;
   /** Tempo para o cliente alcançar o host ao entrar; passou disso, sugere "Criar rede". */
   alcancarHost: number;
+  /** Pausa mínima antes do lance do computador (para dar tempo de ver o lance anterior). */
+  computador: number;
 }
 
 export const TEMPOS: Tempos = {
@@ -21,4 +23,5 @@ export const TEMPOS: Tempos = {
   hostAusente: 15000,
   espera: 30000,
   alcancarHost: 5000,
+  computador: 600,
 };

@@ -4,7 +4,7 @@
  * próprio assento. Toda ação vai ao host com um identificador único e fica pendente até
  * voltar como atualização (ou recusa).
  */
-import type { FimPartida, QualquerJogo } from './contrato.ts';
+import type { FimPartida, NivelComputador, QualquerJogo } from './contrato.ts';
 import {
   PROTOCOLO, codificar, decodificar,
   type CodigoErro, type MsgCliente, type MsgHost, type Partida, type Perfil, type Placar, type Saguao, type Snapshot,
@@ -127,8 +127,36 @@ export class Cliente {
     return this.partida ? this.o.jogos[this.partida.jogo] ?? null : null;
   }
 
+  /** Membros que jogam por este aparelho: o próprio e os jogadores a mais dele. */
+  get meusMembros(): number[] {
+    if (this.membro === null) return [];
+    const extras = this.saguao?.jogadores.filter((j) => j.dono === this.membro && !j.computador).map((j) => j.membro) ?? [];
+    return [this.membro, ...extras];
+  }
+
+  /** Lugares da partida deste aparelho. */
+  get meusAssentos(): number[] {
+    const p = this.partida;
+    if (!p) return [];
+    const meus = this.meusMembros;
+    return p.assentos.map((a, i) => (meus.includes(a) ? i : -1)).filter((i) => i >= 0);
+  }
+
+  /**
+   * Lugar que este aparelho mostra e por onde joga: com mais de um jogador no aparelho, o que
+   * está na vez; senão, o próprio.
+   */
   get meuAssento(): number {
-    return this.partida && this.membro !== null ? this.partida.assentos.indexOf(this.membro) : -1;
+    const p = this.partida, j = this.jogo;
+    if (!p || this.membro === null) return -1;
+    const meus = this.meusAssentos;
+    if (meus.length > 1 && j) {
+      const vez = j.vez(p.estado);
+      const daVez = meus.find((a) => vez.includes(a));
+      if (daVez !== undefined) return daVez;
+    }
+    const proprio = p.assentos.indexOf(this.membro);
+    return proprio >= 0 ? proprio : (meus[0] ?? -1);
   }
 
   get souHost(): boolean {
@@ -162,9 +190,13 @@ export class Cliente {
     if ('erro' in r) return r.erro;
     const id = this.gerarId();
     this.pendentes.set(id, acao);
-    this.mandar({ t: 'acao', id, acao });
+    this.mandar({ t: 'acao', id, acao, ...(this.meusAssentos.length > 1 ? { assento } : {}) });
     return null;
   }
+
+  /** Mais um jogador neste aparelho, ou (host) um lugar com o computador no nível dado. */
+  convidar(perfil: Perfil, computador?: NivelComputador) { this.mandar({ t: 'convidado', perfil, ...(computador ? { computador } : {}) }); }
+  tirarConvidado(membro: number) { this.mandar({ t: 'tirar-convidado', membro }); }
 
   escolher(jogo: string | null, opcoes?: Record<string, string>) { this.mandar({ t: 'escolher', jogo, opcoes }); }
   iniciar() { this.mandar({ t: 'iniciar' }); }

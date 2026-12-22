@@ -44,4 +44,5 @@ export const damasMulti: JogoMulti<EstadoDamasMulti, AcaoDamas> = {
   vez: (e) => (acabou(e) ? [] : [e.vez - 1]),
   fim: (e) => (e.vencedor ? { vencedores: [e.vencedor - 1], motivo: 'O outro ficou sem lances' } : e.empate ? { vencedores: [], empate: true, motivo: `${LIMITE_SO_DAMAS} lances só de damas, sem captura` } : null),
   jogadasValidas: (e, jogador) => (acabou(e) || e.vez !== jogador + 1 ? [] : lancesDamas(e).map((l) => ({ de: l.de, caminho: l.caminho }))),
+  computador: { pedido: (e) => ({ ia: e }), acao: (_e, _a, l) => { const x = l as { de: number; caminho: number[] }; return { de: x.de, caminho: x.caminho }; } },
 };

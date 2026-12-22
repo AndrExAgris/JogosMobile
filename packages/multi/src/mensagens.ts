@@ -4,8 +4,10 @@
  * de uma queda não seja aplicada duas vezes.
  */
 
+import type { NivelComputador } from './contrato.ts';
+
 /** Versão do protocolo. Vai no QR; se não bater, o app pede para atualizar em vez de falhar no meio. */
-export const PROTOCOLO = 1;
+export const PROTOCOLO = 2;
 
 export interface Perfil {
   apelido: string;
@@ -27,6 +29,10 @@ export interface InfoJogador {
   endereco?: string;
   /** Caiu na partida e a espera pela volta acabou: o host decide entre esperar mais e remover. */
   esperaVencida?: boolean;
+  /** Jogador a mais no aparelho deste membro (joga pelo celular dele). */
+  dono?: number;
+  /** Lugar com o computador, no nível dado (o host joga por ele). */
+  computador?: NivelComputador;
 }
 
 /** Vitórias por jogo e por membro, enquanto a sala existir. */
@@ -125,7 +131,11 @@ export type MsgCliente =
       /** Ações já aplicadas nessa partida (para não aplicar de novo as reenviadas). */
       acoes?: string[];
     }
-  | { t: 'acao'; id: string; acao: unknown }
+  /** `assento`: em qual lugar do aparelho (quando ele tem mais de um jogador). */
+  | { t: 'acao'; id: string; acao: unknown; assento?: number }
+  /** Mais um jogador neste aparelho, ou (só o host) um lugar com o computador. */
+  | { t: 'convidado'; perfil: Perfil; computador?: NivelComputador }
+  | { t: 'tirar-convidado'; membro: number }
   | { t: 'vida'; n: number; envio: number; rtt?: number }
   | { t: 'escolher'; jogo: string | null; opcoes?: Record<string, string> }
   | { t: 'iniciar' }

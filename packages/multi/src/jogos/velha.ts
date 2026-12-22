@@ -26,4 +26,5 @@ export const velhaMulti: JogoMulti<EstadoVelha, AcaoVelha, { modo: string }> = {
   vez: (e) => (e.vencedor ? [] : [e.vez - 1]),
   fim: (e) => (!e.vencedor ? null : e.vencedor === 'empate' ? { vencedores: [], empate: true, motivo: 'Deu velha' } : { vencedores: [e.vencedor - 1], motivo: 'Três em linha' }),
   jogadasValidas: (e, jogador) => (e.vencedor || e.vez !== jogador + 1 ? [] : lancesVelha(e).map((i) => ({ i }))),
+  computador: { pedido: (e) => ({ ia: e }), acao: (_e, _a, l) => ({ i: l as number }) },
 };

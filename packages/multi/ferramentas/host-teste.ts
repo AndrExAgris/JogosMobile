@@ -3,9 +3,10 @@
  * jogador do host, que escolhe o jogo, começa quando alguém entra e joga ao acaso.
  * Serve para testar o app (ou o site em modo de desenvolvimento) sem dois celulares.
  *
- *   pnpm --filter @ja/multi host-teste [jogo] [robôs extras]
+ *   pnpm --filter @ja/multi host-teste [jogo] [robôs extras] [mínimo para começar]
  */
 import { CATEGORIAS } from '@ja/nucleo-trivia/perguntas';
+import { jogarIA } from '@ja/nucleo-tabuleiro/ia';
 import { networkInterfaces } from 'node:os';
 import { WebSocketServer, type WebSocket } from 'ws';
 import { Cliente } from '../src/cliente.ts';
@@ -21,7 +22,7 @@ const codigo = 'teste';
 /** Perguntas de mentira para o Quiz (o banco de verdade fica no app). */
 const BANCO_FALSO = CATEGORIAS.flatMap((c) => Array.from({ length: 40 }, (_, i) => ({ c, t: `t${i % 4}`, d: 1 + (i % 5), p: `Pergunta ${i + 1} de ${c}?`, r: 'Certa', e: ['Errada 1', 'Errada 2', 'Errada 3'] })));
 
-const host = new Host({ recursos: (j) => (j === 'quiz' ? BANCO_FALSO : undefined), codigo, jogos: JOGOS_MULTI });
+const host = new Host({ recursos: (j) => (j === 'quiz' ? BANCO_FALSO : undefined), codigo, jogos: JOGOS_MULTI, pensar: (jogo, estado, nivel) => jogarIA(jogo, estado, nivel) });
 
 const ws = new WebSocketServer({ port: PORTA });
 ws.on('connection', (sock: WebSocket, req) => {
@@ -54,7 +55,7 @@ function robo(nome: string, cor: number, ehHost: boolean) {
       if (!ehHost) return;
       const presentes = s.jogadores.filter((j) => j.conectado).length;
       if (s.jogo !== jogo && s.jogosComuns.includes(jogo)) bot.escolher(jogo);
-      else if (s.jogo === jogo && presentes >= Math.max(JOGOS_MULTI[jogo].min, extras + 2) && !bot.ultimaPartida) setTimeout(() => bot.iniciar(), 800);
+      else if (s.jogo === jogo && presentes >= Math.max(JOGOS_MULTI[jogo].min, extras + 2, minimo) && !bot.ultimaPartida) setTimeout(() => bot.iniciar(), 800);
       return;
     }
     if (bot.minhaVez && !bot.temPendentes && !pensando) {
@@ -70,6 +71,8 @@ function robo(nome: string, cor: number, ehHost: boolean) {
 }
 /** Robôs além do host (segundo argumento): para jogos de 3 ou mais. */
 const extras = Number(process.argv[3] ?? 0);
+/** Mínimo de jogadores na sala para o robô começar (terceiro argumento). */
+const minimo = Number(process.argv[4] ?? 0);
 robo('Robô', 5, true);
 for (let i = 0; i < extras; i++) robo(`Robô ${i + 2}`, 6 + i, false);
 

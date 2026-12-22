@@ -41,4 +41,5 @@ export const goMulti: JogoMulti<EstadoGoMulti, AcaoGo, { lado: string }> = {
     // Os bots passam de vez em quando (e sempre, quando não há onde jogar).
     return r.length ? [...r, ...(r.length < 10 ? [{ passar: true as const }] : [])] : [{ passar: true }];
   },
+  computador: { pedido: (e) => ({ ia: e }), acao: (_e, _a, l) => ((l as number) < 0 ? { passar: true } : { i: l as number }) },
 };

@@ -151,6 +151,7 @@ export const cidadeMulti: JogoMulti<EstadoCidade, AcaoCidade, { tema: string; mi
   min: 5,
   max: 16,
   turno: 'simultaneo',
+  oculto: true,
   opcoes: [
     { id: 'tema', titulo: 'Tema', valores: [{ id: 'assassino', titulo: 'Assassino' }, { id: 'lobisomem', titulo: 'Lobisomem' }, { id: 'bruxa', titulo: 'Bruxa' }] },
     { id: 'minutos', titulo: 'Discussão de dia', valores: [{ id: '2', titulo: '2 min' }, { id: '3', titulo: '3 min' }, { id: '5', titulo: '5 min' }] },

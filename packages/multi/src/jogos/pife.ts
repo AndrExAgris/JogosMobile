@@ -12,6 +12,7 @@ export const pifeMulti: JogoMulti<EstadoPife, AcaoPife, Record<string, string>, 
   min: 2,
   max: 4,
   turno: 'sequencial',
+  oculto: true,
   opcoesPadrao: {},
   setup: (n, _o, semente) => novoPife(n, semente),
   aplicarAcao(e, jogador, a) {

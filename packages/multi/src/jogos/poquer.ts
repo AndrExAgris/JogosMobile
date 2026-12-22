@@ -13,6 +13,7 @@ export const poquerMulti: JogoMulti<EstadoPoquer, AcaoPoquer, Record<string, str
   min: 2,
   max: 8,
   turno: 'sequencial',
+  oculto: true,
   opcoesPadrao: {},
   setup: (n, _o, semente) => novoPoquer(n, semente),
   aplicarAcao(e, jogador, a) {

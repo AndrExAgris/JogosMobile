@@ -6,7 +6,7 @@
    */
   import { Icone } from '@ja/ui';
   import { JOGOS_MULTI } from '@ja/multi/jogos';
-  import { cabe as cabeNoJogo, textoQuantidade, type QualquerJogo } from '@ja/multi';
+  import { cabe as cabeNoJogo, textoQuantidade, type NivelComputador, type QualquerJogo } from '@ja/multi';
   import Tela from '../../lib/Tela.svelte';
   import { ir } from '../../lib/rotas.svelte.ts';
   import { sala } from '../../lib/multi/sala.svelte.ts';
@@ -17,6 +17,7 @@
   import AvisoConexao from '../../lib/multi/AvisoConexao.svelte';
   import Miniatura from '../../jogos/Miniatura.svelte';
   import Dialogo from '../../lib/jogo/Dialogo.svelte';
+  import { CORES } from '../../lib/multi/perfil.svelte.ts';
 
   const c = $derived(sala.vista);
   const saguao = $derived(c?.saguao ?? null);
@@ -25,7 +26,35 @@
   const presentes = $derived(saguao?.jogadores.filter((j) => j.conectado).length ?? 0);
   /** Jogos que todos têm (na mesma versão); os que não comportam quem está na sala ficam apagados. */
   const comuns = $derived(Object.values(JOGOS_MULTI).filter((j) => saguao?.jogosComuns.includes(j.id)));
-  const cabe = (j: QualquerJogo) => cabeNoJogo(j, presentes);
+  const extras = $derived(saguao?.jogadores.filter((j) => j.dono !== undefined && !j.computador).length ?? 0);
+  const computadores = $derived(saguao?.jogadores.filter((j) => j.computador).length ?? 0);
+  /** O jogo comporta quem está na sala: quantidade, jogadores a mais num aparelho (só sem nada escondido) e computador (só nos que têm). */
+  const cabe = (j: QualquerJogo) => cabeNoJogo(j, presentes) && !(extras && j.oculto) && !(computadores && !j.computador);
+  /** Por que o jogo não dá com esta sala (para a grade de jogos). */
+  const porque = (j: QualquerJogo) =>
+    !cabeNoJogo(j, presentes) ? '' : extras && j.oculto ? 'Cada um no seu aparelho' : computadores && !j.computador ? 'Sem computador' : '';
+  const NIVEIS: { id: NivelComputador; titulo: string }[] = [{ id: 'facil', titulo: 'Fácil' }, { id: 'medio', titulo: 'Médio' }, { id: 'dificil', titulo: 'Difícil' }];
+  let adicionar = $state<'' | 'jogador' | 'computador'>('');
+  let nomeExtra = $state('');
+  let nivelComputador = $state<NivelComputador>('medio');
+  function abrirAdicionar(tipo: 'jogador' | 'computador') {
+    nomeExtra = tipo === 'jogador' ? `Jogador ${(saguao?.jogadores.length ?? 0) + 1}` : '';
+    adicionar = tipo;
+  }
+  function confirmarAdicionar() {
+    const cor = ((saguao?.jogadores.length ?? 0) * 3 + 1) % CORES;
+    if (adicionar === 'computador') {
+      const n = NIVEIS.find((x) => x.id === nivelComputador)!.titulo;
+      cliente?.convidar({ apelido: computadores ? `Computador ${computadores + 1} (${n})` : `Computador (${n})`, cor }, nivelComputador);
+    } else if (nomeExtra.trim()) {
+      cliente?.convidar({ apelido: nomeExtra.trim(), cor });
+    } else return;
+    adicionar = '';
+  }
+  const descricao = (j: NonNullable<typeof saguao>['jogadores'][number]) =>
+    j.computador ? `Computador, ${NIVEIS.find((x) => x.id === j.computador)?.titulo.toLowerCase()}`
+    : j.dono !== undefined ? `No aparelho de ${saguao?.jogadores.find((x) => x.membro === j.dono)?.perfil.apelido ?? 'outro jogador'}`
+    : j.host ? 'Host' : j.conectado ? 'Conectado' : 'Sem conexão';
   const disponiveis = $derived(comuns.filter(cabe));
   const partidas = $derived(saguao?.historico?.length ?? 0);
   const escolhido = $derived(saguao?.jogo ? JOGOS_MULTI[saguao.jogo] : null);
@@ -95,17 +124,26 @@
               <Avatar perfil={j.perfil} tamanho={36} />
               <span class="linha-texto">
                 <span class="linha-titulo">{j.perfil.apelido}{j.membro === c.membro ? ' (você)' : ''}</span>
-                <span class="linha-descricao">{j.host ? 'Host' : j.conectado ? 'Conectado' : 'Sem conexão'}</span>
+                <span class="linha-descricao">{descricao(j)}</span>
               </span>
               {#if j.host}<Icone nome="crown" classe="ja-sala-host" />{/if}
+              {#if j.computador}<Icone nome="robot" />{/if}
               {#if !j.conectado}<span class="etiqueta" data-cor="aviso"><Icone nome="plug-connected-x" pequeno />Caiu</span>{/if}
-              {#if souHost && !j.host}
+              {#if j.dono !== undefined && (souHost || j.dono === c.membro) && !c.partida}
+                <button class="botao botao-terciario botao-icone" type="button" aria-label="Tirar {j.perfil.apelido}" title="Tirar {j.perfil.apelido}" onclick={() => cliente?.tirarConvidado(j.membro)}><Icone nome="x" /></button>
+              {:else if souHost && !j.host && j.dono === undefined}
                 <button class="botao botao-terciario botao-icone" type="button" aria-label="Remover {j.perfil.apelido}" title="Remover {j.perfil.apelido}" onclick={() => cliente?.remover(j.membro)}><Icone nome="x" /></button>
               {/if}
             </div>
           {/each}
         </div>
       </section>
+      {#if c.situacao === 'conectado'}
+        <div class="grupo-acoes">
+          <button class="botao" type="button" onclick={() => abrirAdicionar('jogador')}><Icone nome="user-plus" /><span>Jogador neste aparelho</span></button>
+          {#if souHost}<button class="botao" type="button" onclick={() => abrirAdicionar('computador')}><Icone nome="robot" /><span>Computador</span></button>{/if}
+        </div>
+      {/if}
       <div class="grupo-acoes">
         <button data-od-navega class="botao" type="button" onclick={() => ir('/multi/placar')}><Icone nome="trophy" /><span>Placar{partidas ? ` (${partidas} ${partidas === 1 ? 'partida' : 'partidas'})` : ''}</span></button>
       </div>
@@ -116,7 +154,7 @@
           {#if presentes < 2}
             <p class="ui texto-2 ja-sem-margem">Esperando mais alguém entrar na sala.</p>
           {:else if !disponiveis.length}
-            <p class="ui texto-2 ja-sem-margem">Nenhum jogo comporta esse número de jogadores ainda.</p>
+            <p class="ui texto-2 ja-sem-margem">Nenhum jogo comporta esses jogadores ainda.</p>
           {/if}
           {#if escolhido}
             <div class="ja-sala-escolhido">
@@ -185,7 +223,7 @@
                 <button class="ja-sala-jogo" type="button" role="radio" aria-checked={saguao.jogo === j.id} disabled={!cabe(j)} onclick={() => { cliente?.escolher(j.id); folha = ''; }}>
                   <span class="ja-icone-jogo"><Miniatura id={item?.id ?? j.id} icone={item?.icone ?? 'device-gamepad-2'} /></span>
                   <span class="ja-sala-jogo-nome">{j.nome}</span>
-                  <span class="ja-sala-jogo-qtd">{textoQuantidade(j)}{j.min === j.max && !j.quantidades ? ' jogadores' : ''}</span>
+                  <span class="ja-sala-jogo-qtd">{porque(j) || `${textoQuantidade(j)}${j.min === j.max && !j.quantidades ? ' jogadores' : ''}`}</span>
                 </button>
               {/each}
             </div>
@@ -226,6 +264,25 @@
     {/if}
   </Tela>
 {/if}
+
+<Dialogo aberto={!!adicionar} titulo={adicionar === 'computador' ? 'Computador na sala' : 'Jogador neste aparelho'} aoFechar={() => (adicionar = '')}>
+  {#if adicionar === 'computador'}
+    <p class="ui texto-2 ja-sem-margem">O computador ocupa um lugar nos jogos de tabuleiro que têm computador (Quatro em Linha, Damas, Xadrez, Go, Ludo...).</p>
+    <div class="segmentado" role="group" aria-label="Nível do computador">
+      {#each NIVEIS as n (n.id)}<button type="button" aria-pressed={nivelComputador === n.id} onclick={() => (nivelComputador = n.id)}>{n.titulo}</button>{/each}
+    </div>
+  {:else}
+    <p class="ui texto-2 ja-sem-margem">Mais alguém joga neste celular, passando a vez. Só nos jogos com tudo à vista (sem cartas na mão nem nada escondido).</p>
+    <div class="campo">
+      <label for="sala-extra">Nome</label>
+      <input class="entrada" id="sala-extra" maxlength="16" autocomplete="off" bind:value={nomeExtra} onkeydown={(e) => e.key === 'Enter' && confirmarAdicionar()}>
+    </div>
+  {/if}
+  {#snippet acoes()}
+    <button class="botao botao-terciario" type="button" onclick={() => (adicionar = '')}><span>Cancelar</span></button>
+    <button class="botao botao-primario" type="button" disabled={adicionar === 'jogador' && !nomeExtra.trim()} onclick={confirmarAdicionar}><Icone nome="plus" /><span>Adicionar</span></button>
+  {/snippet}
+</Dialogo>
 
 <dialog class="dialogo" bind:this={dialogoSair} aria-labelledby="ds-t">
   <h2 id="ds-t">Encerrar a sala?</h2>

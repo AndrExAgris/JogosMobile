@@ -59,4 +59,5 @@ export const ludoMulti: JogoMulti<EstadoLudoMulti, AcaoLudo> = {
   },
   jogadasValidas: (e, jogador) =>
     e.vencedor !== null || e.vez !== jogador ? [] : e.dado === null ? [{ lancar: true }] : movimentosLudo(e).map((peao) => ({ peao })),
+  computador: { pedido: (e) => (e.dado === null ? { acao: { lancar: true } } : { ia: e }), acao: (_e, _a, l) => ({ peao: l as number }) },
 };

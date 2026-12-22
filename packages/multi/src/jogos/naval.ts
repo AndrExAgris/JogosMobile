@@ -59,6 +59,7 @@ export const navalMulti: JogoMulti<EstadoNavalMulti, AcaoNaval, Record<string, s
   min: 2,
   max: 2,
   turno: 'simultaneo',
+  oculto: true,
   opcoesPadrao: {},
   setup: (_n, _o, semente) => ({
     mares: [{ navios: [], tiros: [] }, { navios: [], tiros: [] }], prontos: [false, false], vez: 0, ultimo: null, vencedor: null, semente,

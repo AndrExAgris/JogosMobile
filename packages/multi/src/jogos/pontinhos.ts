@@ -27,4 +27,5 @@ export const pontinhosMulti: JogoMulti<EstadoPontinhos, AcaoPontinhos, { lado: s
     ? { vencedores: [], empate: true, motivo: `${e.pontos[0]} × ${e.pontos[1]}` }
     : { vencedores: [e.vencedor - 1], motivo: `${e.pontos[0]} × ${e.pontos[1]} caixas` }),
   jogadasValidas: (e, jogador) => (e.vencedor || e.vez !== jogador + 1 ? [] : lancesPontinhos(e).map((r) => ({ r }))),
+  computador: { pedido: (e) => ({ ia: e }), acao: (_e, _a, l) => ({ r: l as number }) },
 };

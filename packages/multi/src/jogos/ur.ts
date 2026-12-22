@@ -48,4 +48,5 @@ export const urMulti: JogoMulti<EstadoUrMulti, AcaoUr> = {
   fim: (e) => (e.vencedor !== null ? { vencedores: [e.vencedor], motivo: 'Levou as 7 peças até o fim' } : null),
   jogadasValidas: (e, jogador) =>
     e.vencedor !== null || e.vez !== jogador ? [] : e.dado === null ? [{ lancar: true }] : movimentosUr(e).map((peca) => ({ peca })),
+  computador: { pedido: (e) => (e.dado === null ? { acao: { lancar: true } } : { ia: e }), acao: (_e, _a, l) => ({ peca: l as number }) },
 };
