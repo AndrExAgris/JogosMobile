@@ -4,7 +4,7 @@ Coleção de minijogos simples e conhecidos (Sudoku, Campo Minado, paciência, T
 
 ## Quem fez
 
-- **Ideia, design, análise e testes: André** ([AndrExAgris](https://github.com/AndrExAgris)). Ele escolhe os jogos, desenha como cada um deve ficar e funcionar, joga nos celulares e aponta o que mudar.
+- **Idealização e design: André** ([AndrExAgris](https://github.com/AndrExAgris)). Ele escolhe os jogos, desenha como cada um deve ficar e funcionar, joga nos celulares e aponta o que mudar.
 - **Programação: [Claude Code](https://claude.com/claude-code)**, o assistente de programação da Anthropic. Ele escreve o código a partir das ideias, das decisões e dos testes do André.
 
 O projeto é **código aberto**, sob a licença [GPL-3.0](LICENSE): qualquer pessoa pode ler, estudar, alterar e redistribuir o código nos termos da licença. Os créditos de terceiros (cartas, ícones, bancos de dados, bibliotecas) estão em [CREDITS.md](CREDITS.md) e na tela **Sobre** do app.
@@ -19,7 +19,7 @@ Requer Android 7.0 ou mais novo.
 
 ## Jogos
 
-76 jogos (mais o De 1 a 10, só no multiplayer), em 11 categorias (Lógica, Números, Mover e encaixar, Arcade, Palavras, Conhecimento e memória, Em grupo, Geografia, Paciência, Cartas e peças, Tabuleiro e dados). Os dez principais:
+76 jogos (mais o De 1 a 10 e a Cidade Dorme, só no multiplayer), em 11 categorias (Lógica, Números, Mover e encaixar, Arcade, Palavras, Conhecimento e memória, Em grupo, Geografia, Paciência, Cartas e peças, Tabuleiro e dados). Os dez principais:
 
 1. **Sudoku**, clássico ou com regras combinadas (killer, termômetro, Kropki, XV, anti-cavalo e outras), com dica que explica a próxima jogada.
 2. **Campo Minado**, sem chute: todo tabuleiro tem solução lógica.
@@ -78,18 +78,20 @@ Estrutura:
 ```text
 apps/web/              app Svelte + Vite (PWA) e projeto Android do Capacitor (android/)
 packages/contrato/     tipos comuns dos jogos e gerador aleatório com semente
-packages/ui/           Open Design 2.0 (cópia em open-design/), ícones e peças de xadrez
-packages/nucleo-*/     lógica pura de cada família de jogos (grade, cartas, dados, palavras, trivia, tabuleiro, estado, números)
+packages/ui/           Open Design 2 (cópia em open-design/), ícones e peças de xadrez
+packages/nucleo-*/     lógica pura de cada família de jogos (grade, cartas, dados, palavras, trivia, tabuleiro, estado, números, ação)
 packages/geo/          países, mapas e bandeiras
+packages/multi/        multiplayer local: host, cliente, mensagens e regras de rede de cada jogo
 tools/dados/           scripts que montam os bancos de data/
 tools/icones/          ícones do app e dos jogos (game-icons.net e desenhos próprios)
+tools/como-jogar/      captura as imagens de exemplo do "Como jogar"
 ```
 
 Cada jogo tem um núcleo de lógica pura (regras, gerador, solucionador e testes), separado da interface. Geradores lentos (Sudoku com regras, Nonograma, Charada) e o computador rodam num Web Worker.
 
 ## Design system
 
-O visual vem do **Open Design 2.0**, do repositório [AndrExAgris/OpenDesign](https://github.com/AndrExAgris/OpenDesign) (GPL-3.0). A pasta `packages/ui/open-design/` é uma cópia feita pelo instalador de lá (tokens, componentes CSS, script de preferências e fontes); o arquivo `OPEN-DESIGN.md` dentro dela registra a versão, a tag, o commit e o hash de cada arquivo. Não edite a cópia: mude no OpenDesign, publique uma tag nova e atualize, na raiz do OpenDesign, com:
+O visual vem do **Open Design 2** (versão exata em `OPEN-DESIGN-VERSAO`), do repositório [AndrExAgris/OpenDesign](https://github.com/AndrExAgris/OpenDesign) (GPL-3.0). A pasta `packages/ui/open-design/` é uma cópia feita pelo instalador de lá (tokens, componentes CSS, script de preferências e fontes); o arquivo `OPEN-DESIGN.md` dentro dela registra a versão, a tag, o commit e o hash de cada arquivo. Não edite a cópia: mude no OpenDesign, publique uma tag nova e atualize, na raiz do OpenDesign, com:
 
 ```sh
 python3 ferramentas/instalar.py web ../JogosMobile/packages/ui/open-design

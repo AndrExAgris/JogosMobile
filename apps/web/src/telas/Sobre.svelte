@@ -7,7 +7,7 @@
     { item: 'Programação', autor: 'Claude Code (Anthropic), a partir das ideias, análises e testes do André' },
   ];
   const creditos = [
-    { item: 'Open Design 2.0 (visual, github.com/AndrExAgris/OpenDesign)', autor: 'André', licenca: 'GPL-3.0' },
+    { item: 'Open Design 2 (visual, github.com/AndrExAgris/OpenDesign)', autor: 'André', licenca: 'GPL-3.0' },
     { item: 'Ícones Tabler', autor: 'Paweł Kuna', licenca: 'MIT' },
     { item: 'Ícones dos jogos (game-icons.net)', autor: 'Lorc, Delapouite, Skoll, Quoting, Carl Olsen, Cathelineau, Faithtoken', licenca: 'CC BY 3.0' },
     { item: 'Fonte Inter', autor: 'Rasmus Andersson', licenca: 'OFL 1.1' },

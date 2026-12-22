@@ -2,7 +2,7 @@
 // Abre cada jogo no site de pré-visualização, escolhe o Difícil (quando há), começa e fotografa a área
 // do tabuleiro; depois reduz para 360 px de largura em WebP.
 // Precisa de playwright-core e do Chromium do Playwright (não ficam no projeto) e do sharp (dependência de tools/icones).
-//   pnpm --filter web build && pnpm --filter web preview   (em outro terminal)
+//   pnpm --filter @ja/web build && pnpm --filter @ja/web preview   (em outro terminal)
 //   node tools/como-jogar/capturar.mjs [ids...]            (sem ids: todos os do catálogo)
 import { readFileSync, mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
