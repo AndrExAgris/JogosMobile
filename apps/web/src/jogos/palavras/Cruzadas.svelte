@@ -2,7 +2,7 @@
   import { onDestroy, onMount } from 'svelte';
   import { Icone } from '@ja/ui';
   import { sementeNova } from '@ja/contrato';
-  import { gerarCruzada, solucaoCruzada, type Cruzada, type Entrada } from '@ja/nucleo-palavras/cruzadas';
+  import { solucaoCruzada, type Cruzada, type Entrada } from '@ja/nucleo-palavras/cruzadas/solucao';
   import Casca from '../../lib/jogo/Casca.svelte';
   import EntradaLetras from '../../lib/jogo/EntradaLetras.svelte';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
@@ -43,7 +43,7 @@
       return;
     }
     const [n, lado, comuns] = PARAM[id];
-    void s.comecar(id, nome, async () => ({ quebra: lembrar(gerarCruzada(n, sementeNova(), comuns, lado, await conhecimento(), recentes())), estado: { letras: {}, verificar: false } }));
+    void s.comecar(id, nome, async () => { const banco = await conhecimento(); return { quebra: lembrar(await gerarNoFundo<Cruzada>('cruzada', () => [n, sementeNova(), comuns, lado, banco, recentes()])), estado: { letras: {}, verificar: false } }; });
   }
   /** Dicas de conhecimento do banco SQLite; sem o banco, a cruzada sai só com palavras comuns. */
   const conhecimento = () => dicasDeCruzada().catch(() => []);

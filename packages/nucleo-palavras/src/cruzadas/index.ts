@@ -6,6 +6,9 @@
  */
 import { criarAleatorio } from '@ja/contrato';
 import dados from '../../../../data/palavras/dicas-cc-by-sa.json';
+import type { Cruzada, Entrada } from './solucao.ts';
+
+export { solucaoCruzada, type Cruzada, type Entrada } from './solucao.ts';
 
 /**
  * Palavras comuns (ordem de frequência) com uma dica de conhecimento a cada quatro posições:
@@ -49,8 +52,6 @@ function listaCom(extras: DicaConhecimento[]): [string, string][] {
   return ultima.lista;
 }
 
-export interface Entrada { palavra: string; dica: string; x: number; y: number; horizontal: boolean; numero: number }
-export interface Cruzada { largura: number; altura: number; entradas: Entrada[]; densa?: boolean }
 
 /**
  * `evitar`: palavras das últimas partidas (o app guarda). Ficam para o fim da fila, sem proibir:
@@ -130,13 +131,6 @@ export function gerarCruzada(alvo: number, semente: string, comuns = 6000, maxLa
     if (c.entradas.length >= alvo) break;
   }
   return melhor!;
-}
-
-/** Letra certa de cada casa ocupada ("x,y" -> letra). */
-export function solucaoCruzada(c: Cruzada): Map<string, string> {
-  const m = new Map<string, string>();
-  for (const e of c.entradas) for (let i = 0; i < e.palavra.length; i++) m.set(`${e.x + (e.horizontal ? i : 0)},${e.y + (e.horizontal ? 0 : i)}`, e.palavra[i]);
-  return m;
 }
 
 /*

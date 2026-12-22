@@ -13,6 +13,7 @@ const geradores: Record<string, () => Promise<Gerador>> = {
   conta: async () => (await import('@ja/nucleo-numeros/conta')).gerarConta as Gerador,
   separe: async () => (await import('@ja/nucleo-estado/separe')).gerarSepare as Gerador,
   rush: async () => (await import('@ja/nucleo-estado/rush')).gerarRush as Gerador,
+  cruzada: async () => (await import('@ja/nucleo-palavras/cruzadas')).gerarCruzada as Gerador,
   cruzadaDensa: async () => (await import('@ja/nucleo-palavras/cruzadas')).gerarCruzadaDensa as Gerador,
   nonograma: async () => (await import('@ja/nucleo-grade/nonograma')).gerarNonograma as Gerador,
   charada: async () => (await import('@ja/nucleo-grade/charada')).gerarCharada as Gerador,

@@ -5,6 +5,7 @@
   "license": "GPL-3.0-or-later",
   "type": "module",
   "exports": {
+    "./cruzadas/solucao": "./src/cruzadas/solucao.ts",
     "./*": "./src/*/index.ts"
   },
   "scripts": {
