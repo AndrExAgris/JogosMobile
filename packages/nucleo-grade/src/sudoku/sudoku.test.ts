@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { candidatos, conflitos, contarSolucoes, gerarSudoku, type Regra } from './index.ts';
+import { FAIXAS_SUDOKU, candidatos, conflitos, contarSolucoes, gerarSudoku, medirSudoku, nivelDaMedida, type Regra } from './index.ts';
 
 function valida(regras: Regra[], q: ReturnType<typeof gerarSudoku>) {
   expect(conflitos(regras, q.solucao, q).size).toBe(0);
@@ -13,6 +13,36 @@ describe('sudoku', () => {
       const q = gerarSudoku({ regras: [], dificuldade: d, semente: `c-${d}`, prazo: 3000 });
       valida([], q);
     }
+  });
+  it('cada nível cai na faixa de dificuldade dele, e os níveis sobem', () => {
+    const media: Record<string, number> = {};
+    for (const d of ['facil', 'medio', 'dificil'] as const) {
+      let soma = 0;
+      for (let k = 0; k < 4; k++) {
+        const q = gerarSudoku({ regras: [], dificuldade: d, semente: `faixa-${d}-${k}`, prazo: 6000 });
+        valida([], q);
+        const m = medirSudoku([], q.dadas, q, q.solucao);
+        const f = FAIXAS_SUDOKU[d];
+        expect(m.travou).toBe(false);
+        expect(m.pontos).toBeGreaterThanOrEqual(f.min);
+        expect(m.pontos).toBeLessThanOrEqual(f.max);
+        expect(m.suposicoes).toBeGreaterThanOrEqual(f.supMin);
+        expect(m.suposicoes).toBeLessThanOrEqual(f.supMax);
+        expect(q.dificuldade).toBe(d);
+        soma += m.pontos;
+      }
+      media[d] = soma / 4;
+    }
+    expect(media.medio).toBeGreaterThan(media.facil + 5);
+    expect(media.dificil).toBeGreaterThan(media.medio + 5);
+  }, 120000);
+  it('medida: grade quase cheia é fácil e nível pela medida', () => {
+    const q = gerarSudoku({ regras: [], dificuldade: 'facil', semente: 'medida', prazo: 3000 });
+    const quase = q.solucao.map((v, i) => (i % 10 === 0 ? 0 : v));
+    expect(medirSudoku([], quase, [], q.solucao)).toEqual({ tecnicas: 0, suposicoes: 0, pontos: 0, travou: false });
+    expect(nivelDaMedida({ tecnicas: 2, suposicoes: 0, pontos: 2, travou: false })).toBe('facil');
+    expect(nivelDaMedida({ tecnicas: 2, suposicoes: 2, pontos: 10, travou: false })).toBe('medio');
+    expect(nivelDaMedida({ tecnicas: 2, suposicoes: 4, pontos: 18, travou: false })).toBe('dificil');
   });
   it('gera com regras globais', () => {
     for (const regras of [['diagonais'], ['anti-rei'], ['anti-cavalo'], ['nao-consecutivo'], ['diagonais', 'anti-rei']] as Regra[][]) {
@@ -86,7 +116,8 @@ describe('dica do Sudoku', () => {
         expect(d.digito).toBe(q.solucao[d.casa]);
         // Nunca só "o número vai aqui": cada passo tem técnica, resumo de como ela funciona e frase.
         expect(d.tecnica).not.toBe('Tentativa');
-        expect(d.passos.length).toBeLessThanOrEqual(6);
+        // Com os níveis mais difíceis (22/12/2026), uma dica pode encadear várias eliminações antes do número.
+        expect(d.passos.length).toBeLessThanOrEqual(12);
         for (const p of d.passos) {
           expect(p.resumo.length).toBeGreaterThan(30);
           expect(p.frase.length).toBeGreaterThan(20);

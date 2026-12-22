@@ -563,9 +563,10 @@ export const combinacaoImpossivel = (regras: readonly string[]): Regra[] | null 
   COMBINACOES_IMPOSSIVEIS.find((c) => c.every((r) => regras.includes(r))) ?? null;
 
 /**
- * Gera um Sudoku com solução única. A dificuldade pedida é perseguida
- * tirando dígitos até a nota bater; se não der no prazo, devolve o mais
- * próximo encontrado.
+ * Gera um Sudoku com solução única. A dificuldade pedida é perseguida pela
+ * medida (`medirSudoku`, faixas em `FAIXAS_SUDOKU`): cada tentativa monta uma
+ * grade nova e é medida; fica a primeira dentro da faixa ou, no fim do prazo,
+ * a mais perto dela.
  */
 export function gerarSudoku(p: PedidoSudoku): Quebra {
   const a = criarAleatorio(p.semente);
@@ -575,18 +576,22 @@ export function gerarSudoku(p: PedidoSudoku): Quebra {
   const globais = p.regras.filter((r) => !REGRAS_PISTA.includes(r));
   if (combinacaoImpossivel(p.regras)) throw new Error(ERRO_IMPOSSIVEL);
 
-  /** Fecha o puzzle: garante a dedução e devolve. */
-  const finalizar = (dadas: number[], solucao: number[], pistas: Pistas, n: Dificuldade): Quebra => {
-    // 4. Toda dica tem de ter explicação: onde a dedução trava, volta um número da solução.
-    const antes = dadas.filter(Boolean).length;
-    garantirLogica(p.regras, pistas, dadas, solucao, Date.now() + 4000);
-    const nf = dadas.filter(Boolean).length === antes ? n : notaDificuldade(p.regras, dadas, pistas);
-    return { regras: p.regras, dadas, solucao, dificuldade: nf, ...pistas, gaiolas: pistas.gaiolas ?? [] };
-  };
-  let ultima: [number[], number[], Pistas, Dificuldade] | null = null;
-  for (let tentativa = 0; ; tentativa++) {
-    // Sem tempo para outra tentativa inteira: fica com a anterior (nunca devolve a grade cheia).
-    if (ultima && Date.now() > fim - 300) return finalizar(...ultima);
+  const faixa = FAIXAS_SUDOKU[p.dificuldade];
+  /** Quanto a medida está longe da faixa pedida (0 = dentro). */
+  const distancia = (m: Medida) =>
+    (m.pontos < faixa.min ? faixa.min - m.pontos : m.pontos > faixa.max ? m.pontos - faixa.max : 0)
+    + 4 * Math.max(0, faixa.supMin - m.suposicoes, m.suposicoes - faixa.supMax);
+  /** Fecha o puzzle e devolve. */
+  const finalizar = ([dadas, solucao, pistas, m]: [number[], number[], Pistas, Medida]): Quebra =>
+    ({ regras: p.regras, dadas, solucao, dificuldade: nivelDaMedida(m), ...pistas, gaiolas: pistas.gaiolas ?? [] });
+  let melhor: [number[], number[], Pistas, Medida] | null = null;
+  let distMelhor = Infinity;
+  let duracao = 0;
+  for (;;) {
+    // Sem tempo para outra tentativa inteira (pela duração da anterior): fica com a mais perto da faixa
+    // (nunca devolve a grade cheia).
+    if (melhor && Date.now() + Math.max(300, duracao) > fim) return finalizar(melhor);
+    const inicio = Date.now();
     // 1. Solução completa que respeita as regras globais.
     // A busca com ordem sorteada às vezes cai num caminho muito longo (regras fortes como o não
     // consecutivo): recomeça com outra ordem em vez de desistir.
@@ -626,42 +631,42 @@ export function gerarSudoku(p: PedidoSudoku): Quebra {
         return false;
       }
     };
-    const nota = (dadas: number[]) => notaDificuldade(p.regras, dadas, pistas);
+    const medir = (dadas: number[]) => medirSudoku(p.regras, dadas, pistas, solucao);
+    const facil = p.dificuldade === 'facil';
 
-    // 3. Tira dígitos (em pares simétricos) enquanto a solução continuar única.
+    // 3. Tira dígitos (em pares simétricos) enquanto a solução continuar única. No Fácil, para antes de
+    // passar do teto da faixa e de um piso de números dados; nos outros vai até não dar para tirar mais.
     const dadas = solucao.slice();
-    const alvoMinimo = p.dificuldade === 'facil' ? (comPistas ? 20 : 36) : p.dificuldade === 'medio' ? (comPistas ? 8 : 30) : 0;
+    const piso = facil ? (comPistas ? 8 : 28) : 0;
     const ordem = a.embaralhar(Array.from({ length: 41 }, (_, i) => i));
     let restam = 81;
     for (const i of ordem) {
       if (Date.now() > fim) break;
-      if (restam <= alvoMinimo) break;
+      if (restam <= piso) break;
       const j = 80 - i;
       const vi = dadas[i], vj = dadas[j];
       dadas[i] = 0; dadas[j] = 0;
-      if (unica(dadas)) {
-        restam -= i === j ? 1 : 2;
-        const passou = p.dificuldade === 'facil' ? nota(dadas) !== 'facil'
-          : p.dificuldade === 'medio' ? nota(dadas) === 'dificil'
-          : false;
-        if (passou) { dadas[i] = vi; dadas[j] = vj; restam += i === j ? 1 : 2; }
-      } else {
-        dadas[i] = vi; dadas[j] = vj;
+      let fica = unica(dadas);
+      if (fica && facil) {
+        const m = medir(dadas);
+        fica = !m.travou && m.suposicoes <= faixa.supMax && m.pontos <= faixa.max;
       }
+      if (fica) restam -= i === j ? 1 : 2;
+      else { dadas[i] = vi; dadas[j] = vj; }
     }
     // Cada número só saiu depois de a solução continuar única (se a conferência estoura o prazo, ele volta),
     // então a grade aqui é sempre de solução única: não precisa conferir de novo.
-    const n = nota(dadas);
-    const aceita = p.dificuldade === 'facil' ? n === 'facil'
-      : p.dificuldade === 'medio' ? n === 'medio'
-      : n === 'dificil';
-    if (aceita || tentativa > 30) return finalizar(dadas, solucao, pistas, n);
-    if (Date.now() > fim) {
-      // O tempo acabou no meio desta: fica com a que ficou mais perto (menos números dados).
-      const conta = (d: number[]) => d.filter(Boolean).length;
-      return ultima && conta(ultima[0]) < conta(dadas) ? finalizar(...ultima) : finalizar(dadas, solucao, pistas, n);
+    // 4. Toda dica tem de ter explicação: onde a dedução trava, volta um número da solução.
+    garantirLogica(p.regras, pistas, dadas, solucao, Date.now() + 2000);
+    const med = medir(dadas);
+    const dist = distancia(med);
+    const conta = (d: number[]) => d.filter(Boolean).length;
+    if (dist < distMelhor || (dist === distMelhor && melhor && conta(dadas) < conta(melhor[0]))) {
+      melhor = [dadas, solucao, pistas, med];
+      distMelhor = dist;
     }
-    ultima = [dadas, solucao, pistas, n];
+    if (dist === 0 || Date.now() > fim) return finalizar(melhor!);
+    duracao = Date.now() - inicio;
   }
 }
 
@@ -907,6 +912,8 @@ function travaLogica(M: Modelo, unidades: number[][], dadas: number[], solucao: 
   if (!s.carregar(dadas)) return -1;
   for (;;) {
     if (!s.propagarHumano(unidades)) return -1;
+    if (s.valor.every((v) => v > 0)) return -1;
+    if (eliminarIntermediarias(s, unidades)) continue;
     let vazia = -1;
     for (let i = 0; i < 81; i++) if (!s.valor[i] && (vazia < 0 || contar(s.cand[i]) < contar(s.cand[vazia]))) vazia = i;
     if (vazia < 0) return -1;
@@ -920,6 +927,93 @@ function travaLogica(M: Modelo, unidades: number[][], dadas: number[], solucao: 
     }
     if (!achou) return vazia;
   }
+}
+
+/**
+ * Medida de dificuldade (22/12/2026). Resolve como uma pessoa, sempre com a técnica mais simples que
+ * ainda anda, e conta o esforço:
+ * - singles (último candidato, único lugar) e as regras extras aplicadas direto: grátis;
+ * - `tecnicas`: voltas que precisaram de apontamento, redução caixa-linha, par ou par escondido;
+ * - `suposicoes`: voltas em que nada disso bastou e foi preciso supor um número (casa de dois candidatos ou
+ *   dígito com dois lugares) e seguir até o impossível, que é o que a dica chama de contradição.
+ * `pontos` = tecnicas + 4 × suposicoes. `travou`: nem a suposição direta anda (o gerador devolve números).
+ */
+export interface Medida { tecnicas: number; suposicoes: number; pontos: number; travou: boolean }
+
+function eliminarIntermediarias(s: Solucionador, unidades: number[][]): boolean {
+  let fez = false;
+  const tira = (c: number, m: number) => { if (!s.valor[c] && s.cand[c] & m) { s.cand[c] &= ~m; fez = true; } };
+  // Apontamento e redução caixa-linha.
+  for (const cx of CAIXAS) for (const u of [...LINHAS, ...COLUNAS]) {
+    const dentro = cx.casas.filter((c) => u.casas.includes(c));
+    if (dentro.length !== 3) continue;
+    for (let d = 1; d <= 9; d++) {
+      const b = bit(d);
+      const naCaixa = cx.casas.filter((c) => !s.valor[c] && s.cand[c] & b);
+      const naLinha = u.casas.filter((c) => !s.valor[c] && s.cand[c] & b);
+      if (naCaixa.length >= 2 && naCaixa.every((c) => dentro.includes(c))) for (const c of u.casas) if (!dentro.includes(c)) tira(c, b);
+      if (naLinha.length >= 2 && naLinha.every((c) => dentro.includes(c))) for (const c of cx.casas) if (!dentro.includes(c)) tira(c, b);
+    }
+  }
+  // Par nu e par escondido.
+  for (const u of unidades) {
+    const livres = u.filter((c) => !s.valor[c]);
+    for (let a = 0; a < livres.length; a++) for (let b = a + 1; b < livres.length; b++) {
+      const ca = s.cand[livres[a]];
+      if (contar(ca) === 2 && ca === s.cand[livres[b]]) for (const c of livres) if (c !== livres[a] && c !== livres[b]) tira(c, ca);
+    }
+    const lugares = new Array<number[]>(10);
+    for (let d = 1; d <= 9; d++) lugares[d] = livres.filter((c) => s.cand[c] & bit(d));
+    for (let d = 1; d <= 9; d++) for (let e = d + 1; e <= 9; e++) {
+      const ld = lugares[d], le = lugares[e];
+      if (ld.length === 2 && le.length === 2 && ld[0] === le[0] && ld[1] === le[1]) {
+        const so = bit(d) | bit(e);
+        for (const c of ld) if (s.cand[c] & ~so) { s.cand[c] &= so; fez = true; }
+      }
+    }
+  }
+  return fez;
+}
+
+export function medirSudoku(regras: Regra[], dadas: number[], pistas: Pistas | Gaiola[], solucao: number[]): Medida {
+  const M = modelo(regras, normalizar(pistas));
+  const unidades = unidadesDaRegra(regras).map((u) => u.casas);
+  const s = new Solucionador(M);
+  const r: Medida = { tecnicas: 0, suposicoes: 0, pontos: 0, travou: false };
+  const fechar = () => { r.pontos = r.tecnicas + 4 * r.suposicoes; return r; };
+  if (!s.carregar(dadas)) return fechar();
+  for (let volta = 0; volta < 300; volta++) {
+    if (!s.propagarHumano(unidades)) return fechar();
+    if (s.valor.every((v) => v > 0)) return fechar();
+    if (eliminarIntermediarias(s, unidades)) { r.tecnicas++; continue; }
+    let achou = false;
+    for (const [i, d] of suposicoesDiretas(s.cand, s.valor, unidades, solucao)) {
+      const salvo = s.copiar();
+      const ok = s.colocar(i, d) && s.propagarHumano(unidades);
+      s.restaurar(salvo);
+      if (!ok) { s.cand[i] &= ~bit(d); achou = true; break; }
+    }
+    if (!achou) { r.travou = true; return fechar(); }
+    r.suposicoes++;
+  }
+  return fechar();
+}
+
+/**
+ * Faixas de cada nível pela medida (22/12/2026, pedido do André: tudo mais difícil). O Fácil fica onde
+ * estava o Médio (precisa de apontamento ou par, sem suposição); o Médio pede de 1 a 3 suposições curtas;
+ * o Difícil, 18 pontos ou mais com pelo menos 3 suposições.
+ */
+export const FAIXAS_SUDOKU: Record<Dificuldade, { min: number; max: number; supMin: number; supMax: number }> = {
+  facil: { min: 1, max: 4, supMin: 0, supMax: 0 },
+  medio: { min: 8, max: 15, supMin: 1, supMax: 3 },
+  dificil: { min: 18, max: Infinity, supMin: 3, supMax: Infinity },
+};
+/** Nível em que a medida cai (o mais alto cuja faixa ela alcança). */
+export function nivelDaMedida(m: Medida): Dificuldade {
+  if (m.pontos >= FAIXAS_SUDOKU.dificil.min && m.suposicoes >= FAIXAS_SUDOKU.dificil.supMin) return 'dificil';
+  if (m.suposicoes > 0 || m.pontos > FAIXAS_SUDOKU.facil.max) return 'medio';
+  return 'facil';
 }
 
 /** Deixa a grade explicável por dedução: põe de volta números da solução onde a dedução trava. */
