@@ -434,3 +434,36 @@ export function avaliarDica(n: number, d: Dica, atrib: number[][]): boolean | nu
   if (d.tipo === 'ponta') { const v = pos(d.a); return v < 0 ? null : v === 0 || v === n - 1; }
   return confere(d, pos);
 }
+
+/*
+ * Fila de dicas da tela (pedido de 22/12/2026). A dica à vista é guardada pelo número dela, e não pela
+ * posição na fila, para as outras não andarem quando uma some. Se a dica à vista é cumprida, ela fica
+ * na tela (com o ✓) e só sai da fila quando o jogador passa para outra; as cumpridas que não estão à
+ * vista saem na hora.
+ */
+
+/** Dica que aparece: a guardada (cumprida ou não), ou a primeira que falta; -1 se não sobrou nenhuma. */
+export function dicaVisivel(total: number, cumprida: (i: number) => boolean, atual: number): number {
+  if (atual >= 0 && atual < total) return atual;
+  for (let i = 0; i < total; i++) if (!cumprida(i)) return i;
+  return -1;
+}
+
+/** Próxima (passo 1) ou anterior (passo -1) dica que falta, em volta, saindo da `atual`; -1 se não há outra. */
+export function passarDicaFila(total: number, cumprida: (i: number) => boolean, atual: number, passo: 1 | -1): number {
+  const ini = dicaVisivel(total, cumprida, atual);
+  if (ini < 0) return -1;
+  for (let k = 1; k < total; k++) {
+    const i = (((ini + passo * k) % total) + total) % total;
+    if (!cumprida(i)) return i;
+  }
+  return cumprida(ini) ? -1 : ini;
+}
+
+/** Quantas dicas a fila mostra: as que faltam mais a à vista, se ela já foi cumprida. */
+export function tamanhoFila(total: number, cumprida: (i: number) => boolean, atual: number): number {
+  const vis = dicaVisivel(total, cumprida, atual);
+  let n = 0;
+  for (let i = 0; i < total; i++) if (!cumprida(i) || i === vis) n++;
+  return n;
+}

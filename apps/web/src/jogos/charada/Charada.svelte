@@ -3,7 +3,7 @@
   import { flip } from 'svelte/animate';
   import { Icone } from '@ja/ui';
   import { sementeNova } from '@ja/contrato';
-  import { avaliarDica, textoDica, type Dica, type Item, type QuebraCharada } from '@ja/nucleo-grade/charada';
+  import { avaliarDica, dicaVisivel, passarDicaFila, tamanhoFila, textoDica, type Dica, type Item, type QuebraCharada } from '@ja/nucleo-grade/charada';
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
@@ -26,7 +26,7 @@
     'Há casas em fila, numeradas da esquerda para a direita. Em cada casa mora uma pessoa, e cada pessoa tem um valor de cada categoria (nome, cor da casa, bicho, comida...), sem repetir. Cada linha do tabuleiro é uma categoria, indicada pelo ícone à esquerda: o nome fica sempre em cima, a cor da casa sempre embaixo e as outras em ordem alfabética, com os valores também em ordem alfabética.',
     'Toque numa célula do tabuleiro para escolhê-la: embaixo aparece a célula ampliada, com as opções grandes. Toque numa opção para colocá-la; segure para descartá-la naquela célula (segure de novo para devolver).',
     'As dicas vêm em ordem: primeiro as de posição, depois as que ligam o nome a cada categoria, e assim por diante, linha com linha.',
-    'Acima da célula ampliada fica uma dica por vez (só as que faltam). Deslize para o lado ou use as setas para ver outra. Quando o tabuleiro cumpre uma dica, ela sai da fila sozinha.',
+    'Acima da célula ampliada fica uma dica por vez (só as que faltam). Deslize para o lado ou use as setas para ver outra. Quando você cumpre a dica que está vendo, ela ganha o ✓ verde e fica na tela até você passar para a próxima; as outras dicas cumpridas saem da fila sozinhas.',
     'O botão de lista mostra todas as dicas de uma vez; as cumpridas ficam apagadas, no fim. Escolher uma célula de novo volta para a dica única.',
     'Toque no ícone de uma linha (ou no número de uma casa) para destacar as dicas que falam dela. O sinal da dica mostra se o que você preencheu cumpre (✓) ou quebra (✗) a dica.',
     'Só existe uma resposta. Começar outro jogo guarda o atual: dá para voltar a ele na tela de escolha.',
@@ -36,13 +36,14 @@
   /** Célula escolhida ([categoria, casa]) e o que aparece embaixo: uma dica com a célula ampliada, ou a lista. */
   let sel = $state<[number, number] | null>(null);
   let painel = $state<'um' | 'lista'>('lista');
-  let indiceDica = $state(0);
+  /** Número da dica à vista (não a posição na fila: as outras não andam quando uma some). */
+  let dicaGuardada = $state(-1);
 
   function escolher(id: string) {
     const [n, c, nivel] = parametros(id);
     sel = null;
     painel = 'lista';
-    indiceDica = 0;
+    dicaGuardada = -1;
     void s.comecar(id, OPCOES.find((o) => o.id === id)!.titulo, async () => {
       const quebra = (await tirarDaReserva(id)) ?? (await gerarNoFundo<QuebraCharada>('charada', () => [n, c, sementeNova(), nivel]));
       return { quebra, estado: { atrib: quebra.categorias.map(() => new Array(n).fill(-1)), riscadas: [], desc: quebra.categorias.map(() => new Array(n).fill(0)) } };
@@ -57,6 +58,13 @@
       sel = null;
       painel = 'lista';
       return;
+    }
+    // Ao abrir a dica única, uma dica cumprida que ficou guardada de antes já sai da fila.
+    if (painel !== 'um' && q) {
+      const cumprida = (i: number) => cumpridas.has(i);
+      if (dicaGuardada >= 0 && cumprida(dicaGuardada)) dicaGuardada = passarDicaFila(q.dicas.length, cumprida, dicaGuardada, 1);
+      // Guarda a dica que vai aparecer, para ela ficar na tela se o jogador a cumprir.
+      if (dicaGuardada < 0) dicaGuardada = dicaVisivel(q.dicas.length, cumprida, -1);
     }
     sel = [c, h];
     painel = 'um';
@@ -101,8 +109,12 @@
   /** Dicas que faltam, na ordem original; as cumpridas vão sozinhas para o fim da lista. */
   const pendentes = $derived(q ? q.dicas.map((_, i) => i).filter((i) => !cumpridas.has(i)) : []);
   const ordemDicas = $derived(q ? [...pendentes, ...q.dicas.map((_, i) => i).filter((i) => cumpridas.has(i))] : []);
-  const dicaAtual = $derived(pendentes.length ? pendentes[((indiceDica % pendentes.length) + pendentes.length) % pendentes.length] : -1);
-  const passarDica = (passo: number) => (indiceDica += passo);
+  /** Dica à vista: se o jogador cumpre a que está vendo, ela fica (com o ✓) até ele passar para outra. */
+  const dicaAtual = $derived(q ? dicaVisivel(q.dicas.length, (i) => cumpridas.has(i), dicaGuardada) : -1);
+  const tamanhoDaFila = $derived(q ? tamanhoFila(q.dicas.length, (i) => cumpridas.has(i), dicaGuardada) : 0);
+  const passarDica = (passo: 1 | -1) => {
+    if (q) dicaGuardada = passarDicaFila(q.dicas.length, (i) => cumpridas.has(i), dicaAtual, passo);
+  };
 
   // Deslizar a dica para o lado.
   let inicioToque: { x: number; y: number } | null = null;
@@ -207,12 +219,12 @@
         <div class="ja-charada-umadica" onpointerdown={toqueDica} onpointerup={soltarDica} onpointercancel={() => (inicioToque = null)} role="group" aria-label="Dica">
           {#if dicaAtual >= 0}
             {@const d = q.dicas[dicaAtual]}
-            <button class="ja-charada-seta" type="button" aria-label="Dica anterior" disabled={pendentes.length < 2} onclick={() => passarDica(-1)}><Icone nome="chevron-left" /></button>
+            <button class="ja-charada-seta" type="button" aria-label="Dica anterior" disabled={tamanhoDaFila < 2} onclick={() => passarDica(-1)}><Icone nome="chevron-left" /></button>
             <div class="ja-charada-dica ja-charada-dica-unica" data-foco={relacionada(d) || undefined}>
-              {@render marcaDica(dicaAtual, d, false)}
+              {@render marcaDica(dicaAtual, d, cumpridas.has(dicaAtual))}
               {@render textoDaDica(d)}
             </div>
-            <button class="ja-charada-seta" type="button" aria-label="Próxima dica" disabled={pendentes.length < 2} onclick={() => passarDica(1)}><Icone nome="chevron-right" /></button>
+            <button class="ja-charada-seta" type="button" aria-label="Próxima dica" disabled={tamanhoDaFila < 2 && !cumpridas.has(dicaAtual)} onclick={() => passarDica(1)}><Icone nome="chevron-right" /></button>
           {:else}
             <p class="ja-dica">O tabuleiro já cumpre todas as dicas.</p>
           {/if}
