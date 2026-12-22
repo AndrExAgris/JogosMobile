@@ -104,12 +104,12 @@ export function segurar(no: HTMLElement, acoes: AcoesToque) {
 }
 
 /**
- * Toque bem longo (2 s) num cartão de jogo abre as estatísticas dele (pedido de 13/12/2026: tempo
+ * Toque longo (1,2 s; era 2 s até 22/12/2026) num cartão de jogo abre as estatísticas dele (pedido de 13/12/2026: tempo
  * longo o bastante para não abrir sem querer). Diferente do `segurar`, ignora o menu de contexto
  * que o Android manda por volta de 0,5 s, e o cartão ganha `data-segurando` enquanto o dedo está
  * nele (o CSS mostra o tempo enchendo). Rolar a lista cancela.
  */
-export const TEMPO_SEGURAR_LONGO = 2000;
+export const TEMPO_SEGURAR_LONGO = 1200;
 
 export function segurarLongo(no: HTMLElement, aoSegurar: (() => void) | null | undefined) {
   let acao = aoSegurar;

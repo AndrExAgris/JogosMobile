@@ -1743,11 +1743,11 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 .ja-numeros-rapidos strong { font: 600 20px/26px var(--font-interface); color: var(--texto); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ja-numeros-rapidos small { font: 500 12px/16px var(--font-interface); color: var(--texto-2); }
 .ja-est-linha-mini { width: 36px; flex: none; }
-/* Segurar o cartão do jogo por 2 s abre as estatísticas: uma faixa enche por baixo enquanto o dedo está nele. */
+/* Segurar o cartão do jogo por 1,2 s abre as estatísticas: uma faixa enche por baixo enquanto o dedo está nele. */
 .cartao-atalho, .atalho, .ja-linha-jogo-abrir { position: relative; }
-.cartao-atalho[data-segurando]::after, .atalho[data-segurando]::after, .ja-linha-jogo-abrir[data-segurando]::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 0; border-radius: 0 2px 2px 0; background: var(--primaria-texto); animation: ja-enchendo 2s linear forwards; pointer-events: none; }
+.cartao-atalho[data-segurando]::after, .atalho[data-segurando]::after, .ja-linha-jogo-abrir[data-segurando]::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 0; border-radius: 0 2px 2px 0; background: var(--primaria-texto); animation: ja-enchendo 1.2s linear forwards; pointer-events: none; }
 @keyframes ja-enchendo { from { width: 0; } to { width: 100%; } }
-@media (prefers-reduced-motion: reduce) { .cartao-atalho[data-segurando]::after { animation-duration: 2s; animation-timing-function: steps(4); } }
+@media (prefers-reduced-motion: reduce) { .cartao-atalho[data-segurando]::after { animation-duration: 1.2s; animation-timing-function: steps(4); } }
 /* Rótulo da partida ao lado do botão de extras (Sudoku: "Jogo normal", "2 modificações"). Não é botão: sem relevo. */
 .ja-rotulo-opcao { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 6px 2px; min-height: 48px; }
 .ja-rotulo-opcao small { font: 500 12px/15px var(--font-interface); color: var(--texto-2); }
