@@ -302,9 +302,14 @@ class Solucionador {
     this.valor.set(v);
   }
 
-  /** Conta soluções até `limite`. Com `aleatorio`, testa os dígitos em ordem sorteada. */
-  contar(limite: number, aleatorio?: Aleatorio, saida?: number[], prazo = Infinity): number {
+  /**
+   * Conta soluções até `limite`. Com `aleatorio`, testa os dígitos em ordem sorteada. Com `unidades`, a
+   * propagação também coloca o único lugar de cada dígito: o resultado é o mesmo, com muito menos ramos
+   * (o Não consecutivo levava segundos na conferência de solução única).
+   */
+  contar(limite: number, aleatorio?: Aleatorio, saida?: number[], prazo = Infinity, unidades?: number[][]): number {
     let total = 0;
+    const propagar = unidades ? () => this.propagarHumano(unidades) : () => this.propagar();
     const rec = (): boolean => {
       if (Date.now() > prazo) throw new Error('prazo');
       let melhor = -1, menor = 10;
@@ -324,7 +329,7 @@ class Solucionador {
       if (aleatorio) aleatorio.embaralhar(digitos);
       for (const d of digitos) {
         const salvo = this.copiar();
-        if (this.colocar(melhor, d) && this.propagar() && rec()) return true;
+        if (this.colocar(melhor, d) && propagar() && rec()) return true;
         this.restaurar(salvo);
       }
       return false;
@@ -622,11 +627,14 @@ export function gerarSudoku(p: PedidoSudoku): Quebra {
     };
     if (p.regras.includes('palindromo')) pistas.palindromos = gerarPalindromos(solucao, a, new Set((pistas.termometros ?? []).flat()));
     const m = modelo(p.regras, pistas);
+    const unidades = unidadesDaRegra(p.regras).map((u) => u.casas);
     const unica = (dadas: number[]) => {
       const sol = new Solucionador(m);
       if (!sol.carregar(dadas)) return false;
       try {
-        return sol.contar(2, undefined, undefined, fim + 2000) === 1;
+        // Teto por conferência: uma prova de unicidade longa demais (comum no Não consecutivo) gastava o
+        // prazo inteiro da geração; estourou, o número fica na grade e a remoção segue com as outras casas.
+        return sol.contar(2, undefined, undefined, Math.min(fim + 2000, Date.now() + 400), unidades) === 1;
       } catch {
         return false;
       }

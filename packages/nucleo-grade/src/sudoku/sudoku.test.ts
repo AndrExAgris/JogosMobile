@@ -106,9 +106,7 @@ describe('dica do Sudoku', () => {
       [[], 'd1'], [[], 'd4'], [['killer'], 'd2'], [['diagonais', 'anti-rei'], 'd3'], [['kropki'], 'd5'], [['termometro', 'xv'], 'd6'], [['nao-consecutivo'], 'd7'],
     ];
     for (const [regras, sem] of casos) {
-      // O Não consecutivo no Difícil às vezes não sai no prazo (falha antiga do gerador); aqui vai no Médio.
-      const dificuldade = regras.includes('nao-consecutivo') ? 'medio' : 'dificil';
-      const q = gerarParaDica({ regras: [...regras], dificuldade, semente: sem, prazo: 5000 });
+      const q = gerarParaDica({ regras: [...regras], dificuldade: 'dificil', semente: sem, prazo: 5000 });
       const grade = q.dadas.slice();
       for (let k = 0; k < 81 && grade.some((v) => !v); k++) {
         const d = dicaSudoku([...regras], grade, q, q.solucao)!;

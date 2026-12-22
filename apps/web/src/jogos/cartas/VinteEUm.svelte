@@ -10,7 +10,8 @@
   import { vibrar } from '../../lib/jogo/partida.ts';
   import Carta from './Carta.svelte';
 
-  const s = new Sessao<{ semente: string }, EstadoVinte>('vinte-e-um', { semRelogio: true, pontuacao: (e) => e.fichas });
+  const s = new Sessao<{ semente: string }, EstadoVinte>('vinte-e-um', { semRelogio: true, pontuacao: (e) => e.fichas,
+    fim: (_q, e) => (e.fase === 'fim' && e.fichas <= 0 ? 'derrota' : null) });
   const COMO = [
     'Chegue mais perto de 21 que a banca, sem passar. Figuras valem 10; o Ás vale 1 ou 11, o que for melhor.',
     'Toque nas fichas para montar a aposta e em Distribuir. Depois, Pedir compra mais uma carta e Parar passa a vez para a banca. Dobrar dobra a aposta e compra só mais uma carta.',
@@ -33,7 +34,7 @@
   function jogar(n: EstadoVinte) {
     s.mudar(n, false);
     if (n.fase === 'fim') vibrar(n.resultado === 'derrota' ? 40 : [20, 40, 20]);
-    if (n.fase === 'fim' && n.fichas <= 0) setTimeout(() => void s.terminar('derrota'), 900);
+    if (n.fase === 'fim' && n.fichas <= 0) s.terminarEm('derrota', 900);
   }
   function porFicha(v: number) {
     if (!e || montada + v > e.fichas) return;

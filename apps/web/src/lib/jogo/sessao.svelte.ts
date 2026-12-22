@@ -7,6 +7,8 @@ import { apagarPartida, lerPartida, salvarPartida, vibrar } from './partida.ts';
 import { registrarHistorico, registrarPartida } from '../estatisticas.ts';
 import { tipoDoJogo, type TipoJogo } from '../tipos-jogo.ts';
 
+type Resultado = 'vitoria' | 'derrota' | 'empate';
+
 interface Salvo<Q, E> {
   quebra: Q;
   estado: E;
@@ -22,7 +24,7 @@ export class Sessao<Q, E> {
   estado = $state<E | null>(null);
   variante = $state('');
   nomeVariante = $state('');
-  terminou = $state<null | 'vitoria' | 'derrota' | 'empate'>(null);
+  terminou = $state<null | Resultado>(null);
   recorde = $state(false);
   /** Pontos no fim da partida (jogos com pontuação). */
   pontosFinais = $state<number | null>(null);
@@ -40,10 +42,19 @@ export class Sessao<Q, E> {
   private salvo: Salvo<Q, E> | null = null;
   /** Jogo anterior que ficou sem terminar (com `guardarUltimo`): dá para voltar a ele na escolha. */
   ultimo = $state<{ nomeVariante: string; tempo: number } | null>(null);
+  /** Fim marcado com `terminarEm`, à espera do prazo. */
+  /** Conta as partidas começadas: o recorde de uma partida antiga não marca a nova. */
+  private partida = 0;
+  private fimAgendado: { relogio: ReturnType<typeof setTimeout>; resultado: Resultado } | null = null;
 
   constructor(private id: string, private opcoes: { semRelogio?: boolean; semEstatisticas?: boolean; pontuacao?: (e: E) => number | undefined; guardarUltimo?: boolean; venceu?: (q: Q, e: E) => boolean;
     /** Ao desfazer e refazer, junta o estado que volta com o atual (ex.: vidas perdidas não voltam). */
-    manter?: (atual: E, volta: E) => E; } = {}) {
+    manter?: (atual: E, volta: E) => E;
+    /**
+     * Resultado de um estado que já acabou (ou null). Nos jogos que terminam com `terminarEm`, a partida
+     * salva nesse meio-tempo (app fechado ou no fundo) termina ao ser retomada, em vez de ficar parada.
+     */
+    fim?: (q: Q, e: E) => Resultado | null; } = {}) {
     document.addEventListener('visibilitychange', this.aoEsconder);
   }
 
@@ -54,6 +65,25 @@ export class Sessao<Q, E> {
   private conferir() {
     if (this.terminou || this.fase !== 'jogo' || !this.quebra || !this.estado || !this.opcoes.venceu) return;
     if (this.opcoes.venceu(this.quebra, this.estado)) void this.terminar('vitoria');
+  }
+
+  /** Termina daqui a `ms` (tempo para ver a última jogada). Sair ou começar outra antes disso termina na hora. */
+  terminarEm(resultado: Resultado, ms: number) {
+    if (this.fimAgendado) clearTimeout(this.fimAgendado.relogio);
+    const relogio = setTimeout(() => {
+      this.fimAgendado = null;
+      void this.terminar(resultado);
+    }, ms);
+    this.fimAgendado = { relogio, resultado };
+  }
+
+  /** Antecipa o fim agendado: a partida já tinha acabado. */
+  private concluirAgendado() {
+    const f = this.fimAgendado;
+    if (!f) return;
+    clearTimeout(f.relogio);
+    this.fimAgendado = null;
+    void this.terminar(f.resultado);
   }
 
   /** O jogo guarda a partida sem terminar como "jogo anterior" ao começar outra. */
@@ -103,14 +133,19 @@ export class Sessao<Q, E> {
     this.podeRefazer = false;
     this.terminou = null;
     this.pontosFinais = null;
+    this.recorde = false;
+    this.partida++;
     this.relogio.zerar(s.tempo);
     this.relogio.iniciar();
     this.fase = 'jogo';
-    this.conferir();
+    const fim = this.opcoes.fim?.(s.quebra, s.estado);
+    if (fim) void this.terminar(fim);
+    else this.conferir();
   }
 
   /** Gera (talvez no Web Worker) e começa a partida. */
   async comecar(variante: string, nomeVariante: string, gerar: () => Promise<{ quebra: Q; estado: E }> | { quebra: Q; estado: E }) {
+    this.concluirAgendado();
     this.fase = 'gerando';
     this.erro = '';
     try {
@@ -124,8 +159,9 @@ export class Sessao<Q, E> {
       this.podeDesfazer = false;
       this.podeRefazer = false;
       this.terminou = null;
-    this.pontosFinais = null;
+      this.pontosFinais = null;
       this.recorde = false;
+      this.partida++;
       this.relogio.zerar();
       this.relogio.iniciar();
       this.fase = 'jogo';
@@ -175,23 +211,29 @@ export class Sessao<Q, E> {
     this.conferir();
   }
 
-  async terminar(resultado: 'vitoria' | 'derrota' | 'empate') {
+  async terminar(resultado: Resultado) {
     if (this.terminou) return;
+    if (this.fimAgendado) { clearTimeout(this.fimAgendado.relogio); this.fimAgendado = null; }
     this.terminou = resultado;
     this.relogio.parar();
     vibrar(resultado === 'vitoria' ? [30, 60, 30] : 200);
-    await apagarPartida(this.id);
-    // O relógio corre mesmo nos jogos sem relógio à vista: é a duração do histórico.
-    void registrarHistorico(this.id, resultado, this.relogio.ms).catch(() => {});
+    // Tudo lido antes de esperar o banco: uma partida nova pode começar nesse meio-tempo.
+    const { variante, nomeVariante, partida } = this;
+    const ms = this.relogio.ms;
     const pontos = this.opcoes.pontuacao && this.estado ? this.opcoes.pontuacao(this.estado) : undefined;
     this.pontosFinais = pontos ?? null;
+    await apagarPartida(this.id);
+    // O relógio corre mesmo nos jogos sem relógio à vista: é a duração do histórico.
+    void registrarHistorico(this.id, resultado, ms).catch(() => {});
     if (this.opcoes.semEstatisticas) return;
     // Jogos de tempo: desistir não é derrota, só a partida concluída conta (22/12/2026).
     if (this.tipo === 'tempo' && resultado !== 'vitoria') return;
-    this.recorde = await registrarPartida(this.id, this.variante, resultado === 'vitoria', this.opcoes.semRelogio ? 0 : this.relogio.ms, this.nomeVariante, pontos);
+    const recorde = await registrarPartida(this.id, variante, resultado === 'vitoria', this.opcoes.semRelogio ? 0 : ms, nomeVariante, pontos);
+    if (partida === this.partida) this.recorde = recorde;
   }
 
   nova() {
+    this.concluirAgendado();
     // A partida sem terminar vira o "jogo anterior" (e o anterior a ela é descartado).
     if (this.opcoes.guardarUltimo && !this.terminou) {
       const atual = this.salvo ?? this.retrato();
@@ -231,6 +273,7 @@ export class Sessao<Q, E> {
   }
 
   destruir() {
+    this.concluirAgendado();
     this.relogio.parar();
     void this.salvar();
     this.relogio.destruir();

@@ -10,7 +10,8 @@
   import MesaFechado from './MesaFechado.svelte';
 
   interface Config { jogadores: number; ia?: NivelIA }
-  const s = new Sessao<Config, EstadoFechado>('poquer-fechado', { semRelogio: true, semEstatisticas: true });
+  const s = new Sessao<Config, EstadoFechado>('poquer-fechado', { semRelogio: true, semEstatisticas: true,
+    fim: (q, e) => (q.ia && e.fora[0] && e.vencedor === null ? 'derrota' : e.vencedor === null ? null : q.ia && e.vencedor !== 0 ? 'derrota' : 'vitoria') });
   const OPCOES = [
     ...opcoesIA('Você contra o computador'),
   ];
@@ -44,8 +45,8 @@
     const n = aplicarFechado($state.snapshot(e) as EstadoFechado, assento, a);
     if (typeof n === 'string') return;
     s.mudar(n, false);
-    if (contraIA && n.fora[0] && n.vencedor === null) { vibrar(40); setTimeout(() => void s.terminar('derrota'), 1500); return; }
-    if (n.vencedor !== null) setTimeout(() => void s.terminar(contraIA && n.vencedor !== 0 ? 'derrota' : 'vitoria'), 1500);
+    if (contraIA && n.fora[0] && n.vencedor === null) { vibrar(40); s.terminarEm('derrota', 1500); return; }
+    if (n.vencedor !== null) s.terminarEm(contraIA && n.vencedor !== 0 ? 'derrota' : 'vitoria', 1500);
   }
   $effect(() => {
     if (!vezIA || !e || !s.quebra?.ia) return;

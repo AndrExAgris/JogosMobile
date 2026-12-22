@@ -8,7 +8,8 @@
   import { Sessao } from '../../../lib/jogo/sessao.svelte.ts';
   import MesaMahjong from './MesaMahjong.svelte';
 
-  const s = new Sessao<{ ia?: NivelIA }, EstadoMahjong>('mahjong', { semRelogio: true, semEstatisticas: true });
+  const s = new Sessao<{ ia?: NivelIA }, EstadoMahjong>('mahjong', { semRelogio: true, semEstatisticas: true,
+    fim: (_q, e) => (!e.vencedores ? null : e.vencedores.includes(0) ? 'vitoria' : 'derrota') });
   const OPCOES = opcoesIA('Você contra três computadores');
   const COMO = [
     'Cada um tem 13 peças. Na sua vez, você compra uma (o app faz isso) e descarta uma: toque numa peça para escolher e toque de novo para descartar. Flores e estações vão para o lado e você compra outra.',
@@ -33,7 +34,7 @@
     if (typeof n === 'string') { if (j === 0) window.OpenDesign.toast({ texto: n }); return; }
     s.mudar(n, false);
     if (n.numero !== e.numero || n.vencedores) vibrar([20, 40, 20]);
-    if (n.vencedores) setTimeout(() => void s.terminar(n.vencedores!.includes(0) ? 'vitoria' : 'derrota'), 1800);
+    if (n.vencedores) s.terminarEm(n.vencedores.includes(0) ? 'vitoria' : 'derrota', 1800);
   }
   $effect(() => {
     // Com a pessoa ainda decidindo (pegar ou não o descarte), os computadores esperam.

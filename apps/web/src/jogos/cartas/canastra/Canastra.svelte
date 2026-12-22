@@ -8,7 +8,8 @@
   import { Sessao } from '../../../lib/jogo/sessao.svelte.ts';
   import MesaCanastra from './MesaCanastra.svelte';
 
-  const s = new Sessao<{ nivel: NivelCanastra }, EstadoCanastra>('canastra', { semRelogio: true });
+  const s = new Sessao<{ nivel: NivelCanastra }, EstadoCanastra>('canastra', { semRelogio: true,
+    fim: (_q, e) => (e.vencedor === null ? null : e.vencedor === 0 ? 'vitoria' : 'derrota') });
   const OPCOES = [
     { id: 'facil', titulo: 'Fácil', descricao: 'Computadores distraídos' },
     { id: 'medio', titulo: 'Médio', descricao: 'Jogam pela própria mão' },
@@ -35,7 +36,7 @@
     if (typeof n === 'string') { if (assento === 0) window.OpenDesign?.toast({ texto: n }); return; }
     s.mudar(n, a.tipo !== 'comprar');
     if (a.tipo === 'baixar' || a.tipo === 'juntar' || a.tipo === 'descartar') sentir('peca');
-    if (n.vencedor !== null) setTimeout(() => void s.terminar(n.vencedor === 0 ? 'vitoria' : 'derrota'), 600);
+    if (n.vencedor !== null) s.terminarEm(n.vencedor === 0 ? 'vitoria' : 'derrota', 600);
   }
   // Vez do computador (com tempo para ler o fim de mão).
   $effect(() => {

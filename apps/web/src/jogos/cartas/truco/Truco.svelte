@@ -10,7 +10,8 @@
   import MesaTruco from './MesaTruco.svelte';
 
   interface Config { jogadores: 2 | 4; ia?: NivelIA }
-  const s = new Sessao<Config, EstadoTruco>('truco', { semRelogio: true, semEstatisticas: true });
+  const s = new Sessao<Config, EstadoTruco>('truco', { semRelogio: true, semEstatisticas: true,
+    fim: (q, e) => (e.vencedor === null ? null : q.ia && e.vencedor !== 0 ? 'derrota' : 'vitoria') });
   const OPCOES = [
     ...opcoesIA('Você contra o computador'),
   ];
@@ -52,7 +53,7 @@
     if (a.tipo === 'truco' || a.tipo === 'aumentar') vibrar([20, 40, 20]);
     if (n.vencedor !== null) {
       vibrar(n.vencedor === timeDe(0) ? [20, 40, 20] : 40);
-      setTimeout(() => void s.terminar(contraIA && n.vencedor !== 0 ? 'derrota' : 'vitoria'), 1500);
+      s.terminarEm(contraIA && n.vencedor !== 0 ? 'derrota' : 'vitoria', 1500);
     }
   }
   $effect(() => {

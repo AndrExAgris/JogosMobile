@@ -9,7 +9,8 @@
   import { lerEstatisticas } from '../../lib/estatisticas.ts';
 
   const ID = 'blocos';
-  const s = new Sessao<Record<string, never>, EstadoBlocos>(ID, { semRelogio: true, pontuacao: (e) => e.pontos });
+  const s = new Sessao<Record<string, never>, EstadoBlocos>(ID, { semRelogio: true, pontuacao: (e) => e.pontos,
+    fim: (_q, e) => (acabou(e) ? 'derrota' : null) });
   const OPCOES = [{ id: 'classico', titulo: 'Nova partida', descricao: 'Grade 9 × 9 com quadrados 3 × 3' }];
   const COMO = [
     'Arraste as peças de baixo para a grade. Quando as três forem encaixadas, chegam outras três.',
@@ -108,7 +109,7 @@
       sentir('peca');
       aviso = '';
     }
-    if (acabou(r.estado)) setTimeout(() => void s.terminar('derrota'), 450);
+    if (acabou(r.estado)) s.terminarEm('derrota', 450);
   }
 
   onMount(() => s.carregar());

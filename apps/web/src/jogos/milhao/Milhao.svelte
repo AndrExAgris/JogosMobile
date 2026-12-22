@@ -34,7 +34,8 @@
     fim?: 'parou' | 'errou' | 'milhao';
   }
   const PADRAO: Ajudas = { pular: 3, eliminar: true, plateia: true, universitarios: true, assistente: true, segunda: true };
-  const s = new Sessao<{ semente: string }, Estado>('milhao', { semRelogio: true, pontuacao: (e) => e.ganho });
+  const s = new Sessao<{ semente: string }, Estado>('milhao', { semRelogio: true, pontuacao: (e) => e.ganho,
+    fim: (_q, e) => (e.fim === 'errou' ? 'derrota' : e.fim ? 'vitoria' : null) });
   const OPCOES = [{ id: 'jogo', titulo: 'Começar', descricao: '15 perguntas até R$ 1 milhão' }];
   const COMO = [
     'Responda 15 perguntas seguidas para chegar a R$ 1 milhão (de mentirinha). As perguntas ficam mais difíceis a cada degrau.',
@@ -78,13 +79,13 @@
     }
     if (!certo) {
       s.mudar({ ...e, resposta: op, ganho: acumulado(e) / 2, fim: 'errou' }, false);
-      setTimeout(() => void s.terminar('derrota'), 1500);
+      s.terminarEm('derrota', 1500);
       return;
     }
     const ganho = PREMIOS[e.nivel];
     const ultima = e.nivel === PREMIOS.length - 1;
     s.mudar({ ...e, resposta: op, ganho, fim: ultima ? 'milhao' : undefined }, false);
-    if (ultima) setTimeout(() => void s.terminar('vitoria'), 1200);
+    if (ultima) s.terminarEm('vitoria', 1200);
   }
   function proxima() {
     const e = s.estado;

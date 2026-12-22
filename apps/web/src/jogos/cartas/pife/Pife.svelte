@@ -8,7 +8,8 @@
   import { Sessao } from '../../../lib/jogo/sessao.svelte.ts';
   import MesaPife from './MesaPife.svelte';
 
-  const s = new Sessao<{ nivel: NivelPife; jogadores: number }, EstadoPife>('pife', { semRelogio: true });
+  const s = new Sessao<{ nivel: NivelPife; jogadores: number }, EstadoPife>('pife', { semRelogio: true,
+    fim: (_q, e) => (e.vencedor === null ? null : e.vencedor === 0 ? 'vitoria' : 'derrota') });
   const OPCOES = [
     { id: 'facil', titulo: 'Fácil', descricao: 'Computador distraído' },
     { id: 'medio', titulo: 'Médio', descricao: 'Computador atento à própria mão' },
@@ -37,7 +38,7 @@
     s.mudar(n, false);
     if (a.tipo === 'descartar') sentir('peca');
     if (n.batida) sentir(n.batida.assento === 0 && n.placar[0] > antes ? 'vitoria' : 'erro');
-    if (n.vencedor !== null) setTimeout(() => void s.terminar(n.vencedor === 0 ? 'vitoria' : 'derrota'), 1800);
+    if (n.vencedor !== null) s.terminarEm(n.vencedor === 0 ? 'vitoria' : 'derrota', 1800);
   }
   // Vez do computador (com mais tempo depois de uma batida, para dar para ver os jogos).
   $effect(() => {

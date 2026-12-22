@@ -24,8 +24,21 @@ export async function lerEstatisticas(jogo: string): Promise<EstatisticasJogo> {
   return (await ler<EstatisticasJogo>('estatisticas', jogo)) ?? {};
 }
 
-/** Registra o fim de uma partida. Devolve true se for recorde de tempo. */
-export async function registrarPartida(
+let filaEstatisticas: Promise<unknown> = Promise.resolve();
+
+/**
+ * Registra o fim de uma partida. Devolve true se for recorde (de pontos nos jogos com pontuação, senão
+ * de tempo). Em fila: dois fins seguidos não leem a mesma versão e um não apaga o outro.
+ */
+export function registrarPartida(
+  jogo: string, variante: string, venceu: boolean, tempo: number, nome?: string, pontuacao?: number,
+): Promise<boolean> {
+  const tarefa = filaEstatisticas.then(() => gravarPartida(jogo, variante, venceu, tempo, nome, pontuacao));
+  filaEstatisticas = tarefa.catch(() => {});
+  return tarefa;
+}
+
+async function gravarPartida(
   jogo: string, variante: string, venceu: boolean, tempo: number, nome?: string, pontuacao?: number,
 ): Promise<boolean> {
   const todas = await lerEstatisticas(jogo);

@@ -9,7 +9,8 @@
   import MesaDomino from './MesaDomino.svelte';
 
   interface Config { jogadores: number; ia?: NivelIA }
-  const s = new Sessao<Config, EstadoDomino>('domino', { semRelogio: true, semEstatisticas: true });
+  const s = new Sessao<Config, EstadoDomino>('domino', { semRelogio: true, semEstatisticas: true,
+    fim: (_q, e) => (e.vencedor === null ? null : e.vencedor === ladoDe(e, 0) ? 'vitoria' : 'derrota') });
   const OPCOES = opcoesIA('Você contra o computador');
   const COMO = [
     'Dominó com as 28 pedras do duplo-seis; cada um começa com 7. Na primeira mão, sai quem tem a maior carroça (pedra dupla), jogando ela. Nas outras, começa quem ganhou a mão anterior.',
@@ -36,7 +37,7 @@
     if (typeof n === 'string') { if (assento === 0) window.OpenDesign.toast({ texto: n }); return; }
     s.mudar(n, false);
     if (n.numero !== e.numero || n.vencedor !== null) vibrar([20, 40, 20]);
-    if (n.vencedor !== null) setTimeout(() => void s.terminar(n.vencedor === ladoDe(n, 0) ? 'vitoria' : 'derrota'), 1500);
+    if (n.vencedor !== null) s.terminarEm(n.vencedor === ladoDe(n, 0) ? 'vitoria' : 'derrota', 1500);
   }
   $effect(() => {
     if (!vezIA || !e || !s.quebra?.ia) return;

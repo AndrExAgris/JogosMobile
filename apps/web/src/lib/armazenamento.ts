@@ -13,14 +13,23 @@ export type Loja = (typeof LOJAS)[number];
 let conexao: Promise<IDBDatabase> | null = null;
 
 function abrir(): Promise<IDBDatabase> {
-  conexao ??= new Promise((resolve, reject) => {
+  conexao ??= new Promise<IDBDatabase>((resolve, reject) => {
     const pedido = indexedDB.open(NOME, VERSAO);
     pedido.onupgradeneeded = () => {
       const db = pedido.result;
       for (const loja of LOJAS) if (!db.objectStoreNames.contains(loja)) db.createObjectStore(loja);
     };
-    pedido.onsuccess = () => resolve(pedido.result);
+    pedido.onsuccess = () => {
+      const db = pedido.result;
+      // O sistema pode fechar a conexão (pouca memória, app no fundo): a próxima operação abre outra.
+      db.onclose = () => { conexao = null; };
+      resolve(db);
+    };
     pedido.onerror = () => reject(pedido.error);
+  }).catch((erro: unknown) => {
+    // Falhou ao abrir: a próxima operação tenta de novo, em vez de repetir a mesma falha até fechar o app.
+    conexao = null;
+    throw erro;
   });
   return conexao;
 }
