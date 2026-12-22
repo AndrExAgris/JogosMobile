@@ -2,38 +2,42 @@
 # Nível 1 (amarelo, fácil) a 4 (roxo, difícil: jogo de palavras). Uma palavra pode estar em várias
 # categorias: é daí que saem as armadilhas. Liste a palavra em TODAS as categorias a que ela pertence,
 # porque o gerador usa essa lista para garantir que só há uma solução.
+# Palavra com "?" no fim: cabe na categoria só em parte, ou alguém poderia achar que cabe. Ela conta para
+# a checagem de solução única, mas nunca é sorteada como resposta dessa categoria.
+# Categorias que valem para quase tudo (o que tem olho, dente, perna, cabeça ou cauda: todo bicho tem)
+# ficam no sentido figurado, com "mas não ..." no nome; senão não dá para garantir solução única.
 1|Frutas
-Laranja, Manga, Banana, Uva, Maçã, Pera, Limão, Morango, Abacaxi, Melancia, Caju, Goiaba, Kiwi, Coco, Cereja, Ameixa, Pêssego, Amora, Lima, Figo, Jaca, Mamão, Acerola, Framboesa
+Laranja, Manga, Banana, Uva, Maçã, Pera, Limão, Morango, Abacaxi, Melancia, Caju, Goiaba, Kiwi, Coco, Cereja, Ameixa, Pêssego, Amora, Lima, Figo, Jaca, Mamão, Acerola, Framboesa, Abóbora?, Pinhão?, Castanha?, Noz?, Amendoim?, Azeitona?
 1|Cores
-Laranja, Rosa, Vinho, Creme, Salmão, Azul, Verde, Amarelo, Vermelho, Roxo, Lilás, Bege, Cinza, Marrom, Preto, Branco, Violeta, Caramelo, Dourado, Prata, Cereja, Chocolate, Grafite, Mostarda, Coral, Areia
+Laranja, Rosa, Vinho, Creme, Salmão, Azul, Verde, Amarelo, Vermelho, Roxo, Lilás, Bege, Cinza, Marrom, Preto, Branco, Violeta, Caramelo, Dourado, Prata, Cereja, Chocolate, Grafite, Mostarda, Coral, Areia, Turquesa, Esmeralda?, Gelo?, Pêssego?, Lavanda?, Abóbora?, Limão?, Canela?, Café?, Bronze?, Cobre?, Ouro?, Jade?, Rubi?, Safira?, Mel?, Ametista?, Uva?, Ameixa?
 1|Flores
-Rosa, Margarida, Violeta, Lírio, Tulipa, Orquídea, Girassol, Cravo, Jasmim, Hortênsia, Begônia, Azaleia, Lavanda, Camélia
+Rosa, Margarida, Violeta, Lírio, Tulipa, Orquídea, Girassol, Cravo, Jasmim, Hortênsia, Begônia, Azaleia, Lavanda, Camélia, Dália
 1|Animais da fazenda
-Vaca, Porco, Galinha, Cavalo, Ovelha, Cabra, Pato, Peru, Burro, Boi, Coelho, Ganso, Bode
+Vaca, Porco, Galinha, Cavalo, Ovelha, Cabra, Pato, Peru, Burro, Boi, Coelho, Ganso, Bode, Cachorro?, Gato?, Rato?
 1|Animais da selva
-Leão, Tigre, Macaco, Onça, Elefante, Girafa, Zebra, Gorila, Hipopótamo, Rinoceronte, Jacaré, Cobra, Tucano, Arara, Anta, Preguiça
+Leão, Tigre, Macaco, Onça, Gorila, Jacaré, Cobra, Tucano, Arara, Anta, Preguiça, Elefante?, Zebra?, Girafa?, Hipopótamo?, Rinoceronte?, Papagaio?, Periquito?, Beija-flor?, Gavião?, Coruja?, Sapo?, Lagarto?, Iguana?, Camaleão?, Aranha?, Borboleta?, Formiga?, Mosquito?
 1|Peixes
 Atum, Salmão, Tilápia, Sardinha, Bacalhau, Pescada, Robalo, Dourado, Pintado, Tambaqui, Tubarão, Pirarucu, Truta, Linguado, Badejo, Tainha
 1|Instrumentos musicais
-Violão, Guitarra, Piano, Bateria, Flauta, Violino, Saxofone, Trompete, Cavaquinho, Pandeiro, Sanfona, Harpa, Teclado, Baixo, Tamborim, Viola, Triângulo, Cuíca, Berimbau, Órgão
+Violão, Guitarra, Piano, Bateria, Flauta, Violino, Saxofone, Trompete, Cavaquinho, Pandeiro, Sanfona, Harpa, Teclado, Baixo, Tamborim, Viola, Triângulo, Cuíca, Berimbau, Órgão, Prato?, Sino?, Apito?
 1|Partes do corpo
-Braço, Perna, Cabeça, Mão, Pé, Joelho, Cotovelo, Ombro, Pescoço, Nariz, Boca, Olho, Orelha, Dedo, Barriga, Costas, Peito, Língua, Coração, Palma, Tornozelo, Testa, Unha, Queixo
+Braço, Perna, Cabeça, Mão, Pé, Joelho, Cotovelo, Ombro, Pescoço, Nariz, Boca, Olho, Orelha, Dedo, Barriga, Costas, Peito, Língua, Coração, Palma, Tornozelo, Testa, Unha, Queixo, Coxa, Canela, Pele?, Asa?
 1|Móveis
 Mesa, Cadeira, Sofá, Cama, Armário, Estante, Poltrona, Banco, Cômoda, Rack, Escrivaninha, Criado-mudo, Guarda-roupa, Banqueta
 1|Esportes
-Futebol, Vôlei, Basquete, Tênis, Natação, Handebol, Judô, Boxe, Surfe, Ciclismo, Atletismo, Golfe, Xadrez, Remo, Esgrima, Rúgbi, Skate, Polo, Karatê
+Futebol, Vôlei, Basquete, Tênis, Natação, Handebol, Judô, Boxe, Surfe, Ciclismo, Atletismo, Golfe, Remo, Esgrima, Rúgbi, Skate, Polo, Karatê, Xadrez?, Frescobol?, Damas?
 1|Meios de transporte
-Carro, Ônibus, Trem, Avião, Navio, Bicicleta, Moto, Metrô, Barco, Helicóptero, Caminhão, Táxi, Patinete, Bonde, Canoa, Jangada
+Carro, Ônibus, Trem, Avião, Navio, Bicicleta, Moto, Metrô, Barco, Helicóptero, Caminhão, Táxi, Patinete, Bonde, Canoa, Jangada, Skate?, Patins?, Foguete?, Balão?, Carroça?, Cavalo?, Burro?
 1|Profissões
-Médico, Professor, Advogado, Pedreiro, Padeiro, Bombeiro, Enfermeiro, Dentista, Engenheiro, Cozinheiro, Motorista, Carteiro, Piloto, Pintor, Jardineiro, Policial, Juiz, Garçom, Arquiteto, Músico
+Médico, Professor, Advogado, Pedreiro, Padeiro, Bombeiro, Enfermeiro, Dentista, Engenheiro, Cozinheiro, Motorista, Carteiro, Piloto, Pintor, Jardineiro, Policial, Juiz, Garçom, Arquiteto, Músico, Técnico?, Jogador?, Chaveiro?, Conselheiro?
 1|Peças de roupa
-Camisa, Calça, Saia, Vestido, Blusa, Bermuda, Meia, Casaco, Jaqueta, Shorts, Regata, Moletom, Pijama, Biquíni, Sunga, Cueca, Gravata, Cachecol
+Camisa, Calça, Saia, Vestido, Blusa, Bermuda, Meia, Casaco, Jaqueta, Shorts, Regata, Moletom, Pijama, Biquíni, Sunga, Cueca, Gravata, Cachecol, Canga?, Chapéu?, Cinto?
 1|Calçados
-Tênis, Sandália, Chinelo, Bota, Sapato, Tamanco, Mocassim, Salto, Sapatilha, Pantufa, Rasteirinha, Galocha
+Tênis, Sandália, Chinelo, Bota, Sapato, Tamanco, Mocassim, Sapatilha, Pantufa, Rasteirinha, Galocha, Salto?
 1|Temperos
 Sal, Pimenta, Orégano, Alho, Cebola, Cominho, Canela, Cravo, Louro, Manjericão, Salsa, Cebolinha, Coentro, Açafrão, Páprica, Noz-moscada, Gengibre, Alecrim, Hortelã
 1|Doces de festa
-Brigadeiro, Beijinho, Cajuzinho, Bem-casado, Quindim, Olho-de-sogra, Pé-de-moleque, Paçoca, Cocada, Bombom, Casadinho, Pudim
+Brigadeiro, Beijinho, Cajuzinho, Bem-casado, Quindim, Olho-de-sogra, Pé-de-moleque, Paçoca, Cocada, Bombom, Casadinho, Pudim?
 1|Comidas de festa junina
 Pamonha, Canjica, Curau, Quentão, Paçoca, Pé-de-moleque, Pipoca, Milho, Cocada, Pinhão, Arroz-doce, Cuscuz, Maçã do amor, Bolo de fubá
 1|Planetas
@@ -45,19 +49,19 @@ Bahia, Pará, Amazonas, Paraná, Goiás, Sergipe, Alagoas, Ceará, Piauí, Maran
 1|Países da América do Sul
 Brasil, Argentina, Chile, Peru, Colômbia, Uruguai, Paraguai, Bolívia, Equador, Venezuela, Guiana, Suriname
 1|Utensílios de cozinha
-Panela, Frigideira, Concha, Escumadeira, Espátula, Colher, Garfo, Faca, Ralador, Peneira, Rolo, Tábua, Chaleira, Leiteira, Forma, Batedor, Abridor, Saleiro
+Panela, Frigideira, Concha, Escumadeira, Espátula, Colher, Garfo, Faca, Ralador, Peneira, Rolo, Tábua, Chaleira, Leiteira, Forma, Batedor, Abridor, Saleiro, Prato?
 1|Cômodos da casa
-Sala, Cozinha, Quarto, Banheiro, Varanda, Garagem, Lavanderia, Escritório, Porão, Sótão, Corredor, Quintal, Despensa, Closet
+Sala, Cozinha, Quarto, Banheiro, Varanda, Garagem, Lavanderia, Escritório, Porão, Sótão, Corredor, Quintal?, Despensa, Closet
 1|Bebidas
 Café, Chá, Suco, Refrigerante, Água, Leite, Cerveja, Vinho, Cachaça, Caipirinha, Quentão, Chimarrão, Tereré, Vitamina, Limonada, Guaraná, Mate, Achocolatado
 2|Material escolar
-Lápis, Caneta, Borracha, Régua, Caderno, Mochila, Estojo, Apontador, Tesoura, Cola, Compasso, Esquadro, Transferidor, Grampeador, Fichário, Agenda, Giz
+Lápis, Caneta, Borracha, Régua, Caderno, Mochila, Estojo, Apontador, Tesoura, Cola, Compasso, Esquadro, Transferidor, Grampeador, Fichário, Agenda, Giz, Livro?, Calculadora?
 2|Ferramentas
-Martelo, Chave de fenda, Alicate, Serrote, Furadeira, Trena, Prego, Parafuso, Lixa, Formão, Marreta, Esquadro, Nível, Torquês, Enxada, Pá, Serra, Machado
+Martelo, Chave de fenda, Alicate, Serrote, Furadeira, Trena, Lixa, Formão, Marreta, Esquadro, Nível, Torquês, Enxada, Pá, Serra, Machado, Ancinho, Rastelo, Prego?, Parafuso?, Régua?, Tesoura?, Compasso?, Grampeador?
 2|Jogos de cartas
 Truco, Pôquer, Buraco, Canastra, Paciência, Pife, Sueca, Burro, Rouba-monte, Mau-mau, Copas, Vinte e um, Uno, Tranca
 2|Jogos de tabuleiro
-Xadrez, Damas, Ludo, Gamão, Dominó, Trilha, Banco Imobiliário, War, Detetive, Jogo da Vida, Go, Resta Um
+Xadrez, Damas, Ludo, Gamão, Trilha, Banco Imobiliário, War, Detetive, Jogo da Vida, Go, Resta Um, Dominó?
 2|Signos do zodíaco
 Áries, Touro, Gêmeos, Câncer, Leão, Virgem, Libra, Escorpião, Sagitário, Capricórnio, Aquário, Peixes
 2|Times de futebol do Brasil
@@ -67,23 +71,23 @@ Mônica, Cebolinha, Cascão, Magali, Chico Bento, Franjinha, Anjinho, Bidu, Rosi
 2|Moedas
 Real, Dólar, Euro, Libra, Peso, Iene, Rublo, Franco, Rúpia, Yuan, Lira, Coroa, Cruzeiro, Escudo, Florim, Marco
 2|Danças
-Samba, Forró, Frevo, Axé, Tango, Valsa, Salsa, Bolero, Funk, Balé, Xote, Baião, Lambada, Quadrilha, Maracatu, Sertanejo, Pagode, Carimbó, Rock, Bachata
+Samba, Forró, Frevo, Axé, Tango, Valsa, Salsa, Bolero, Funk, Balé, Xote, Baião, Lambada, Quadrilha, Maracatu, Sertanejo, Pagode, Carimbó, Rock, Bachata, Rap?, Jazz?, Reggae?, Pop?
 2|Ritmos musicais
-Samba, Forró, Frevo, Axé, Tango, Valsa, Salsa, Bolero, Funk, Xote, Baião, Lambada, Maracatu, Sertanejo, Pagode, Carimbó, Rock, Bachata, Rap, Jazz, Blues, Reggae, Bossa nova, MPB, Choro, Pop
+Samba, Forró, Frevo, Axé, Tango, Valsa, Salsa, Bolero, Funk, Xote, Baião, Lambada, Maracatu, Sertanejo, Pagode, Carimbó, Rock, Bachata, Rap, Jazz, Blues, Reggae, Bossa nova, MPB, Choro, Pop, Quadrilha?
 2|Tipos de massa
-Espaguete, Lasanha, Penne, Talharim, Nhoque, Ravióli, Fusilli, Capeletti, Macarrão, Canelone, Parafuso, Rondelli, Farfalle, Pizza
+Espaguete, Lasanha, Penne, Talharim, Nhoque, Ravióli, Fusilli, Capeletti, Macarrão, Canelone, Parafuso, Rondelli, Farfalle, Pizza?
 2|Sabores de pizza
-Calabresa, Mussarela, Portuguesa, Margherita, Frango com catupiry, Quatro queijos, Napolitana, Atum, Marguerita, Pepperoni, Chocolate, Banana, Palmito, Bacon
+Calabresa, Mussarela, Portuguesa, Margherita, Frango com catupiry, Quatro queijos, Napolitana, Atum, Pepperoni, Chocolate, Banana, Palmito, Bacon, Brigadeiro?, Romeu e Julieta?
 2|Aves
 Galinha, Pato, Peru, Ganso, Tucano, Arara, Papagaio, Pomba, Coruja, Águia, Gavião, Pinguim, Avestruz, Ema, Beija-flor, Canário, Sabiá, Bem-te-vi, Urubu, Periquito, Pavão, Flamingo, Cisne, Andorinha, Pardal, Falcão, Garça, Curió, João-de-barro, Corvo
 2|Insetos
-Formiga, Abelha, Mosca, Mosquito, Barata, Borboleta, Grilo, Gafanhoto, Joaninha, Besouro, Cupim, Libélula, Vespa, Pulga, Cigarra, Mariposa, Vaga-lume, Louva-a-deus, Piolho
+Formiga, Abelha, Mosca, Mosquito, Barata, Borboleta, Grilo, Gafanhoto, Joaninha, Besouro, Cupim, Libélula, Vespa, Pulga, Cigarra, Mariposa, Vaga-lume, Louva-a-deus, Piolho, Aranha?, Escorpião?
 2|Árvores
 Ipê, Pau-brasil, Jacarandá, Mangueira, Jabuticabeira, Araucária, Eucalipto, Pinheiro, Carvalho, Palmeira, Coqueiro, Cedro, Mogno, Jequitibá, Figueira, Bananeira, Laranjeira, Salgueiro, Castanheira, Seringueira, Cerejeira
 2|Pedras preciosas
-Diamante, Esmeralda, Rubi, Safira, Ametista, Topázio, Turmalina, Água-marinha, Opala, Jade, Granada, Pérola, Ônix, Quartzo, Citrino, Turquesa
+Diamante, Esmeralda, Rubi, Safira, Ametista, Topázio, Turmalina, Água-marinha, Opala, Jade, Granada, Ônix, Quartzo, Citrino, Turquesa, Pérola?, Cristal?
 2|Metais
-Ouro, Prata, Ferro, Cobre, Bronze, Alumínio, Chumbo, Zinco, Níquel, Estanho, Platina, Aço, Titânio, Mercúrio, Latão, Lítio
+Ouro, Prata, Ferro, Cobre, Alumínio, Chumbo, Zinco, Níquel, Estanho, Platina, Titânio, Mercúrio, Lítio, Bronze?, Aço?, Latão?
 2|Notas musicais
 Dó, Ré, Mi, Fá, Sol, Lá, Si
 2|Formas geométricas
@@ -98,64 +102,60 @@ Saci, Curupira, Cuca, Boitatá, Iara, Mula sem cabeça, Boto, Lobisomem, Caipora
 Português, Matemática, História, Geografia, Ciências, Física, Química, Biologia, Inglês, Artes, Filosofia, Sociologia, Educação Física, Espanhol, Religião
 2|Línguas
 Português, Inglês, Espanhol, Francês, Alemão, Italiano, Japonês, Chinês, Russo, Árabe, Hebraico, Grego, Latim, Tupi, Coreano, Mandarim, Libras, Esperanto, Holandês, Sueco, Turco, Hindi
-2|Cartas do baralho
-Ás, Rei, Dama, Valete, Coringa, Curinga, Copas, Espadas, Ouros, Paus
+2|No baralho
+Ás, Rei, Dama, Valete, Coringa, Copas, Espadas, Ouros, Paus
 2|Peças do xadrez
-Rei, Dama, Rainha, Torre, Bispo, Cavalo, Peão
+Rei, Dama, Torre, Bispo, Cavalo, Peão, Rainha?
 2|Partes de uma árvore
 Raiz, Tronco, Galho, Folha, Flor, Fruto, Copa, Casca, Semente, Seiva, Caule
 2|Naipes
 Copas, Espadas, Ouros, Paus
 3|___ de futebol
-Bola, Campo, Time, Juiz, Torcida, Chuteira, Trave, Escola, Craque, Jogador, Técnico, Mesa, Estádio, Camisa, Pelada, Partida
+Bola, Campo, Time, Juiz, Torcida, Chuteira, Trave, Escola, Craque, Jogador, Técnico, Mesa?, Estádio, Camisa, Pelada, Partida, Jogo?, Campeonato?
 3|Coisas que têm teclas
-Piano, Teclado, Computador, Celular, Calculadora, Controle remoto, Sanfona, Máquina de escrever, Órgão, Interfone, Notebook, Caixa eletrônico
-3|Coisas que têm asas
-Avião, Pássaro, Borboleta, Anjo, Morcego, Abelha, Mosca, Dragão, Pégaso, Helicóptero, Hospital, Moinho, Galinha, Barata, Pato, Libélula, Mosquito, Joaninha
+Piano, Teclado, Computador, Calculadora, Sanfona, Máquina de escrever, Órgão, Notebook, Caixa eletrônico, Celular?, Controle remoto?, Interfone?, Micro-ondas?, Elevador?
+3|Têm asas, mas não são bichos
+Avião, Anjo, Moinho, Fada, Cupido, Xícara, Bule, Nariz, Pégaso?, Dragão?, Helicóptero?, Planador?, Bruxa?, Panela?, Jarra?, Caneca?, Mala?, Cesta?, Bolsa?
 3|Coisas que têm agulha
-Relógio, Bússola, Seringa, Pinheiro, Toca-discos, Ouriço, Porco-espinho, Máquina de costura, Tricô, Crochê, Vitrola, Injeção, Velocímetro
-3|Coisas que têm chaves
-Porta, Carro, Cadeado, Piano, Cofre, Mapa, Programa, Gaveta, Armário, Torneira, Senha, Chaveiro, Partitura, Música, Tabela, Campeonato, Teclado
+Bússola, Seringa, Pinheiro, Toca-discos, Máquina de costura, Tricô, Crochê, Vitrola, Injeção, Velocímetro, Relógio?, Porco-espinho?, Ouriço?, Costureira?
+3|Coisas que têm chave
+Porta, Carro, Cadeado, Cofre, Gaveta, Armário, Chaveiro, Campeonato, Moto, Casa, Mala?, Guarda-roupa?, Tabela?, Caminhão?, Ônibus?, Trem?, Navio?, Avião?
 3|Coisas redondas
-Bola, Pizza, Moeda, Roda, Lua, Sol, Planeta, Laranja, Pneu, Anel, Prato, Relógio, Botão, Globo, Rosquinha, Bolha, Disco, Biscoito, Bambolê, Ovo
+Bola, Pizza, Moeda, Roda, Lua, Sol, Planeta, Pneu, Anel, Botão, Globo, Rosquinha, Bolha, Disco, Bambolê, Laranja?, Prato?, Relógio?, Biscoito?, Ovo?, Coco?, Uva?, Cereja?, Melancia?, Limão?, Ameixa?, Maçã?, Pêssego?, Pandeiro?, Tamborim?, Círculo?, Esfera?, Brigadeiro?, Beijinho?, Bombom?, Terra?, Marte?, Vênus?, Júpiter?, Saturno?, Mercúrio?, Netuno?, Urano?, Olho?, Bússola?, Pipoca?, Ervilha?, Pinhão?, Queijo?, Bolo?, Mesa?, Tambor?, Bateria?, Cuíca?, Volante?, Noz?, Pérola?, Moinho?
 3|Coisas que se usam na praia
-Guarda-sol, Toalha, Protetor, Biquíni, Sunga, Chinelo, Óculos de sol, Boia, Prancha, Canga, Cadeira, Balde, Pá, Cooler, Chapéu, Esteira, Raquete, Frescobol
-3|Coisas que têm dentes
-Pente, Serra, Garfo, Zíper, Engrenagem, Tubarão, Jacaré, Boca, Alho, Ancinho, Serrote, Cachorro, Leão, Dentista, Rastelo, Grampo
-3|Coisas que têm pernas
-Mesa, Cadeira, Banco, Calça, Compasso, Aranha, Cama, Tripé, Escada, Sofá, Pessoa, Cachorro, Polvo, Formiga, Barata, Gafanhoto, Grilo, Rack
-3|Coisas que têm cabeça
-Alho, Prego, Alfinete, Fósforo, Martelo, Repolho, Parafuso, Brócolis, Fila, Lista, Cabeça de bagre, Cebola, Time, Pessoa, Cachorro, Cobra, Leão, Iceberg, Turma
-3|Coisas que têm olho
-Agulha, Furacão, Batata, Rosto, Tempestade, Peixe, Pavão, Gato, Coruja, Olho mágico, Fechadura, Câmera, Ciclone, Ciclope, Sapo
-3|Coisas que têm pé
-Mesa, Cadeira, Cama, Montanha, Página, Pé de moleque, Pé de valsa, Pé de pato, Pé de alface, Pé de cabra, Galinha, Pessoa, Escada, Morro, Serra, Pé de vento, Pé de meia, Pé de manga
-3|Coisas que têm casca
-Ovo, Banana, Laranja, Árvore, Amendoim, Noz, Batata, Pão, Ferida, Tartaruga, Caramujo, Coco, Abacaxi, Melancia, Cebola, Pinhão, Castanha, Siri, Caranguejo, Camarão, Ostra, Manga, Limão, Mamão, Abóbora
+Guarda-sol, Toalha, Protetor, Biquíni, Sunga, Óculos de sol, Boia, Prancha, Canga, Balde, Cooler, Esteira, Frescobol, Chinelo?, Cadeira?, Pá?, Chapéu?, Raquete?, Bola?, Bermuda?, Shorts?, Regata?, Sandália?, Rasteirinha?, Saia?, Vestido?, Pipa?, Água?, Coco?, Picolé?, Sorvete?, Milho?, Camarão?, Peixe?, Tainha?, Sardinha?, Isopor?
+3|Têm dentes, mas não mordem
+Pente, Serra, Garfo, Zíper, Engrenagem, Alho, Ancinho, Serrote, Rastelo, Ralador?, Grampo?, Chave?, Dentista?, Escova?, Tesoura?, Leão?, Tubarão?, Jacaré?, Cachorro?
+3|Têm pernas, mas não andam
+Mesa, Cadeira, Banco, Calça, Compasso, Cama, Tripé, Sofá, Rack?, Escada?, Banqueta?, Poltrona?, Cômoda?, Estante?, Escrivaninha?, Criado-mudo?, Bermuda?, Shorts?, Pijama?, Tesoura?, Óculos de sol?, Piano?, Guarda-roupa?, Armário?
+3|Têm cabeça, mas não pensam
+Alho, Prego, Alfinete, Fósforo, Martelo, Repolho, Parafuso, Brócolis, Fila, Cebola, Lista?, Marreta?, Cabeça?, Cabeça de bagre?, Couve?, Alface?, Time?, Turma?, Iceberg?, Ponte?, Página?, Machado?, Agulha?, Disco?, Cama?
+3|Têm olho, mas não enxergam
+Agulha, Furacão, Batata, Tempestade, Fechadura, Ciclone, Queijo, Olho mágico?, Pavão?, Câmera?, Rede?, Tornado?, Mandioca?, Nó?, Peneira?, Furadeira?
+3|Têm pé, mas não andam
+Mesa, Cadeira, Cama, Montanha, Página, Morro, Serra, Alface, Árvore?, Escada?, Taça?, Couve?, Abajur?, Banco?, Sofá?, Poltrona?, Piano?, Mangueira?, Laranjeira?, Bananeira?, Coqueiro?, Jabuticabeira?, Cerejeira?, Palmeira?, Pinheiro?, Milho?, Repolho?, Brócolis?, Cômoda?, Estante?, Rack?, Banqueta?, Escrivaninha?, Criado-mudo?, Guarda-roupa?, Armário?
+3|Têm casca, mas não são frutas
+Ovo, Árvore, Amendoim, Noz, Batata, Pão, Ferida, Cebola, Pinhão, Castanha, Siri, Caranguejo, Camarão, Tronco?, Abóbora?, Ostra?, Tartaruga?, Caramujo?, Queijo?, Alho?, Mandioca?, Milho?, Arroz?, Feijão?, Coco?, Ervilha?
 3|Coisas que têm escamas
-Peixe, Cobra, Lagarto, Jacaré, Dragão, Pangolim, Sereia, Tilápia, Sardinha, Pirarucu, Tainha, Iguana, Camaleão, Lagartixa, Robalo, Tambaqui, Dourado, Truta, Pintado, Bacalhau, Atum, Salmão, Pescada, Badejo, Linguado
+Peixe, Cobra, Lagarto, Jacaré, Dragão, Pangolim, Sereia, Tilápia, Sardinha, Pirarucu, Tainha, Iguana, Camaleão, Lagartixa, Robalo, Tambaqui, Truta, Bacalhau, Atum, Salmão, Pescada, Badejo, Linguado, Dourado?, Pintado?, Tubarão?, Tartaruga?, Borboleta?, Mariposa?, Galinha?, Pé de galinha?, Pinhão?, Pinha?, Abacaxi?
 3|Coisas de aniversário
-Bolo, Vela, Balão, Presente, Parabéns, Convite, Brigadeiro, Docinho, Salgadinho, Chapéu, Confete, Lembrancinha, Língua de sogra, Beijinho, Cajuzinho
+Bolo, Vela, Balão, Presente, Parabéns, Convite, Docinho, Salgadinho, Chapéu, Confete, Lembrancinha, Língua de sogra, Brigadeiro?, Beijinho?, Cajuzinho?, Bombom?, Casadinho?, Bem-casado?, Olho-de-sogra?, Refrigerante?, Pipoca?, Guaraná?, Coxinha?, Pudim?, Quindim?, Cocada?, Paçoca?, Bala?, Amigo secreto?, Festa?
 3|Palavras antes de "de ouro"
-Bola, Medalha, Coração, Galinha dos ovos, Bodas, Chave, Mão, Menino, Lei, Idade, Disco, Ovo, Boca, Ponto
+Bola, Medalha, Coração, Galinha dos ovos, Bodas, Chave, Menino, Regra, Idade, Disco, Bota, Ovo?, Boca?, Mão?, Lei?, Ponto?, Ouro?, Anel?, Moeda?, Taça?, Prata?, Copa?, Luva?, Dente?
 3|Coisas do Natal
-Árvore, Presépio, Papai Noel, Rena, Trenó, Peru, Panetone, Pisca-pisca, Estrela, Bola, Meia, Sino, Guirlanda, Presente, Rabanada, Chester, Amigo secreto, Neve
-3|Coisas que se abrem
-Porta, Janela, Livro, Guarda-chuva, Olho, Boca, Presente, Cortina, Gaveta, Garrafa, Lata, Cadeado, Envelope, Caixa, Torneira, Flor, Conta, Coração, Paraquedas, Mão
-3|Coisas que se apertam
-Botão, Parafuso, Mão, Cinto, Sapato, Tecla, Interruptor, Gatilho, Campainha, Laço, Nó, Abraço, Seringa, Tubo de pasta, Esponja, Limão, Laranja
+Árvore, Presépio, Papai Noel, Rena, Trenó, Panetone, Pisca-pisca, Estrela, Sino, Guirlanda, Presente, Rabanada, Chester, Amigo secreto, Neve, Peru?, Bola?, Meia?, Vela?, Anjo?, Pinheiro?, Bolo?, Uva?, Castanha?, Noz?, Vinho?, Champanhe?, Cereja?, Ameixa?, Figo?
 3|Coisas que piscam
-Olho, Semáforo, Farol, Vaga-lume, Estrela, Pisca-pisca, Seta, Cursor, Lâmpada, Luz, Sirene, Alarme, Sinal
+Olho, Semáforo, Farol, Vaga-lume, Estrela, Pisca-pisca, Seta, Cursor, Sirene?, Alarme?, Sinal?, Lâmpada?, Luz?, Árvore?, Celular?, Computador?, Notebook?, Televisão?, Câmera?, Relâmpago?, Raio?, Cometa?, Coruja?, Gato?
 3|Coisas com rodas
-Carro, Bicicleta, Ônibus, Trem, Skate, Patins, Carrinho, Cadeira de rodas, Mala, Moto, Caminhão, Patinete, Carrinho de bebê, Carrinho de mão, Avião, Bonde, Metrô, Táxi, Carroça, Cadeira
+Carro, Bicicleta, Ônibus, Trem, Skate, Patins, Carrinho?, Cadeira de rodas, Mala, Moto, Caminhão, Patinete, Carrinho de bebê, Carrinho de mão, Bonde, Metrô, Táxi, Carroça, Avião?, Cadeira?, Helicóptero?, Rack?, Mesa?, Cama?, Sofá?, Poltrona?, Piano?, Navio?, Barco?, Banco?, Relógio?, Moinho?, Engrenagem?, Jangada?, Canoa?, Foguete?, Planeta?, Roda?, Pneu?, Volante?
 3|Coisas que dão choque
-Tomada, Fio, Raio, Enguia, Poraquê, Arraia, Taser, Cerca elétrica, Desfibrilador, Pilha, Bateria, Ímã, Tempestade, Água-viva, Lâmpada
-3|Coisas que têm cauda ou rabo
-Cachorro, Gato, Macaco, Cavalo, Pipa, Cometa, Avião, Vestido de noiva, Piano, Lagarto, Peixe, Rato, Escorpião, Sereia, Dragão, Pavão, Jacaré, Vaca, Boi, Porco, Leão, Tigre, Zebra, Onça, Arara, Tucano, Tubarão, Cobra, Raposa, Lobo
+Tomada, Fio, Raio, Poraquê, Taser, Cerca elétrica, Desfibrilador, Bateria, Enguia?, Arraia?, Pilha?, Lâmpada?, Tempestade?, Água-viva?, Ímã?, Tubarão?, Interruptor?, Computador?, Celular?, Televisão?, Geladeira?, Chuveiro?, Liquidificador?, Micro-ondas?, Máquina de lavar?, Furadeira?, Trem?, Metrô?, Bonde?, Torradeira?, Ferro?, Cobre?, Thor?, Pikachu?
+3|Têm cauda, mas não são bichos
+Pipa, Cometa, Avião, Vestido de noiva, Piano, Planador, Sereia?, Dragão?, Foguete?, Fraque?, Helicóptero?, Estrela?, Saci?, Lobisomem?, Mula sem cabeça?, Boitatá?, Iara?, Boto?, Mapinguari?, Pégaso?, Rabicó?, Bidu?
 3|Coisas que têm botão
-Camisa, Calça, Controle remoto, Elevador, Celular, Campainha, Rosa, Teclado, Calculadora, Casaco, Jaqueta, Interruptor, Rádio, Televisão, Máquina de lavar, Micro-ondas, Blusa, Vestido, Bermuda, Moletom, Pijama
+Camisa, Calça, Controle remoto, Elevador, Celular, Campainha, Rosa, Calculadora, Casaco, Jaqueta, Interruptor, Rádio, Televisão, Máquina de lavar, Micro-ondas, Blusa, Vestido, Bermuda, Pijama, Saia?, Shorts?, Moletom?, Teclado?, Computador?, Notebook?, Interfone?, Caixa eletrônico?, Mouse?, Sanfona?, Flor?, Cravo?, Margarida?, Tulipa?, Camélia?, Hortênsia?, Lírio?, Orquídea?, Girassol?, Violeta?, Begônia?, Azaleia?, Jasmim?, Dália?, Lavanda?, Regata?, Cueca?, Gravata?, Sunga?, Biquíni?, Meia?, Cachecol?, Sapato?, Bota?, Sandália?, Mocassim?, Galocha?, Tênis?, Carro?, Moto?, Ônibus?, Trem?, Avião?, Metrô?, Táxi?, Caminhão?, Helicóptero?, Navio?, Barco?, Cofre?, Porta?, Furadeira?, Taser?, Desfibrilador?, Piano?, Órgão?, Guitarra?, Baixo?, Bateria?, Pandeiro?, Cuíca?, Cavaquinho?, Toca-discos?, Vitrola?, Máquina de escrever?, Máquina de costura?, Relógio?, Bússola?, Velocímetro?, Semáforo?, Farol?, Sirene?, Alarme?, Lâmpada?, Cursor?, Câmera?
 3|Coisas que voam
-Avião, Helicóptero, Pipa, Balão, Pássaro, Borboleta, Drone, Foguete, Disco voador, Abelha, Mosca, Morcego, Tempo, Bruxa, Papagaio, Águia, Coruja, Pomba, Beija-flor, Andorinha, Gavião, Falcão, Arara, Tucano, Urubu, Mosquito, Libélula, Joaninha, Vespa, Barata, Gafanhoto, Mariposa, Vaga-lume, Cigarra, Canário, Sabiá, Bem-te-vi, Periquito, Garça, Pardal, Corvo, Pato, Ganso, Flamingo, Cisne, Curió, João-de-barro
+Avião, Helicóptero, Pipa, Balão, Pássaro, Borboleta, Drone, Foguete, Disco voador, Abelha, Mosca, Morcego, Tempo, Bruxa, Papagaio, Águia, Coruja, Pomba, Beija-flor, Andorinha, Gavião, Falcão, Arara, Tucano, Urubu, Mosquito, Libélula, Joaninha, Vespa, Barata, Gafanhoto, Mariposa, Vaga-lume, Cigarra, Canário, Sabiá, Bem-te-vi, Periquito, Garça, Pardal, Corvo, Pato, Ganso, Flamingo, Cisne, Curió, João-de-barro, Pavão, Galinha?, Peru?, Pégaso?, Dragão?, Anjo?, Fada?, Super-Homem?, Homem de Ferro?, Thor?, Lanterna Verde?, Tempestade?, Gavião Arqueiro?, Saci?, Boitatá?, Cupim?, Formiga?, Grilo?, Besouro?, Louva-a-deus?, Pulga?, Planador?, Cometa?, Meteoro?, Paraquedas?, Folha?, Semente?, Bola?, Frisbee?, Flecha?, Avestruz?, Ema?, Pinguim?
 # Categorias de nível 4 com "|regra" no fim: além da lista, o gerador aplica a regra a todas as 16 palavras
 # (com a lista de palavras do teclado do Android), para não deixar passar uma palavra que também se encaixe.
 4|Sem a primeira letra, viram outra palavra|sem-primeira
@@ -165,14 +165,16 @@ Bato, Mala, Rato, Fato, Gato, Mato, Lata, Mata, Gata, Bolo, Lote, Mesa, Galha, S
 4|Começam com o nome de uma nota musical|nota
 Dominó, Ressaca, Mineiro, Fábrica, Solteiro, Lagarto, Sino, Dourado, Relógio, Sílaba, Fada, Lápis, Doce, Remo, Mímica, Solidão, Sítio, Dólar, Faca, Rede, Milho, Laranja, Fato, Sola, Lata, Domingo
 4|Lidas de trás para frente, formam outra palavra|reverso
-Amor, Roma, Atar, Rata, Missa, Assim, Ator, Rota, Sala, Lava, Aval, Alas, Socorro
+Amor, Roma, Atar, Rata, Missa, Assim, Ator, Rota, Sala, Lava, Aval, Alas
 4|Palíndromos: iguais lidos de trás para frente|palindromo
 Ovo, Arara, Osso, Radar, Reler, Rir, Mirim, Asa, Oco, Socos, Ama, Ele, Esse, Matam
 4|Terminam com o nome de um animal|fim-animal
 Sapato, Barato, Retrato, Contrato, Prato, Planta, Garganta, Manta, Santa, Problema, Sistema, Poema, Cinema, Regalo, Fórmula, Célula, Discurso, Percurso, Concurso, Globo, Cômico
 4|Também são nomes de pessoa
-Rosa, Margarida, Violeta, Jasmim, Dália, Pérola, Safira, Esmeralda, Rubi, Celeste, Aurora, Vitória, Luz, Glória, Graça, Paz, Clara, Flora, Bento, Franco, Lírio, Prata, Mel, Sol, Dora, Cravo, Coral, Marina, Mônica, Rosinha, Milena, Jade, Ametista, Cristal, Mercedes, Hortênsia, Camélia, Lavanda, Diamante, Estrela, Iara, Narizinho, Emília, Magali, Valente, Celso, Romeu
+Rosa, Margarida, Violeta, Jasmim, Dália, Pérola, Safira, Esmeralda, Rubi, Celeste, Aurora, Vitória, Luz, Glória, Graça, Paz, Clara, Flora, Bento, Franco, Mel, Sol, Dora, Marina, Mônica, Rosinha, Milena, Jade, Cristal, Mercedes, Hortênsia, Camélia, Iara, Emília, Magali, Celso, Romeu, Lua?, Amora?, Estrela?, Lima?, Lírio?, Prata?, Valente?, Ametista?, Lavanda?, Diamante?, Coral?, Cravo?, Narizinho?, Lira?, Peres?, Santos?, Leão?, Marte?, Vênus?, Cecília?, Bahia?, Paraná?, Libra?, Áries?, Virgem?, Pedrinho?, Benta?, Tiago?, Tereza?, Dourado?, Pinheiro?, Carvalho?, Coelho?, Pereira?, Oliveira?, Raposo?, Pato?, Ferro?, Cobre?, Ouro?, Bronze?, Robin?, Flash?, Thor?, Mercúrio?, Netuno?, Saturno?, Urano?, Júpiter?, Abril?, Maio?, Junho?, Julho?, Agosto?, Íris?, Olívia?, Hortelã?, Alecrim?, Salsa?, Canela?, Louro?, Gengibre?, Açafrão?, Cebolinha?, Cascão?, Xaveco?, Franjinha?, Anjinho?, Penadinho?, Horácio?, Bidu?, Piteco?, Do Contra?, Chico Bento?, Saci?, Cuca?, Boto?, Visconde?, Quindim?, Rabicó?, Conselheiro?, Dona Benta?, Tia Nastácia?, Tio Barnabé?
 4|Bicho de ___
 Pé, Sete cabeças, Goiaba, Estimação, Seda, Pelúcia
 4|___ de galinha
 Pé, Pele, Canja, Ovo, Coxa, Peito, Asa, Moela, Pescoço, Caldo, Pena
+4|Pé de ___
+Moleque, Valsa, Cabra, Vento, Meia, Manga, Alface, Pato, Galinha, Atleta, Chumbo, Feijão?, Laranja?, Goiaba?, Jabuticaba?, Café?, Milho?, Coelho?, Porco?, Boi?, Cachorro?, Mesa?, Cama?, Cadeira?, Página?, Serra?, Morro?, Montanha?, Árvore?, Ouvido?, Pano?, Guerra?

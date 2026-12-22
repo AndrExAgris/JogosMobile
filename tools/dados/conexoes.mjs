@@ -1,9 +1,11 @@
 // Monta data/conexoes/quebra-cabecas.json a partir de tools/dados/conexoes/categorias.txt.
 // Cada quebra-cabeça: 4 categorias de níveis diferentes quando possível, 4 palavras de cada. Só entra se:
 //  - houver exatamente UMA forma de dividir as 16 palavras em 4 grupos de 4 que caibam numa categoria do
-//    banco (todas as categorias, não só as 4 escolhidas; as de regra são aplicadas a todas as palavras);
+//    banco (todas as categorias, não só as 4 escolhidas; as de regra são aplicadas a todas as palavras;
+//    as palavras com "?" contam como da categoria);
 //  - houver pelo menos 2 armadilhas: palavra que também cabe em outra das categorias do quebra-cabeça,
 //    ou categoria de fora com 4 ou mais palavras entre as 16 (um grupo falso).
+// Os que já estão em data/conexoes/quebra-cabecas.json e continuam valendo ficam no mesmo índice.
 // Uso: node tools/dados/conexoes.mjs [quantidade=160]
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
@@ -33,8 +35,10 @@ const linhas = readFileSync(new URL('tools/dados/conexoes/categorias.txt', RAIZ)
 const cats = [];
 for (let i = 0; i < linhas.length; i += 2) {
   const [nivel, nome, regra] = linhas[i].split('|');
-  const palavras = linhas[i + 1].split(',').map((w) => w.trim()).filter(Boolean);
-  cats.push({ nivel: Number(nivel), nome, regra, palavras, conj: new Set(palavras.map(norm)) });
+  const todas = linhas[i + 1].split(',').map((w) => w.trim()).filter(Boolean);
+  // "Palavra?" cabe só em parte: conta para a solução única, mas não é sorteada como resposta.
+  const palavras = todas.filter((w) => !w.endsWith('?'));
+  cats.push({ nivel: Number(nivel), nome, regra, palavras, conj: new Set(todas.map((w) => norm(w.replace(/\?$/, '')))) });
 }
 const pertence = (c, w) => c.conj.has(w) || (c.regra ? REGRAS[c.regra](w) : false);
 
@@ -64,10 +68,25 @@ function divisoes(ws) {
 }
 
 const porNivel = [1, 2, 3, 4].map((n) => cats.filter((c) => c.nivel === n));
-const saida = [], vistos = new Set();
+const ARQUIVO = new URL('data/conexoes/quebra-cabecas.json', RAIZ);
+const chaveDe = (grupos) => grupos.map((g) => g.map(norm).sort().join(',')).sort().join('|');
+// Os quebra-cabeças já publicados ficam no mesmo lugar enquanto valerem com as categorias de agora
+// (cada palavra é resposta certa da sua categoria e a solução segue única); só os outros são sorteados de novo.
+const antigos = existsSync(ARQUIVO) ? JSON.parse(readFileSync(ARQUIVO, 'utf8')) : [];
+const saida = Array.from({ length: QTD }, () => null), vistos = new Set();
 const usoCat = new Map();
+let mantidos = 0;
+antigos.slice(0, QTD).forEach((q, i) => {
+  const cs = q.map((g) => cats.find((c) => c.nome === g.nome));
+  if (cs.some((c, k) => !c || !q[k].palavras.every((w) => c.palavras.includes(w)))) return;
+  if (divisoes(q.flatMap((g) => g.palavras).map(norm)) !== 1) return;
+  saida[i] = { grupos: q, armadilhas: 0 };
+  vistos.add(chaveDe(q.map((g) => g.palavras)));
+  cs.forEach((c) => usoCat.set(c, (usoCat.get(c) ?? 0) + 1));
+  mantidos++;
+});
 let tentativas = 0;
-while (saida.length < QTD && tentativas < 400000) {
+while (saida.some((x) => !x) && tentativas < 400000) {
   tentativas++;
   // Um de cada nível, com às vezes dois do 1 ou do 2 no lugar do 4 (para variar); as menos usadas primeiro.
   const niveis = rnd() < 0.75 ? [1, 2, 3, 4] : rnd() < 0.5 ? [1, 2, 2, 3] : [1, 1, 2, 3];
@@ -99,16 +118,17 @@ while (saida.length < QTD && tentativas < 400000) {
   for (const c of cats) if (!escolhidas.includes(c) && ws.filter((w) => pertence(c, w)).length >= 4) arm++;
   if (arm < 2) continue;
   if (divisoes(ws) !== 1) continue;
-  const chave = grupos.map((g) => g.map(norm).sort().join(',')).sort().join('|');
+  const chave = chaveDe(grupos);
   if (vistos.has(chave)) continue;
   vistos.add(chave);
   escolhidas.forEach((c) => usoCat.set(c, (usoCat.get(c) ?? 0) + 1));
   // Cor pela ordem de dificuldade dentro do quebra-cabeça (1 amarelo ... 4 roxo).
   const ordem = escolhidas.map((c, i) => ({ c, g: grupos[i] })).sort((a, b) => a.c.nivel - b.c.nivel);
-  saida.push({ grupos: ordem.map(({ c, g }, i) => ({ nome: c.nome, cor: i + 1, palavras: g })), armadilhas: arm });
+  saida[saida.indexOf(null)] = { grupos: ordem.map(({ c, g }, i) => ({ nome: c.nome, cor: i + 1, palavras: g })), armadilhas: arm, novo: true };
 }
 mkdirSync(new URL('data/conexoes/', RAIZ), { recursive: true });
-writeFileSync(new URL('data/conexoes/quebra-cabecas.json', RAIZ), JSON.stringify(saida.map(({ grupos }) => grupos)));
+writeFileSync(ARQUIVO, JSON.stringify(saida.map(({ grupos }) => grupos)));
+console.log(`Mantidos ${mantidos}; novos nos índices ${saida.map((x, i) => (x.novo ? i : -1)).filter((i) => i >= 0).join(', ') || 'nenhum'}.`);
 const nunca = cats.filter((c) => !usoCat.has(c)).map((c) => c.nome);
-console.log(`${saida.length} quebra-cabeças em ${tentativas} tentativas; armadilhas por quebra-cabeça: média ${(saida.reduce((m, x) => m + x.armadilhas, 0) / saida.length).toFixed(1)}.`);
+console.log(`${saida.length} quebra-cabeças; ${tentativas} tentativas para os novos.`);
 if (nunca.length) console.log('Categorias que não entraram:', nunca.join('; '));
