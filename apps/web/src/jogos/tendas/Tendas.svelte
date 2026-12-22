@@ -81,7 +81,7 @@
     {const w = $derived(s.quebra.largura)}
     <Status texto={s.terminou ? '' : analise.semPar ? 'Os números batem, mas alguma árvore ficou sem tenda só dela: cada tenda pertence a uma árvore.' : ''} />
     <div class="ja-centro">
-      <div class="ja-grade ja-grade-bordas ja-gestos" style="--ja-colunas:{w + 1}" use:gestosGrade={{ segurar: segurarCasa, arrastar: marcarCasa }}>
+      <div class="ja-grade ja-grade-bordas ja-gestos" style="--ja-colunas:{w + 1}" {@attach gestosGrade({ segurar: segurarCasa, arrastar: marcarCasa })}>
         <span></span>
         {#each s.quebra.colunas as n, x (x)}
           <span class="ja-borda-numero" data-erro={analise.colunasErradas.has(x) || undefined} data-ok={porColuna[x] === n || undefined}>{n}</span>
@@ -95,7 +95,7 @@
             {:else}
               <button type="button" class="ja-grade-casa" data-i={i} data-grama={marcas.has(i) || undefined} aria-label={tendas.has(i) ? 'Tenda' : marcas.has(i) ? 'Grama' : 'Vazia'} onclick={() => tocar(i)}>
                 {#if tendas.has(i)}
-                  <span class="ja-icone-primaria" class:ja-erro-icone={analise.coladas.has(i) || analise.semArvore.has(i)}><Icone nome="tent" /></span>
+                  <span class={['ja-icone-primaria', (analise.coladas.has(i) || analise.semArvore.has(i)) && 'ja-erro-icone']}><Icone nome="tent" /></span>
                 {:else if marcas.has(i)}
                   <span class="ja-marca-ponto" aria-hidden="true"></span>
                 {/if}

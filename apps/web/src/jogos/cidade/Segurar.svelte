@@ -23,7 +23,7 @@
   $effect(() => () => cancelAnimationFrame(quadro));
 </script>
 
-<button class="botao ja-botao-alto ja-botao-largo ja-segurar" class:botao-primario={principal} type="button" style="--p: {progresso}"
+<button class={['botao', 'ja-botao-alto', 'ja-botao-largo', 'ja-segurar', principal && 'botao-primario']} type="button" style="--p: {progresso}"
   onpointerdown={baixo} onpointerup={parar} onpointercancel={parar} onpointerleave={parar} oncontextmenu={(e) => e.preventDefault()}
   onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); aoConcluir(); } }}>
   <Icone nome={icone} /><span>{progresso > 0 ? 'Continue segurando…' : texto}</span>

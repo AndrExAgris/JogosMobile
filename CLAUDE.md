@@ -298,7 +298,7 @@ Revisão geral para publicar feita em 22/12/2026 (v0.32.0; tag `pre-limpeza` mar
 
 Peças importantes do código:
 
-- Infra dos jogos em `apps/web/src/lib/jogo/`: `Sessao` (fases, desfazer, partida salva no IndexedDB ao mudar e ao ir para o fundo, `terminarEm` para o fim com espera e `fim` para terminar a partida salva já acabada, opções `venceu`, `manter`, `guardarUltimo`), `Casca` (faixa, escolha, fim, rodapé), `Escolha`, `Fim`, `Jogadores`, `Status`, teclados (`TecladoLetras` só no Termo; `CampoTeclado` e `EntradaLetras` com o teclado do sistema), gestos (`gestos.ts`, `use:segurar` em `segurar.ts`) e computador (`computador.svelte.ts`).
+- Infra dos jogos em `apps/web/src/lib/jogo/`: `Sessao` (fases, desfazer, partida salva no IndexedDB ao mudar e ao ir para o fundo, `terminarEm` para o fim com espera e `fim` para terminar a partida salva já acabada, opções `venceu`, `manter`, `guardarUltimo`), `Casca` (faixa, escolha, fim, rodapé), `Escolha`, `Fim`, `Jogadores`, `Status`, teclados (`TecladoLetras` só no Termo; `CampoTeclado` e `EntradaLetras` com o teclado do sistema), gestos (`gestos.ts`, anexo `segurar` em `segurar.ts`) e computador (`computador.svelte.ts`).
 - Geradores e computador em Web Worker (`gerar.ts`, `trabalhador.ts`): filas `tela`, `reserva` e `ia`, prazo por pedido (30 s na tela), worker recriado ao estourar e pedido refeito uma vez com outra semente.
 - Armazenamento (`lib/armazenamento.ts`): IndexedDB `jogos-abertos`, versão 1, lojas `partidas`, `estatisticas` (inclui `historico:<jogo>`) e `preferencias`; exportar e importar em `.json`. Mudar lojas exige subir a versão com migração que preserve os dados.
 - Estatísticas por tipo de jogo (`lib/tipos-jogo.ts`): resultado, pontos ou tempo.
@@ -325,7 +325,7 @@ Peças importantes do código:
 - Categorias das perguntas pela definição do Quest (Mundo inclui história, política e religião; Sociedade inclui personalidades, costumes, negócios e gastronomia)
 - Minas: 3 níveis (9×9/10, 16×16/40, 30×16/99, em pé 16×30 no celular na vertical) + personalizado (lados de 5 a 40)
 - Campo Minado fica fora do padrão de gestos: tocar põe bandeira, segurar abre (confirmado em 30/11/2026)
-- Gestos iguais nos jogos de grade: tocar faz a ação principal, segurar faz a secundária (marcar, descartar) e, sem soltar, arrastar repete a secundária nas casas por onde o dedo passa (`lib/jogo/gestos.ts`, `use:gestosGrade`). O arrasto fica preso à linha quando o normal é terminar uma linha (Nonograma, Sumplete); nos outros é livre. No Sudoku, arrastar sem dígito travado seleciona várias casas, em qualquer caminho
+- Gestos iguais nos jogos de grade: tocar faz a ação principal, segurar faz a secundária (marcar, descartar) e, sem soltar, arrastar repete a secundária nas casas por onde o dedo passa (`lib/jogo/gestos.ts`, anexo `{@attach gestosGrade(...)}`). O arrasto fica preso à linha quando o normal é terminar uma linha (Nonograma, Sumplete); nos outros é livre. No Sudoku, arrastar sem dígito travado seleciona várias casas, em qualquer caminho
 - Categorias (sem forçar número par): Lógica, Números, Mover e encaixar, Arcade, Palavras, Conhecimento e memória, Em grupo, Geografia, Paciência, Cartas e peças, Tabuleiro e dados
 - Tela antes do jogo (04/12/2026): sempre Fácil, Médio e Difícil quando a escolha é de nível (Médio por padrão); outras opções (tamanho personalizado, regras) nos extras; jogos sem nível usam as próprias opções no mesmo seletor
 - Teclado do sistema em tudo, menos no Termo e seus modos (o teclado do app pinta as letras usadas)

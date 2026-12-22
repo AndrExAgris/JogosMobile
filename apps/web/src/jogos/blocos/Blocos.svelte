@@ -68,7 +68,7 @@
   /** Leva o elemento para o body: um ancestral com transform faria o position: fixed contar a partir dele. */
   function noCorpo(no: HTMLElement) {
     document.body.appendChild(no);
-    return { destroy: () => no.remove() };
+    return () => no.remove();
   }
   function pegar(ev: PointerEvent, k: number) {
     if (!e?.mao[k] || s.terminou || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
@@ -152,7 +152,7 @@
     </div>
     {#if arrasto && forma && posicao}
       {const p = $derived(e.mao[arrasto.k])}
-      <div use:noCorpo class="ja-blocos-voando ja-cor-{p?.cor}" data-fora={!posicao.sobre || undefined} data-nao-cabe={(posicao.sobre && !alvo) || undefined}
+      <div {@attach noCorpo} class="ja-blocos-voando ja-cor-{p?.cor}" data-fora={!posicao.sobre || undefined} data-nao-cabe={(posicao.sobre && !alvo) || undefined}
         style="left:{posicao.esq}px;top:{posicao.topo}px;--passo:{medida.passo}px;--casa:{medida.casa}px" aria-hidden="true">
         {#each forma as [x, y], j (j)}<span style="--x:{x};--y:{y}"></span>{/each}
       </div>

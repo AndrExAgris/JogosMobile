@@ -47,7 +47,7 @@
 </script>
 
 <Tela titulo="Todos os jogos" voltarPara="/">
-  <div class="ja-inicio" use:lembrarRolagem={'/todos'}>
+  <div class="ja-inicio" {@attach lembrarRolagem('/todos')}>
     <section class="ja-secao" aria-label="Todos os jogos">
       <div class="ja-busca">
         <Icone nome="search" />
@@ -62,7 +62,7 @@
       <ul class="ja-lista-jogos">
         {#each lista as jogo (jogo.id)}
           <li class="ja-linha-jogo">
-            <button data-od-navega class="ja-linha-jogo-abrir" type="button" onclick={() => ir(`/jogo/${jogo.id}`)} use:segurarLongo={() => ir(`/estatisticas/${jogo.id}`)}>
+            <button data-od-navega class="ja-linha-jogo-abrir" type="button" onclick={() => ir(`/jogo/${jogo.id}`)} {@attach segurarLongo(() => ir(`/estatisticas/${jogo.id}`))}>
               <span class="ja-linha-jogo-icone"><Miniatura id={jogo.id} icone={jogo.icone} /></span>
               <span class="ja-linha-jogo-texto">
                 <span class="ja-linha-jogo-nome">{jogo.nome}</span>

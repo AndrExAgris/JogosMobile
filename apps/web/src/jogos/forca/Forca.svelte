@@ -122,7 +122,7 @@
       <div class="campo">
         <label for="forca-palavra">Palavra (ou nome)</label>
         <span class="forca-linha">
-          <input id="forca-palavra" class="entrada" class:forca-oculta={!mostrar} bind:value={escrita} maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-invalid={escrita.length > 0 && !valida}
+          <input id="forca-palavra" class={['entrada', !mostrar && 'forca-oculta']} bind:value={escrita} maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-invalid={escrita.length > 0 && !valida}
             onkeydown={(ev) => ev.key === 'Enter' && entregar()}>
           <button class="botao botao-icone" type="button" aria-label={mostrar ? 'Esconder' : 'Mostrar'} onclick={() => (mostrar = !mostrar)}><Icone nome={mostrar ? 'eye-off' : 'eye'} /></button>
         </span>

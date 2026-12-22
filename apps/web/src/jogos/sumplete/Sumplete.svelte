@@ -66,7 +66,7 @@
   {#if s.quebra && s.estado && soma}
     {const q = $derived(s.quebra)}
     <div class="ja-centro">
-      <div class="ja-sumplete ja-gestos" style="--ja-colunas:{q.n + 1}" use:gestosGrade={{ segurar: segurarCasa, arrastar: marcarCasa, largura: q.n, linha: true }}>
+      <div class="ja-sumplete ja-gestos" style="--ja-colunas:{q.n + 1}" {@attach gestosGrade({ segurar: segurarCasa, arrastar: marcarCasa, largura: q.n, linha: true })}>
         {#each { length: q.n } as _, y (y)}
           {#each { length: q.n } as _, x (x)}
             {const i = $derived(y * q.n + x)}

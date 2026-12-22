@@ -454,7 +454,7 @@
 
 <!-- Desenho de cada regra, pequeno nas etiquetas e grande na explicação (só cores do sistema). -->
 {#snippet desenhoRegra(r: Regra, grande: boolean)}
-  <svg class="ja-regra-desenho" class:ja-regra-desenho-grande={grande} viewBox="0 0 30 30" aria-hidden="true">
+  <svg class={['ja-regra-desenho', grande && 'ja-regra-desenho-grande']} viewBox="0 0 30 30" aria-hidden="true">
     {#if r === 'diagonais'}
       <rect x="1" y="1" width="28" height="28" rx="2" class="rd-grade" /><path d="M2 2L28 28M28 2L2 28" class="rd-traco" />
       {#if grande}<text x="8" y="10" class="rd-num">3</text><text x="22" y="24" class="rd-num rd-ruim">3</text>{/if}

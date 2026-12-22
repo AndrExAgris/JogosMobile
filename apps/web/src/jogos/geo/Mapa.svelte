@@ -115,8 +115,8 @@
 <div class="ja-mapa-area">
   <svg
     bind:this={svg}
-    class="ja-mapa"
-    class:ja-mapa-zoom={zoom}
+   
+    class={['ja-mapa', zoom && 'ja-mapa-zoom']}
     viewBox={vista.join(' ')}
     preserveAspectRatio="xMidYMid slice"
     role="img"

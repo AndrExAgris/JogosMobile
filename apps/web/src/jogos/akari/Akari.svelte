@@ -66,7 +66,7 @@
   {#snippet depoisDaEscolha()}<CampoPersonalizado p={pers} />{/snippet}
   {#if s.quebra && analise}
     <div class="ja-centro">
-      <div class="ja-grade ja-gestos" style="--ja-colunas:{s.quebra.largura}" use:gestosGrade={{ segurar: segurarCasa, arrastar: marcarCasa }}>
+      <div class="ja-grade ja-gestos" style="--ja-colunas:{s.quebra.largura}" {@attach gestosGrade({ segurar: segurarCasa, arrastar: marcarCasa })}>
         {#each s.quebra.casas as v, i (i)}
           {#if v === LIVRE}
             <button
@@ -78,7 +78,7 @@
               onclick={() => tocar(i)}
             >
               {#if lampadas.has(i)}
-                <span class:ja-erro-icone={analise.conflitos.has(i)} class="ja-icone-primaria"><Icone nome="bulb" /></span>
+                <span class={['ja-icone-primaria', analise.conflitos.has(i) && 'ja-erro-icone']}><Icone nome="bulb" /></span>
               {:else if marcas.has(i)}
                 <span class="ja-marca-ponto" aria-hidden="true"></span>
               {/if}

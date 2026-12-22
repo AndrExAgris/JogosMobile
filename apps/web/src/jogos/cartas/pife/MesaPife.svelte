@@ -88,7 +88,7 @@
       <div class="pife-mao" style:--n={mao.length}>
         {#each grupos.ordem as k, pos (`${e.rodada}-${k}-${mao[k]?.n}-${mao[k]?.v}`)}
           {const c = $derived(mao[k])}
-          <button class="pife-carta" type="button" data-sel={sel === k || undefined} data-jogo={grupos.jogo.get(k)} class:ja-cor-1={grupos.jogo.get(k) === 0} class:ja-cor-0={grupos.jogo.get(k) === 1} class:ja-cor-2={grupos.jogo.get(k) === 2} data-separa={(pos > 0 && grupos.jogo.get(k) !== grupos.jogo.get(grupos.ordem[pos - 1])) || undefined} disabled={!minhaVez || !e.comprou} aria-pressed={sel === k} onclick={() => tocarCarta(k)}>
+          <button type="button" data-sel={sel === k || undefined} data-jogo={grupos.jogo.get(k)} class={['pife-carta', grupos.jogo.get(k) === 0 && 'ja-cor-1', grupos.jogo.get(k) === 1 && 'ja-cor-0', grupos.jogo.get(k) === 2 && 'ja-cor-2']} data-separa={(pos > 0 && grupos.jogo.get(k) !== grupos.jogo.get(grupos.ordem[pos - 1])) || undefined} disabled={!minhaVez || !e.comprou} aria-pressed={sel === k} onclick={() => tocarCarta(k)}>
             <Carta carta={carta(c)} />
           </button>
         {/each}

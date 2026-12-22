@@ -34,7 +34,7 @@
       <rect class="ja-grafico-alvo" x={i * passo} y="0" width={passo} height={A} role="presentation"
         onpointerenter={(e) => { if (e.pointerType === 'mouse') ativa = i; }} onpointerdown={(e) => { if (e.pointerType !== 'mouse') ativa = ativa === i ? null : i; }} onpointerleave={(e) => { if (e.pointerType === 'mouse') ativa = null; }} />
       {#if v > 0}
-        <path class="ja-grafico-barra" class:ativa={ativa === i}
+        <path class={['ja-grafico-barra', ativa === i && 'ativa']}
           d="M{x - larg / 2},{BASE} V{BASE - h + Math.min(4, h)} Q{x - larg / 2},{BASE - h} {x - larg / 2 + Math.min(4, h)},{BASE - h} H{x + larg / 2 - Math.min(4, h)} Q{x + larg / 2},{BASE - h} {x + larg / 2},{BASE - h + Math.min(4, h)} V{BASE} Z" />
       {/if}
       <text x={x} y={A - 4} text-anchor="middle">{rotulos[i]}</text>

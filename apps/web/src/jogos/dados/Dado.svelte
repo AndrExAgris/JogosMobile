@@ -9,6 +9,6 @@
 
 <button type="button" class="ja-dado" data-guardado={guardado || undefined} data-escondido={escondido || undefined} data-rolando={rolando || undefined} style="--giro:{giro}" disabled={desabilitado || !aoTocar} aria-label={escondido ? 'Dado escondido' : `Dado ${valor}${guardado ? ', guardado' : ''}`} aria-pressed={aoTocar ? guardado : undefined} onclick={aoTocar}>
   {#if !escondido}
-    {#each Array(9) as _, k (k)}<span class:aceso={PONTOS[valor]?.includes(k)}></span>{/each}
+    {#each Array(9) as _, k (k)}<span class={[(PONTOS[valor]?.includes(k)) && 'aceso']}></span>{/each}
   {:else}?{/if}
 </button>

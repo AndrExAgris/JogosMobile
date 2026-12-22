@@ -25,13 +25,13 @@
       <Icone nome="search" />
     </button>
   {/snippet}
-  <div class="ja-inicio" use:lembrarRolagem={'/'}>
+  <div class="ja-inicio" {@attach lembrarRolagem('/')}>
     {#if recentes.length}
       <section class="ja-secao" aria-labelledby="t-recentes">
         <h2 class="ja-secao-titulo" id="t-recentes">Jogados por último</h2>
         <div class="atalhos-recentes">
           {#each recentes as jogo (jogo!.id)}
-            <button data-od-navega class="atalho" type="button" onclick={() => ir(`/jogo/${jogo!.id}`)} use:segurarLongo={() => ir(`/estatisticas/${jogo!.id}`)}>
+            <button data-od-navega class="atalho" type="button" onclick={() => ir(`/jogo/${jogo!.id}`)} {@attach segurarLongo(() => ir(`/estatisticas/${jogo!.id}`))}>
               <span class="ja-recente-mini"><Miniatura id={jogo!.id} icone={jogo!.icone} /></span>
               <span class="atalho-nome">{jogo!.nome}</span>
             </button>

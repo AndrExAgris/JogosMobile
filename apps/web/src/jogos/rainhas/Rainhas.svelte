@@ -80,7 +80,7 @@
   {#if s.quebra && analise}
     {const q = $derived(s.quebra)}
     <div class="ja-centro">
-      <div class="ja-grade ja-rainhas ja-gestos" style="--ja-colunas:{q.n}" use:gestosGrade={{ segurar: segurarCasa, arrastar: marcarCasa }}>
+      <div class="ja-grade ja-rainhas ja-gestos" style="--ja-colunas:{q.n}" {@attach gestosGrade({ segurar: segurarCasa, arrastar: marcarCasa })}>
         {#each q.regioes as r, i (i)}
           <button
             type="button"
@@ -91,7 +91,7 @@
             onclick={() => tocar(i)}
           >
             {#if coroas.has(i)}
-              <span class="ja-icone-texto" class:ja-erro-icone={analise.conflitos.has(i)}><Icone nome="crown" /></span>
+              <span class={['ja-icone-texto', analise.conflitos.has(i) && 'ja-erro-icone']}><Icone nome="crown" /></span>
             {:else if marcas.has(i)}
               <span class="ja-marca-x"><Icone nome="x" pequeno /></span>
             {/if}

@@ -17,7 +17,7 @@
 </script>
 
 <!-- Telas de primeiro nível (sem voltar: Multiplayer, Jogos, Mais) têm o título no centro. -->
-<header class="barra-superior" class:ja-barra-centro={voltarPara === undefined}>
+<header class={['barra-superior', voltarPara === undefined && 'ja-barra-centro']}>
   {#if voltarPara !== undefined}
     <button data-od-navega class="botao botao-terciario botao-icone" type="button" aria-label="Voltar" title="Voltar" onclick={() => voltar(voltarPara)}>
       <Icone nome="chevron-left" />
@@ -26,7 +26,7 @@
   <div class="contexto"><h1 class="ui-titulo">{titulo}</h1></div>
   {@render acoes?.()}
 </header>
-<main class="tela-conteudo" class:ja-livre={livre}>
+<main class={['tela-conteudo', livre && 'ja-livre']}>
   {#if livre}
     {@render children()}
   {:else if layout.largo}

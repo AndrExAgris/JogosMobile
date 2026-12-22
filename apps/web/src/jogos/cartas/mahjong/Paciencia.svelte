@@ -86,7 +86,7 @@
   {/snippet}
   {#snippet rodape()}
     <button class="botao" type="button" disabled={!!s.terminou} onclick={pedirDica}><Icone nome="bulb" /><span>Dica</span></button>
-    <button class="botao" class:botao-primario={!pares && !s.terminou} type="button" disabled={!!s.terminou} onclick={misturar}><Icone nome="arrows-shuffle" /><span>Embaralhar</span></button>
+    <button class={['botao', !pares && !s.terminou && 'botao-primario']} type="button" disabled={!!s.terminou} onclick={misturar}><Icone nome="arrows-shuffle" /><span>Embaralhar</span></button>
   {/snippet}
   {#if e && f}
     <Status texto={s.terminou ? '' : !pares ? 'Sem pares livres: embaralhe as peças.' : escolhida >= 0 ? nomePeca(e.pecas[escolhida]) : `${pares} ${pares === 1 ? 'par livre' : 'pares livres'}`} />
