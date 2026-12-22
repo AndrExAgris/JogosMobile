@@ -398,7 +398,9 @@ body { overscroll-behavior: none; }
 .ja-resta-casa[data-destino] > span { width: 52%; height: 52%; background: var(--primaria-fundo); box-shadow: inset 0 0 0 2px var(--primaria-texto); }
 
 /* Separe as Cores */
-.ja-tubos { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e-3); padding-inline: var(--grade-margem-compacta); max-width: 480px; margin-inline: auto; }
+.ja-tubos { display: flex; flex-wrap: wrap; justify-content: center; gap: 0; padding-inline: var(--grade-margem-compacta); max-width: 480px; margin-inline: auto; }
+.ja-tubo-alvo { display: flex; padding: 18px calc(var(--e-3) / 2) 6px; border: 0; background: none; color: inherit; cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; user-select: none; }
+.ja-tubo-alvo:disabled { cursor: default; }
 .ja-tubo {
   display: flex; flex-direction: column; align-items: stretch; gap: 0; width: 50px; box-sizing: border-box; padding: 4px 4px 5px;
   border: 2px solid color-mix(in oklab, var(--texto) 45%, transparent); border-top: 0;
@@ -407,7 +409,6 @@ body { overscroll-behavior: none; }
 }
 .ja-tubo[data-selecionado] { transform: translateY(-12px); border-color: var(--primaria-texto); }
 .ja-tubo { position: relative; overflow: visible; }
-.ja-tubo:disabled { cursor: default; opacity: 1; }
 /* Tubo completo: rolha em cima e um leve brilho. */
 .ja-tubo[data-fechado] { border-color: var(--sucesso-texto); animation: ja-tubo-fecha 0.35s var(--curva); }
 .ja-tubo[data-fechado]::before { content: ""; position: absolute; left: 6px; right: 6px; top: -10px; height: 12px; border-radius: 4px 4px 2px 2px; background: linear-gradient(180deg, color-mix(in oklab, var(--sucesso) 70%, white), var(--sucesso)); box-shadow: var(--sombra-relevo); }

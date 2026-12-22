@@ -56,15 +56,21 @@
   {#if s.estado}
     <div class="ja-tubos">
       {#each s.estado as tubo, i (i)}
-        <button type="button" class="ja-tubo" data-selecionado={origem === i || undefined} data-fechado={fechado(tubo) || undefined} disabled={fechado(tubo)} aria-label="Tubo {i + 1}: {tubo.length ? tubo.map((c) => c + 1).join(', ') : 'vazio'}" onclick={() => tocar(i)}>
-          {#each Array(CAPACIDADE) as _, k (k)}
-            {@const c = tubo[CAPACIDADE - 1 - k]}
-            {#if c !== undefined}
-              <span class="ja-camada ja-cor-{c}" data-topo={k === CAPACIDADE - tubo.length || undefined}></span>
-            {:else}
-              <span class="ja-camada-vazia"></span>
-            {/if}
-          {/each}
+        <!-- Área de toque maior que o tubo (cobre o vão entre os tubos e a folga acima); a jogada vale no
+             pointerdown, para um dedo que desliza um pouco não perder o toque (pedido de 22/12/2026). -->
+        <button type="button" class="ja-tubo-alvo" disabled={fechado(tubo)} aria-label="Tubo {i + 1}: {tubo.length ? tubo.map((c) => c + 1).join(', ') : 'vazio'}"
+          onpointerdown={(ev) => { if (ev.pointerType !== 'mouse' || ev.button === 0) tocar(i); }}
+          onclick={(ev) => { if (ev.detail === 0) tocar(i); }}>
+          <span class="ja-tubo" data-selecionado={origem === i || undefined} data-fechado={fechado(tubo) || undefined}>
+            {#each Array(CAPACIDADE) as _, k (k)}
+              {@const c = tubo[CAPACIDADE - 1 - k]}
+              {#if c !== undefined}
+                <span class="ja-camada ja-cor-{c}" data-topo={k === CAPACIDADE - tubo.length || undefined}></span>
+              {:else}
+                <span class="ja-camada-vazia"></span>
+              {/if}
+            {/each}
+          </span>
         </button>
       {/each}
     </div>
