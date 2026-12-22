@@ -1,72 +1,105 @@
 /*
- * Ação `use:segurar`: tocar e segurar numa casa (ou clicar com o botão direito
- * no computador) chama `aoSegurar`. O clique que viria depois do toque longo é
- * engolido, para o toque simples continuar avançando o estado normalmente.
+ * Ação `use:segurar`: tocar chama `toque`; tocar e segurar (ou clicar com o botão direito no computador)
+ * chama `segurar`. O gesto é tolerante (pedido de 22/12/2026, a Charada às vezes perdia o segurar):
+ * - o dedo pode deslizar até FOLGA_SEGURAR px sem cancelar, e sair do elemento não cancela;
+ * - quem já segurava há um tempo e solta por um instante (até SOLTURA ms) e volta a tocar no mesmo
+ *   elemento continua o mesmo toque longo, sem contar como toque simples.
+ * O toque simples é decidido aqui (o clique do navegador é engolido, menos o do teclado).
  */
 import { vibrar } from './partida.ts';
 
 export const TEMPO_SEGURAR = 420;
-const FOLGA = 10; // px que o dedo pode andar sem cancelar
+const FOLGA = 10; // px que o dedo pode andar sem cancelar (toque bem longo e gestos de grade)
+const FOLGA_SEGURAR = 28;
+/** Soltada curta que não interrompe o segurar, e quanto tempo segurando antes de ela valer. */
+const SOLTURA = 220;
+const JA_SEGURANDO = 160;
 
-export function segurar(no: HTMLElement, aoSegurar: (() => void) | null | undefined) {
-  let acao = aoSegurar;
-  let temporizador: ReturnType<typeof setTimeout> | null = null;
+export interface AcoesToque { toque?: () => void; segurar?: () => void }
+
+export function segurar(no: HTMLElement, acoes: AcoesToque) {
+  let a = acoes;
+  let longo: ReturnType<typeof setTimeout> | null = null;
+  let espera: ReturnType<typeof setTimeout> | null = null;
+  let inicio = 0, restante = 0, x0 = 0, y0 = 0;
   let disparou = false;
-  let x0 = 0, y0 = 0;
+  let ativo: number | null = null;
 
-  const cancelar = () => {
-    if (temporizador) clearTimeout(temporizador);
-    temporizador = null;
+  const limpar = () => {
+    if (longo) clearTimeout(longo);
+    if (espera) clearTimeout(espera);
+    longo = espera = null;
   };
   const disparar = () => {
-    cancelar();
+    limpar();
     disparou = true;
+    ativo = null;
     vibrar(20);
-    acao?.();
+    a.segurar?.();
   };
   const baixo = (e: PointerEvent) => {
-    if (!acao || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (espera) {
+      // Voltou a tocar logo depois de uma soltada curta: o segurar continua de onde estava.
+      clearTimeout(espera);
+      espera = null;
+      ativo = e.pointerId;
+      longo = setTimeout(disparar, restante);
+      inicio = performance.now() - (TEMPO_SEGURAR - restante);
+      x0 = e.clientX; y0 = e.clientY;
+      return;
+    }
+    limpar();
     disparou = false;
+    ativo = e.pointerId;
+    try { no.setPointerCapture(e.pointerId); } catch { /* sem captura, segue igual */ }
+    inicio = performance.now();
     x0 = e.clientX; y0 = e.clientY;
-    cancelar();
-    temporizador = setTimeout(disparar, TEMPO_SEGURAR);
+    if (a.segurar) longo = setTimeout(disparar, TEMPO_SEGURAR);
   };
   const mover = (e: PointerEvent) => {
-    if (temporizador && Math.hypot(e.clientX - x0, e.clientY - y0) > FOLGA) cancelar();
+    if (ativo !== e.pointerId) return;
+    if (Math.hypot(e.clientX - x0, e.clientY - y0) > FOLGA_SEGURAR) { limpar(); ativo = null; }
+  };
+  const cima = (e: PointerEvent) => {
+    if (ativo !== e.pointerId) return;
+    ativo = null;
+    if (disparou) return;
+    const tocou = () => { limpar(); a.toque?.(); };
+    if (performance.now() - inicio < JA_SEGURANDO) { tocou(); return; }
+    // Já estava segurando: pausa o segurar e espera um instante para ver se o dedo volta.
+    if (longo) clearTimeout(longo);
+    longo = null;
+    restante = Math.max(0, TEMPO_SEGURAR - (performance.now() - inicio));
+    espera = setTimeout(() => { espera = null; a.toque?.(); }, SOLTURA);
+  };
+  const cancelado = (e: PointerEvent) => {
+    if (ativo !== e.pointerId) return;
+    ativo = null;
+    if (!espera) limpar();
   };
   const clique = (e: MouseEvent) => {
-    if (!disparou) return;
-    disparou = false;
+    // Clique do teclado (Enter/espaço) vira toque; o do dedo e do mouse já foi tratado.
     e.preventDefault();
     e.stopImmediatePropagation();
+    if (e.detail === 0) a.toque?.();
   };
   const menu = (e: MouseEvent) => {
-    if (!acao) return;
+    if (!a.segurar) return;
     e.preventDefault();
-    // No Android o menu de contexto chega durante o toque longo: só conta uma vez.
-    if (temporizador) disparar();
-    else if (!disparou) { acao(); disparou = false; }
+    // No Android o menu de contexto chega durante o toque longo: ele mesmo dispara.
+    if (ativo !== null || espera) return;
+    if (!disparou) a.segurar();
   };
 
-  no.addEventListener('pointerdown', baixo);
-  no.addEventListener('pointermove', mover);
-  no.addEventListener('pointerup', cancelar);
-  no.addEventListener('pointercancel', cancelar);
-  no.addEventListener('pointerleave', cancelar);
-  no.addEventListener('click', clique, true);
-  no.addEventListener('contextmenu', menu);
+  const eventos: [string, EventListener, boolean?][] = [
+    ['pointerdown', baixo as EventListener], ['pointermove', mover as EventListener], ['pointerup', cima as EventListener],
+    ['pointercancel', cancelado as EventListener], ['click', clique as EventListener, true], ['contextmenu', menu as EventListener],
+  ];
+  for (const [n, f, c] of eventos) no.addEventListener(n, f, c);
   return {
-    update(nova: (() => void) | null | undefined) { acao = nova; },
-    destroy() {
-      cancelar();
-      no.removeEventListener('pointerdown', baixo);
-      no.removeEventListener('pointermove', mover);
-      no.removeEventListener('pointerup', cancelar);
-      no.removeEventListener('pointercancel', cancelar);
-      no.removeEventListener('pointerleave', cancelar);
-      no.removeEventListener('click', clique, true);
-      no.removeEventListener('contextmenu', menu);
-    },
+    update(novas: AcoesToque) { a = novas; },
+    destroy() { limpar(); for (const [n, f, c] of eventos) no.removeEventListener(n, f, c); },
   };
 }
 

@@ -242,7 +242,7 @@
                 {#if !e.atrib[c].includes(i)}
                   <button type="button" class="ja-ch-opcao" data-descartada={descartado(c, h, i) || undefined}
                     aria-label="{nome}{descartado(c, h, i) ? ' (descartado)' : ''}"
-                    onclick={() => definir(c, h, i)} use:segurar={() => alternarDescarte(c, h, i)}>
+                    use:segurar={{ toque: () => definir(c, h, i), segurar: () => alternarDescarte(c, h, i) }}>
                     {@render marcaValor(c, i, true)}<span class="ja-ch-opcao-nome">{nome}</span>
                   </button>
                 {:else}
