@@ -32,8 +32,10 @@ android {
     buildTypes {
         release {
             if (keystorePath) signingConfig signingConfigs.release
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            // R8: tira o código Java/Kotlin sem uso. As regras dos plugins vêm do próprio Capacitor.
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
 }
