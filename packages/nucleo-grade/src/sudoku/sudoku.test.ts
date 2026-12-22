@@ -157,3 +157,15 @@ describe('dica do Sudoku', () => {
   }, 60000);
 
 });
+
+describe('Sudoku: geração dentro do prazo', () => {
+  it('Não consecutivo no Difícil não passa muito do prazo e sai no Difícil', () => {
+    for (const semente of ['nc1', 'nc2', 'nc3']) {
+      const inicio = Date.now();
+      const q = gerarParaDica({ regras: ['nao-consecutivo'], dificuldade: 'dificil', semente, prazo: 5000 });
+      // Antes passava 2 s do prazo em cada conferência de unicidade que estourava (até 7 s no total).
+      expect(Date.now() - inicio).toBeLessThan(5000 + 1500);
+      expect(q.dificuldade).toBe('dificil');
+    }
+  });
+});

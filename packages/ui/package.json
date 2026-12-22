@@ -6,7 +6,10 @@
   "type": "module",
   "svelte": "./src/index.ts",
   "exports": {
-    ".": "./src/index.ts"
+    ".": {
+      "svelte": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
   },
   "peerDependencies": {
     "svelte": "^5.0.0"
