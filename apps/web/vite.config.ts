@@ -141,6 +141,9 @@ export default defineConfig({
   ],
   build: {
     target: 'es2020',
+    // Os pedaços grandes são dados carregados só quando o jogo abre (contornos dos países, dicionário das
+    // Cruzadas, países): ficam abaixo de 1 MB e não pesam na abertura do app.
+    chunkSizeWarningLimit: 1000,
   },
   worker: {
     format: 'es',
