@@ -11,9 +11,9 @@
  * O clique que viria depois de um toque longo é engolido, para não somar a ação principal.
  */
 import { TEMPO_SEGURAR } from './segurar.ts';
-import { vibrar } from './partida.ts';
+import { vibrar } from '../sensacao.ts';
 
-export interface OpcoesGestos<M> {
+interface OpcoesGestos<M> {
   /** Ação secundária na casa. Devolve o modo para o arrasto, ou null para não arrastar. */
   segurar: (i: number) => M | null | undefined;
   /** Aplica o modo numa casa durante o arrasto (sem entrar de novo no desfazer). */

@@ -3,7 +3,8 @@
  * desfazer, relógio, salvamento automático da partida e registro do resultado.
  */
 import { Relogio } from './relogio.svelte.ts';
-import { apagarPartida, lerPartida, salvarPartida, vibrar } from './partida.ts';
+import { apagarPartida, lerPartida, salvarPartida } from './partida.ts';
+import { vibrar } from '../sensacao.ts';
 import { registrarHistorico, registrarPartida } from '../estatisticas.ts';
 import { tipoDoJogo, type TipoJogo } from '../tipos-jogo.ts';
 

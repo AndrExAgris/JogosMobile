@@ -13,7 +13,7 @@
   import { acabou, atual, colocar, formatarAno, novaLinha, VIDAS, type EstadoLinha } from '@ja/nucleo-trivia/linha-tempo';
   import TelaJogo from '../../lib/jogo/TelaJogo.svelte';
   import PreJogo from '../../lib/jogo/PreJogo.svelte';
-  import { vibrar } from '../../lib/jogo/partida.ts';
+  import { vibrar } from '../../lib/sensacao.ts';
   import { registrarHistorico, registrarPartida } from '../../lib/estatisticas.ts';
   import { fraseDosPontos } from '../../lib/tipos-jogo.ts';
 

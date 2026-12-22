@@ -12,7 +12,8 @@
   import { CORES, nomeCasa } from '@ja/nucleo-trivia/cores';
   import TelaJogo from '../../lib/jogo/TelaJogo.svelte';
   import PreJogo from '../../lib/jogo/PreJogo.svelte';
-  import { lerPreferencias, salvarPreferencias, vibrar } from '../../lib/jogo/partida.ts';
+  import { lerPreferencias, salvarPreferencias } from '../../lib/jogo/partida.ts';
+  import { vibrar } from '../../lib/sensacao.ts';
   import { registrarHistorico } from '../../lib/estatisticas.ts';
   import GradeCores from './GradeCores.svelte';
 

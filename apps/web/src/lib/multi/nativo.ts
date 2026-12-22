@@ -5,7 +5,7 @@
 import { registerPlugin, type PluginListenerHandle } from '@capacitor/core';
 import type { Canal } from '@ja/multi';
 
-export interface Endereco { interface: string; ip: string }
+interface Endereco { interface: string; ip: string }
 
 interface ServidorSalaPlugin {
   iniciar(o: { porta?: number }): Promise<{ porta: number; enderecos: Endereco[] }>;

@@ -50,7 +50,7 @@ function emparelha(q: QuebraTendas, tendas: number[]): boolean {
   return tendas.every((t) => tenta(t, new Set()));
 }
 
-export interface AnaliseTendas {
+interface AnaliseTendas {
   /** Tendas encostadas em outra tenda. */
   coladas: Set<number>;
   /** Tendas sem nenhuma árvore ao lado (em cima, embaixo ou dos lados). */

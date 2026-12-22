@@ -37,7 +37,7 @@ const TORRE = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const BISPO = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
 
 /** A casa i é atacada por alguma peça da cor `por`? */
-export function atacada(casas: string[], i: number, por: Cor): boolean {
+function atacada(casas: string[], i: number, por: Cor): boolean {
   const cx = x(i), cy = y(i);
   const da = (p: string) => corDe(p) === por;
   const tipo = (p: string) => p.toLowerCase();

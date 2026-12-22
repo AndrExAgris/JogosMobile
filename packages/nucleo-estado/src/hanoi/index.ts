@@ -5,7 +5,7 @@
  */
 
 /** Cada haste de baixo para cima; o disco é o tamanho (1 é o menor). */
-export type Hastes = number[][];
+type Hastes = number[][];
 
 export interface EstadoHanoi {
   hastes: Hastes;

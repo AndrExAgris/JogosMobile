@@ -9,7 +9,7 @@
   import Status from '../../lib/jogo/Status.svelte';
   import TecladoLetras from '../../lib/jogo/TecladoLetras.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
-  import { sentir, tremer } from '../../lib/jogo/partida.ts';
+  import { sentir, tremer } from '../../lib/sensacao.ts';
 
   const ID = 'escada';
   const s = new Sessao<{ n: number }, EstadoEscada>(ID);

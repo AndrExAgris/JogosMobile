@@ -28,7 +28,7 @@ export function novaVelha(modo: ModoVelha): EstadoVelha {
 }
 
 /** Linha de três do jogador `p` (ou de quem tiver) em 9 valores; [] se não houver. */
-export function linhaDe(v: ArrayLike<number>, p?: number): number[] {
+function linhaDe(v: ArrayLike<number>, p?: number): number[] {
   for (const l of LINHAS_VELHA) {
     const a = v[l[0]];
     if (a && a !== 3 && (p === undefined || a === p) && v[l[1]] === a && v[l[2]] === a) return l;

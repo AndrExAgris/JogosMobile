@@ -6,7 +6,7 @@
   import Casca from '../../lib/jogo/Casca.svelte';
   import TecladoLetras from '../../lib/jogo/TecladoLetras.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
-  import { sentir } from '../../lib/jogo/partida.ts';
+  import { sentir } from '../../lib/sensacao.ts';
   import { bancoForca } from './banco.ts';
 
   const ID = 'forca';

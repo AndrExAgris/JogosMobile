@@ -16,7 +16,7 @@ export type Grupo = { tipo: 'pung' | 'chow'; pecas: number[] };
 export type Fase = 'descartar' | 'reivindicar';
 export type Pedido = 'mahjong' | 'pung' | 'chow' | 'passar';
 
-export interface FimMaoMahjong {
+interface FimMaoMahjong {
   vencedor: number | null;
   /** Quem descartou a peça do Mahjong (null: comprou a própria peça ou empate). */
   de: number | null;
@@ -200,7 +200,7 @@ function fecharMao(e: EstadoMahjong, fim: FimMaoMahjong): EstadoMahjong {
 }
 
 /** O que o jogador pode pedir com a peça descartada. */
-export function pedidosPossiveis(e: EstadoMahjong, j: number): { mahjong: boolean; pung: boolean; chows: [number, number][] } {
+function pedidosPossiveis(e: EstadoMahjong, j: number): { mahjong: boolean; pung: boolean; chows: [number, number][] } {
   const nada = { mahjong: false, pung: false, chows: [] as [number, number][] };
   if (!e.descarte || j === e.descarte.de) return nada;
   const t = e.descarte.peca, m = e.maos[j];

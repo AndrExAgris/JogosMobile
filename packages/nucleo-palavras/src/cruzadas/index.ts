@@ -23,7 +23,7 @@ function misturar(comuns: [string, string][], extras: [string, string][]): [stri
   return r.concat(extras.slice(k));
 }
 /** Dica de conhecimento: [resposta sem acento, dica]. */
-export type DicaConhecimento = [string, string];
+type DicaConhecimento = [string, string];
 
 const semAcento = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const FORMA_GRAMATICAL = /pessoa do (singular|plural)|partic[ií]pio|ger[uú]ndio|plural de|feminino de|diminutivo de|aumentativo de|forma do verbo|conjuga/i;

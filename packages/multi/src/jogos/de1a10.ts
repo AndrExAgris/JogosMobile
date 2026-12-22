@@ -27,8 +27,8 @@ export interface EstadoDe1a10 {
 export type AcaoDe1a10 = { tipo: 'ordem'; assentos: number[] } | { tipo: 'proxima' };
 
 /** Pontos por jogador na posição exata e a uma posição da certa (para ele e para o mestre). */
-export const PONTOS_CERTO = 2;
-export const PONTOS_PERTO = 1;
+const PONTOS_CERTO = 2;
+const PONTOS_PERTO = 1;
 
 const ativos = (e: EstadoDe1a10) => Array.from({ length: e.n }, (_, i) => i).filter((i) => !e.saiu.includes(i));
 const rodada = (e: EstadoDe1a10) => e.rodadas[e.atual];

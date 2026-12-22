@@ -5,7 +5,7 @@ import { recusar, type JogoMulti } from '../contrato.ts';
 export type AcaoTrilha = { tipo: 'colocar'; i: number } | { tipo: 'mover'; de: number; para: number } | { tipo: 'remover'; i: number };
 
 /** Lances sem captura até empatar: a Trilha local não tem limite, mas numa sala alguém precisa poder encerrar. */
-export const LIMITE_SEM_CAPTURA = 50;
+const LIMITE_SEM_CAPTURA = 50;
 
 export interface EstadoTrilhaMulti extends EstadoTrilha {
   /** Lances seguidos sem tirar peça, depois da fase de colocar. */

@@ -11,7 +11,7 @@ import { daLinha, type LinhaBanco, type Pergunta } from '@ja/nucleo-trivia/pergu
 
 let aberto: Promise<Database> | null = null;
 
-export function abrirBanco(): Promise<Database> {
+function abrirBanco(): Promise<Database> {
   aberto ??= (async () => {
     const [SQL, bytes] = await Promise.all([
       initSqlJs({ locateFile: () => urlWasm }),

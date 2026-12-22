@@ -5,7 +5,7 @@
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
-  import { vibrar } from '../../lib/jogo/partida.ts';
+  import { vibrar } from '../../lib/sensacao.ts';
 
   interface Estado { pontes: Pontes }
   const s = new Sessao<QuebraPontes, Estado>('pontes');

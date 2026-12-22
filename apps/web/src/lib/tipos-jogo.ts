@@ -49,7 +49,7 @@ export function fraseDosPontos(id: string, n: number): string {
 }
 
 /** Números de um jogo, já do jeito do tipo dele. */
-export interface NumerosJogo {
+interface NumerosJogo {
   tipo: TipoJogo;
   /** Partidas que contam: todas (resultado, pontos) ou só as concluídas (tempo). */
   partidas: number;

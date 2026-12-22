@@ -5,7 +5,7 @@
   import { destinoFC, moverFC, novoFreecell, venceuFC, type EstadoFreecell, type LocalFC } from '@ja/nucleo-cartas/freecell';
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
-  import { vibrar } from '../../lib/jogo/partida.ts';
+  import { vibrar } from '../../lib/sensacao.ts';
   import Carta from './Carta.svelte';
   import { alturaColuna, deslocamentos } from './pilha.ts';
 

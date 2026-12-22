@@ -60,7 +60,7 @@ class SalaServico : Service() {
         }
         if (wakeLock == null) {
             val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
-            // Sem prazo: a sala fecha (e solta a trava) quando o host sai ou o app fecha.
+            // A sala solta a trava quando o host sai ou o app fecha; as 6 h são só uma rede de segurança.
             wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "minijogos:sala").apply { setReferenceCounted(false); acquire(6 * 60 * 60 * 1000L) }
         }
     }

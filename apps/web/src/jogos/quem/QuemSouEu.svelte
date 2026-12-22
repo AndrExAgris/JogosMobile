@@ -5,7 +5,8 @@
   import { CATEGORIAS_QUEM, baralhoQuem, type CartaQuem } from '@ja/nucleo-trivia/quem';
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
-  import { lerPreferencias, salvarPreferencias, vibrar } from '../../lib/jogo/partida.ts';
+  import { lerPreferencias, salvarPreferencias } from '../../lib/jogo/partida.ts';
+  import { vibrar } from '../../lib/sensacao.ts';
 
   interface Estado { baralho: CartaQuem[]; pos: number; resultados: { carta: CartaQuem; certo: boolean }[] }
   const s = new Sessao<{ categoria: string; segundos: number }, Estado>('quem', { semRelogio: true, pontuacao: (e) => e.resultados.filter((r) => r.certo).length });

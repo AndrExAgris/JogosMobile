@@ -35,7 +35,7 @@ export function montar(t: Tabuleiro): EstadoRestaUm {
   return { largura, altura, casas };
 }
 
-export interface Pulo { de: number; sobre: number; para: number }
+interface Pulo { de: number; sobre: number; para: number }
 
 export function pulos(e: EstadoRestaUm, de?: number): Pulo[] {
   const r: Pulo[] = [];

@@ -9,7 +9,7 @@
  */
 
 /** Como os turnos andam. É informativo (a regra de quem pode agir fica em `aplicarAcao` e `vez`). */
-export type ModeloTurno =
+type ModeloTurno =
   /** Um de cada vez (Trilha, Xadrez, Quatro em Linha). */
   | 'sequencial'
   /** Todos agem e o host revela de uma vez (posicionar os navios). */
@@ -17,13 +17,13 @@ export type ModeloTurno =
   /** Pode agir fora da vez (pedir truco, bater); vale a ordem de chegada no host. */
   | 'interrupcao';
 
-export interface OpcaoRegra {
+interface OpcaoRegra {
   id: string;
   titulo: string;
   valores: { id: string; titulo: string }[];
 }
 
-export type ResultadoAcao<E> = { estado: E } | { erro: string };
+type ResultadoAcao<E> = { estado: E } | { erro: string };
 
 export interface FimPartida {
   /** Assentos vencedores (vazio no empate). */

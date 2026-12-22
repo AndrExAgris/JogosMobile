@@ -4,7 +4,7 @@
   import { destinoSpider, distribuir, moverSpider, movel, novoSpider, podeDistribuir, venceuSpider, type EstadoSpider } from '@ja/nucleo-cartas/spider';
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
-  import { vibrar } from '../../lib/jogo/partida.ts';
+  import { vibrar } from '../../lib/sensacao.ts';
   import Carta from './Carta.svelte';
   import { alturaColuna, deslocamentos } from './pilha.ts';
 

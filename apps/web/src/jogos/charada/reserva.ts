@@ -11,7 +11,7 @@ import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
 // v4 (08/12/2026): ordem fixa, categorias novas, guitarra e batata frita no lugar de violão e pastel.
 const CHAVE = 'charada-reserva-v4';
 const TAMANHO = 5;
-export const NIVEIS_COM_RESERVA = ['5', '6'];
+const NIVEIS_COM_RESERVA = ['5', '6'];
 type Reserva = Record<string, QuebraCharada[]>;
 
 const NIVEL: Record<string, NivelCharada> = { '4': 'facil', '5': 'medio', '6': 'dificil' };

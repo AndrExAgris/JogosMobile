@@ -88,7 +88,7 @@ export function marcar(e: EstadoGeneral, j: Jogada): EstadoGeneral {
 export const total = (t: Partial<Record<Jogada, number>>) => Object.values(t).reduce((s, v) => s + (v ?? 0), 0);
 
 export type NivelIA = 'facil' | 'medio' | 'dificil';
-export type JogadaGeneral = { tipo: 'lancar'; guardados: boolean[] } | { tipo: 'marcar'; jogada: Jogada };
+type JogadaGeneral = { tipo: 'lancar'; guardados: boolean[] } | { tipo: 'marcar'; jogada: Jogada };
 
 /** Quanto vale, em média, deixar a jogada aberta para depois (para não gastar General à toa). */
 function reserva(j: Jogada, regra: RegraGeneral): number {

@@ -5,7 +5,7 @@
   import { ALTURA, GEOMETRIA, LARGURA, avancar, lancar, moverRaquete, novoBreakout, type EstadoBreakout } from '@ja/nucleo-acao/breakout';
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
-  import { sentir, vibrar } from '../../lib/jogo/partida.ts';
+  import { sentir, vibrar } from '../../lib/sensacao.ts';
   import { lerEstatisticas } from '../../lib/estatisticas.ts';
 
   const ID = 'tijolos';

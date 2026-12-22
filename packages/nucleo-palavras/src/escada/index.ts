@@ -40,7 +40,7 @@ export function caminho(g: Grafo, a: string, b: string): string[] | null {
   return c.reverse();
 }
 
-export const umaLetra = (a: string, b: string) => a.length === b.length && [...a].filter((c, i) => c !== b[i]).length === 1;
+const umaLetra = (a: string, b: string) => a.length === b.length && [...a].filter((c, i) => c !== b[i]).length === 1;
 
 export interface EstadoEscada {
   inicio: string;
@@ -55,7 +55,7 @@ export interface EstadoEscada {
 export const atual = (e: EstadoEscada) => e.degraus.at(-1) ?? e.inicio;
 export const chegou = (e: EstadoEscada) => atual(e) === e.fim;
 
-export type ErroDegrau = 'tamanho' | 'uma-letra' | 'nao-existe' | 'repetida';
+type ErroDegrau = 'tamanho' | 'uma-letra' | 'nao-existe' | 'repetida';
 /** Confere o próximo degrau: só uma letra trocada, palavra existente e ainda não usada. */
 export function conferir(e: EstadoEscada, p: string, validas: Set<string>): ErroDegrau | null {
   if (p.length !== e.inicio.length) return 'tamanho';

@@ -8,10 +8,10 @@ import { criarAleatorio } from '@ja/contrato';
 export const LADO = 6;
 export const LINHA_SAIDA = 2;
 
-export interface Veiculo { x: number; y: number; tam: number; horizontal: boolean }
+interface Veiculo { x: number; y: number; tam: number; horizontal: boolean }
 export type Rush = Veiculo[];
 
-export function ocupacao(v: Rush): Int8Array {
+function ocupacao(v: Rush): Int8Array {
   const o = new Int8Array(LADO * LADO).fill(-1);
   v.forEach((c, k) => { for (let d = 0; d < c.tam; d++) o[(c.y + (c.horizontal ? 0 : d)) * LADO + c.x + (c.horizontal ? d : 0)] = k; });
   return o;

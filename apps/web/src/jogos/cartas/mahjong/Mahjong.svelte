@@ -3,7 +3,7 @@
   import { sementeNova } from '@ja/contrato';
   import { aplicarMahjong, jogadaMahjong, novoMahjong, vezMahjong, visaoMahjong, type AcaoMahjong, type EstadoMahjong } from '@ja/nucleo-cartas/mahjong';
   import { agendar, nivelDoId, opcoesIA, NOMES_NIVEL, type NivelIA } from '../../../lib/jogo/ia.ts';
-  import { vibrar } from '../../../lib/jogo/partida.ts';
+  import { vibrar } from '../../../lib/sensacao.ts';
   import Casca from '../../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../../lib/jogo/sessao.svelte.ts';
   import MesaMahjong from './MesaMahjong.svelte';

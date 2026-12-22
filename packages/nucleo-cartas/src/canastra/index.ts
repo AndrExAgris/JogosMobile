@@ -11,7 +11,7 @@ import { criarAleatorio } from '@ja/contrato';
 
 /** Naipe 0 ♠, 1 ♥, 2 ♦, 3 ♣; curinga com v = 0 (n 0 preto, 1 vermelho). `id` único de 0 a 107. */
 export interface CartaC { id: number; n: number; v: number }
-export interface JogoMesa { cartas: CartaC[]; suja: boolean }
+interface JogoMesa { cartas: CartaC[]; suja: boolean }
 
 export const META = 1500;
 export const NA_MAO = 11;
@@ -63,7 +63,7 @@ const ordemMao = (a: CartaC, b: CartaC) => {
   const k = (c: CartaC) => (c.v === 0 ? 500 + c.n : c.v === 2 ? 400 + c.n : c.n * 20 + (c.v === 1 ? 14 : c.v));
   return k(a) - k(b) || a.id - b.id;
 };
-export const ordenarMao = (m: CartaC[]) => [...m].sort(ordemMao);
+const ordenarMao = (m: CartaC[]) => [...m].sort(ordemMao);
 
 /**
  * Arruma cartas numa sequência válida (na ordem, com o curinga no lugar), preferindo a limpa

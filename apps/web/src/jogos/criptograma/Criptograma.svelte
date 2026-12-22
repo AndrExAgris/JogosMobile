@@ -11,7 +11,7 @@
   import Casca from '../../lib/jogo/Casca.svelte';
   import TecladoLetras from '../../lib/jogo/TecladoLetras.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
-  import { sentir, tremer } from '../../lib/jogo/partida.ts';
+  import { sentir, tremer } from '../../lib/sensacao.ts';
 
   let { cifra = 'numeros' }: { cifra?: Cifra } = $props();
   // A cifra decide o jogo (Criptograma ou César) e não muda com a tela aberta.

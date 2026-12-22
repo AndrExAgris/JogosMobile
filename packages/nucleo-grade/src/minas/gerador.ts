@@ -503,7 +503,7 @@ function perturbar(
   return mudancas;
 }
 
-export interface ResultadoGeracao {
+interface ResultadoGeracao {
   /** 1 onde há mina, 0 onde não há. */
   minas: Uint8Array;
   tentativas: number;

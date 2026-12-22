@@ -16,7 +16,6 @@ import {
   type Convite, type Perfil, type Snapshot,
 } from '@ja/multi';
 import { JOGOS_MULTI } from '@ja/multi/jogos';
-import { apagar } from '../armazenamento.ts';
 import { nativo } from '../plataforma.ts';
 import { abrirServidor, enderecosLocais, type ServidorAberto } from './nativo.ts';
 import { conectarWs } from './ws.ts';
@@ -26,7 +25,7 @@ import { perguntasDoQuiz } from '../banco.ts';
 import type { Pergunta } from '@ja/nucleo-trivia/perguntas';
 
 /** Situação da reconexão, para a tela. */
-export type Reconexao =
+type Reconexao =
   | { fase: 'tentando' }
   /** Este aparelho é o sucessor: pode criar a sala nova. */
   | { fase: 'sucessor' }
@@ -34,7 +33,7 @@ export type Reconexao =
   | { fase: 'esperando'; nome: string; lerQr?: boolean };
 
 /** Retrato do cliente para as telas: um objeto novo a cada novidade (o Svelte vê a troca). */
-export interface VistaSala {
+interface VistaSala {
   situacao: Cliente['situacao'];
   membro: number | null;
   souHost: boolean;
@@ -47,8 +46,6 @@ export interface VistaSala {
   reconexao: Reconexao | null;
 }
 
-/** Chave antiga da sala salva (só para apagar o que ficou de versões anteriores). */
-const CHAVE = 'multi:sala';
 /** Sem nenhum toque no app por esse tempo, o aparelho sai da sala. */
 const INATIVO_MS = 10 * 60 * 1000;
 const PORTAS = [8765, 8766, 8767];
@@ -79,7 +76,6 @@ class SalaApp {
   private naRedeDoHost = false;
 
   constructor() {
-    void apagar('preferencias', CHAVE);
     const tocou = () => { this.ultimoToque = Date.now(); };
     addEventListener('pointerdown', tocou, { capture: true, passive: true });
     addEventListener('keydown', tocou, { capture: true, passive: true });

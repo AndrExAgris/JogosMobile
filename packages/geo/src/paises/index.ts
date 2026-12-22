@@ -53,7 +53,7 @@ export function sugerir(texto: string, campo: 'nome' | 'capital' = 'nome', limit
 }
 
 const RAD = Math.PI / 180;
-export function haversine([la1, lo1]: [number, number], [la2, lo2]: [number, number]): number {
+function haversine([la1, lo1]: [number, number], [la2, lo2]: [number, number]): number {
   const dLa = (la2 - la1) * RAD, dLo = (lo2 - lo1) * RAD;
   const a = Math.sin(dLa / 2) ** 2 + Math.cos(la1 * RAD) * Math.cos(la2 * RAD) * Math.sin(dLo / 2) ** 2;
   return 2 * 6371 * Math.asin(Math.sqrt(a));
@@ -91,8 +91,6 @@ export function distanciaBordas(a: string, b: string): number {
 
 export const distanciaCentros = (a: string, b: string) => Math.round(haversine(pais(a).latlon, pais(b).latlon));
 export const distanciaCapitais = (a: string, b: string) => Math.round(haversine(pais(a).capitalLatLon, pais(b).capitalLatLon));
-/** Proximidade de 0 a 100% (100% = mesmo lugar; 0% = antípoda). */
-export const proximidade = (km: number) => Math.max(0, Math.round(100 - (km / 20000) * 100));
 
 /** Caminho mais curto por fronteiras terrestres (lista de ids, incluindo as pontas), ou null. */
 export function caminhoFronteiras(a: string, b: string, permitidos?: Set<string>): string[] | null {

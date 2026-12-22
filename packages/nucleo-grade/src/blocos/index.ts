@@ -10,7 +10,7 @@ import { criarAleatorio } from '@ja/contrato';
 
 export const LADO = 9;
 export type Forma = [number, number][];
-export interface PecaBloco { forma: Forma; cor: number }
+interface PecaBloco { forma: Forma; cor: number }
 export interface EstadoBlocos {
   /** 0 = vazia; senão, a cor do bloco (1 a 7). */
   grade: number[];
@@ -78,7 +78,7 @@ export function cabe(grade: number[], forma: Forma, x: number, y: number): boole
 }
 
 /** Grupos (linhas, colunas e quadrados) completos numa grade, como listas de casas. */
-export function gruposCompletos(grade: number[]): number[][] {
+function gruposCompletos(grade: number[]): number[][] {
   const g: number[][] = [];
   for (let k = 0; k < LADO; k++) {
     const linha = Array.from({ length: LADO }, (_, j) => k * LADO + j);
@@ -99,7 +99,7 @@ export function previa(grade: number[], forma: Forma, x: number, y: number): { l
   return { limpas: new Set(grupos.flat()), grupos: grupos.length };
 }
 
-export function pontosDaJogada(celulas: number, grupos: number, sequencia: number): number {
+function pontosDaJogada(celulas: number, grupos: number, sequencia: number): number {
   if (!grupos) return celulas;
   return celulas + 18 * grupos + 9 * grupos * (grupos - 1) + 10 * sequencia;
 }

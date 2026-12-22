@@ -7,7 +7,7 @@
   import Mesa from '../../lib/jogo/cassino/Mesa.svelte';
   import Ficha from '../../lib/jogo/cassino/Ficha.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
-  import { vibrar } from '../../lib/jogo/partida.ts';
+  import { vibrar } from '../../lib/sensacao.ts';
   import Carta from './Carta.svelte';
 
   const s = new Sessao<{ semente: string }, EstadoVinte>('vinte-e-um', { semRelogio: true, pontuacao: (e) => e.fichas,

@@ -13,7 +13,7 @@ export interface CartaPoquer { n: number; v: number }
 export const FICHAS_INICIAIS = 1000;
 export const BLIND_PEQUENO = 10;
 export const BLIND_GRANDE = 20;
-export const NOMES_MAO = ['Carta alta', 'Um par', 'Dois pares', 'Trinca', 'Sequência', 'Flush', 'Full house', 'Quadra', 'Straight flush', 'Royal flush'];
+const NOMES_MAO = ['Carta alta', 'Um par', 'Dois pares', 'Trinca', 'Sequência', 'Flush', 'Full house', 'Quadra', 'Straight flush', 'Royal flush'];
 
 export type Fase = 'preflop' | 'flop' | 'turn' | 'river';
 
@@ -66,7 +66,7 @@ const proximo = (e: EstadoPoquer, de: number, ok: (i: number) => boolean) => {
 };
 const naMao = (e: EstadoPoquer, i: number) => !e.fora[i] && !e.largou[i];
 const podeAgir = (e: EstadoPoquer, i: number) => naMao(e, i) && e.fichas[i] > 0;
-export const maiorAposta = (e: Pick<EstadoPoquer, 'apostas'>) => Math.max(0, ...e.apostas);
+const maiorAposta = (e: Pick<EstadoPoquer, 'apostas'>) => Math.max(0, ...e.apostas);
 export const pote = (e: Pick<EstadoPoquer, 'total'>) => e.total.reduce((a, b) => a + b, 0);
 
 function baralhoMao(semente: string, numero: number): CartaPoquer[] {
@@ -309,7 +309,7 @@ export function visaoPoquer(e: EstadoPoquer, assento: number): VisaoPoquer {
 export type NivelPoquer = 'facil' | 'medio' | 'dificil';
 
 /** Chance de vencer (0 a 1) contra `oponentes` mãos ao acaso, por simulação. */
-export function equidade(minhas: CartaPoquer[], mesa: CartaPoquer[], oponentes: number, rnd: () => number, simulacoes = 300): number {
+function equidade(minhas: CartaPoquer[], mesa: CartaPoquer[], oponentes: number, rnd: () => number, simulacoes = 300): number {
   const usadas = new Set([...minhas, ...mesa].map((c) => c.n * 20 + c.v));
   const resto: CartaPoquer[] = [];
   for (let n = 0; n < 4; n++) for (let v = 2; v <= 14; v++) if (!usadas.has(n * 20 + v)) resto.push({ n, v });

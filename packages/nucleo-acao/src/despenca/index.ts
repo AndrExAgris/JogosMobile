@@ -83,7 +83,7 @@ export type EventoDespenca = 'travou' | 'linha' | 'quatro' | 'fim' | 'girou' | '
 
 export const velocidadeAtual = (e: Pick<EstadoDespenca, 'linhas'>) => Math.floor(e.linhas / 10);
 /** Tempo de uma descida, em ms: 800 no começo, cai até 50. */
-export const intervaloQueda = (e: Pick<EstadoDespenca, 'linhas'>) => Math.max(50, Math.round(800 * Math.pow(0.82, velocidadeAtual(e))));
+const intervaloQueda = (e: Pick<EstadoDespenca, 'linhas'>) => Math.max(50, Math.round(800 * Math.pow(0.82, velocidadeAtual(e))));
 const TRAVA_MS = 500;
 const MAX_RENOVACOES = 15;
 

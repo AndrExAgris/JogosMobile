@@ -12,10 +12,10 @@
   import { ICONE_CATEGORIA, simbolo } from './simbolos.ts';
 
   /**
-   * atrib[c][casa] = índice do valor, ou -1. riscadas: não é mais usado (as dicas cumpridas saem sozinhas).
+   * atrib[c][casa] = índice do valor, ou -1.
    * desc[c][casa] = valores descartados naquela casa (bits).
    */
-  interface Estado { atrib: number[][]; riscadas: number[]; desc?: number[][] }
+  interface Estado { atrib: number[][]; desc?: number[][] }
   const s = new Sessao<QuebraCharada, Estado>('charada', { guardarUltimo: true });
   const OPCOES = [
     { id: '4', titulo: 'Fácil', descricao: '4 casas, 4 categorias' },
@@ -46,7 +46,7 @@
     dicaGuardada = -1;
     void s.comecar(id, OPCOES.find((o) => o.id === id)!.titulo, async () => {
       const quebra = (await tirarDaReserva(id)) ?? (await gerarNoFundo<QuebraCharada>('charada', () => [n, c, sementeNova(), nivel]));
-      return { quebra, estado: { atrib: quebra.categorias.map(() => new Array(n).fill(-1)), riscadas: [], desc: quebra.categorias.map(() => new Array(n).fill(0)) } };
+      return { quebra, estado: { atrib: quebra.categorias.map(() => new Array(n).fill(-1)), desc: quebra.categorias.map(() => new Array(n).fill(0)) } };
     });
   }
 

@@ -24,7 +24,7 @@ export function novosPontinhos(largura: number, altura = largura): EstadoPontinh
 }
 
 /** Os quatro riscos da caixa (cima, baixo, esquerda, direita). */
-export function ladosDaCaixa(e: Pick<EstadoPontinhos, 'largura' | 'altura'>, b: number): [number, number, number, number] {
+function ladosDaCaixa(e: Pick<EstadoPontinhos, 'largura' | 'altura'>, b: number): [number, number, number, number] {
   const x = b % e.largura, y = Math.floor(b / e.largura), H = (e.altura + 1) * e.largura;
   return [y * e.largura + x, (y + 1) * e.largura + x, H + y * (e.largura + 1) + x, H + y * (e.largura + 1) + x + 1];
 }

@@ -11,8 +11,8 @@
 import { criarAleatorio, type Aleatorio } from '@ja/contrato';
 
 /** Posição em meias peças: cada peça ocupa 2 × 2; z é a camada. */
-export interface Posicao { x: number; y: number; z: number }
-export interface Formacao { id: string; nome: string; posicoes: Posicao[] }
+interface Posicao { x: number; y: number; z: number }
+interface Formacao { id: string; nome: string; posicoes: Posicao[] }
 
 /** Camadas: linhas de 'X' a partir do deslocamento (dx, dy), em meias peças. */
 function montar(id: string, nome: string, camadas: { dx: number; dy: number; linhas: string[] }[]): Formacao {

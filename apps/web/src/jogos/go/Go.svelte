@@ -4,7 +4,8 @@
   import Casca from '../../lib/jogo/Casca.svelte';
   import Jogadores from '../../lib/jogo/Jogadores.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
-  import { lerPreferencias, salvarPreferencias, vibrar } from '../../lib/jogo/partida.ts';
+  import { lerPreferencias, salvarPreferencias } from '../../lib/jogo/partida.ts';
+  import { vibrar } from '../../lib/sensacao.ts';
   import { usarComputador } from '../../lib/jogo/computador.svelte.ts';
   import { nivelDoId, opcoesIA, type NivelIA } from '../../lib/jogo/ia.ts';
 

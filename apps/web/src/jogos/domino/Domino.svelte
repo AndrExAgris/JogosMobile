@@ -2,7 +2,8 @@
   import { onDestroy, onMount } from 'svelte';
   import { sementeNova } from '@ja/contrato';
   import { aplicarDomino, jogadaDomino, ladoDe, novoDomino, visaoDomino, type AcaoDomino, type EstadoDomino } from '@ja/nucleo-tabuleiro/domino';
-  import { lerPreferencias, salvarPreferencias, vibrar } from '../../lib/jogo/partida.ts';
+  import { lerPreferencias, salvarPreferencias } from '../../lib/jogo/partida.ts';
+  import { vibrar } from '../../lib/sensacao.ts';
   import { agendar, nivelDoId, opcoesIA, NOMES_NIVEL, type NivelIA } from '../../lib/jogo/ia.ts';
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';

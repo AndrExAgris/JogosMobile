@@ -169,7 +169,7 @@ const regrasXadrez: Regras<EstadoXadrez, LanceXadrez> = {
 export const iaXadrez = (e: EstadoXadrez, n: NivelIA, rnd = Math.random) => escolher(regrasXadrez, e, n, { facil: 1, medio: 2, dificil: 3 }, rnd, 25_000);
 
 // --- Trilha ---
-export type LanceTrilha = { tipo: 'colocar'; i: number } | { tipo: 'mover'; de: number; para: number } | { tipo: 'remover'; i: number };
+type LanceTrilha = { tipo: 'colocar'; i: number } | { tipo: 'mover'; de: number; para: number } | { tipo: 'remover'; i: number };
 const regrasTrilha: Regras<EstadoTrilha, LanceTrilha> = {
   lances: (e) => {
     if (e.vencedor) return [];

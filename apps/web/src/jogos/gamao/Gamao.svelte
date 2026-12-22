@@ -7,7 +7,7 @@
   import Status from '../../lib/jogo/Status.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { agendar } from '../../lib/jogo/ia.ts';
-  import { sentir } from '../../lib/jogo/partida.ts';
+  import { sentir } from '../../lib/sensacao.ts';
   import TabuleiroGamao from './TabuleiroGamao.svelte';
 
   interface Estado { jogo: EstadoGamao; inicioVez: EstadoGamao | null; aviso: string }

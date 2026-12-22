@@ -11,7 +11,7 @@
   import { ADIANTAR, COLUNAS, LINHAS, intervalo, novaCobrinha, passo, virar, type Direcao, type EstadoCobrinha } from '@ja/nucleo-acao/cobrinha';
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
-  import { sentir, vibrar } from '../../lib/jogo/partida.ts';
+  import { sentir, vibrar } from '../../lib/sensacao.ts';
   import { lerEstatisticas } from '../../lib/estatisticas.ts';
   import Rodinha from './Rodinha.svelte';
 

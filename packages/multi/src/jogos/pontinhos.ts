@@ -3,7 +3,7 @@ import { jogarPontinhos, lancesPontinhos, novosPontinhos, type EstadoPontinhos }
 import { recusar, type JogoMulti } from '../contrato.ts';
 
 export interface AcaoPontinhos { r: number }
-export const TAMANHOS_PONTINHOS = [3, 5, 7];
+const TAMANHOS_PONTINHOS = [3, 5, 7];
 
 export const pontinhosMulti: JogoMulti<EstadoPontinhos, AcaoPontinhos, { lado: string }> = {
   id: 'pontinhos',

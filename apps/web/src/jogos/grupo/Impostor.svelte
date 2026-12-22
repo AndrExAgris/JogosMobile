@@ -11,7 +11,8 @@
   import TelaJogo from '../../lib/jogo/TelaJogo.svelte';
   import PreJogo from '../../lib/jogo/PreJogo.svelte';
   import Dialogo from '../../lib/jogo/Dialogo.svelte';
-  import { lerPreferencias, salvarPreferencias, vibrar } from '../../lib/jogo/partida.ts';
+  import { lerPreferencias, salvarPreferencias } from '../../lib/jogo/partida.ts';
+  import { vibrar } from '../../lib/sensacao.ts';
 
   const COMO = [
     'Escolha quantas pessoas vão jogar e o tema. Todos recebem a mesma palavra, menos o impostor, que recebe uma parecida (por exemplo, tubarão e baleia). Normalmente o impostor nem sabe que é o impostor.',

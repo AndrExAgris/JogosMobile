@@ -9,7 +9,7 @@ import impostor from '../../../../data/grupo/impostor.json';
 import mimica from '../../../../data/grupo/mimica.json';
 
 // --- Impostor ---
-export interface TemaImpostor { id: string; nome: string; icone: string; pares: [string, string][] }
+interface TemaImpostor { id: string; nome: string; icone: string; pares: [string, string][] }
 export const TEMAS_IMPOSTOR = impostor as TemaImpostor[];
 
 export interface RodadaImpostor {
@@ -43,8 +43,8 @@ export function rodadaImpostor(jogadores: number, tema: string, nImpostores: num
 }
 
 // --- Mímica e Desenho ---
-export interface ModoMimica { id: string; nome: string; icone: string; descricao: string }
-export interface CategoriaMimica { nome: string; modos: string[]; itens: string[] }
+interface ModoMimica { id: string; nome: string; icone: string; descricao: string }
+interface CategoriaMimica { nome: string; modos: string[]; itens: string[] }
 export const MODOS_MIMICA = mimica.modos as ModoMimica[];
 export const CATEGORIAS_MIMICA = mimica.categorias as CategoriaMimica[];
 

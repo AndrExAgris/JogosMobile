@@ -11,10 +11,10 @@ import dados from '../../../../data/grupo/escalas.json';
 
 export type Par = [string, string];
 export interface Eixo { tag: string; menor: string; maior: string }
-export interface Dominio { id: string; nome: string; eixos: Eixo[] }
+interface Dominio { id: string; nome: string; eixos: Eixo[] }
 
 export const PARES_TERMOMETRO = dados.pares as Par[];
-export const DOMINIOS_EIXOS = dados.dominios as Dominio[];
+const DOMINIOS_EIXOS = dados.dominios as Dominio[];
 
 /** Pontos máximos de um palpite. */
 export const MAXIMO = 3;

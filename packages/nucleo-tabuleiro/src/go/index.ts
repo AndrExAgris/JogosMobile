@@ -15,7 +15,7 @@ export interface EstadoGo {
   fim: boolean;
 }
 
-export const KOMI = 6.5;
+const KOMI = 6.5;
 
 export const novoGo = (lado: number): EstadoGo => ({ lado, casas: new Array(lado * lado).fill(0), vez: 1, capturas: [0, 0], anterior: null, passes: 0, fim: false });
 

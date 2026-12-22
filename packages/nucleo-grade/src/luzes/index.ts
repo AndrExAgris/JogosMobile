@@ -5,7 +5,7 @@
  */
 import { criarAleatorio } from '@ja/contrato';
 
-export interface QuebraLuzes { n: number; acesas: boolean[]; toques: number }
+interface QuebraLuzes { n: number; acesas: boolean[]; toques: number }
 
 export function tocarLuz(acesas: boolean[], n: number, i: number): boolean[] {
   const r = acesas.slice();

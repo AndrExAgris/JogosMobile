@@ -6,7 +6,7 @@
   import Casca from '../../lib/jogo/Casca.svelte';
   import CampoTeclado from '../../lib/jogo/CampoTeclado.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
-  import { vibrar } from '../../lib/jogo/partida.ts';
+  import { vibrar } from '../../lib/sensacao.ts';
 
   interface Estado { palpites: number[]; puladas: number }
   const MAX = 6;

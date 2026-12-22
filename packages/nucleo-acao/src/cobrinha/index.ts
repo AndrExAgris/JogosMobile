@@ -16,7 +16,7 @@ import type { Aleatorio } from '@ja/contrato';
 export const COLUNAS = 15;
 export const LINHAS = 19;
 export type Direcao = 'cima' | 'baixo' | 'esquerda' | 'direita';
-export const DELTA: Record<Direcao, [number, number]> = { cima: [0, -1], baixo: [0, 1], esquerda: [-1, 0], direita: [1, 0] };
+const DELTA: Record<Direcao, [number, number]> = { cima: [0, -1], baixo: [0, 1], esquerda: [-1, 0], direita: [1, 0] };
 const OPOSTA: Record<Direcao, Direcao> = { cima: 'baixo', baixo: 'cima', esquerda: 'direita', direita: 'esquerda' };
 
 /** Tempo de um passo, em ms: começa em INICIAL e cai PASSO_MS a cada comida, até MINIMO. */
@@ -63,7 +63,7 @@ export function virar(e: EstadoCobrinha, d: Direcao): boolean {
 
 export const intervalo = (e: Pick<EstadoCobrinha, 'pontos'>) => Math.max(VELOCIDADE.MINIMO, VELOCIDADE.INICIAL - e.pontos * VELOCIDADE.PASSO_MS);
 
-export type EventoCobrinha = 'comeu' | 'bateu' | null;
+type EventoCobrinha = 'comeu' | 'bateu' | null;
 
 /** Um passo: muda o estado no lugar. */
 export function passo(e: EstadoCobrinha, a: Aleatorio): EventoCobrinha {

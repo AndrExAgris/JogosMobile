@@ -3,7 +3,8 @@
   import { Icone } from '@ja/ui';
   import { sementeNova } from '@ja/contrato';
   import { aplicarTruco, jogadaTruco, novoTruco, timeDe, visaoTruco, vezTruco, type AcaoTruco, type EstadoTruco } from '@ja/nucleo-cartas/truco';
-  import { lerPreferencias, salvarPreferencias, vibrar } from '../../../lib/jogo/partida.ts';
+  import { lerPreferencias, salvarPreferencias } from '../../../lib/jogo/partida.ts';
+  import { vibrar } from '../../../lib/sensacao.ts';
   import { agendar, nivelDoId, opcoesIA, NOMES_NIVEL, type NivelIA } from '../../../lib/jogo/ia.ts';
   import Casca from '../../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../../lib/jogo/sessao.svelte.ts';

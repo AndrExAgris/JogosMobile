@@ -5,7 +5,7 @@
   import Casca from '../../lib/jogo/Casca.svelte';
   import Status from '../../lib/jogo/Status.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
-  import { vibrar } from '../../lib/jogo/partida.ts';
+  import { vibrar } from '../../lib/sensacao.ts';
   import { lerEstatisticas } from '../../lib/estatisticas.ts';
 
   const ID = '2048';

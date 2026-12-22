@@ -12,9 +12,9 @@ import {
 import { TEMPOS, type Tempos } from './tempos.ts';
 import { aleatorioTexto, relogioReal, type Canal, type Relogio } from './transporte.ts';
 
-export type SituacaoCliente = 'desconectado' | 'conectando' | 'conectado' | 'recusado' | 'encerrada';
+type SituacaoCliente = 'desconectado' | 'conectando' | 'conectado' | 'recusado' | 'encerrada';
 
-export interface OpcoesCliente {
+interface OpcoesCliente {
   codigo: string;
   perfil: Perfil;
   jogos: Record<string, QualquerJogo>;

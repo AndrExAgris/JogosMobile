@@ -3,7 +3,7 @@
   import { pontuacaoGo } from '@ja/nucleo-tabuleiro/go';
   import type { AcaoGo, EstadoGoMulti } from '@ja/multi/jogos';
   import Status from '../../lib/jogo/Status.svelte';
-  import { vibrar } from '../../lib/jogo/partida.ts';
+  import { vibrar } from '../../lib/sensacao.ts';
   import type { PropsTabuleiro } from '../../lib/multi/tabuleiros.ts';
 
   let { estado, assento, minhaVez, agir, terminou }: PropsTabuleiro<EstadoGoMulti, EstadoGoMulti, AcaoGo> = $props();

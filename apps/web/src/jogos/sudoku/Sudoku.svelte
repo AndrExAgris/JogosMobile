@@ -7,7 +7,8 @@
   import Dialogo from '../../lib/jogo/Dialogo.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
-  import { lerPreferencias, salvarPreferencias, vibrar, sentir, tremer } from '../../lib/jogo/partida.ts';
+  import { lerPreferencias, salvarPreferencias } from '../../lib/jogo/partida.ts';
+  import { vibrar, sentir, tremer } from '../../lib/sensacao.ts';
   import { TEMPO_SEGURAR } from '../../lib/jogo/segurar.ts';
 
   /** `semVidas`: regra extra "Sem vidas" (13/12/2026). `dicas`: quantas dicas foram pedidas (contam mesmo sem aplicar). */
@@ -130,7 +131,7 @@
   function escolher() {
     const regras: Regra[] = TODAS.filter((r) => marcadas.includes(r));
     const sv = marcadas.includes(SEM_VIDAS);
-    void salvarPreferencias(ID, { dificuldade, marcadas: [...marcadas], modoNovo: true });
+    void salvarPreferencias(ID, { dificuldade, marcadas: [...marcadas] });
     const nomeDif = DIFS.find((d) => d.id === dificuldade)!.nome;
     const nome = [...(regras.length ? regras.map((r) => NOMES_REGRAS[r].nome) : ['Clássico']), ...(sv ? ['Sem vidas'] : [])].join(' + ');
     selecionada = -1;
@@ -441,10 +442,9 @@
   const centroCasa = (c: number): [number, number] => [coluna(c) + 0.5, linha(c) + 0.5];
 
   onMount(async () => {
-    const pref = await lerPreferencias(ID, { dificuldade: 'medio' as Dificuldade, marcadas: [] as (Regra | typeof SEM_VIDAS)[], modoNovo: false });
+    const pref = await lerPreferencias(ID, { dificuldade: 'medio' as Dificuldade, marcadas: [] as (Regra | typeof SEM_VIDAS)[] });
     dificuldade = pref.dificuldade;
-    // As marcas antigas eram da "Combinação", que só valia quando escolhida; no modo novo, marcar já modifica a partida.
-    marcadas = pref.modoNovo ? (pref.marcadas ?? []).filter((r) => r === SEM_VIDAS || TODAS.includes(r as Regra)) : [];
+    marcadas = (pref.marcadas ?? []).filter((r) => r === SEM_VIDAS || TODAS.includes(r as Regra));
     await s.carregar();
   });
   onDestroy(() => { clearTimeout(temporizador); clearTimeout(temporizadorCasa); s.destruir(); });

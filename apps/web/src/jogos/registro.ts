@@ -12,7 +12,7 @@ export interface ItemJogo {
   carregar?: () => Promise<{ default: Component }>;
 }
 
-export interface GrupoJogos {
+interface GrupoJogos {
   id: string;
   nome: string;
   icone: string;

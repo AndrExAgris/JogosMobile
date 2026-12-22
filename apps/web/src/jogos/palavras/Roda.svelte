@@ -5,7 +5,7 @@
   import { gerarRoda, palavraExiste, type Roda } from '@ja/nucleo-palavras/roda';
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
-  import { vibrar } from '../../lib/jogo/partida.ts';
+  import { vibrar } from '../../lib/sensacao.ts';
 
   interface Estado { achadas: string[]; bonus: string[]; letras: string[]; dicas: number }
   const s = new Sessao<Roda, Estado>('roda');

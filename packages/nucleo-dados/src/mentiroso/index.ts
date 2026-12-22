@@ -64,7 +64,7 @@ export function duvidar(e: EstadoMentiroso, sorteio: () => number): EstadoMentir
 }
 
 export type NivelIA = 'facil' | 'medio' | 'dificil';
-export type JogadaMentiroso = { tipo: 'duvidar' } | { tipo: 'apostar'; quantidade: number; face: number };
+type JogadaMentiroso = { tipo: 'duvidar' } | { tipo: 'apostar'; quantidade: number; face: number };
 
 /** P(X >= k) com X ~ Binomial(n, p). */
 function pelomenos(k: number, n: number, p: number): number {
@@ -80,7 +80,7 @@ function pelomenos(k: number, n: number, p: number): number {
 }
 
 /** Chance de a aposta (quantidade de face) ser verdadeira, vista por quem tem os dados `meus`. */
-export function chanceAposta(meus: number[], desconhecidos: number, quantidade: number, face: number, coringa = true): number {
+function chanceAposta(meus: number[], desconhecidos: number, quantidade: number, face: number, coringa = true): number {
   const tenho = meus.filter((d) => d === face || (coringa && d === 1)).length;
   return pelomenos(quantidade - tenho, desconhecidos, coringa ? 1 / 3 : 1 / 6);
 }

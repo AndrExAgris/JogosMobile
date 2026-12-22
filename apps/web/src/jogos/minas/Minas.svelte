@@ -12,7 +12,8 @@
   import Fim from '../../lib/jogo/Fim.svelte';
   import Faixa from '../../lib/jogo/Faixa.svelte';
   import { Relogio } from '../../lib/jogo/relogio.svelte.ts';
-  import { apagarPartida, lerPartida, lerPreferencias, salvarPartida, salvarPreferencias, vibrar } from '../../lib/jogo/partida.ts';
+  import { apagarPartida, lerPartida, lerPreferencias, salvarPartida, salvarPreferencias } from '../../lib/jogo/partida.ts';
+  import { vibrar } from '../../lib/sensacao.ts';
   import { layout } from '../../lib/layout.svelte.ts';
   import { formatarTempo, registrarHistorico, registrarPartida } from '../../lib/estatisticas.ts';
 

@@ -7,8 +7,8 @@
  */
 const NOME = 'jogos-abertos';
 const VERSAO = 1;
-export const LOJAS = ['partidas', 'estatisticas', 'preferencias'] as const;
-export type Loja = (typeof LOJAS)[number];
+const LOJAS = ['partidas', 'estatisticas', 'preferencias'] as const;
+type Loja = (typeof LOJAS)[number];
 
 let conexao: Promise<IDBDatabase> | null = null;
 

@@ -6,7 +6,7 @@
 import { jogarDamas, lancesDamas, novasDamas, type EstadoDamas } from '@ja/nucleo-tabuleiro/damas';
 import { recusar, type JogoMulti } from '../contrato.ts';
 
-export const LIMITE_SO_DAMAS = 20;
+const LIMITE_SO_DAMAS = 20;
 
 export interface EstadoDamasMulti extends EstadoDamas {
   /** Lances seguidos de dama sem captura. */

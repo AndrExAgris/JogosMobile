@@ -7,7 +7,7 @@
  * Posição de um peão: -1 base; 0..50 trilha (relativa à saída da cor);
  * 51..55 reta final; 56 chegada.
  */
-export const VOLTA = 52;
+const VOLTA = 52;
 export const CHEGADA = 56;
 /** Casas seguras (absolutas): saídas e estrelas. */
 export const SEGURAS = [0, 8, 13, 21, 26, 34, 39, 47];

@@ -168,7 +168,7 @@ function saidas(a: CartaPife, b: CartaPife, vistas: CartaPife[]): number {
  * Nota da mão: jogos completos valem muito, pares que quase são jogo valem um pouco. Com `vistas`
  * (cartas à mostra: lixo e a própria mão), o par vale pelo número de cartas que ainda podem vir.
  */
-export function notaMao(m: CartaPife[], vistas?: CartaPife[]): number {
+function notaMao(m: CartaPife[], vistas?: CartaPife[]): number {
   const par = (a: CartaPife, b: CartaPife) => (vistas ? 3 * Math.min(1, saidas(a, b, vistas) / 3) : 3);
   const melhor = (lista: CartaPife[]): number => {
     if (lista.length < 2) return 0;

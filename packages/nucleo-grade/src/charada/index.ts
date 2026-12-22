@@ -72,7 +72,7 @@ function confere(d: Dica, pos: (it: Item) => number): boolean | null {
   }
 }
 
-/** Conta soluções até `limite` por força bruta (o solucionador antigo; fica para conferir o novo nos testes). */
+/** Conta soluções até `limite` por força bruta: referência lenta para conferir o `contarSolucoes` nos testes. */
 export function contarSolucoesBruto(n: number, ncat: number, dicas: Dica[], limite = 2): number {
   const pos: number[][] = Array.from({ length: ncat }, () => new Array(n).fill(-1));
   const p = (it: Item) => pos[it[0]][it[1]];
@@ -325,7 +325,7 @@ const ORDEM_POSICAO: Partial<Record<Dica['tipo'], number>> = { posicao: 0, ponta
  * categorias, pelo par na ordem das linhas: Nome com a 2.ª, Nome com a 3.ª... 2.ª com a 3.ª... até a
  * penúltima com a última. Nas de duas categorias, a de cima vem primeiro na frase.
  */
-export function ordenarDicas(dicas: Dica[]): Dica[] {
+function ordenarDicas(dicas: Dica[]): Dica[] {
   const norm = dicas.map((d): Dica => ((d.tipo === 'igual' || d.tipo === 'diferente') && d.a[0] > d.b[0] ? { ...d, a: d.b, b: d.a } : d));
   const chave = (d: Dica): number[] => {
     const pos = ORDEM_POSICAO[d.tipo];

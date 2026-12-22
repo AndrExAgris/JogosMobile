@@ -31,7 +31,7 @@ export interface EstadoTrilha {
 export const novaTrilha = (): EstadoTrilha => ({ casas: new Array(24).fill(0), vez: 1, mao: [9, 9], removendo: false, vencedor: 0 });
 
 const pecasDe = (e: EstadoTrilha, j: number) => e.casas.filter((c) => c === j).length;
-export const emMoinho = (casas: number[], i: number) => MOINHOS.some((m) => m.includes(i) && m.every((k) => casas[k] === casas[i] && casas[i]));
+const emMoinho = (casas: number[], i: number) => MOINHOS.some((m) => m.includes(i) && m.every((k) => casas[k] === casas[i] && casas[i]));
 
 export function fase(e: EstadoTrilha): 'colocar' | 'mover' | 'voar' {
   if (e.mao[e.vez - 1] > 0) return 'colocar';

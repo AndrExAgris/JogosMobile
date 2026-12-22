@@ -2,7 +2,7 @@
   import { onDestroy, onMount } from 'svelte';
   import { sementeNova } from '@ja/contrato';
   import { BONUS_BATER, BONUS_LIMPA, BONUS_SUJA, META, MULTA_MORTO, aplicarCanastra, jogadaCanastra, novaCanastra, visaoCanastra, type AcaoCanastra, type EstadoCanastra, type NivelCanastra } from '@ja/nucleo-cartas/canastra';
-  import { sentir } from '../../../lib/jogo/partida.ts';
+  import { sentir } from '../../../lib/sensacao.ts';
   import { agendar } from '../../../lib/jogo/ia.ts';
   import Casca from '../../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../../lib/jogo/sessao.svelte.ts';

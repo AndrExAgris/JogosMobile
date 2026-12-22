@@ -47,7 +47,7 @@ export interface ResultadoSala {
 }
 
 /** Proposta de empate em andamento: quem propôs e quem já aceitou (assentos). */
-export interface PropostaEmpate { de: number; aceitos: number[] }
+interface PropostaEmpate { de: number; aceitos: number[] }
 
 export interface Saguao {
   mandato: number;
@@ -162,7 +162,7 @@ export type MsgHost =
   | { t: 'erro'; codigo: CodigoErro; texto: string }
   | { t: 'encerrada'; motivo: string };
 
-export type Envelope<M> = M & { seq: number };
+type Envelope<M> = M & { seq: number };
 
 export function codificar<M extends object>(seq: number, m: M): string {
   return JSON.stringify({ ...m, seq });

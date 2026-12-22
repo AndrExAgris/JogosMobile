@@ -40,7 +40,7 @@ export function alcance(q: QuebraAkari, i: number): number[] {
   return r;
 }
 
-export interface Analise {
+interface Analise {
   iluminadas: Set<number>;
   /** Lâmpadas que se veem. */
   conflitos: Set<number>;

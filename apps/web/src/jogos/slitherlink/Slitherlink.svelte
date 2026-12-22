@@ -6,7 +6,7 @@
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
-  import { sentir, vibrar } from '../../lib/jogo/partida.ts';
+  import { sentir, vibrar } from '../../lib/sensacao.ts';
 
   interface Estado { marcas: number[] }
   const s = new Sessao<Slither, Estado>('slitherlink', { venceu: (q, e) => resolveu(q, e.marcas) });

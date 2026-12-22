@@ -6,7 +6,7 @@
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
-  import { vibrar } from '../../lib/jogo/partida.ts';
+  import { vibrar } from '../../lib/sensacao.ts';
 
   interface Ficha { id: number; valor: number }
   interface Estado { fichas: Ficha[]; contas: string[]; proximoId: number; desistiu?: boolean }

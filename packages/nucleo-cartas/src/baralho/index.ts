@@ -4,9 +4,9 @@ import { criarAleatorio } from '@ja/contrato';
 export interface Carta { n: number; v: number; aberta: boolean }
 
 export const NAIPES = ['♠', '♥', '♦', '♣'];
-export const NOMES_NAIPE = ['espadas', 'copas', 'ouros', 'paus'];
+const NOMES_NAIPE = ['espadas', 'copas', 'ouros', 'paus'];
 export const VALORES = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
-export const NOMES_VALOR = ['', 'ás', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'valete', 'dama', 'rei'];
+const NOMES_VALOR = ['', 'ás', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'valete', 'dama', 'rei'];
 export const vermelha = (c: Carta) => c.n === 1 || c.n === 2;
 export const nomeCarta = (c: Carta) => (c.aberta ? `${NOMES_VALOR[c.v]} de ${NOMES_NAIPE[c.n]}` : 'carta virada');
 

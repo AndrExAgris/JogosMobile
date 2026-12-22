@@ -9,7 +9,7 @@
   import { LADO, NOMES_NAVIOS, afundado, casasDoNavio, colocar, faltam, navioEm, posicionar, type Mar, type Navio } from '@ja/nucleo-tabuleiro/naval';
   import type { AcaoNaval, EstadoNavalMulti, VisaoNaval } from '@ja/multi/jogos';
   import Status from '../../lib/jogo/Status.svelte';
-  import { vibrar } from '../../lib/jogo/partida.ts';
+  import { vibrar } from '../../lib/sensacao.ts';
   import { avisar } from '../../lib/aviso.svelte.ts';
   import type { PropsTabuleiro } from '../../lib/multi/tabuleiros.ts';
 

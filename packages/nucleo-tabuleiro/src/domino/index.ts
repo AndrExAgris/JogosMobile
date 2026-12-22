@@ -13,7 +13,7 @@ export type Pedra = [number, number];
 export type Lado = 'e' | 'd';
 export const ALVO_DOMINO = 100;
 
-export interface FimMao {
+interface FimMao {
   /** Jogador que bateu ou que tinha menos pontos (null: trancado empatado). */
   jogador: number | null;
   motivo: 'batida' | 'trancado';
@@ -194,7 +194,7 @@ export function visaoDomino(e: EstadoDomino, jogador: number): VisaoDomino {
   return { ...resto, maos: e.maos.map((m, j) => (j === jogador || e.vencedor !== null ? m : m.length)), monte: e.monte.length };
 }
 
-export type NivelDomino = 'facil' | 'medio' | 'dificil';
+type NivelDomino = 'facil' | 'medio' | 'dificil';
 /**
  * Computador: fácil joga qualquer pedra que sirva; médio larga as pedras de mais pontos e as carroças;
  * difícil também guarda variedade de números e tenta deixar nas pontas números que o próximo adversário não tem.

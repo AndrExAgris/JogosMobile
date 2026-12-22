@@ -20,6 +20,3 @@ export async function lerPreferencias<T extends object>(jogo: string, padrao: T)
 export function salvarPreferencias<T>(jogo: string, p: T): Promise<void> {
   return gravar('preferencias', jogo, JSON.parse(JSON.stringify(p)) as T);
 }
-
-/** Vibração (obedece à preferência; Haptics no APK). Reexportada para os jogos antigos. */
-export { vibrar, sentir, tremer } from '../sensacao.ts';

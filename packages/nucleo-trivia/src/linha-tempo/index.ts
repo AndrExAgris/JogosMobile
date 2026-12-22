@@ -11,7 +11,7 @@ export interface Acontecimento { ano: number; texto: string }
 export const ACONTECIMENTOS: Acontecimento[] = (eventos as { ano: number; texto: string }[]).map(({ ano, texto }) => ({ ano, texto }));
 export const VIDAS = 3;
 
-export interface Colocado extends Acontecimento { errado?: boolean }
+interface Colocado extends Acontecimento { errado?: boolean }
 export interface EstadoLinha {
   baralho: Acontecimento[];
   linha: Colocado[];

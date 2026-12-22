@@ -3,7 +3,8 @@
   import { Icone } from '@ja/ui';
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
-  import { lerPreferencias, salvarPreferencias, vibrar } from '../../lib/jogo/partida.ts';
+  import { lerPreferencias, salvarPreferencias } from '../../lib/jogo/partida.ts';
+  import { vibrar } from '../../lib/sensacao.ts';
 
   interface Estado { sequencia: number[]; posicao: number; melhor: number }
   const s = new Sessao<{ modo: string }, Estado>('sequencia', { semRelogio: true, pontuacao: (e) => e.sequencia.length - 1 });

@@ -17,17 +17,17 @@
  */
 import { criarAleatorio } from '@ja/contrato';
 
-export type NaipeTruco = 'oros' | 'copas' | 'espadas' | 'bastos';
+type NaipeTruco = 'oros' | 'copas' | 'espadas' | 'bastos';
 export interface CartaTruco { n: NaipeTruco; v: number }
 
 export const NAIPES_TRUCO: NaipeTruco[] = ['oros', 'copas', 'espadas', 'bastos'];
-export const ORDEM_TRUCO = [4, 5, 6, 7, 10, 11, 12, 1, 2, 3];
+const ORDEM_TRUCO = [4, 5, 6, 7, 10, 11, 12, 1, 2, 3];
 /** Força da manilha por naipe (maior vence). */
 const NAIPE_MANILHA: Record<NaipeTruco, number> = { oros: 1, espadas: 2, copas: 3, bastos: 4 };
 export const NOME_NAIPE_TRUCO: Record<NaipeTruco, string> = { oros: 'ouros', copas: 'copas', espadas: 'espadas', bastos: 'paus' };
-export const PONTOS_PARA_VENCER = 12;
+const PONTOS_PARA_VENCER = 12;
 /** Valores da mão, do normal ao doze. */
-export const VALORES_MAO = [1, 3, 6, 9, 12];
+const VALORES_MAO = [1, 3, 6, 9, 12];
 export const NOME_PEDIDO: Record<number, string> = { 3: 'Truco', 6: 'Seis', 9: 'Nove', 12: 'Doze' };
 
 /** `coberta`: jogada virada para baixo, não vale nada. */

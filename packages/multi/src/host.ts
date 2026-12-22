@@ -16,7 +16,7 @@ import { TEMPOS, type Tempos } from './tempos.ts';
 const LANCES_ENTRE_EMPATES = 2;
 import { aleatorioTexto, relogioReal, type Canal, type Relogio } from './transporte.ts';
 
-export const MAX_JOGADORES = 8;
+const MAX_JOGADORES = 8;
 const LEMBRAR_ACOES = 64;
 const LATENCIAS = 10;
 
@@ -37,7 +37,7 @@ interface Membro {
   cancelarEspera: (() => void) | null;
 }
 
-export interface OpcoesHost {
+interface OpcoesHost {
   /** Código da sala (vai no QR): o host só aceita quem o apresenta. */
   codigo: string;
   jogos: Record<string, QualquerJogo>;

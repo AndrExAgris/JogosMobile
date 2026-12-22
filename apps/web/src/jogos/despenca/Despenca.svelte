@@ -13,7 +13,7 @@
   import { ALTURA_ESCONDIDA, COLUNAS, LINHAS, TIPOS, avancar, cairDireto, casa, celulas, descer, fantasma, girar, guardar, mover, novoDespenca, velocidadeAtual, type EstadoDespenca, type EventoDespenca, type Tipo } from '@ja/nucleo-acao/despenca';
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
-  import { sentir, vibrar } from '../../lib/jogo/partida.ts';
+  import { sentir, vibrar } from '../../lib/sensacao.ts';
   import { lerEstatisticas } from '../../lib/estatisticas.ts';
 
   const ID = 'despenca';

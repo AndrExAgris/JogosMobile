@@ -18,7 +18,7 @@ const TOPO = 44;
 
 export type Evento = 'tijolo' | 'quebrou' | 'parede' | 'raquete' | 'perdeu';
 
-export interface Tijolo { x: number; y: number; w: number; h: number; vida: number; linha: number }
+interface Tijolo { x: number; y: number; w: number; h: number; vida: number; linha: number }
 export interface EstadoBreakout {
   raquete: { x: number; w: number };
   bola: { x: number; y: number; vx: number; vy: number; presa: boolean };

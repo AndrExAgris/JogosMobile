@@ -20,7 +20,7 @@ export const NIVEIS_MINAS: Record<NivelMinas, ConfigMinas & { nome: string }> = 
 export const LIMITES_MINAS = { minLado: 5, maxLado: 40 } as const;
 
 /** Estado de cada casa vista pelo jogador. */
-export const FECHADA = 0;
+const FECHADA = 0;
 export const ABERTA = 1;
 export const BANDEIRA = 2;
 
@@ -84,7 +84,7 @@ export function bandeirasRestantes(e: EstadoMinas): number {
 }
 
 /** Gera o tabuleiro da primeira jogada (pode rodar num Web Worker). */
-export function gerarTabuleiro(e: EstadoMinas, x: number, y: number): number[] {
+function gerarTabuleiro(e: EstadoMinas, x: number, y: number): number[] {
   const aleatorio = criarAleatorio(`${e.semente}:${x},${y}`);
   const { minas } = gerarMinas(e.largura, e.altura, e.minas, x, y, aleatorio);
   return Array.from(minas);

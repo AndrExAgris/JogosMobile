@@ -27,8 +27,8 @@ export function novaPaciencia(semente: string, virar: 1 | 3): EstadoPaciencia {
   return { estoque: b, descarte: [], fundacoes: [[], [], [], []], colunas, virar, passadas: 0 };
 }
 
-export const podeNaFundacao = (f: Carta[], c: Carta) => (f.length ? f[f.length - 1].n === c.n && f[f.length - 1].v === c.v - 1 : c.v === 1);
-export const podeNaColuna = (col: Carta[], c: Carta) => {
+const podeNaFundacao = (f: Carta[], c: Carta) => (f.length ? f[f.length - 1].n === c.n && f[f.length - 1].v === c.v - 1 : c.v === 1);
+const podeNaColuna = (col: Carta[], c: Carta) => {
   if (!col.length) return c.v === 13;
   const t = col[col.length - 1];
   return t.aberta && t.v === c.v + 1 && vermelha(t) !== vermelha(c);
@@ -73,7 +73,7 @@ export function mover(e: EstadoPaciencia, de: Local, para: { tipo: 'fundacao' | 
 }
 
 /** Manda a carta para a fundação certa, se puder (toque duplo). */
-export function paraFundacao(e: EstadoPaciencia, de: Local): EstadoPaciencia | null {
+function paraFundacao(e: EstadoPaciencia, de: Local): EstadoPaciencia | null {
   for (let i = 0; i < 4; i++) { const n = mover(e, de, { tipo: 'fundacao', i }); if (n) return n; }
   return null;
 }
@@ -106,7 +106,7 @@ export function terminarSozinho(e: EstadoPaciencia): EstadoPaciencia {
 }
 
 /** Cartas que chegam ao topo do descarte virando o monte sem fazer outras jogadas. */
-export function acessiveisNoMonte(e: EstadoPaciencia): Carta[] {
+function acessiveisNoMonte(e: EstadoPaciencia): Carta[] {
   const vistas: Carta[] = [];
   let atual = e;
   if (atual.descarte.length) vistas.push(atual.descarte[atual.descarte.length - 1]);

@@ -6,7 +6,7 @@
  *   elemento continua o mesmo toque longo, sem contar como toque simples.
  * O toque simples é decidido aqui (o clique do navegador é engolido, menos o do teclado).
  */
-import { vibrar } from './partida.ts';
+import { vibrar } from '../sensacao.ts';
 
 export const TEMPO_SEGURAR = 420;
 const FOLGA = 10; // px que o dedo pode andar sem cancelar (toque bem longo e gestos de grade)
@@ -15,7 +15,7 @@ const FOLGA_SEGURAR = 28;
 const SOLTURA = 220;
 const JA_SEGURANDO = 160;
 
-export interface AcoesToque { toque?: () => void; segurar?: () => void }
+interface AcoesToque { toque?: () => void; segurar?: () => void }
 
 export function segurar(no: HTMLElement, acoes: AcoesToque) {
   let a = acoes;
@@ -109,7 +109,7 @@ export function segurar(no: HTMLElement, acoes: AcoesToque) {
  * que o Android manda por volta de 0,5 s, e o cartão ganha `data-segurando` enquanto o dedo está
  * nele (o CSS mostra o tempo enchendo). Rolar a lista cancela.
  */
-export const TEMPO_SEGURAR_LONGO = 1200;
+const TEMPO_SEGURAR_LONGO = 1200;
 
 export function segurarLongo(no: HTMLElement, aoSegurar: (() => void) | null | undefined) {
   let acao = aoSegurar;

@@ -19,7 +19,7 @@ interface Trabalhador { worker: Worker; pendentes: Map<number, Pendente> }
 const filas = new Map<Fila, Trabalhador>();
 let proximo = 1;
 
-export class GeracaoDemorou extends Error {
+class GeracaoDemorou extends Error {
   constructor() { super('A partida demorou demais para ficar pronta. Tente de novo.'); }
 }
 

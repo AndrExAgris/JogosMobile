@@ -4,7 +4,7 @@
   import { PAISES, pais } from '@ja/geo/paises';
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
-  import { vibrar } from '../../lib/jogo/partida.ts';
+  import { vibrar } from '../../lib/sensacao.ts';
   import { bandeira } from './bandeiras.ts';
 
   interface Rodada { certo: string; opcoes: string[] }

@@ -5,7 +5,7 @@
   import { CORES, nomeCasa } from '@ja/nucleo-trivia/cores';
   import Status from '../../lib/jogo/Status.svelte';
   import type { PropsTabuleiro } from '../../lib/multi/tabuleiros.ts';
-  import { vibrar } from '../../lib/jogo/partida.ts';
+  import { vibrar } from '../../lib/sensacao.ts';
   import GradeCores from './GradeCores.svelte';
 
   let { estado, assento, agir, terminou, nomes }: PropsTabuleiro<EstadoCores, EstadoCores, AcaoCores> = $props();

@@ -9,7 +9,7 @@ import type { FimPartida, QualquerJogo } from './contrato.ts';
 import { Host } from './host.ts';
 import { RedeMemoria, RelogioFalso } from './memoria.ts';
 
-export interface OpcoesBots {
+interface OpcoesBots {
   /** Dados que só o host tem (ex.: banco de perguntas). */
   recursos?: (jogo: string) => unknown;
   jogo: QualquerJogo;
@@ -23,7 +23,7 @@ export interface OpcoesBots {
   conferir?: (host: Host, clientes: Cliente[]) => void;
 }
 
-export interface ResultadoBots {
+interface ResultadoBots {
   fim: FimPartida | null;
   passos: number;
   quedas: number;

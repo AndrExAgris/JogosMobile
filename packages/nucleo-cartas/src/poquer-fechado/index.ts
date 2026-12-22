@@ -8,7 +8,7 @@
 import { criarAleatorio } from '@ja/contrato';
 import { BLIND_GRANDE, BLIND_PEQUENO, FICHAS_INICIAIS, comparar, melhorMao, nomeMao, type CartaPoquer, type ResultadoMao } from '../poquer/index.ts';
 
-export type FaseFechado = 'aposta1' | 'troca' | 'aposta2';
+type FaseFechado = 'aposta1' | 'troca' | 'aposta2';
 
 export interface EstadoFechado {
   semente: string;
@@ -51,7 +51,7 @@ const proximo = (e: EstadoFechado, de: number, ok: (i: number) => boolean) => {
 };
 const naMao = (e: EstadoFechado, i: number) => !e.fora[i] && !e.largou[i];
 const podeAgir = (e: EstadoFechado, i: number) => naMao(e, i) && e.fichas[i] > 0;
-export const maiorApostaF = (e: Pick<EstadoFechado, 'apostas'>) => Math.max(0, ...e.apostas);
+const maiorApostaF = (e: Pick<EstadoFechado, 'apostas'>) => Math.max(0, ...e.apostas);
 export const poteF = (e: Pick<EstadoFechado, 'total'>) => e.total.reduce((a, b) => a + b, 0);
 
 function baralho(semente: string, numero: number): CartaPoquer[] {
@@ -292,7 +292,7 @@ export function descarteSugerido(mao: CartaPoquer[]): number[] {
 }
 
 /** Chance de vencer contra `oponentes` mãos ao acaso (que também trocam), por simulação. */
-export function equidadeFechado(mao: CartaPoquer[], vaiTrocar: boolean, oponentes: number, rnd: () => number, simulacoes = 200): number {
+function equidadeFechado(mao: CartaPoquer[], vaiTrocar: boolean, oponentes: number, rnd: () => number, simulacoes = 200): number {
   const usadas = new Set(mao.map((c) => c.n * 20 + c.v));
   const resto: CartaPoquer[] = [];
   for (let n = 0; n < 4; n++) for (let v = 2; v <= 14; v++) if (!usadas.has(n * 20 + v)) resto.push({ n, v });

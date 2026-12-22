@@ -10,7 +10,7 @@ import { criarAleatorio, type Aleatorio } from '@ja/contrato';
 
 export type Regra = 'diagonais' | 'anti-rei' | 'anti-cavalo' | 'nao-consecutivo' | 'killer' | 'kropki' | 'xv' | 'par-impar' | 'termometro' | 'palindromo';
 /** Regras que só existem por pistas desenhadas (não mudam a solução). */
-export const REGRAS_PISTA: Regra[] = ['killer', 'kropki', 'xv', 'par-impar', 'termometro', 'palindromo'];
+const REGRAS_PISTA: Regra[] = ['killer', 'kropki', 'xv', 'par-impar', 'termometro', 'palindromo'];
 export type Dificuldade = 'facil' | 'medio' | 'dificil';
 
 export interface Gaiola {
@@ -158,7 +158,7 @@ function cabeSoma(mascara: number, k: number, soma: number): number {
 }
 
 /** Onde uma propagação chegou a algo impossível (para explicar a contradição). */
-export type Falha =
+type Falha =
   | { tipo: 'vazia'; casa: number }
   | { tipo: 'repetido'; casas: [number, number]; digito: number }
   | { tipo: 'consecutivo'; casas: [number, number] }
@@ -367,61 +367,6 @@ export function resolver(regras: Regra[], dadas: number[], gaiolas: Pistas | Gai
   return s.contar(1, undefined, saida) ? saida : null;
 }
 
-/**
- * Nota de dificuldade por técnicas humanas: só singles (fácil), singles e
- * pares/bloqueios (médio), ou mais que isso (difícil).
- */
-export function notaDificuldade(regras: Regra[], dadas: number[], gaiolas: Pistas | Gaiola[] = []): Dificuldade {
-  const m = modelo(regras, gaiolas);
-  const unidades: number[][] = [];
-  for (let k = 0; k < 9; k++) {
-    unidades.push(Array.from({ length: 9 }, (_, j) => k * 9 + j));
-    unidades.push(Array.from({ length: 9 }, (_, j) => j * 9 + k));
-    const r0 = Math.floor(k / 3) * 3, c0 = (k % 3) * 3;
-    unidades.push(Array.from({ length: 9 }, (_, j) => (r0 + Math.floor(j / 3)) * 9 + c0 + (j % 3)));
-  }
-  if (regras.includes('diagonais')) {
-    unidades.push(Array.from({ length: 9 }, (_, j) => j * 10));
-    unidades.push(Array.from({ length: 9 }, (_, j) => j * 8 + 8));
-  }
-  const s = new Solucionador(m);
-  if (!s.carregar(dadas)) return 'dificil';
-  const singlesOcultos = (): boolean => {
-    let fez = false;
-    for (const u of unidades) {
-      for (let d = 1; d <= 9; d++) {
-        let onde = -1, n = 0;
-        for (const c of u) if (s.cand[c] & bit(d)) { n++; onde = c; }
-        if (n === 1 && !s.valor[onde]) { if (!s.colocar(onde, d) || !s.propagar()) return false; fez = true; }
-      }
-    }
-    return fez;
-  };
-  const pares = (): boolean => {
-    let fez = false;
-    for (const u of unidades) {
-      const livres = u.filter((c) => !s.valor[c]);
-      for (let a = 0; a < livres.length; a++) for (let b = a + 1; b < livres.length; b++) {
-        const ca = s.cand[livres[a]];
-        if (contar(ca) === 2 && ca === s.cand[livres[b]]) {
-          for (const c of livres) if (c !== livres[a] && c !== livres[b] && (s.cand[c] & ca)) { s.cand[c] &= ~ca; fez = true; }
-        }
-      }
-    }
-    if (fez && !s.propagar()) return false;
-    return fez;
-  };
-  const resolvido = () => s.valor.every((v) => v > 0);
-  let usouPares = false;
-  for (let passos = 0; passos < 200 && !resolvido(); passos++) {
-    if (singlesOcultos()) continue;
-    if (pares()) { usouPares = true; continue; }
-    break;
-  }
-  if (!resolvido()) return 'dificil';
-  return usouPares ? 'medio' : 'facil';
-}
-
 function gerarGaiolas(solucao: number[], a: Aleatorio): Gaiola[] {
   const dono = new Int16Array(81).fill(-1);
   const gaiolas: number[][] = [];
@@ -544,7 +489,7 @@ function gerarPalindromos(solucao: number[], a: Aleatorio, ocupadas: Set<number>
   return res;
 }
 
-export interface PedidoSudoku {
+interface PedidoSudoku {
   regras: Regra[];
   dificuldade: Dificuldade;
   semente: string;
@@ -552,13 +497,13 @@ export interface PedidoSudoku {
   prazo?: number;
 }
 
-export const ERRO_IMPOSSIVEL = 'Não foi possível montar um puzzle com essas regras. Tire uma ou mais e tente de novo.';
+const ERRO_IMPOSSIVEL = 'Não foi possível montar um puzzle com essas regras. Tire uma ou mais e tente de novo.';
 
 /**
  * Combinações de regras globais sem nenhuma solução (conferido em 14/12/2026 com busca completa, sem prazo,
  * pelo contarSolucoes): qualquer partida que inclua uma delas é impossível.
  */
-export const COMBINACOES_IMPOSSIVEIS: Regra[][] = [
+const COMBINACOES_IMPOSSIVEIS: Regra[][] = [
   ['diagonais', 'anti-rei', 'anti-cavalo'],
   ['diagonais', 'anti-cavalo', 'nao-consecutivo'],
   ['diagonais', 'anti-rei', 'nao-consecutivo'],
@@ -773,7 +718,7 @@ export const NOMES_REGRAS: Record<Regra, { nome: string; descricao: string }> = 
 // --- Dica inteligente: a próxima jogada em passos curtos e visuais, sempre com a técnica explicada ---
 
 /** Um passo da dica: o que olhar no tabuleiro e quais candidatos saem (ou, no último, o número a colocar). */
-export interface PassoDica {
+interface PassoDica {
   /** Nome curto da técnica ("Único lugar", "Par", "X-wing", "Contradição"...). */
   tecnica: string;
   /** Como a técnica funciona, em poucas palavras (o mesmo texto em todo uso dela). */
@@ -811,7 +756,7 @@ export interface DicaSudoku {
 }
 
 /** Como funciona cada técnica, em poucas palavras. */
-export const RESUMOS: Record<string, string> = {
+const RESUMOS: Record<string, string> = {
   'Único lugar': 'Cada número aparece uma vez em cada linha, coluna e caixa. Quando só sobra uma casa para ele numa delas, é ali.',
   'Último candidato': 'Quando todos os outros números já foram descartados numa casa, sobra um só.',
   Apontamento: 'Se, dentro de uma caixa, um número só cabe numa linha (ou coluna), ele vai estar nela. Então não pode estar no resto dessa linha.',
@@ -946,7 +891,7 @@ function travaLogica(M: Modelo, unidades: number[][], dadas: number[], solucao: 
  *   dígito com dois lugares) e seguir até o impossível, que é o que a dica chama de contradição.
  * `pontos` = tecnicas + 4 × suposicoes. `travou`: nem a suposição direta anda (o gerador devolve números).
  */
-export interface Medida { tecnicas: number; suposicoes: number; pontos: number; travou: boolean }
+interface Medida { tecnicas: number; suposicoes: number; pontos: number; travou: boolean }
 
 function eliminarIntermediarias(s: Solucionador, unidades: number[][]): boolean {
   let fez = false;
@@ -1042,7 +987,7 @@ function garantirLogica(regras: Regra[], pistas: Pistas, dadas: number[], soluca
  * quadra, X-wing, XY-wing, XYZ-wing, Swordfish, Jellyfish, cadeia X, cadeia XY e contradição. A cada
  * volta escolhe a mais simples que já destrava um número (sem pular para as cadeias), senão a mais simples
  * de todas. O último passo coloca o número (único lugar numa unidade ou último candidato). O gerador
- * garante que todo puzzle sai só com essas técnicas; a "Tentativa" só aparece em partidas antigas.
+ * garante que todo puzzle sai só com essas técnicas; a "Tentativa" fica para quando a busca estoura o prazo.
  * A grade não pode ter número errado.
  */
 export function dicaSudoku(regras: Regra[], grade: number[], pistas: Pistas | Gaiola[], solucao: number[]): DicaSudoku | null {
@@ -1603,7 +1548,7 @@ export function dicaSudoku(regras: Regra[], grade: number[], pistas: Pistas | Ga
   let passos: Passo[], estados: number[][], m: number[], final: Passo;
   if (achado) ({ passos, estados, m, final } = achado);
   else {
-    // Último recurso (só em partidas antigas, de antes de o gerador garantir a dedução): tentativa.
+    // Último recurso, quando a busca estoura o prazo (celular lento) ou a dedução do gerador não chegou ao fim.
     m = Array.from(inicial);
     let melhor = -1;
     for (let i = 0; i < 81; i++) if (vazia(i) && (melhor < 0 || contar(m[i]) < contar(m[melhor]))) melhor = i;

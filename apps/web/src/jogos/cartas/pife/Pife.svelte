@@ -2,7 +2,8 @@
   import { onDestroy, onMount } from 'svelte';
   import { sementeNova } from '@ja/contrato';
   import { VITORIAS_PARTIDA, aplicarPife, jogadaPife, novoPife, visaoPife, type AcaoPife, type EstadoPife, type NivelPife } from '@ja/nucleo-cartas/pife';
-  import { lerPreferencias, salvarPreferencias, sentir } from '../../../lib/jogo/partida.ts';
+  import { lerPreferencias, salvarPreferencias } from '../../../lib/jogo/partida.ts';
+  import { sentir } from '../../../lib/sensacao.ts';
   import { agendar } from '../../../lib/jogo/ia.ts';
   import Casca from '../../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../../lib/jogo/sessao.svelte.ts';

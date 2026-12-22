@@ -10,7 +10,8 @@
   import TelaJogo from '../../lib/jogo/TelaJogo.svelte';
   import PreJogo from '../../lib/jogo/PreJogo.svelte';
   import Dialogo from '../../lib/jogo/Dialogo.svelte';
-  import { lerPreferencias, salvarPreferencias, vibrar } from '../../lib/jogo/partida.ts';
+  import { lerPreferencias, salvarPreferencias } from '../../lib/jogo/partida.ts';
+  import { vibrar } from '../../lib/sensacao.ts';
 
   const COMO = [
     'Escolha o modo: Desenho (sem letras nem números), Mímica (só gestos), Explicar (fale à vontade, sem dizer a palavra nem partes dela), Sons (só barulhos) ou Sortear o modo a cada vez.',

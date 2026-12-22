@@ -9,7 +9,7 @@
   import CampoPersonalizado from '../../lib/jogo/CampoPersonalizado.svelte';
   import { Personalizado } from '../../lib/jogo/personalizado.svelte.ts';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
-  import { sentir, tremer } from '../../lib/jogo/partida.ts';
+  import { sentir, tremer } from '../../lib/sensacao.ts';
 
   const s = new Sessao<{ discos: number }, EstadoHanoi>('hanoi');
   const OPCOES = [

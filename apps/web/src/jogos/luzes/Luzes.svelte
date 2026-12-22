@@ -6,7 +6,7 @@
   import CampoPersonalizado from '../../lib/jogo/CampoPersonalizado.svelte';
   import { Personalizado } from '../../lib/jogo/personalizado.svelte.ts';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
-  import { vibrar } from '../../lib/jogo/partida.ts';
+  import { vibrar } from '../../lib/sensacao.ts';
 
   interface Estado { acesas: boolean[]; toques: number }
   const s = new Sessao<{ n: number; minimo: number }, Estado>('luzes', { pontuacao: (e) => -e.toques });

@@ -2,7 +2,7 @@
  * Símbolo de cada valor da Charada: emoji para os valores das categorias
  * (bichos, bebidas, comidas, moradias...); quadradinho colorido para as cores. Nomes de pessoas seguem em texto.
  */
-export type Simbolo = { tipo: 'emoji'; texto: string } | { tipo: 'cor'; cor: string } | { tipo: 'texto'; texto: string; curto: string };
+type Simbolo = { tipo: 'emoji'; texto: string } | { tipo: 'cor'; cor: string } | { tipo: 'texto'; texto: string; curto: string };
 
 const EMOJI: Record<string, string> = {
   gato: '🐱', cachorro: '🐶', peixe: '🐟', papagaio: '🦜', tartaruga: '🐢', coelho: '🐰',

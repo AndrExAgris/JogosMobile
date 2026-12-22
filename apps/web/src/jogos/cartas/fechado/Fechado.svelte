@@ -3,7 +3,8 @@
   import { Icone } from '@ja/ui';
   import { sementeNova } from '@ja/contrato';
   import { aplicarFechado, jogadaFechado, novoFechado, visaoFechado, type AcaoFechado, type EstadoFechado } from '@ja/nucleo-cartas/poquer-fechado';
-  import { lerPreferencias, salvarPreferencias, vibrar } from '../../../lib/jogo/partida.ts';
+  import { lerPreferencias, salvarPreferencias } from '../../../lib/jogo/partida.ts';
+  import { vibrar } from '../../../lib/sensacao.ts';
   import { agendar, nivelDoId, opcoesIA, NOMES_NIVEL, type NivelIA } from '../../../lib/jogo/ia.ts';
   import Casca from '../../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../../lib/jogo/sessao.svelte.ts';

@@ -6,7 +6,7 @@
   import ImagemPergunta from '../conhecimento/ImagemPergunta.svelte';
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
-  import { vibrar } from '../../lib/jogo/partida.ts';
+  import { vibrar } from '../../lib/sensacao.ts';
   import { perguntasDoMilhao } from '../../lib/banco.ts';
 
   /** Prêmios em mil reais. */

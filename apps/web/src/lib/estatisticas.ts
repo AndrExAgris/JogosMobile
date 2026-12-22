@@ -1,7 +1,7 @@
 import { gravar, ler } from './armazenamento.ts';
 
 /** Estatísticas de uma variante de um jogo (um nível, um tamanho...). */
-export interface Estatistica {
+interface Estatistica {
   jogadas: number;
   vitorias: number;
   sequenciaAtual: number;
@@ -156,7 +156,7 @@ export function formatarDuracao(ms: number): string {
  * histórico detalhado (hora, dia, duração) só desde a v0.26.0. As partidas de antes valem nos totais, mas não
  * nos gráficos; `semDetalhe` diz quantas são.
  */
-export interface Totais { partidas: number; vitorias: number; semDetalhe: number }
+interface Totais { partidas: number; vitorias: number; semDetalhe: number }
 export function juntarTotais(r: Resumo, est: EstatisticasJogo): Totais {
   const jogadas = Object.values(est).reduce((t, e) => t + (e.jogadas ?? 0), 0);
   const vitorias = Object.values(est).reduce((t, e) => t + (e.vitorias ?? 0), 0);

@@ -4,7 +4,7 @@
   import type { AcaoEscala, EstadoEscala, Ponto } from '@ja/multi/jogos';
   import Status from '../../lib/jogo/Status.svelte';
   import type { PropsTabuleiro } from '../../lib/multi/tabuleiros.ts';
-  import { vibrar } from '../../lib/jogo/partida.ts';
+  import { vibrar } from '../../lib/sensacao.ts';
   import Termometro from './Termometro.svelte';
   import Quadro from './Quadro.svelte';
 

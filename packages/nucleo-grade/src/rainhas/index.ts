@@ -10,7 +10,7 @@ export interface QuebraRainhas {
   regioes: number[];
 }
 
-export interface AnaliseRainhas {
+interface AnaliseRainhas {
   conflitos: Set<number>;
   resolvido: boolean;
 }
@@ -34,7 +34,7 @@ export function contarSolucoesRainhas(q: QuebraRainhas, limite = 2): number {
 }
 
 /** Até `limite` soluções, cada uma como lista de casas (uma por linha). */
-export function solucoesRainhas(q: QuebraRainhas, limite = 2): number[][] {
+function solucoesRainhas(q: QuebraRainhas, limite = 2): number[][] {
   const { n, regioes } = q;
   const achadas: number[][] = [];
   const atual: number[] = [];
