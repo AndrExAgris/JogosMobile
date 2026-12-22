@@ -742,6 +742,7 @@ body { overscroll-behavior: none; }
 .ja-mapa-zoom { touch-action: none; cursor: grab; }
 .ja-mapa-botoes { position: absolute; right: var(--e-2); bottom: var(--e-2); display: flex; flex-direction: column; gap: var(--e-1); }
 .ja-mapa-botoes .botao { background: var(--superficie-elevada); width: 36px; height: 36px; }
+.ja-mapa-botoes .botao::before { content: ""; position: absolute; inset: -2px -6px; } /* área de toque de 40 × 48 px sem mudar o desenho */
 .ja-mapa { display: block; width: 100%; height: min(calc((100vw - 2 * var(--grade-margem-compacta)) * 0.92), 54dvh, 640px); background: color-mix(in oklab, var(--info) 10%, var(--superficie)); border-radius: var(--raio-painel); border: var(--borda-fina) solid var(--borda); }
 .ja-mapa-pais { fill: var(--superficie-elevada); stroke: var(--borda-controle); stroke-width: 0.15; vector-effect: non-scaling-stroke; }
 .ja-mapa-pais.perto-0 { fill: color-mix(in oklab, var(--primaria) 18%, var(--superficie-elevada)); }
@@ -831,6 +832,7 @@ button.ja-termo-letra { cursor: pointer; -webkit-tap-highlight-color: transparen
 .ja-cruz-dica { flex: 1; min-width: 0; margin: 0; max-height: 4.2em; overflow-y: auto; font: 400 15px/21px var(--font-interface); color: var(--texto); text-align: center; }
 .ja-cruz-dica strong { color: var(--primaria-texto); margin-right: 2px; }
 .ja-cruz-verificar { justify-self: start; height: 34px; min-height: 34px; padding-inline: 10px; font-size: 13px; gap: 4px; }
+.ja-cruz-verificar::before { content: ""; position: absolute; inset: -5px 0; } /* toque com 44 px de altura */
 /*
  * Teclado do sistema aberto: tudo cabe acima dele, sem rolar. Faixa com o tempo, a grade encolhida
  * para o espaço que sobra (contêiner com tamanho) e a barra da dica; a lista de dicas some.
@@ -894,6 +896,8 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
 .ja-busca input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--texto); font: 400 15px/20px var(--font-interface); outline: none; }
 .ja-busca input::-webkit-search-cancel-button { display: none; }
 .ja-busca-limpar { display: grid; place-items: center; width: 32px; height: 32px; border: 0; background: transparent; color: var(--texto-2); cursor: pointer; }
+.ja-busca-limpar { position: relative; }
+.ja-busca-limpar::before { content: ""; position: absolute; inset: -8px; } /* toque de 48 px */
 .ja-filtro-jogadores { align-self: stretch; }
 .ja-filtro-jogadores button { flex: 1; }
 .ja-lista-jogos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--e-2); }
@@ -1092,6 +1096,8 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
 .ja-charada-umadica { display: flex; align-items: stretch; gap: var(--e-1); touch-action: pan-y; }
 .ja-charada-seta { flex: none; display: grid; place-items: center; width: 32px; border: 0; border-radius: var(--raio-indicador); background: transparent; color: var(--texto-2); cursor: pointer; }
 .ja-charada-seta:disabled { opacity: 0.3; cursor: default; }
+.ja-charada-seta { position: relative; }
+.ja-charada-seta::before { content: ""; position: absolute; inset: 0 -6px; } /* toque com 44 px de largura */
 .ja-charada-dica-unica { flex: 1; min-height: 60px; align-items: center; cursor: default; }
 .ja-charada-zoom-linha { display: flex; gap: var(--e-3); align-items: flex-start; }
 .ja-charada-zoom { flex: 0 1 255px; aspect-ratio: 1.2; display: grid; grid-template-columns: repeat(var(--op), minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 3px; padding: 3px; border: 2px solid var(--primaria-texto); border-radius: var(--raio-controle); background: var(--primaria-fundo); box-sizing: border-box; }
