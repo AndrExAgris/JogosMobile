@@ -9,7 +9,7 @@
   import Dado from './Dado.svelte';
   import { lerPreferencias, salvarPreferencias } from '../../lib/jogo/partida.ts';
 
-  const s = new Sessao<{ jogadores: number; ia?: NivelIA }, EstadoGeneral>('general', { semRelogio: true, pontuacao: (e) => total(e.tabelas[0]) });
+  const s: Sessao<{ jogadores: number; ia?: NivelIA }, EstadoGeneral> = new Sessao<{ jogadores: number; ia?: NivelIA }, EstadoGeneral>('general', { semRelogio: true, pontuacao: (e): number | undefined => (e.tabelas.length === 1 || s?.quebra?.ia ? total(e.tabelas[0]) : undefined) });
   const OPCOES = [
     { id: '1', titulo: 'Sozinho', descricao: 'Bata o seu recorde' },
     ...opcoesIA('Você contra o computador, passando a vez'),
@@ -57,7 +57,7 @@
   const textoFim = $derived.by(() => {
     if (!s.estado) return '';
     const t = s.estado.tabelas.map(total);
-    if (t.length === 1) return `Você fez ${t[0]} pontos.`;
+    if (t.length === 1) return '';
     const max = Math.max(...t);
     const v = t.map((x, i) => (x === max ? i + 1 : 0)).filter(Boolean);
     if (v.length > 1) return `Empate com ${max} pontos.`;

@@ -177,7 +177,7 @@
 
 <Casca fimNeutro sessao={s} titulo="Quebra-Tijolos" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Quebra-Tijolos" semRelogio semDesfazer
   tituloFim={s.recorde ? 'Novo recorde!' : s.terminou === 'vitoria' ? 'Parede no chão!' : 'Fim de jogo'}
-  textoFim={`${placar.pontos.toLocaleString('pt-BR')} pontos${s.terminou === 'vitoria' ? `, com ${placar.vidas} ${placar.vidas === 1 ? 'vida sobrando' : 'vidas sobrando'}` : ''}.`}>
+  textoFim={s.terminou === 'vitoria' ? `Com ${placar.vidas} ${placar.vidas === 1 ? 'vida sobrando' : 'vidas sobrando'}.` : ''}>
   {#snippet faixa()}
     <button class="botao botao-icone tij-pausa" type="button" disabled={!!s.terminou} onclick={pausar} aria-label={pausado ? 'Continuar' : 'Pausar'}>
       <Icone nome={pausado ? 'player-play' : 'player-pause'} />

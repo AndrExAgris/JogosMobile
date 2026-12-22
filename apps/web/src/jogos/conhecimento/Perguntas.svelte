@@ -23,7 +23,7 @@
     pergunta: (Pergunta & { opcoes: string[] }) | null;
     resposta: string | null;
   }
-  const s = new Sessao<Config, Estado>('perguntas', { semRelogio: true, pontuacao: (e) => e.pontos[0] });
+  const s = new Sessao<Config, Estado>('perguntas', { semRelogio: true, pontuacao: (e) => (e.pontos.length === 1 ? e.pontos[0] : undefined) });
   const OPCOES = [
     { id: '1', titulo: 'Sozinho', descricao: 'Até errar três vezes; bata o seu recorde' },
     { id: '2', titulo: '2 jogadores', descricao: 'Alternando; três erros e o jogador sai' },
@@ -38,8 +38,7 @@
   const nomes = $derived(s.quebra ? Array.from({ length: s.quebra.jogadores }, (_, i) => `Jogador ${i + 1}`) : []);
   const textoFim = $derived.by(() => {
     if (!s.estado || !s.quebra) return '';
-    const n = s.estado.pontos[0];
-    if (s.quebra.jogadores === 1) return `Você fez ${n} ${n === 1 ? 'ponto' : 'pontos'}.`;
+    if (s.quebra.jogadores === 1) return '';
     const max = Math.max(...s.estado.pontos);
     const v = s.estado.pontos.map((p, i) => (p === max ? i + 1 : 0)).filter(Boolean);
     return v.length > 1 ? `Empate com ${max} pontos.` : `Jogador ${v[0]} venceu com ${max} pontos!`;

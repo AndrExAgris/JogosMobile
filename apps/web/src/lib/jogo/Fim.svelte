@@ -19,6 +19,8 @@
     /** Detalhes em números (ex.: [['Tempo', '3:21'], ['Erros', '1']]). */
     detalhes?: [string, string][];
     rotulo?: string;
+    /** Troca o cabeçalho padrão ("Você fez 120 pontos", "Concluído"). */
+    cabecalho?: string;
     aoNova?: () => void;
     /** Repete com as mesmas regras ("Novo jogo"); com ele, o aoNova vira "Mudar opções". */
     aoDeNovo?: () => void;
@@ -27,13 +29,13 @@
     /** Botões próprios no lugar de "Mudar opções" e "Novo jogo". */
     acoes?: Snippet;
   }
-  let { tipo, titulo = '', texto, detalhes = [], rotulo = 'Novo jogo', aoNova, aoDeNovo, children, acoes }: Props = $props();
+  let { tipo, titulo = '', texto, detalhes = [], rotulo = 'Novo jogo', cabecalho: proprio, aoNova, aoDeNovo, children, acoes }: Props = $props();
   const CABECALHO = { vitoria: 'Vitória', derrota: 'Derrota', empate: 'Empate', info: 'Fim de jogo' } as const;
-  const cabecalho = $derived(CABECALHO[tipo]);
+  const cabecalho = $derived(proprio ?? CABECALHO[tipo]);
   /** O título do jogo só aparece quando diz algo além do cabeçalho. */
   const subtitulo = $derived.by(() => {
     const t = titulo.trim().replace(/[!.]$/, '').toLowerCase();
-    return t && t !== cabecalho.toLowerCase() && t !== 'empate' ? titulo : '';
+    return t && t !== cabecalho.toLowerCase() && t !== 'empate' && t !== 'fim de jogo' ? titulo : '';
   });
   let aberto = $state(true);
   onMount(() => sentir(tipo === 'vitoria' ? 'vitoria' : tipo === 'derrota' ? 'derrota' : 'peca'));
@@ -67,6 +69,6 @@
   </div>
 {:else}
   <button class="botao ja-fim-reabrir" type="button" data-tipo={tipo} onclick={() => (aberto = true)}>
-    <Icone nome="trophy" /><span>{cabecalho}: ver resultado</span>
+    <Icone nome="trophy" /><span>{proprio ? 'Ver resultado' : `${cabecalho}: ver resultado`}</span>
   </button>
 {/if}

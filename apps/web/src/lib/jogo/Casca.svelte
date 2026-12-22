@@ -10,6 +10,7 @@
   import Dialogo from './Dialogo.svelte';
   import type { Sessao } from './sessao.svelte.ts';
   import { formatarTempo } from '../estatisticas.ts';
+  import { fraseDosPontos } from '../tipos-jogo.ts';
   import { rota } from '../rotas.svelte.ts';
 
   interface Props {
@@ -137,7 +138,9 @@
     <!-- Fim de jogo: pop-up no centro, com "Ver tabuleiro" para olhar o tabuleiro final. -->
     {#if sessao.terminou}
       <Fim
-        tipo={fimNeutro && sessao.terminou !== 'vitoria' ? 'info' : sessao.terminou}
+        tipo={sessao.tipo === 'pontos' || ((fimNeutro || sessao.tipo === 'tempo') && sessao.terminou !== 'vitoria') ? 'info' : sessao.terminou}
+        cabecalho={sessao.tipo === 'pontos' && sessao.pontosFinais != null ? fraseDosPontos(sessao.jogo, sessao.pontosFinais)
+          : sessao.tipo === 'tempo' && sessao.terminou === 'vitoria' ? 'Concluído' : undefined}
         titulo={tituloFim ?? (sessao.recorde ? 'Novo recorde!' : '')}
         texto={textoFim}
         detalhes={[...(semRelogio ? [] : [['Tempo', formatarTempo(sessao.relogio.ms)] as [string, string]]), ...(errosFim != null ? [['Erros', String(errosFim)] as [string, string]] : []), ...detalhesFim]}

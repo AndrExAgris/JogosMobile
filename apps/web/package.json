@@ -9,7 +9,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
-    "cap:sync": "vite build && cap sync android"
+    "cap:sync": "vite build && cap sync android",
+    "test": "vitest run --passWithNoTests"
   },
   "devDependencies": {
     "@capacitor/android": "8.6.2",

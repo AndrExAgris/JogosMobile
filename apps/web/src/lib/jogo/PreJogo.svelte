@@ -10,6 +10,7 @@
   import { acharJogo, rotuloJogadores } from '../../jogos/registro.ts';
   import Miniatura from '../../jogos/Miniatura.svelte';
   import { formatarDuracao, formatarTempo, lerEstatisticas, lerHistorico, resumir, type EstatisticasJogo, type Resumo } from '../estatisticas.ts';
+  import { formatarPontos, numerosDoJogo } from '../tipos-jogo.ts';
   import { ir } from '../rotas.svelte.ts';
 
   interface Props {
@@ -34,11 +35,29 @@
     lerHistorico(jogo.id).then((h) => (hist = resumir(h))).catch(() => {});
   }
   // As estatísticas por opção existem desde o começo; o histórico, desde 13/12/2026 (e cobre também os jogos a dois).
-  const jogadas = $derived(Math.max(Object.values(estats).reduce((t, e) => t + e.jogadas, 0), hist?.partidas ?? 0));
-  const vitorias = $derived(Math.max(Object.values(estats).reduce((t, e) => t + e.vitorias, 0), hist?.vitorias ?? 0));
+  // Cada tipo de jogo mostra só o que faz sentido para ele (22/12/2026): vitórias, pontos ou tempo.
+  const num = $derived(jogo ? numerosDoJogo(jogo.id, hist ?? resumir([]), estats) : null);
   const daOpcao = $derived(estats[variante]);
-  const recorde = $derived(daOpcao?.melhorPontuacao != null ? `${daOpcao.melhorPontuacao} pts` : daOpcao?.melhorTempo != null ? formatarTempo(daOpcao.melhorTempo) : '');
-  const rotuloRecorde = $derived(daOpcao?.melhorPontuacao != null ? 'Maior pontuação' : 'Melhor tempo');
+  /** Caixas da tela antes do jogo: [valor, rótulo]. */
+  const caixas = $derived.by((): [string, string][] => {
+    if (!num || !jogo) return [];
+    const tempoJogado: [string, string] = [formatarDuracao(hist?.tempoTotal ?? 0), 'Tempo jogado'];
+    if (num.tipo === 'pontos') {
+      const melhor = daOpcao?.melhorPontuacao ?? num.melhorPontos;
+      return [[String(num.partidas), num.partidas === 1 ? 'Partida' : 'Partidas'], [melhor != null ? formatarPontos(jogo.id, melhor) : '—', 'Melhor pontuação'], tempoJogado];
+    }
+    if (num.tipo === 'tempo') {
+      const melhor = daOpcao?.melhorTempo ?? null;
+      return [[String(num.partidas), num.partidas === 1 ? 'Concluída' : 'Concluídas'], [melhor != null ? formatarTempo(melhor) : '—', 'Melhor tempo'], tempoJogado];
+    }
+    const recorde = daOpcao?.melhorPontuacao != null ? formatarPontos(jogo.id, daOpcao.melhorPontuacao) : daOpcao?.melhorTempo != null ? formatarTempo(daOpcao.melhorTempo) : '';
+    return [
+      [String(num.partidas), num.partidas === 1 ? 'Partida' : 'Partidas'],
+      [String(num.vitorias), num.vitorias === 1 ? 'Vitória' : 'Vitórias'],
+      // Jogos sem recorde (a dois, contra o computador): o tempo jogado no lugar.
+      Object.keys(estats).length ? [recorde || '—', daOpcao?.melhorPontuacao != null ? 'Maior pontuação' : 'Melhor tempo'] : tempoJogado,
+    ];
+  });
 </script>
 
 <div class="ja-escolha">
@@ -59,14 +78,9 @@
       {/if}
       <!-- Números rápidos (13/12/2026): caixa na largura da tela; tocar abre as estatísticas do jogo. -->
       <button data-od-navega class="ja-numeros-rapidos" type="button" onclick={() => ir(`/estatisticas/${jogo.id}`)} aria-label="Ver as estatísticas de {jogo.nome}">
-        <span><strong>{jogadas}</strong><small>{jogadas === 1 ? 'Partida' : 'Partidas'}</small></span>
-        <span><strong>{vitorias}</strong><small>{vitorias === 1 ? 'Vitória' : 'Vitórias'}</small></span>
-        {#if Object.keys(estats).length}
-          <span><strong>{recorde || '—'}</strong><small>{rotuloRecorde}</small></span>
-        {:else}
-          <!-- Jogos sem recorde (a dois, contra o computador): o tempo jogado no lugar. -->
-          <span><strong>{formatarDuracao(hist?.tempoTotal ?? 0)}</strong><small>Tempo jogado</small></span>
-        {/if}
+        {#each caixas as [valor, rotulo] (rotulo)}
+          <span><strong>{valor}</strong><small>{rotulo}</small></span>
+        {/each}
       </button>
     {/if}
     {@render children?.()}

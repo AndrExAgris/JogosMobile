@@ -69,7 +69,7 @@
 
 <Casca fimNeutro sessao={s} titulo="2048" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Escolha a grade" semRelogio
   tituloFim={s.terminou === 'vitoria' ? (s.recorde ? 'Novo recorde!' : 'Fim de jogo') : 'Sem jogadas'}
-  textoFim={e ? `${e.pontos.toLocaleString('pt-BR')} pontos. Maior peça: ${e.maior}.` : ''}>
+  textoFim={e ? `Maior peça: ${e.maior}.` : ''}>
   {#snippet faixa()}
     {#if e}<span class="ja-placar-item"><span class="ja-numero">{e.pontos.toLocaleString('pt-BR')}</span> pontos</span>{/if}
   {/snippet}

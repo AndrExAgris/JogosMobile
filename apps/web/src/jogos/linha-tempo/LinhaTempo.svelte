@@ -15,6 +15,7 @@
   import PreJogo from '../../lib/jogo/PreJogo.svelte';
   import { vibrar } from '../../lib/jogo/partida.ts';
   import { registrarHistorico, registrarPartida } from '../../lib/estatisticas.ts';
+  import { fraseDosPontos } from '../../lib/tipos-jogo.ts';
 
   const ID = 'linha-tempo';
   const COMO = [
@@ -141,7 +142,7 @@
         <p class="ja-dica ja-sem-margem ja-centro-texto">Arraste até o lugar certo na linha (ou toque num espaço).</p>
       {:else}
         <div class="ja-lt-fim">
-          <strong>{e.acertos} {e.acertos === 1 ? 'acerto' : 'acertos'}</strong>
+          <strong>{fraseDosPontos(ID, e.acertos)}</strong>
           {#if recorde}<span class="etiqueta">Recorde</span>{/if}
           <button class="botao botao-primario ja-botao-alto ja-botao-largo" type="button" onclick={comecar}><Icone nome="refresh" /><span>Jogar de novo</span></button>
         </div>

@@ -296,7 +296,7 @@
 
 <Casca fimNeutro sessao={s} titulo="Despenca" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Despenca" semRelogio semDesfazer
   tituloFim={s.recorde ? 'Novo recorde!' : 'Fim de jogo'}
-  textoFim={`${placar.pontos.toLocaleString('pt-BR')} pontos, ${placar.linhas} ${placar.linhas === 1 ? 'linha' : 'linhas'}.`}>
+  textoFim={`${placar.linhas} ${placar.linhas === 1 ? 'linha feita' : 'linhas feitas'}.`}>
   {#snippet faixa()}
     <button class="botao botao-icone ja-arcade-pausa" type="button" disabled={!!s.terminou} onclick={pausar} aria-label={pausado ? 'Continuar' : 'Pausar'}>
       <Icone nome={pausado ? 'player-play' : 'player-pause'} />

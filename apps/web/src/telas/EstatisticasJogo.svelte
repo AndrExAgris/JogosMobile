@@ -12,7 +12,8 @@
   import Carregando from '../lib/Carregando.svelte';
   import Miniatura from '../jogos/Miniatura.svelte';
   import { acharJogo, grupoDoJogo } from '../jogos/registro.ts';
-  import { formatarDuracao, formatarTempo, juntarTotais, lerEstatisticas, lerHistorico, resumir, type EstatisticasJogo, type Resumo } from '../lib/estatisticas.ts';
+  import { formatarDuracao, formatarTempo, lerEstatisticas, lerHistorico, resumir, type EstatisticasJogo, type Resumo } from '../lib/estatisticas.ts';
+  import { formatarPontos, numerosDoJogo, tipoDoJogo } from '../lib/tipos-jogo.ts';
   import { ir } from '../lib/rotas.svelte.ts';
   import NaoEncontrada from './NaoEncontrada.svelte';
   import GraficoBarras from '../lib/GraficoBarras.svelte';
@@ -28,17 +29,28 @@
     }).catch(() => (dados = { resumo: resumir([]), est: {} }));
   });
 
-  /** Recordes por opção: melhor pontuação ou melhor tempo de vitória, com vitórias e maior sequência. */
+  /** Tipo do jogo (22/12/2026): resultado (vitórias), pontos (melhor pontuação) ou tempo (concluídas e melhor tempo). */
+  const tipo = $derived(tipoDoJogo(id));
+  /** Recordes por opção, do jeito do tipo do jogo. */
   const recordes = $derived(
     Object.entries(dados?.est ?? {})
-      .filter(([, e]) => e.jogadas > 0)
-      .map(([v, e]) => ({
-        nome: e.nome ?? v,
-        valor: e.melhorPontuacao != null ? `${e.melhorPontuacao} pts` : e.melhorTempo != null ? formatarTempo(e.melhorTempo) : '—',
-        detalhe: `${e.vitorias} de ${e.jogadas} ${e.jogadas === 1 ? 'vencida' : 'vencidas'} (${Math.round((100 * e.vitorias) / Math.max(1, e.jogadas))}%)${e.maiorSequencia > 1 ? `, maior sequência ${e.maiorSequencia}` : ''}`,
-      })),
+      .filter(([, e]) => (tipo === 'tempo' ? e.vitorias > 0 : e.jogadas > 0))
+      .map(([v, e]) => {
+        const nome = e.nome ?? v;
+        if (tipo === 'pontos') {
+          return { nome, valor: e.melhorPontuacao != null ? formatarPontos(id, e.melhorPontuacao) : '—', detalhe: `${e.jogadas} ${e.jogadas === 1 ? 'partida' : 'partidas'}` };
+        }
+        if (tipo === 'tempo') {
+          return { nome, valor: e.melhorTempo != null ? formatarTempo(e.melhorTempo) : '—', detalhe: `${e.vitorias} ${e.vitorias === 1 ? 'concluída' : 'concluídas'}` };
+        }
+        return {
+          nome,
+          valor: e.melhorPontuacao != null ? formatarPontos(id, e.melhorPontuacao) : e.melhorTempo != null ? formatarTempo(e.melhorTempo) : '—',
+          detalhe: `${e.vitorias} de ${e.jogadas} ${e.jogadas === 1 ? 'vencida' : 'vencidas'} (${Math.round((100 * e.vitorias) / Math.max(1, e.jogadas))}%)${e.maiorSequencia > 1 ? `, maior sequência ${e.maiorSequencia}` : ''}`,
+        };
+      }),
   );
-  const totais = $derived(dados ? juntarTotais(dados.resumo, dados.est) : null);
+  const totais = $derived(dados ? numerosDoJogo(id, dados.resumo, dados.est) : null);
 
   const DIAS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
   const DIAS_LONGOS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
@@ -76,7 +88,7 @@
       <div class="ja-vazio">
         <Icone nome="chart-bar" />
         <strong>Nenhuma partida terminada</strong>
-        <span>As estatísticas contam as partidas que chegam ao fim, com vitória ou derrota. Partidas abandonadas não entram.</span>
+        <span>{tipo === 'tempo' ? 'As estatísticas contam as partidas concluídas. Desistir ou começar outra não conta.' : tipo === 'pontos' ? 'As estatísticas contam as partidas que chegam ao fim, com a pontuação de cada uma. Partidas abandonadas não entram.' : 'As estatísticas contam as partidas que chegam ao fim, com vitória ou derrota. Partidas abandonadas não entram.'}</span>
         <button data-od-navega class="botao botao-primario" type="button" onclick={() => ir(`/jogo/${jogo.id}`)}><Icone nome="player-play" /><span>Jogar {jogo.nome}</span></button>
       </div>
     {:else}
@@ -84,12 +96,18 @@
       {@const tot = totais!}
       <div class="ja-est-metricas">
         <div class="metrica"><span class="metrica-rotulo"><Icone nome="clock" pequeno />Tempo jogado</span><span class="metrica-valor">{formatarDuracao(r.tempoTotal)}</span></div>
-        <div class="metrica"><span class="metrica-rotulo"><Icone nome="device-gamepad-2" pequeno />Partidas</span><span class="metrica-valor">{tot.partidas}</span></div>
-        <div class="metrica"><span class="metrica-rotulo"><Icone nome="trophy" pequeno />Vitórias</span><span class="metrica-valor">{tot.vitorias}{#if tot.partidas}<small>{Math.round((100 * tot.vitorias) / tot.partidas)}%</small>{/if}</span></div>
+        <div class="metrica"><span class="metrica-rotulo"><Icone nome="device-gamepad-2" pequeno />{tipo === 'tempo' ? 'Concluídas' : 'Partidas'}</span><span class="metrica-valor">{tot.partidas}</span></div>
+        {#if tipo === 'pontos'}
+          <div class="metrica"><span class="metrica-rotulo"><Icone nome="trophy" pequeno />Melhor pontuação</span><span class="metrica-valor">{tot.melhorPontos != null ? formatarPontos(id, tot.melhorPontos) : '—'}</span></div>
+        {:else if tipo === 'tempo'}
+          <div class="metrica"><span class="metrica-rotulo"><Icone nome="trophy" pequeno />Melhor tempo</span><span class="metrica-valor">{tot.melhorTempo != null ? formatarTempo(tot.melhorTempo) : '—'}</span></div>
+        {:else}
+          <div class="metrica"><span class="metrica-rotulo"><Icone nome="trophy" pequeno />Vitórias</span><span class="metrica-valor">{tot.vitorias}{#if tot.partidas}<small>{Math.round((100 * tot.vitorias) / tot.partidas)}%</small>{/if}</span></div>
+        {/if}
         <div class="metrica"><span class="metrica-rotulo"><Icone nome="calendar" pequeno />Última partida</span><span class="metrica-valor ja-est-data">{r.ultima ? quando(r.ultima) : '—'}</span></div>
       </div>
 
-      {#if r.derrotas || r.empates}
+      {#if tipo === 'resultado' && (r.derrotas || r.empates)}
         <p class="ui-pequeno texto-2">{r.derrotas} {r.derrotas === 1 ? 'derrota' : 'derrotas'}{r.empates ? `, ${r.empates} ${r.empates === 1 ? 'empate' : 'empates'}` : ''}.</p>
       {/if}
 
@@ -101,9 +119,9 @@
               <div class="linha-config"><span class="linha-texto"><span class="linha-titulo">{rec.nome}</span><span class="linha-descricao">{rec.detalhe}</span></span><span class="linha-valor numeros-tabulares">{rec.valor}</span></div>
             {/each}
           </div>
-          <p class="ui-pequeno texto-2">À direita, o melhor tempo de vitória ou a maior pontuação de cada opção.</p>
+          <p class="ui-pequeno texto-2">{tipo === 'tempo' ? 'À direita, o melhor tempo de cada opção.' : tipo === 'pontos' ? 'À direita, a maior pontuação de cada opção.' : 'À direita, o melhor tempo de vitória ou a maior pontuação de cada opção.'}</p>
         {:else}
-          <p class="ui-pequeno texto-2">Sem recorde ainda: vença uma partida para marcar o melhor tempo ou a maior pontuação.</p>
+          <p class="ui-pequeno texto-2">{tipo === 'tempo' ? 'Sem recorde ainda: conclua uma partida para marcar o melhor tempo.' : tipo === 'pontos' ? 'Sem recorde ainda: termine uma partida para marcar a pontuação.' : 'Sem recorde ainda: vença uma partida para marcar o melhor tempo ou a maior pontuação.'}</p>
         {/if}
       </section>
 

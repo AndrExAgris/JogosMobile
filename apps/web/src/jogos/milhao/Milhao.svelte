@@ -170,10 +170,10 @@
   const textoFim = $derived.by(() => {
     const e = s.estado;
     if (!e) return '';
-    const valor = e.ganho ? reais(e.ganho) : 'nada';
-    if (e.fim === 'errou') return `Era “${e.pergunta?.r}”. Você leva a metade: ${valor}.`;
-    if (e.fim === 'parou') return `Você parou e levou ${valor}.`;
-    return `Você levou ${valor}.`;
+    // O valor já vai no cabeçalho ("Você ganhou R$ ..."); aqui só o porquê.
+    if (e.fim === 'errou') return `Era “${e.pergunta?.r}”. Você leva a metade.`;
+    if (e.fim === 'parou') return 'Você parou e levou o acumulado.';
+    return '';
   });
   /** Perguntas lidas do banco SQLite (tabela do Milhão), carregadas ao abrir o jogo. */
   let banco: Pergunta[] = [];

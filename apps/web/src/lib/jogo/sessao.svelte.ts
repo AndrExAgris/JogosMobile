@@ -5,6 +5,7 @@
 import { Relogio } from './relogio.svelte.ts';
 import { apagarPartida, lerPartida, salvarPartida, vibrar } from './partida.ts';
 import { registrarHistorico, registrarPartida } from '../estatisticas.ts';
+import { tipoDoJogo, type TipoJogo } from '../tipos-jogo.ts';
 
 interface Salvo<Q, E> {
   quebra: Q;
@@ -23,10 +24,15 @@ export class Sessao<Q, E> {
   nomeVariante = $state('');
   terminou = $state<null | 'vitoria' | 'derrota' | 'empate'>(null);
   recorde = $state(false);
+  /** Pontos no fim da partida (jogos com pontuação). */
+  pontosFinais = $state<number | null>(null);
   erro = $state('');
   podeDesfazer = $state(false);
   podeRefazer = $state(false);
   relogio = new Relogio();
+  /** Resultado, pontos ou tempo (ver lib/tipos-jogo.ts). */
+  get tipo(): TipoJogo { return tipoDoJogo(this.id); }
+  get jogo(): string { return this.id; }
   private historico: E[] = [];
   private futuro: E[] = [];
   /** Partida guardada, esperando a pessoa escolher entre continuar e começar outra. */
@@ -35,7 +41,7 @@ export class Sessao<Q, E> {
   /** Jogo anterior que ficou sem terminar (com `guardarUltimo`): dá para voltar a ele na escolha. */
   ultimo = $state<{ nomeVariante: string; tempo: number } | null>(null);
 
-  constructor(private id: string, private opcoes: { semRelogio?: boolean; semEstatisticas?: boolean; pontuacao?: (e: E) => number; guardarUltimo?: boolean; venceu?: (q: Q, e: E) => boolean;
+  constructor(private id: string, private opcoes: { semRelogio?: boolean; semEstatisticas?: boolean; pontuacao?: (e: E) => number | undefined; guardarUltimo?: boolean; venceu?: (q: Q, e: E) => boolean;
     /** Ao desfazer e refazer, junta o estado que volta com o atual (ex.: vidas perdidas não voltam). */
     manter?: (atual: E, volta: E) => E; } = {}) {
     document.addEventListener('visibilitychange', this.aoEsconder);
@@ -96,6 +102,7 @@ export class Sessao<Q, E> {
     this.podeDesfazer = this.historico.length > 0;
     this.podeRefazer = false;
     this.terminou = null;
+    this.pontosFinais = null;
     this.relogio.zerar(s.tempo);
     this.relogio.iniciar();
     this.fase = 'jogo';
@@ -117,6 +124,7 @@ export class Sessao<Q, E> {
       this.podeDesfazer = false;
       this.podeRefazer = false;
       this.terminou = null;
+    this.pontosFinais = null;
       this.recorde = false;
       this.relogio.zerar();
       this.relogio.iniciar();
@@ -175,8 +183,11 @@ export class Sessao<Q, E> {
     await apagarPartida(this.id);
     // O relógio corre mesmo nos jogos sem relógio à vista: é a duração do histórico.
     void registrarHistorico(this.id, resultado, this.relogio.ms).catch(() => {});
-    if (this.opcoes.semEstatisticas) return;
     const pontos = this.opcoes.pontuacao && this.estado ? this.opcoes.pontuacao(this.estado) : undefined;
+    this.pontosFinais = pontos ?? null;
+    if (this.opcoes.semEstatisticas) return;
+    // Jogos de tempo: desistir não é derrota, só a partida concluída conta (22/12/2026).
+    if (this.tipo === 'tempo' && resultado !== 'vitoria') return;
     this.recorde = await registrarPartida(this.id, this.variante, resultado === 'vitoria', this.opcoes.semRelogio ? 0 : this.relogio.ms, this.nomeVariante, pontos);
   }
 
@@ -195,6 +206,7 @@ export class Sessao<Q, E> {
     this.quebra = null;
     this.estado = null;
     this.terminou = null;
+    this.pontosFinais = null;
     void apagarPartida(this.id);
     this.fase = 'escolha';
   }

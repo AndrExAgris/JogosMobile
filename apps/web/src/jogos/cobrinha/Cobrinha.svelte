@@ -238,7 +238,7 @@
 
 <Casca fimNeutro sessao={s} titulo="Cobrinha" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Cobrinha" semRelogio semDesfazer
   tituloFim={s.recorde ? 'Novo recorde!' : 'Fim de jogo'}
-  textoFim={`${pontos} ${pontos === 1 ? 'ponto' : 'pontos'}.`}>
+  textoFim="">
   {#snippet faixa()}
     <button class="botao botao-icone ja-arcade-pausa" type="button" disabled={!!s.terminou || esperando} onclick={pausar} aria-label={pausado ? 'Continuar' : 'Pausar'}>
       <Icone nome={pausado ? 'player-play' : 'player-pause'} />
