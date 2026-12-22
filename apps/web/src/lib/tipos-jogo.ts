@@ -19,7 +19,7 @@ export const JOGOS_PONTOS = [
 
 export const JOGOS_TEMPO = [
   'nonograma', 'charada', 'akari', 'tendas', 'pontes', 'rainhas', 'ligue', 'luzes', 'slitherlink', 'sumplete',
-  'conta', 'separe', 'rush', 'hanoi', 'desembaraco', 'roda', 'cruzadas', 'escada',
+  'conta', 'separe', 'rush', 'hanoi', 'desembaraco', 'roda', 'cruzadas', 'escada', 'caca',
   'paciencia', 'spider', 'freecell', 'mahjong-paciencia',
 ] as const;
 

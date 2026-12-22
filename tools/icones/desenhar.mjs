@@ -203,6 +203,21 @@ icones.forca = [
   icones.hanoi = d;
 }
 
+// Caça-palavras: grade 4 × 4 de letras (quadradinhos); a palavra achada na segunda linha fica cheia
+// e cercada por uma cápsula, as outras letras em tom mais claro.
+{
+  const d = [];
+  const outras = [];
+  for (let l = 0; l < 4; l++) for (let c = 0; c < 4; c++) {
+    const x = 70 + c * 104, y = 70 + l * 104;
+    if (l === 1) d.push(ret(x, y, 60, 60, 12));
+    else outras.push(ret(x + 8, y + 8, 44, 44, 10));
+  }
+  d.push(moldura(36, 148, 440, 112, 56, 20));
+  d.push({ d: outras.join(''), opacidade: 0.5 });
+  icones.caca = d;
+}
+
 for (const [nome, d] of Object.entries(icones)) {
   const caminhos = (Array.isArray(d) ? d.filter(Boolean) : [d]).map((c) => (typeof c === 'string' ? { d: c } : c));
   const corpo = caminhos.map((c) => `<path fill="currentColor"${c.opacidade && c.opacidade !== 1 ? ` fill-opacity="${c.opacidade}"` : ''} fill-rule="evenodd" d="${c.d}"/>`).join('');

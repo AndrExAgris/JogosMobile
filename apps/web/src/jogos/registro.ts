@@ -77,6 +77,7 @@ export const GRUPOS: GrupoJogos[] = [
       j('escada', 'Escada de Palavras', 'Troque uma letra por vez até a palavra final', 'stairs', '1', () => import('./escada/Escada.svelte')),
       j('criptograma', 'Criptograma', 'Cada letra virou um número', 'lock', '1', () => import('./criptograma/Criptograma.svelte')),
       j('cesar', 'Cifra de César', 'Todas as letras andaram o mesmo tanto', 'lock', '1', () => import('./criptograma/Cesar.svelte')),
+      j('caca', 'Caça-palavras', 'Ache as palavras do tema escondidas na grade', 'search', '1', () => import('./caca/Caca.svelte')),
     ],
   },
   {
