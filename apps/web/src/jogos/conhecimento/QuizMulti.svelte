@@ -20,7 +20,7 @@
 <p class="ui-pequeno texto-2 ja-sem-margem ja-centro-texto">Rodada {Math.min(e.rodada + 1, e.rodadas)} de {e.rodadas} · acerto +{PONTOS_QUIZ.acerto}, erro {PONTOS_QUIZ.erro}</p>
 
 {#if u}
-  {@const certo = u.resposta === u.pergunta.r}
+  {const certo = $derived(u.resposta === u.pergunta.r)}
   <div class="aviso" data-tipo={u.de === null ? 'info' : certo ? 'sucesso' : 'erro'} role="status">
     <Icone nome={u.de === null ? 'info-circle' : certo ? 'circle-check' : 'circle-x'} />
     <div>

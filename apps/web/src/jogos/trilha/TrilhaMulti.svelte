@@ -71,7 +71,7 @@
   <svg bind:this={svg} class="ja-tab ja-trilha" onpointerdown={aoPressionar} onpointermove={aoMover} onpointerup={aoSoltar} onpointercancel={() => (arrasto = null)} viewBox="-0.6 -0.6 7.2 7.2" role="group" aria-label="Tabuleiro da trilha">
     {#each LIGACOES as [a, b], k (k)}<line x1={PONTOS[a][0]} y1={PONTOS[a][1]} x2={PONTOS[b][0]} y2={PONTOS[b][1]} />{/each}
     {#each PONTOS as [x, y], i (i)}
-      {@const c = e.casas[i]}
+      {const c = $derived(e.casas[i])}
       <g role="button" tabindex="-1" aria-label="Ponto {i + 1}{c ? (c === eu ? ', sua peça' : ', peça do outro') : ''}" onclick={() => tocar(i)} onkeydown={(ev) => ev.key === 'Enter' && tocar(i)} class="ja-trilha-ponto" data-alvo={alvos.includes(i) || undefined} data-tirar={tirar.has(i) || undefined} data-selecionada={selecionada === i || undefined}>
         <circle cx={x} cy={y} r="0.42" class="ja-toque" />
         {#if c}<circle cx={x} cy={y} r="0.3" class="ja-trilha-peca ja-j{c}" opacity={arrasto?.moveu && arrasto.de === i ? 0.35 : 1} />{:else}<circle cx={x} cy={y} r="0.1" class="ja-trilha-vazio" />{/if}

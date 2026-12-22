@@ -47,7 +47,7 @@
   <span class="ui-pequeno texto-2">{totalDados(e)} dados na mesa · {temCoringa(e) ? 'o 1 é coringa' : 'sem coringa'}</span>
 </div>
 {#if e.revelacao}
-  {@const r = e.revelacao}
+  {const r = $derived(e.revelacao)}
   <div class="aviso" role="status">
     <Icone nome="eye" />
     <div>

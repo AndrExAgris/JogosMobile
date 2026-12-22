@@ -94,16 +94,16 @@
   {/snippet}
   {#snippet faixa()}{#if s.estado}<span class="ja-placar-item"><span class="ja-numero">{s.estado.palpites.length}</span> / {limite}</span>{/if}{/snippet}
   {#if s.estado && s.quebra}
-    {@const e = s.estado}
+    {const e = $derived(s.estado)}
     <div class="ja-termo-quadros" data-n={respostas.length}>
       {#each respostas as r, k (k)}
         <div class="ja-termo" aria-label="Palavra {k + 1}">
           {#each Array(limite) as _, li (li)}
-            {@const linhaAtual = li === e.palpites.length && resolvidas[k] < 0 && !s.terminou}
-            {@const palpite = li < e.palpites.length && (resolvidas[k] < 0 || li <= resolvidas[k]) ? e.palpites[li] : linhaAtual ? casas(e).join('') : ''}
-            {@const marcas = li < e.palpites.length && (resolvidas[k] < 0 || li <= resolvidas[k]) ? avaliar(e.palpites[li], r) : null}
+            {const linhaAtual = $derived(li === e.palpites.length && resolvidas[k] < 0 && !s.terminou)}
+            {const palpite = $derived(li < e.palpites.length && (resolvidas[k] < 0 || li <= resolvidas[k]) ? e.palpites[li] : linhaAtual ? casas(e).join('') : '')}
+            {const marcas = $derived(li < e.palpites.length && (resolvidas[k] < 0 || li <= resolvidas[k]) ? avaliar(e.palpites[li], r) : null)}
             {#each Array(5) as __, ci (ci)}
-              {@const letra = marcas && marcas.every((m) => m === 'certa') ? r[ci] : (palpite[ci] ?? '')}
+              {const letra = $derived(marcas && marcas.every((m) => m === 'certa') ? r[ci] : (palpite[ci] ?? ''))}
               {#if linhaAtual}
                 <button type="button" class="ja-termo-letra" data-atual data-cursor={cursorDe(e) === ci || undefined} aria-label="Casa {ci + 1}{letra.trim() ? `, ${letra}` : ', vazia'}" onclick={() => irPara(ci)}>{letra.trim()}</button>
               {:else}

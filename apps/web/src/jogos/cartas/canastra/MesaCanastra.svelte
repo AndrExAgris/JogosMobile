@@ -133,7 +133,7 @@
     </div>
   </div>
   {#if resumo}
-    {@const r = resumo.r}
+    {const r = $derived(resumo.r)}
     <div class="canastra-resumo" role="dialog" aria-label="Fim da mão">
       <div class="painel canastra-resumo-cartao">
         <h2 class="ui-subtitulo">{e.vencedor !== null ? (e.vencedor === nos ? 'Sua dupla venceu!' : 'A outra dupla venceu') : r.bateu !== null ? `${nome(r.bateu)} bateu` : 'O monte acabou'}</h2>
@@ -141,7 +141,7 @@
           <thead><tr><th></th><th>Nós</th><th>Eles</th></tr></thead>
           <tbody>
             {#each [['Cartas na mesa', 'cartas'], ['Canastras', 'canastras'], ['Batida', 'bater'], ['Morto', 'morto'], ['Cartas na mão', 'mao']] as [rot, k] (k)}
-              {@const ch = k as 'cartas' | 'canastras' | 'bater' | 'morto' | 'mao'}
+              {const ch = $derived(k as 'cartas' | 'canastras' | 'bater' | 'morto' | 'mao')}
               <tr><td>{rot}</td><td class="ja-numero">{r.duplas[nos][ch]}</td><td class="ja-numero">{r.duplas[1 - nos][ch]}</td></tr>
             {/each}
             <tr class="canastra-total"><td>Nesta mão</td><td class="ja-numero">{r.duplas[nos].total}</td><td class="ja-numero">{r.duplas[1 - nos].total}</td></tr>

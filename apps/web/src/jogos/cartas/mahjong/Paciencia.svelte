@@ -93,8 +93,8 @@
     <div class="ja-mahjong-area" bind:clientWidth={largura} bind:clientHeight={altura}>
       <div class="ja-mahjong" style="width:{medida.w}px;height:{medida.h}px;--u:{medida.u}px">
         {#each ordem as i (i)}
-          {@const p = f.posicoes[i]}
-          {@const t = e.pecas[i]}
+          {const p = $derived(f.posicoes[i])}
+          {const t = $derived(e.pecas[i])}
           {#if t >= 0}
             <button type="button" class="ja-mahjong-peca" data-presa={!livres[i] || undefined} data-escolhida={escolhida === i || undefined}
               data-dica={(destaque && (destaque[0] === i || destaque[1] === i)) || undefined}

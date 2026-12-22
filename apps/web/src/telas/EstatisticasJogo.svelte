@@ -92,8 +92,8 @@
         <button data-od-navega class="botao botao-primario" type="button" onclick={() => ir(`/jogo/${jogo.id}`)}><Icone nome="player-play" /><span>Jogar {jogo.nome}</span></button>
       </div>
     {:else}
-      {@const r = dados.resumo}
-      {@const tot = totais!}
+      {const r = $derived(dados.resumo)}
+      {const tot = $derived(totais!)}
       <div class="ja-est-metricas">
         <div class="metrica"><span class="metrica-rotulo"><Icone nome="clock" pequeno />Tempo jogado</span><span class="metrica-valor">{formatarDuracao(r.tempoTotal)}</span></div>
         <div class="metrica"><span class="metrica-rotulo"><Icone nome="device-gamepad-2" pequeno />{tipo === 'tempo' ? 'Concluídas' : 'Partidas'}</span><span class="metrica-valor">{tot.partidas}</span></div>

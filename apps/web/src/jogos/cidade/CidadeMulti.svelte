@@ -109,7 +109,7 @@
         <Icone nome={icone(v.meuPapel)} />
         <strong>{papelNome(v.meuPapel)}</strong>
         {#if v.meuPapel === 'vilao'}
-          {@const parceiros = v.papeis.map((p, i) => (p === 'vilao' && i !== assento ? i : -1)).filter((i) => i >= 0)}
+          {const parceiros = $derived(v.papeis.map((p, i) => (p === 'vilao' && i !== assento ? i : -1)).filter((i) => i >= 0))}
           <small>{parceiros.length ? `Seus parceiros: ${parceiros.map(nome).join(', ')}` : 'Você age sozinho.'}</small>
         {:else if v.meuPapel === 'detetive'}<small>De noite, investigue alguém.</small>
         {:else if v.meuPapel === 'anjo'}<small>De noite, proteja alguém (não o mesmo de duas noites seguidas).</small>
@@ -185,7 +185,7 @@
     {#if v.fase === 'dia' || v.fase === 'amanhecer' || v.fase === 'fim'}
       <div class="ja-cidade-lista">
         {#each Array.from({ length: v.n }, (_, i) => i) as j (j)}
-          {@const fora = !v.vivos[j] || v.saiu.includes(j)}
+          {const fora = $derived(!v.vivos[j] || v.saiu.includes(j))}
           <div class="ja-cidade-pessoa" data-fora={fora || undefined} data-vilao={(v.fase === 'fim' && v.papeis[j] === 'vilao') || undefined}>
             <span>{nome(j)}</span>
             {#if v.papeis[j] && (fora || v.fase === 'fim')}<small><Icone nome={icone(v.papeis[j]!)} pequeno />{papelNome(v.papeis[j])}</small>{/if}

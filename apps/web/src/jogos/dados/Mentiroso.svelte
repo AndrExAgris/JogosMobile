@@ -119,7 +119,7 @@
     </div>
   {/snippet}
   {#if s.estado}
-    {@const e = s.estado}
+    {const e = $derived(s.estado)}
     <Jogadores {nomes} vez={s.terminou ? -1 : e.vez} pensando={vezIA} pontos={e.dados.map((d) => `${d.length} ${d.length === 1 ? 'dado' : 'dados'}`)} />
     <div class="ja-mentiroso-aposta" aria-live="polite">
       {#if e.aposta}
@@ -131,7 +131,7 @@
       <span class="ui-pequeno texto-2">{totalDados(e)} dados na mesa · {temCoringa(e) ? 'o 1 é coringa' : 'sem coringa'}</span>
     </div>
     {#if e.revelacao}
-      {@const r = e.revelacao}
+      {const r = $derived(e.revelacao)}
       <div class="aviso" role="status">
         <Icone nome="eye" />
         <div>

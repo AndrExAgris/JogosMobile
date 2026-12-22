@@ -47,7 +47,7 @@
 
 <Casca sessao={s} titulo="Spider" comoJogar={COMO} opcoes={OPCOES} aoEscolher={(id) => s.comecar(id, OPCOES.find((o) => o.id === id)!.titulo, () => ({ quebra: { naipes: Number(id) }, estado: novoSpider(sementeNova(), Number(id) as 1 | 2 | 4) }))} tituloEscolha="Com quantos naipes?">
   {#if s.estado}
-    {@const e = s.estado}
+    {const e = $derived(s.estado)}
     <div class="ja-mesa ja-mesa-spider" style="--cols:10">
       <div class="ja-mesa-linha">
         <Carta carta={e.estoque.length ? e.estoque[0] : null} vazia="" rotulo="Monte, {e.estoque.length / 10} distribuições" aoTocar={dar} />
@@ -57,7 +57,7 @@
       </div>
       <div class="ja-mesa-colunas">
         {#each e.colunas as col, i (i)}
-          {@const d = deslocamentos(col, 5)}
+          {const d = $derived(deslocamentos(col, 5))}
           <div class="ja-pilha-col" style="height:calc(var(--carta-a) * {alturaColuna(col, 5)})">
             {#if !col.length}<Carta vazia="" rotulo="Coluna vazia" aoTocar={() => sel && tocar(i, 0)} />{/if}
             {#each col as c, k (`${c.n}-${c.v}-${k}`)}

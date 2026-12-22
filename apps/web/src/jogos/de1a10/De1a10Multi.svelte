@@ -101,7 +101,7 @@
     <p class="ja-escala-ganho">{assento >= 0 && estado.ganhos[assento] ? `+${estado.ganhos[assento]} ${estado.ganhos[assento] === 1 ? 'ponto' : 'pontos'}` : 'Nenhum ponto'}</p>
     <ol class="ja-d10-ordem">
       {#each estado.ordem as i, k (i)}
-        {@const perto = estado.perto?.includes(i)}
+        {const perto = $derived(estado.perto?.includes(i))}
         <li class="ja-d10-revelado" data-certo={estado.certos.includes(i) || undefined} data-perto={perto || undefined}>
           <b>{k + 1}</b><span>{nome(i)}</span><strong>{r.numeros[i]}</strong><Icone nome={estado.certos.includes(i) ? 'check' : perto ? 'arrows-shuffle' : 'x'} />
         </li>

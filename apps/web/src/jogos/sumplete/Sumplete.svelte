@@ -64,13 +64,13 @@
 <Casca sessao={s} titulo="Sumplete" comoJogar={COMO} opcoes={TAMANHOS} aoEscolher={escolher} tituloEscolha="Nível" tituloExtras="Personalizado" resumoExtras={pers.resumo((n) => `${n} × ${n}`)}>
   {#snippet depoisDaEscolha()}<CampoPersonalizado p={pers} />{/snippet}
   {#if s.quebra && s.estado && soma}
-    {@const q = s.quebra}
+    {const q = $derived(s.quebra)}
     <div class="ja-centro">
       <div class="ja-sumplete ja-gestos" style="--ja-colunas:{q.n + 1}" use:gestosGrade={{ segurar: segurarCasa, arrastar: marcarCasa, largura: q.n, linha: true }}>
         {#each { length: q.n } as _, y (y)}
           {#each { length: q.n } as _, x (x)}
-            {@const i = y * q.n + x}
-            {@const m = s.estado.marcas[i]}
+            {const i = $derived(y * q.n + x)}
+            {const m = $derived(s.estado.marcas[i])}
             <button
               type="button"
               class="ja-sumplete-casa"

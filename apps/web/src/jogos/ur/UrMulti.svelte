@@ -29,7 +29,7 @@
 
 <Status texto={aviso} />
 {#each [1 - eu, eu] as j (j)}
-  {@const fora = e.pecas[j].map((p, k) => ({ p, k })).filter((x) => x.p === 0)}
+  {const fora = $derived(e.pecas[j].map((p, k) => ({ p, k })).filter((x) => x.p === 0))}
   <div class="ja-ur-fora" aria-label="Peças fora {j === eu ? 'suas' : 'do outro'}">
     {#each fora as f (f.k)}
       <button type="button" class="ja-ur-peca ja-j{j + 1}" disabled={j !== eu || !movs.has(f.k)} aria-label="Peça fora" onclick={() => agir({ peca: f.k })}></button>
@@ -43,7 +43,7 @@
         {#each linhas as l (l)}
           {#each Array(8) as _, c (c)}
             {#if existe(l, c)}
-              {@const p = pecaEm(l, c)}
+              {const p = $derived(pecaEm(l, c))}
               <div class="ja-ur-casa" data-roseta={roseta(l, c) || undefined}>
                 {#if roseta(l, c)}<Icone nome="rosette" />{/if}
                 {#if p}<button type="button" class="ja-ur-peca ja-j{p.j + 1}" disabled={p.j !== eu || !movs.has(p.k)} data-pode={(p.j === eu && movs.has(p.k)) || undefined} aria-label="Peça {p.j === eu ? 'sua' : 'do outro'}" onclick={() => agir({ peca: p.k })}></button>{/if}

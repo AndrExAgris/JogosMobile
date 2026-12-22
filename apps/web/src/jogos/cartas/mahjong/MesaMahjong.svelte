@@ -47,7 +47,7 @@
   <p class="ja-mj-topo"><span>Mão {e.numero} de {MAOS_MAHJONG}</span><span class="texto-2">Muro: {e.muro}</span></p>
   <div class="ja-mj-outros">
     {#each outros as j (j)}
-      {@const m = e.maos[j]}
+      {const m = $derived(e.maos[j])}
       <div class="ja-mj-jogador" data-vez={(!e.vencedores && ((e.fase === 'descartar' && e.vez === j) || (e.descarte?.de === j))) || undefined}>
         <div class="ja-mj-linha">
           <span class="ja-mj-vento">{NOMES_VENTO[ventoDe(e, j)].charAt(0)}</span>

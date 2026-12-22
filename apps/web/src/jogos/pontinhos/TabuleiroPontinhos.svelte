@@ -25,7 +25,7 @@
       {/if}
     {/each}
     {#each e.riscos as dono, r (r)}
-      {@const [x1, y1, x2, y2] = pontas(r)}
+      {const [x1, y1, x2, y2] = $derived(pontas(r))}
       <g role="button" tabindex="-1" aria-label="Risco {r + 1}{dono ? ', traçado' : ''}" class="ja-pontinhos-risco" data-livre={(!dono && ativo) || undefined}
         onclick={() => !dono && ativo && aoTocar(r)} onkeydown={(ev) => ev.key === 'Enter' && !dono && ativo && aoTocar(r)}>
         <line class="ja-pontinhos-toque" {x1} {y1} {x2} {y2} />

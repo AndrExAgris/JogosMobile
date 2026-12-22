@@ -78,7 +78,7 @@
 <Casca sessao={s} titulo="Tendas" comoJogar={COMO} opcoes={TAMANHOS} aoEscolher={escolher} tituloEscolha="Nível" tituloExtras="Personalizado" resumoExtras={pers.resumo((n) => `${n} × ${n}`)}>
   {#snippet depoisDaEscolha()}<CampoPersonalizado p={pers} />{/snippet}
   {#if s.quebra && analise}
-    {@const w = s.quebra.largura}
+    {const w = $derived(s.quebra.largura)}
     <Status texto={s.terminou ? '' : analise.semPar ? 'Os números batem, mas alguma árvore ficou sem tenda só dela: cada tenda pertence a uma árvore.' : ''} />
     <div class="ja-centro">
       <div class="ja-grade ja-grade-bordas ja-gestos" style="--ja-colunas:{w + 1}" use:gestosGrade={{ segurar: segurarCasa, arrastar: marcarCasa }}>
@@ -89,7 +89,7 @@
         {#each Array(s.quebra.altura) as _, y (y)}
           <span class="ja-borda-numero" data-erro={analise.linhasErradas.has(y) || undefined} data-ok={porLinha[y] === s.quebra.linhas[y] || undefined}>{s.quebra.linhas[y]}</span>
           {#each Array(w) as __, x (x)}
-            {@const i = y * w + x}
+            {const i = $derived(y * w + x)}
             {#if arvores.has(i)}
               <div class="ja-grade-casa ja-arvore" role="img" aria-label="Árvore"><Icone nome="tree" /></div>
             {:else}

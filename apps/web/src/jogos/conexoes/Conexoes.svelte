@@ -84,7 +84,7 @@
       <p class="ja-escala-instrucao">{terminou(e) ? (venceu(e) ? `Achou os 4 grupos com ${e.erros} ${e.erros === 1 ? 'erro' : 'erros'}.` : 'Acabaram as tentativas.') : 'Ache 4 grupos de 4.'}</p>
       <div class="ja-cx-grupos">
         {#each mostrados as cor (cor)}
-          {@const g = e.grupos.find((x) => x.cor === cor)!}
+          {const g = $derived(e.grupos.find((x) => x.cor === cor)!)}
           <div class="ja-cx-grupo" data-cor={cor} data-revelado={!e.achados.includes(cor) || undefined}>
             <strong>{g.nome}</strong><span>{g.palavras.join(', ')}</span>
           </div>

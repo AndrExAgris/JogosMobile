@@ -14,7 +14,7 @@
 {/snippet}
 
 {#snippet casa(i: number, rotulo: string)}
-  {@const v = e.casas[i]}
+  {const v = $derived(e.casas[i])}
   <button type="button" class="ja-velha-casa" disabled={!livres.has(i)} data-ultima={e.ultima === i || undefined}
     data-destaque={(e.modo === 'classico' && e.linha.includes(i)) || undefined}
     aria-label="{rotulo}{v ? (v === 1 ? ', X' : ', O') : ''}" onclick={() => aoTocar(i)}>
@@ -30,7 +30,7 @@
   {:else}
     <div class="ja-tab ja-velha ja-velha-supremo" role="grid" aria-label="Jogo da Velha, 3 por 3 tabuleiros">
       {#each Array(9) as _, t (t)}
-        {@const g = e.ganhos[t]}
+        {const g = $derived(e.ganhos[t])}
         <div class="ja-velha-peq" data-vale={(ativo && !g && (e.proximo < 0 || e.proximo === t)) || undefined}
           data-fechado={g || undefined} data-destaque={e.linha.includes(t) || undefined}>
           {#each Array(9) as _, c (c)}{@render casa(t * 9 + c, `Tabuleiro ${nomeCasa(t)}, casa ${nomeCasa(c)}`)}{/each}

@@ -72,7 +72,7 @@
     </div>
   {/snippet}
   {#if s.estado}
-    {@const e = s.estado}
+    {const e = $derived(s.estado)}
     <Jogadores {nomes} vez={s.terminou ? -1 : e.vez} pensando={vezIA} pontos={e.cores.map((c) => `${e.peoes[c].filter((p) => p === CHEGADA).length}/4`)} />
     <div class="ja-centro">
       <TabuleiroLudo {e} movs={vezIA ? new Set() : movs} aoMover={s.terminou || vezIA ? undefined : (k) => mover(k)} nomesCor={NOMES_COR} />

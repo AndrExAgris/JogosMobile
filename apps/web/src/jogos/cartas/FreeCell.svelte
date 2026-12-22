@@ -44,7 +44,7 @@
 
 <Casca sessao={s} titulo="FreeCell" comoJogar={COMO} opcoes={[{ id: 'n', titulo: 'Nova mão', descricao: 'Quase toda mão tem solução' }]} aoEscolher={(id) => s.comecar(id, 'FreeCell', () => ({ quebra: { modo: id }, estado: novoFreecell(sementeNova()) }))}>
   {#if s.estado}
-    {@const e = s.estado}
+    {const e = $derived(s.estado)}
     <div class="ja-mesa" style="--cols:8">
       <div class="ja-mesa-linha">
         {#each e.celulas as c, i (i)}
@@ -58,7 +58,7 @@
       </div>
       <div class="ja-mesa-colunas">
         {#each e.colunas as col, i (i)}
-          {@const d = deslocamentos(col, 4.5)}
+          {const d = $derived(deslocamentos(col, 4.5))}
           <div class="ja-pilha-col" style="height:calc(var(--carta-a) * {alturaColuna(col, 4.5)})">
             {#if !col.length}<Carta vazia="" rotulo="Coluna vazia" aoTocar={() => vazio('coluna', i)} />{/if}
             {#each col as c, k (`${c.n}-${c.v}`)}

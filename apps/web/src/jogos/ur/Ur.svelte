@@ -65,10 +65,10 @@
 
 <Casca sessao={s} titulo="Jogo Real de Ur" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} tituloEscolha="Quem joga?" tituloFim={s.estado ? (ia ? (s.estado.vencedor === 0 ? 'Você venceu!' : 'O computador venceu.') : `Jogador ${(s.estado.vencedor ?? 0) + 1} venceu!`) : ''} textoFim="" semRelogio>
   {#if s.estado}
-    {@const e = s.estado}
+    {const e = $derived(s.estado)}
     <Jogadores {nomes} vez={s.terminou ? -1 : e.vez} pensando={vezPC} pontos={[0, 1].map((j) => `${e.pecas[j].filter((p) => p === FIM).length}/7`)} />
     {#each [1, 0] as j (j)}
-      {@const fora = e.pecas[j].map((p, k) => ({ p, k })).filter((x) => x.p === 0)}
+      {const fora = $derived(e.pecas[j].map((p, k) => ({ p, k })).filter((x) => x.p === 0))}
       <div class="ja-ur-fora" aria-label="Peças fora do jogador {j + 1}">
         {#each fora as f (f.k)}
           <button type="button" class="ja-ur-peca ja-j{j + 1}" disabled={e.vez !== j || !movs.has(f.k)} aria-label="Peça fora do jogador {j + 1}" onclick={() => mover(f.k)}></button>
@@ -81,7 +81,7 @@
             {#each [0, 1, 2] as l (l)}
               {#each Array(8) as _, c (c)}
                 {#if existe(l, c)}
-                  {@const p = pecaEm(l, c)}
+                  {const p = $derived(pecaEm(l, c))}
                   <div class="ja-ur-casa" data-roseta={roseta(l, c) || undefined}>
                     {#if roseta(l, c)}<Icone nome="rosette" />{/if}
                     {#if p}<button type="button" class="ja-ur-peca ja-j{p.j + 1}" disabled={e.vez !== p.j || !movs.has(p.k)} data-pode={(e.vez === p.j && movs.has(p.k)) || undefined} aria-label="Peça do jogador {p.j + 1}" onclick={() => mover(p.k)}></button>{/if}

@@ -63,7 +63,7 @@
           onclick={(ev) => { if (ev.detail === 0) tocar(i); }}>
           <span class="ja-tubo" data-selecionado={origem === i || undefined} data-fechado={fechado(tubo) || undefined}>
             {#each Array(CAPACIDADE) as _, k (k)}
-              {@const c = tubo[CAPACIDADE - 1 - k]}
+              {const c = $derived(tubo[CAPACIDADE - 1 - k])}
               {#if c !== undefined}
                 <span class="ja-camada ja-cor-{c}" data-topo={k === CAPACIDADE - tubo.length || undefined}></span>
               {:else}

@@ -36,8 +36,8 @@
       <!-- Um cartão por palpite: nome com distância e direção em cima, quatro pistas embaixo (cabe sem rolar de lado). -->
       <ol class="ja-pistas">
         {#each [...s.estado.palpites].sort((a, b) => distanciaCentros(a, seg.id) - distanciaCentros(b, seg.id)) as id (id)}
-          {@const p = pais(id)}
-          {@const certo = id === seg.id}
+          {const p = $derived(pais(id))}
+          {const certo = $derived(id === seg.id)}
           <li class="ja-pista-cartao" data-certo={certo || undefined}>
             <div class="ja-pista-topo">
               <span class="ja-pista-nome">{p.nome}</span>

@@ -89,7 +89,7 @@
       <div class="ja-rush" bind:this={tabuleiro} role="application" aria-label="Estacionamento 6 por 6">
         <span class="ja-rush-saida" style="top:calc({LINHA_SAIDA} * 100% / {LADO})" aria-hidden="true"></span>
         {#each s.estado.veiculos as v, k (k)}
-          {@const d = arrasto?.k === k ? arrasto.desloc : 0}
+          {const d = $derived(arrasto?.k === k ? arrasto.desloc : 0)}
           <button
             type="button"
             class="ja-rush-carro"

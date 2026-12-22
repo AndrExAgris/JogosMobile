@@ -153,7 +153,7 @@
           <li class="ja-lt-espaco-item"><button type="button" class="ja-lt-espaco" data-espaco={e.linha.length} data-alvo={alvo === e.linha.length || undefined} aria-label="Depois de {e.linha[e.linha.length - 1].texto}" onclick={() => escolher(e!.linha.length)}></button></li>
         {/if}
         {#each ordem as i (e.linha[i].texto)}
-          {@const x = e.linha[i]}
+          {const x = $derived(e.linha[i])}
           <li class="ja-lt-cartao" data-indice={i} data-errado={x.errado || undefined} data-novo={ultimo?.onde === i || undefined}>
             <b>{formatarAno(x.ano)}</b><span>{x.texto}</span>
             {#if x.errado}<Icone nome="x" />{/if}

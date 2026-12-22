@@ -22,8 +22,8 @@
 </div>
 <div class="ja-cartela" role="group" aria-label="Tabela de pontos de {nomes[mostrada]}">
   {#each ordemJogadas(regra) as j (j)}
-    {@const feito = e.tabelas[mostrada][j]}
-    {@const previa = ehVez && e.lancamentos > 0 && feito === undefined ? pontosJogada(e.dados, j, e.lancamentos === 1, e.regra) : null}
+    {const feito = $derived(e.tabelas[mostrada][j])}
+    {const previa = $derived(ehVez && e.lancamentos > 0 && feito === undefined ? pontosJogada(e.dados, j, e.lancamentos === 1, e.regra) : null)}
     <button class="ja-cartela-casa" type="button" data-feito={feito !== undefined || undefined} data-zero={previa === 0 || undefined}
       disabled={!minhaVez || mostrada !== assento || feito !== undefined || e.lancamentos === 0} onclick={() => agir({ tipo: 'marcar', jogada: j })}>
       <span class="ja-cartela-nome">{NOMES_JOGADA[j]}</span>

@@ -59,10 +59,10 @@
 {#snippet grade(m: Mar, mostrarNavios: boolean, aoTocar: ((i: number) => void) | null, pequena: boolean, ultimo: number, acertos: Set<number> = new Set())}
   <div class="ja-naval" data-pequena={pequena || undefined} role="grid">
     {#each { length: LADO * LADO } as _, i (i)}
-      {@const navio = navioEm(m, i)}
-      {@const atingida = m.tiros.includes(i)}
-      {@const afund = navio && afundado(m, navio)}
-      {@const acertoOculto = (k: number) => acertos.has(k)}
+      {const navio = $derived(navioEm(m, i))}
+      {const atingida = $derived(m.tiros.includes(i))}
+      {const afund = $derived(navio && afundado(m, navio))}
+      {const acertoOculto = $derived((k: number) => acertos.has(k))}
       <button type="button" class="ja-naval-casa" disabled={!aoTocar || atingida}
         data-navio={(navio && (mostrarNavios || afund)) || undefined}
         data-agua={(atingida && !navio && !acertoOculto(i)) || undefined}

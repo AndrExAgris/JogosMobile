@@ -147,8 +147,8 @@
           {/if}
         {/each}
         {#each e.marcas as m, i (i)}
-          {#if m === 1}{@const g = seg(i)}<line class="slither-linha" x1={g.x1} y1={g.y1} x2={g.x2} y2={g.y2} />
-          {:else if m === 2}{@const g = seg(i)}{@const cx = (g.x1 + g.x2) / 2}{@const cy = (g.y1 + g.y2) / 2}
+          {#if m === 1}{const g = $derived(seg(i))}<line class="slither-linha" x1={g.x1} y1={g.y1} x2={g.x2} y2={g.y2} />
+          {:else if m === 2}{const g = $derived(seg(i))}{const cx = $derived((g.x1 + g.x2) / 2)}{const cy = $derived((g.y1 + g.y2) / 2)}
             <path class="slither-x" d="M{cx - 1.3} {cy - 1.3}l2.6 2.6m0 -2.6l-2.6 2.6" />{/if}
         {/each}
         {#each { length: (q.l + 1) * (q.a + 1) } as _, p (p)}

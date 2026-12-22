@@ -62,7 +62,7 @@
     <button class="botao" type="button" disabled={!!s.terminou || (!!ia && s.estado?.vez === 2)} onclick={passar}><span>Passar</span></button>
   {/snippet}
   {#if s.estado && pontos}
-    {@const L = s.estado.lado}
+    {const L = $derived(s.estado.lado)}
     <Jogadores nomes={ia ? ['Você (pretas)', 'Computador'] : ['Pretas', 'Brancas']} vez={s.terminou ? -1 : s.estado.vez - 1} pensando={pc.pensando} pontos={[`${s.estado.capturas[0]} capt.`, `${s.estado.capturas[1]} capt.`]} />
     <div class="ja-centro">
       <svg class="ja-tab ja-go" viewBox="-1 -1 {L + 1} {L + 1}" role="group" aria-label="Tabuleiro de Go {L} por {L}">
@@ -72,8 +72,8 @@
         {/each}
         {#each estrelas(L) as [a, b] (`${a}-${b}`)}<circle cx={a} cy={b} r="0.1" class="ja-go-estrela" />{/each}
         {#each s.estado.casas as c, i (i)}
-          {@const x = i % L}
-          {@const y = Math.floor(i / L)}
+          {const x = $derived(i % L)}
+          {const y = $derived(Math.floor(i / L))}
           <g role="button" tabindex="-1" aria-label="Cruzamento {x + 1}, {y + 1}{c ? (c === 1 ? ', pedra preta' : ', pedra branca') : ''}" onclick={() => tocar(i)} onkeydown={(e) => e.key === 'Enter' && tocar(i)}>
             <rect x={x - 0.5} y={y - 0.5} width="1" height="1" class="ja-toque" />
             {#if c}<circle cx={x} cy={y} r="0.46" class="ja-pedra" data-cor={c} />

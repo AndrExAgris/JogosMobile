@@ -119,14 +119,14 @@
 
 <Casca sessao={s} titulo="Pontes" comoJogar={COMO} opcoes={TAMANHOS} aoEscolher={escolher} tituloEscolha="Escolha o tamanho">
   {#if s.quebra}
-    {@const q = s.quebra}
+    {const q = $derived(s.quebra)}
     <div class="ja-centro">
       <svg bind:this={svg} class="ja-pontes" onpointerdown={aoPressionar} onpointermove={aoMover} onpointerup={aoSoltar} onpointercancel={() => (arrasto = null)} viewBox="-0.6 -0.6 {q.largura + 0.2} {q.altura + 0.2}" role="group" aria-label="Ilhas">
         {#each Object.entries(pontes) as [k, n] (k)}
-          {@const [a, b] = k.split('-').map(Number)}
-          {@const A = q.ilhas[a]}
-          {@const B = q.ilhas[b]}
-          {@const h = A.y === B.y}
+          {const [a, b] = $derived(k.split('-').map(Number))}
+          {const A = $derived(q.ilhas[a])}
+          {const B = $derived(q.ilhas[b])}
+          {const h = $derived(A.y === B.y)}
           {#if n === 1}
             <line class="ja-ponte" x1={A.x} y1={A.y} x2={B.x} y2={B.y} />
           {:else}
@@ -140,7 +140,7 @@
           {/each}
         {/if}
         {#if arrasto?.moveu}
-          {@const A = q.ilhas[arrasto.de]}
+          {const A = $derived(q.ilhas[arrasto.de])}
           {#if arrasto.alvo >= 0}
             <line class="ja-ponte-arrasto" x1={A.x} y1={A.y} x2={q.ilhas[arrasto.alvo].x} y2={q.ilhas[arrasto.alvo].y} />
           {:else}
@@ -148,7 +148,7 @@
           {/if}
         {/if}
         {#each q.ilhas as il, i (i)}
-          {@const g = grau(pontes, i)}
+          {const g = $derived(grau(pontes, i))}
           <g
             class="ja-ilha"
             data-selecionada={selecionada === i || arrasto?.de === i || arrasto?.alvo === i || undefined}

@@ -154,14 +154,14 @@
     {:else if s.quebra}<span class="ja-faixa-texto">{s.nomeVariante}</span>{/if}
   {/snippet}
   {#if s.estado && s.quebra}
-    {@const c = s.quebra}
+    {const c = $derived(s.quebra)}
     <div class="ja-centro">
       <div class="ja-grade ja-cruzadas" style="--ja-colunas:{c.largura};--ja-linhas:{c.altura}">
         {#each Array(c.altura) as _, y (y)}
           {#each Array(c.largura) as __, x (x)}
-            {@const k = `${x},${y}`}
+            {const k = $derived(`${x},${y}`)}
             {#if sol.has(k)}
-              {@const l = s.estado.letras[k]}
+              {const l = $derived(s.estado.letras[k])}
               <button type="button" class="ja-grade-casa ja-cruz-casa" data-selecionada={(sel?.x === x && sel?.y === y) || undefined} data-relacionada={naEntrada(x, y) || undefined} data-erro={(s.estado.verificar && l && l !== sol.get(k)) || undefined} aria-label="Casa {x + 1}, {y + 1}{l ? `, ${l}` : ''}" onpointerdown={(ev) => entrada?.manterFoco(ev)} onclick={() => tocar(x, y)}>
                 {#if numeroEm.has(k)}<span class="ja-cruz-num">{numeroEm.get(k)}</span>{/if}
                 <span class="ja-cruz-letra">{(l ?? '').toUpperCase()}</span>

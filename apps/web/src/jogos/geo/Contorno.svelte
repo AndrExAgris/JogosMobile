@@ -43,7 +43,7 @@
     {#if !s.terminou}<CampoPais usados={s.estado.palpites} aoEscolher={tentar} />{/if}
     <div class="ja-palpites">
       {#each [...s.estado.palpites].sort((a, b) => distanciaCentros(a, seg.id) - distanciaCentros(b, seg.id)) as id (id)}
-        {@const km = distanciaCentros(id, seg.id)}
+        {const km = $derived(distanciaCentros(id, seg.id))}
         <div class="ja-palpite" data-certo={id === seg.id || undefined}>
           <span class="ja-palpite-nome">{pais(id).nome}</span>
           {#if id === seg.id}<span class="ja-palpite-valor">certo!</span>

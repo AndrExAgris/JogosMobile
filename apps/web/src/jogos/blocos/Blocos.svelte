@@ -141,7 +141,7 @@
       {#each e.mao as p, k (k)}
         <div class="ja-blocos-vaga">
           {#if p}
-            {@const [w, h] = tamanho(p.forma)}
+            {const [w, h] = $derived(tamanho(p.forma))}
             <button type="button" class="ja-blocos-peca ja-cor-{p.cor}" style="--w:{w};--h:{h}" data-arrastando={arrasto?.k === k || undefined} data-presa={!cabeEmAlgumLugar(e.grade, p.forma) || undefined}
               aria-label="Peça de {p.forma.length} {p.forma.length === 1 ? 'bloco' : 'blocos'}" onpointerdown={(ev) => pegar(ev, k)}>
               {#each p.forma as [x, y], j (j)}<span style="--x:{x};--y:{y}"></span>{/each}
@@ -151,7 +151,7 @@
       {/each}
     </div>
     {#if arrasto && forma && posicao}
-      {@const p = e.mao[arrasto.k]}
+      {const p = $derived(e.mao[arrasto.k])}
       <div use:noCorpo class="ja-blocos-voando ja-cor-{p?.cor}" data-fora={!posicao.sobre || undefined} data-nao-cabe={(posicao.sobre && !alvo) || undefined}
         style="left:{posicao.esq}px;top:{posicao.topo}px;--passo:{medida.passo}px;--casa:{medida.casa}px" aria-hidden="true">
         {#each forma as [x, y], j (j)}<span style="--x:{x};--y:{y}"></span>{/each}

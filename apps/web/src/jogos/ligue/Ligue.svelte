@@ -128,7 +128,7 @@
 <Casca sessao={s} titulo="Ligue os Números" comoJogar={COMO} opcoes={TAMANHOS} aoEscolher={escolher} tituloEscolha="Nível" tituloExtras="Personalizado" resumoExtras={pers.resumo((n) => `${n} × ${n}`)}>
   {#snippet depoisDaEscolha()}<CampoPersonalizado p={pers} />{/snippet}
   {#if s.quebra}
-    {@const q = s.quebra}
+    {const q = $derived(s.quebra)}
     <div class="ja-centro">
       <div
         class="ja-grade ja-ligue"

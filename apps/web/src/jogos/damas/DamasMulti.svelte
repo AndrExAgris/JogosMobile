@@ -30,7 +30,7 @@
 <div class="ja-centro">
   <div class="ja-tab ja-tab-grade" style="--ja-colunas:8" data-espera={!minhaVez || undefined}>
     {#each ordem as i (i)}
-      {@const c = estado.casas[i]}
+      {const c = $derived(estado.casas[i])}
       <button type="button" class="ja-tab-casa" data-escura={escura(i) || undefined} data-selecionada={selecionada === i || undefined} data-ultimo={marcadas.has(i) || undefined}
         aria-label="Casa {i + 1}{c ? `, ${c >= 3 ? 'dama' : 'peça'} do jogador ${c % 2 === 1 ? 1 : 2}` : ''}" onclick={() => tocar(i)}>
         {#if c}<span class="ja-disco ja-j{c % 2 === 1 ? 1 : 2}">{#if c >= 3}<Icone nome="crown" />{/if}</span>

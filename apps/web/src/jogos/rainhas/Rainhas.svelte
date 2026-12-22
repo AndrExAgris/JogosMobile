@@ -78,7 +78,7 @@
 <Casca sessao={s} titulo="Rainhas" comoJogar={COMO} opcoes={TAMANHOS} aoEscolher={escolher} tituloEscolha="Nível" tituloExtras="Personalizado" resumoExtras={pers.resumo((n) => `${n} × ${n}`)}>
   {#snippet depoisDaEscolha()}<CampoPersonalizado p={pers} />{/snippet}
   {#if s.quebra && analise}
-    {@const q = s.quebra}
+    {const q = $derived(s.quebra)}
     <div class="ja-centro">
       <div class="ja-grade ja-rainhas ja-gestos" style="--ja-colunas:{q.n}" use:gestosGrade={{ segurar: segurarCasa, arrastar: marcarCasa }}>
         {#each q.regioes as r, i (i)}

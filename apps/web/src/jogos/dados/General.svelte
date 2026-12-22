@@ -91,12 +91,12 @@
     </div>
   {/snippet}
   {#if s.estado}
-    {@const e = s.estado}
+    {const e = $derived(s.estado)}
     {#if e.jogadores > 1}<Jogadores {nomes} vez={s.terminou ? -1 : e.vez} pontos={e.tabelas.map(total)} />{/if}
     <div class="ja-cartela" role="group" aria-label="Tabela de pontos">
       {#each ordemJogadas(regraJogo) as j (j)}
-        {@const feito = e.tabelas[e.vez][j]}
-        {@const previa = e.lancamentos > 0 && feito === undefined ? pontosJogada(e.dados, j, e.lancamentos === 1, e.regra) : null}
+        {const feito = $derived(e.tabelas[e.vez][j])}
+        {const previa = $derived(e.lancamentos > 0 && feito === undefined ? pontosJogada(e.dados, j, e.lancamentos === 1, e.regra) : null)}
         <button class="ja-cartela-casa" type="button" data-feito={feito !== undefined || undefined} data-zero={previa === 0 || undefined} disabled={feito !== undefined || e.lancamentos === 0 || !!s.terminou || vezIA} onclick={() => anotar(j)}>
           <span class="ja-cartela-nome">{NOMES_JOGADA[j]}</span>
           <span class="ja-cartela-valor numeros-tabulares">{#if feito !== undefined}{feito}{:else if previa !== null}<span class="ja-previa">{previa}</span>{:else}·{/if}</span>

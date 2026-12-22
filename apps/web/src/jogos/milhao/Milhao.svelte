@@ -189,15 +189,15 @@
   tituloFim={s.estado?.fim === 'milhao' ? 'Um milhão!' : s.recorde ? 'Novo recorde!' : s.estado?.fim === 'errou' ? 'Errou!' : 'Fim de jogo'} {textoFim}>
   {#snippet faixa()}{#if s.estado}<span class="ja-placar-item">Pergunta <span class="ja-numero">{s.estado.nivel + 1}</span> / 15</span>{/if}{/snippet}
   {#if s.estado && !s.terminou}
-    {@const e = s.estado}
-    {@const aj = ajudas(e)}
+    {const e = $derived(s.estado)}
+    {const aj = $derived(ajudas(e))}
     <div class="ja-milhao-escada" aria-label="Prêmios">
       {#each PREMIOS as p, k (k)}
         <span data-atual={k === e.nivel || undefined} data-feito={k < e.nivel || undefined}>{curto(p)}</span>
       {/each}
     </div>
     {#if e.pergunta}
-      {@const q = e.pergunta}
+      {const q = $derived(e.pergunta)}
       <div class="ja-milhao-valores" aria-label="Valores desta pergunta">
         <span><small>Errar</small>{reais(acumulado(e) / 2)}</span>
         <span><small>Parar</small>{reais(acumulado(e))}</span>
@@ -209,11 +209,11 @@
       </div>
       <div class="ja-opcoes-quiz ja-milhao-opcoes">
         {#each q.opcoes as op, k (op)}
-          {@const fora = e.eliminadas.includes(op)}
+          {const fora = $derived(e.eliminadas.includes(op))}
           <button class="botao" type="button" disabled={fora} data-certa={(e.resposta && op === q.r) || undefined} data-errada={(e.resposta === op && op !== q.r) || undefined} onclick={() => responder(op)}>
             <span class="ja-milhao-letra">{'ABCD'[k]}</span><span class="ja-milhao-texto">{fora ? '' : op}</span>
             {#if !fora && e.universitarios}
-              {@const quem = ESTUDANTES.filter((_, j) => e.universitarios![j] === k)}
+              {const quem = $derived(ESTUDANTES.filter((_, j) => e.universitarios![j] === k))}
               {#if quem.length}<span class="ja-milhao-palpite" title="Universitários">{quem.join(', ')}</span>{/if}
             {/if}
             {#if e.assistente && op === q.r}<span class="ja-milhao-palpite" data-assistente><Icone nome="robot" pequeno />Assistente</span>{/if}

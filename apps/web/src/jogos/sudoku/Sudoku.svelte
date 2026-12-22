@@ -550,8 +550,8 @@
       <div class="ja-sudoku" role="grid" tabindex="-1" aria-label="Grade do Sudoku" data-travado={travado ? '' : undefined} data-em-dica={emDica || undefined}
         onpointerdown={iniciarArrasto} onpointermove={moverArrasto} onpointerup={fimArrasto} onpointercancel={fimArrasto}>
         {#each e.grade as v, i (i)}
-          {@const dada = q.dadas[i] > 0}
-          {@const soma = somaNaCasa.get(i)}
+          {const dada = $derived(q.dadas[i] > 0)}
+          {const soma = $derived(somaNaCasa.get(i))}
           <button
             type="button"
             class="ja-sudoku-casa"
@@ -592,7 +592,7 @@
             <path d="M0 0L9 9M9 0L0 9" class="ja-sudoku-diagonal" />
           {/if}
           {#each q.termometros ?? [] as t, k (k)}
-            {@const [bx, by] = centroCasa(t[0])}
+            {const [bx, by] = $derived(centroCasa(t[0]))}
             <g class="ja-sudoku-termo">
               <circle cx={bx} cy={by} r="0.36" />
               <polyline points={t.map((c) => centroCasa(c).join(',')).join(' ')} />
@@ -602,15 +602,15 @@
             <polyline class="ja-sudoku-palindromo" points={l.map((c) => centroCasa(c).join(',')).join(' ')} />
           {/each}
           {#each q.paridade ?? [] as [c, p] (c)}
-            {@const [x, y] = centroCasa(c)}
+            {const [x, y] = $derived(centroCasa(c))}
             {#if p === 1}<circle class="ja-sudoku-paridade" cx={x} cy={y} r="0.4" />{:else}<rect class="ja-sudoku-paridade" x={x - 0.38} y={y - 0.38} width="0.76" height="0.76" rx="0.08" />{/if}
           {/each}
           {#each linhasGaiolas as d, k (k)}<path {d} class="ja-sudoku-gaiola" />{/each}
           {#each q.pontos ?? [] as p, k (k)}
-            {@const [ax, ay] = centroCasa(p.a)}
-            {@const [bx, by] = centroCasa(p.b)}
-            {@const x = (ax + bx) / 2}
-            {@const y = (ay + by) / 2}
+            {const [ax, ay] = $derived(centroCasa(p.a))}
+            {const [bx, by] = $derived(centroCasa(p.b))}
+            {const x = $derived((ax + bx) / 2)}
+            {const y = $derived((ay + by) / 2)}
             {#if p.tipo === 'branco' || p.tipo === 'preto'}
               <circle class="ja-sudoku-kropki" data-tipo={p.tipo} cx={x} cy={y} r="0.13" />
             {:else}
@@ -624,7 +624,7 @@
     {#if emDica}
       <div class="ja-dica-painel" role="region" aria-label="Dica">
         {#if dica && passo}
-          {@const ultimo = passoDica === dica.passos.length - 1}
+          {const ultimo = $derived(passoDica === dica.passos.length - 1)}
           <div class="ja-dica-topo">
             <span class="etiqueta">{dica.passos.length > 1 ? `Passo ${passoDica + 1} de ${dica.passos.length} · ` : ''}{passo.tecnica}</span>
             <button class="botao botao-terciario botao-icone" type="button" aria-label="Fechar a dica sem aplicar" onclick={fecharDica}><Icone nome="x" /></button>

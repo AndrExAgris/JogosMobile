@@ -57,7 +57,7 @@
 </script>
 
 {#if mostrada}
-  {@const semente = mostrada.partida.semente}
+  {const semente = $derived(mostrada.partida.semente)}
   {#key semente}
     <PartidaMulti partida={mostrada.partida} fim={mostrada.fim} aoVoltar={() => (fimVisto = semente)} />
   {/key}
@@ -145,7 +145,7 @@
         <section class="grupo-config">
           <h2 class="grupo-config-titulo">Regras: {escolhido.nome}</h2>
           {#each escolhido.opcoes as o (o.id)}
-            {@const atual = saguao.opcoes[o.id] ?? escolhido.opcoesPadrao[o.id]}
+            {const atual = $derived(saguao.opcoes[o.id] ?? escolhido.opcoesPadrao[o.id])}
             {#if souHost}
               <div class="ja-sala-opcao">
                 <span class="ui">{o.titulo}</span>
@@ -181,7 +181,7 @@
         <Dialogo aberto={folha === 'jogo'} folha titulo="Jogo" aoFechar={() => folha === 'jogo' && (folha = '')}>
           <div class="ja-sala-jogos" role="radiogroup" aria-label="Jogo">
               {#each comuns as j (j.id)}
-                {@const item = acharJogo(j.id)}
+                {const item = $derived(acharJogo(j.id))}
                 <button class="ja-sala-jogo" type="button" role="radio" aria-checked={saguao.jogo === j.id} disabled={!cabe(j)} onclick={() => { cliente?.escolher(j.id); folha = ''; }}>
                   <span class="ja-icone-jogo"><Miniatura id={item?.id ?? j.id} icone={item?.icone ?? 'device-gamepad-2'} /></span>
                   <span class="ja-sala-jogo-nome">{j.nome}</span>
@@ -194,7 +194,7 @@
           <Dialogo aberto={folha === 'regras'} folha titulo={`Regras: ${escolhido.nome}`} aoFechar={() => folha === 'regras' && (folha = '')}>
             <div class="ja-escolha-extras">
             {#each escolhido.opcoes as o (o.id)}
-            {@const atual = saguao.opcoes[o.id] ?? escolhido.opcoesPadrao[o.id]}
+            {const atual = $derived(saguao.opcoes[o.id] ?? escolhido.opcoesPadrao[o.id])}
             {#if souHost}
               <div class="ja-sala-opcao">
                 <span class="ui">{o.titulo}</span>

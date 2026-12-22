@@ -41,7 +41,7 @@
 <div class="ja-centro">
   <div class="ja-tab ja-tab-grade ja-xadrez" style="--ja-colunas:8">
     {#each ordem as i (i)}
-      {@const p = e.casas[i]}
+      {const p = $derived(e.casas[i])}
       <button type="button" class="ja-tab-casa" data-escura={escura(i) || undefined} data-selecionada={selecionada === i || undefined}
         data-ultimo={(e.ultimo?.includes(i) && selecionada !== i) || undefined} data-xeque={xeque === i || undefined}
         aria-label="{String.fromCharCode(97 + (i % 8))}{8 - Math.floor(i / 8)}{p ? `, ${NOMES[p.toLowerCase()]} ${corDe(p) === 'b' ? 'branco' : 'preto'}` : ''}"

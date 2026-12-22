@@ -129,9 +129,9 @@
 {#snippet grade(m: Mar, mostrarNavios: boolean, aoTocar: ((i: number) => void) | null, pequena: boolean)}
   <div class="ja-naval" data-pequena={pequena || undefined} role="grid">
     {#each { length: LADO * LADO } as _, i (i)}
-      {@const navio = navioEm(m, i)}
-      {@const atingida = m.tiros.includes(i)}
-      {@const afund = navio && afundado(m, navio)}
+      {const navio = $derived(navioEm(m, i))}
+      {const atingida = $derived(m.tiros.includes(i))}
+      {const afund = $derived(navio && afundado(m, navio))}
       <button type="button" class="ja-naval-casa" disabled={!aoTocar || atingida}
         data-navio={(navio && (mostrarNavios || afund)) || undefined}
         data-agua={(atingida && !navio) || undefined}
@@ -149,10 +149,10 @@
 <Casca sessao={s} titulo="Batalha Naval" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} tituloEscolha="Quem joga?" semRelogio semDesfazer
   tituloFim={s.estado?.vencedor != null ? (ia ? (s.estado.vencedor === 0 ? 'Você venceu!' : 'O computador venceu.') : `${nomes[s.estado.vencedor]} venceu!`) : ''} textoFim="">
   {#if s.estado && meuMar && vistaInimiga}
-    {@const e = s.estado}
+    {const e = $derived(s.estado)}
     <Jogadores {nomes} vez={s.terminou || e.fase !== 'jogar' ? -1 : e.vez} pensando={!!ia && e.vez === 1 && e.fase === 'jogar' && !s.terminou} pontos={e.fase === 'posicionar' ? undefined : [0, 1].map((j) => `${restam(e.mares[j])}/5`)} />
     {#if e.fase === 'posicionar'}
-      {@const lista = faltam(e.mares[e.vez].navios)}
+      {const lista = $derived(faltam(e.mares[e.vez].navios))}
       <Status texto={lista.length ? `${ia ? 'Sua frota' : `Frota do ${nomes[e.vez]}`}: toque onde o navio começa.` : 'Frota pronta. Toque num navio para mudar de lugar.'} />
       <div class="ja-centro">{@render grade(e.mares[e.vez], true, tocarPosicionar, false)}</div>
       <div class="ja-naval-doca">

@@ -68,7 +68,7 @@
   <div class="ja-truco-feltro ja-poquer-feltro">
     <div class="ja-poquer-outros" data-muitos={outros.length > 3 || undefined} style:--cols={outros.length === 5 || outros.length === 6 ? 3 : 4}>
       {#each outros as s (s)}
-        {@const m = mostrada(s)}
+        {const m = $derived(mostrada(s))}
         <div class="ja-poquer-lugar" data-vez={(e.vez === s && e.vencedor === null) || undefined} data-fora={(e.fora[s] || e.largou[s]) || undefined}>
           <span class="ja-poquer-nome">{#if pequenoBotao(s)}<span class="ja-poquer-botao" title="Botão">B</span>{/if}{nome(s)}</span>
           <div class="ja-poquer-cartinhas" data-vazia={(!m && outros.length > 3) || undefined}>

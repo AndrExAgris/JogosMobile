@@ -13,8 +13,8 @@
     {#if deitada}<line x1="10" y1="1.6" x2="10" y2="8.4" class="ja-pedra-meio" />{:else}<line x1="1.6" y1="10" x2="8.4" y2="10" class="ja-pedra-meio" />{/if}
     {#each [a, b] as v, k (k)}
       {#each PONTOS[v] as [x, y], n (n)}
-        {@const px = 2.3 + x * 2.7}
-        {@const py = 2.3 + y * 2.7}
+        {const px = $derived(2.3 + x * 2.7)}
+        {const py = $derived(2.3 + y * 2.7)}
         <circle class="ja-pedra-ponto" cx={deitada ? px + k * 10 : px} cy={deitada ? py : py + k * 10} r="0.95" />
       {/each}
     {/each}

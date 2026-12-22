@@ -116,7 +116,7 @@
       <Tabuleiro estado={partida.estado} visao={jogo.visao(partida.estado, assento)} {assento} {minhaVez} {agir} {terminou} nomes={nomesCurtos} />
     {/if}
     {#if proposta}
-      {@const jaAceitei = proposta.aceitos.includes(assento)}
+      {const jaAceitei = $derived(proposta.aceitos.includes(assento))}
       <div class="aviso" role="alert">
         <Icone nome="scale" />
         <div>

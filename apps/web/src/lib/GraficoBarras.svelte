@@ -28,8 +28,8 @@
     {/each}
     <line class="eixo-zero" x1="0" x2={L} y1={BASE} y2={BASE} />
     {#each valores as v, i (i)}
-      {@const x = i * passo + passo / 2}
-      {@const h = altura(v)}
+      {const x = $derived(i * passo + passo / 2)}
+      {const h = $derived(altura(v))}
       <!-- Área de toque da coluna inteira, maior que a barra. -->
       <rect class="ja-grafico-alvo" x={i * passo} y="0" width={passo} height={A} role="presentation"
         onpointerenter={(e) => { if (e.pointerType === 'mouse') ativa = i; }} onpointerdown={(e) => { if (e.pointerType !== 'mouse') ativa = ativa === i ? null : i; }} onpointerleave={(e) => { if (e.pointerType === 'mouse') ativa = null; }} />

@@ -122,7 +122,7 @@
   {#snippet depoisDaEscolha()}<CampoPersonalizado p={pers} formato={(n) => `${n} × ${Math.round((n * 4) / 3 + 0.4)}`} />{/snippet}
   {#snippet faixa()}
     {#if s.estado}
-      {@const e = s.estado}
+      {const e = $derived(s.estado)}
       <span class="ja-faixa-texto">{s.nomeVariante}</span>
       <span class="ja-vidas" aria-label="Vidas: {Math.max(0, VIDAS - e.erros)} de {VIDAS}">
         {#each Array(VIDAS) as _, k (k)}<span class="ja-vida" data-perdida={k >= VIDAS - e.erros || undefined}><Icone nome="heart" preenchido={k < VIDAS - e.erros} /></span>{/each}
@@ -130,7 +130,7 @@
     {/if}
   {/snippet}
   {#if s.estado}
-    {@const g = s.estado.setas}
+    {const g = $derived(s.estado.setas)}
     <div class="ja-centro">
       <svg class="ja-setas" viewBox="0 0 {g.largura} {g.altura}" style="--ja-colunas:{g.largura};--ja-linhas:{g.altura}" role="group" aria-label="Setas para tirar">
         <defs>
@@ -138,7 +138,7 @@
         </defs>
         <rect width={g.largura} height={g.altura} fill="url(#ja-setas-pontos)" />
         {#each g.setas as seta (seta.id)}
-          {@const p = seta.corpo.map((c) => centro(g, c))}
+          {const p = $derived(seta.corpo.map((c) => centro(g, c)))}
           <g
             class="ja-seta-linha ja-paleta-{cor(seta.id)}"
             data-treme={tremendo === seta.id || undefined}
@@ -155,8 +155,8 @@
           </g>
         {/each}
         {#each saindo as sa (sa.seta.id)}
-          {@const L = comprimento(sa.seta.corpo.map((c) => centro(g, c)))}
-          {@const t = trecho(sa.pontos, sa.andou, sa.andou + L + 0.0001)}
+          {const L = $derived(comprimento(sa.seta.corpo.map((c) => centro(g, c))))}
+          {const t = $derived(trecho(sa.pontos, sa.andou, sa.andou + L + 0.0001))}
           {#if t.length > 1}
             <g class="ja-seta-linha ja-seta-saindo ja-paleta-{cor(sa.seta.id)}" aria-hidden="true">
               <polyline class="ja-seta-corpo" points={pts(t)} />

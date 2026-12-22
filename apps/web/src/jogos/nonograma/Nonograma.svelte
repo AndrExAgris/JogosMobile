@@ -119,8 +119,8 @@
         </div>
         <div class="ja-nono-grade">
           {#each s.estado.casas as v, i (i)}
-            {@const x = i % q.largura}
-            {@const y = Math.floor(i / q.largura)}
+            {const x = $derived(i % q.largura)}
+            {const y = $derived(Math.floor(i / q.largura))}
             <button type="button" class="ja-nono-casa" data-casa={i} data-v={v || undefined} data-bd={x % 5 === 4 && x < q.largura - 1 || undefined} data-bb={y % 5 === 4 && y < q.altura - 1 || undefined}
               aria-label="Linha {y + 1}, coluna {x + 1}{v === 1 ? ', pintada' : v === 2 ? ', vazia' : ''}" onpointerdown={(e) => pressionar(e, i)}>{#if v === 2}<Icone nome="x" />{/if}</button>
           {/each}

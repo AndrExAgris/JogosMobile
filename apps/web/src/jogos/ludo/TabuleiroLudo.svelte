@@ -47,8 +47,8 @@
   <rect x="6" y="6" width="3" height="3" class="ja-ludo-meio" />
   {#each e.cores as cor (cor)}
     {#each e.peoes[cor] as rel, k (k)}
-      {@const [l, c] = posicao(cor, rel, k)}
-      {@const pode = cor === corVez && movs.has(k) && !!aoMover && e.vencedor === null}
+      {const [l, c] = $derived(posicao(cor, rel, k))}
+      {const pode = $derived(cor === corVez && movs.has(k) && !!aoMover && e.vencedor === null)}
       <g class="ja-cor-{cor}" role="button" tabindex={pode ? 0 : -1} aria-label="Peão {k + 1} {nomesCor[cor]}" onclick={() => cor === corVez && mover(k)} onkeydown={(ev) => ev.key === 'Enter' && cor === corVez && mover(k)}>
         <circle cx={c + 0.5} cy={l + 0.5} r="0.38" class="ja-ludo-peao" data-pode={pode || undefined} />
         <text x={c + 0.5} y={l + 0.52} class="ja-ludo-num">{k + 1}</text>

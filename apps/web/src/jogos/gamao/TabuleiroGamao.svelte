@@ -53,7 +53,7 @@
 <svg class="gamao" viewBox="0 0 {W} {H}" role="application" aria-label="Tabuleiro do Gamão">
   <rect class="gamao-mesa" x="0" y="0" width={W - BAND} height={H} rx="6" />
   {#each { length: 24 } as _, i (i)}
-    {@const p = lugar(i)}
+    {const p = $derived(lugar(i))}
     <path class="gamao-ponto" data-tom={i % 2} data-destino={destinos.has(i) || undefined}
       d={p.baixo ? `M${p.x - CASA / 2 + 0.6} ${H}L${p.x} ${H - 98}L${p.x + CASA / 2 - 0.6} ${H}z` : `M${p.x - CASA / 2 + 0.6} 0L${p.x} 98L${p.x + CASA / 2 - 0.6} 0z`} />
   {/each}
@@ -62,8 +62,8 @@
   <!-- Peças nos pontos -->
   {#each e.pontos as v, i (i)}
     {#if v}
-      {@const p = lugar(i)}
-      {@const ys = pilha(Math.abs(v), p.baixo)}
+      {const p = $derived(lugar(i))}
+      {const ys = $derived(pilha(Math.abs(v), p.baixo))}
       {#each ys as y, k (k)}
         <circle class="gamao-peca" data-cor={cor(v)} data-sel={(sel === i && k === ys.length - 1) || undefined} data-pode={(origens.has(i) && k === ys.length - 1 && sel === null) || undefined} cx={p.x} cy={y} r={R} />
       {/each}
@@ -73,7 +73,7 @@
   <!-- Barra: as minhas embaixo, as do outro em cima -->
   {#each [0, 1] as j (j)}
     {#if e.barra[j]}
-      {@const meu = j === eu}
+      {const meu = $derived(j === eu)}
       {#each { length: Math.min(e.barra[j], 4) } as _, k (k)}
         <circle class="gamao-peca" data-cor={j} data-sel={(meu && sel === BARRA && k === 0) || undefined} data-pode={(meu && origens.has(BARRA) && sel === null && k === 0) || undefined}
           cx={XBAR} cy={meu ? MEIO + 22 + k * 2 * R : MEIO - 22 - k * 2 * R} r={R} />
@@ -90,8 +90,8 @@
   <!-- Dados do lançamento, na metade direita -->
   {#if e.lancados.length && e.vencedor === null}
     {#each usados as usado, k (k)}
-      {@const d = e.lancados[0] === e.lancados[1] ? e.lancados[0] : e.lancados[k]}
-      {@const cx = 6 * CASA + BAR + 3 * CASA + (k - (usados.length - 1) / 2) * 24}
+      {const d = $derived(e.lancados[0] === e.lancados[1] ? e.lancados[0] : e.lancados[k])}
+      {const cx = $derived(6 * CASA + BAR + 3 * CASA + (k - (usados.length - 1) / 2) * 24)}
       <g class="gamao-dado" data-usado={usado || undefined} data-cor={e.vez}>
         <rect x={cx - 9.5} y={MEIO - 9.5} width="19" height="19" rx="4" />
         {#each PONTOS_DADO[d] as [dx, dy], q (q)}<circle cx={cx + dx * 5} cy={MEIO + dy * 5} r="1.9" />{/each}
@@ -100,7 +100,7 @@
   {/if}
   <!-- Áreas de toque -->
   {#each { length: 24 } as _, i (i)}
-    {@const p = lugar(i)}
+    {const p = $derived(lugar(i))}
     <rect class="gamao-toque" x={p.x - CASA / 2} y={p.baixo ? MEIO : 0} width={CASA} height={MEIO} role="button" tabindex="-1" aria-label="Ponto {eu === 0 ? i + 1 : 24 - i}" onclick={() => tocarPonto(i)} onkeydown={() => {}} />
   {/each}
   <rect class="gamao-toque" x={6 * CASA} y={MEIO} width={BAR} height={MEIO} role="button" tabindex="-1" aria-label="Barra" onclick={tocarBarra} onkeydown={() => {}} />

@@ -38,7 +38,7 @@
     {/if}
     <div class="ja-palpites">
       {#each ordenados as p (p.id)}
-        <div class="ja-palpite" data-certo={p.id === s.quebra.segredo || undefined}><span class="ja-palpite-nome">{pais(p.id).nome}</span><span class="ja-palpite-valor">{p.id === s.quebra.segredo ? 'é este!' : `${p.km.toLocaleString('pt-BR')} km`}</span>{#if p.id !== s.quebra.segredo}{@const r = rumo(pais(p.id).latlon, pais(s.quebra.segredo).latlon)}<span class="ja-rumo"><span class="ja-seta" aria-hidden="true">{seta(r)}</span>{cardeal(r)}</span>{/if}</div>
+        <div class="ja-palpite" data-certo={p.id === s.quebra.segredo || undefined}><span class="ja-palpite-nome">{pais(p.id).nome}</span><span class="ja-palpite-valor">{p.id === s.quebra.segredo ? 'é este!' : `${p.km.toLocaleString('pt-BR')} km`}</span>{#if p.id !== s.quebra.segredo}{const r = $derived(rumo(pais(p.id).latlon, pais(s.quebra.segredo).latlon))}<span class="ja-rumo"><span class="ja-seta" aria-hidden="true">{seta(r)}</span>{cardeal(r)}</span>{/if}</div>
       {/each}
     </div>
   {/if}

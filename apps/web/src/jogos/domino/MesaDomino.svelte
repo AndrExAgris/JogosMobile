@@ -44,7 +44,7 @@
 <div class="ja-domino">
   <div class="ja-domino-outros" style="--n:{outros.length}">
     {#each outros as j (j)}
-      {@const m = e.maos[j]}
+      {const m = $derived(e.maos[j])}
       <div class="ja-domino-jogador" data-vez={(e.vez === j && e.vencedor === null) || undefined} data-parceiro={(e.duplas && lado(j) === lado(eu)) || undefined} data-fora={e.fora?.includes(j) || undefined}>
         <span class="ja-domino-nome">{nomes[j]}</span>
         <span class="ja-domino-info"><Icone nome="square" pequeno />{typeof m === 'number' ? m : m.length}{#if !e.duplas}<span>· {e.pontos[j]} pts</span>{/if}</span>
@@ -83,7 +83,7 @@
     {/if}
     <div class="ja-domino-mao" data-ativo={ativo || undefined} role="group" aria-label="Suas pedras ({somaPedras(mao)} pontos)">
       {#each mao as p, i (`${p[0]}-${p[1]}`)}
-        {@const serve = ativo && ladosValidos(e, p).length > 0}
+        {const serve = $derived(ativo && ladosValidos(e, p).length > 0)}
         <button type="button" class="ja-domino-pedra" data-serve={serve || undefined} data-escolhida={escolhendo === i || undefined} disabled={!serve}
           aria-label="Pedra {p[0]} e {p[1]}" onclick={() => tocar(i)}>
           <PedraDomino a={p[0]} b={p[1]} />

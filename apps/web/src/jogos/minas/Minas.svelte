@@ -378,9 +378,9 @@
           data-fim={acabou ? estado.resultado : undefined}
         >
           {#each estado.casas as c, i (i)}
-            {@const aberta = c === ABERTA}
-            {@const mina = estado.tabuleiro.length > 0 && estado.tabuleiro[i] === 1}
-            {@const n = aberta && !mina ? numero(estado, i) : 0}
+            {const aberta = $derived(c === ABERTA)}
+            {const mina = $derived(estado.tabuleiro.length > 0 && estado.tabuleiro[i] === 1)}
+            {const n = $derived(aberta && !mina ? numero(estado, i) : 0)}
             <button
               type="button"
               class="ja-minas-casa"

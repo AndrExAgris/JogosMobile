@@ -97,7 +97,7 @@
         <button class="botao botao-primario ja-botao-alto ja-botao-largo" type="button" onclick={sortear}><Icone nome="dice" /><span>Sortear</span></button>
       </div>
     {:else if atual}
-      {@const m = infoModo(atual.modo)}
+      {const m = $derived(infoModo(atual.modo))}
       {#if etapa === 'oculto'}
         <button class="ja-cartao-segredo" type="button" onclick={() => { etapa = 'vendo'; vibrar(15); }}>
           <span class="ja-segredo-jogador"><Icone nome={m.icone} pequeno />{m.nome}</span>

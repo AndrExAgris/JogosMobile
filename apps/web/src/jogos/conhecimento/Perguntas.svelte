@@ -94,7 +94,7 @@
   {/snippet}
   {#snippet centro()}{#if s.estado && s.quebra?.jogadores === 1}<span class="ja-placar-item"><span class="ja-numero">{s.estado.pontos[0]}</span> pontos</span>{/if}{/snippet}
   {#if s.estado && s.quebra && !s.terminou}
-    {@const e = s.estado}
+    {const e = $derived(s.estado)}
     {#if s.quebra.jogadores > 1}<Jogadores nomes={nomes} vez={e.vez} pontos={e.pontos} />{/if}
     {#if !e.pergunta}
       <p class="ja-dica">{s.quebra.jogadores > 1 ? `Jogador ${e.vez + 1}, escolha` : 'Escolha'} uma categoria:</p>

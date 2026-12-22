@@ -56,7 +56,7 @@
 
 <Casca sessao={s} titulo="Paciência" comoJogar={COMO} opcoes={OPCOES} aoEscolher={(id) => s.comecar(id, OPCOES.find((o) => o.id === id)!.titulo, () => ({ quebra: { virar: Number(id) }, estado: novaPaciencia(sementeNova(), Number(id) as 1 | 3) }))} tituloEscolha="Como virar o monte?">
   {#if s.estado}
-    {@const e = s.estado}
+    {const e = $derived(s.estado)}
     {#if travada}
       <div class="aviso ja-aviso-jogo" data-tipo="aviso" role="alert">
         <Icone nome="alert-triangle" />
@@ -73,7 +73,7 @@
         <Carta carta={e.estoque.length ? e.estoque[e.estoque.length - 1] : null} vazia="↻" rotulo={e.estoque.length ? `Monte, ${e.estoque.length} cartas` : 'Virar o descarte de volta'} aoTocar={() => !s.terminou && s.mudar(comprar(e))} />
         <div class="ja-descarte" style="--n:{Math.min(e.virar, e.descarte.length)}">
           {#each e.descarte.slice(-e.virar) as c, k (`${c.n}-${c.v}`)}
-            {@const topo = k === Math.min(e.virar, e.descarte.length) - 1}
+            {const topo = $derived(k === Math.min(e.virar, e.descarte.length) - 1)}
             <Carta carta={c} livre={topo} selecionada={topo && selecionada({ tipo: 'descarte' })} aoTocar={() => topo && tocar({ tipo: 'descarte' })} />
           {/each}
         </div>
@@ -88,7 +88,7 @@
       </div>
       <div class="ja-mesa-colunas">
         {#each e.colunas as col, i (i)}
-          {@const d = deslocamentos(col)}
+          {const d = $derived(deslocamentos(col))}
           <div class="ja-pilha-col" style="height:calc(var(--carta-a) * {alturaColuna(col)})">
             {#if !col.length}<Carta vazia="K" rotulo="Coluna vazia" aoTocar={() => tocarVazia('coluna', i)} />{/if}
             {#each col as c, k (`${c.n}-${c.v}-${k}`)}

@@ -41,7 +41,7 @@
       <input class="interruptor" type="checkbox" role="switch" bind:checked={mostrarTodos}>
     </label>
     {#each grupos as g (g.id)}
-      {@const lista = mostrarTodos ? g.jogos : g.jogos.filter((j) => j.partidas > 0)}
+      {const lista = $derived(mostrarTodos ? g.jogos : g.jogos.filter((j) => j.partidas > 0))}
       {#if lista.length}
         <section class="ja-grupo" aria-labelledby="e-{g.id}">
           <h2 class="grupo-config-titulo" id="e-{g.id}">{g.nome}</h2>

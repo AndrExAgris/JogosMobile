@@ -32,8 +32,8 @@
   {#each Array(LINHAS) as _, l (l)}
     <span class="ja-cores-rotulo">{LETRAS[l]}</span>
     {#each Array(COLUNAS) as _, c (c)}
-      {@const i = l * COLUNAS + c}
-      {@const ms = porCasa.get(i)}
+      {const i = $derived(l * COLUNAS + c)}
+      {const ms = $derived(porCasa.get(i))}
       <button type="button" class="ja-cores-casa" style="background: {CORES[i]}" disabled={!interativo}
         data-anel={anel(i) || undefined} data-alvo={alvo === i || undefined} data-escolhida={escolhida === i || undefined}
         aria-label="Casa {nomeCasa(i)}{ms ? `, ${ms.map((m) => m.rotulo).join(', ')}` : ''}" onclick={() => aoTocar?.(i)}>

@@ -68,7 +68,7 @@
     <div class="ja-centro">
       <div class="ja-tab ja-tab-grade ja-xadrez" style="--ja-colunas:8">
         {#each ordem as i (i)}
-          {@const p = s.estado.casas[i]}
+          {const p = $derived(s.estado.casas[i])}
           <button
             type="button"
             class="ja-tab-casa"

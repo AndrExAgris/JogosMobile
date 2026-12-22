@@ -82,7 +82,7 @@
         <span class="ja-truco-valor">Vale {e.valor}</span>
         <span class="ja-truco-rodadas" aria-label="Rodadas">
           {#each [0, 1, 2] as k (k)}
-            {@const r = e.rodadas[k]}
+            {const r = $derived(e.rodadas[k])}
             <span class="ja-truco-rodada" data-r={r === undefined ? undefined : r === -1 ? 'empate' : r === meu ? 'nos' : 'eles'}></span>
           {/each}
         </span>
@@ -134,7 +134,7 @@
           <button class="botao botao-primario" type="button" onclick={() => agir({ tipo: 'onze', joga: true })}><Icone nome="cards" /><span>Jogar (vale 3)</span></button>
         </div>
       {:else if e.pedido}
-        {@const prox = proximoValor(e.pedido.valor)}
+        {const prox = $derived(proximoValor(e.pedido.valor))}
         <div class="ja-cassino-botoes">
           <button class="botao" type="button" onclick={() => agir({ tipo: 'correr' })}><Icone nome="run" /><span>Correr</span></button>
           {#if prox}<button class="botao" type="button" onclick={() => agir({ tipo: 'aumentar' })}><Icone nome="arrow-up" /><span>{NOME_PEDIDO[prox]}!</span></button>{/if}

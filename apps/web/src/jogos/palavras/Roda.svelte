@@ -123,7 +123,7 @@
 <Casca sessao={s} titulo="Roda de Letras" comoJogar={COMO} opcoes={OPCOES} aoEscolher={(id) => s.comecar(id, OPCOES.find((o) => o.id === id)!.titulo, () => { const r = gerarRoda(Number(id) as 4 | 5 | 6, sementeNova()); return { quebra: r, estado: { achadas: [], bonus: [], letras: r.letras, dicas: 0 } }; })} semDesfazer textoFim={s.estado ? `${s.estado.bonus.length} palavras bônus, ${s.estado.dicas} dicas.` : ''}>
   {#snippet faixa()}{#if s.estado && s.quebra}<span class="ja-placar-item"><span class="ja-numero">{s.estado.achadas.length}</span> / {s.quebra.palavras.length}</span>{/if}{/snippet}
   {#if s.estado && s.quebra}
-    {@const e = s.estado}
+    {const e = $derived(s.estado)}
     <div class="ja-roda-palavras">
       {#each s.quebra.palavras as p (p)}
         <div class="ja-roda-palavra" aria-label={e.achadas.includes(p) ? p : `${p.length} letras`}>
@@ -149,7 +149,7 @@
           {/if}
         </svg>
         {#each e.letras as l, i (i)}
-          {@const [x, y] = posLetra(i, e.letras.length)}
+          {const [x, y] = $derived(posLetra(i, e.letras.length))}
           <button type="button" class="ja-roda-letra" data-usada={atual.includes(i) || undefined} style="left:{x}%;top:{y}%" tabindex="-1" aria-hidden="true">{l}</button>
         {/each}
       </div>

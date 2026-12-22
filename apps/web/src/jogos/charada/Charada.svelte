@@ -157,8 +157,8 @@
 
 <!-- Símbolo de um valor: emoji, quadradinho de cor ou nome (inicial no tabuleiro, nome inteiro no resto). -->
 {#snippet marcaValor(c: number, v: number, inteiro: boolean)}
-  {@const cat = q!.categorias[c]}
-  {@const sb = simbolo(cat.nome, cat.valores[v])}
+  {const cat = $derived(q!.categorias[c])}
+  {const sb = $derived(simbolo(cat.nome, cat.valores[v]))}
   {#if sb.tipo === 'emoji'}<span class="ja-ch-emoji" aria-hidden="true">{sb.texto}</span>
   {:else if sb.tipo === 'cor'}<span class="ja-ch-cor" style="--c:{sb.cor}" aria-hidden="true"></span>
   {:else}<span class="ja-ch-nome" aria-hidden="true">{inteiro ? sb.texto : sb.curto}</span>{/if}
@@ -169,7 +169,7 @@
 {/snippet}
 
 {#snippet marcaDica(k: number, d: Dica, usada: boolean)}
-  {@const st = avaliarDica(q!.casas, d, s.estado!.atrib)}
+  {const st = $derived(avaliarDica(q!.casas, d, s.estado!.atrib))}
   <span class="ja-charada-marca" data-ok={st === true || undefined} data-erro={st === false || undefined} data-usada={usada || undefined}>
     {#if usada || st === true}<Icone nome="check" pequeno />{:else if st === false}<Icone nome="x" pequeno />{:else}{k + 1}{/if}
   </span>
@@ -177,7 +177,7 @@
 
 <Casca sessao={s} titulo="Charada de Einstein" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Nível">
   {#if q && s.estado}
-    {@const e = s.estado}
+    {const e = $derived(s.estado)}
     <!-- Tabuleiro: fica sempre à vista; só a área das dicas rola (ver .ja-jogo:has(.ja-charada-painel) no app.css). -->
     <div class="ja-charada-topo">
       <div class="ja-charada-tabela" style="--n:{q.casas};--op:{q.casas <= 4 ? 2 : 3}">
@@ -190,7 +190,7 @@
             {#if ICONE_CATEGORIA[cat.nome]}<Icone nome={ICONE_CATEGORIA[cat.nome]} />{:else}{cat.nome.slice(0, 3)}{/if}
           </button>
           {#each { length: q.casas } as _, h (h)}
-            {@const v = e.atrib[c][h]}
+            {const v = $derived(e.atrib[c][h])}
             <button type="button" class="ja-charada-celula" data-cheia={v >= 0 || undefined}
               data-selecionada={(sel?.[0] === c && sel[1] === h) || undefined}
               data-foco={(foco?.tipo === 'cat' && foco.i === c) || (foco?.tipo === 'casa' && foco.i === h) || undefined}
@@ -211,14 +211,14 @@
     </div>
 
     {#if painel === 'um' && sel}
-      {@const [c, h] = sel}
-      {@const cat = q.categorias[c]}
-      {@const v = e.atrib[c][h]}
+      {const [c, h] = $derived(sel)}
+      {const cat = $derived(q.categorias[c])}
+      {const v = $derived(e.atrib[c][h])}
       <div class="ja-charada-painel">
         <!-- Uma dica por vez: só as que faltam. -->
         <div class="ja-charada-umadica" onpointerdown={toqueDica} onpointerup={soltarDica} onpointercancel={() => (inicioToque = null)} role="group" aria-label="Dica">
           {#if dicaAtual >= 0}
-            {@const d = q.dicas[dicaAtual]}
+            {const d = $derived(q.dicas[dicaAtual])}
             <button class="ja-charada-seta" type="button" aria-label="Dica anterior" disabled={tamanhoDaFila < 2} onclick={() => passarDica(-1)}><Icone nome="chevron-left" /></button>
             <div class="ja-charada-dica ja-charada-dica-unica" data-foco={relacionada(d) || undefined}>
               {@render marcaDica(dicaAtual, d, cumpridas.has(dicaAtual))}
@@ -268,8 +268,8 @@
         {#if !sel}<p class="ja-dica ja-charada-aviso">Toque numa célula do tabuleiro para preencher.</p>{/if}
         <ol class="ja-charada-dicas">
           {#each ordemDicas as k (k)}
-            {@const d = q.dicas[k]}
-            {@const usada = cumpridas.has(k)}
+            {const d = $derived(q.dicas[k])}
+            {const usada = $derived(cumpridas.has(k))}
             <li class="ja-charada-dica" animate:flip={{ duration: 250 }} data-riscada={usada || undefined} data-foco={relacionada(d) || undefined}>
               {@render marcaDica(k, d, usada)}
               {@render textoDaDica(d)}
