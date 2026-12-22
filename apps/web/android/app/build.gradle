@@ -1,5 +1,8 @@
 apply plugin: 'com.android.application'
-apply plugin: 'org.jetbrains.kotlin.android'
+
+def androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
+def androidxCoordinatorLayoutVersion = rootProject.ext.androidxCoordinatorLayoutVersion
+def coreSplashScreenVersion = rootProject.ext.coreSplashScreenVersion
 
 android {
     namespace = "io.github.andrexagris.jogosabertos"
@@ -7,6 +10,8 @@ android {
     defaultConfig {
         applicationId "io.github.andrexagris.jogosabertos"
         minSdkVersion rootProject.ext.minSdkVersion
+        // Fica no 36 (o Capacitor 9 seguiria o compileSdk 37): no 37 o Android passa a pedir
+        // permissão de rede local, que a sala multiplayer usa.
         targetSdkVersion rootProject.ext.targetSdkVersion
         // No CI, a versão vem da tag (ex.: v1.2.3 vira versionName 1.2.3 e versionCode 10203).
         versionCode = Integer.parseInt((project.findProperty('versionCode') ?: '1').toString())
@@ -44,12 +49,6 @@ kotlin {
     jvmToolchain(21)
 }
 
-repositories {
-    flatDir{
-        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
-    }
-}
-
 dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
     implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
@@ -58,7 +57,6 @@ dependencies {
     implementation project(':capacitor-android')
     // Servidor WebSocket da sala multiplayer (MIT).
     implementation 'org.java-websocket:Java-WebSocket:1.6.0'
-    implementation project(':capacitor-cordova-android-plugins')
 }
 
 apply from: 'capacitor.build.gradle'

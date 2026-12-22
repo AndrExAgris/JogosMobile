@@ -14,6 +14,8 @@ const config: CapacitorConfig = {
     // Teclado do sistema: a janela encolhe quando ele abre (inclusive com a tela de ponta a ponta do
     // Android 15+), para os botões presos ao pé da tela ficarem logo acima dele, nunca atrás.
     Keyboard: { resize: 'native', resizeOnFullScreen: true },
+    // Margens das barras do sistema pelo CSS (env(safe-area-inset-*)), como no Capacitor 8.
+    SystemBars: { insetsHandling: 'css' },
   },
 };
 

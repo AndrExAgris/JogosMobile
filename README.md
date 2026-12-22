@@ -70,7 +70,7 @@ make test        # testes dos núcleos (Vitest)
 make lint        # ESLint
 make typecheck   # TypeScript e svelte-check
 make build       # build web em apps/web/dist (base do APK e da versão de testes)
-make apk         # APK de debug (precisa do Android SDK e do Node 22)
+make apk         # APK de debug (precisa do Android SDK e do Node 24)
 ```
 
 Estrutura:

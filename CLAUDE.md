@@ -36,7 +36,7 @@ Uso pessoal, código aberto sob GPL-3.0.
 | Idioma | Só português do Brasil (interface, textos, README, mensagens de commit podem ser em português) |
 | Stack | TypeScript + Vite + Svelte; PWA; monorepo com pnpm workspaces |
 | UI | Design system **Open Design 2**, do repositório [AndrExAgris/OpenDesign](https://github.com/AndrExAgris/OpenDesign). Sem Ionic, sem outro kit de componentes |
-| Android | Capacitor 8 (minSdk 24, target SDK 36). APK universal, sem divisão por ABI |
+| Android | Capacitor 9 (minSdk 26, compileSdk 37, target SDK 36: o 37 pediria permissão de rede local). APK universal, sem divisão por ABI |
 | Hospedagem | Só arquivos estáticos no GitHub Pages. O Docker (nginx, compose e alvos do Makefile) saiu em 05/12/2026 |
 | Progresso | Salvo no aparelho (IndexedDB), com exportar e importar em arquivo |
 | Backend | Nenhum. Versão web estática no GitHub Pages (push na main) |
@@ -122,7 +122,7 @@ Estados de célula nos puzzles:
 | --- | --- |
 | Galaxy S20 FE | Última versão: Android 13. É o limite inferior |
 | Galaxy A24 | Android 16 |
-| Capacitor 8 | minSdk 24, target SDK 36, WebView Chrome 60+ |
+| Capacitor 9 | minSdk 26 (Android 8), target SDK 36 |
 | Tamanho do APK | Meta: 10 a 20 MB com tudo dentro (offline) |
 | Distribuição | Releases do GitHub; o Obtainium lê a tag e baixa o `.apk` anexado |
 
@@ -294,7 +294,7 @@ Revisão geral para publicar feita em 22/12/2026 (v0.32.0; tag `pre-limpeza` mar
 
 - Catálogo: 76 jogos em 11 categorias, mais De 1 a 10 e Cidade Dorme só no multiplayer. Registro em `apps/web/src/jogos/registro.ts`.
 - Site de testes: https://andrexagris.github.io/JogosMobile/ (GitHub Pages, push na main). APK: tag `vX.Y.Z` → `.github/workflows/release.yml` (versionCode = X·10000 + Y·100 + Z), assinado com os secrets do repositório, R8 ligado.
-- `cap sync` e `make apk` precisam do Node 22 (o Capacitor CLI recusa o 20).
+- `cap sync` e `make apk` precisam do Node 24 (o Capacitor 9 CLI recusa versões anteriores).
 
 Peças importantes do código:
 

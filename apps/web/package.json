@@ -13,8 +13,8 @@
     "test": "vitest run --passWithNoTests"
   },
   "devDependencies": {
-    "@capacitor/android": "8.6.2",
-    "@capacitor/cli": "8.6.2",
+    "@capacitor/android": "9.2.0",
+    "@capacitor/cli": "9.2.0",
     "@sveltejs/vite-plugin-svelte": "7.4.0",
     "@types/node": "^22.20.5",
     "@types/sql.js": "^1.16.1",
@@ -26,12 +26,12 @@
     "workbox-window": "^7.4.1"
   },
   "dependencies": {
-    "@capacitor/app": "^8.1.2",
-    "@capacitor/core": "8.6.2",
-    "@capacitor/filesystem": "^8.1.5",
-    "@capacitor/haptics": "^8.0.2",
-    "@capacitor/keyboard": "8.0.6",
-    "@capacitor/share": "^8.0.3",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "9.2.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/keyboard": "9.0.0",
+    "@capacitor/share": "^9.0.3",
     "@ja/contrato": "workspace:*",
     "@ja/geo": "workspace:*",
     "@ja/multi": "workspace:*",

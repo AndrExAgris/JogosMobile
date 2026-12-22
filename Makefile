@@ -23,7 +23,7 @@ typecheck: ## Checagem de tipos
 build: ## Build do app web em apps/web/dist
 	$(PNPM) build
 
-apk: ## APK de debug (precisa do Android SDK e do Node 22)
+apk: ## APK de debug (precisa do Android SDK e do Node 24)
 	$(PNPM) --filter @ja/web cap:sync
 	cd apps/web/android && ./gradlew assembleDebug
 	@echo "APK em apps/web/android/app/build/outputs/apk/debug/app-debug.apk"
