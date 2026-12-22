@@ -58,3 +58,69 @@ otqa:965d8cd12b|3|Yo-Yo Ma é considerado um dos maiores músicos do mundo em qu
 otqa:8132c1c874|4|Em qual musical Eliza Doolittle canta "The Rain in Spain"?|My Fair Lady|Cats|O Fantasma da Ópera|A Noviça Rebelde
 @tema teatro-e-musicais
 otqa:588d92233e|5|Qual destes gregos NÃO foi autor de teatro?|Tirteu|Ésquilo|Sófocles|Aristófanes
+@categoria ciencia
+@tema biologia
+otqa:be8dce0d96|5|Qual espécie humana extinta, de baixa estatura, ganhou o apelido de "hobbit"?|Homo floresiensis|Homo erectus|Homo habilis|Homo neanderthalensis
+otqa:6a168e45f9|5|Qual espécie humana extinta tem um nome que quer dizer "homem trabalhador" em grego?|Homo ergaster|Homo habilis|Homo erectus|Homo sapiens
+otqa:3c58ff1667|5|O que quer dizer "Pithecanthropus", em grego?|Homem-macaco|Homem das cavernas|Homem ereto|Homem sábio
+otqa:9d174de73c|3|O que quer dizer "sapiens", do latim, no nome da nossa espécie?|Sábio|Que anda em pé|Humano|Mamífero
+@categoria variedades
+@tema mitologia
+otqa:123d0eadce|3|Na mitologia grega, qual deus é responsável pelo amor e pelo desejo?|Eros|Ares|Apolo|Hermes
+otqa:c8cf131473|3|Que tipo de criatura é o leprechaun, da mitologia irlandesa?|Uma fada|Um gigante|Um dragão|Um demônio
+otqa:4970ff46ba|5|Segundo a mitologia irlandesa, qual é o ofício dos leprechauns?|Fazer sapatos|Fazer trevos|Fazer cerveja|Fazer joias
+otqa:b788d144b9|1|Na mitologia grega, o minotauro era metade homem e metade o quê?|Touro|Cavalo|Leão|Bode
+otqa:cc6aba6436|2|Qual cão de três cabeças guardava a entrada do mundo dos mortos, na mitologia grega?|Cérbero|Hidra|Esfinge|Quimera
+otqa:901afc7ebc|4|Qual deus egípcio do caos matou o irmão Osíris?|Seth|Hórus|Anúbis|Rá
+otqa:95c6cdcf4b|5|Segundo a mitologia grega, Dioniso era filho de Zeus e de qual mortal?|Sêmele|Medeia|Leda|Dânae
+otqa:6bd1539c9f|3|Como se chamam as criaturas metade homem e metade bode que acompanhavam Dioniso?|Sátiros|Centauros|Faunos alados|Ciclopes
+otqa:681bfab6a2|4|Na mitologia grega, como se chamava a estátua por quem Pigmalião se apaixonou e que virou mulher?|Galateia|Pandora|Afrodite|Psiquê
+otqa:ba7a7efd04|5|Segundo a mitologia grega, qual gigante de bronze, considerado o primeiro robô, foi feito por Hefesto para proteger Creta?|Talos|Argos|Polifemo|Atlas
+otqa:90d744330a|5|Qual deusa nórdica guarda as maçãs douradas da juventude eterna?|Idun|Freya|Frigg|Hel
+otqa:5bfa0628ce|4|Segundo a lenda, qual cidade da Polônia tem o nome de um herói que derrotou um dragão?|Cracóvia|Varsóvia|Gdańsk|Poznań
+otqa:f7d48805d7|5|Qual destes animais não era sagrado para Afrodite?|Pavão|Pomba|Cisne|Golfinho
+@tema curiosidades
+otqa:46ef019994|3|Segundo as tradições indianas, quantos são os chakras principais?|7|5|9|12
+otqa:1d30f86905|4|No desenho da figura humana, a pessoa inteira costuma ter quantas cabeças de altura?|8|6|10|12
+otqa:6cfbb0e395|4|Qual rei da Pérsia, que invadiu a Grécia, reinou de 486 a 465 a.C.?|Xerxes|Dario|Ciro|Artaxerxes
+otqa:03c4cf5d99|3|O que é o zoroastrismo?|Uma religião da antiga Pérsia|Uma escola de filosofia grega|Uma ciência dos astros|Um estilo de arte
+otqa:bacef9ad3c|4|Um sinófilo é apaixonado pela cultura de qual país?|China|Japão|França|Índia
+otqa:230fac736c|4|O filelenismo é a paixão pela cultura de qual povo?|Grego|Chinês|Japonês|Alemão
+otqa:cc36bd3beb|5|Como se chama a paixão exagerada por gatos?|Ailurofilia|Cinofilia|Apiofilia|Coulrofilia
+otqa:9dac2fd8b9|5|A tricofilia é a atração por quê?|Cabelo|Escuro|Insetos|Dor
+@categoria sociedade
+@tema linguas
+otqa:8a342118f1|4|Num debate, como se chama o argumento que ataca a pessoa em vez da ideia?|Ad hominem|Ad infinitum|Ad hoc|Ad libitum
+otqa:e710bf0b80|4|Como se chama a etiqueta dentro de um livro com o nome do dono?|Ex-líbris|Ad litteram|In libro|Ex-voto
+otqa:4853310a0b|3|Qual destas expressões francesas quer dizer "na moda"?|À la mode|À propos|À la carte|À gogo
+otqa:3faba92c38|2|O que é um aperitivo?|Uma bebida antes da refeição|A sobremesa|O prato principal|Um palpite
+otqa:61e2177fcb|4|O que quer dizer, literalmente, a expressão francesa "vis-à-vis"?|Cara a cara|Eu te vejo|Lado a lado|De volta
+otqa:6cb94f420d|2|Como se diz "bombeiro" em espanhol?|Bombero|Ebanista|Banquero|Botánico
+otqa:d05f07c588|4|Como se diz "prefeito" em espanhol?|Alcalde|Clérigo|Tabernero|Regidor
+otqa:50d3e0b8d9|1|Como se diz "padeiro" em espanhol?|Panadero|Carpintero|Marinero|Cerrajero
+otqa:b04e2680b9|1|Como se diz "pescador" em espanhol?|Pescador|Florista|Cartero|Herrero
+otqa:a8a17e5dea|3|Como se diz "treinador" em espanhol?|Entrenador|Enfermero|Dentista|Abogado
+otqa:90f79dd934|3|O que quer dizer "cuchara", em espanhol?|Colher|Faca|Garfo|Prato
+otqa:c5b2dadd8d|3|Qual é o equivalente em português do nome espanhol Guillermo?|Guilherme|Jorge|Gilberto|Tiago
+otqa:f3b7a7ad4b|1|Como se diz "gato" em francês?|Chat|Chien|Oiseau|Cheval
+otqa:31328d6dbc|2|Contando em francês: un, deux, trois, quatre... Qual é o próximo?|Cinq|Six|Huit|Dix
+otqa:6cd9709373|3|Como se diz "xícara" em francês?|Tasse|Fourchette|Assiette|Cuillère
+otqa:b267f08e5e|2|O que Júlio César quis dizer com "Veni, vidi, vici"?|Vim, vi e venci|Vencer é ver-se vencendo|Venha ver a vitória|Vi, venci e voltei
+otqa:ae3a0a0534|4|O que quer dizer "vir", em latim (de onde vem "viril")?|Homem|Vírus|Força|Inimigo
+otqa:104ed1c464|4|Como se traduz o latim "Nemo sine vitio est"?|Ninguém é sem defeito|Errar é humano|Ninguém é juiz em causa própria|A virtude está no meio
+otqa:0f6405903e|5|Em que ocasião cabe dizer "Nunc est bibendum" ("agora é hora de beber")?|Numa festa|Num tribunal|Numa missa|Num velório
+otqa:7b64294320|5|Em qual país da África o espanhol é língua oficial?|Guiné Equatorial|Angola|Marrocos|Nigéria
+otqa:2a846784ea|4|Depois do latim, qual língua mais deixou palavras no espanhol (e no português), como "azeite" e "almofada"?|Árabe|Grego|Persa|Turco
+@categoria artes
+@tema pintura
+otqa:08a1c34042|5|Qual pintor do Renascimento começou como aprendiz de ourives?|Sandro Botticelli|Rafael|Leonardo da Vinci|Ticiano
+otqa:cbd0e928f1|4|"O Nascimento de Vênus", "A Anunciação" de Leonardo e "Medusa" de Caravaggio têm o que em comum?|Estão na Galeria Uffizi, em Florença|São de Botticelli|Estão no Louvre|Foram roubadas
+otqa:32b656c499|5|Qual estátua de bronze de Donatello foi a primeira escultura em pé sem apoio desde a Antiguidade?|Davi|Moisés|Perseu|São Jorge
+otqa:9522a2d29f|3|Qual estilo de arte mostra o objeto de vários pontos de vista ao mesmo tempo, em formas geométricas?|Cubismo|Impressionismo|Surrealismo|Barroco
+otqa:6ced63e5e4|4|Qual destes não é um movimento da história da arte?|Sub-realismo|Bauhaus|Dadaísmo|Rococó
+@tema musica
+otqa:5ff4fea930|3|Qual banda criou a ópera-rock "Tommy"?|The Who|The Rolling Stones|The Beatles|Pink Floyd
+otqa:8bfd529a13|4|Em qual país nasceu o tango?|Argentina|Espanha|Cuba|Itália
+@tema cinema
+otqa:b92cced16a|4|Quem ganhou o Oscar como Effie White em "Dreamgirls" (2006)?|Jennifer Hudson|Beyoncé|Jennifer Lopez|Whitney Houston
+otqa:c3fb25c83a|5|Qual Tom fez o Doctor Who mais famoso da série britânica, nos anos 1970?|Tom Baker|Tom Hanks|Tom Jones|Tom Hardy

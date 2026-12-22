@@ -44,3 +44,255 @@ otqa:e0af80d14d|2|Pong, o primeiro videogame de sucesso comercial, imita qual jo
 otqa:9ab7d7ac79|5|No bridge, como se chama fazer todas as treze vazas?|Grand slam|Small slam|Bate|Capote
 otqa:2cb84a8cf3|4|"Beleaguered Castle" é uma variante de que tipo de jogo de cartas?|Paciência|Pôquer|Buraco|Truco
 otqa:9e45cdf6e6|5|Qual jogo de cartas inglês, inventado pelo poeta John Suckling, é marcado num tabuleiro com pinos?|Cribbage|Canastra|Bridge|Whist
+@categoria sociedade
+@tema gastronomia
+otqa:161e88ce52|3|Qual prato húngaro, cujo nome quer dizer "vaqueiro", leva carne de boi, cebola, pimentão e páprica?|Gulache|Strogonoff|Moussaka|Paella
+otqa:77bf0b206e|4|A mamaliga, prato típico da Romênia feito de fubá cozido, é parecida com qual prato italiano?|Polenta|Risoto|Nhoque|Lasanha
+otqa:2cb2860e03|4|Qual prato francês leva vitela, cebola e cogumelos num molho branco?|Blanquette de veau|Suflê|Pot-au-feu|Coq au vin
+otqa:e4f5e451ad|4|Qual era o nome da bebida que astecas e maias faziam com as sementes de cacau?|Xocoatl|Gianduia|Theobroma|Pulque
+otqa:b34e2713eb|3|Qual tipo de chocolate é feito com manteiga de cacau, mas sem a massa (os sólidos) do cacau?|Chocolate branco|Chocolate amargo|Chocolate meio amargo|Chocolate ao leite
+otqa:e78326cb34|3|Uma vaca lilás é o símbolo de qual marca de chocolate, criada na Suíça em 1901?|Milka|Nestlé|Lindt|Toblerone
+otqa:b4e8647785|3|Como se chama o processo que espalha a gordura por igual no leite, para ela não subir como nata?|Homogeneização|Pasteurização|Fortificação|Esterilização
+otqa:2e92257b2c|2|O mascarpone, queijo cremoso italiano, é ingrediente tradicional de qual sobremesa em camadas?|Tiramisu|Pudim|Pavê de chocolate|Panna cotta
+otqa:84ad3d7f23|3|Qual doce de amêndoa moída com açúcar, muito comum na Áustria e na Alemanha, às vezes vem coberto de chocolate?|Marzipã|Strudel|Sachertorte|Pão de mel
+otqa:e8cca0e047|3|Em qual país se acredita que a batata frita foi inventada?|Bélgica|França|Estados Unidos|Holanda
+otqa:d0c3cebe9b|3|Como se chama a sopa russa tradicional feita com beterraba?|Borscht|Gaspacho|Goulash|Minestrone
+otqa:4ade3a3f29|3|Qual queijo grego é feito com leite de ovelha, às vezes misturado com o de cabra?|Feta|Pecorino|Gorgonzola|Brie
+otqa:54d5342adc|2|Qual prato da Áustria é uma fatia fina de vitela empanada em farinha, ovo e farinha de rosca?|Wiener Schnitzel|Currywurst|Strudel|Eisbein
+otqa:3be670416a|1|O risoto, feito com arroz especial e servido com queijo ou frutos do mar, vem de qual país?|Itália|Espanha|Grécia|Portugal
+otqa:548fb39239|3|Quais são os ingredientes principais do gaspacho, a sopa fria espanhola?|Tomate, pão amanhecido, alho, azeite e vinagre|Feijão, cebola, hortelã e cenoura|Carne, cebola, pimentão e páprica|Beterraba, repolho e batata
+otqa:d6284ed82a|4|Em qual país surgiu o restaurante como conhecemos hoje?|França|Inglaterra|Itália|Alemanha
+otqa:069eebd33d|4|Como se chama o chef que comanda a cozinha de um restaurante?|Chef de cuisine|Sous chef|Chef de partie|Commis
+otqa:4615bc2fdf|5|Em qual país começou a primeira fabricação industrial de queijo, em 1815?|Suíça|Dinamarca|França|Áustria
+otqa:bbbd146943|3|Qual destes é um queijo duro?|Emmental|Requeijão|Ricota|Cottage
+otqa:6541b58fed|5|Em qual destes países é comum comer pipoca com vinagre?|Suécia|França|Itália|Bélgica
+@tema costumes
+otqa:f10e0d1151|4|No século XVII, os bulbos de qual flor ficaram tão caros na Holanda que o episódio virou a primeira bolha especulativa da história?|Tulipa|Rosa|Orquídea|Lírio
+otqa:372d5064cb|4|A gipsofila, flor branca e miúda muito usada em buquês, é conhecida no Brasil por qual nome?|Mosquitinho|Margarida|Copo-de-leite|Cravo
+otqa:6367f5559e|1|Quantos animais (signos) tem o horóscopo chinês?|12|10|24|6
+otqa:46e6e810cb|2|No horóscopo chinês, o signo de cada pessoa depende de quê?|Do ano de nascimento|Do mês de nascimento|Da hora de nascimento|Do dia de nascimento
+otqa:9c1a8ecfa2|3|Qual signo do horóscopo chinês é considerado o mais poderoso e de mais sorte?|Dragão|Galo|Boi|Tigre
+otqa:e59ca3a50d|3|No feng shui, como se chama a energia vital que circula pelos ambientes?|Chi|Yin|Karma|Mana
+otqa:9e22ed7f20|3|Qual flor das montanhas é a flor nacional da Suíça e da Áustria?|Edelvais|Petúnia|Lírio|Tulipa
+otqa:543519644a|4|A flor nacional da Venezuela pertence a qual família de plantas, com mais de 25 mil espécies?|Orquídea|Peônia|Camélia|Magnólia
+otqa:d0b8fbf455|4|Qual flor, nativa do México, é a flor nacional do país e só chegou à Europa no fim do século XVIII?|Dália|Lilás|Íris|Rosa
+otqa:15ab1b5e7e|2|Qual flor aquática, ligada ao budismo, é a flor nacional da Índia?|Lótus|Camomila|Dália|Papoula
+otqa:2202ef4d41|4|Qual flor amarela, ligada ao mito de Narciso, é a flor nacional do País de Gales?|Narciso|Cravo|Lírio|Violeta
+otqa:9147aa8cd6|2|As matrioscas, bonecas de madeira que se encaixam umas dentro das outras, são típicas de qual país?|Rússia|Áustria|Polônia|Hungria
+otqa:ba5a5c3633|2|A Lego foi fundada em 1932 em qual país?|Dinamarca|Suécia|Alemanha|Holanda
+otqa:9a1b08f4eb|3|O coelho Pedro (Peter Rabbit), o primeiro bicho de pelúcia patenteado, saiu do livro de qual autora?|Beatrix Potter|Lewis Carroll|Enid Blyton|Roald Dahl
+otqa:1f3aecad4f|4|Qual boneca alemã inspirou Ruth Handler a criar a Barbie?|Bild Lilli|Francie|Midge|Susi
+otqa:9145963f4b|4|Qual é o nome completo da Barbie?|Barbara Millicent Roberts|Barbara Ann Roberts|Barbie Millicent Sanders|Barbara Rose Edwards
+otqa:5fede9bf5d|4|Em fevereiro de 2004, o que a Barbie e o Ken fizeram, segundo a Mattel?|Terminaram o namoro|Casaram|Tiveram um filho|Ficaram noivos
+@tema moda
+otqa:e8ce18efc5|2|Qual peça de roupa sem botão e sem gola começou como roupa de baixo, usada por baixo da camisa?|Camiseta|Colete|Regata de academia|Blusa de lã
+otqa:fd1c87854c|4|A marca de jeans Diesel foi fundada em qual país?|Itália|Espanha|Suécia|Estados Unidos
+otqa:dd6c9b2f76|1|O jeans (o tecido denim) é feito de qual fibra?|Algodão|Viscose|Seda|Lã
+otqa:4a9754e889|2|Qual estilista popularizou o "pretinho básico" nos anos 1920?|Coco Chanel|Christian Dior|Yves Saint Laurent|Vivienne Westwood
+otqa:583e6875db|3|O trilby é um tipo de quê?|Chapéu|Vestido|Sapato|Calça
+otqa:16e428c0b8|3|Qual modelo britânica ficou famosa pelos anúncios dos jeans Calvin Klein nos anos 1990?|Kate Moss|Naomi Campbell|Gisele Bündchen|Claudia Schiffer
+@tema marcas
+otqa:612381871f|2|Qual marca de tênis esportivos começou como Blue Ribbon Sports, fundada por Phil Knight e o treinador Bill Bowerman?|Nike|Adidas|Puma|Reebok
+otqa:2a3934a73c|4|O velcro foi inventado pelo engenheiro suíço Georges de Mestral em qual ano?|1948|1965|1930|1975
+otqa:ce6f13963c|2|Quem criou a tirinha "Peanuts", com Snoopy e Charlie Brown?|Charles Schulz|Jim Davis|Bill Watterson|Matt Groening
+otqa:8ba1f48d44|4|No Banco Imobiliário original (Monopoly), quantas cartas de "Sorte" há?|16|10|20|24
+@categoria artes
+@tema cinema
+otqa:3afa616d48|2|Em qual filme de 1994 o personagem principal diz que a vida é como uma caixa de chocolates?|Forrest Gump|Náufrago|A Fantástica Fábrica de Chocolate|Chocolate
+otqa:da14cd58a6|4|Em "Um Herói de Brinquedo", Arnold Schwarzenegger procura desesperado por qual boneco para o filho?|Turbo-Man|Max Steel|Comandos em Ação|Buzz Lightyear
+@tema musica
+otqa:827499089a|4|Quem compôs "Blue Suede Shoes", sucesso na voz de Elvis Presley?|Carl Perkins|Johnny Cash|Buddy Holly|Chuck Berry
+otqa:eb6c882175|2|Em que ano morreu Elvis Presley?|1977|1980|1969|1985
+@categoria sociedade
+@tema gastronomia
+otqa:c0b4257abf|5|Em que ano foi vendido o primeiro pão de forma já fatiado?|1928|1905|1945|1912
+otqa:875232618f|4|Qual destes pratos é um café da manhã tradicional japonês?|Natto (soja fermentada)|Kimchi|Pad thai|Dim sum
+otqa:edbf9c6598|3|Qual doce de chocolate tem o nome de um fungo caro que os porcos farejam debaixo da terra?|Trufa|Bombom|Bomba|Champignon
+otqa:1aecc5b52d|4|Qual líder, segundo a tradição, levava chocolate nas campanhas militares?|Napoleão|Júlio César|Alexandre, o Grande|Gengis Khan
+otqa:450d3eba84|3|No fim do século XIX, o absinto era a bebida da moda entre artistas e escritores de qual país?|França|Alemanha|Itália|Inglaterra
+otqa:877067a930|2|O que é um cappuccino?|Expresso com leite vaporizado e espuma|Café coado com leite frio|Café com chocolate e chantili|Expresso com água quente
+otqa:861aca509c|3|Em qual região do mundo o café foi preparado como bebida pela primeira vez?|Etiópia|China|Peru|Colômbia
+otqa:fa308d94e2|1|Qual destes países exporta mais café?|Brasil|Colômbia|Vietnã|Etiópia
+otqa:922209cbfb|4|Qual é o ingrediente principal do prato chinês "cabeça de leão"?|Almôndegas de porco|Repolho|Camarão|Tofu
+otqa:ecc318f853|4|A omelete norueguesa (sorvete coberto de merengue e levado ao forno) é que tipo de prato?|Sobremesa|Bebida|Salada|Sopa
+otqa:c2fa2f8e2c|4|O chá "pólvora" (gunpowder), da China, é que tipo de chá?|Chá verde|Chá preto|Chá de ervas|Chá branco
+otqa:3ebb691b9f|2|Qual salada libanesa leva salsinha, trigo para quibe, hortelã, tomate e cebolinha?|Tabule|Caprese|Caesar|Coleslaw
+otqa:b5610288e0|4|Em qual país surgiu a salada Caesar?|México|Itália|Estados Unidos|Grécia
+otqa:8213e6b747|2|Qual queijo vai na salada caprese?|Muçarela de búfala|Brie|Cheddar|Ricota
+otqa:28e24ad44d|4|O gado-gado, salada com molho de amendoim, é de qual país?|Indonésia|Índia|China|Tailândia
+otqa:3ad44e1a61|2|Como se chamam os tubos de massa recheados e cobertos com molho, assados no forno?|Canelone|Lasanha|Nhoque|Ravióli
+otqa:a38b645a89|3|Qual massa larga de ovo, cujo nome quer dizer "fitinha" em italiano, é muito comum em Roma?|Fettuccine|Penne|Fusilli|Rigatoni
+otqa:9c04a80fa2|2|Qual é o nome da massa em forma de espiral (parafuso)?|Fusilli|Penne|Farfalle|Espaguete
+otqa:5c7d6b413a|2|No Brasil e em outros países da América do Sul, qual massa se come no dia 29 de cada mês, com uma nota embaixo do prato para dar sorte?|Nhoque|Lasanha|Espaguete|Ravióli
+otqa:c3ea7a34bb|1|Em qual país acontece a Tomatina, festa em que as pessoas jogam tomates umas nas outras?|Espanha|Itália|México|Portugal
+otqa:b2acc5cc5e|1|O brócolis costuma ser confundido com qual verdura parecida?|Couve-flor|Couve-de-bruxelas|Alface|Repolho
+otqa:5218fe12d1|4|O brócolis foi cultivado primeiro em qual país, há cerca de 2 mil anos?|Itália|Bélgica|Espanha|Grécia
+otqa:fd155326c2|3|O abacaxi é nativo de qual região?|Brasil e Paraguai|Equador e Peru|Argentina e Uruguai|México e Cuba
+otqa:f1782d74e3|5|Acredita-se que a cenoura cultivada surgiu em qual país?|Afeganistão|Índia|China|Egito
+otqa:4b88f8e915|3|O betacaroteno, pigmento laranja da cenoura, vira qual vitamina no corpo humano?|Vitamina A|Vitamina C|Vitamina B12|Vitamina E
+otqa:86a7e871c6|4|Como se chama a bebida feita com metade cerveja e metade limonada?|Radler|Shandy-gaff|Michelada|Sangria
+otqa:3bede48606|5|Qual champanhe James Bond prefere em pelo menos oito filmes?|Bollinger|Dom Pérignon|Moët & Chandon|Ruinart
+otqa:bc33d512cc|5|Como se chama o fungo que, em clima úmido, murcha as uvas e é usado para fazer vinhos doces como o Sauternes?|Podridão nobre|Filoxera|Míldio|Oídio
+otqa:8bf2cc0320|3|Como se chama a ciência que estuda o vinho e sua produção?|Enologia|Ornitologia|Etiologia|Zimologia
+@tema costumes
+otqa:20ff3a851c|3|Segundo a lenda, os 12 animais do horóscopo chinês chegaram numa ordem. Qual chegou primeiro?|Rato|Boi|Tigre|Dragão
+otqa:230ae16a85|4|Qual é o último animal do ciclo de 12 anos do horóscopo chinês?|Porco (javali)|Boi|Serpente|Tigre
+otqa:158227b47f|3|Segundo a tradição chinesa, qual é o ano de mais sorte para nascer?|Ano do Dragão|Ano do Galo|Ano do Porco|Ano do Cão
+otqa:328a2a1cbd|4|No horóscopo chinês, quem nasceu em 1976, 1988 ou 2000 é de qual signo?|Dragão|Cavalo|Serpente|Coelho
+otqa:8d97c4be60|4|O chonmage, o coque no alto da cabeça usado pelos samurais e lutadores de sumô, é de qual país?|Japão|China|Coreia|Índia
+otqa:da9afcbe20|3|Qual cantora ficou conhecida pelo penteado colmeia, muito imitado?|Amy Winehouse|Beyoncé|Adele|Lady Gaga
+otqa:4ceee111be|5|Segundo as leis alimentares judaicas, quais são os únicos insetos que podem ser comidos?|Gafanhotos|Grilos|Formigas|Larvas de besouro
+@tema compras-e-negocios
+otqa:ed25a89664|2|Um shopping de qual cidade tem uma pista de esqui coberta de 400 metros?|Dubai|Denver|Oslo|Edmonton
+otqa:ddd332ec66|3|Em que ano foi criada a Coca-Cola?|1886|1920|1850|1946
+otqa:b2adf0c437|4|A Pepsi foi criada perto de qual ano?|1893|1780|1930|1960
+otqa:74750c2900|5|Em qual país europeu surgiu, por volta de 1370, o primeiro perfume moderno à base de álcool (a "Água da Hungria")?|Hungria|França|Itália|Polônia
+otqa:626edf0509|4|Qual tipo de perfume tem de 10% a 20% de essência, mais que a colônia e menos que o perfume puro?|Eau de parfum|Eau de cologne|Eau de toilette|Loção pós-barba
+otqa:0b3d9d2072|3|Qual destas marcas de cerveja não é alemã, e sim japonesa?|Kirin|Jever|Veltins|Holsten
+@tema jogos-de-mesa
+otqa:1b291cc42e|2|No vinte e um (blackjack), qual combinação de duas cartas se chama "blackjack"?|Um ás e uma carta que vale 10|Quaisquer cartas que somem 21|Dois ases|Um ás e um valete
+otqa:b96a12bbe9|4|No vinte e um dos cassinos, o que é o "sapato"?|A caixa de onde saem as cartas|A borda da mesa|O lugar das fichas|A mão do crupiê
+otqa:ea0b5df686|4|No vinte e um, quando o jogador pode fazer o "seguro"?|Quando a carta aberta da banca é um ás|Quando o jogador tem 20|Quando a banca tem 10 aberto|Quando o jogador tem dois ases
+otqa:b8aae935cf|4|Qual destes nomes não é outro nome do vinte e um (blackjack)?|Oito Maluco|Twenty-One|Vingt-et-un|Pontoon
+otqa:8b75c6fa45|4|A primeira menção escrita ao vinte e um está num conto de qual escritor?|Miguel de Cervantes|Mark Twain|Victor Hugo|Hans Christian Andersen
+otqa:5d9d4ca225|4|No xadrez, o que é uma "subpromoção"?|Promover o peão a outra peça que não a dama|Dar um cavalo de vantagem ao adversário|Voltar uma jogada|Trocar a dama por duas torres
+@categoria artes
+@tema literatura
+otqa:bc1047e1d8|2|Quem escreveu "A Fantástica Fábrica de Chocolate", do menino Charlie Bucket?|Roald Dahl|J. M. Barrie|Lewis Carroll|C. S. Lewis
+@tema musica
+otqa:f8c1ba6cb7|3|Qual banda britânica gravou "Champagne Supernova", no disco "(What's the Story) Morning Glory?"?|Oasis|Blur|The Who|The Police
+@tema pintura
+otqa:1356819494|4|Qual pintor fez "O Bebedor de Absinto" e "Mulher Bebendo Absinto", no começo do século XX?|Picasso|Van Gogh|Monet|Dalí
+@tema cinema
+otqa:419eb0a77d|5|Qual diretor fez o filme mudo "Champagne" (1928), sobre uma moça rica que precisa trabalhar quando o pai diz que perdeu tudo?|Alfred Hitchcock|Ingmar Bergman|Charles Chaplin|Fritz Lang
+@categoria ciencia
+@tema invencoes
+otqa:03165959a6|5|Qual brinquedo os astronautas da Apollo 8 levaram para o espaço em 1968?|Amoeba (Silly Putty)|Ioiô|Cubo mágico|Peão
+otqa:ac65dcabac|3|Qual brinquedo de plástico, criado em 1949, foi o primeiro anunciado na televisão?|Senhor Cabeça de Batata|Barbie|Lego|Ioiô
+otqa:994c3d8230|5|Qual foi o primeiro alimento transgênico vendido, lançado em 1994?|Tomate Flavr Savr|Milho Bt|Soja Roundup Ready|Batata NewLeaf
+@categoria sociedade
+@tema gastronomia
+otqa:6264aca880|4|Qual é o ingrediente principal do cassoulet, prato tradicional francês?|Feijão branco|Cenoura|Tomate|Batata
+otqa:c79906e6c5|3|Qual bebida alcoólica é feita com ervas, entre elas o losna (artemísia), que é amarga?|Absinto|Uísque|Rum|Gim
+otqa:1243bc7121|3|Testes genéticos mostram que a batata surgiu em qual região, hoje parte de qual país?|Peru|Colômbia|Paraguai|México
+otqa:c02a82851a|4|Segundo a história mais contada, quem inventou a batata chips, em 1853, nos Estados Unidos?|George Crum|Thomas Edison|Henry Ford|John Pemberton
+otqa:d492138775|2|De qual país vem o gulache?|Hungria|Alemanha|Rússia|Áustria
+otqa:de26d34d82|2|O minestrone, sopa italiana, é sopa de quê?|Legumes|Peixe|Cordeiro|Frango
+otqa:686f8a8e02|2|Em qual país surgiu a sopa de missô?|Japão|China|Coreia|Tailândia
+otqa:6dd89d1259|5|Qual prato chinês é feito de arroz glutinoso recheado, embrulhado em folhas de bambu e cozido no vapor?|Zongzi|Dim sum|Chop suey|Yakisoba
+otqa:db39c92ff2|4|Os ninhos de andorinha comidos como iguaria na China são feitos de quê?|Saliva do pássaro|Brotos de bambu|Gravetos e lama|Insetos secos
+otqa:e33bcb5237|2|Que tipo de queijo é o roquefort?|Queijo azul (com mofo)|Queijo fresco|Queijo de cabra cremoso|Queijo defumado
+otqa:76794be4d1|4|De qual país é o queijo Castelo Branco?|Portugal|Espanha|Itália|Brasil
+otqa:4ccbd93ce7|3|O queijo brie é feito tradicionalmente com leite de qual animal?|Vaca|Ovelha|Cabra|Búfala
+otqa:307fa6591c|3|Em qual país surgiu o queijo cheddar?|Inglaterra|Escócia|Holanda|Estados Unidos
+otqa:4d65b88596|2|Que tipo de queijo é o gorgonzola?|Queijo azul (com mofo)|Queijo branco fresco|Queijo duro de ralar|Queijo cremoso de cabra
+otqa:59f3be819e|3|De qual país é o queijo raclette, derretido e raspado sobre batatas?|Suíça|Espanha|Itália|Holanda
+otqa:1d29b02b13|2|Qual é a textura do parmesão (Parmigiano-Reggiano)?|Duro|Cremoso|Mole|Semimole
+otqa:5306bc926d|4|O queijo grana padano é feito com leite de qual animal?|Vaca|Ovelha|Cabra|Búfala
+otqa:6325bfaa77|4|De qual país é o queijo chihuahua?|México|Argentina|Espanha|Chile
+otqa:743f959802|3|O que quer dizer "barista" em italiano?|Quem trabalha no balcão de um bar|Torrador de café|Dono de cafeteria|Provador de vinho
+otqa:e36ac24675|4|Onde e quando surgiu o café expresso?|Na Itália, no começo do século XX|Em Seattle, nos anos 1970|Na França, no século XIX|Na Etiópia, na Idade Média
+otqa:fc1f9c4b18|4|Qual é o melhor sinal de um café expresso bem tirado?|A crema, a espuma dourada por cima|O aroma|A cor bem preta|A temperatura
+otqa:e6f8cc7354|4|Segundo o biólogo russo Ilya Mechnikov, o que explicava a longevidade de camponeses búlgaros?|As bactérias do iogurte|O azeite de oliva|O vinho tinto|O pão integral
+otqa:d55a57ec48|3|O morango é rico em qual vitamina?|Vitamina C|Vitamina B12|Vitamina D|Vitamina K
+otqa:0d4eada64d|2|A focaccia, pão italiano achatado, lembra qual outro prato italiano?|Pizza|Ravióli|Lasanha|Biscotti
+otqa:e4ccfcb867|4|Qual é o ingrediente principal do rendang, prato tradicional da Indonésia?|Carne|Banana|Batata|Arroz
+otqa:83bca12e83|3|O que torna único o fugu, prato japonês?|É feito de um peixe venenoso|É feito de animal em extinção|É servido vivo|É fermentado por um ano
+otqa:38a19ba00c|3|O taiyaki, bolinho japonês recheado de doce de feijão, tem a forma de quê?|Peixe|Coelho|Polvo|Lua
+otqa:3284ed5df0|3|O que vai no centro do takoyaki, o bolinho japonês?|Polvo|Lula|Camarão|Alga
+otqa:cb8f7dcfbb|3|Como é preparado o karaage, frango japonês?|Frito em óleo quente|Assado|Cozido|Cru
+otqa:43b3d67dd1|2|Que tipo de prato é a baklava, de massa folhada com nozes e mel?|Sobremesa|Cordeiro assado|Sopa|Ensopado
+otqa:d13abddccf|4|O manakish, pão árabe coberto de zaatar, queijo ou carne, lembra qual comida italiana?|Pizza|Lasanha|Espaguete|Ravióli
+otqa:c282f44ae4|4|Como é preparado o biltong, carne seca da África do Sul?|Curada com sal e seca ao ar|Frita em óleo|Assada na brasa|Cozida
+otqa:a3e8d36cfd|4|O balut, comida de rua das Filipinas e do Vietnã, é o quê?|Ovo de pata com o embrião já formado|Carne de rato|Miolo de porco|Cabeça de peixe
+otqa:3f74ca1043|2|Qual reação a pimenta-do-reino costuma provocar quando cheirada?|Espirro|Vômito|Tosse|Choro
+otqa:e9954a79d1|4|Os pimentões e as pimentas são muito ricos em qual vitamina?|Vitamina C|Vitamina A|Vitamina E|Vitamina D
+otqa:af08eb7a41|4|O nome "açafrão", de origem árabe, quer dizer o quê?|Amarelo|Veneno|Aroma|Vermelho
+otqa:2e4ad000f9|2|Para que costumam ser indicados a ameixa-preta e o suco dela?|Prisão de ventre|Tontura|Dor de cabeça|Cãibra
+otqa:cc8c7a3bb2|4|Por que o maracujá se chama "fruta da paixão" em várias línguas?|Missionários viram na flor símbolos da Paixão de Cristo|Por ser afrodisíaco|Pelo perfume doce|Pela cor vermelha
+otqa:f62b6e3c42|4|A lichia é rica em qual vitamina?|Vitamina C|Vitamina D|Vitamina A|Vitamina E
+@tema costumes
+otqa:d0b047267d|4|O taqiyah, gorrinho redondo, é usado pelos homens de qual religião?|Islamismo|Hinduísmo|Budismo|Xintoísmo
+otqa:6ec00c0f45|3|Quais personagens de desenho animado usam sempre um gorro frígio?|Os Smurfs|Os Teletubbies|Os Jetsons|Os Flintstones
+otqa:d58f79a67a|4|Em qual época o chapéu cloche, justo na cabeça, ficou na moda?|Anos 1920|Anos 1970|Século XVIII|Anos 1950
+otqa:4ab6e458a8|2|O que é o "efeito dominó"?|Um acontecimento que provoca outro, em sequência|Vários acontecimentos ao mesmo tempo|Uma coisa que se repete todo ano|Uma sorte inesperada
+@tema moda
+otqa:36111f32fe|5|Qual destas é uma linha de roupas da estilista Vivienne Westwood?|Anglomania|Westwooden|Vivere|London Calling
+otqa:b0e87e6b1d|5|Qual estilista, filho de Vivienne Westwood, fundou a marca de lingerie Agent Provocateur?|Joseph Corré|John Rocha|Christopher Bailey|Alexander McQueen
+otqa:8ccd92a92b|4|Num desfile de Vivienne Westwood em 1993, qual supermodelo caiu na passarela por causa de sapatos plataforma altíssimos?|Naomi Campbell|Kate Moss|Heidi Klum|Gisele Bündchen
+@tema jogos-de-mesa
+otqa:952f615408|2|Quantos jogadores costumam jogar uma partida de mahjong clássico?|4|2|6|8
+otqa:3363389b24|3|No mahjong, um "pong" é um grupo de quantas peças iguais?|3|2|4|5
+otqa:a3002a7591|3|No mahjong, um "kong" é um grupo de quantas peças iguais?|4|2|3|5
+otqa:504fa71cc1|4|No mahjong, quais peças vermelha, verde e branca são de honra e valem mais?|Dragões|Flores|Ventos|Estações
+otqa:c55ecd0d2d|3|Qual destes jogos de cartas é o mais parecido com o mahjong?|Buraco|Truco|Pôquer|Paciência
+otqa:274e8993fe|2|Quantas peças tem um jogo de dominó comum (até o seis duplo)?|28|24|32|36
+otqa:b89e34e932|3|O xadrez moderno veio de qual jogo indiano?|Chaturanga|Mancala|Pachisi|Go
+otqa:2bee6c45cc|3|Como se chama o xadrez japonês?|Shogi|Xiangqi|Go|Makruk
+otqa:cb7992c2cf|5|No bridge, o que é uma mão "yarborough"?|Uma mão sem nenhuma carta acima do 9|Uma mão com os quatro valetes|Uma mão de um naipe só|Uma mão com as quatro damas
+@categoria ciencia
+@tema invencoes
+otqa:a8f5cd0129|5|Onde passaram a existir desenhos de peças de dominó em 2008?|No Unicode, o padrão de caracteres dos computadores|Na bandeira da Nicarágua|No alfabeto chinês|No logotipo da Microsoft
+otqa:664e23b7e5|4|De que era feita originalmente a lona (o "canvas" das velas e das telas de pintura)?|Cânhamo|Lã|Algodão|Seda
+@categoria sociedade
+@tema gastronomia
+otqa:7832091545|5|Qual prato japonês é lula crua servida ainda se mexendo?|Ika sashimi|Tempurá|Missoshiru|Yakisoba
+otqa:1e6563d83e|5|Qual prato da Noruega é peixe seco deixado de molho em soda cáustica?|Lutefisk|Gravlax|Smørrebrød|Surströmming
+otqa:3e5a917111|5|Na Austrália, os aborígenes comem larvas brancas de mariposa encontradas em raízes de árvores. Como elas se chamam?|Witchetty|Wallaby|Billabong|Dingo
+otqa:854e231e51|1|Como se chamam as pessoas que não comem nada de origem animal, nem leite, ovo ou mel?|Veganos|Ovolactovegetarianos|Flexitarianos|Pescetarianos
+otqa:fd8663d1dc|3|Qual destas religiões incentiva o vegetarianismo?|Budismo|Islamismo|Xintoísmo|Cristianismo
+otqa:2e45e46084|3|Qual vitamina os veganos precisam suplementar, porque ela não vem das plantas?|B12|A|C|E
+otqa:1aa77089a4|2|Qual destes jeitos de cozinhar não usa óleo nem gordura quente?|Cozinhar na água fervente|Fritar|Saltear|Refogar
+otqa:c737f89dca|4|Qual sobremesa de pêssego e sorvete foi criada em homenagem a uma cantora de ópera australiana?|Pêssego Melba|Cereja Jubilee|Sachertorte|Pavlova
+otqa:379dd42c4c|5|Quem é considerado o primeiro chef famoso no mundo todo, no começo do século XIX?|Marie-Antoine Carême|Paul Bocuse|Auguste Escoffier|Wolfgang Puck
+otqa:6826cbdf8a|3|Qual escala mede o ardido das pimentas?|Escala de Scoville|Escala de Richter|Escala de Mohs|Escala de Beaufort
+otqa:701902600b|3|Qual coquetel é feito só com vodca e suco de laranja?|Hi-fi (screwdriver)|Cosmopolitan|Bloody Mary|Caipiroska
+otqa:249fa1babc|2|O que costuma ir na borda do copo da margarita?|Sal|Açúcar|Canela|Coco ralado
+otqa:2d8b485755|1|Qual erva dá o frescor do mojito?|Hortelã|Camomila|Manjericão|Alecrim
+otqa:b5d04005d7|3|Qual planta é cultivada em grande escala para dar o amargor da cerveja?|Lúpulo|Cevada|Trigo|Malte
+otqa:82febdb65f|4|Pela antiga lei de pureza alemã, a cerveja só pode ter quais quatro ingredientes?|Água, lúpulo, malte de cevada e levedura|Água, lúpulo, trigo e gás carbônico|Água, malte, milho e açúcar|Água, lúpulo, malte e ácido cítrico
+otqa:b1447ef977|4|Qual país tem o maior consumo de cerveja por habitante no mundo?|República Tcheca|Alemanha|Irlanda|Bélgica
+otqa:fa4fa9146b|4|Qual país é famoso por ter a maior variedade de estilos de cerveja, das lager às lambic?|Bélgica|Alemanha|Inglaterra|Holanda
+otqa:b754585b97|3|Em qual país o café foi torrado e preparado pela primeira vez?|Etiópia|Brasil|Indonésia|Colômbia
+otqa:e747983350|4|Como se chama o fruto do pé de café, vermelho quando maduro?|Cereja|Grão|Vagem|Baga-preta
+otqa:1b2f86f702|4|Depois de moído, em quanto tempo o café começa a perder o aroma?|Minutos|Semanas|Horas|Meses
+otqa:b9835dafd1|4|O café kopi luwak, um dos mais caros do mundo, passa pelo intestino de qual animal?|Civeta|Macaco|Morcego|Elefante
+otqa:a151a706e4|2|Qual fruta vai entre as camadas e por cima da torta Floresta Negra?|Cereja|Banana|Figo|Pêssego
+otqa:f312252574|5|A Dobos, famosa torta húngara, leva por cima o quê?|Uma camada de caramelo duro|Algodão-doce|Raspas de chocolate|Glacê de limão
+otqa:81033ea045|5|Qual bolo alemão, assado em camadas num espeto giratório e com anéis como os de um tronco, é chamado de "rei dos bolos"?|Baumkuchen|Strudel|Stollen|Sachertorte
+otqa:39a9e764ed|5|O morango grande que comemos hoje foi criado no século XVIII em qual país?|França|Alemanha|Holanda|Inglaterra
+otqa:4ce1f60e96|3|O cranberry é conhecido por ajudar a prevenir infecções de qual sistema do corpo?|Urinário|Circulatório|Digestivo|Nervoso
+otqa:9e9b03908f|4|O pessegueiro é nativo de qual país?|China|Marrocos|Irã|França
+otqa:1fc306c3e4|4|Qual destas árvores não é parente do pessegueiro (do gênero Prunus)?|Macieira|Amendoeira|Cerejeira|Ameixeira
+otqa:2a3c923ab0|4|Em qual país foi inventado o melonpan, pão doce com casca de biscoito?|Japão|China|Coreia|Vietnã
+otqa:5a092537ce|5|O pane carasau, pão fino e crocante, é de qual país?|Itália|Espanha|Portugal|Grécia
+otqa:4d9243b3bf|4|A berinjela é parente próxima de qual destas plantas?|Tabaco|Cicuta|Dedaleira|Mamona
+otqa:40abe9a8bf|4|O Vale das Rosas, perto de Kazanlak, fica em qual país grande produtor de óleo de rosas?|Bulgária|Grécia|França|Turquia
+otqa:863b58fd7a|4|O fruto da roseira (a rosa-mosqueta) é rico em qual vitamina?|Vitamina C|Vitamina A|Vitamina D|Vitamina B12
+otqa:bf8b885c92|3|Pelas leis alimentares judaicas, quais alimentos não podem ser misturados na mesma refeição?|Carne e laticínios|Laticínios e verduras|Carne e peixe|Pão e vinho
+otqa:8beb2ba4b2|2|O abate de qual animal é proibido por lei em quase todos os estados da Índia?|Vaca|Macaco|Ovelha|Elefante
+@tema costumes
+otqa:e960884ecf|4|A rosa vermelha é símbolo de qual corrente política?|Socialismo|Monarquismo|Liberalismo|Anarquismo
+otqa:79bc6ff5ab|3|Qual destes países tem a rosa como flor nacional?|Inglaterra|França|Espanha|Japão
+otqa:3843019a39|4|No horóscopo chinês, qual signo fica entre o Dragão e o Cavalo?|Serpente|Coelho|Rato|Galo
+otqa:6b40e6e84a|4|Qual é o segundo signo do horóscopo chinês?|Boi|Cavalo|Serpente|Cabra
+otqa:b9150f4257|4|Qual é o 12º e último signo do horóscopo chinês?|Porco|Serpente|Coelho|Rato
+otqa:2d1b1a0b16|3|Qual é o primeiro signo do horóscopo chinês?|Rato|Cão|Cavalo|Dragão
+otqa:3f57bff8c0|5|A cidade de Stoke-on-Trent, na Inglaterra, é conhecida como a capital de qual artesanato?|Cerâmica|Tapeçaria|Vidro|Renda
+otqa:f98660d9b5|5|A herpetocultura é o hobby de criar quais animais?|Répteis|Pássaros|Gatos|Peixes
+otqa:823c884b36|5|Como se chama o hobby de colecionar caixas de fósforos?|Filumenia|Filatelia|Numismática|Filantropia
+@tema moda
+otqa:54aeadd3da|3|Quem fundou a marca de roupas do jacarezinho, a Lacoste?|René Lacoste, tenista francês|Pierre Cardin|Coco Chanel|Ralph Lauren
+@tema jogos-de-mesa
+otqa:e17fe1209d|3|Em qual jogo de tabuleiro, decidido pelos dados, cada jogador tenta levar suas peças para casa ao redor do tabuleiro?|Gamão|Xadrez|Go|Damas
+otqa:2b7c423317|4|Qual jogo de cartas, com naipe de trunfo variável, é o antepassado do bridge?|Whist|Buraco|Pôquer|Copas
+otqa:5e83c20528|3|Qual paciência se joga descendo as colunas com cores alternadas e subindo cada naipe a partir do ás?|Paciência clássica (Klondike)|Spider|FreeCell|Pirâmide
+otqa:84487f603b|3|Em qual jogo de cartas, com dois baralhos, os 3 vermelhos e pretos têm valor especial e alguns curingas valem qualquer carta?|Canastra|Truco|Pôquer|Bridge
+otqa:0c191c3906|4|Em qual jogo de cassino de duas cartas o objetivo é chegar o mais perto possível de 9?|Bacará|Vinte e um|Pôquer|Roleta
+otqa:74f78b8ebc|3|Em qual jogo de cartas é preciso fugir da dama de espadas, que vale muitos pontos?|Copas|Bridge|Buraco|Truco
+otqa:d42556f3d9|4|Em qual jogo de cartas para quatro pessoas um dos jogadores é o "morto", com as cartas abertas na mesa?|Bridge|Buraco|Copas|Truco
+otqa:c3f330b93f|3|Qual jogo de estratégia, de pedras pretas e brancas, foi criado na China há mais de 2 mil anos?|Go|Xadrez chinês|Mahjong|Damas chinesas
+otqa:8f788f4cb5|3|Qual jogo de tabuleiro, publicado em 1931 e baseado num jogo de papel e lápis, é de afundar os navios do adversário?|Batalha Naval|War|Detetive|Ludo
+otqa:19c6fe00ea|4|O ludo é baseado em qual antigo jogo indiano?|Pachisi|Chaturanga|Mancala|Senet
+otqa:131d317299|4|Quem criou o jogo de cartas colecionáveis Magic: The Gathering?|Richard Garfield|Gary Gygax|Satoshi Tajiri|Shigeru Miyamoto
+otqa:2157fbde15|4|Qual é a carta mais cara e famosa de Magic: The Gathering?|Black Lotus|Wrath of God|Shivan Dragon|Serra Angel

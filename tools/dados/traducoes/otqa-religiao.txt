@@ -62,3 +62,119 @@ otqa:1d8d7dc6e8|4|A revolução de escravos do Haiti, que começou em 1791 com u
 otqa:93fab4f55d|4|Qual religião afro-americana de Cuba, parecida com o vodu do Haiti, mistura orixás e santos católicos?|Santería|Candomblé|Umbanda|Rastafári
 otqa:acc1a4638c|2|Que baralho de 78 cartas, com figuras como a Morte e o Louco, é usado para "ler a sorte"?|Tarô|Baralho cigano|Truco|Runa
 otqa:2adc1370cf|2|Como se chama a leitura da sorte pelas linhas da mão?|Quiromancia|Cartomancia|Numerologia|Astrologia
+@categoria mundo
+@tema religiao
+otqa:a70db12ed2|3|Segundo o Novo Testamento, qual mulher foi mãe de João Batista?|Isabel|Maria|Marta|Ana
+otqa:30e1b11c43|4|Segundo os Evangelhos, qual mulher derramou perfume nos pés de Jesus e os enxugou com os cabelos?|Maria (de Betânia)|Marta|Sara|A samaritana
+otqa:9bb89be09b|3|Quantos livros tem a Torá, a lei judaica?|5|10|12|7
+otqa:57365d3256|1|Segundo a Bíblia, quem foi o primeiro assassino?|Caim|Abel|Adão|Esaú
+otqa:acb8663e45|1|Qual personagem bíblico construiu uma arca para escapar do dilúvio?|Noé|Moisés|Abraão|Jacó
+otqa:aff9ef86d7|1|Qual personagem bíblico abriu o Mar Vermelho para o povo atravessar?|Moisés|Noé|Josué|Elias
+otqa:7fd2b62d1d|3|Quantos livros tem a Bíblia protestante?|66|73|50|80
+otqa:662186ca8d|3|Quantos livros tem o Novo Testamento?|27|20|33|40
+otqa:6bd382499c|3|Qual é o terceiro evangelho do Novo Testamento?|Lucas|Marcos|Mateus|João
+otqa:5a11912ec9|2|Segundo o Gênesis, como se chamava a esposa de Abraão?|Sara|Rebeca|Raquel|Lia
+otqa:de3f55f336|4|Segundo o Gênesis, quantos anos Abraão tinha quando Isaac nasceu?|100|60|80|120
+otqa:abed2e6204|3|Segundo o Gênesis, como se chamava a esposa de Isaac?|Rebeca|Sara|Raquel|Lia
+otqa:27b213cb98|4|Segundo o Gênesis, quando os gêmeos Esaú e Jacó nasceram, Jacó vinha segurando o quê?|O calcanhar de Esaú|A mão de Esaú|O cabelo de Esaú|Nada
+otqa:7693595929|3|Segundo o Gênesis, Esaú trocou o direito de primogênito por quê?|Um prato de lentilhas com pão|Um cordeiro|Uma túnica colorida|Moedas de prata
+otqa:61873fb65b|4|Segundo o Gênesis, quem foi a primeira esposa de Jacó, que ele recebeu no lugar de Raquel?|Lia|Sara|Rebeca|Diná
+otqa:1be13c06c5|4|Segundo o Gênesis, quantos anos Jacó trabalhou por cada uma das esposas?|7|3|10|14
+otqa:26564e564c|3|Quem fundou a Cientologia?|L. Ron Hubbard|Tom Cruise|Joseph Smith|Charles Russell
+otqa:72709f3810|3|Qual livro da Bíblia tem um nome que quer dizer "saída"?|Êxodo|Gênesis|Levítico|Números
+otqa:86f0705c4b|2|O que quer dizer o nome "Gênesis", o primeiro livro da Bíblia?|Origem, começo|Deus|Homem|Lei
+otqa:eab0cb63fe|3|Qual livro da Bíblia tem o nome do sucessor de Moisés?|Josué|Isaías|Ezequiel|Jeremias
+otqa:8fbba17546|1|Em qual livro da Bíblia está a história de Adão e Eva?|Gênesis|Êxodo|Salmos|Apocalipse
+otqa:ac7dc23910|2|Em qual língua foi escrita a Torá?|Hebraico|Árabe|Grego|Latim
+otqa:c5fcd9ff1a|5|Segundo a tradição judaica, quantos mandamentos existem na Torá?|613|10|100|365
+otqa:24e01b640f|1|Qual cidade é a mais sagrada do judaísmo e também importante para cristãos e muçulmanos?|Jerusalém|Meca|Roma|Belém
+otqa:cb0a90448f|2|Em qual cidade ficam o Monte do Templo, a Igreja do Santo Sepulcro e o Muro das Lamentações?|Jerusalém|Belém|Nazaré|Damasco
+otqa:234e66fa0a|3|Segundo a Bíblia, qual rei construiu o primeiro Templo de Jerusalém?|Salomão|Davi|Saul|Herodes
+otqa:6bccf6a104|1|Segundo a Bíblia, onde Jesus nasceu?|Belém|Nazaré|Jerusalém|Cafarnaum
+otqa:ee34a28602|2|Quantos apóstolos Jesus escolheu?|12|10|7|15
+otqa:ffff51fb88|1|Qual apóstolo traiu Jesus?|Judas Iscariotes|Pedro|Tomé|Mateus
+otqa:95a7bc9edc|4|No Livro de Rute, como se chamava a sogra que Rute não quis abandonar?|Noemi|Orfa|Maria|Raabe
+otqa:165e936387|4|Quantos livros tem o Antigo Testamento na Bíblia protestante?|39|46|27|50
+otqa:8b28659ec5|3|Complete o nome deste livro do Antigo Testamento: "Cântico dos Cânticos de..."|Salomão|Davi|Jó|Rute
+otqa:b6f101a627|3|Qual livro do Antigo Testamento tem mais capítulos?|Salmos|Gênesis|Isaías|Jeremias
+otqa:0185b23569|4|Os dois primeiros livros da Bíblia são Gênesis e Êxodo. Qual é o terceiro?|Levítico|Números|Deuteronômio|Josué
+otqa:3cdde599a9|5|Qual é o último livro do Antigo Testamento, na ordem cristã?|Malaquias|Jó|Zacarias|Ageu
+otqa:5d3c12a5e4|3|Qual rei da Babilônia tomou Jerusalém, segundo o Livro de Daniel?|Nabucodonosor|Dario|Ciro|Hamurabi
+otqa:66bfae378f|4|No Livro de Daniel, o que aconteceu com Sadraque, Mesaque e Abednego por não adorarem a estátua de ouro?|Foram jogados numa fornalha e saíram ilesos|Foram jogados aos leões|Foram expulsos da Babilônia|Viraram escravos
+otqa:1e68ebdf81|3|No Livro de Daniel, para onde era mandado quem rezasse a outro deus que não o rei Dario?|Para a cova dos leões|Para a fornalha|Para o exílio|Para a prisão
+otqa:e0f874a10e|3|Quem são os três patriarcas do povo judeu?|Abraão, Isaac e Jacó|Abraão, Moisés e Davi|Adão, Noé e Abraão|Moisés, Arão e Josué
+otqa:858a5e429b|4|Quem é considerado o pai do sionismo, o movimento pela criação de um Estado judeu?|Theodor Herzl|David Ben-Gurion|Golda Meir|Albert Einstein
+otqa:36e4d4a24d|4|No judaísmo, com que idade os meninos fazem o Bar Mitzvá e passam a responder pelos próprios atos?|13 anos|10 anos|15 anos|18 anos
+otqa:3078874383|3|O que quer dizer o brinde judaico "L'chaim!"?|À vida!|À saúde!|Ao sucesso!|À paz!
+otqa:f4e7b55d61|5|Em qual festa judaica as famílias montam cabanas temporárias?|Sucot|Hanukkah|Yom Kipur|Purim
+otqa:4ba2a9b151|5|Quais comidas fritas no azeite são típicas do Hanukkah, a festa das luzes?|Panquecas de batata e sonhos de geleia|Peixe e arroz|Cordeiro e pão sem fermento|Ovos e queijo
+otqa:921f4f956e|5|Como se chama o dossel sob o qual os noivos ficam no casamento judaico?|Chupá|Kipá|Menorá|Talit
+otqa:b46a993695|4|Segundo a Bíblia, qual profeta ungiu Davi como rei?|Samuel|Elias|Natã|Isaías
+otqa:482ee2b25d|3|Segundo a Bíblia, qual instrumento Davi tocava para o rei Saul?|Harpa|Flauta|Trombeta|Tambor
+otqa:55222b8352|4|Segundo a Bíblia, quantas pedras Davi levava na bolsa quando enfrentou Golias?|5|1|3|7
+otqa:d05a193699|4|Segundo a Bíblia, quem era o grande amigo de Davi, filho do rei Saul?|Jônatas|Absalão|Abner|Josué
+otqa:6ceeaf5c66|4|Segundo a Bíblia, quantos anos Davi reinou em Israel?|40|25|12|60
+otqa:0329a23e04|4|Segundo a Bíblia, quem era o pai do rei Davi?|Jessé|Samuel|Saul|Boaz
+otqa:3d845b7c7d|5|Quem foi o primeiro presidente de Israel?|Chaim Weizmann|David Ben-Gurion|Golda Meir|Moshe Dayan
+otqa:6f2131e5f3|4|Qual general israelense perdeu um olho e ficou famoso pelo tapa-olho?|Moshe Dayan|Yitzhak Rabin|Ariel Sharon|Ehud Barak
+otqa:11dc1469b0|3|Em que ano foi a Guerra dos Seis Dias, entre Israel e os países árabes vizinhos?|1967|1948|1973|1956
+otqa:f91ed26c7d|5|Em que época foi a Grande Revolta Judaica contra Roma, que terminou com a destruição do Templo?|Anos 66 a 70|Anos 132 a 135|Século II a.C.|Século IV
+otqa:b89b99ca1f|4|O que o casal Rose e Morris Michtom criou em 1902, inspirado no presidente Theodore Roosevelt?|O ursinho de pelúcia (Teddy Bear)|O cartão de crédito|O ioiô|O cubo mágico
+otqa:15c94f08b6|5|Em qual montanha de Israel dá para esquiar na neve?|Monte Hermon|Monte Sinai|Monte Carmelo|Monte das Oliveiras
+otqa:14bea2bdd1|5|O parlamento de Israel tem tapeçarias de qual artista famoso, nascido na Bielorrússia?|Marc Chagall|Pablo Picasso|Amedeo Modigliani|Wassily Kandinsky
+otqa:1e3952c9b6|5|Qual é um dos produtos agrícolas mais exportados por Israel, que cultiva até no deserto?|Flores|Bananas|Café|Trigo
+@categoria mundo
+@tema religiao
+otqa:3466194c6d|5|Quem é considerado o responsável por fazer o hebraico voltar a ser uma língua falada no dia a dia?|Eliezer Ben-Yehuda|Theodor Herzl|David Ben-Gurion|Moisés Maimônides
+otqa:c65a8fa82d|3|Segundo a tradição, quem escreveu o Salmo 23, "O Senhor é meu pastor"?|Davi|Moisés|Salomão|Isaías
+otqa:f9673459ff|2|No Salmo 23, como o Senhor é chamado?|Meu pastor|Meu rei|Meu escudo|Minha luz
+otqa:8d8ae55df3|4|Que tipo de livro da Bíblia é o Livro dos Salmos?|Poético|Histórico|Profético|Apocalíptico
+otqa:cdbae5d39f|5|Quantos versículos tem o Salmo 119, o maior da Bíblia?|176|150|200|99
+otqa:9ab3aa3d4b|5|Em qual cidade Joana d'Arc foi capturada, em 1430?|Compiègne|Orléans|Reims|Paris
+otqa:f01a47d2be|3|Do que Joana d'Arc foi acusada no julgamento?|Heresia|Assassinato|Roubo|Traição ao rei da França
+otqa:b91494422f|2|Como Joana d'Arc foi executada?|Queimada na fogueira|Enforcada|Decapitada|Afogada
+otqa:f613181928|3|Em qual século viveu Joana d'Arc?|XV|XI|XIII|XVII
+otqa:68d951bcfc|4|Qual escritor de ficção científica criou a Cientologia?|L. Ron Hubbard|Isaac Asimov|Robert Heinlein|Arthur C. Clarke
+otqa:fffb3d854a|3|Qual destes atores não é da Cientologia?|Jack Nicholson|Tom Cruise|John Travolta|Juliette Lewis
+otqa:fa2dcebc9a|4|Em que ano o 14º Dalai Lama fugiu do Tibete para a Índia?|1959|1949|1979|1989
+otqa:5792d7b180|5|Qual é o segundo lama mais importante do budismo tibetano, depois do Dalai Lama?|Panchen Lama|Karmapa|Rinpoche|Bodhisattva
+otqa:2eee4fc533|4|Na lenda do Rei Artur, qual cavaleiro de alma pura encontra o Santo Graal, junto com Percival e Bors?|Galahad|Lancelote|Gawain|Tristão
+otqa:ee7816f365|3|Em "O Código Da Vinci", de Dan Brown, qual sociedade secreta guarda o segredo do Santo Graal?|O Priorado de Sião|Os Illuminati|A Maçonaria|Os Templários
+otqa:a458f177dd|4|A busca do Santo Graal é o tema da ópera "Parsifal", de qual compositor alemão?|Richard Wagner|Ludwig van Beethoven|Johann Sebastian Bach|Richard Strauss
+otqa:c56ce0b842|4|Qual santo, o primeiro mártir do cristianismo, é lembrado em 26 de dezembro?|Santo Estêvão|São Pedro|São Paulo|São Jorge
+otqa:4fefda4c1e|5|Em 8 de setembro, os cristãos comemoram o nascimento de quem, filha de Joaquim e Ana?|Virgem Maria|Maria Madalena|Santa Isabel|Santa Marta
+otqa:40e2edf7d3|2|Qual é considerada a maior festa do calendário cristão?|Páscoa, a ressurreição de Jesus|Natal|Pentecostes|Epifania
+otqa:80d01834ed|2|Em qual cidade Jesus cresceu?|Nazaré|Belém|Jerusalém|Cafarnaum
+otqa:6f38f2c3c5|2|Segundo o Evangelho de João, qual foi o primeiro milagre de Jesus, nas bodas de Caná?|Transformar água em vinho|Multiplicar os pães|Andar sobre as águas|Curar um cego
+otqa:765f311f70|5|O que representa a Trimúrti do hinduísmo (Brahma, Vishnu e Shiva)?|Criador, preservador e destruidor|Pai, filho e espírito|Céu, terra e mar|Passado, presente e futuro
+otqa:4d24df5840|5|O São Nicolau histórico, que inspirou o Papai Noel, foi bispo de qual cidade, na atual Turquia?|Mira|Éfeso|Antioquia|Tarso
+otqa:4146cacaaa|4|Qual imperador assinou o Édito de Milão, em 313, que deu liberdade aos cristãos?|Constantino|Nero|Diocleciano|Teodósio
+otqa:b062d16ccf|5|Qual imperador do Mali, no século XIV, é considerado um dos homens mais ricos da história?|Mansa Musa|Sundiata Keita|Askia Muhammad|Haile Selassie
+otqa:e9a5e18fd3|1|Qual papa comandou a Igreja Católica de 1978 até morrer, em 2005?|João Paulo II|Bento XVI|Paulo VI|Francisco
+otqa:2b1d4b0f83|3|Qual cavaleiro espanhol fundou a Companhia de Jesus (os jesuítas), em 1534?|Inácio de Loyola|Francisco Xavier|José de Anchieta|Martinho Lutero
+otqa:7969d7e064|4|Quem escreveu o terceiro evangelho e os Atos dos Apóstolos?|Lucas|João|Mateus|Marcos
+otqa:fa9b33f492|5|Qual santo egípcio é considerado o pai dos monges do deserto?|Santo Antão (Antônio, o Grande)|São Bento|São Francisco|São Jerônimo
+otqa:b3f8e4ca7c|5|Qual mosteiro fica ao pé do Monte Sinai, onde Moisés teria recebido os Dez Mandamentos?|Mosteiro de Santa Catarina|Mosteiro de Montecassino|Mosteiro dos Jerônimos|Mosteiro de Cluny
+otqa:c4741b4ff4|3|Como se chamam os cinco primeiros livros do Antigo Testamento, no judaísmo?|Torá|Talmude|Cabala|Mishná
+otqa:fdd8e0fe07|3|No judaísmo, quem é considerado o primeiro judeu?|Abraão|Moisés|Noé|Adão
+otqa:ac2214b29b|3|No judaísmo, como se chama a comida permitida pelas leis religiosas?|Kosher|Halal|Parve|Matzá
+otqa:9a6dec3185|4|Segundo a Torá, por que os judeus não comem porco?|O porco não rumina, embora tenha casco fendido|O porco é sagrado|O porco é símbolo do mal|O porco transmite doenças
+otqa:16296853b6|3|Segundo a Bíblia, o profeta Jonas foi mandado a qual cidade para avisar do castigo de Deus?|Nínive|Babilônia|Sodoma|Jericó
+otqa:dd8a2da40b|5|Quais são as quatro matriarcas do povo judeu?|Sara, Rebeca, Lia e Raquel|Sara, Rebeca, Rute e Ester|Eva, Sara, Rebeca e Maria|Sara, Agar, Lia e Raquel
+otqa:f27de49230|4|Segundo o Gênesis, como se chamava a única filha de Jacó?|Diná|Lia|Raquel|Miriam
+otqa:efa6d3a893|4|Qual filho de Jacó foi vendido pelos irmãos e depois preso no Egito?|José|Benjamim|Judá|Rúben
+otqa:e17b4300d5|4|Quem foi o terceiro filho de Adão e Eva, nascido depois da morte de Abel?|Sete|Enoque|Noé|Matusalém
+otqa:8ce6b5956a|3|Quem era o rei da Judeia quando Jesus nasceu?|Herodes|Davi|Salomão|Pôncio Pilatos
+otqa:2dc648fc19|4|Segundo a Bíblia, quem era o sogro de Jacó, pai de Raquel e Lia?|Labão|Abraão|Isaac|Jetro
+otqa:ae93690ce7|5|Segundo a Bíblia, de qual tribo de Israel era Sansão?|Dã|Benjamim|Judá|Levi
+otqa:ff3c79cf15|5|Qual é o sexto livro do Novo Testamento?|Romanos|Atos dos Apóstolos|Gálatas|Coríntios
+otqa:6ca522ebd6|4|Segundo os Evangelhos, quem foi um dos primeiros chamados por Jesus, junto com o irmão André?|Simão Pedro|Filipe|Tomé|Judas
+otqa:bbcfd485be|2|Quando alguém chama uma pessoa de "Judas", quer dizer o quê?|Que ela traiu um amigo|Que ela é um seguidor fiel|Que ela é ladra|Que ela mente muito
+otqa:3e3db70261|3|O que quer dizer "Armagedom"?|A batalha final, de destruição total|Uma guerra entre irmãos|Uma praga de gafanhotos|Uma grande enchente
+otqa:6f47de1bc9|3|O que é um "bom samaritano"?|Alguém que ajuda quem precisa|Um inimigo|Um viajante|Um padre
+otqa:0fa970adaa|3|Quem é o "sal da terra", na expressão tirada da Bíblia?|Gente boa e confiável|Gente fofoqueira|Gente que não cumpre a palavra|Gente rica
+otqa:1bfa1a9935|1|Qual qualidade costuma ser atribuída ao rei Salomão?|Sabedoria|Força|Coragem|Beleza
+otqa:23622f35d6|3|Quem disse "Não são os sãos que precisam de médico, mas os doentes"?|Jesus|Moisés|Paulo|Pedro
+otqa:5e55fb1cb6|5|Qual é o símbolo do dharma, o ensinamento do Buda?|A roda|A bandeira|A flor de lótus|O trono
+otqa:89a9c5fcd2|4|No budismo, como se chama o ciclo de nascimentos, mortes e renascimentos?|Samsara|Nirvana|Dharma|Carma
+otqa:dd755ad0df|4|No budismo, como se chama o caminho para a felicidade, longe dos extremos?|Caminho do meio|Caminho antigo|Caminho da liberdade|Caminho do amor

@@ -239,3 +239,415 @@ otqa:6d3936815a|4|Joseph Haydn, o "pai da sinfonia", é um dos grandes composito
 @categoria esporte
 @tema atletismo-e-outros
 otqa:912811bc60|3|Qual atleta americano ganhou 9 ouros olímpicos entre 1984 e 1996, nos 100 metros, 200 metros, revezamento e salto em distância?|Carl Lewis|Usain Bolt|Jesse Owens|Michael Johnson
+@categoria ciencia
+@tema cientistas
+otqa:8fefd90084|4|Qual físico britânico ganhou o Nobel pela descoberta do elétron?|J. J. Thomson|Ernest Rutherford|James Chadwick|Niels Bohr
+otqa:df7faf3104|3|Qual cientista alemão descobriu os raios X, em 1895?|Wilhelm Röntgen|Otto Lilienthal|Max Planck|Heinrich Hertz
+otqa:e97e71a5b2|5|Qual cientista romeno descobriu um extrato do pâncreas que baixava o açúcar no sangue, chamado por ele de pancreína, antes da insulina?|Nicolae Paulescu|Frederick Banting|Louis Pasteur|Robert Koch
+@tema inventores
+otqa:cb7f93f42f|4|Qual eunuco da corte chinesa é tradicionalmente considerado o inventor do papel?|Cai Lun|Confúcio|Sun Tzu|Lao Tsé
+otqa:43236a2869|1|Quem inventou a dinamite?|Alfred Nobel|Isaac Newton|Thomas Edison|Robert Oppenheimer
+otqa:971819038d|4|Qual fabricante de instrumentos italiano é considerado o inventor do piano?|Bartolomeo Cristofori|Antonio Stradivari|Antonio Meucci|Luigi Galvani
+otqa:f293f3b0fd|3|Quem criou o esperanto?|Ludwik Zamenhof|J. R. R. Tolkien|Noam Chomsky|Louis Braille
+otqa:2960bb76d8|3|Qual mulher é considerada a primeira programadora da história, pelo trabalho com a máquina analítica de Charles Babbage?|Ada Lovelace|Marie Curie|Grace Hopper|Mary Shelley
+@categoria sociedade
+@tema personalidades
+otqa:e62b0c9f44|2|O nome Pedro, comum no mundo todo, quer dizer o quê?|Pedra|Pai|Primeiro|Rei
+otqa:b0281fda70|4|O nome Jorge, de origem grega, quer dizer o quê?|Agricultor|Guerreiro|Rei|Vitória
+otqa:4fa95bf036|4|O nome Nicolau (de onde vêm Nicole e Nicolas) quer dizer o quê?|Vitória do povo|Coroa de glória|Filho amado|Guerreiro forte
+otqa:100e675646|3|O nome Natália quer dizer o quê?|Nascida no Natal|Primeira filha|Escolhida|Nascida na Páscoa
+otqa:cf23c7f57b|3|Qual filósofo, professor de Alexandre, o Grande, disse que "a felicidade depende de nós mesmos"?|Aristóteles|Platão|Sócrates|Confúcio
+otqa:ccd685ba05|2|Quem disse "Seja a mudança que você quer ver no mundo"?|Mahatma Gandhi|Nelson Mandela|Madre Teresa|Martin Luther King
+otqa:4732e66a55|3|Qual escritor irlandês disse "Resisto a tudo, menos à tentação"?|Oscar Wilde|Bernard Shaw|James Joyce|Samuel Beckett
+otqa:95e12400fe|5|Qual político americano dividiu o quarto com o ator Tommy Lee Jones na faculdade?|Al Gore|Bill Clinton|John Kerry|George W. Bush
+otqa:296cd54010|3|Quem foi o primeiro homem a correr uma milha em menos de quatro minutos, em 1954?|Roger Bannister|Jesse Owens|Paavo Nurmi|Emil Zátopek
+otqa:b03240a45c|2|Quem chegou ao topo do Everest pela primeira vez, junto com o sherpa Tenzing Norgay, em 1953?|Edmund Hillary|George Mallory|Reinhold Messner|Roald Amundsen
+otqa:2fef6203a6|3|Quem foi o primeiro homem a caminhar no espaço, em 1965?|Alexei Leonov|Yuri Gagarin|Neil Armstrong|John Glenn
+otqa:712cf58d43|5|Quem foi o primeiro a atravessar o Canal da Mancha a nado sem ajuda, em 1875?|Matthew Webb|Johnny Weissmuller|Mark Spitz|Lord Byron
+otqa:6208a3813d|4|Quem foi o primeiro a sobrevoar o Polo Norte, de dirigível, em 1926?|Roald Amundsen|Robert Peary|Charles Lindbergh|Ernest Shackleton
+otqa:3803040489|5|Qual exploradora foi a primeira mulher a chegar sozinha ao Polo Norte magnético, em 1988?|Helen Thayer|Amelia Earhart|Ann Bancroft|Junko Tabei
+@categoria mundo
+@tema historia-moderna
+otqa:fcd8f0a485|3|O infante Dom Henrique, filho de Dom João I de Portugal e incentivador das grandes navegações, ficou conhecido por qual apelido?|O Navegador|O Descobridor|O Conquistador|O Venturoso
+otqa:fcdc8d0a24|3|Qual navegador português foi o primeiro a contornar o Cabo da Boa Esperança, em 1488?|Bartolomeu Dias|Vasco da Gama|Pedro Álvares Cabral|Fernão de Magalhães
+otqa:797b7bc23d|2|O que eram a nau e a caravela, que permitiram as grandes navegações portuguesas?|Tipos de navio|Instrumentos de navegação|Tipos de mapa|Rotas comerciais
+otqa:300bbf1f16|2|Qual navegador português comandou a primeira viagem por mar da Europa até a Índia, em 1498?|Vasco da Gama|Bartolomeu Dias|Pedro Álvares Cabral|Fernão de Magalhães
+otqa:b6142bf346|3|Quem deu ao Oceano Pacífico esse nome, que quer dizer "mar calmo"?|Fernão de Magalhães|Cristóvão Colombo|Américo Vespúcio|James Cook
+otqa:0d7219d3b0|4|Quem completou a primeira volta ao mundo, em 1522, depois que Fernão de Magalhães morreu no caminho?|Juan Sebastián Elcano|Francis Drake|Vasco da Gama|Américo Vespúcio
+otqa:c81f87c98c|3|Em qual guerra o Reino Unido lutou durante o governo de Margaret Thatcher?|Guerra das Malvinas|Guerra do Golfo de 2003|Guerra da Coreia|Guerra do Vietnã
+otqa:cacb8f51c6|3|Qual governante levou o sistema métrico a boa parte da Europa?|Napoleão Bonaparte|Francisco José da Áustria|Rainha Vitória|Pedro, o Grande
+otqa:a8de7bfaa5|5|Que massacre aconteceu em Paris seis dias depois do casamento de Margarida de Valois (a Rainha Margot) com Henrique de Navarra, em 1572?|Noite de São Bartolomeu|Tomada da Bastilha|Comuna de Paris|Massacre dos Inocentes
+@tema historia-personagens
+otqa:2b580ff714|3|Quem foi o marido da Rainha Vitória, do Reino Unido?|Príncipe Albert|Príncipe Eduardo|Rei Jorge IV|Príncipe Filipe
+otqa:9bb5a2f89f|4|Quantos filhos teve a Rainha Vitória?|9|3|5|12
+otqa:20576de8c3|3|Além de rainha do Reino Unido, Vitória tinha qual outro título?|Imperatriz da Índia|Rainha da Austrália|Imperatriz da China|Rainha do Egito
+otqa:91e897a507|4|Por que a Rainha Vitória era chamada de "avó da Europa"?|Seus netos se casaram com várias famílias reais europeias|Viveu mais de 100 anos|Governou toda a Europa|Fundou a União Europeia
+otqa:0cce119ec3|4|Quem sucedeu a Rainha Vitória no trono britânico?|Eduardo VII|Jorge V|Jorge VI|Eduardo VIII
+otqa:5058b31af6|3|Como se chamava o homem que atirou no presidente Ronald Reagan, em 1981?|John Hinckley|Lee Harvey Oswald|James Earl Ray|Mark Chapman
+otqa:7e2e0baa90|4|Qual era o doce preferido de Ronald Reagan, sempre num pote na mesa dele?|Jujuba|Chocolate|Pirulito|Chiclete
+otqa:455072c462|4|Qual era o primeiro nome do pirata Barba Negra?|Edward|William|Patrick|Roger
+otqa:05ccd6955b|3|Qual era o apelido do pirata inglês Edward Teach, temido no Caribe no começo do século XVIII?|Barba Negra|Barba Ruiva|Perna de Pau|Capitão Gancho
+otqa:bf3d8a9bc5|4|Em que ano morreu o pirata Barba Negra?|1718|1650|1750|1801
+otqa:b184e3b184|3|Como se chama a bandeira pirata com caveira e ossos cruzados?|Jolly Roger|Union Jack|Bandeira negra de Tortuga|Estandarte de Morgan
+otqa:2db1f93252|3|O pirata turco Hayreddin, que dominou o Mediterrâneo, tinha o apelido de Barba Ruiva. O que ele quer dizer?|Barba vermelha|Barba negra|Barba longa|Sem barba
+otqa:bf4fef96a6|5|Qual capitão pirata tinha na tripulação Anne Bonny e Mary Read, as piratas mais famosas?|Calico Jack (Jack Rackham)|Barba Negra|Henry Morgan|William Kidd
+otqa:56bbcdd333|4|Port Royal, a cidade dos piratas, fica em qual ilha do Caribe?|Jamaica|Cuba|Hispaniola|Porto Rico
+otqa:dfd7a283ba|3|Idi Amin foi ditador de qual país africano?|Uganda|Quênia|Tanzânia|Sudão
+otqa:1bcc89d17d|5|Em 1972, Idi Amin expulsou de Uganda qual grupo de pessoas?|Os asiáticos (indianos)|Os britânicos|Os árabes|Os líbios
+otqa:bf8b534fac|5|Em 1978, Idi Amin invadiu qual país vizinho, numa guerra que acabou derrubando o próprio governo dele?|Tanzânia|Quênia|Sudão|Zaire
+@tema historia-antiga
+otqa:0fc9400013|4|Quem foi uma das primeiras mulheres a governar uma nação de que se tem registro, faraó do Egito no século XV a.C.?|Hatshepsut|Cleópatra|Nefertiti|Elizabeth I
+otqa:015ea92579|2|Hamurabi, autor de um dos primeiros códigos de leis escritos, governou qual império?|Babilônia|Pérsia|Egito|Assíria
+otqa:f56ee5c6d7|3|Qual rei de Israel conquistou Jerusalém e fez dela a capital do reino?|Davi|Salomão|Saul|Herodes
+otqa:e2399c420a|4|Qual imperador unificou a China e criou o império chinês, no século III a.C.?|Qin Shi Huang|Kublai Khan|Gengis Khan|Puyi
+otqa:92b6049542|3|Quem é considerado o primeiro imperador romano?|Otávio Augusto|Júlio César|Tibério|Nero
+otqa:083b9cf068|4|Em qual século antes de Cristo reinou o imperador indiano Asoka, o Grande?|III a.C.|X a.C.|I a.C.|VI a.C.
+otqa:386d5cc824|5|Qual era a capital da Macedônia quando Alexandre, o Grande, nasceu?|Pela|Esparta|Atenas|Troia
+otqa:fb816055f9|4|Segundo Olímpia, mãe de Alexandre, o Grande, qual deus era o pai verdadeiro dele?|Zeus|Apolo|Hércules|Ares
+otqa:a20a3af4df|4|Qual rei persa Alexandre, o Grande, derrotou nas batalhas de Isso e Gaugamela?|Dario III|Ciro|Xerxes|Artaxerxes
+otqa:24853ed4b3|4|Segundo a lenda, do que tinha medo Bucéfalo, o cavalo de Alexandre, o Grande, antes de ser domado por ele?|Da própria sombra|Da sela|Do fogo|Da água
+otqa:f5cf8bd779|4|Qual general de Alexandre, o Grande, ficou com o Egito depois da morte dele e virou faraó, começando a dinastia de Cleópatra?|Ptolomeu|Heféstion|Cassandro|Antígono
+otqa:ed6745cdf8|5|Qual é o único rei da Inglaterra chamado "o Grande"?|Alfredo|Henrique VIII|Ricardo Coração de Leão|Guilherme, o Conquistador
+@categoria artes
+@tema literatura
+otqa:e48cef37c8|1|Quem escreveu "A Ilha do Tesouro", aventura de piratas e ouro enterrado?|Robert Louis Stevenson|Júlio Verne|Mark Twain|Daniel Defoe
+otqa:667bc6d093|3|Quem escreveu as peças "A Gaivota", "Tio Vânia", "As Três Irmãs" e "O Jardim das Cerejeiras"?|Anton Tchekhov|Nikolai Gógol|Ivan Turguêniev|Liev Tolstói
+otqa:18974df1bf|4|Quem escreveu a peça "O Inspetor Geral"?|Nikolai Gógol|Anton Tchekhov|Henrik Ibsen|Fiódor Dostoiévski
+otqa:2a3aa8ce9e|4|Quem escreveu as peças "As Bruxas de Salém", "A Morte de um Caixeiro-Viajante" e "Todos Eram Meus Filhos"?|Arthur Miller|Tennessee Williams|Eugene O'Neill|Edward Albee
+otqa:cba973305f|3|Quem escreveu a peça "Pigmalião", que inspirou o musical "My Fair Lady"?|Bernard Shaw|Oscar Wilde|Noël Coward|Harold Pinter
+otqa:21ec4e4253|3|Quem escreveu a peça "A Importância de Ser Prudente"?|Oscar Wilde|Bernard Shaw|Noël Coward|Harold Pinter
+otqa:92c6a14fde|5|O termo "cliffhanger" (o suspense no fim de um capítulo) surgiu de um livro de 1873 em que o herói fica pendurado num penhasco. Quem é o autor?|Thomas Hardy|Charles Dickens|Jane Austen|Arthur Conan Doyle
+otqa:5cfbeea225|4|"O Mestre e Margarida", romance em que o Diabo visita Moscou, é de qual escritor russo?|Mikhail Bulgákov|Fiódor Dostoiévski|Liev Tolstói|Boris Pasternak
+otqa:1d99627932|4|Qual escritor americano se matou em 1961, e a neta dele, a atriz Margaux, morreu na véspera do mesmo dia, 35 anos depois?|Ernest Hemingway|Jack London|F. Scott Fitzgerald|John Steinbeck
+@tema cinema
+otqa:351b8069a6|4|Qual atriz, ex-professora, ficou famosa como a Bruxa Má do Oeste em "O Mágico de Oz" (1939)?|Margaret Hamilton|Judy Garland|Bette Davis|Billie Burke
+otqa:8e12cee64c|5|No primeiro desenho de Tom e Jerry, de 1940, o gato Tom tinha outro nome. Qual?|Jasper|Oliver|Félix|Garfield
+otqa:84e65b3244|5|No filme "Alexandre" (2004), de Oliver Stone, quem fez o papel de Alexandre, o Grande?|Colin Farrell|Brad Pitt|Orlando Bloom|Russell Crowe
+@categoria variedades
+@tema mitologia
+otqa:6f73f0945b|3|O signo de Gêmeos está ligado a quais gêmeos da mitologia grega?|Castor e Pólux|Rômulo e Remo|Apolo e Ártemis|Hades e Perséfone
+@categoria sociedade
+@tema personalidades
+otqa:466c8e3e6b|4|Quem disse "Do sublime ao ridículo há apenas um passo"?|Napoleão Bonaparte|Winston Churchill|Voltaire|Júlio César
+otqa:40cc290195|4|Qual era o sobrenome de solteira de Jacqueline Kennedy?|Bouvier|Bonaparte|Onassis|Davis
+otqa:4c081e0a9c|4|Quem deu a Anna Mae Bullock o nome artístico de Tina Turner?|O marido dela, Ike Turner|Ela mesma|A irmã dela|A mãe dela
+otqa:497c8b85a8|4|Qual arquiteto famoso nasceu na Suíça em 1887 com o nome de Charles-Édouard Jeanneret?|Le Corbusier|Oscar Niemeyer|Frank Lloyd Wright|Walter Gropius
+otqa:a7d97c0114|5|Qual família suíça teve vários grandes matemáticos nos séculos XVII e XVIII?|Bernoulli|Piccard|Riemann|Gauss
+otqa:3719d14a93|4|Qual psicólogo, nascido em Genebra em 1896, ficou famoso pelos estudos sobre o desenvolvimento das crianças?|Jean Piaget|Carl Jung|Sigmund Freud|Alfred Adler
+otqa:be32fd084a|5|Qual família suíça teve pelo menos três gerações de balonistas e exploradores, do céu ao fundo do mar?|Piccard|Bernoulli|Euler|Nestlé
+otqa:c983092a6c|4|Qual mímico francês ficou famoso pelo personagem Bip?|Marcel Marceau|Jacques Tati|Louis de Funès|Charles Chaplin
+otqa:7f618ced12|3|Qual líder indiano da paz, assassinado em 1948, escreveu sobre a base moral do vegetarianismo?|Mahatma Gandhi|Jawaharlal Nehru|Dalai Lama|Indira Gandhi
+otqa:0afdf2fdea|4|Qual escritor russo de "Guerra e Paz" escreveu também ensaios a favor do vegetarianismo?|Liev Tolstói|Máximo Gorki|Anton Tchekhov|Fiódor Dostoiévski
+otqa:507976de78|2|Qual personagem diz "Faça ou não faça. Tentativa não há"?|Yoda|Harry Potter|Gandalf|Darth Vader
+otqa:baf3e2e850|3|A quem se atribui a frase "Duas coisas são infinitas: o universo e a estupidez humana, e não tenho certeza do primeiro"?|Albert Einstein|Isaac Newton|Stephen Hawking|Galileu
+otqa:0b16dc2b3a|4|Qual pintor, criador do cubismo, disse "Me dê um museu e eu o encho"?|Pablo Picasso|Salvador Dalí|Henri Matisse|Paul Cézanne
+otqa:580a90799d|4|Quem escreveu "Não há nada bom ou mau, é o pensamento que o faz assim", em "Hamlet"?|William Shakespeare|Oscar Wilde|Molière|Dante Alighieri
+otqa:9dc0934404|4|Quem disse "Parte do segredo do sucesso é comer o que gosta e deixar a comida brigar lá dentro"?|Mark Twain|Winston Churchill|Oscar Wilde|Groucho Marx
+otqa:776456ca0e|5|Quem escreveu "Alguns livros são para provar, outros para engolir, e poucos para mastigar e digerir"?|Francis Bacon|Mark Twain|Machado de Assis|Voltaire
+otqa:5a3253c6aa|5|Como se chamava o rapaz alemão que apareceu em Nuremberg em 1828 dizendo ter crescido sozinho numa cela escura?|Kaspar Hauser|Hansel|Werther|Max Weber
+otqa:aa7b2d62b6|5|Qual cantora disse que copiou o visual da "mulher mais falada da cidade"?|Dolly Parton|Madonna|Cher|Whitney Houston
+otqa:b786623e87|4|Qual escritor de "1984" disse que toda propaganda de guerra vem de quem não está lutando?|George Orwell|Aldous Huxley|Ernest Hemingway|Erich Maria Remarque
+@categoria esporte
+@tema atletismo-e-outros
+otqa:8873084848|2|Qual grande tenista nasceu na Basileia, na Suíça, em 1981?|Roger Federer|Stan Wawrinka|Martina Hingis|Björn Borg
+otqa:3d7ed7d0f7|4|Qual atleta marroquino bateu em 1999, em Roma, o recorde mundial da milha, que dura até hoje?|Hicham El Guerrouj|Kenenisa Bekele|Said Aouita|Haile Gebrselassie
+otqa:66bddee3d8|3|Qual atleta americana correu os 100 m em 10s49, em 1988, recorde mundial que ainda vale?|Florence Griffith Joyner|Marion Jones|Carl Lewis|Shelly-Ann Fraser
+otqa:7c10d5b90e|4|Qual corredora britânica bateu o recorde mundial da maratona feminina em 2003?|Paula Radcliffe|Rosa Mota|Joan Benoit|Mary Keitany
+otqa:16c7843c5d|5|Quem foi o primeiro a pular a Muralha da China de skate, em 2005?|Danny Way|Tony Hawk|Bob Burnquist|Rodney Mullen
+otqa:ab33c9bd89|4|Qual fundista, o "Finlandês Voador", foi vegetariano desde os 12 anos?|Paavo Nurmi|Lasse Virén|Emil Zátopek|Hannes Kolehmainen
+@categoria mundo
+@tema historia-antiga
+otqa:9f187525f0|4|Qual faraó do Egito os sucessores chamavam de "o Grande Antepassado"?|Ramsés II|Quéops|Tutancâmon|Seti I
+otqa:cfd07adfe6|3|Qual governante é considerado o fundador do grande Império Persa?|Ciro, o Grande|Dario, o Grande|Xerxes|Hamurabi
+otqa:a37d931041|3|Com quantos anos morreu Alexandre, o Grande?|32|54|43|21
+otqa:98e1097d1b|3|Marco Antônio e Cleópatra se mataram depois de derrotados por quem?|Otaviano (Augusto)|Júlio César|Calígula|Nero
+otqa:aeb5eeebb9|4|Qual imperador romano, chamado de "o sábio", foi um dos filósofos estoicos mais importantes?|Marco Aurélio|Constantino|Vespasiano|Cômodo
+otqa:222f5e49c5|3|Qual imperador romano adotou o cristianismo e transformou Bizâncio na nova capital?|Constantino|Teodósio|Justiniano|Nero
+otqa:cb8bced645|3|Qual imperador romano, famoso pela crueldade, foi morto pela própria guarda no ano 41?|Calígula|Nero|Marco Aurélio|Adriano
+otqa:83de508ab8|5|Qual imperador romano, que construiu uma muralha na Britânia, gostava tanto da cultura grega que o chamavam de "Greguinho"?|Adriano|Trajano|Augusto|Nero
+otqa:13703ff8bd|5|A deposição de qual imperador, em 476, marca o fim do Império Romano do Ocidente?|Rômulo Augusto|Constantino|Teodósio|Diocleciano
+@tema idade-media
+otqa:b43a908927|3|Qual rei dos francos foi coroado imperador romano no ano 800?|Carlos Magno|Clóvis|Luís XIV|Pepino, o Breve
+otqa:90bb5f56d5|5|Quem foi o primeiro imperador do Sacro Império Romano-Germânico, em 962?|Oto I|Carlos Magno|Frederico Barba Ruiva|Rodolfo de Habsburgo
+otqa:7e9f25e85d|3|Por volta de 1200, o chefe Temüjin uniu as tribos da Mongólia e começou um dos maiores impérios da história. Por qual nome ele ficou conhecido?|Gengis Khan|Kublai Khan|Átila|Tamerlão
+otqa:83d08ae240|5|Qual imperador alemão do século XII ficou conhecido pela barba ruiva?|Frederico Barba Ruiva|Carlos Magno|Oto I|Henrique IV
+otqa:a28eccb621|3|Segundo a lenda, qual nobre inglesa do século XI cavalgou nua pelas ruas de Coventry?|Lady Godiva|Ana Bolena|Joana d'Arc|Leonor da Aquitânia
+otqa:71dacc2046|4|Quem era o rei da Inglaterra antes de Guilherme, o Conquistador, que o derrotou em 1066?|Haroldo II|Eduardo, o Confessor|Ricardo I|Alfredo, o Grande
+@tema historia-moderna
+otqa:acf249ca9d|1|Qual navegador português chegou ao Brasil em 1500?|Pedro Álvares Cabral|Vasco da Gama|Bartolomeu Dias|Fernão de Magalhães
+otqa:b885d6fe22|3|Qual conquistador espanhol derrubou o Império Asteca no século XVI?|Hernán Cortés|Francisco Pizarro|Cristóvão Colombo|Vasco Núñez de Balboa
+otqa:898e4ee1ea|5|Qual explorador norueguês foi o primeiro a atravessar a Groenlândia de esqui, em 1888?|Fridtjof Nansen|Roald Amundsen|Knud Rasmussen|Otto Sverdrup
+otqa:9526595010|2|Quantas vezes se casou Henrique VIII, rei da Inglaterra?|Seis|Quatro|Cinco|Oito
+otqa:7bb3556965|4|Quantas das esposas de Henrique VIII se chamavam Catarina?|Três|Uma|Duas|Quatro
+otqa:5930fcbed3|5|Qual esposa de Henrique VIII deu à luz o filho dele, Eduardo?|Joana Seymour|Ana Bolena|Catarina de Aragão|Catarina Parr
+otqa:cf45b9dff4|2|Ana Bolena, segunda esposa de Henrique VIII, foi mãe de qual rainha da Inglaterra?|Elizabeth I|Maria I|Vitória|Ana
+otqa:8b0b04ac88|4|Qual jovem reinou na Inglaterra por apenas nove dias, em 1553?|Joana Grey|Joana Seymour|Catarina Parr|Maria Stuart
+otqa:069236eaae|3|Qual rainha ruiva, a "Rainha Virgem", foi a última da dinastia Tudor?|Elizabeth I|Maria I|Vitória|Joana Grey
+otqa:b75d31c360|2|Qual imperador dominou boa parte da Europa e foi derrotado na batalha de Waterloo?|Napoleão Bonaparte|Luís XIV|Frederico, o Grande|Alexandre I
+otqa:6096b18311|4|Shaka foi rei dos zulus. Onde ficava esse reino?|África do Sul|África Ocidental|Austrália|Japão
+otqa:fcfd3bef9a|4|Qual império foi governado por Francisco José I por 68 anos e acabou dois anos depois da morte dele?|Áustria-Hungria|Império Otomano|Império Russo|Império Alemão
+otqa:8ea070b364|4|Qual destas mulheres reinou por mais tempo?|Rainha Vitória|Catarina, a Grande|Elizabeth I|Maria Antonieta
+@tema seculo-xx
+otqa:8f7bfbc23d|3|Qual primeiro-ministro britânico liderou o país na Segunda Guerra Mundial e disse que, se Hitler invadisse o inferno, falaria bem do diabo?|Winston Churchill|Neville Chamberlain|Clement Attlee|Margaret Thatcher
+otqa:05f0ac7e2c|2|Quem liderou os bolcheviques na Revolução Russa de 1917?|Vladimir Lênin|Josef Stálin|Leon Trótski|Nikita Khruschov
+otqa:5936840f4a|4|Rasputin foi chamado pela czarina para curar o filho dela, Alexei, de qual doença?|Hemofilia|Asma|Epilepsia|Diabetes
+otqa:a50a9a19dd|5|Rasputin foi assassinado em 1916, e o corpo foi tirado de qual rio de São Petersburgo?|Neva|Volga|Don|Moscova
+@categoria artes
+@tema musica
+otqa:54033b3c48|2|Qual grupo gravou o sucesso "Rasputin", em 1978?|Boney M.|ABBA|Bee Gees|Village People
+otqa:3a7f3bd7f2|4|Qual banda de rock britânica Mark Knopfler fundou com o irmão em 1977?|Dire Straits|Led Zeppelin|Deep Purple|The Police
+otqa:c95bdc9ccf|5|A cantora holandesa Anita Doth fazia parte de qual grupo de música eletrônica dos anos 1990?|2 Unlimited|Vengaboys|Ace of Base|Aqua
+@tema cinema
+otqa:3bb11dd808|1|Quem fez Luke Skywalker na primeira trilogia de "Guerra nas Estrelas"?|Mark Hamill|Harrison Ford|Mark Wahlberg|Ewan McGregor
+otqa:6e0ef458c9|3|Qual ator foi indicado ao Oscar por fazer Mark Zuckerberg em "A Rede Social"?|Jesse Eisenberg|Justin Timberlake|Andrew Garfield|Michael Cera
+otqa:31d90c654b|4|Qual atriz suíça fez Honey Ryder, a primeira bond girl, em "007 contra o Satânico Dr. No"?|Ursula Andress|Honor Blackman|Jill St. John|Claudine Auger
+otqa:c82f07f368|3|Quem fez o imperador Cômodo no filme "Gladiador" (2000)?|Joaquin Phoenix|Russell Crowe|Richard Harris|Oliver Reed
+otqa:76aa1d2277|4|Qual atriz Anne Hathaway, que contracenou com ela em "O Diabo Veste Prada", diz ser seu ídolo?|Meryl Streep|Kate Winslet|Sally Field|Diane Keaton
+@tema pintura
+otqa:1a941f9f5a|5|Qual pintor, nascido perto de Berna em 1879, tem obras entre o cubismo, o surrealismo e o expressionismo?|Paul Klee|Wassily Kandinsky|Joan Miró|Marc Chagall
+otqa:d388a8ba7c|5|Qual escultor suíço, nascido em 1901, ficou famoso pelas figuras humanas muito finas e compridas?|Alberto Giacometti|Auguste Rodin|Henry Moore|Constantin Brâncuși
+otqa:fe55c06c44|2|Qual destas pinturas não é de Leonardo da Vinci?|A Criação de Adão|A Virgem dos Rochedos|A Última Ceia|Mona Lisa
+otqa:1f1397c50c|4|Qual animal aparece no retrato "A Dama com Arminho", de Leonardo da Vinci?|Arminho|Cachorro|Gato|Pomba
+otqa:5157cc3e2d|5|Qual líder da Revolução Francesa, nascido na Suíça, foi assassinado na banheira e pintado por Jacques-Louis David?|Jean-Paul Marat|Robespierre|Danton|Saint-Just
+@categoria ciencia
+@tema cientistas
+otqa:4bc4df54a6|4|Qual matemático suíço, muito prolífico mesmo depois de ficar cego, estudou os "quadrados latinos", que lembram o sudoku?|Leonhard Euler|Carl Gauss|Isaac Newton|René Descartes
+@tema invencoes
+otqa:73fb5efd37|3|A escova de dentes de cerdas, ancestral da atual, foi inventada em qual país?|China|Egito|Inglaterra|Rússia
+otqa:d50ad1a435|5|A primeira máquina de vender automática, criada por Heron de Alexandria no século I, vendia o quê?|Água benta|Azeite|Farinha|Vinho
+otqa:8d2ba3a4e1|4|Em qual região da Antiguidade o pão fermentado se tornou comum primeiro?|Egito|China|Índia|Grécia
+@categoria esporte
+@tema atletismo-e-outros
+otqa:e33db22a72|4|Michael Schumacher voltou à Fórmula 1 em 2010 correndo por qual equipe?|Mercedes|Ferrari|Williams|Red Bull
+otqa:46e6fd2e47|4|George Foreman voltou ao boxe e virou o campeão dos pesos-pesados mais velho da história, em 1994. Com quantos anos?|45|38|41|50
+otqa:4e0ba27c7c|5|O finlandês Janne Ahonen, que se aposentou em 2008 e voltou um ano depois, é astro de qual esporte?|Salto de esqui|Hóquei no gelo|Biatlo|Esqui alpino
+@categoria ciencia
+@tema inventores
+otqa:8f547ca6d4|5|Qual engenheiro húngaro inventou a holografia e ganhou o Nobel por isso?|Dennis Gabor|John von Neumann|Edward Teller|Leo Szilard
+otqa:74b28c8bad|2|Quem recebeu a patente do primeiro telefone prático, em 1876?|Alexander Graham Bell|Thomas Edison|Nikola Tesla|Samuel Morse
+otqa:e04a5dd510|4|Qual reformador inglês inventou o selo postal, em 1840?|Rowland Hill|Charles Babbage|James Watt|Michael Faraday
+otqa:c8b7ec3bde|5|Quem inventou o primeiro fósforo de atrito, em 1826?|John Walker|Thomas Edison|Humphry Davy|Benjamin Franklin
+otqa:32b0727227|4|Em qual país foi feito o primeiro telescópio de que se tem registro, em 1608?|Holanda|Itália|China|Inglaterra
+otqa:2320405ec7|3|Quem fundou a Academia, em Atenas, considerada a primeira escola superior do Ocidente?|Platão|Aristóteles|Sócrates|Pitágoras
+@tema cientistas
+otqa:e76b808b18|3|Qual destas áreas não tem um Prêmio Nobel próprio?|Biologia|Química|Medicina|Literatura
+otqa:242aa45201|3|Qual prêmio é chamado de "Nobel da Matemática" e é dado de quatro em quatro anos?|Medalha Fields|Prêmio Abel|Prêmio Turing|Prêmio Wolf
+otqa:71ed01b23e|3|Todos os Prêmios Nobel são entregues em Estocolmo, menos o da Paz. Em qual cidade ele é entregue?|Oslo|Copenhague|Genebra|Helsinque
+otqa:662978f9ce|5|Bertha von Suttner, que trabalhou como secretária de Alfred Nobel, foi a primeira mulher a ganhar o Nobel de qual categoria?|Paz|Literatura|Química|Física
+otqa:d37c562f3d|4|Qual naturalista alemão, que explorou a América do Sul, criou a geografia das plantas?|Alexander von Humboldt|Charles Darwin|Carl Lineu|Gregor Mendel
+otqa:cb21becfc8|5|Qual destes cientistas não dá nome a uma unidade de medida do Sistema Internacional?|James Clerk Maxwell|Isaac Newton|André-Marie Ampère|James Watt
+@categoria sociedade
+@tema personalidades
+otqa:57a23d9590|4|O nome Samuel, de origem hebraica, quer dizer o quê?|Deus ouviu|Tocado por Deus|Deus me abençoou|Deus é generoso
+otqa:65f90694cc|4|Os nomes Eva, Evelyn e Evita querem dizer o quê?|Vida, a que vive|Mulher|Curiosa|Primeira
+otqa:1b8921e500|4|Qual é a origem do nome Jacó, de onde vêm Tiago e James?|Hebraica|Grega|Latina|Germânica
+otqa:e73e4ad920|4|O nome Davi, de origem hebraica, quer dizer o quê?|Amado|Abençoado|Único|Rei
+otqa:e35725aa88|4|Qual é a origem do nome Guilherme (William, em inglês)?|Germânica|Árabe|Eslava|Hebraica
+otqa:433558e8f4|4|O nome Miguel, de origem hebraica, quer dizer o quê?|Quem é como Deus?|Presente de Deus|Deus salva|Amado por Deus
+otqa:2a89216f37|4|O nome Sara, de origem hebraica, quer dizer o quê?|Princesa|Flor|Delicada|Vento
+otqa:fb3cf5dbf6|4|O nome Salomão quer dizer o quê?|Paz|Sabedoria|Coragem|Rei
+otqa:c3504e0465|3|Terry Bollea é um lutador de luta livre mais conhecido por qual nome?|Hulk Hogan|The Rock|John Cena|Ultimate Warrior
+otqa:af48d0e627|2|Quem fundou a Apple junto com Steve Jobs?|Steve Wozniak|Bill Gates|Paul Allen|Larry Page
+otqa:be200afb32|3|De qual empresa Steve Jobs foi demitido em 1985, antes de voltar em 1997?|Apple|Atari|HP|Microsoft
+otqa:71e7cc785b|4|Qual era o lema de Steve Jobs, famoso pelo discurso em Stanford em 2005?|Continue faminto, continue tolo|Pense grande|Faça a diferença|Menos é mais
+otqa:d5cf258fbe|4|Qual romance inspirou o famoso comercial que lançou o Macintosh, da Apple, em 1984?|1984, de George Orwell|Admirável Mundo Novo|Fahrenheit 451|A Revolução dos Bichos
+otqa:ed90ac8f31|3|Qual destes filmes não foi feito pela Pixar?|A Princesa e o Sapo|Ratatouille|Procurando Nemo|Toy Story
+otqa:035982b08a|4|Qual religião Steve Jobs adotou nos anos 1970, depois de viajar à Índia?|Budismo|Hinduísmo|Islamismo|Judaísmo
+otqa:98f867d57d|5|Qual palavra vem do nome de um administrador de terras irlandês do século XIX, isolado pelos vizinhos?|Boicote|Sabotagem|Vandalismo|Chauvinismo
+@tema celebridades
+otqa:ecbc13c87a|4|Qual título o Príncipe William e Kate Middleton receberam ao se casar, em 2011?|Duque e Duquesa de Cambridge|Príncipe e Princesa de Gales|Duque e Duquesa de Sussex|Duque e Duquesa de York
+otqa:c7354fff72|3|Onde foi o casamento do Príncipe William com Kate Middleton, em 2011?|Abadia de Westminster|Palácio de Buckingham|Castelo de Windsor|Catedral de São Paulo
+otqa:d3a2039f9d|4|Em qual país o Príncipe William pediu Kate Middleton em casamento?|Quênia|África do Sul|Seychelles|Índia
+@categoria mundo
+@tema seculo-xx
+otqa:f3ac47836d|2|Uma foto de Alberto Korda deste revolucionário virou uma das imagens mais reproduzidas do mundo. Quem é ele?|Che Guevara|Fidel Castro|Lênin|Simón Bolívar
+otqa:e2f960d7ee|4|Qual ditador governava Cuba quando Fidel Castro tomou o poder?|Fulgencio Batista|Gerardo Machado|Anastasio Somoza|Rafael Trujillo
+otqa:d552ce9f93|2|Em que ano Fidel Castro e os revolucionários tomaram o poder em Cuba?|1959|1945|1965|1971
+otqa:04d803c44d|5|Qual quartel Fidel Castro atacou sem sucesso em 1953, começando a revolução cubana?|Quartel Moncada|Baía dos Porcos|Guantánamo|Sierra Maestra
+otqa:5e800427d2|4|Em qual país Fidel Castro conheceu Che Guevara?|México|Argentina|Cuba|Bolívia
+otqa:88f1ba76f3|4|O que Fidel Castro estudou na Universidade de Havana?|Direito|Medicina|Agronomia|Economia
+otqa:c5501ee142|4|Em que ano o Egito e Israel assinaram os acordos de Camp David?|1978|1967|1985|1993
+otqa:93a8dd5b20|5|Qual partido israelense Ariel Sharon ajudou a fundar e liderou antes de criar o Kadima?|Likud|Trabalhista|Meretz|Shas
+otqa:beccba3c70|3|Quem era o pai de Kim Jong-il e fundador da Coreia do Norte?|Kim Il-sung|Kim Jong-un|Syngman Rhee|Park Chung-hee
+otqa:01b6763ad2|3|O que a Coreia do Norte anunciou ter feito em outubro de 2006?|Testou uma bomba atômica no subsolo|Lançou um satélite|Fez as pazes com a Coreia do Sul|Abriu as fronteiras
+otqa:7cf1234892|4|Em qual guerra Neil Armstrong lutou como piloto antes de ser astronauta?|Guerra da Coreia|Guerra do Vietnã|Segunda Guerra Mundial|Guerra do Golfo
+otqa:c8ac06e70b|5|Em qual missão Neil Armstrong foi ao espaço pela primeira vez, em 1966?|Gemini 8|Apollo 11|Apollo 8|Mercury 7
+otqa:749f4021ad|3|Que nome Neil Armstrong deu ao local onde o módulo da Apollo 11 pousou na Lua?|Base da Tranquilidade|Mar da Serenidade|Base Lunar Um|Porto da Lua
+otqa:c5344a33c8|4|Em que ano o Voo 19, esquadrilha de aviões americanos, desapareceu no Triângulo das Bermudas?|1945|1955|1918|1977
+@tema historia-moderna
+otqa:9292f61bef|3|Em quais séculos aconteceram as Grandes Navegações?|XV a XVII|XII a XIII|XVIII a XIX|X a XII
+otqa:04b37df51d|2|Quais eram as mercadorias mais desejadas na época das Grandes Navegações?|Ouro, prata e especiarias|Trigo e milho|Vinho e azeite|Algodão e lã
+otqa:4af3b5eb69|4|A ascensão de qual império dificultou o comércio por terra da Europa com o Oriente, nos séculos XIV e XV?|Império Otomano|Império Mongol|Império Russo|Sacro Império
+otqa:499efeb07c|3|As viagens de qual viajante veneziano são contadas no livro "O Milhão", do século XIII?|Marco Polo|Cristóvão Colombo|Fernão de Magalhães|Vasco da Gama
+otqa:1d84f08fcd|3|A Ilha da Madeira, descoberta pelos portugueses por volta de 1419, fica em qual oceano?|Atlântico|Índico|Pacífico|Ártico
+otqa:4c9533f367|1|Quem é tradicionalmente considerado o descobridor da América?|Cristóvão Colombo|Américo Vespúcio|Marco Polo|Fernão de Magalhães
+otqa:a5cea2acb0|4|Qual corsário inglês deu a volta ao mundo e voltou à Inglaterra em 1580?|Francis Drake|Walter Raleigh|James Cook|Henry Morgan
+otqa:682a44912d|4|Qual pirata acendia pavios trançados na barba para assustar os inimigos?|Barba Negra|Barba Ruiva|Henry Morgan|William Kidd
+otqa:1008c3d8d6|4|Segundo a lenda, qual pirata escocês enterrou um grande tesouro que nunca foi achado?|William Kidd|Barba Negra|Henry Morgan|Francis Drake
+otqa:26fd609ce0|5|Por que as piratas Anne Bonny e Mary Read não foram enforcadas depois de presas?|Estavam grávidas|Fugiram da prisão|Foram perdoadas pelo rei|Pagaram resgate
+otqa:49c0258206|5|Ching Shih, pirata chinesa que comandou milhares de homens, viveu em qual século?|XIX|XVI|XVII|XX
+otqa:578b4fb67f|3|Qual rainha britânica reinou por 63 anos e 7 meses, na época de maior expansão do império?|Vitória|Elizabeth I|Ana|Maria I
+otqa:8ad4d73dc7|4|Qual rainha britânica se apaixonou aos 13 anos pelo futuro marido, o Príncipe Filipe?|Elizabeth II|Vitória|Elizabeth I|Maria I
+otqa:e0e17d9efb|5|Qual filha de Henrique I disputou o trono e é considerada a primeira mulher a governar a Inglaterra, no século XII?|Matilde|Ana|Elizabeth I|Leonor
+otqa:777b55e136|5|A Rainha Ana, que subiu ao trono em 1702, era de qual dinastia?|Stuart|Tudor|Windsor|Hanôver
+otqa:f5ebf2b7b4|5|Quem era a mãe do rei Henrique VIII?|Elizabeth de York|Catarina de Aragão|Margarida Tudor|Ana Bolena
+otqa:2e54b73524|5|Qual pirata galês, um dos que mais capturaram navios, era famoso por gostar de roupas finas e joias?|Bartholomew Roberts|Barba Negra|Francis Drake|William Kidd
+otqa:84b53ee097|5|Qual pirata galês foi preso e levado à Inglaterra em 1672 por atacar o Panamá, mas depois virou governador da Jamaica?|Henry Morgan|William Kidd|Barba Negra|Bartholomew Roberts
+@tema historia-antiga
+otqa:488e7a0b4d|5|Os primeiros registros de fabricação de sabão são de quando?|Terceiro milênio a.C.|Século IV a.C.|Século I d.C.|Século X d.C.
+@categoria artes
+@tema cinema
+otqa:87034297dd|4|Quem fez Jesse James no filme "O Assassinato de Jesse James pelo Covarde Robert Ford" (2007)?|Brad Pitt|Casey Affleck|Johnny Depp|Leonardo DiCaprio
+otqa:1318e05307|3|Qual filme, vencedor do Oscar, conta a história do matemático John Nash, Nobel de Economia?|Uma Mente Brilhante|O Jogo da Imitação|Gênio Indomável|A Teoria de Tudo
+@categoria esporte
+@tema atletismo-e-outros
+otqa:0d4f5f70b9|5|Torvill e Dean encantaram o mundo nas Olimpíadas de Inverno de 1984 patinando ao som de qual música de Ravel?|Bolero|Pavane|La Valse|Daphnis et Chloé
+@categoria sociedade
+@tema personalidades
+otqa:5ab8f4063f|4|O nome Lucas quer dizer o quê?|Luminoso|Caloroso|Justo|Forte
+otqa:605f64be6f|4|O nome Paulo, de origem latina, quer dizer o quê?|Pequeno|Forte|Selvagem|Sábio
+otqa:6643df962a|4|O nome Mateus, de origem hebraica, quer dizer o quê?|Presente de Deus|Cordeiro de Deus|Filho de Deus|Bênção de Deus
+otqa:a74ca806de|4|O nome João, do hebraico Yohanan, quer dizer o quê?|Deus é misericordioso|Deus é amor|Deus é tudo|Deus é forte
+otqa:0073b14c25|4|O nome André, de origem grega, quer dizer o quê?|Viril, corajoso|Secreto|Tempestuoso|Pacífico
+otqa:0fe2173b08|4|O nome Estêvão, de origem grega, quer dizer o quê?|Coroa|Vontade|Rei|Trono
+otqa:1c514245a8|4|O nome Ana quer dizer o quê?|Graciosa|Eterna|Calma|Delicada
+otqa:005477a175|5|Qual moçambicana foi a primeira mulher a ser primeira-dama de dois países diferentes (Moçambique e África do Sul)?|Graça Machel|Winnie Mandela|Michelle Obama|Evita Perón
+otqa:af96100455|4|Qual primeira-dama da Argentina sucedeu o marido na presidência em 1974?|Isabel Perón|Evita Perón|Cristina Kirchner|Michelle Bachelet
+otqa:82b005dd7d|3|Suzanne Mubarak foi primeira-dama de qual país africano, de 1981 a 2011?|Egito|Líbia|Argélia|Marrocos
+otqa:789e7c04b9|4|O presidente e a primeira-dama de qual país europeu morreram num acidente de avião em abril de 2010?|Polônia|Rússia|Ucrânia|República Tcheca
+otqa:40d17f70d4|2|Qual irlandês, vocalista do U2, participa de várias campanhas de caridade pelo mundo?|Bono|Sting|Bob Geldof|Rod Stewart
+otqa:70543bb5f2|5|O que Albert Camus e Vladimir Nabokov têm em comum?|Os dois foram goleiros de futebol na juventude|Cresceram falando três línguas|Os dois ganharam o Nobel|Os dois eram médicos
+otqa:441b359920|5|O que o kaiser Guilherme II, o czar Nicolau II e o rei Jorge V têm em comum?|Eram primos|Morreram no mesmo ano|Foram derrubados por revoluções|Nasceram no mesmo dia
+otqa:39ef78654b|4|O que Tsaritsyn, Stalingrado e Volgogrado têm em comum?|São nomes da mesma cidade em épocas diferentes|São rios da Rússia|São cidades irmãs|São nomes de czares
+otqa:c2daa7bd00|1|Em qual país nasceu Isaac Newton?|Inglaterra|Escócia|França|Alemanha
+otqa:1e540657c2|1|Segundo a história famosa, a queda de qual fruta inspirou Newton a pensar na gravidade?|Maçã|Pera|Laranja|Pêssego
+otqa:90dfa3d864|5|Qual cargo Isaac Newton assumiu em 1696?|Diretor da Casa da Moeda|Bispo de Londres|Reitor de Oxford|Primeiro-ministro
+otqa:24ea95c860|5|A mãe de Isaac Newton o tirou da escola porque queria que ele fosse o quê?|Fazendeiro|Pintor|Alfaiate|Padre
+otqa:13af12c950|3|Qual presidente dos Estados Unidos, antes ator de Hollywood, foi salva-vidas na juventude?|Ronald Reagan|John F. Kennedy|Bill Clinton|Gerald Ford
+otqa:b2081345d0|4|Qual presidente americano, antes de entrar na política, trabalhou num barco no rio Mississípi e foi lenhador?|Abraham Lincoln|George Washington|Harry Truman|Ulysses Grant
+@tema celebridades
+otqa:0c0d8ec5eb|3|Qual é a pedra central do famoso anel de noivado de Lady Diana, que William deu a Kate Middleton?|Safira azul|Rubi|Esmeralda|Diamante
+otqa:e15e3d94ba|5|Em qual universidade da Escócia o Príncipe William conheceu Kate Middleton?|St Andrews|Edimburgo|Glasgow|Oxford
+otqa:79de1bfdcc|5|Como se chamava a personagem de Pamela Anderson em "S.O.S. Malibu" (Baywatch)?|C. J. Parker|Shauni McClain|Caroline Holden|Stephanie Holden
+otqa:37f4ca7794|4|Com qual músico do Mötley Crüe Pamela Anderson se casou em 1995?|Tommy Lee|Kid Rock|Vince Neil|Nikki Sixx
+@categoria ciencia
+@tema inventores
+otqa:f1678c9e67|2|Qual cientista francês criou a vacina contra a raiva?|Louis Pasteur|Marie Curie|Robert Koch|Edward Jenner
+otqa:fe3e63e3cf|4|Qual engenheiro sueco da Volvo inventou o cinto de segurança de três pontos?|Nils Bohlin|Alfred Nobel|Anders Celsius|Carl Lineu
+otqa:5848289cc1|5|Qual químico francês inventou a margarina, em 1869?|Hippolyte Mège-Mouriès|Louis Pasteur|Antoine Lavoisier|Joseph Gay-Lussac
+otqa:d105d186f7|5|Qual filósofo inglês do século XIII, chamado de "Doctor Mirabilis", estudou as lentes e descreveu a lupa?|Roger Bacon|Francis Bacon|Guilherme de Ockham|Tomás de Aquino
+otqa:251d46e8d1|4|A unidade de capacitância elétrica leva o nome de qual cientista inglês, que descobriu a indução eletromagnética?|Michael Faraday|James Watt|Isaac Newton|Humphry Davy
+otqa:558e57d054|5|Qual destes foi um grande engenheiro britânico do século XIX, construtor de pontes, ferrovias e navios a vapor?|Isambard Kingdom Brunel|Horatio Nelson|Charles Darwin|Robert Peel
+otqa:19aaf4782f|5|Depois da morte de Isaac Newton, análises dos cabelos dele mostraram grande quantidade de qual substância, por causa das experiências de alquimia?|Mercúrio|Chumbo|Arsênico|Álcool
+@categoria mundo
+@tema historia-moderna
+otqa:cbc7755c5f|3|Quem subiu ao trono da Inglaterra depois da morte da meia-irmã, Maria I, a "Maria Sanguinária"?|Elizabeth I|Joana Grey|Maria Stuart|Ana Bolena
+otqa:9fe30b7129|3|Qual almirante britânico venceu a batalha de Trafalgar contra Napoleão, em 1805, e morreu nela?|Horatio Nelson|Duque de Wellington|Francis Drake|James Cook
+otqa:59730fbb61|4|Em que ano Maria Antonieta se casou com o herdeiro do trono francês?|1770|1789|1793|1750
+@tema seculo-xx
+otqa:6a6c4bc5e6|3|Robert McNamara foi secretário de Defesa dos Estados Unidos durante qual guerra?|Guerra do Vietnã|Guerra da Coreia|Segunda Guerra Mundial|Guerra do Golfo
+@tema historia-antiga
+otqa:8793e00893|4|Qual mudança importante a rainha Nefertiti e o marido, Aquenáton, fizeram no Egito Antigo?|Mudaram a religião, para o culto de um deus só, Áton|Proibiram a escravidão|Mudaram a capital para Alexandria|Criaram os hieróglifos
+otqa:c48c2cac85|4|Qual parte do corpo da rainha Nefertiti, no famoso busto, é considerada especialmente bonita?|O pescoço|As mãos|Os pés|As orelhas
+otqa:38ffb3983c|4|Qual faraó famoso subiu ao trono pouco depois da época de Nefertiti?|Tutancâmon|Ramsés II|Quéops|Tutmés III
+@categoria artes
+@tema literatura
+otqa:e691e96951|4|Qual escritor irlandês, Nobel de Literatura, escreveu "Esperando Godot"?|Samuel Beckett|James Joyce|Oscar Wilde|Bernard Shaw
+otqa:4dd4f5fe34|3|Qual escritor irlandês, famoso pela ironia, escreveu "O Retrato de Dorian Gray"?|Oscar Wilde|James Joyce|Bram Stoker|Jonathan Swift
+otqa:8cb0bd0347|2|Qual escritor irlandês criou "Drácula"?|Bram Stoker|Mary Shelley|Edgar Allan Poe|Arthur Conan Doyle
+otqa:c18cfed673|3|Qual escritor irlandês criou Gulliver, que foi médico de navio e depois capitão?|Jonathan Swift|Daniel Defoe|Oscar Wilde|Lewis Carroll
+otqa:cf447d0f93|4|Qual escritor inglês deu ao menino amigo do Ursinho Pooh o nome do próprio filho, Christopher Robin?|A. A. Milne|J. M. Barrie|Lewis Carroll|Roald Dahl
+otqa:f9dd1c3ba1|2|Qual personagem de Daniel Defoe tem um companheiro chamado Sexta-Feira?|Robinson Crusoé|Gulliver|Peter Pan|Simbad
+otqa:724f7154ef|4|Mario Puzo, autor de "O Poderoso Chefão", também escreveu um romance sobre qual família italiana do Renascimento?|Os Bórgia|Os Médici|Os Sforza|Os Este
+otqa:d4ec92e986|3|Qual é o subtítulo de "Moby Dick", de Herman Melville?|A Baleia|O Tubarão|O Marinheiro|O Capitão
+otqa:781f26bf8a|5|Qual poeta americano, pai do verso livre, escreveu "Folhas de Relva"?|Walt Whitman|Edgar Allan Poe|Robert Frost|T. S. Eliot
+@tema musica
+otqa:ff450b4d5b|2|Qual cantora inglesa gravou "Rolling in the Deep" e "Someone Like You", no álbum "21"?|Adele|Amy Winehouse|Dua Lipa|Ellie Goulding
+otqa:67583bdfde|3|Qual destes musicais não é de Andrew Lloyd Webber?|Grease|O Fantasma da Ópera|Cats|Evita
+otqa:5af1490744|4|Qual cantora irlandesa, antes da banda Clannad, ficou famosa com o disco "Watermark" e a música "Orinoco Flow"?|Enya|Sinéad O'Connor|Dolores O'Riordan|Andrea Corr
+otqa:e122f500bb|3|Qual cantora francesa, símbolo da França, tinha o apelido de "pardal"?|Édith Piaf|Brigitte Bardot|Mireille Mathieu|Juliette Gréco
+otqa:5f943ebe14|5|Qual lenda do jazz lançou o disco "Nefertiti" em 1968?|Miles Davis|John Coltrane|Louis Armstrong|Duke Ellington
+@tema cinema
+otqa:c367780e27|4|Qual ator e diretor, nascido em Belfast, ficou famoso pelos filmes de peças de Shakespeare?|Kenneth Branagh|Laurence Olivier|Liam Neeson|Gabriel Byrne
+otqa:26cf3902e4|4|Qual ator italiano estrelou "A Doce Vida" e "Oito e Meio", de Fellini?|Marcello Mastroianni|Sophia Loren|Roberto Benigni|Vittorio Gassman
+otqa:6b145207ea|2|Qual ator italiano ganhou o Oscar de melhor ator por "A Vida é Bela"?|Roberto Benigni|Marcello Mastroianni|Franco Nero|Giancarlo Giannini
+otqa:6cd3b3a7db|4|Qual atriz italiana fez o papel principal em "Malena" (2000)?|Monica Bellucci|Sophia Loren|Claudia Cardinale|Isabella Rossellini
+otqa:ada6d93ab5|5|Qual atriz estrelou "A Estrada da Vida" e "Noites de Cabíria", dirigidos pelo marido, Federico Fellini?|Giulietta Masina|Sophia Loren|Anna Magnani|Monica Vitti
+otqa:34edc3af8b|3|Qual ator inglês ficou famoso com "Quatro Casamentos e um Funeral"?|Hugh Grant|Colin Firth|Jude Law|Ralph Fiennes
+@categoria mundo
+@tema historia-moderna
+otqa:14dc74e1d9|4|Em qual cidade italiana nasceu Américo Vespúcio, que deu nome à América?|Florença|Veneza|Gênova|Roma
+otqa:10b1e31533|4|Na terceira viagem, em 1501, que passou pela costa do Brasil, Américo Vespúcio navegou a serviço de qual país?|Portugal|Espanha|Inglaterra|França
+otqa:fba05d904d|2|Qual viajante veneziano atravessou a Ásia no século XIII e contou tudo no livro "O Milhão"?|Marco Polo|Cristóvão Colombo|Ibn Battuta|Vasco da Gama
+otqa:cc53c9a2f2|4|Qual missionário escocês foi o primeiro europeu a ver as Cataratas Vitória e deu a elas o nome da rainha?|David Livingstone|Henry Stanley|Mungo Park|Richard Burton
+otqa:3722576452|3|Qual navegador português foi o primeiro a chegar ao Cabo da Boa Esperança?|Bartolomeu Dias|Vasco da Gama|Pedro Álvares Cabral|Gil Eanes
+otqa:b300df3da7|3|Qual conquistador espanhol derrubou o Império Inca?|Francisco Pizarro|Hernán Cortés|Fernão de Magalhães|Diego de Almagro
+otqa:e09d84c16c|3|Quem foi o primeiro a chegar ao Polo Sul, em 1911?|Roald Amundsen|Robert Scott|Ernest Shackleton|Robert Peary
+otqa:65b30e424b|2|Qual navegador português foi o primeiro europeu a chegar à Índia contornando a África?|Vasco da Gama|Bartolomeu Dias|Pedro Álvares Cabral|Fernão de Magalhães
+otqa:9ee5fbead9|3|Qual esposa de Henrique VIII foi mãe da Rainha Elizabeth I?|Ana Bolena|Catarina de Aragão|Joana Seymour|Ana de Cleves
+otqa:b114c9147d|3|Qual país mandou a "Invencível Armada" para invadir a Inglaterra de Elizabeth I, em 1588, e foi derrotado?|Espanha|França|Portugal|Holanda
+otqa:3354906499|4|Qual doença perigosa a Rainha Elizabeth I sobreviveu em 1562?|Varíola|Tuberculose|Peste|Malária
+otqa:d1057021a8|4|Qual chanceler de Henrique VIII, autor de "Utopia", era um grande humanista do Renascimento?|Thomas More|Thomas Cromwell|Thomas Wolsey|Erasmo de Roterdã
+otqa:3b3b0c3483|5|Qual destes dramaturgos ingleses não é da época de Elizabeth I?|Richard Sheridan|William Shakespeare|Christopher Marlowe|Ben Jonson
+otqa:823f51690c|5|Quem foi o primeiro homem a dar a volta ao mundo sozinho num veleiro, de 1895 a 1898?|Joshua Slocum|Francis Chichester|Amyr Klink|James Cook
+otqa:9e0429d69f|5|Américo Vespúcio trabalhou para qual família poderosa de Florença?|Os Médici|Os Bórgia|Os Sforza|Os Doria
+@tema seculo-xx
+otqa:a022cb2770|2|Em qual país nasceu Che Guevara?|Argentina|Cuba|Bolívia|México
+otqa:b620c5b55b|4|Qual doença Che Guevara teve a vida toda?|Asma|Diabetes|Enxaqueca|Reumatismo
+otqa:a02c1fffd8|3|O que Che Guevara estudou na Universidade de Buenos Aires?|Medicina|Direito|Engenharia|Ciência política
+otqa:f73362e702|4|Qual é o nome do último diário de Che Guevara, escrito antes de ser morto em 1967?|Diário da Bolívia|Diários de Motocicleta|O Sonho Africano|De Volta à Estrada
+otqa:60c18e0afe|4|Em qual país nasceu a dançarina e espiã Mata Hari?|Holanda|França|Alemanha|Áustria
+otqa:aa47855ee6|3|Como morreu Mata Hari, em 1917?|Fuzilada|Envenenada|Enforcada|Num acidente
+otqa:0d5cf2340d|3|Em que ano Martin Luther King Jr. ganhou o Nobel da Paz?|1964|1968|1955|1972
+otqa:ac1533edff|3|O que aconteceu com Malcolm X em 1965?|Foi assassinado a tiros|Foi deportado|Foi preso|Virou senador
+otqa:52ccc15c49|3|Qual presidente americano assumiu em 1933, no auge da Grande Depressão, e criou o New Deal?|Franklin D. Roosevelt|Herbert Hoover|Harry Truman|Woodrow Wilson
+otqa:3d7a7c10b5|1|Quem foi o primeiro homem a pisar na Lua?|Neil Armstrong|Yuri Gagarin|Buzz Aldrin|Michael Collins
+otqa:58ba2a88a7|3|Qual era o primeiro nome verdadeiro do gângster Al Capone?|Alphonse|Alfredo|Alan|Albert
+otqa:dbf69aed35|3|Qual era o apelido de Al Capone, por causa da cicatriz no rosto?|Scarface (Cara de Cicatriz)|Big Al|O Barbeiro|A Raposa
+@tema historia-antiga
+otqa:5946f00a6a|3|Em quais séculos viveu o filósofo grego Platão?|V e IV a.C.|VII e VI a.C.|II e I a.C.|I e II d.C.
+otqa:fc07eef5d6|4|Segundo a mitologia grega, Helena de Troia era filha de qual deus?|Zeus|Apolo|Poseidon|Hermes
+otqa:e01f9df766|5|Santa Helena era mãe de qual imperador romano?|Constantino|Nero|Augusto|Trajano
+@categoria sociedade
+@tema personalidades
+otqa:175aa01413|4|O armador grego Aristóteles Onassis teve um romance famoso com qual cantora de ópera?|Maria Callas|Montserrat Caballé|Renata Tebaldi|Joan Sutherland
+otqa:af253c2b48|4|Qual era o primeiro nome de Casanova, o sedutor veneziano mais famoso da história?|Giacomo|Giovanni|Giuseppe|Gianni
+otqa:93b74285bf|5|Além das mulheres, qual era a grande paixão de Casanova?|Jogos de azar|Pintura|Caça|Navegação
+otqa:a73c23c5ef|5|Casanova chegou a trabalhar como músico profissional tocando qual instrumento?|Violino|Cravo|Flauta|Harpa
+otqa:825b840f00|5|Qual mestre do xadrez, famoso pelo mau humor, gritou "Como posso perder para um idiota desses?"|Aron Nimzowitsch|José Raúl Capablanca|Garry Kasparov|Bobby Fischer
+otqa:0d44179941|4|Qual comediante do cinema mudo disse que o homem sozinho é um gênio, mas em massa forma um monstro sem cabeça?|Charles Chaplin|Buster Keaton|Harold Lloyd|Stan Laurel
+otqa:50ef4b6973|4|Quem escreveu "A vida é uma história contada por um idiota, cheia de som e fúria, sem nenhum sentido", em "Macbeth"?|William Shakespeare|Christopher Marlowe|Oscar Wilde|Molière
+otqa:b82b8e906e|5|Qual dos Beatles disse que odiava tocar para plateias que não entendiam nada?|John Lennon|Paul McCartney|George Harrison|Ringo Starr
+@categoria esporte
+@tema futebol
+otqa:dc567e9f88|1|Em qual país nasceu David Beckham, em 1975?|Inglaterra|Escócia|País de Gales|Irlanda
+otqa:8c6cd7c8c1|4|David Beckham jogou profissionalmente primeiro em qual clube?|Manchester United|Tottenham|Real Madrid|Chelsea
+otqa:d2e6960d2f|4|Como se chama o primeiro filho de David e Victoria Beckham?|Brooklyn|Romeo|Cruz|Harper
+otqa:d66f03f164|3|Qual filme de 2002 tem o nome de David Beckham no título?|Driblando o Destino (Bend It Like Beckham)|Gol!|Escape to Victory|O Lance Final
+otqa:7980f06af4|4|Qual cantor foi padrinho dos filhos Brooklyn e Romeo, de David e Victoria Beckham?|Elton John|Tom Jones|Sting|Paul McCartney
+@categoria ciencia
+@tema inventores
+otqa:8ce14c6a23|5|Qual foi a grande invenção de Edwin Armstrong, nos anos 1930?|Rádio FM|Televisão|Rádio AM|Radar
+otqa:53cd5c282f|5|Harry Coover tentava fazer uma lente para miras quando inventou o quê?|Supercola|Laser|Fibra de vidro|Velcro
+otqa:00df225b42|4|Qual foi a grande descoberta da química Stephanie Kwolek, usada em coletes à prova de bala?|Kevlar|Teflon|Náilon|Velcro
+otqa:b9d4065d9b|4|O que Roy Plunkett inventou por acaso em 1938, usado em panelas que não grudam?|Teflon|Kevlar|Náilon|Silicone
+@categoria artes
+@tema cinema
+otqa:f8c31f8c63|3|Qual atriz francesa ganhou o Oscar por interpretar Édith Piaf em "Piaf: Um Hino ao Amor"?|Marion Cotillard|Juliette Binoche|Audrey Tautou|Catherine Deneuve
+otqa:b4b37f3bbf|3|Qual atriz francesa, símbolo sexual dos anos 1960, ficou famosa com "E Deus Criou a Mulher"?|Brigitte Bardot|Catherine Deneuve|Jeanne Moreau|Sophie Marceau
+otqa:b7d5c629e4|4|Qual atriz francesa estrelou "A Bela da Tarde", de Buñuel?|Catherine Deneuve|Brigitte Bardot|Isabelle Adjani|Jeanne Moreau
+otqa:b54b6c40f9|4|Qual atriz francesa ficou famosa em "Coração Valente" e em "007: O Mundo Não é o Bastante"?|Sophie Marceau|Eva Green|Juliette Binoche|Audrey Tautou
+otqa:267ecd580b|4|Qual atriz francesa ganhou o Oscar de coadjuvante por "O Paciente Inglês"?|Juliette Binoche|Marion Cotillard|Isabelle Huppert|Audrey Tautou
+otqa:c0f6c626f6|4|Qual ator francês ganhou o Globo de Ouro por "Green Card: Passaporte para o Amor"?|Gérard Depardieu|Jean Reno|Alain Delon|Jean-Paul Belmondo
+otqa:23ceb21b8d|4|Qual comediante francês ficou famoso como o policial do filme "O Guarda de Saint-Tropez"?|Louis de Funès|Jacques Tati|Fernandel|Bourvil
+otqa:c3d320e38d|4|Qual ator francês participou de "Cisne Negro" e "Doze Homens e Outro Segredo"?|Vincent Cassel|Jean Reno|Omar Sy|Jean Dujardin
+otqa:2fb8b00e81|4|Qual atriz fez Mata Hari no filme de 1931?|Greta Garbo|Marlene Dietrich|Ingrid Bergman|Grace Kelly
+otqa:ecaa117d4c|3|Quem era a parceira de dança de Fred Astaire em vários filmes dos anos 1930?|Ginger Rogers|Judy Garland|Rita Hayworth|Cyd Charisse
+otqa:e0dff78a0d|4|Qual cantor e ator fez dupla com Jerry Lewis por muitos anos?|Dean Martin|Frank Sinatra|Bob Hope|Bing Crosby
+otqa:9809e2ae4e|3|Qual atriz fez a Rainha Elizabeth I no filme "Elizabeth" (1998)?|Cate Blanchett|Kate Winslet|Judi Dench|Helen Mirren
+otqa:8b138d1bd9|4|David Schwimmer, de "Friends", dá voz à girafa hipocondríaca de qual animação?|Madagascar|Toy Story|Shrek|A Era do Gelo
+otqa:e403431191|4|Como se chama o bêbado arrotador de "Os Simpsons"?|Barney Gumble|Moe Szyslak|Ned Flanders|Lenny Leonard
+@tema musica
+otqa:8dc12340ea|5|A voz improvisada de Ella Fitzgerald costuma ser comparada a qual instrumento?|Trompete|Violino|Flauta|Violão
+otqa:fdf18de87d|4|Na música "Message in a Bottle", do The Police, o náufrago acaba achando o que na praia?|Cem bilhões de garrafas|Um barco|Uma resposta de amor|Um mapa
+otqa:a95570a2a1|4|Qual cantora canadense nasceu com o nome de Eileen Regina Edwards?|Shania Twain|Celine Dion|Avril Lavigne|Alanis Morissette

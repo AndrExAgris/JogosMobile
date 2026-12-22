@@ -145,3 +145,33 @@ otqa:5c540b97cb|2|No pilates, os movimentos são coordenados com o quê?|A respi
 @categoria ciencia
 @tema quimica
 otqa:623564fff9|2|Qual é o gás mais abundante no ar que respiramos?|Nitrogênio|Oxigênio|Gás carbônico|Argônio
+@categoria esporte
+@tema tenis-e-golfe
+otqa:9870bced1a|2|Quantos são os torneios do Grand Slam do tênis?|4|3|5|8
+otqa:91eca9e098|2|Em qual cidade é disputado o Aberto da Austrália de tênis?|Melbourne|Sydney|Adelaide|Canberra
+otqa:9173678333|4|Qual tenista conquistou o primeiro Golden Slam da história (os quatro Grand Slams e o ouro olímpico no mesmo ano)?|Steffi Graf|Martina Navratilova|John McEnroe|Pete Sampras
+otqa:71b8def868|3|Qual tenista espanhol escolheu o tênis em vez do futebol aos 12 anos e ganhou o Prêmio Princesa de Astúrias dos Esportes?|Rafael Nadal|Carlos Moyà|Juan Carlos Ferrero|Tommy Robredo
+otqa:86e8a044ef|4|Qual golfista ganhou seu 18º torneio major em 1986, aos 46 anos?|Jack Nicklaus|Tiger Woods|Ben Hogan|Walter Hagen
+otqa:4ae6b75ffa|3|No golfe, como se chama fazer um buraco de par 5 em apenas 3 tacadas?|Eagle|Birdie|Bogey|Par
+@tema futebol
+otqa:a66ab0f495|3|Qual clube ganhou a tríplice coroa (campeonato inglês, Copa da Inglaterra e Liga dos Campeões) em 1999?|Manchester United|Arsenal|Chelsea|Liverpool
+otqa:435e440f26|3|Qual bilionário russo comprou o Chelsea em 2003?|Roman Abramovich|Silvio Berlusconi|Malcolm Glazer|Mansour bin Zayed
+otqa:5415107ee6|4|Qual clube foi campeão inglês na temporada 1994-95, entre os títulos do Manchester United?|Blackburn Rovers|Newcastle|Arsenal|Liverpool
+otqa:0356ccc2fb|4|Na temporada 2004-05, qual time acabou com a série de 49 jogos sem derrota do Arsenal no campeonato inglês?|Manchester United|Chelsea|Liverpool|Fulham
+otqa:eb1a87b42f|4|Em 2005, a família Glazer, dona do Tampa Bay Buccaneers do futebol americano, comprou qual clube inglês?|Manchester United|Liverpool|Arsenal|Chelsea
+otqa:3494174ee9|4|Quantos jogos a Espanha perdeu na Eurocopa de 2008, que ela venceu?|Nenhum|Um|Dois|Três
+@tema lutas
+otqa:e79fefb5c6|3|Em qual país africano Muhammad Ali enfrentou George Foreman na luta chamada "Rumble in the Jungle", em 1974?|Zaire|Gana|Camarões|Egito
+otqa:acb5798170|2|Em qual país surgiu o caratê?|Japão|China|Coreia|Tailândia
+otqa:ced2bcca73|4|Quem é considerado o pai do caratê Shotokan?|Gichin Funakoshi|Kenwa Mabuni|Choki Motobu|Anko Itosu
+@tema atletismo-e-outros
+otqa:2c34798c56|3|Qual jogador quebrou a barreira racial na principal liga de beisebol dos Estados Unidos, em 1947?|Jackie Robinson|Babe Ruth|Joe DiMaggio|Hank Aaron
+otqa:2acdb459db|3|Qual jogador de basquete foi a primeira escolha do Cleveland Cavaliers no draft da NBA de 2003?|LeBron James|Kobe Bryant|Dwyane Wade|Carmelo Anthony
+otqa:1e33afe65d|4|Nos Jogos de Pequim 2008, Yelena Isinbayeva ganhou o salto com vara e bateu o recorde mundial com qual altura?|5,05 m|5,00 m|4,90 m|6,05 m
+otqa:c3e86eece7|2|Onde o parkour costuma ser praticado?|Na cidade, entre prédios e muros|Em campos abertos|Em piscinas|Em ginásios
+otqa:7cfda33c89|4|O bandy, parecido com o hóquei, é jogado em qual superfície?|Gelo|Grama|Areia|Piso de madeira
+@tema olimpiadas
+otqa:e753a46976|4|O Afeganistão ganhou sua primeira medalha olímpica em Pequim 2008, em qual esporte?|Taekwondo|Levantamento de peso|Tênis de mesa|Tiro
+otqa:806b967b5d|4|Nos 200 metros rasos de Pequim 2008, o segundo e o terceiro colocados foram desclassificados por quê?|Pisaram fora da própria raia|Queimaram a largada|Doping|Protestaram no pódio
+@tema xadrez
+otqa:cf5fb6cdb6|4|Qual variante de abertura do xadrez tem nome de criatura mitológica?|Dragão, da Defesa Siciliana|Fênix, do Ataque Trompowsky|Unicórnio, do Gambito do Rei|Centauro, do Gambito da Dama
