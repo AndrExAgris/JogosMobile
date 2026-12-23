@@ -9,8 +9,8 @@
 
   const s = new Sessao<{ arestas: [number, number][] }, Ponto[]>('desembaraco');
   const OPCOES = [
-    { id: '8', titulo: 'Fácil', descricao: '8 pontos' },
-    { id: '12', titulo: 'Médio', descricao: '12 pontos' },
+    { id: '10', titulo: 'Fácil', descricao: '10 pontos' },
+    { id: '14', titulo: 'Médio', descricao: '14 pontos' },
     { id: '18', titulo: 'Difícil', descricao: '18 pontos' },
   ];
   const COMO = [

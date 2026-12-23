@@ -14,7 +14,8 @@
   let { tempo, aoAjuda, esquerda, centro }: Props = $props();
 </script>
 
-<div class="ja-faixa-jogo">
+<!-- Sem nada no centro, o texto da esquerda usa a largura toda (não corta "Clássico, Dois jogadores"). -->
+<div class="ja-faixa-jogo" data-sem-centro={!centro && tempo === undefined ? '' : undefined}>
   <div class="ja-faixa-esq">{@render esquerda?.()}</div>
   <div class="ja-faixa-centro">
     {#if centro}

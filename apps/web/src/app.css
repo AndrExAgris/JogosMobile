@@ -53,7 +53,8 @@ body { overscroll-behavior: none; overflow-wrap: break-word; }
   margin-inline: auto;
 }
 .ja-segmentado-largo { align-self: stretch; }
-.ja-segmentado-largo > button { flex: 1; }
+/* Os botões dividem a largura e quebram a linha em vez de empurrar os últimos para fora da tela. */
+.ja-segmentado-largo > button { flex: 1 1 0; min-width: 0; padding-inline: 6px; overflow-wrap: anywhere; line-height: 16px; }
 .ja-placar { display: flex; align-items: center; gap: calc(var(--e-4) * var(--fator)); flex-wrap: wrap; }
 .ja-placar-item { display: inline-flex; align-items: center; gap: var(--e-2); color: var(--texto-2); font: 500 15px/20px var(--font-interface); }
 .ja-placar-item .leitura-numero { color: var(--texto); font: 600 18px/24px var(--font-interface); font-variant-numeric: tabular-nums; }
@@ -165,6 +166,11 @@ body { overscroll-behavior: none; overflow-wrap: break-word; }
 }
 .ja-jogador[aria-current="true"] { color: var(--texto); font-weight: 600; border-color: var(--borda-controle); background: var(--superficie-elevada); }
 .ja-jogador-nome { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Dois jogadores com pontos ("9 peças", "0 capt."): menos folga dentro do cartão para o nome caber no A24. */
+.ja-jogadores:not([data-muitos]) .ja-jogador { padding-inline: var(--e-2); gap: 6px; }
+.ja-jogadores:not([data-muitos]) .ja-jogador { flex-wrap: wrap; row-gap: 0; }
+.ja-jogadores:not([data-muitos]) .ja-jogador-nome { flex: 1 0 auto; max-width: calc(100% - 18px); }
+.ja-jogadores:not([data-muitos]) .ja-jogador-pontos { margin-left: auto; }
 .ja-jogador-marca { width: 12px; height: 12px; border-radius: var(--raio-total); background: var(--texto-2); flex: none; }
 .ja-jogador[data-jogador="1"] .ja-jogador-marca { background: var(--primaria); }
 .ja-jogador[data-jogador="2"] .ja-jogador-marca { background: var(--secundaria); }
@@ -801,6 +807,8 @@ button.ja-termo-letra { cursor: pointer; -webkit-tap-highlight-color: transparen
 .ja-tecla-espaco { max-width: 60%; flex: 1; text-transform: none; font-weight: 500; font-size: 15px; }
 .ja-teclado-linha { display: flex; gap: 5px; justify-content: center; }
 .ja-tecla-letra { flex: 1; min-width: 0; max-width: 44px; height: 54px; padding: 0; justify-content: center; border-radius: 6px; font: 700 18px/1 var(--font-interface); text-transform: uppercase; }
+/* Mais específico que o .botao do Open Design: sem o padding dele, as 10 teclas cabem em 360 px. */
+.ja-teclado-linha > .ja-tecla-letra { padding: 0; }
 .ja-tecla-larga { max-width: 66px; flex: 1.5; }
 .ja-tecla-letra[data-marca="certa"] { background: var(--sucesso); color: var(--sucesso-sobre); border-color: var(--sucesso); }
 .ja-tecla-letra[data-marca="lugar"] { background: var(--aviso); color: var(--aviso-sobre); border-color: var(--aviso); }
@@ -857,8 +865,10 @@ button.ja-termo-letra { cursor: pointer; -webkit-tap-highlight-color: transparen
 .ja-faixa-jogo { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--e-2); padding-inline: var(--grade-margem-compacta); min-height: 44px; }
 .ja-faixa-esq { justify-self: start; min-width: 0; max-width: 100%; display: flex; align-items: center; gap: var(--e-2); color: var(--texto-2); }
 .ja-faixa-centro { justify-self: center; }
+.ja-faixa-jogo[data-sem-centro] { grid-template-columns: minmax(0, 1fr) 0 auto; }
 .ja-faixa-dir { justify-self: end; }
-.ja-faixa-texto { min-width: 0; font: 500 15px/20px var(--font-interface); color: var(--texto-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Até duas linhas antes das reticências: no A24 "Dois números grandes" ou a dificuldade com o número de adversários não cabiam numa. */
+.ja-faixa-texto { min-width: 0; font: 500 14px/18px var(--font-interface); color: var(--texto-2); overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow-wrap: anywhere; }
 .ja-botao-ajuda { width: 44px; height: 44px; }
 .ja-botao-ajuda .icone { width: 28px; height: 28px; }
 .ja-rodape-jogo { display: flex; gap: var(--e-2); flex-wrap: wrap; justify-content: center; padding-inline: var(--grade-margem-compacta); }

@@ -12,7 +12,7 @@
 
   interface Estado { marcas: MarcaSumplete[] }
   const s = new Sessao<QuebraSumplete, Estado>('sumplete', { venceu: (q, e) => resolvido(q, e.marcas) });
-  const TAMANHOS = [{ id: '4', titulo: 'Fácil', descricao: '4 × 4' }, { id: '6', titulo: 'Médio', descricao: '6 × 6' }, { id: '8', titulo: 'Difícil', descricao: '8 × 8' }];
+  const TAMANHOS = [{ id: '5', titulo: 'Fácil', descricao: '5 × 5' }, { id: '6', titulo: 'Médio', descricao: '6 × 6' }, { id: '8', titulo: 'Difícil', descricao: '8 × 8' }];
   const pers = new Personalizado('sumplete', 3, 9, 5);
   const COMO = [
     'Cada linha e cada coluna tem uma soma-alvo, fora da grade. Apague números até que a soma dos que sobram bata com o alvo de todas as linhas e colunas.',

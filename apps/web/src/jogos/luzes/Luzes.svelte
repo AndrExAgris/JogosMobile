@@ -10,7 +10,7 @@
 
   interface Estado { acesas: boolean[]; toques: number }
   const s = new Sessao<{ n: number; minimo: number }, Estado>('luzes', { pontuacao: (e) => -e.toques });
-  const OPCOES = [{ id: '3', titulo: 'Fácil', descricao: '3 × 3' }, { id: '5', titulo: 'Médio', descricao: '5 × 5' }, { id: '7', titulo: 'Difícil', descricao: '7 × 7' }];
+  const OPCOES = [{ id: '4', titulo: 'Fácil', descricao: '4 × 4' }, { id: '5', titulo: 'Médio', descricao: '5 × 5' }, { id: '7', titulo: 'Difícil', descricao: '7 × 7' }];
   const pers = new Personalizado('luzes', 3, 7, 5);
   const COMO = [
     'Apague todas as luzes. Tocar numa casa inverte ela e as quatro vizinhas (em cima, embaixo e dos lados): acesa vira apagada e vice-versa.',

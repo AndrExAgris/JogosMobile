@@ -11,7 +11,7 @@
 
   const s = new Sessao<{ cores: number }, Tubos>('separe');
   const OPCOES = [
-    { id: '4', titulo: 'Fácil', descricao: '4 cores, 2 tubos vazios' },
+    { id: '5', titulo: 'Fácil', descricao: '5 cores, 2 tubos vazios' },
     { id: '6', titulo: 'Médio', descricao: '6 cores, 2 tubos vazios' },
     { id: '8', titulo: 'Difícil', descricao: '8 cores, 2 tubos vazios' },
   ];
