@@ -65,7 +65,7 @@
       } else if (agruparIA && ehIA(o)) {
         if (o === ia[0]) r.push({ id: 'g-ia', titulo: 'Contra o computador', curto: 'Computador', descricao: o.descricao ?? 'Você contra o computador', subTitulo: 'Dificuldade', sub: ia.map((x) => ({ ...x, titulo: NIVEIS[x.id] ?? x.titulo, descricao: undefined })) });
       } else if (agruparQtd && ehQtd(o)) {
-        if (o === qtd[0]) r.push({ id: 'g-qtd', titulo: 'No mesmo aparelho', curto: 'Vários', descricao: `De ${qtd[0].id} a ${qtd[qtd.length - 1].id} jogadores, passando a vez`, subTitulo: 'Jogadores', sub: qtd.map((x) => ({ ...x, titulo: `${x.id} jogadores`, descricao: undefined })) });
+        if (o === qtd[0]) r.push({ id: 'g-qtd', titulo: 'No mesmo aparelho', curto: 'Vários', descricao: `De ${qtd[0].id} a ${qtd[qtd.length - 1].id} jogadores, ${/^no mesmo aparelho, /i.test(o.descricao ?? '') ? o.descricao!.replace(/^no mesmo aparelho, /i, '') : 'passando a vez'}`, subTitulo: 'Jogadores', sub: qtd.map((x) => ({ ...x, titulo: `${x.id} jogadores`, descricao: undefined })) });
       } else if (ehQtd(o) && qtd.length === 1 && o.id === '2' && opcoes.length > 1) {
         const d = (o.descricao ?? '').replace(/,?\s*no mesmo aparelho/i, '').trim();
         r.push({ id: o.id, titulo: 'Dois no mesmo aparelho', curto: 'Dois jogadores', descricao: d ? d[0].toUpperCase() + d.slice(1) : undefined });

@@ -2,7 +2,7 @@
   import { onDestroy, onMount } from 'svelte';
   import { jogarGo, novoGo, passarGo, pontuacaoGo, type EstadoGo } from '@ja/nucleo-tabuleiro/go';
   import Casca from '../../lib/jogo/Casca.svelte';
-  import Jogadores from '../../lib/jogo/Jogadores.svelte';
+  import Mesa from '../../lib/jogo/Mesa.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { lerPreferencias, salvarPreferencias } from '../../lib/jogo/partida.ts';
   import { vibrar } from '../../lib/sensacao.ts';
@@ -52,18 +52,22 @@
   onDestroy(() => s.destruir());
 </script>
 
-<Casca sessao={s} titulo="Go" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} aoDesfazer={pc.desfazer} tituloFim={textoFim} textoFim="" semRelogio tituloEscolha="Quem joga?">
+<Casca sessao={s} titulo="Go" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} aoDesfazer={pc.desfazer} tituloFim={textoFim} textoFim="" semRelogio tituloEscolha="Quem joga?" semDesfazer={!ia}>
   {#snippet antesDaEscolha()}
     <div class="segmentado ja-segmentado-largo" role="group" aria-label="Tamanho">
       {#each LADOS as l (l)}<button type="button" aria-pressed={lado === l} onclick={() => (lado = l)}>{l} × {l}</button>{/each}
     </div>
   {/snippet}
   {#snippet rodape()}
-    <button class="botao" type="button" disabled={!!s.terminou || (!!ia && s.estado?.vez === 2)} onclick={passar}><span>Passar</span></button>
+    {#if ia}<button class="botao" type="button" disabled={!!s.terminou || s.estado?.vez === 2} onclick={passar}><span>Passar</span></button>{/if}
   {/snippet}
   {#if s.estado && pontos}
     {const L = $derived(s.estado.lado)}
-    <Jogadores nomes={ia ? ['Você (pretas)', 'Computador'] : ['Pretas', 'Brancas']} vez={s.terminou ? -1 : s.estado.vez - 1} pensando={pc.pensando} pontos={[`${s.estado.capturas[0]} capt.`, `${s.estado.capturas[1]} capt.`]} />
+    <Mesa ativa={!ia} nomes={ia ? ['Você (pretas)', 'Computador'] : ['Pretas', 'Brancas']} vez={s.terminou ? -1 : s.estado.vez - 1} pensando={pc.pensando} pontos={[`${s.estado.capturas[0]} capt.`, `${s.estado.capturas[1]} capt.`]}
+      aoDesfazer={pc.desfazer} podeDesfazer={s.podeDesfazer && !s.terminou}>
+      {#snippet acoes()}
+        {#if !s.terminou}<button class="botao" type="button" onclick={passar}><span>Passar a vez</span></button>{/if}
+      {/snippet}
     <div class="ja-centro">
       <svg class="ja-tab ja-go" viewBox="-1 -1 {L + 1} {L + 1}" role="group" aria-label="Tabuleiro de Go {L} por {L}">
         <rect x="-1" y="-1" width={L + 1} height={L + 1} class="ja-go-fundo" />
@@ -82,5 +86,6 @@
         {/each}
       </svg>
     </div>
+    </Mesa>
   {/if}
 </Casca>

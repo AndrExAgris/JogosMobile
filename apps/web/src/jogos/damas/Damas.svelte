@@ -3,8 +3,7 @@
   import { Icone } from '@ja/ui';
   import { contarDamas, jogarDamas, lancesDamas, novasDamas, type EstadoDamas } from '@ja/nucleo-tabuleiro/damas';
   import Casca from '../../lib/jogo/Casca.svelte';
-  import Jogadores from '../../lib/jogo/Jogadores.svelte';
-  import Status from '../../lib/jogo/Status.svelte';
+  import Mesa from '../../lib/jogo/Mesa.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { usarComputador } from '../../lib/jogo/computador.svelte.ts';
   import { nivelDoId, opcoesIA, type NivelIA } from '../../lib/jogo/ia.ts';
@@ -48,10 +47,10 @@
   onDestroy(() => s.destruir());
 </script>
 
-<Casca sessao={s} titulo="Damas" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} aoDesfazer={pc.desfazer} tituloEscolha="Quem joga?" tituloFim={s.estado ? (ia ? (s.estado.vencedor === 1 ? 'Você venceu!' : 'O computador venceu.') : `Jogador ${s.estado.vencedor} venceu!`) : ''} textoFim="" semRelogio>
+<Casca sessao={s} titulo="Damas" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} aoDesfazer={pc.desfazer} tituloEscolha="Quem joga?" tituloFim={s.estado ? (ia ? (s.estado.vencedor === 1 ? 'Você venceu!' : 'O computador venceu.') : `Jogador ${s.estado.vencedor} venceu!`) : ''} textoFim="" semRelogio semDesfazer={!ia}>
   {#if s.estado}
-    <Jogadores {nomes} vez={s.terminou ? -1 : s.estado.vez - 1} pontos={contagem} pensando={pc.pensando} />
-    <Status texto={lances[0]?.capturadas.length && !s.terminou ? `Captura obrigatória (${lances[0].capturadas.length} ${lances[0].capturadas.length > 1 ? 'peças' : 'peça'}).` : ''} />
+    <Mesa ativa={!ia} {nomes} vez={s.terminou ? -1 : s.estado.vez - 1} pontos={contagem} pensando={pc.pensando} status={lances[0]?.capturadas.length && !s.terminou ? `Captura obrigatória (${lances[0].capturadas.length} ${lances[0].capturadas.length > 1 ? 'peças' : 'peça'}).` : ''}
+      aoDesfazer={pc.desfazer} podeDesfazer={s.podeDesfazer && !s.terminou}>
     <div class="ja-centro">
       <div class="ja-tab ja-tab-grade" style="--ja-colunas:8">
         {#each s.estado.casas as c, i (i)}
@@ -69,5 +68,6 @@
         {/each}
       </div>
     </div>
+    </Mesa>
   {/if}
 </Casca>

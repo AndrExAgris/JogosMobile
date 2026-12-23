@@ -2,8 +2,7 @@
   import { onDestroy, onMount } from 'svelte';
   import { LIGACOES, PONTOS, colocar, destinos, fase, moverTrilha, novaTrilha, remover, removiveis, type EstadoTrilha } from '@ja/nucleo-tabuleiro/trilha';
   import Casca from '../../lib/jogo/Casca.svelte';
-  import Jogadores from '../../lib/jogo/Jogadores.svelte';
-  import Status from '../../lib/jogo/Status.svelte';
+  import Mesa from '../../lib/jogo/Mesa.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { usarComputador } from '../../lib/jogo/computador.svelte.ts';
   import { nivelDoId, opcoesIA, type NivelIA } from '../../lib/jogo/ia.ts';
@@ -98,10 +97,10 @@
   onDestroy(() => s.destruir());
 </script>
 
-<Casca sessao={s} titulo="Trilha" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} aoDesfazer={pc.desfazer} tituloEscolha="Quem joga?" tituloFim={s.estado ? (ia ? (s.estado.vencedor === 1 ? 'Você venceu!' : 'O computador venceu.') : `Jogador ${s.estado.vencedor} venceu!`) : ''} textoFim="" semRelogio>
+<Casca sessao={s} titulo="Trilha" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} aoDesfazer={pc.desfazer} tituloEscolha="Quem joga?" tituloFim={s.estado ? (ia ? (s.estado.vencedor === 1 ? 'Você venceu!' : 'O computador venceu.') : `Jogador ${s.estado.vencedor} venceu!`) : ''} textoFim="" semRelogio semDesfazer={!ia}>
   {#if s.estado}
-    <Jogadores {nomes} vez={s.terminou ? -1 : s.estado.vez - 1} pensando={pc.pensando} pontos={[`${s.estado.casas.filter((c) => c === 1).length + s.estado.mao[0]} peças`, `${s.estado.casas.filter((c) => c === 2).length + s.estado.mao[1]} peças`]} />
-    <Status texto={dica} />
+    <Mesa ativa={!ia} {nomes} vez={s.terminou ? -1 : s.estado.vez - 1} pensando={pc.pensando} pontos={[`${s.estado.casas.filter((c) => c === 1).length + s.estado.mao[0]} peças`, `${s.estado.casas.filter((c) => c === 2).length + s.estado.mao[1]} peças`]} status={dica}
+      aoDesfazer={pc.desfazer} podeDesfazer={s.podeDesfazer && !s.terminou}>
     <div class="ja-centro">
       <svg bind:this={svg} class="ja-tab ja-trilha" onpointerdown={aoPressionar} onpointermove={aoMover} onpointerup={aoSoltar} onpointercancel={() => (arrasto = null)} viewBox="-0.6 -0.6 7.2 7.2" role="group" aria-label="Tabuleiro da trilha">
         {#each LIGACOES as [a, b], k (k)}<line x1={PONTOS[a][0]} y1={PONTOS[a][1]} x2={PONTOS[b][0]} y2={PONTOS[b][1]} />{/each}
@@ -117,5 +116,6 @@
         {/if}
       </svg>
     </div>
+    </Mesa>
   {/if}
 </Casca>

@@ -2,8 +2,7 @@
   import { onDestroy, onMount } from 'svelte';
   import { jogarVelha, novaVelha, type EstadoVelha, type ModoVelha } from '@ja/nucleo-tabuleiro/velha';
   import Casca from '../../lib/jogo/Casca.svelte';
-  import Jogadores from '../../lib/jogo/Jogadores.svelte';
-  import Status from '../../lib/jogo/Status.svelte';
+  import Mesa from '../../lib/jogo/Mesa.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { usarComputador } from '../../lib/jogo/computador.svelte.ts';
   import { nivelDoId, opcoesIA, type NivelIA } from '../../lib/jogo/ia.ts';
@@ -44,7 +43,7 @@
   onDestroy(() => s.destruir());
 </script>
 
-<Casca sessao={s} titulo="Jogo da Velha" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} aoDesfazer={pc.desfazer} tituloEscolha="Quem joga?" tituloFim={fim} textoFim="" semRelogio>
+<Casca sessao={s} titulo="Jogo da Velha" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} aoDesfazer={pc.desfazer} tituloEscolha="Quem joga?" tituloFim={fim} textoFim="" semRelogio semDesfazer={!ia}>
   {#snippet antesDaEscolha()}
     <div class="segmentado ja-segmentado-largo" role="group" aria-label="Modo">
       <button type="button" aria-pressed={modo === 'classico'} onclick={() => (modo = 'classico')}>Clássico</button>
@@ -52,8 +51,9 @@
     </div>
   {/snippet}
   {#if e}
-    <Jogadores {nomes} vez={s.terminou ? -1 : e.vez - 1} pensando={pc.pensando} />
-    {#if e.modo === 'supremo'}<Status texto={s.terminou ? '' : e.proximo < 0 ? 'Pode jogar em qualquer tabuleiro aberto.' : 'Jogue no tabuleiro destacado.'} />{/if}
+    <Mesa ativa={!ia} {nomes} vez={s.terminou ? -1 : e.vez - 1} pensando={pc.pensando} status={e.modo === 'supremo' ? (s.terminou ? '' : e.proximo < 0 ? 'Pode jogar em qualquer tabuleiro aberto.' : 'Jogue no tabuleiro destacado.') : undefined}
+      aoDesfazer={pc.desfazer} podeDesfazer={s.podeDesfazer && !s.terminou}>
     <TabuleiroVelha {e} ativo={!s.terminou && !(ia && e.vez === 2)} aoTocar={jogar} />
+    </Mesa>
   {/if}
 </Casca>

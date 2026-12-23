@@ -2,7 +2,7 @@
   import { onDestroy, onMount } from 'svelte';
   import { jogarReversi, lancesReversi, novoReversi, placarReversi, type EstadoReversi } from '@ja/nucleo-tabuleiro/reversi';
   import Casca from '../../lib/jogo/Casca.svelte';
-  import Jogadores from '../../lib/jogo/Jogadores.svelte';
+  import Mesa from '../../lib/jogo/Mesa.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { usarComputador } from '../../lib/jogo/computador.svelte.ts';
   import { nivelDoId, opcoesIA, type NivelIA } from '../../lib/jogo/ia.ts';
@@ -39,9 +39,10 @@
   onDestroy(() => s.destruir());
 </script>
 
-<Casca sessao={s} titulo="Reversi" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} aoDesfazer={pc.desfazer} tituloEscolha="Quem joga?" tituloFim={fim} textoFim="" semRelogio>
+<Casca sessao={s} titulo="Reversi" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} aoDesfazer={pc.desfazer} tituloEscolha="Quem joga?" tituloFim={fim} textoFim="" semRelogio semDesfazer={!ia}>
   {#if s.estado}
-    <Jogadores {nomes} vez={s.terminou ? -1 : s.estado.vez - 1} pontos={placar} pensando={pc.pensando} />
+    <Mesa ativa={!ia} {nomes} vez={s.terminou ? -1 : s.estado.vez - 1} pontos={placar} pensando={pc.pensando}
+      aoDesfazer={pc.desfazer} podeDesfazer={s.podeDesfazer && !s.terminou}>
     <div class="ja-centro">
       <div class="ja-tab ja-tab-grade" style="--ja-colunas:8">
         {#each s.estado.casas as c, i (i)}
@@ -51,5 +52,6 @@
         {/each}
       </div>
     </div>
+    </Mesa>
   {/if}
 </Casca>

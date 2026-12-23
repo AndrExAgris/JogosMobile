@@ -2,8 +2,7 @@
   import { onDestroy, onMount } from 'svelte';
   import { corDe, emXeque, jogarXadrez, lancesXadrez, novoXadrez, type EstadoXadrez, type Lance } from '@ja/nucleo-tabuleiro/xadrez';
   import Casca from '../../lib/jogo/Casca.svelte';
-  import Jogadores from '../../lib/jogo/Jogadores.svelte';
-  import Status from '../../lib/jogo/Status.svelte';
+  import Mesa from '../../lib/jogo/Mesa.svelte';
   import Dialogo from '../../lib/jogo/Dialogo.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { usarComputador } from '../../lib/jogo/computador.svelte.ts';
@@ -15,7 +14,7 @@
 
   const s = new Sessao<{ modo: string; ia?: NivelIA }, EstadoXadrez>('xadrez', { semRelogio: true, semEstatisticas: true });
   const COMO = [
-    'Dois jogadores no mesmo aparelho; as brancas começam. Toque numa peça e depois na casa de destino; os pontos mostram os lances possíveis.',
+    'Dois jogadores no mesmo aparelho, com o celular deitado na mesa: brancas embaixo, pretas em cima, e cada um tem o seu lado da tela virado para si. As brancas começam. Toque numa peça e depois na casa de destino; os pontos mostram os lances possíveis.',
     'Valem todas as regras: roque (mova o rei duas casas), en passant, promoção do peão, xeque-mate, afogamento, material insuficiente e 50 lances sem captura nem lance de peão.',
   ];
   let selecionada = $state(-1);
@@ -26,11 +25,22 @@
     void s.comecar(id, OPCOES.find((o) => o.id === id)!.titulo, () => ({ quebra: { modo: id, ia: nivelDoId(id) }, estado: novoXadrez() }));
   }
   let promocao = $state<Lance[] | null>(null);
-  let virar = $state(false);
   const lances = $derived(s.estado ? lancesXadrez(s.estado) : []);
   const destinos = $derived(lances.filter((l) => l.de === selecionada));
   const xeque = $derived(s.estado && !s.estado.fim && emXeque(s.estado) ? s.estado.casas.indexOf(s.estado.vez === 'b' ? 'K' : 'k') : -1);
-  const ordem = $derived(virar ? Array.from({ length: 64 }, (_, i) => 63 - i) : Array.from({ length: 64 }, (_, i) => i));
+  const ordem = Array.from({ length: 64 }, (_, i) => i);
+  /** A dois no mesmo aparelho: mesa, com o tabuleiro parado e cada lado virado para o seu jogador. */
+  const mesa = $derived(!!s.estado && !ia);
+  /** Peças que cada lado já tomou (as que faltam do outro, contando do jogo inicial; promoção não conta). */
+  const INICIAIS: Record<string, number> = { q: 1, r: 2, b: 2, n: 2, p: 8 };
+  const capturadas = $derived.by(() => {
+    const casas = s.estado?.casas ?? [];
+    const de = (cor: 'b' | 'p') => Object.entries(INICIAIS).flatMap(([t, n]) => {
+      const peca = cor === 'b' ? t.toUpperCase() : t;
+      return Array(Math.max(0, n - casas.filter((c) => c === peca).length)).fill(peca) as string[];
+    });
+    return [de('p'), de('b')];
+  });
   const textoFim = $derived.by(() => {
     const f = s.estado?.fim;
     if (!f) return '';
@@ -58,13 +68,15 @@
   onDestroy(() => s.destruir());
 </script>
 
-<Casca sessao={s} titulo="Xadrez" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} aoDesfazer={pc.desfazer} tituloEscolha="Quem joga?" tituloFim={textoFim} textoFim="" semRelogio>
-  {#snippet rodape()}
-    <button class="botao botao-terciario" type="button" onclick={() => (virar = !virar)}><span>Girar tabuleiro</span></button>
-  {/snippet}
+<Casca sessao={s} titulo="Xadrez" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} aoDesfazer={pc.desfazer} tituloEscolha="Quem joga?" tituloFim={textoFim} textoFim="" semRelogio semDesfazer={mesa}>
   {#if s.estado}
-    <Jogadores nomes={ia ? ['Você (brancas)', 'Computador'] : ['Brancas', 'Pretas']} vez={s.terminou ? -1 : s.estado.vez === 'b' ? 0 : 1} pensando={pc.pensando} />
-    <Status texto={xeque >= 0 && !s.terminou ? 'Xeque!' : ''} />
+    <Mesa ativa={mesa} nomes={ia ? ['Você (brancas)', 'Computador'] : ['Brancas', 'Pretas']} vez={s.terminou ? -1 : s.estado.vez === 'b' ? 0 : 1} pensando={pc.pensando}
+      status={xeque >= 0 && !s.terminou ? 'Xeque!' : ''} aoDesfazer={pc.desfazer} podeDesfazer={s.podeDesfazer && !s.terminou}>
+      {#snippet lado(j)}
+        <div class="ja-xadrez-capturadas" aria-label="Peças tomadas: {capturadas[j].length}">
+          {#each capturadas[j] as p, k (k)}<img class="ja-peca-mini" src={img(p)} alt="" />{/each}
+        </div>
+      {/snippet}
     <div class="ja-centro">
       <div class="ja-tab ja-tab-grade ja-xadrez" style="--ja-colunas:8">
         {#each ordem as i (i)}
@@ -85,6 +97,7 @@
         {/each}
       </div>
     </div>
+    </Mesa>
   {/if}
 </Casca>
 
@@ -97,3 +110,8 @@
     {/each}
   </div>
 </Dialogo>
+
+<style>
+  .ja-xadrez-capturadas { display: flex; flex-wrap: wrap; gap: 0; min-height: 22px; }
+  .ja-xadrez-capturadas .ja-peca-mini { width: 22px; height: 22px; margin-right: -4px; }
+</style>

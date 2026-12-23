@@ -3,7 +3,7 @@
   import { Icone } from '@ja/ui';
   import { CHEGADA, moverLudo, movimentosLudo, novoLudo, rolar, type EstadoLudo } from '@ja/nucleo-tabuleiro/ludo';
   import Casca from '../../lib/jogo/Casca.svelte';
-  import Jogadores from '../../lib/jogo/Jogadores.svelte';
+  import Mesa from '../../lib/jogo/Mesa.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { iaLudo } from '@ja/nucleo-tabuleiro/ia';
   import { agendar, nivelDoId, opcoesIA, type NivelIA } from '../../lib/jogo/ia.ts';
@@ -13,7 +13,7 @@
   const s = new Sessao<{ jogadores: number; ia?: NivelIA }, EstadoLudo>('ludo', { semRelogio: true, semEstatisticas: true });
   const OPCOES = [
     ...opcoesIA('Você com o laranja'),
-    ...[2, 3, 4].map((n) => ({ id: String(n), titulo: `${n} jogadores`, descricao: 'No mesmo aparelho, passando a vez' })),
+    ...[2, 3, 4].map((n) => ({ id: String(n), titulo: `${n} jogadores`, descricao: 'No mesmo aparelho, com o celular deitado na mesa' })),
   ];
   /** Contra o computador: quantos adversários. */
   let adversarios = $state(1);
@@ -38,6 +38,7 @@
     'Cada jogador tem 4 peões na base. Tire 6 no dado para pôr um peão na saída.',
     'Dê a volta no tabuleiro e entre na reta da sua cor até o centro, com o número exato. Cair sobre um peão sozinho do outro (fora das casas com estrela e das saídas) manda ele de volta à base.',
     'Tirar 6 dá outra jogada (três seis seguidos perdem a vez). Vence quem levar os 4 peões ao centro primeiro.',
+    'Sem o computador, o celular fica deitado na mesa: quem tem a base em cima senta do lado de cima, e cada um lança o dado no seu lado da tela.',
   ];
 
   const movs = $derived(s.estado ? new Set(movimentosLudo(s.estado)) : new Set<number>());
@@ -64,7 +65,7 @@
   onDestroy(() => s.destruir());
 </script>
 
-<Casca sessao={s} titulo="Ludo" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} semDesfazer={!!ia}
+<Casca sessao={s} titulo="Ludo" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} semDesfazer
   tituloFim={s.estado?.vencedor != null ? (ia ? (s.estado.vencedor === s.estado.cores[0] ? 'Você venceu!' : `${nomes[s.estado.cores.indexOf(s.estado.vencedor)]} venceu`) : `${NOMES_COR[s.estado.vencedor]} venceu!`) : ''} textoFim="" semRelogio tituloEscolha="Quem joga?">
   {#snippet antesDaEscolha()}
     <div class="segmentado ja-segmentado-largo" role="group" aria-label="Adversários do computador">
@@ -73,13 +74,21 @@
   {/snippet}
   {#if s.estado}
     {const e = $derived(s.estado)}
-    <Jogadores {nomes} vez={s.terminou ? -1 : e.vez} pensando={vezIA} pontos={e.cores.map((c) => `${e.peoes[c].filter((p) => p === CHEGADA).length}/4`)} />
-    <div class="ja-centro">
-      <TabuleiroLudo {e} movs={vezIA ? new Set() : movs} aoMover={s.terminou || vezIA ? undefined : (k) => mover(k)} nomesCor={NOMES_COR} />
-    </div>
-    <div class="ja-ur-dados">
-      {#if e.dado !== null}<span class="ja-ur-dado ja-dado-grande">{e.dado}</span>{/if}
-      <button class="botao botao-primario" type="button" disabled={e.dado !== null || !!s.terminou || vezIA} onclick={() => lancar()}><Icone nome="dice" /><span>{vezIA ? `Vez de ${nomes[e.vez]}` : e.dado !== null ? `${ia ? 'Você' : NOMES_COR[corVez]}: toque num peão` : `${ia ? 'Você' : NOMES_COR[corVez]}: lançar o dado`}</span></button>
-    </div>
+    {#snippet lancador()}
+      <div class="ja-ur-dados">
+        {#if e.dado !== null}<span class="ja-ur-dado ja-dado-grande">{e.dado}</span>{/if}
+        <button class="botao botao-primario" type="button" disabled={e.dado !== null || !!s.terminou || vezIA} onclick={() => lancar()}><Icone nome="dice" /><span>{vezIA ? `Vez de ${nomes[e.vez]}` : e.dado !== null ? `${ia ? 'Você' : NOMES_COR[corVez]}: toque num peão` : `${ia ? 'Você' : NOMES_COR[corVez]}: lançar o dado`}</span></button>
+      </div>
+    {/snippet}
+    <!-- Sem o computador: mesa; em cima, quem tem a base em cima (laranja e teal). -->
+    <Mesa ativa={!ia} {nomes} vez={s.terminou ? -1 : e.vez} pensando={vezIA} pontos={e.cores.map((c) => `${e.peoes[c].filter((p) => p === CHEGADA).length}/4`)}
+      emCima={[0, 1].map((c) => e.cores.indexOf(c)).filter((k) => k >= 0)} embaixo={[3, 2].map((c) => e.cores.indexOf(c)).filter((k) => k >= 0)}
+      cores={e.cores.map((c) => `ja-cor-${c}`)} aoDesfazer={ia ? undefined : () => s.desfazer()} podeDesfazer={s.podeDesfazer && !s.terminou}>
+      {#snippet acoes()}{#if !s.terminou}{@render lancador()}{/if}{/snippet}
+      <div class="ja-centro">
+        <TabuleiroLudo {e} movs={vezIA ? new Set() : movs} aoMover={s.terminou || vezIA ? undefined : (k) => mover(k)} nomesCor={NOMES_COR} />
+      </div>
+      {#if ia}{@render lancador()}{/if}
+    </Mesa>
   {/if}
 </Casca>

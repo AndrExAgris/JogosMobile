@@ -2,8 +2,7 @@
   import { onDestroy, onMount } from 'svelte';
   import { jogarPontinhos, novosPontinhos, type EstadoPontinhos } from '@ja/nucleo-tabuleiro/pontinhos';
   import Casca from '../../lib/jogo/Casca.svelte';
-  import Jogadores from '../../lib/jogo/Jogadores.svelte';
-  import Status from '../../lib/jogo/Status.svelte';
+  import Mesa from '../../lib/jogo/Mesa.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { usarComputador } from '../../lib/jogo/computador.svelte.ts';
   import { nivelDoId, opcoesIA, type NivelIA } from '../../lib/jogo/ia.ts';
@@ -45,15 +44,16 @@
   onDestroy(() => s.destruir());
 </script>
 
-<Casca sessao={s} titulo="Pontinhos" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} aoDesfazer={pc.desfazer} tituloEscolha="Quem joga?" tituloFim={fim} textoFim={e ? `${e.pontos[0]} × ${e.pontos[1]} caixas.` : ''} semRelogio>
+<Casca sessao={s} titulo="Pontinhos" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} aoDesfazer={pc.desfazer} tituloEscolha="Quem joga?" tituloFim={fim} textoFim={e ? `${e.pontos[0]} × ${e.pontos[1]} caixas.` : ''} semRelogio semDesfazer={!ia}>
   {#snippet antesDaEscolha()}
     <div class="segmentado ja-segmentado-largo" role="group" aria-label="Tamanho">
       {#each TAMANHOS as t (t)}<button type="button" aria-pressed={lado === t} onclick={() => (lado = t)}>{t} × {t}</button>{/each}
     </div>
   {/snippet}
   {#if e}
-    <Jogadores {nomes} vez={s.terminou ? -1 : e.vez - 1} pensando={pc.pensando} pontos={[String(e.pontos[0]), String(e.pontos[1])]} />
-    <Status texto={s.terminou ? '' : e.ultimo >= 0 && e.riscos[e.ultimo] === e.vez ? 'Fechou! Jogue de novo.' : ''} />
+    <Mesa ativa={!ia} {nomes} vez={s.terminou ? -1 : e.vez - 1} pensando={pc.pensando} pontos={[String(e.pontos[0]), String(e.pontos[1])]} status={s.terminou ? '' : e.ultimo >= 0 && e.riscos[e.ultimo] === e.vez ? 'Fechou! Jogue de novo.' : ''}
+      aoDesfazer={pc.desfazer} podeDesfazer={s.podeDesfazer && !s.terminou}>
     <TabuleiroPontinhos {e} ativo={!s.terminou && !(ia && e.vez === 2)} aoTocar={jogar} iniciais={ia ? ['V', 'C'] : ['1', '2']} />
+    </Mesa>
   {/if}
 </Casca>

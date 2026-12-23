@@ -3,8 +3,7 @@
   import { Icone } from '@ja/ui';
   import { FIM, ROSETAS, casaUr, lancarUr, moverUr, movimentosUr, novoUr, type EstadoUr } from '@ja/nucleo-tabuleiro/ur';
   import Casca from '../../lib/jogo/Casca.svelte';
-  import Jogadores from '../../lib/jogo/Jogadores.svelte';
-  import Status from '../../lib/jogo/Status.svelte';
+  import Mesa from '../../lib/jogo/Mesa.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { iaUr } from '@ja/nucleo-tabuleiro/ia';
   import { agendar, nivelDoId, opcoesIA, type NivelIA } from '../../lib/jogo/ia.ts';
@@ -12,7 +11,7 @@
   const s = new Sessao<{ modo: string; ia?: NivelIA }, EstadoUr>('ur', { semRelogio: true, semEstatisticas: true });
   const COMO = [
     'Cada jogador tem 7 peças e precisa levá-las do começo ao fim do caminho: 4 casas na sua fileira, 8 na do meio (compartilhada) e mais 2 na sua. Para sair, o número tem que ser exato.',
-    'Lance os quatro dados: cada um vale 0 ou 1, então anda-se de 0 a 4 casas. Toque na peça que quer mover (as peças "fora" aparecem nos lados).',
+    'A dois, deixe o celular deitado na mesa entre os jogadores: cada um tem o seu lado da tela, com as peças fora e os dados. Lance os quatro dados: cada um vale 0 ou 1, então anda-se de 0 a 4 casas. Toque na peça que quer mover (as peças "fora" aparecem nos lados).',
     'Cair numa roseta dá outra jogada, e a roseta do meio protege a peça. Cair sobre uma peça do outro na fileira do meio manda ela de volta ao começo.',
   ];
   let dados = $state<number[]>([]);
@@ -63,42 +62,48 @@
   void ROSETAS;
 </script>
 
-<Casca sessao={s} titulo="Jogo Real de Ur" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} tituloEscolha="Quem joga?" tituloFim={s.estado ? (ia ? (s.estado.vencedor === 0 ? 'Você venceu!' : 'O computador venceu.') : `Jogador ${(s.estado.vencedor ?? 0) + 1} venceu!`) : ''} textoFim="" semRelogio>
+<Casca sessao={s} titulo="Jogo Real de Ur" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} tituloEscolha="Quem joga?" tituloFim={s.estado ? (ia ? (s.estado.vencedor === 0 ? 'Você venceu!' : 'O computador venceu.') : `Jogador ${(s.estado.vencedor ?? 0) + 1} venceu!`) : ''} textoFim="" semRelogio semDesfazer={!ia}>
   {#if s.estado}
     {const e = $derived(s.estado)}
-    <Jogadores {nomes} vez={s.terminou ? -1 : e.vez} pensando={vezPC} pontos={[0, 1].map((j) => `${e.pecas[j].filter((p) => p === FIM).length}/7`)} />
-    {#each [1, 0] as j (j)}
-      {const fora = $derived(e.pecas[j].map((p, k) => ({ p, k })).filter((x) => x.p === 0))}
+    {#snippet fora(j: number)}
+      {const lista = $derived(e.pecas[j].map((p, k) => ({ p, k })).filter((x) => x.p === 0))}
       <div class="ja-ur-fora" aria-label="Peças fora do jogador {j + 1}">
-        {#each fora as f (f.k)}
+        {#each lista as f (f.k)}
           <button type="button" class="ja-ur-peca ja-j{j + 1}" disabled={e.vez !== j || !movs.has(f.k)} aria-label="Peça fora do jogador {j + 1}" onclick={() => mover(f.k)}></button>
         {/each}
-        {#if !fora.length}<span class="ui-pequeno texto-2">Sem peças fora</span>{/if}
+        {#if !lista.length}<span class="ui-pequeno texto-2">Sem peças fora</span>{/if}
       </div>
-      {#if j === 1}
-        <div class="ja-centro">
-          <div class="ja-ur" role="group" aria-label="Tabuleiro de Ur">
-            {#each [0, 1, 2] as l (l)}
-              {#each Array(8) as _, c (c)}
-                {#if existe(l, c)}
-                  {const p = $derived(pecaEm(l, c))}
-                  <div class="ja-ur-casa" data-roseta={roseta(l, c) || undefined}>
-                    {#if roseta(l, c)}<Icone nome="rosette" />{/if}
-                    {#if p}<button type="button" class="ja-ur-peca ja-j{p.j + 1}" disabled={e.vez !== p.j || !movs.has(p.k)} data-pode={(e.vez === p.j && movs.has(p.k)) || undefined} aria-label="Peça do jogador {p.j + 1}" onclick={() => mover(p.k)}></button>{/if}
-                  </div>
-                {:else}
-                  <span></span>
-                {/if}
-              {/each}
+    {/snippet}
+    {#snippet lancador()}
+      <div class="ja-ur-dados">
+        {#each dados as d, i (i)}<span class="ja-ur-dado" data-um={d || undefined}>{d}</span>{/each}
+        <button class="botao botao-primario" type="button" disabled={e.dado !== null || !!s.terminou || vezPC} onclick={() => lancar()}><Icone nome="dice" /><span>{e.dado !== null ? `Saiu ${e.dado}: mova uma peça` : 'Lançar dados'}</span></button>
+      </div>
+    {/snippet}
+    <!-- A dois: mesa, cada lado com as suas peças fora e os dados na vez. -->
+    <Mesa ativa={!ia} {nomes} vez={s.terminou ? -1 : e.vez} pensando={vezPC} pontos={[0, 1].map((j) => `${e.pecas[j].filter((p) => p === FIM).length}/7`)}
+      status={e.dado !== null && !s.terminou ? 'Toque numa peça destacada para mover.' : ''} aoDesfazer={() => s.desfazer()} podeDesfazer={s.podeDesfazer && !s.terminou}>
+      {#snippet lado(j)}{@render fora(j)}{/snippet}
+      {#snippet acoes()}{#if !s.terminou}{@render lancador()}{/if}{/snippet}
+      {#if ia}{@render fora(1)}{/if}
+      <div class="ja-centro">
+        <div class="ja-ur" role="group" aria-label="Tabuleiro de Ur">
+          {#each [0, 1, 2] as l (l)}
+            {#each Array(8) as _, c (c)}
+              {#if existe(l, c)}
+                {const p = $derived(pecaEm(l, c))}
+                <div class="ja-ur-casa" data-roseta={roseta(l, c) || undefined}>
+                  {#if roseta(l, c)}<Icone nome="rosette" />{/if}
+                  {#if p}<button type="button" class="ja-ur-peca ja-j{p.j + 1}" disabled={e.vez !== p.j || !movs.has(p.k)} data-pode={(e.vez === p.j && movs.has(p.k)) || undefined} aria-label="Peça do jogador {p.j + 1}" onclick={() => mover(p.k)}></button>{/if}
+                </div>
+              {:else}
+                <span></span>
+              {/if}
             {/each}
-          </div>
+          {/each}
         </div>
-      {/if}
-    {/each}
-    <div class="ja-ur-dados">
-      {#each dados as d, i (i)}<span class="ja-ur-dado" data-um={d || undefined}>{d}</span>{/each}
-      <button class="botao botao-primario" type="button" disabled={e.dado !== null || !!s.terminou || vezPC} onclick={() => lancar()}><Icone nome="dice" /><span>{e.dado !== null ? `Saiu ${e.dado}: mova uma peça` : 'Lançar dados'}</span></button>
-    </div>
-    <Status texto={e.dado !== null && !s.terminou ? 'Toque numa peça destacada para mover.' : ''} />
+      </div>
+      {#if ia}{@render fora(0)}{@render lancador()}{/if}
+    </Mesa>
   {/if}
 </Casca>
