@@ -11,14 +11,15 @@
   const ID = 'caca';
   const s = new Sessao<{ nivel: NivelCaca }, EstadoCaca>(ID, { venceu: (_q, e) => venceu(e) });
   const OPCOES = [
-    { id: 'facil', titulo: 'Fácil', descricao: `${NIVEIS_CACA.facil.lado} × ${NIVEIS_CACA.facil.lado}, ${NIVEIS_CACA.facil.palavras} palavras, para a direita e para baixo` },
-    { id: 'medio', titulo: 'Médio', descricao: `${NIVEIS_CACA.medio.lado} × ${NIVEIS_CACA.medio.lado}, ${NIVEIS_CACA.medio.palavras} palavras, também na diagonal` },
-    { id: 'dificil', titulo: 'Difícil', descricao: `${NIVEIS_CACA.dificil.lado} × ${NIVEIS_CACA.dificil.lado}, ${NIVEIS_CACA.dificil.palavras} palavras, em todas as direções` },
+    { id: 'facil', titulo: 'Fácil', descricao: `${NIVEIS_CACA.facil.lado} × ${NIVEIS_CACA.facil.lado}, ${NIVEIS_CACA.facil.palavras} palavras, que se cruzam, para a direita, para baixo e na diagonal` },
+    { id: 'medio', titulo: 'Médio', descricao: `${NIVEIS_CACA.medio.lado} × ${NIVEIS_CACA.medio.lado}, ${NIVEIS_CACA.medio.palavras} palavras, também de trás para a frente` },
+    { id: 'dificil', titulo: 'Difícil', descricao: `${NIVEIS_CACA.dificil.lado} × ${NIVEIS_CACA.dificil.lado}, ${NIVEIS_CACA.dificil.palavras} palavras, em todas as direções, com pedaços falsos` },
   ];
   const COMO = [
     'Ache na grade as palavras da lista, todas do mesmo tema. Elas estão em linha reta, sem acento nem cedilha.',
     'Arraste o dedo da primeira à última letra da palavra (ou da última à primeira). Também dá para tocar na primeira letra e depois na última.',
-    'Fácil: as palavras vão só para a direita ou para baixo. Médio: também nas diagonais para a direita. Difícil: em qualquer direção, inclusive de trás para a frente.',
+    'As palavras se cruzam e dividem letras. Fácil: para a direita, para baixo e na diagonal descendo. Médio: também de trás para a frente na linha e na coluna e na diagonal subindo. Difícil: em qualquer direção, com várias ao contrário e começos de palavras espalhados para enganar.',
+    'Cada palavra da lista aparece uma vez só, e nenhuma outra palavra do tema está escondida na grade.',
   ];
 
   const e = $derived(s.estado);
