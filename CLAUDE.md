@@ -290,7 +290,7 @@ A cada marco: testes dos núcleos passando, APK gerado no CI e um release para o
 
 ## Estado atual
 
-Revisão geral para publicar feita em 22/12/2026 (v0.32.0; tag `pre-limpeza` marca o ponto de antes), e a segunda rodada no mesmo dia (v0.33.0: Svelte 5.63 sem sintaxe obsoleta, Caça-palavras, Conexões revisto, vários jogadores num aparelho e computador na sala, Vitest 5 e Capacitor 9). O histórico rodada por rodada está nos commits e nas notas dos releases.
+Revisão geral para publicar feita em 22/12/2026 (v0.32.0; tag `pre-limpeza` marca o ponto de antes), a segunda rodada no mesmo dia (v0.33.0: Svelte 5.63 sem sintaxe obsoleta, Caça-palavras, Conexões revisto, vários jogadores num aparelho e computador na sala, Vitest 5 e Capacitor 9) e a terceira (v0.34.0: Caça-palavras e Conexões mais difíceis, quebra de linha pela largura da tela, mesa nos jogos a dois de informação aberta, níveis fáceis revistos e textos que saíam da tela no A24). O histórico rodada por rodada está nos commits e nas notas dos releases.
 
 - Catálogo: 77 jogos em 11 categorias, mais De 1 a 10 e Cidade Dorme só no multiplayer. Registro em `apps/web/src/jogos/registro.ts`.
 - Site de testes: https://andrexagris.github.io/JogosMobile/ (GitHub Pages, push na main). APK: tag `vX.Y.Z` → `.github/workflows/release.yml` (versionCode = X·10000 + Y·100 + Z), assinado com os secrets do repositório, R8 ligado.
