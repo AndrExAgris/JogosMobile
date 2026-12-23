@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onDestroy, onMount } from 'svelte';
   import { Icone } from '@ja/ui';
-  import { criarAleatorio, sementeNova } from '@ja/contrato';
+  import { criarAleatorio, quebrarLinhas, sementeNova } from '@ja/contrato';
   import { MAX_ERROS, base, chutar, erros, fim, letras, mascara, novaForca, palavraValida, sortearForca, type EstadoForca, type NivelForca } from '@ja/nucleo-palavras/forca';
   import Casca from '../../lib/jogo/Casca.svelte';
   import TecladoLetras from '../../lib/jogo/TecladoLetras.svelte';
@@ -101,6 +101,14 @@
     }
     return out;
   });
+  /*
+   * Linhas pela largura da tela: as casas encolhem (até 20 px) para a palavra mais longa caber e, se
+   * nem assim couber (palavra escrita por um jogador, até 30 letras), ela é partida com hífen.
+   */
+  let largura = $state(0);
+  const maior = $derived(Math.max(1, ...pedacos.map((p) => p.length)));
+  const casa = $derived(largura ? Math.max(20, Math.min(32, largura * 0.08, (largura + 4) / maior - 4)) : 32);
+  const linhas = $derived(quebrarLinhas(pedacos.map((p) => p.length), largura ? Math.floor((largura + 4) / (casa + 4)) : 99));
 
   onMount(async () => { await s.carregar(); });
   onDestroy(() => s.destruir());
@@ -148,14 +156,19 @@
         {#if resultado === 'vitoria'}<path class="forca-sorriso" d="M60 70l8 8 18-22" />{/if}
       </svg>
       {#if f.tema}<p class="forca-tema"><span class="etiqueta" data-cor="secundaria">{f.tema}</span></p>{/if}
-      <div class="forca-palavra" aria-label="Palavra: {caixas.map((m) => (m.visivel ? m.c : '_')).join('')}">
-        {#each pedacos as p, i (i)}
-          <span class="forca-pedaco">
-            {#each p as m, k (k)}
-              {#if m.letra}<span class="forca-letra" data-vazia={!m.visivel || undefined} data-erro={m.erro || undefined}>{m.visivel ? m.c.toUpperCase() : ''}</span>
-              {:else}<span class="forca-sinal">{m.c}</span>{/if}
+      <div class="forca-palavra" bind:clientWidth={largura} style="--casa:{casa}px" aria-label="Palavra: {caixas.map((m) => (m.visivel ? m.c : '_')).join('')}">
+        {#each linhas as linha, i (i)}
+          <div class="forca-linha-palavra">
+            {#each linha as x (`${x.palavra}-${x.inicio}`)}
+              <span class="forca-pedaco">
+                {#each pedacos[x.palavra].slice(x.inicio, x.fim) as m, k (k)}
+                  {#if m.letra}<span class="forca-letra" data-vazia={!m.visivel || undefined} data-erro={m.erro || undefined}>{m.visivel ? m.c.toUpperCase() : ''}</span>
+                  {:else}<span class="forca-sinal">{m.c}</span>{/if}
+                {/each}
+                {#if x.continua}<span class="forca-sinal" aria-hidden="true">-</span>{/if}
+              </span>
             {/each}
-          </span>
+          </div>
         {/each}
       </div>
       {#if d && d.resultado}
@@ -180,11 +193,13 @@
   .forca-sorriso { fill: none; stroke: var(--sucesso); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
   @keyframes forca-entra { from { opacity: 0; } }
   .forca-tema { margin: 0; }
-  .forca-palavra { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; max-width: 100%; }
+  .forca { align-self: stretch; box-sizing: border-box; }
+  .forca-palavra { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
+  .forca-linha-palavra { display: flex; justify-content: center; gap: 16px; }
   .forca-pedaco { display: flex; gap: 4px; }
   .forca-letra, .forca-sinal {
-    display: grid; place-items: center; width: clamp(20px, 7.4vw, 32px); height: clamp(28px, 9.4vw, 40px);
-    font: 700 clamp(1.05rem, 5vw, 1.4rem)/1 var(--font-interface); color: var(--texto);
+    display: grid; place-items: center; width: var(--casa, 32px); height: calc(var(--casa, 32px) * 1.27);
+    font: 700 calc(var(--casa, 32px) * 0.68)/1 var(--font-interface); color: var(--texto);
   }
   .forca-letra { border-bottom: 3px solid var(--texto); }
   .forca-letra[data-vazia] { border-bottom-color: color-mix(in oklab, var(--texto) 45%, transparent); }

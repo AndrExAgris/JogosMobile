@@ -5,7 +5,7 @@
    */
   import { onDestroy, onMount } from 'svelte';
   import { Icone } from '@ja/ui';
-  import { criarAleatorio, sementeNova } from '@ja/contrato';
+  import { criarAleatorio, quebrarLinhas, sementeNova } from '@ja/contrato';
   import { MAX_ERROS, base, deslocamento, lerFrases, novoCripto, palpite, resultado, type Cifra, type EstadoCripto, type NivelCripto } from '@ja/nucleo-palavras/criptograma';
   import textoFrases from '../../../../../data/criptograma/frases.txt?raw';
   import Casca from '../../lib/jogo/Casca.svelte';
@@ -61,6 +61,16 @@
       return b ? { c, b, sim: e.codigo[b], aberta: e.descobertas.includes(b) } : { c, b: null, sim: '', aberta: true };
     }));
   });
+  /*
+   * Linhas da frase: o navegador não parte uma palavra feita de botões, então a quebra é feita aqui,
+   * pela largura da tela (uma palavra maior que a linha é partida com hífen).
+   */
+  let largura = $state(0);
+  const util = $derived(Math.max(0, largura - 8)); // tira o padding da frase
+  // As casas encolhem (até 22 px) para a palavra mais longa caber inteira; só parte se nem assim couber.
+  const maior = $derived(Math.max(1, ...palavras.map((p) => p.length)));
+  const casa = $derived(Math.min(34, Math.max(22, Math.min(util / 12, (util + 3) / maior - 3))));
+  const linhas = $derived(quebrarLinhas(palavras.map((p) => p.length), util ? Math.floor((util + 3) / (casa + 3)) : 99));
   const ordem = $derived(palavras.flat().filter((x) => x.b && !x.aberta).map((x) => x.sim));
   // A seleção vai sozinha para o primeiro símbolo que falta.
   $effect(() => { if (e && (!sel || !ordem.includes(sel))) sel = ordem[0] ?? null; });
@@ -102,19 +112,24 @@
   {/snippet}
   {#if e}
     <div class="cripto">
-      <div class="cripto-frase" bind:this={campo} data-cifra={e.cifra} role="group" aria-label="Frase cifrada">
-        {#each palavras as p, i (i)}
-          <span class="cripto-palavra">
-            {#each p as x, k (k)}
-              {#if x.b}
-                <button type="button" class="cripto-casa" data-sel={(x.sim === sel && !x.aberta) || undefined} data-aberta={x.aberta || undefined}
-                  data-piscar={(piscar && x.b === piscar) || undefined} disabled={x.aberta || !!s.terminou} onclick={() => (sel = x.sim)}>
-                  <span class="cripto-letra">{x.aberta || s.terminou ? x.b.toUpperCase() : ''}</span>
-                  <span class="cripto-simbolo">{x.sim}</span>
-                </button>
-              {:else}<span class="cripto-sinal">{x.c}</span>{/if}
+      <div class="cripto-frase" bind:this={campo} bind:clientWidth={largura} style="--c:{casa}px" data-cifra={e.cifra} role="group" aria-label="Frase cifrada">
+        {#each linhas as linha, i (i)}
+          <div class="cripto-linha">
+            {#each linha as pedaco (`${pedaco.palavra}-${pedaco.inicio}`)}
+              <span class="cripto-palavra">
+                {#each palavras[pedaco.palavra].slice(pedaco.inicio, pedaco.fim) as x, k (k)}
+                  {#if x.b}
+                    <button type="button" class="cripto-casa" data-sel={(x.sim === sel && !x.aberta) || undefined} data-aberta={x.aberta || undefined}
+                      data-piscar={(piscar && x.b === piscar) || undefined} disabled={x.aberta || !!s.terminou} onclick={() => (sel = x.sim)}>
+                      <span class="cripto-letra">{x.aberta || s.terminou ? x.b.toUpperCase() : ''}</span>
+                      <span class="cripto-simbolo">{x.sim}</span>
+                    </button>
+                  {:else}<span class="cripto-sinal">{x.c}</span>{/if}
+                {/each}
+                {#if pedaco.continua}<span class="cripto-sinal cripto-hifen" aria-hidden="true">-</span>{/if}
+              </span>
             {/each}
-          </span>
+          </div>
         {/each}
       </div>
       {#if s.terminou && e.autor}<p class="cripto-autor">— {e.autor}</p>{/if}
@@ -124,13 +139,14 @@
 </Casca>
 
 <style>
-  .cripto { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-inline: var(--grade-margem-compacta); }
+  .cripto { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-inline: var(--grade-margem-compacta); align-self: stretch; box-sizing: border-box; }
   .cripto-frase {
-    --c: clamp(22px, calc((100vw - 2 * var(--grade-margem-compacta)) / 12), 34px);
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 14px; max-width: 560px;
-    max-height: calc(var(--altura-tela, 100dvh) - 400px); overflow-y: auto; padding: 4px;
+    display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; max-width: 560px; box-sizing: border-box;
+    max-height: calc(var(--altura-tela, 100dvh) - 400px); overflow-y: auto; overflow-x: hidden; padding: 4px;
   }
+  .cripto-linha { display: flex; justify-content: center; gap: 14px; max-width: 100%; }
   .cripto-palavra { display: flex; gap: 3px; }
+  .cripto-hifen { width: calc(var(--c) * 0.5); justify-content: center; }
   .cripto-casa {
     display: flex; flex-direction: column; align-items: center; gap: 2px; width: var(--c); padding: 0; border: 0; background: none; cursor: pointer;
     color: var(--texto); font-family: var(--font-interface);

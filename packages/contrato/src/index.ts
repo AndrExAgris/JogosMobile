@@ -17,3 +17,4 @@ export interface Jogo<Estado, Jogada, Config> {
 }
 
 export * from './aleatorio.ts';
+export * from './texto.ts';

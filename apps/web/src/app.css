@@ -24,7 +24,8 @@ html, body { margin: 0; background: var(--fundo); }
 }
 /* Com o teclado do sistema aberto, a barra de baixo fica coberta por ele: sem margem extra. */
 :root[data-teclado] { --ja-seguro-baixo: 0px; }
-body { overscroll-behavior: none; }
+/* Palavra comprida em texto corrido (nomes, respostas, frases) quebra em vez de sair da tela. */
+body { overscroll-behavior: none; overflow-wrap: break-word; }
 
 /* Desktop: barra superior fixa e só o conteúdo rola, como na TelaApp. */
 .ja-principal { height: 100vh; display: grid; grid-template-rows: auto minmax(0, 1fr); }
