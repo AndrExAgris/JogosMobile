@@ -3,7 +3,10 @@
 //  - houver exatamente UMA forma de dividir as 16 palavras em 4 grupos de 4 que caibam numa categoria do
 //    banco (todas as categorias, não só as 4 escolhidas; as de regra são aplicadas a todas as palavras;
 //    as palavras com "?" contam como da categoria);
-//  - houver pelo menos 2 armadilhas: palavra que também cabe em outra das categorias do quebra-cabeça,
+//  - houver um par de categorias parecidas (22/12/2026): duas das quatro que dividem pelo menos 2 palavras
+//    nas listas, e com pelo menos 2 das 16 palavras de uma que também caberiam na outra (pela lista, com
+//    ou sem "?"), para confundir de propósito;
+//  - houver pelo menos 3 armadilhas: palavra que também cabe em outra das categorias do quebra-cabeça,
 //    ou categoria de fora com 4 ou mais palavras entre as 16 (um grupo falso).
 // Os que já estão em data/conexoes/quebra-cabecas.json e continuam valendo ficam no mesmo índice.
 // Uso: node tools/dados/conexoes.mjs [quantidade=160]
@@ -42,6 +45,21 @@ for (let i = 0; i < linhas.length; i += 2) {
 }
 const pertence = (c, w) => c.conj.has(w) || (c.regra ? REGRAS[c.regra](w) : false);
 
+// Categorias parecidas: dividem pelo menos 2 palavras nas listas (com ou sem "?").
+const parecidas = (a, b) => a !== b && [...a.conj].filter((w) => b.conj.has(w)).length >= 2;
+/** Palavras do grupo `g` que também cabem, pela lista, na categoria `b`. */
+const cruzadas = (g, b) => g.filter((w) => b.conj.has(norm(w)));
+/** Os pares parecidos do quebra-cabeça com pelo menos 2 palavras que confundem entre eles. */
+function paresParecidos(cs, grupos) {
+  const r = [];
+  for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) {
+    if (parecidas(cs[i], cs[j]) && cruzadas(grupos[i], cs[j]).length + cruzadas(grupos[j], cs[i]).length >= 2) r.push([i, j]);
+  }
+  return r;
+}
+const PARES = [];
+for (let i = 0; i < cats.length; i++) for (let j = i + 1; j < cats.length; j++) if (parecidas(cats[i], cats[j])) PARES.push([cats[i], cats[j]]);
+
 // Aleatório com semente (mulberry32), para o resultado ser o mesmo a cada execução.
 let s = 20261213;
 const rnd = () => { s |= 0; s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -67,6 +85,15 @@ function divisoes(ws) {
   return n;
 }
 
+/** Armadilhas: palavras que cabem em outra categoria do quebra-cabeça + categorias de fora com 4 ou mais palavras. */
+function armadilhas(escolhidas, grupos) {
+  const todas = grupos.flat().map(norm);
+  let arm = 0;
+  grupos.forEach((g, k) => g.forEach((w) => { if (escolhidas.some((o, j) => j !== k && pertence(o, norm(w)))) arm++; }));
+  for (const c of cats) if (!escolhidas.includes(c) && todas.filter((w) => pertence(c, w)).length >= 4) arm++;
+  return arm;
+}
+
 const porNivel = [1, 2, 3, 4].map((n) => cats.filter((c) => c.nivel === n));
 const ARQUIVO = new URL('data/conexoes/quebra-cabecas.json', RAIZ);
 const chaveDe = (grupos) => grupos.map((g) => g.map(norm).sort().join(',')).sort().join('|');
@@ -80,6 +107,7 @@ antigos.slice(0, QTD).forEach((q, i) => {
   const cs = q.map((g) => cats.find((c) => c.nome === g.nome));
   if (cs.some((c, k) => !c || !q[k].palavras.every((w) => c.palavras.includes(w)))) return;
   if (divisoes(q.flatMap((g) => g.palavras).map(norm)) !== 1) return;
+  if (!paresParecidos(cs, q.map((g) => g.palavras)).length || armadilhas(cs, q.map((g) => g.palavras)) < 3) return;
   saida[i] = { grupos: q, armadilhas: 0 };
   vistos.add(chaveDe(q.map((g) => g.palavras)));
   cs.forEach((c) => usoCat.set(c, (usoCat.get(c) ?? 0) + 1));
@@ -88,23 +116,30 @@ antigos.slice(0, QTD).forEach((q, i) => {
 let tentativas = 0;
 while (saida.some((x) => !x) && tentativas < 400000) {
   tentativas++;
-  // Um de cada nível, com às vezes dois do 1 ou do 2 no lugar do 4 (para variar); as menos usadas primeiro.
-  const niveis = rnd() < 0.75 ? [1, 2, 3, 4] : rnd() < 0.5 ? [1, 2, 2, 3] : [1, 1, 2, 3];
-  const escolhidas = [];
-  for (const n of niveis) {
+  // Primeiro um par de categorias parecidas (os menos usados antes); depois as outras duas, de níveis
+  // que faltam (às vezes repetindo um nível, para variar).
+  const par = [...PARES].sort((a, b) => (usoCat.get(a[0]) ?? 0) + (usoCat.get(a[1]) ?? 0) - (usoCat.get(b[0]) ?? 0) - (usoCat.get(b[1]) ?? 0) + (rnd() - 0.5) * 8)[0];
+  const escolhidas = rnd() < 0.5 ? [...par] : [par[1], par[0]];
+  const faltam = [1, 2, 3, 4].filter((n) => !escolhidas.some((c) => c.nivel === n));
+  for (const n of sortear(faltam, 2)) {
     const op = porNivel[n - 1].filter((c) => !escolhidas.includes(c)).sort((a, b) => (usoCat.get(a) ?? 0) - (usoCat.get(b) ?? 0) + (rnd() - 0.5) * 6);
     escolhidas.push(op[0]);
   }
-  // Palavras: de preferência as que também cabem em outra escolhida (armadilha), mas só uma por grupo.
+  // Palavras: no par parecido, uma ou duas de cada lado que caberiam no outro (quando há); nos
+  // outros grupos, até 2 que também cabem em outra escolhida (armadilha).
   const grupos = [];
   const usadas = new Set();
   let ok = true;
-  for (const c of escolhidas) {
+  for (const [k, c] of escolhidas.entries()) {
     const livres = c.palavras.filter((w) => !usadas.has(norm(w)));
-    const armadilhas = livres.filter((w) => escolhidas.some((o) => o !== c && pertence(o, norm(w))));
-    const limpas = livres.filter((w) => !armadilhas.includes(w));
-    const nArm = armadilhas.length && rnd() < 0.7 ? 1 : 0;
-    const g = [...sortear(armadilhas, nArm), ...sortear(limpas, 4 - nArm)];
+    const outra = k === 0 ? escolhidas[1] : k === 1 ? escolhidas[0] : null;
+    const doPar = outra ? livres.filter((w) => outra.conj.has(norm(w))) : [];
+    const arms = livres.filter((w) => !doPar.includes(w) && escolhidas.some((o) => o !== c && pertence(o, norm(w))));
+    const limpas = livres.filter((w) => !doPar.includes(w) && !arms.includes(w));
+    const nPar = Math.min(doPar.length, rnd() < 0.4 ? 2 : 1);
+    const nArm = Math.min(arms.length, 3 - nPar, rnd() < 0.5 ? 1 : rnd() < 0.5 ? 2 : 0);
+    const g = [...sortear(doPar, nPar), ...sortear(arms, nArm)];
+    g.push(...sortear(limpas, 4 - g.length));
     if (g.length < 4) { ok = false; break; }
     g.forEach((w) => usadas.add(norm(w)));
     grupos.push(g);
@@ -112,11 +147,9 @@ while (saida.some((x) => !x) && tentativas < 400000) {
   if (!ok) continue;
   const ws = grupos.flat().map(norm);
   if (new Set(ws).size !== 16) continue;
-  // Armadilhas: palavras que cabem em outra escolhida + categorias de fora com 4 ou mais palavras.
-  let arm = 0;
-  grupos.forEach((g, k) => g.forEach((w) => { if (escolhidas.some((o, j) => j !== k && pertence(o, norm(w)))) arm++; }));
-  for (const c of cats) if (!escolhidas.includes(c) && ws.filter((w) => pertence(c, w)).length >= 4) arm++;
-  if (arm < 2) continue;
+  if (!paresParecidos(escolhidas, grupos).length) continue;
+  const arm = armadilhas(escolhidas, grupos);
+  if (arm < 3) continue;
   if (divisoes(ws) !== 1) continue;
   const chave = chaveDe(grupos);
   if (vistos.has(chave)) continue;

@@ -17,7 +17,7 @@
   const COMO = [
     'São 16 palavras escondendo 4 grupos de 4, cada grupo com algo em comum: "Frutas", "Coisas que têm teclas", "Começam com o nome de uma nota musical"...',
     'Toque em 4 palavras e em "Enviar". Acertou, o grupo sai da mesa com a sua cor. Errou, gasta uma das 4 tentativas.',
-    'Cuidado com as armadilhas: várias palavras parecem caber em mais de um grupo, mas só há uma divisão em que todas se encaixam. Se aparecer "Falta uma", 3 das 4 escolhidas são do mesmo grupo.',
+    'Cuidado com as armadilhas: em todo jogo há dois grupos parecidos, e várias palavras parecem caber em mais de um, mas só há uma divisão em que todas se encaixam. Se aparecer "Falta uma", 3 das 4 escolhidas são do mesmo grupo.',
     'As cores dizem a dificuldade: amarelo é o mais fácil, depois verde, azul e roxo (em geral, jogo de palavras).',
   ];
 

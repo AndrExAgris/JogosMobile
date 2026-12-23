@@ -1,7 +1,8 @@
 /*
  * Conexões (13/12/2026): 16 palavras, 4 grupos escondidos de 4. Seleciona 4 e envia; acertou, o grupo sai
  * com a cor; errou, perde uma das 4 tentativas ("Falta uma" quando 3 das 4 são do mesmo grupo).
- * Quebra-cabeças gerados no computador por tools/dados/conexoes.mjs, todos com solução única.
+ * Quebra-cabeças gerados no computador por tools/dados/conexoes.mjs, todos com solução única e (desde
+ * 22/12/2026) com um par de categorias parecidas, em que palavras de uma caberiam na outra.
  */
 import type { Aleatorio } from '@ja/contrato';
 import banco from '../../../../data/conexoes/quebra-cabecas.json';

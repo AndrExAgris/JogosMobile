@@ -54,6 +54,51 @@ describe('Conexões: banco conferido com as categorias', () => {
     }
   });
 
+  // Todas as palavras de cada categoria, inclusive as com "?" (que cabem só em parte), sem acento.
+  const norm = (w: string) => w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const listas = new Map<string, Set<string>>();
+  for (let i = 0; i < linhas.length; i += 2) {
+    listas.set(linhas[i].split('|')[1], new Set(linhas[i + 1].split(',').map((w) => norm(w.replace(/\?\s*$/, ''))).filter(Boolean)));
+  }
+
+  it('todo quebra-cabeça tem um par de categorias parecidas, com palavras de uma que caberiam na outra', () => {
+    for (const q of QUEBRA_CABECAS) {
+      let achou = false;
+      for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) {
+        const a = listas.get(q[i].nome)!, b = listas.get(q[j].nome)!;
+        const comuns = [...a].filter((w) => b.has(w)).length;
+        const cruzam = q[i].palavras.filter((w) => b.has(norm(w))).length + q[j].palavras.filter((w) => a.has(norm(w))).length;
+        if (comuns >= 2 && cruzam >= 2) achou = true;
+      }
+      expect(achou, q.map((g) => g.nome).join(' / ')).toBe(true);
+    }
+  });
+
+  it('cada palavra tem um único grupo certo: só uma divisão das 16 em 4 categorias da lista', () => {
+    // Pelas listas (com as palavras "?"): as regras de jogo de palavras só aumentam as divisões possíveis,
+    // e o gerador (tools/dados/conexoes.mjs) já confere com elas; aqui basta não haver uma segunda pelas listas.
+    for (const q of QUEBRA_CABECAS) {
+      const ws = q.flatMap((g) => g.palavras).map(norm);
+      const grupos = new Set<number>();
+      for (const conj of listas.values()) {
+        const dentro = ws.map((w, i) => (conj.has(w) ? i : -1)).filter((i) => i >= 0);
+        for (let a = 0; a < dentro.length; a++) for (let b = a + 1; b < dentro.length; b++)
+          for (let c = b + 1; c < dentro.length; c++) for (let d = c + 1; d < dentro.length; d++)
+            grupos.add((1 << dentro[a]) | (1 << dentro[b]) | (1 << dentro[c]) | (1 << dentro[d]));
+      }
+      const lista = [...grupos];
+      let n = 0;
+      const busca = (usado: number) => {
+        if (n > 1) return;
+        if (usado === 0xffff) { n++; return; }
+        let p = 0; while (usado & (1 << p)) p++;
+        for (const g of lista) if (g & (1 << p) && !(g & usado)) busca(usado | g);
+      };
+      busca(0);
+      expect(n, q.map((g) => g.nome).join(' / ')).toBe(1);
+    }
+  });
+
   it('sem quebra-cabeça repetido', () => {
     const chaves = QUEBRA_CABECAS.map((q) => q.map((g) => [...g.palavras].sort().join(',')).sort().join('|'));
     expect(new Set(chaves).size).toBe(chaves.length);
