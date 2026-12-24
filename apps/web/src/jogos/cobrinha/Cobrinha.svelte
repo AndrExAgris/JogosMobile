@@ -16,7 +16,7 @@
   import Rodinha from './Rodinha.svelte';
 
   const ID = 'cobrinha';
-  const s = new Sessao<Record<string, never>, EstadoCobrinha>(ID, { semRelogio: true, pontuacao: (e) => e.pontos });
+  const s = new Sessao<Record<string, never>, EstadoCobrinha>(ID, { tempoReal: true, semRelogio: true, pontuacao: (e) => e.pontos });
   const OPCOES = [
     { id: 'classico', titulo: 'Com paredes', descricao: 'Bater na borda acaba a partida' },
     { id: 'sem-paredes', titulo: 'Sem paredes', descricao: 'Sair por um lado volta pelo outro' },

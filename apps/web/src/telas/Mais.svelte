@@ -6,7 +6,8 @@
   import { ir } from '../lib/rotas.svelte.ts';
   import { apagarTudo, exportar, importar, validarCopia, type Copia } from '../lib/armazenamento.ts';
   import { salvarArquivo } from '../lib/plataforma.ts';
-  import { mudarPreferencia, pref } from '../lib/preferencias.svelte.ts';
+  import { mudarPreferencia, pref, recarregarPreferencias } from '../lib/preferencias.svelte.ts';
+  import { inicio } from '../lib/inicio.svelte.ts';
 
   let arquivo: HTMLInputElement;
   let dialogoImportar: HTMLDialogElement;
@@ -64,6 +65,8 @@
     dialogoImportar.close();
     try {
       await importar(copiaPendente);
+      recarregarPreferencias();
+      inicio.recarregar();
       window.OpenDesign.toast({ tipo: 'sucesso', texto: 'Progresso importado.' });
     } catch {
       window.OpenDesign.toast({ tipo: 'erro', texto: 'Não foi possível importar. O progresso atual foi mantido.' });
@@ -73,8 +76,12 @@
 
   async function confirmarApagar() {
     dialogoApagar.close();
-    await apagarTudo();
-    window.OpenDesign.toast({ texto: 'Progresso apagado.' });
+    try {
+      await apagarTudo();
+      window.OpenDesign.toast({ texto: 'Progresso apagado.' });
+    } catch {
+      window.OpenDesign.toast({ tipo: 'erro', texto: 'Não foi possível apagar. Tente de novo.' });
+    }
   }
 
   const dataCopia = $derived(copiaPendente ? new Date(copiaPendente.exportadoEm).toLocaleDateString('pt-BR') : '');
@@ -126,7 +133,7 @@
       </button>
       <button class="linha-config" type="button" onclick={fazerExportacao} aria-busy={ocupado} disabled={ocupado}>
         <Icone nome="download" />
-        <span class="linha-texto"><span class="linha-titulo">Exportar progresso</span><span class="linha-descricao">Salva partidas, recordes e aparência num arquivo</span></span>
+        <span class="linha-texto"><span class="linha-titulo">Exportar progresso</span><span class="linha-descricao">Salva partidas, recordes, favoritos e aparência num arquivo</span></span>
         {#if ocupado}<span class="ja-girando" aria-hidden="true"></span>{/if}
       </button>
       <button class="linha-config linha-config-perigo" type="button" onclick={() => dialogoApagar.showModal()}>

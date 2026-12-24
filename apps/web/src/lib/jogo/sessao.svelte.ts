@@ -4,7 +4,7 @@
  */
 import { Relogio } from './relogio.svelte.ts';
 import { apagarPartida, lerPartida, salvarPartida } from './partida.ts';
-import { vibrar } from '../sensacao.ts';
+import { sentirJogada } from '../sensacao.ts';
 import { registrarHistorico, registrarPartida } from '../estatisticas.ts';
 import { tipoDoJogo, type TipoJogo } from '../tipos-jogo.ts';
 
@@ -32,6 +32,10 @@ export class Sessao<Q, E> {
   erro = $state('');
   podeDesfazer = $state(false);
   podeRefazer = $state(false);
+  /** Já houve jogada que não entra no desfazer (cartas, dados, perguntas). */
+  private mexeu = $state(false);
+  /** Há algo a perder se a partida for trocada agora. */
+  get emAndamento() { return this.podeDesfazer || (this.mexeu && !this.opcoes.tempoReal); }
   relogio = new Relogio();
   /** Resultado, pontos ou tempo (ver lib/tipos-jogo.ts). */
   get tipo(): TipoJogo { return tipoDoJogo(this.id); }
@@ -48,7 +52,12 @@ export class Sessao<Q, E> {
   private partida = 0;
   private fimAgendado: { relogio: ReturnType<typeof setTimeout>; resultado: Resultado } | null = null;
 
-  constructor(private id: string, private opcoes: { semRelogio?: boolean; semEstatisticas?: boolean; pontuacao?: (e: E) => number | undefined; guardarUltimo?: boolean; venceu?: (q: Q, e: E) => boolean;
+  constructor(private id: string, private opcoes: {
+    /** Jogo que corre sozinho (Cobrinha, Despenca, Quebra-Tijolos): `mudar` só guarda, não é jogada. */
+    tempoReal?: boolean;
+    /** Sem o som curto de cada jogada (o jogo tem os próprios sons). */
+    semSom?: boolean;
+    semRelogio?: boolean; semEstatisticas?: boolean; pontuacao?: (e: E) => number | undefined; guardarUltimo?: boolean; venceu?: (q: Q, e: E) => boolean;
     /** Ao desfazer e refazer, junta o estado que volta com o atual (ex.: vidas perdidas não voltam). */
     manter?: (atual: E, volta: E) => E;
     /**
@@ -132,6 +141,7 @@ export class Sessao<Q, E> {
     this.futuro = [];
     this.podeDesfazer = this.historico.length > 0;
     this.podeRefazer = false;
+    this.mexeu = true;
     this.terminou = null;
     this.pontosFinais = null;
     this.recorde = false;
@@ -159,6 +169,7 @@ export class Sessao<Q, E> {
       this.futuro = [];
       this.podeDesfazer = false;
       this.podeRefazer = false;
+      this.mexeu = false;
       this.terminou = null;
       this.pontosFinais = null;
       this.recorde = false;
@@ -182,9 +193,10 @@ export class Sessao<Q, E> {
       this.podeDesfazer = true;
       this.futuro = [];
       this.podeRefazer = false;
-    }
+    } else this.mexeu = true;
     this.estado = novo;
-    void this.salvar();
+    if (!this.opcoes.tempoReal && !this.opcoes.semSom) sentirJogada();
+    this.salvarLogo();
     this.conferir();
   }
 
@@ -196,7 +208,7 @@ export class Sessao<Q, E> {
     this.estado = atual && this.opcoes.manter ? this.opcoes.manter(atual, anterior) : anterior;
     this.podeDesfazer = this.historico.length > 0;
     this.podeRefazer = this.futuro.length > 0;
-    void this.salvar();
+    this.salvarLogo();
     this.conferir();
   }
 
@@ -208,7 +220,7 @@ export class Sessao<Q, E> {
     this.estado = atual && this.opcoes.manter ? this.opcoes.manter(atual, proximo) : proximo;
     this.podeDesfazer = true;
     this.podeRefazer = this.futuro.length > 0;
-    void this.salvar();
+    this.salvarLogo();
     this.conferir();
   }
 
@@ -217,7 +229,6 @@ export class Sessao<Q, E> {
     if (this.fimAgendado) { clearTimeout(this.fimAgendado.relogio); this.fimAgendado = null; }
     this.terminou = resultado;
     this.relogio.parar();
-    vibrar(resultado === 'vitoria' ? [30, 60, 30] : 200);
     // Tudo lido antes de esperar o banco: uma partida nova pode começar nesse meio-tempo.
     const { variante, nomeVariante, partida } = this;
     const ms = this.relogio.ms;
@@ -266,7 +277,18 @@ export class Sessao<Q, E> {
     };
   }
 
+  /**
+   * Guarda daqui a pouco: copiar a partida com o histórico custa alguns milissegundos, e fazer isso dentro
+   * da jogada atrasava a tela. Jogadas seguidas viram uma gravação só; sair ou ir para o fundo grava na hora.
+   */
+  private espera: ReturnType<typeof setTimeout> | null = null;
+  private salvarLogo() {
+    if (this.espera) return;
+    this.espera = setTimeout(() => { void this.salvar(); }, 300);
+  }
+
   salvar() {
+    if (this.espera) { clearTimeout(this.espera); this.espera = null; }
     if (this.terminou) return;
     const r = this.retrato();
     if (!r) return;

@@ -38,6 +38,16 @@ function som(e: Evento) {
 
 const PADRAO_WEB: Record<Evento, number | number[]> = { toque: 8, peca: 15, erro: [40, 40, 40], vitoria: [30, 60, 30, 60, 60], derrota: [80] };
 
+/** Quando o último retorno saiu: a jogada comum só soa se o jogo não deu um retorno próprio. */
+let ultimoRetorno = 0;
+
+/** Som curto de uma jogada comum. Quieto se o jogo já soou por conta própria neste instante. */
+export function sentirJogada(): void {
+  if (!pref.som) return;
+  const pedido = performance.now();
+  setTimeout(() => { if (ultimoRetorno < pedido - 30) som('toque'); }, 0);
+}
+
 /** Vibração crua, para padrões próprios dos jogos. Obedece à preferência. */
 export function vibrar(padrao: number | number[] = 15): void {
   if (!pref.vibrar) return;
@@ -51,6 +61,7 @@ export function vibrar(padrao: number | number[] = 15): void {
 
 /** Retorno de um evento do jogo: vibração e som (cada um conforme a preferência). */
 export function sentir(e: Evento): void {
+  ultimoRetorno = performance.now();
   som(e);
   if (!pref.vibrar) return;
   if (nativo) {

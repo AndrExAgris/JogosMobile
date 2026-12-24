@@ -39,6 +39,16 @@ describe('hora do rush', () => {
     expect(limites(v, 0)).toEqual([0, 1]);
     expect(mover(v, 0, 1)[0].x).toBe(1);
   });
+  it('as faixas difíceis saem no número de movimentos pedido, dentro do tabuleiro', () => {
+    for (const [a, b, s] of [[9, 16, 'm'], [17, 26, 'd']] as const) {
+      const r = gerarRush(a, b, s, 60000);
+      expect(r.movimentos).toBeGreaterThanOrEqual(a);
+      expect(r.movimentos).toBeLessThanOrEqual(b);
+      expect(minimoMovimentos(r.veiculos)).toBe(r.movimentos);
+      const casas = r.veiculos.flatMap((v) => Array.from({ length: v.tam }, (_, d) => (v.y + (v.horizontal ? 0 : d)) * 6 + v.x + (v.horizontal ? d : 0)));
+      expect(new Set(casas).size).toBe(casas.length);
+    }
+  });
 });
 
 describe('setas', () => {

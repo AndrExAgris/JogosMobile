@@ -10,7 +10,7 @@
 
   const ID = 'tijolos';
   // Arcade (14/12/2026): sempre o mesmo jogo, sem níveis nem fases; a parede é sorteada a cada partida.
-  const s = new Sessao<Record<string, never>, EstadoBreakout>(ID, { semRelogio: true, pontuacao: (e) => e.pontos });
+  const s = new Sessao<Record<string, never>, EstadoBreakout>(ID, { tempoReal: true, semRelogio: true, pontuacao: (e) => e.pontos });
   const OPCOES = [{ id: 'classico', titulo: 'Nova partida', descricao: 'Parede sorteada, 3 vidas' }];
   const COMO = [
     'Derrube todos os tijolos com a bola, sem deixá-la cair. Cada partida tem uma parede diferente, e você tem 3 vidas.',

@@ -67,10 +67,12 @@
 
 <Casca sessao={s} titulo="Ludo" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} semDesfazer
   tituloFim={s.estado?.vencedor != null ? (ia ? (s.estado.vencedor === s.estado.cores[0] ? 'Você venceu!' : `${nomes[s.estado.cores.indexOf(s.estado.vencedor)]} venceu`) : `${NOMES_COR[s.estado.vencedor]} venceu!`) : ''} textoFim="" semRelogio tituloEscolha="Quem joga?">
-  {#snippet antesDaEscolha()}
-    <div class="segmentado ja-segmentado-largo" role="group" aria-label="Adversários do computador">
-      {#each [1, 2, 3] as n (n)}<button type="button" aria-pressed={adversarios === n} onclick={() => (adversarios = n)}>Contra {n} PC</button>{/each}
-    </div>
+  {#snippet antesDaEscolha(op: string)}
+    {#if op.startsWith('ia-')}
+      <div class="segmentado ja-segmentado-largo" role="group" aria-label="Adversários do computador">
+        {#each [1, 2, 3] as n (n)}<button type="button" aria-pressed={adversarios === n} onclick={() => (adversarios = n)}>Contra {n} PC</button>{/each}
+      </div>
+    {/if}
   {/snippet}
   {#if s.estado}
     {const e = $derived(s.estado)}

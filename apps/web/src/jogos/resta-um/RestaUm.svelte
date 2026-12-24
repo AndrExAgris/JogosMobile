@@ -3,6 +3,7 @@
   import { TABULEIROS, montar, pecas, pular, pulos, type EstadoRestaUm } from '@ja/nucleo-estado/resta-um';
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
+  import { sentir } from '../../lib/sensacao.ts';
 
   const s = new Sessao<{ id: string }, EstadoRestaUm>('resta-um');
   const OPCOES = TABULEIROS.map((t) => ({ id: t.id, titulo: t.nome, descricao: t.descricao }));
@@ -35,6 +36,7 @@
     const p = destinos.find((d) => d.para === i);
     if (!p) return;
     const novo = pular(s.estado, p);
+    sentir('peca');
     s.mudar(novo);
     selecionada = pulos(novo, i).length ? i : -1;
     if (!pulos(novo).length) void s.terminar(pecas(novo) === 1 ? 'vitoria' : 'derrota');

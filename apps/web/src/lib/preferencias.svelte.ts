@@ -42,6 +42,12 @@ export function mudarPreferencia<K extends keyof Preferencias>(chave: K, valor: 
   aplicar();
 }
 
+/** Relê o que está guardado (depois de importar uma cópia). */
+export function recarregarPreferencias() {
+  Object.assign(pref, ler());
+  aplicar();
+}
+
 export const favorito = (id: string) => pref.favoritos.includes(id);
 export function alternarFavorito(id: string) {
   mudarPreferencia('favoritos', favorito(id) ? pref.favoritos.filter((x) => x !== id) : [...pref.favoritos, id]);

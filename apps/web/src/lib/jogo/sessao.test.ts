@@ -10,7 +10,7 @@ vi.mock('./partida.ts', () => ({
   lerPartida: async (jogo: string) => structuredClone(partidas.get(jogo)),
   apagarPartida: async (jogo: string) => { partidas.delete(jogo); },
 }));
-vi.mock('../sensacao.ts', () => ({ vibrar: () => {} }));
+vi.mock('../sensacao.ts', () => ({ sentirJogada: () => {} }));
 vi.mock('../estatisticas.ts', () => ({
   registrarHistorico: async () => {},
   registrarPartida: async (jogo: string, _v: string, venceu: boolean, tempo: number) => { registradas.push({ jogo, venceu, tempo }); return false; },
@@ -87,6 +87,39 @@ describe('Sessao: fim com espera', () => {
     s.continuar();
     expect(s.terminou).toBeNull();
     expect(s.estado).toEqual({ placar: 2, vencedor: null });
+    s.destruir();
+  });
+
+  it('grava uma vez só depois de jogadas seguidas, e na hora ao sair', async () => {
+    vi.useFakeTimers();
+    const s = nova();
+    await s.comecar('padrao', 'Padrão', () => ({ quebra: { ia: true }, estado: { placar: 0, vencedor: null } }));
+    s.mudar({ placar: 1, vencedor: null });
+    s.mudar({ placar: 2, vencedor: null });
+    expect((partidas.get('teste') as { estado: Estado }).estado.placar).toBe(0);
+    await vi.advanceTimersByTimeAsync(300);
+    expect((partidas.get('teste') as { estado: Estado }).estado.placar).toBe(2);
+    s.mudar({ placar: 3, vencedor: null });
+    s.destruir();
+    expect((partidas.get('teste') as { estado: Estado }).estado.placar).toBe(3);
+  });
+
+  it('uma gravação atrasada não ressuscita a partida terminada', async () => {
+    vi.useFakeTimers();
+    const s = nova();
+    await s.comecar('padrao', 'Padrão', () => ({ quebra: { ia: true }, estado: { placar: 0, vencedor: null } }));
+    s.mudar({ placar: 1, vencedor: 0 });
+    await s.terminar('vitoria');
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(partidas.has('teste')).toBe(false);
+  });
+
+  it('jogada sem desfazer também conta como partida em andamento', async () => {
+    const s = nova();
+    await s.comecar('padrao', 'Padrão', () => ({ quebra: { ia: true }, estado: { placar: 0, vencedor: null } }));
+    expect(s.emAndamento).toBe(false);
+    s.mudar({ placar: 1, vencedor: null }, false);
+    expect(s.emAndamento).toBe(true);
     s.destruir();
   });
 });

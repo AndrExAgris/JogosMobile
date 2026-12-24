@@ -15,6 +15,8 @@ export const inicio = $state({
   recentes: lerRecentes(),
   /** Rolagem guardada por caminho (início e telas de categoria). */
   rolagem: {} as Record<string, number>,
+  /** Relê os recentes guardados (depois de importar uma cópia). */
+  recarregar() { inicio.recentes = lerRecentes(); },
   /** Marca o jogo como aberto agora (vai para o começo dos recentes). */
   abriu(id: string) {
     inicio.recentes = [id, ...inicio.recentes.filter((x) => x !== id)].slice(0, MAX);

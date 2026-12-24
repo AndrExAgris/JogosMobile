@@ -21,8 +21,8 @@
     aoComoJogar?: () => void;
     /** Conteúdo no meio da tela (continuar o jogo anterior, avisos). */
     antes?: Snippet;
-    /** Controle compacto do jogo (um segmentado), no pé, logo acima das opções. */
-    noPe?: Snippet;
+    /** Controle compacto do jogo (um segmentado), no pé, logo acima das opções. Recebe a opção marcada. */
+    noPe?: Snippet<[string]>;
     /** Opções extras do jogo (listas, interruptores): ficam na folha "Opções". */
     extras?: Snippet;
     /** Nome do botão das opções extras. */
@@ -111,7 +111,7 @@
 <PreJogo {aoComoJogar} aoJogar={jogar} desativado={!valida} variante={valida}>
   {@render antes?.()}
   {#snippet pe()}
-    {@render noPe?.()}
+    {@render noPe?.(valida)}
     <div class="ja-escolha-opcoes">
       {#if modos.length > 1 && cabe(modos)}
         <div class="segmentado ja-segmentado-largo" role="group" aria-label={titulo}>

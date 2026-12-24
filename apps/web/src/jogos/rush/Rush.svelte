@@ -5,6 +5,7 @@
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
+  import { sentir } from '../../lib/sensacao.ts';
 
   interface Estado { veiculos: Rush; movimentos: number }
   const s = new Sessao<{ minimo: number }, Estado>('rush');
@@ -30,7 +31,7 @@
     try { localStorage.setItem('ja-rush-especialista', especialista ? '1' : ''); } catch { /* sem armazenamento */ }
     const [a, b] = FAIXAS[id];
     void s.comecar(id, id === 'expert' ? 'Especialista' : OPCOES.find((o) => o.id === id)!.titulo, async () => {
-      const r = await gerarNoFundo<{ veiculos: Rush; movimentos: number }>('rush', () => [a, b, sementeNova(), 4000]);
+      const r = await gerarNoFundo<{ veiculos: Rush; movimentos: number }>('rush', () => [a, b, sementeNova(), id === 'expert' ? 12000 : 8000]);
       return { quebra: { minimo: r.movimentos }, estado: { veiculos: r.veiculos, movimentos: 0 } };
     });
   }
@@ -38,7 +39,7 @@
   function casaPx() { return (tabuleiro?.clientWidth ?? 300) / LADO; }
 
   function inicio(e: PointerEvent, k: number) {
-    if (!s.estado || s.terminou) return;
+    if (!s.estado || s.terminou || arrasto) return;
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
     const v = s.estado.veiculos[k];
     arrasto = { k, inicio: v.horizontal ? e.clientX : e.clientY, desloc: 0, lim: limites(s.estado.veiculos, k) };
@@ -55,6 +56,7 @@
     const k = arrasto.k;
     arrasto = null;
     if (!passos) return;
+    sentir('peca');
     const veiculos = mover(s.estado.veiculos, k, passos);
     s.mudar({ veiculos, movimentos: s.estado.movimentos + 1 });
     if (resolvido(veiculos)) void s.terminar('vitoria');
@@ -86,7 +88,7 @@
   {/snippet}
   {#if s.estado}
     <div class="ja-centro">
-      <div class="ja-rush" bind:this={tabuleiro} role="application" aria-label="Estacionamento 6 por 6">
+      <div class="ja-rush" bind:this={tabuleiro} role="application" aria-label="Tabuleiro 6 por 6">
         <span class="ja-rush-saida" style="top:calc({LINHA_SAIDA} * 100% / {LADO})" aria-hidden="true"></span>
         {#each s.estado.veiculos as v, k (k)}
           {const d = $derived(arrasto?.k === k ? arrasto.desloc : 0)}

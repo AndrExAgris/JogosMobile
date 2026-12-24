@@ -17,7 +17,7 @@
   import { lerEstatisticas } from '../../lib/estatisticas.ts';
 
   const ID = 'despenca';
-  const s = new Sessao<Record<string, never>, EstadoDespenca>(ID, { semRelogio: true, pontuacao: (e) => e.pontos });
+  const s = new Sessao<Record<string, never>, EstadoDespenca>(ID, { tempoReal: true, semRelogio: true, pontuacao: (e) => e.pontos });
   const OPCOES = [{ id: 'classico', titulo: 'Nova partida', descricao: 'Encaixe as peças e feche linhas' }];
   const COMO = [
     'As peças caem no poço. Encaixe-as para completar linhas inteiras, que somem. A partida acaba quando a pilha chega ao topo.',

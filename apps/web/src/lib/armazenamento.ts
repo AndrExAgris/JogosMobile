@@ -72,16 +72,38 @@ export interface Copia {
   exportadoEm: string;
   dados: Record<Loja, Record<string, unknown>>;
   aparencia: unknown;
+  /** Favoritos, jogos recentes e escolhas de cada jogo (localStorage `ja-*`). Cópias antigas não têm. */
+  locais?: Record<string, string>;
 }
 
 const CHAVE_APARENCIA = 'jogos-abertos';
+
+/** Preferências pequenas do app, todas com o prefixo `ja-` (o perfil e a identidade do multiplayer ficam de fora). */
+function lerLocais(): Record<string, string> {
+  const r: Record<string, string> = {};
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k?.startsWith('ja-')) r[k] = localStorage.getItem(k) ?? '';
+    }
+  } catch { /* sem armazenamento local */ }
+  return r;
+}
+
+function gravarLocais(l: unknown): void {
+  if (!l || typeof l !== 'object') return;
+  for (const [k, v] of Object.entries(l)) {
+    if (!k.startsWith('ja-') || typeof v !== 'string') continue;
+    try { localStorage.setItem(k, v); } catch { /* sem armazenamento local */ }
+  }
+}
 
 export async function exportar(): Promise<Copia> {
   const dados = {} as Copia['dados'];
   for (const loja of LOJAS) dados[loja] = await tudo(loja);
   let aparencia: unknown = null;
   try { aparencia = JSON.parse(localStorage.getItem(CHAVE_APARENCIA) ?? 'null'); } catch { /* sem aparência salva */ }
-  return { app: 'jogos-abertos', formato: 1, versaoApp: __VERSAO__, exportadoEm: new Date().toISOString(), dados, aparencia };
+  return { app: 'jogos-abertos', formato: 1, versaoApp: __VERSAO__, exportadoEm: new Date().toISOString(), dados, aparencia, locais: lerLocais() };
 }
 
 /** Confere o arquivo antes de importar. Devolve a mensagem de erro, ou null. */
@@ -107,6 +129,7 @@ export async function importar(c: Copia): Promise<void> {
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);
   });
+  gravarLocais(c.locais);
   if (c.aparencia && typeof c.aparencia === 'object') {
     window.OpenDesign.definir(c.aparencia as Record<string, string>);
   }

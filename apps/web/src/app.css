@@ -122,7 +122,7 @@ body { overscroll-behavior: none; overflow-wrap: break-word; }
  * Fim de partida: pop-up no centro (pedido de 08/12/2026). Fundo escurecido sem desfoque (leve no
  * celular), cartão neutro, cabeçalho grande na cor do resultado e os botões dentro do cartão.
  */
-.ja-fim-fundo { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: var(--e-4) var(--e-4) calc(var(--e-4) + var(--ja-seguro-baixo)); background: rgb(0 0 0 / 0.45); animation: ja-aparecer 0.2s var(--curva) both; }
+.ja-fim-fundo { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: var(--e-4) var(--e-4) calc(var(--e-4) + var(--ja-seguro-baixo)); background: rgb(0 0 0 / 0.45); animation: ja-aparecer 0.2s var(--curva) 0.35s both; }
 .ja-fim { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; width: min(100%, 360px); max-height: calc(100dvh - 48px); overflow-y: auto; box-sizing: border-box; padding: var(--e-5) var(--e-4) var(--e-3); border-radius: var(--raio-painel); background: var(--superficie-elevada); box-shadow: 0 12px 40px rgb(0 0 0 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.06); text-align: center; color: var(--texto); }
 .ja-fim-cabecalho { margin: 0; font: 700 32px/38px var(--font-editorial); letter-spacing: -0.01em; color: var(--texto); }
 .ja-fim-fundo[data-tipo="vitoria"] .ja-fim-cabecalho { color: var(--sucesso-texto); }
@@ -720,7 +720,7 @@ body { overscroll-behavior: none; overflow-wrap: break-word; }
 .ja-dado span { width: 70%; height: 70%; border-radius: var(--raio-total); }
 .ja-dado span.aceso { background: var(--ja-preta); }
 .ja-dado[data-guardado] { box-shadow: 0 0 0 3px var(--primaria-texto); transform: translateY(-4px); }
-.ja-dado[data-escondido] { display: grid; place-items: center; grid-template-columns: 1fr; background: var(--superficie-elevada); color: var(--texto-2); }
+.ja-dado[data-escondido] { display: grid; place-items: center; grid-template: 1fr / 1fr; background: var(--superficie-elevada); color: var(--texto-2); }
 .ja-dados-mini .ja-dado { --d: 28px; }
 .ja-revelacao { display: flex; flex-direction: column; gap: var(--e-2); }
 .ja-previa { color: var(--primaria-texto); }
@@ -1070,6 +1070,8 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
 .ja-seq-botao:nth-child(4) { border-radius: 8px 8px 100% 8px; }
 .ja-seq-botao svg { width: 34%; fill: color-mix(in oklab, var(--c) 30%, var(--fundo)); transition: fill 0.1s; }
 .ja-seq-botao[data-acesa] { background: var(--c); box-shadow: 0 0 28px color-mix(in oklab, var(--c) 70%, transparent); transform: scale(0.97); }
+.ja-seq-botao[data-certa] { animation: ja-seq-certa 0.36s var(--curva) 3; }
+@keyframes ja-seq-certa { 50% { opacity: 1; filter: brightness(1.5); } }
 .ja-seq-botao[data-acesa] svg { fill: color-mix(in oklab, white 75%, var(--c)); }
 .ja-sequencia[data-mostrando] .ja-seq-botao { cursor: default; }
 
@@ -1232,6 +1234,9 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
 .ja-grupo-seta { transition: transform var(--duracao) var(--curva); }
 /* Fim de jogo e retomar aparecem com um leve salto. */
 .ja-fim, .ja-retomar { animation: ja-saltar 0.3s cubic-bezier(.2, .9, .3, 1.2) both; }
+/* O resultado espera a última jogada aparecer; escondido (visibility), nenhum toque cai nos botões dele. */
+.ja-fim { animation-name: ja-saltar-fim; animation-delay: 0.35s; }
+@keyframes ja-saltar-fim { from { visibility: hidden; opacity: 0; transform: translateY(10px) scale(0.97); } }
 @keyframes ja-saltar { from { opacity: 0; transform: translateY(10px) scale(0.97); } }
 @media (prefers-reduced-motion: reduce) {
   .tela-conteudo, .ja-escolha .linha-config, .ja-fim, .ja-retomar, .ja-regra, .ja-categoria { animation: none; }
@@ -1663,7 +1668,7 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 .ja-confete { position: absolute; inset: 0 0 auto; height: 0; pointer-events: none; }
 .ja-fim-fundo > .ja-confete { inset: 45% 0 auto; z-index: 1; }
 .ja-confete i { position: absolute; left: calc(6% + var(--k) * 6.5%); top: 0; width: 7px; height: 11px; border-radius: 2px;
-  background: var(--cor, var(--primaria)); opacity: 0; animation: ja-confete 0.9s cubic-bezier(.2, .7, .4, 1) calc(var(--k) * 25ms) both; }
+  background: var(--cor, var(--primaria)); opacity: 0; animation: ja-confete 0.9s cubic-bezier(.2, .7, .4, 1) calc(0.45s + var(--k) * 25ms) both; }
 .ja-confete i:nth-child(3n) { --cor: var(--secundaria); }
 .ja-confete i:nth-child(4n) { --cor: var(--sucesso); }
 @keyframes ja-confete { 0% { opacity: 1; transform: translateY(0) rotate(0); } 100% { opacity: 0; transform: translateY(-120px) translateX(calc((var(--k) - 7) * 6px)) rotate(calc(var(--k) * 70deg)); } }

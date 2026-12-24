@@ -20,7 +20,8 @@
     opcoes: Opcao[];
     aoEscolher: (id: string) => void;
     tituloEscolha?: string;
-    antesDaEscolha?: Snippet;
+    /** Controle compacto acima das opções; recebe a opção marcada, para mostrar só o que vale para ela. */
+    antesDaEscolha?: Snippet<[string]>;
     /** Opções extras, numa folha aberta pelo botão "Opções" da tela antes do jogo. */
     depoisDaEscolha?: Snippet;
     tituloExtras?: string;
@@ -81,7 +82,7 @@
   /** Reiniciar no meio da partida perde o que foi feito: pede confirmação (sem jogada ou já no fim, vai direto). */
   let confirmarReinicio = $state(false);
   function reiniciar() {
-    if (sessao.terminou || !sessao.podeDesfazer) sessao.nova();
+    if (sessao.terminou || !sessao.emAndamento) sessao.nova();
     else confirmarReinicio = true;
   }
   /** "De novo": mesma opção da última partida (guardada pela Escolha), sem passar pela tela de escolha. */
@@ -144,6 +145,7 @@
         titulo={tituloFim ?? (sessao.recorde ? 'Novo recorde!' : '')}
         texto={textoFim}
         detalhes={[...(semRelogio ? [] : [['Tempo', formatarTempo(sessao.relogio.ms)] as [string, string]]), ...(errosFim != null ? [['Erros', String(errosFim)] as [string, string]] : []), ...detalhesFim]}
+        festa={sessao.recorde}
         aoNova={mudarOpcoes}
         {aoDeNovo}
       />

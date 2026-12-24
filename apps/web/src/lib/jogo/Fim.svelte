@@ -21,6 +21,8 @@
     rotulo?: string;
     /** Troca o cabeçalho padrão ("Você fez 120 pontos", "Concluído"). */
     cabecalho?: string;
+    /** Confete e som de vitória também sem vencedor (recorde nos jogos de pontos). */
+    festa?: boolean;
     aoNova?: () => void;
     /** Repete com as mesmas regras ("Novo jogo"); com ele, o aoNova vira "Mudar opções". */
     aoDeNovo?: () => void;
@@ -29,7 +31,7 @@
     /** Botões próprios no lugar de "Mudar opções" e "Novo jogo". */
     acoes?: Snippet;
   }
-  let { tipo, titulo = '', texto, detalhes = [], rotulo = 'Novo jogo', cabecalho: proprio, aoNova, aoDeNovo, children, acoes }: Props = $props();
+  let { tipo, titulo = '', texto, detalhes = [], rotulo = 'Novo jogo', cabecalho: proprio, festa = false, aoNova, aoDeNovo, children, acoes }: Props = $props();
   const CABECALHO = { vitoria: 'Vitória', derrota: 'Derrota', empate: 'Empate', info: 'Fim de jogo' } as const;
   const cabecalho = $derived(proprio ?? CABECALHO[tipo]);
   /** O título do jogo só aparece quando diz algo além do cabeçalho. */
@@ -38,12 +40,16 @@
     return t && t !== cabecalho.toLowerCase() && t !== 'empate' && t !== 'fim de jogo' ? titulo : '';
   });
   let aberto = $state(true);
-  onMount(() => sentir(tipo === 'vitoria' ? 'vitoria' : tipo === 'derrota' ? 'derrota' : 'peca'));
+  // O pop-up espera um instante (a última jogada aparece antes; ver .ja-fim no app.css) e o som vem com ele.
+  onMount(() => {
+    const espera = setTimeout(() => sentir(tipo === 'vitoria' || festa ? 'vitoria' : tipo === 'derrota' ? 'derrota' : 'peca'), 350);
+    return () => clearTimeout(espera);
+  });
 </script>
 
 {#if aberto}
   <div class="ja-fim-fundo" data-tipo={tipo}>
-    {#if tipo === 'vitoria'}
+    {#if tipo === 'vitoria' || festa}
       <div class="ja-confete" aria-hidden="true">{#each Array(14) as _, k (k)}<i style="--k:{k}"></i>{/each}</div>
     {/if}
     <div class="ja-fim" role="dialog" aria-modal="true" aria-labelledby="ja-fim-t">

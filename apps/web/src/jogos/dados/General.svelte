@@ -81,14 +81,16 @@
 </script>
 
 <Casca sessao={s} titulo="General" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} tituloFim={textoFim} textoFim="" semRelogio semDesfazer tituloEscolha="Quantos jogadores?">
-  {#snippet antesDaEscolha()}
+  {#snippet antesDaEscolha(op: string)}
     <div class="segmentado ja-segmentado-largo" role="group" aria-label="Tabela de pontos">
       <button type="button" aria-pressed={regra === 'seguida40'} onclick={() => { regra = 'seguida40'; void salvarPreferencias('general', { regra }); }}>Seguida maior (40)</button>
       <button type="button" aria-pressed={regra === 'classica'} onclick={() => { regra = 'classica'; void salvarPreferencias('general', { regra }); }}>Clássica (20)</button>
     </div>
-    <div class="segmentado ja-segmentado-largo" role="group" aria-label="Adversários do computador">
-      {#each [1, 2, 3] as n (n)}<button type="button" aria-pressed={adversarios === n} onclick={() => (adversarios = n)}>Contra {n} PC</button>{/each}
-    </div>
+    {#if op.startsWith('ia-')}
+      <div class="segmentado ja-segmentado-largo" role="group" aria-label="Adversários do computador">
+        {#each [1, 2, 3] as n (n)}<button type="button" aria-pressed={adversarios === n} onclick={() => (adversarios = n)}>Contra {n} PC</button>{/each}
+      </div>
+    {/if}
   {/snippet}
   {#if s.estado}
     {const e = $derived(s.estado)}

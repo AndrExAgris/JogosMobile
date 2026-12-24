@@ -7,7 +7,7 @@
   import { Personalizado } from '../../lib/jogo/personalizado.svelte.ts';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
-  import { vibrar } from '../../lib/sensacao.ts';
+  import { sentir } from '../../lib/sensacao.ts';
 
   const s = new Sessao<{ cores: number }, Tubos>('separe');
   const OPCOES = [
@@ -40,8 +40,9 @@
     if (!s.estado || s.terminou || fechado(s.estado[i])) return;
     if (origem < 0) { if (s.estado[i].length) origem = i; return; }
     if (origem === i) { origem = -1; return; }
-    if (!podeDespejar(s.estado, origem, i)) { vibrar(60); origem = s.estado[i].length ? i : -1; return; }
+    if (!podeDespejar(s.estado, origem, i)) { sentir('erro'); origem = s.estado[i].length ? i : -1; return; }
     const novo = despejar(s.estado, origem, i);
+    sentir('peca');
     origem = -1;
     s.mudar(novo);
     if (resolvido(novo)) void s.terminar('vitoria');
