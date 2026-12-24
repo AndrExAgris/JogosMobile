@@ -11,6 +11,7 @@ const geradores: Record<string, () => Promise<Gerador>> = {
   rainhas: async () => (await import('@ja/nucleo-grade/rainhas')).gerarRainhas as Gerador,
   ligue: async () => (await import('@ja/nucleo-grade/ligue')).gerarLigue as Gerador,
   conta: async () => (await import('@ja/nucleo-numeros/conta')).gerarConta as Gerador,
+  dicaSepare: async () => (await import('@ja/nucleo-estado/separe')).dicaSepare as Gerador,
   separe: async () => (await import('@ja/nucleo-estado/separe')).gerarSepare as Gerador,
   rush: async () => (await import('@ja/nucleo-estado/rush')).gerarRush as Gerador,
   cruzada: async () => (await import('@ja/nucleo-palavras/cruzadas')).gerarCruzada as Gerador,

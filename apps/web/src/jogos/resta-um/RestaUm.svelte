@@ -3,7 +3,7 @@
   import { TABULEIROS, montar, pecas, pular, pulos, type EstadoRestaUm } from '@ja/nucleo-estado/resta-um';
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
-  import { sentir } from '../../lib/sensacao.ts';
+  import { sentir, tremer } from '../../lib/sensacao.ts';
 
   const s = new Sessao<{ id: string }, EstadoRestaUm>('resta-um');
   const OPCOES = TABULEIROS.map((t) => ({ id: t.id, titulo: t.nome, descricao: t.descricao }));
@@ -13,6 +13,7 @@
     'Toque na peça e depois na casa vazia de destino.',
   ];
 
+  let casas = $state<HTMLElement>();
   let selecionada = $state(-1);
   const destinos = $derived(s.estado && selecionada >= 0 ? pulos(s.estado, selecionada) : []);
   const restam = $derived(s.estado ? pecas(s.estado) : 0);
@@ -32,9 +33,14 @@
   function tocar(i: number) {
     if (!s.estado || s.terminou) return;
     const c = s.estado.casas[i];
-    if (c === 1) { selecionada = selecionada === i ? -1 : i; return; }
+    if (c === 1) {
+      // Peça sem pulo: treme, em vez de ficar escolhida sem ter para onde ir.
+      if (!pulos(s.estado, i).length) { selecionada = -1; sentir('erro'); tremer(casas?.children[i]?.firstElementChild as HTMLElement | null); return; }
+      selecionada = selecionada === i ? -1 : i;
+      return;
+    }
     const p = destinos.find((d) => d.para === i);
-    if (!p) return;
+    if (!p) { selecionada = -1; return; }
     const novo = pular(s.estado, p);
     sentir('peca');
     s.mudar(novo);
@@ -50,7 +56,7 @@
   {#snippet faixa()}<span class="ja-placar-item"><span class="ja-numero">{restam}</span> peças</span>{/snippet}
   {#if s.estado}
     <div class="ja-centro">
-      <div class="ja-resta" style="--ja-colunas:{s.estado.largura}">
+      <div class="ja-resta" bind:this={casas} style="--ja-colunas:{s.estado.largura}">
         {#each s.estado.casas as c, i (i)}
           {#if c < 0}
             <span></span>

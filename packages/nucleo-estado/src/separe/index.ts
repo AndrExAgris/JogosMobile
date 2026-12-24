@@ -25,14 +25,24 @@ export function despejar(t: Tubos, de: number, para: number): Tubos {
 export const resolvido = (t: Tubos) => t.every((x) => !x.length || (x.length === CAPACIDADE && x.every((c) => c === x[0])));
 
 /** Busca em profundidade com memória: devolve os movimentos ou null. */
-export function resolverSepare(t: Tubos, limite = 200000): [number, number][] | null {
+export const resolverSepare = (t: Tubos, limite = 200000): [number, number][] | null => procurar(t, limite).caminho;
+
+/** Para a dica: o caminho até o fim, 'sem-saida' (todas as jogadas foram vistas) ou null (parou no limite, não dá para afirmar). */
+export function dicaSepare(t: Tubos, limite = 60000): [number, number][] | 'sem-saida' | null {
+  const r = procurar(t, limite);
+  return r.caminho ?? (r.completa ? 'sem-saida' : null);
+}
+
+function procurar(t: Tubos, limite: number): { caminho: [number, number][] | null; completa: boolean } {
   const vistos = new Set<string>();
   const chave = (x: Tubos) => x.map((tubo) => tubo.join('')).sort().join('|');
   const caminho: [number, number][] = [];
+  let completa = true;
   const rec = (x: Tubos): boolean => {
     if (resolvido(x)) return true;
     const k = chave(x);
-    if (vistos.has(k) || vistos.size > limite) return false;
+    if (vistos.has(k)) return false;
+    if (vistos.size > limite) { completa = false; return false; }
     vistos.add(k);
     for (let i = 0; i < x.length; i++) for (let j = 0; j < x.length; j++) {
       if (!podeDespejar(x, i, j)) continue;
@@ -45,7 +55,7 @@ export function resolverSepare(t: Tubos, limite = 200000): [number, number][] | 
     }
     return false;
   };
-  return rec(t) ? caminho.slice() : null;
+  return { caminho: rec(t) ? caminho.slice() : null, completa };
 }
 
 export function gerarSepare(cores: number, vazios: number, semente: string): Tubos {

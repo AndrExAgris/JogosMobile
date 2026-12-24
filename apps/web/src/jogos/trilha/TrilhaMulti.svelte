@@ -2,6 +2,7 @@
   /** Tabuleiro da Trilha no multiplayer: tocar na peça e no destino, ou arrastar (como no jogo local). */
   import { LIGACOES, PONTOS, destinos, fase, removiveis } from '@ja/nucleo-tabuleiro/trilha';
   import type { AcaoTrilha, EstadoTrilhaMulti } from '@ja/multi/jogos';
+  import { deslizarPecas } from '../../lib/jogo/deslize.svelte.ts';
   import Status from '../../lib/jogo/Status.svelte';
   import type { PropsTabuleiro } from '../../lib/multi/tabuleiros.ts';
 
@@ -30,6 +31,9 @@
   let svg = $state<SVGSVGElement>();
   let arrasto = $state<{ de: number; x: number; y: number; x0: number; y0: number; moveu: boolean; id: number } | null>(null);
   let engolirClique = false;
+  let soltou = false;
+  const desliza = deslizarPecas({ casas: () => e.casas, lado: (p: number) => p, parado: () => soltou,
+    svg: { peca: (r, i) => r.querySelectorAll('.ja-trilha-ponto')[i]?.querySelector('.ja-trilha-peca'), ponto: (i) => PONTOS[i] } });
   function pontoSvg(ev: PointerEvent): [number, number] {
     const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(svg!.getScreenCTM()!.inverse());
     return [p.x, p.y];
@@ -59,7 +63,8 @@
     arrasto = null;
     if (!moveu) return;
     engolirClique = true;
-    setTimeout(() => (engolirClique = false), 0);
+    soltou = true;
+    setTimeout(() => { engolirClique = false; soltou = false; }, 0);
     const para = pontoPerto(x, y, 0.55);
     if (para >= 0 && para !== de && destinos(e, de).includes(para)) { selecionada = -1; agir({ tipo: 'mover', de, para }); }
   }
@@ -68,7 +73,7 @@
 <p class="ja-dica ja-dica-curta">Você: {pecas(eu)} peças · Outro: {pecas(3 - eu)} peças</p>
 <Status texto={dica} />
 <div class="ja-centro">
-  <svg bind:this={svg} class="ja-tab ja-trilha" onpointerdown={aoPressionar} onpointermove={aoMover} onpointerup={aoSoltar} onpointercancel={() => (arrasto = null)} viewBox="-0.6 -0.6 7.2 7.2" role="group" aria-label="Tabuleiro da trilha">
+  <svg bind:this={svg} {@attach desliza} class="ja-tab ja-trilha" onpointerdown={aoPressionar} onpointermove={aoMover} onpointerup={aoSoltar} onpointercancel={() => (arrasto = null)} viewBox="-0.6 -0.6 7.2 7.2" role="group" aria-label="Tabuleiro da trilha">
     {#each LIGACOES as [a, b], k (k)}<line x1={PONTOS[a][0]} y1={PONTOS[a][1]} x2={PONTOS[b][0]} y2={PONTOS[b][1]} />{/each}
     {#each PONTOS as [x, y], i (i)}
       {const c = $derived(e.casas[i])}

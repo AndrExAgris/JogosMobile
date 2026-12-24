@@ -38,11 +38,15 @@ interface Opcoes<P> {
   lado: (p: P) => unknown;
   /** Posição na tela da casa i (tabuleiro girado). */
   posicao?: (i: number) => number;
+  /** Tabuleiro em SVG: elemento da peça na casa i e onde fica cada casa, nas unidades do desenho. */
+  svg?: { peca: (raiz: Element, i: number) => Element | null | undefined; ponto: (i: number) => readonly [number, number] };
+  /** Lance feito arrastando: a peça já está no lugar, não desliza de novo. */
+  parado?: () => boolean;
 }
 
 /** Chamar no início do componente; o anexo vai na grade, cujos filhos são as casas, com a peça como 1º filho. */
-export function deslizarPecas<P>(o: Opcoes<P>): Attachment<HTMLElement> {
-  let grade: HTMLElement | null = null;
+export function deslizarPecas<P>(o: Opcoes<P>): Attachment<Element> {
+  let grade: Element | null = null;
   let antes: readonly P[] | null = null;
   $effect(() => {
     const agora = o.casas()?.slice() ?? null;
@@ -54,8 +58,13 @@ export function deslizarPecas<P>(o: Opcoes<P>): Attachment<HTMLElement> {
     const pos = o.posicao ?? ((i: number) => i);
     const lista = movimentos(anterior, agora, o.lado);
     // Muitas de uma vez é partida nova ou outro tabuleiro, não um lance.
-    if (lista.length > 2) return;
+    if (lista.length > 2 || o.parado?.()) return;
     for (const { de, para } of lista) {
+      if (o.svg) {
+        const [xa, ya] = o.svg.ponto(de), [xb, yb] = o.svg.ponto(para);
+        o.svg.peca(grade, para)?.animate([{ transform: `translate(${xa - xb}px, ${ya - yb}px)` }, { transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.25,.8,.3,1)' });
+        continue;
+      }
       const a = grade.children[pos(de)], b = grade.children[pos(para)];
       const peca = b?.firstElementChild as HTMLElement | null;
       if (!a || !peca) continue;

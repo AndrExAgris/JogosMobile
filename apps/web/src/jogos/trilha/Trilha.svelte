@@ -2,14 +2,16 @@
   import { onDestroy, onMount } from 'svelte';
   import { LIGACOES, PONTOS, colocar, destinos, fase, moverTrilha, novaTrilha, remover, removiveis, type EstadoTrilha } from '@ja/nucleo-tabuleiro/trilha';
   import Casca from '../../lib/jogo/Casca.svelte';
+  import { deslizarPecas } from '../../lib/jogo/deslize.svelte.ts';
   import Mesa from '../../lib/jogo/Mesa.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
+  import { sentir } from '../../lib/sensacao.ts';
   import { usarComputador } from '../../lib/jogo/computador.svelte.ts';
   import { nivelDoId, opcoesIA, type NivelIA } from '../../lib/jogo/ia.ts';
 
   /** Como no multiplayer: 50 lances sem tirar peça dão empate (antes a partida não tinha fim). */
   const LIMITE_SEM_CAPTURA = 50;
-  type Estado = EstadoTrilha & { semCaptura?: number };
+  type Estado = EstadoTrilha & { semCaptura?: number; ultima?: number };
   const s = new Sessao<{ modo: string; ia?: NivelIA }, Estado>('trilha', { semRelogio: true, semEstatisticas: true });
   const COMO = [
     'Primeiro cada um coloca suas 9 peças, uma por vez, nos pontos livres. Depois, as peças andam para um ponto vizinho pela linha.',
@@ -32,7 +34,10 @@
     if (!s.estado || n === s.estado) return;
     const tirou = s.estado.removendo;
     const semCaptura = tirou || fase(s.estado) === 'colocar' ? 0 : (s.estado.semCaptura ?? 0) + (n.removendo ? 0 : 1);
-    s.mudar({ ...n, semCaptura });
+    // Onde a última peça entrou (tirar uma peça não muda a marca).
+    const chegou = n.casas.findIndex((c, i) => c && c !== s.estado!.casas[i]);
+    if (n.removendo && !tirou) sentir('acerto');
+    s.mudar({ ...n, semCaptura, ultima: chegou >= 0 ? chegou : s.estado.ultima });
     if (n.vencedor) void s.terminar(ia && n.vencedor === 2 ? 'derrota' : 'vitoria');
     else if (semCaptura >= LIMITE_SEM_CAPTURA) void s.terminar('empate');
   }
@@ -61,6 +66,9 @@
   let svg = $state<SVGSVGElement>();
   let arrasto = $state<{ de: number; x: number; y: number; x0: number; y0: number; moveu: boolean; id: number } | null>(null);
   let engolirClique = false;
+  let soltou = false;
+  const desliza = deslizarPecas({ casas: () => s.estado?.casas, lado: (p: number) => p, parado: () => soltou,
+    svg: { peca: (r, i) => r.querySelectorAll('.ja-trilha-ponto')[i]?.querySelector('.ja-trilha-peca'), ponto: (i) => PONTOS[i] } });
   function pontoSvg(e: PointerEvent): [number, number] {
     const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg!.getScreenCTM()!.inverse());
     return [p.x, p.y];
@@ -91,7 +99,8 @@
     arrasto = null;
     if (!moveu || !s.estado) return;
     engolirClique = true;
-    setTimeout(() => (engolirClique = false), 0);
+    soltou = true;
+    setTimeout(() => { engolirClique = false; soltou = false; }, 0);
     const para = pontoPerto(x, y, 0.55);
     if (para >= 0 && para !== de && destinos(s.estado, de).includes(para)) {
       selecionada = -1;
@@ -108,11 +117,11 @@
     <Mesa ativa={!ia} {nomes} vez={s.terminou ? -1 : s.estado.vez - 1} pensando={pc.pensando} pontos={[`${s.estado.casas.filter((c) => c === 1).length + s.estado.mao[0]} peças`, `${s.estado.casas.filter((c) => c === 2).length + s.estado.mao[1]} peças`]} status={dica}
       aoDesfazer={pc.desfazer} podeDesfazer={s.podeDesfazer && !s.terminou}>
     <div class="ja-centro">
-      <svg bind:this={svg} class="ja-tab ja-trilha" onpointerdown={aoPressionar} onpointermove={aoMover} onpointerup={aoSoltar} onpointercancel={() => (arrasto = null)} viewBox="-0.6 -0.6 7.2 7.2" role="group" aria-label="Tabuleiro da trilha">
+      <svg bind:this={svg} {@attach desliza} class="ja-tab ja-trilha" onpointerdown={aoPressionar} onpointermove={aoMover} onpointerup={aoSoltar} onpointercancel={() => (arrasto = null)} viewBox="-0.6 -0.6 7.2 7.2" role="group" aria-label="Tabuleiro da trilha">
         {#each LIGACOES as [a, b], k (k)}<line x1={PONTOS[a][0]} y1={PONTOS[a][1]} x2={PONTOS[b][0]} y2={PONTOS[b][1]} />{/each}
         {#each PONTOS as [x, y], i (i)}
           {const c = $derived(s.estado.casas[i])}
-          <g role="button" tabindex="-1" aria-label="Ponto {i + 1}{c ? `, jogador ${c}` : ''}" onclick={() => tocar(i)} onkeydown={(e) => e.key === 'Enter' && tocar(i)} class="ja-trilha-ponto" data-alvo={alvos.includes(i) || undefined} data-tirar={tirar.has(i) || undefined} data-selecionada={selecionada === i || undefined}>
+          <g role="button" tabindex="-1" aria-label="Ponto {i + 1}{c ? `, jogador ${c}` : ''}" onclick={() => tocar(i)} onkeydown={(e) => e.key === 'Enter' && tocar(i)} class="ja-trilha-ponto" data-ultima={s.estado.ultima === i || undefined} data-alvo={alvos.includes(i) || undefined} data-tirar={tirar.has(i) || undefined} data-selecionada={selecionada === i || undefined}>
             <circle cx={x} cy={y} r="0.42" class="ja-toque" />
             {#if c}<circle cx={x} cy={y} r="0.3" class="ja-trilha-peca ja-j{c}" opacity={arrasto?.moveu && arrasto.de === i ? 0.35 : 1} />{:else}<circle cx={x} cy={y} r="0.1" class="ja-trilha-vazio" />{/if}
           </g>

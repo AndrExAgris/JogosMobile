@@ -616,6 +616,19 @@ body { overscroll-behavior: none; overflow-wrap: break-word; }
 .ja-trilha line { stroke: var(--texto-2); stroke-width: 0.06; }
 .ja-toque { fill: transparent; cursor: pointer; }
 .ja-trilha-vazio { fill: var(--texto-2); }
+.ja-trilha-ponto[data-ultima] .ja-trilha-peca { stroke: var(--secundaria); stroke-width: 0.09; }
+/* Peça que chega: cresce no lugar (a que anda desliza, pelo deslize.svelte.ts). */
+.ja-trilha-ponto .ja-trilha-peca { transform-box: fill-box; transform-origin: center; animation: ja-peca-chega 0.2s ease-out; }
+.ja-resta-casa[data-peca] > span { animation: ja-peca-chega 0.16s ease-out; }
+@keyframes ja-peca-chega { from { transform: scale(0.5); } }
+/* Tubo: a camada despejada sobe do fundo dela; os dois tubos da dica ficam marcados. */
+.ja-camada { animation: ja-camada-sobe 0.18s ease-out; transform-origin: bottom; }
+@keyframes ja-camada-sobe { from { transform: scaleY(0); } }
+.ja-tubo[data-dica] { outline: 3px solid var(--info); outline-offset: 2px; }
+.ja-tubo[data-dica="de"] { transform: translateY(-12px); }
+.ja-tubo[data-dica="para"] { outline-style: dashed; }
+@media (prefers-reduced-motion: reduce) { .ja-trilha-ponto .ja-trilha-peca, .ja-resta-casa[data-peca] > span, .ja-camada { animation: none; } }
+:root[data-movimento="reduzido"] :is(.ja-trilha-peca, .ja-resta-casa > span, .ja-camada) { animation: none; }
 .ja-trilha-peca { fill: var(--peca); stroke: var(--fundo); stroke-width: 0.05; }
 .ja-trilha-ponto[data-selecionada] .ja-trilha-peca { stroke: var(--texto); stroke-width: 0.1; }
 .ja-trilha-ponto[data-alvo] .ja-trilha-vazio { r: 0.18; fill: var(--primaria-texto); }

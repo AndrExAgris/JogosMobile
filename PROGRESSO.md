@@ -44,6 +44,9 @@ Tag de retorno: `pre-melhorias`. Ferramentas da sessão (fora do repositório): 
 | Mahjong Paciência | O par sai com animação; peça presa treme e explica por quê |
 | Mahjong, Pôquer, Pôquer Fechado | Aviso quando um descarte serve; som ao levar o pote |
 | Livre as Setas | Corrigido: a seta bloqueada saltava 6 casas ao tremer (duas animações com o mesmo nome) |
+| Separe as Cores | Dica (origem sobe, destino tracejado); avisa quando dali não há mais saída; camadas animam |
+| Trilha | Peças deslizam (também no multiplayer); última peça marcada no jogo local; som no moinho |
+| Spider, Resta Um | Spider avisa quando não há jogada útil e soa ao completar; no Resta Um, peça sem pulo treme |
 
 ## Decisões para o André conferir
 
@@ -53,7 +56,10 @@ Tag de retorno: `pre-melhorias`. Ferramentas da sessão (fora do repositório): 
 
 ## Próximas áreas
 
-Resto do catálogo, estatísticas, multiplayer, site.
+- Falta na Rodada 1: site (abertura e instalação) e telas de 360 × 740.
+- Depois: Rodada 2 inteira, com pesquisa por área.
+- Itens abertos: Escada sem som na dica; Akari Difícil com casas de 27 px; Charada com botões de 19 px; Início passa da dobra com favoritos; Criptograma rola 2 px; Perguntas pede a categoria a cada pergunta; Vinte e Um sem animação de chegada.
+- No fim: versão 0.35.0, CLAUDE.md do projeto, tag, release e conferência do APK.
 
 ## Sugestões grandes (não feitas)
 

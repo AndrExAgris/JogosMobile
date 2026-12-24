@@ -4,7 +4,7 @@
   import { dicaSpider, destinoSpider, distribuir, moverSpider, movel, novoSpider, podeDistribuir, venceuSpider, type EstadoSpider } from '@ja/nucleo-cartas/spider';
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
-  import { vibrar } from '../../lib/sensacao.ts';
+  import { sentir, vibrar } from '../../lib/sensacao.ts';
   import { Icone } from '@ja/ui';
   import { avisar } from '../../lib/aviso.svelte.ts';
   import Carta from './Carta.svelte';
@@ -43,8 +43,11 @@
     if (!n) return false;
     sel = null;
     dica = null;
+    const antes = s.estado?.completas ?? 0;
     s.mudar(n);
+    if (n.completas > antes) sentir('acerto');
     if (venceuSpider(n)) void s.terminar('vitoria');
+    else if (!dicaSpider(n)) avisar('Nenhuma jogada útil agora. Desfaça ou comece outra partida.');
     return true;
   }
   function tocar(i: number, k: number) {
