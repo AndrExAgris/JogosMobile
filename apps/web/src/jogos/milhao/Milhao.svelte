@@ -6,7 +6,7 @@
   import ImagemPergunta from '../conhecimento/ImagemPergunta.svelte';
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
-  import { vibrar } from '../../lib/sensacao.ts';
+  import { sentir, vibrar } from '../../lib/sensacao.ts';
   import { perguntasDoMilhao } from '../../lib/banco.ts';
 
   /** Prêmios em mil reais. */
@@ -72,7 +72,7 @@
     const e = s.estado;
     if (!e?.pergunta || !livre(e) || e.eliminadas.includes(op)) return;
     const certo = op === e.pergunta.r;
-    vibrar(certo ? 30 : 150);
+    sentir(certo ? 'acerto' : 'erro');
     if (!certo && e.segundaAtiva) {
       s.mudar({ ...e, eliminadas: [...e.eliminadas, op], segundaAtiva: false }, false);
       return;

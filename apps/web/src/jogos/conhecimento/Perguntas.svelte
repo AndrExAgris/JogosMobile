@@ -8,7 +8,8 @@
   import Casca from '../../lib/jogo/Casca.svelte';
   import Jogadores from '../../lib/jogo/Jogadores.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
-  import { vibrar } from '../../lib/sensacao.ts';
+  import { sentir } from '../../lib/sensacao.ts';
+  import { seguirSozinho } from '../../lib/jogo/seguir.svelte.ts';
   import { avisar } from '../../lib/aviso.svelte.ts';
   import { perguntasDoQuiz } from '../../lib/banco.ts';
 
@@ -56,7 +57,8 @@
     const certo = op === s.estado.pergunta.r;
     const pontos = [...s.estado.pontos], erros = [...s.estado.erros];
     if (certo) pontos[s.estado.vez]++;
-    else { erros[s.estado.vez]++; vibrar(80); }
+    else erros[s.estado.vez]++;
+    sentir(certo ? 'acerto' : 'erro');
     s.mudar({ ...s.estado, resposta: op, pontos, erros }, false);
   }
   function proxima() {
@@ -68,6 +70,7 @@
     do vez = (vez + 1) % n; while (s.estado.erros[vez] >= VIDAS);
     s.mudar({ ...s.estado, vez, categoria: null, pergunta: null, resposta: null }, false);
   }
+  seguirSozinho(() => !!s.estado?.pergunta && s.estado.resposta === s.estado.pergunta.r && !s.terminou && !s.coberta, proxima);
   function comecar(id: string) {
     const n = Number(id);
     void s.comecar(id, OPCOES.find((o) => o.id === id)!.titulo, () => ({
@@ -111,7 +114,7 @@
         {/each}
       </div>
       {#if e.resposta}
-        <p class="ja-dica">{e.resposta === e.pergunta.r ? 'Certo! +1' : `Errado: era ${e.pergunta.r}.`}</p>
+        <p class="ja-dica" role="status">{e.resposta === e.pergunta.r ? 'Certo! +1' : `Errado: era ${e.pergunta.r}.`}</p>
         <div class="ja-botoes"><button class="botao botao-primario" type="button" onclick={proxima}><span>Continuar</span></button></div>
       {/if}
     {/if}

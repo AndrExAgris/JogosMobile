@@ -5,7 +5,7 @@
   import Casca from '../../lib/jogo/Casca.svelte';
   import Status from '../../lib/jogo/Status.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
-  import { vibrar } from '../../lib/sensacao.ts';
+  import { sentir, vibrar } from '../../lib/sensacao.ts';
   import { lerEstatisticas } from '../../lib/estatisticas.ts';
 
   const ID = '2048';
@@ -33,18 +33,19 @@
     if (!e || s.terminou) return;
     const novo = mover2048(e, d);
     if (!novo) { vibrar(15); return; }
+    if (novo.pontos > e.pontos) sentir('peca');
     s.mudar(novo);
     if (!podeJogar(novo)) void s.terminar(novo.maior >= ALVO ? 'vitoria' : 'derrota');
   }
 
-  // Deslizar: a direção é a do maior deslocamento (pelo menos 24 px).
+  // Deslizar: a direção é a do maior deslocamento. Vale já durante o gesto, sem esperar o dedo sair da tela.
   let inicio: { x: number; y: number; id: number } | null = null;
-  function baixo(ev: PointerEvent) { inicio = { x: ev.clientX, y: ev.clientY, id: ev.pointerId }; }
-  function cima(ev: PointerEvent) {
+  function baixo(ev: PointerEvent) { inicio = { x: ev.clientX, y: ev.clientY, id: ev.pointerId }; (ev.currentTarget as HTMLElement).setPointerCapture(ev.pointerId); }
+  function deslizar(ev: PointerEvent) {
     if (!inicio || ev.pointerId !== inicio.id) return;
     const dx = ev.clientX - inicio.x, dy = ev.clientY - inicio.y;
-    inicio = null;
     if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+    inicio = null;
     jogar(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'direita' : 'esquerda') : dy > 0 ? 'baixo' : 'cima');
   }
   function tecla(ev: KeyboardEvent) {
@@ -80,7 +81,7 @@
     <Status texto={!s.terminou && e.maior >= ALVO ? 'Você chegou a 2048! Pode continuar para fazer mais pontos.' : ''} />
     <div class="ja-centro">
       <div class="ja-2048" style="--n:{e.n}" role="application" aria-label="Grade do 2048: deslize para jogar"
-        onpointerdown={baixo} onpointerup={cima} onpointercancel={() => (inicio = null)}>
+        onpointerdown={baixo} onpointermove={deslizar} onpointerup={(ev) => { deslizar(ev); inicio = null; }} onpointercancel={() => (inicio = null)}>
         {#each { length: e.n * e.n } as _, i (i)}<span class="ja-2048-casa" style="--x:{i % e.n};--y:{Math.floor(i / e.n)}"></span>{/each}
         {#each e.pecas as p (p.id)}
           <span class="ja-2048-peca" data-junta={p.junta || undefined} data-nova={p.nova || undefined} data-grande={p.v >= 1024 || undefined} data-tom={p.v > ALVO ? 'alem' : p.v >= 64 ? 'forte' : undefined}

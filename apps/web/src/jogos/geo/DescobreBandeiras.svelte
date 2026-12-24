@@ -4,7 +4,8 @@
   import { PAISES, pais } from '@ja/geo/paises';
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
-  import { vibrar } from '../../lib/sensacao.ts';
+  import { sentir } from '../../lib/sensacao.ts';
+  import { seguirSozinho } from '../../lib/jogo/seguir.svelte.ts';
   import { bandeira } from './bandeiras.ts';
 
   interface Rodada { certo: string; opcoes: string[] }
@@ -36,7 +37,7 @@
   function responder(id: string) {
     if (!s.estado || !rodada || s.estado.resposta) return;
     const certo = id === rodada.certo;
-    if (!certo) vibrar(80);
+    sentir(certo ? 'acerto' : 'erro');
     s.mudar({ ...s.estado, resposta: id, acertos: s.estado.acertos + (certo ? 1 : 0) }, false);
   }
   function proxima() {
@@ -44,6 +45,7 @@
     if (s.estado.atual + 1 >= s.quebra.rodadas.length) { void s.terminar('vitoria'); return; }
     s.mudar({ ...s.estado, atual: s.estado.atual + 1, resposta: null }, false);
   }
+  seguirSozinho(() => !!rodada && s.estado?.resposta === rodada.certo && !s.terminou && !s.coberta, proxima);
   onMount(() => s.carregar());
   onDestroy(() => s.destruir());
 </script>
@@ -58,7 +60,7 @@
       {/each}
     </div>
     {#if s.estado.resposta}
-      <p class="ja-dica">{s.estado.resposta === rodada.certo ? 'Isso!' : `Era ${pais(rodada.certo).nome}.`}</p>
+      <p class="ja-dica" role="status">{s.estado.resposta === rodada.certo ? 'Isso!' : `Era ${pais(rodada.certo).nome}.`}</p>
       <div class="ja-botoes"><button class="botao botao-primario" type="button" onclick={proxima}><span>{s.estado.atual + 1 >= (s.quebra?.rodadas.length ?? 0) ? 'Ver resultado' : 'Próxima'}</span></button></div>
     {/if}
   {/if}

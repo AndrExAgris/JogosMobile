@@ -61,7 +61,7 @@
       return;
     }
     aviso = '';
-    sentir('peca');
+    sentir('acerto');
     s.mudar(novo);
   }
 

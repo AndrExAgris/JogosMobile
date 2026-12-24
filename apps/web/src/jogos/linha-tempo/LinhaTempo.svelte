@@ -52,7 +52,7 @@
     const r = colocar(e, pos);
     s.mudar(r.estado, false);
     ultimo = { onde: r.onde, certo: r.certo };
-    sentir(r.certo ? 'peca' : 'erro');
+    sentir(r.certo ? 'acerto' : 'erro');
     guardarVistos();
     if (acabou(r.estado)) s.terminarEm(resultado(r.estado), 1100);
     await tick();

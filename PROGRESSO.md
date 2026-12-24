@@ -22,10 +22,18 @@ Tag de retorno: `pre-melhorias`. Ferramentas da sessão (fora do repositório): 
 | Akari | Difícil gera em 12 ms (antes 1,7 s na mediana, 3,9 s no pior) e sempre com solução única (antes, às vezes não) |
 | Nonograma, Pistas de Cor | Margem da esquerda das pistas; tela sem rolagem de 12 px |
 | Cobrinha, Despenca | Corrigido: o campo às vezes esticava, com uma faixa vazia embaixo e rolagem na tela |
+| Quiz, Capitais, Descobre Bandeiras | Som e vibração de acerto; no acerto a próxima vem sozinha em 1,1 s (no erro, continua o botão) |
+| Milhão, Filme, Contorno, Bandeira Revelada, Forca, Caça-palavras, Conexões, Linha do Tempo | Retorno próprio de acerto e de erro |
+| Roda de Letras | Palavra errada explica e treme; dica acaba quando não há o que mostrar; dica usada não passa para outra palavra |
+| Aritmética | Corrigido: desfazer deixava um número fantasma escolhido e a conta seguinte dava erro; resultado fica no lugar |
+| Livre as Setas | Corrigido: fechar o app na saída da última seta guardava uma grade vazia sem fim |
+| 2048 | A peça anda durante o gesto, sem esperar soltar o dedo; som ao juntar |
+| Desembaraço, Blocos | Toque sem mover não gasta desfazer; som ao limpar |
 
 ## Decisões para o André conferir
 
 - Xadrez: a terceira repetição da posição empata sozinha (na regra oficial, um jogador pede).
+- Quiz, Capitais e Descobre Bandeiras: no acerto, a próxima pergunta vem sozinha depois de 1,1 s.
 - Damas e Trilha: limites de empate do multiplayer passaram a valer também no jogo local.
 
 ## Próximas áreas

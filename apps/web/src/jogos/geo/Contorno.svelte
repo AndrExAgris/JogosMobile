@@ -2,6 +2,7 @@
   import { onDestroy, onMount } from 'svelte';
   import { sementeNova } from '@ja/contrato';
   import { carregarContornos, distanciaCentros, pais, cardeal, rumo, seta, sortearPais, type Pais, type Contorno } from '@ja/geo/paises';
+  import { sentir } from '../../lib/sensacao.ts';
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import CampoPais from './CampoPais.svelte';
@@ -31,6 +32,7 @@
     s.mudar({ palpites }, false);
     if (p.id === seg.id) void s.terminar('vitoria');
     else if (palpites.length >= MAX) void s.terminar('derrota');
+    else sentir('erro');
   }
   onMount(() => s.carregar());
   onDestroy(() => s.destruir());

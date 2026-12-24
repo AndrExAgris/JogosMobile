@@ -5,7 +5,8 @@
   import { gerarRoda, palavraExiste, type Roda } from '@ja/nucleo-palavras/roda';
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
-  import { vibrar } from '../../lib/sensacao.ts';
+  import { avisar } from '../../lib/aviso.svelte.ts';
+  import { sentir, tremer, vibrar } from '../../lib/sensacao.ts';
 
   interface Estado { achadas: string[]; bonus: string[]; letras: string[]; dicas: number }
   const s = new Sessao<Roda, Estado>('roda');
@@ -28,13 +29,19 @@
     const e = s.estado;
     if (e.achadas.includes(palavra) || e.bonus.includes(palavra)) { window.OpenDesign.toast({ texto: 'Essa já foi.' }); atual = []; return; }
     if (s.quebra.palavras.includes(palavra)) {
-      const n = { ...e, achadas: [...e.achadas, palavra] };
+      // As dicas gastas nesta palavra saem da conta (antes passavam para a próxima, de graça).
+      const n = { ...e, achadas: [...e.achadas, palavra], dicas: e.dicas - dicasNa(palavra) };
+      sentir('acerto');
       s.mudar(n, false);
       if (n.achadas.length === s.quebra.palavras.length) void s.terminar('vitoria');
     } else if (palavraExiste(palavra)) {
       s.mudar({ ...e, bonus: [...e.bonus, palavra] }, false);
       window.OpenDesign.toast({ texto: `Bônus: ${palavra.toUpperCase()}` });
-    } else vibrar(80);
+    } else {
+      sentir('erro');
+      tremer(mostrador);
+      avisar(`“${palavra.toUpperCase()}” não está no dicionário.`);
+    }
     atual = [];
   }
   function embaralhar() {
@@ -43,17 +50,21 @@
     s.mudar({ ...s.estado, letras: criarAleatorio(sementeNova()).embaralhar([...s.estado.letras]) }, false);
   }
   function dica() {
-    if (!s.estado || !s.quebra) return;
+    if (!s.estado || !s.quebra || !podeDica) return;
     s.mudar({ ...s.estado, dicas: s.estado.dicas + 1 }, false);
   }
   /** Letras reveladas por dica: a k-ésima dica revela uma letra a mais da primeira palavra que falta. */
-  function revelado(p: string, i: number): boolean {
-    if (!s.estado || !s.quebra) return false;
-    const faltam = s.quebra.palavras.filter((x) => !s.estado!.achadas.includes(x));
+  function dicasNa(p: string): number {
+    if (!s.estado) return 0;
     let resto = s.estado.dicas;
-    for (const f of faltam) { const n = Math.min(resto, f.length - 1); if (f === p) return i < n; resto -= n; if (resto <= 0) return false; }
-    return false;
+    for (const f of faltam) { const n = Math.min(resto, f.length - 1); if (f === p) return n; resto -= n; }
+    return 0;
   }
+  const revelado = (p: string, i: number) => i < dicasNa(p);
+  const faltam = $derived(s.quebra && s.estado ? s.quebra.palavras.filter((x) => !s.estado!.achadas.includes(x)) : []);
+  /** A última letra de cada palavra nunca é revelada: com todas as outras abertas, não há mais dica a dar. */
+  const podeDica = $derived(!!s.estado && s.estado.dicas < faltam.reduce((t, f) => t + f.length - 1, 0));
+  let mostrador = $state<HTMLElement>();
   const raio = 36;
   // --- Arrastar o dedo pelas letras ---
   let roda = $state<HTMLDivElement>();
@@ -131,7 +142,7 @@
         </div>
       {/each}
     </div>
-    <div class="ja-roda-atual" aria-live="polite">{palavra.toUpperCase() || ' '}</div>
+    <div class="ja-roda-atual" bind:this={mostrador} aria-live="polite">{palavra.toUpperCase() || ' '}</div>
     <div class="ja-centro">
       <div
         class="ja-roda"
@@ -157,7 +168,7 @@
     <div class="ja-botoes">
       <button class="botao" type="button" onclick={() => (atual = atual.slice(0, -1))} aria-label="Apagar letra"><Icone nome="backspace" /></button>
       <button class="botao" type="button" onclick={embaralhar} aria-label="Embaralhar"><Icone nome="refresh" /></button>
-      <button class="botao" type="button" onclick={dica}><Icone nome="bulb" /><span>Dica</span></button>
+      <button class="botao" type="button" disabled={!podeDica} onclick={dica}><Icone nome="bulb" /><span>Dica</span></button>
       <button class="botao botao-primario" type="button" disabled={palavra.length < 3} onclick={enviar}><span>Enviar</span></button>
     </div>
   {/if}

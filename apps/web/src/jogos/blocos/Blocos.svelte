@@ -101,7 +101,7 @@
     if (!r) return;
     s.mudar(r.estado, false);
     if (r.grupos) {
-      vibrar([20, 30, 20]);
+      sentir('acerto');
       sumindo = new Set(r.limpas);
       setTimeout(() => (sumindo = new Set()), 320);
       aviso = `+${r.ganho} pontos${r.grupos > 1 ? ` · ${r.grupos} de uma vez` : ''}${r.estado.sequencia > 1 ? ` · sequência ${r.estado.sequencia}` : ''}`;

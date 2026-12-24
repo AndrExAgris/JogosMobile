@@ -7,12 +7,12 @@
   import CampoPersonalizado from '../../lib/jogo/CampoPersonalizado.svelte';
   import { Personalizado } from '../../lib/jogo/personalizado.svelte.ts';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
-  import { vibrar } from '../../lib/sensacao.ts';
+  import { sentir } from '../../lib/sensacao.ts';
 
   interface Estado { setas: Setas; erros: number }
-  const s = new Sessao<{ n: number; cores?: number[] }, Estado>('setas', { manter: (atual, volta) => ({ ...volta, erros: Math.max(atual.erros, volta.erros) }) });
-  const OPCOES = [{ id: '6', titulo: 'Fácil', descricao: '6 × 8' }, { id: '8', titulo: 'Médio', descricao: '8 × 11' }, { id: '10', titulo: 'Difícil', descricao: '10 × 14' }];
   const VIDAS = 3;
+  const s = new Sessao<{ n: number; cores?: number[] }, Estado>('setas', { fim: (_q, e) => (e.erros >= VIDAS ? 'derrota' : vazio(e.setas) ? 'vitoria' : null), manter: (atual, volta) => ({ ...volta, erros: Math.max(atual.erros, volta.erros) }) });
+  const OPCOES = [{ id: '6', titulo: 'Fácil', descricao: '6 × 8' }, { id: '8', titulo: 'Médio', descricao: '8 × 11' }, { id: '10', titulo: 'Difícil', descricao: '10 × 14' }];
   const pers = new Personalizado('setas', 5, 12, 8);
   const COMO = [
     'Tire todas as setas da grade. Tocada, a seta desliza para a frente, na direção da ponta, e sai da grade.',
@@ -71,7 +71,7 @@
     const g = s.estado.setas;
     const b = bloqueio(g, seta.id);
     if (b >= 0) {
-      vibrar(80);
+      sentir('erro');
       tremendo = seta.id;
       culpada = b;
       setTimeout(() => { tremendo = -1; culpada = -1; }, 600);

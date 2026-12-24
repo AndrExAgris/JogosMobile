@@ -50,7 +50,7 @@
     const b = base(t);
     if (!b || f.tentadas.includes(b)) return;
     const nova = chutar(f, b);
-    sentir(letras(f.palavra).has(b) ? 'peca' : 'erro');
+    sentir(letras(f.palavra).has(b) ? 'acerto' : 'erro');
     const r = fim(nova);
     if (!d) {
       s.mudar({ ...e, forca: nova });

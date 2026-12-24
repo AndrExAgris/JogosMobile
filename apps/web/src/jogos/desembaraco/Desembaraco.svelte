@@ -58,8 +58,11 @@
   function soltar() {
     if (arrastando < 0 || !pontosTemp || !s.quebra) return;
     const final = pontosTemp;
+    const antes = s.estado?.[arrastando], depois = final[arrastando];
+    const mexeu = !!antes && Math.hypot(antes.x - depois.x, antes.y - depois.y) > 0.004;
     arrastando = -1;
     pontosTemp = null;
+    if (!mexeu) return; // só um toque: não gasta um desfazer
     s.mudar(final);
     if (cruzadas({ pontos: final, arestas: s.quebra.arestas }).size === 0) void s.terminar('vitoria');
   }

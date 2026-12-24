@@ -6,7 +6,7 @@
   import Casca from '../../lib/jogo/Casca.svelte';
   import CampoTeclado from '../../lib/jogo/CampoTeclado.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
-  import { vibrar } from '../../lib/sensacao.ts';
+  import { sentir } from '../../lib/sensacao.ts';
 
   interface Estado { palpites: number[]; puladas: number }
   const MAX = 6;
@@ -35,7 +35,8 @@
     s.mudar({ ...s.estado, palpites }, false);
     // Títulos iguais (refilmagens) também valem.
     if (semAcento(FILMES[i].titulo) === semAcento(filme.titulo)) void s.terminar('vitoria');
-    else { vibrar(60); if (palpites.length + s.estado.puladas >= MAX) void s.terminar('derrota'); }
+    else if (palpites.length + s.estado.puladas >= MAX) void s.terminar('derrota');
+    else sentir('erro');
   }
   function pular() {
     if (!s.estado || s.terminou) return;

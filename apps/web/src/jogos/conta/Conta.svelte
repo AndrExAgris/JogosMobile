@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { onDestroy, onMount } from 'svelte';
+  import { onDestroy, onMount, untrack } from 'svelte';
   import { Icone } from '@ja/ui';
   import { sementeNova } from '@ja/contrato';
   import { aplicar, resolverConta, type Op, type Rodada } from '@ja/nucleo-numeros/conta';
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
-  import { vibrar } from '../../lib/sensacao.ts';
+  import { sentir } from '../../lib/sensacao.ts';
 
   interface Ficha { id: number; valor: number }
   interface Estado { fichas: Ficha[]; contas: string[]; proximoId: number; desistiu?: boolean }
@@ -40,16 +40,26 @@
     if (primeira === f.id) { primeira = null; op = null; return; }
     const a = s.estado.fichas.find((x) => x.id === primeira)!;
     const r = aplicar(a.valor, op, f.valor);
-    if (r === null) { vibrar(80); window.OpenDesign.toast({ texto: op === '÷' ? 'A divisão precisa dar um número inteiro.' : 'O resultado precisa ser positivo.' }); return; }
+    if (r === null) { sentir('erro'); window.OpenDesign.toast({ texto: op === '÷' ? 'A divisão precisa dar um número inteiro.' : 'O resultado precisa ser positivo.' }); return; }
     const nova = { id: s.estado.proximoId, valor: r };
-    const fichas = s.estado.fichas.filter((x) => x.id !== a.id && x.id !== f.id);
-    fichas.push(nova);
+    // O resultado fica onde estava o segundo número, sem embaralhar os outros.
+    const fichas = s.estado.fichas.filter((x) => x.id !== a.id).map((x) => (x.id === f.id ? nova : x));
     s.mudar({ fichas, contas: [...s.estado.contas, `${a.valor} ${op} ${f.valor} = ${r}`], proximoId: s.estado.proximoId + 1 });
     primeira = nova.id;
     dica = null;
     op = null;
     if (r === s.quebra!.alvo) void s.terminar('vitoria');
   }
+
+  // Desfazer pode tirar da mesa o número escolhido, e a dica era para os números de antes.
+  $effect(() => {
+    const fichas = s.estado?.fichas;
+    if (!fichas) return;
+    untrack(() => {
+      if (primeira !== null && !fichas.some((f) => f.id === primeira)) { primeira = null; op = null; }
+      dica = null;
+    });
+  });
 
   /** Mostra só a próxima conta de um caminho que chega ao alvo a partir dos números atuais. */
   function pedirDica() {

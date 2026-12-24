@@ -56,7 +56,7 @@
     if (!e || sel.length !== 4 || terminou(e)) return;
     const r = enviar(e, sel);
     if (r.resposta === 'repetido') { aviso = 'Você já tentou esse grupo.'; return; }
-    sentir(r.resposta === 'certo' ? 'peca' : 'erro');
+    sentir(r.resposta === 'certo' ? 'acerto' : 'erro');
     if (r.resposta === 'certo') { sel = []; aviso = ''; }
     else {
       aviso = r.resposta === 'falta-uma' ? 'Falta uma!' : 'Não é um grupo.';
