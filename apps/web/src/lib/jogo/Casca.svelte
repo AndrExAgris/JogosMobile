@@ -81,6 +81,7 @@
   }
   /** Reiniciar no meio da partida perde o que foi feito: pede confirmação (sem jogada ou já no fim, vai direto). */
   let confirmarReinicio = $state(false);
+  $effect(() => { sessao.coberta = ajuda || confirmarReinicio; });
   function reiniciar() {
     if (sessao.terminou || !sessao.emAndamento) sessao.nova();
     else confirmarReinicio = true;

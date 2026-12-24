@@ -36,6 +36,10 @@ export class Sessao<Q, E> {
   private mexeu = $state(false);
   /** Há algo a perder se a partida for trocada agora. */
   get emAndamento() { return this.podeDesfazer || (this.mexeu && !this.opcoes.tempoReal); }
+  /** Uma janela (ajuda, confirmação) está por cima do jogo: os jogos que correm sozinhos pausam. */
+  coberta = $state(false);
+  /** A partida atual veio da gravação (os jogos que correm sozinhos voltam pausados). */
+  retomada = false;
   relogio = new Relogio();
   /** Resultado, pontos ou tempo (ver lib/tipos-jogo.ts). */
   get tipo(): TipoJogo { return tipoDoJogo(this.id); }
@@ -142,6 +146,7 @@ export class Sessao<Q, E> {
     this.podeDesfazer = this.historico.length > 0;
     this.podeRefazer = false;
     this.mexeu = true;
+    this.retomada = true;
     this.terminou = null;
     this.pontosFinais = null;
     this.recorde = false;
@@ -170,6 +175,7 @@ export class Sessao<Q, E> {
       this.podeDesfazer = false;
       this.podeRefazer = false;
       this.mexeu = false;
+      this.retomada = false;
       this.terminou = null;
       this.pontosFinais = null;
       this.recorde = false;

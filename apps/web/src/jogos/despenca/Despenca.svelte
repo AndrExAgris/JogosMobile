@@ -46,7 +46,9 @@
       if (fase === 'jogo' && e && !jogo) {
         jogo = structuredClone($state.snapshot(e)) as EstadoDespenca;
         aleatorio = criarAleatorio(sementeNova());
-        pausado = false;
+        // Partida retomada volta pausada: a peça não cai antes de a pessoa estar pronta.
+        pausado = s.retomada;
+        limpas = null;
         sincronizar();
         void lerEstatisticas(ID).then((t) => (recorde = t[s.variante]?.melhorPontuacao ?? 0));
         comecarLaco();
@@ -62,8 +64,17 @@
   }
   function guardarPartida() { if (jogo) s.mudar(structuredClone(jogo), false); }
 
+  /** Linhas que acabaram de fechar: um clarão no lugar delas e os pontos ganhos subindo. */
+  let limpas: { linhas: number[]; t0: number } | null = null;
+  const CLARAO = 280;
+  let ganho = $state({ n: 0, id: 0 });
   function eventos(ev: EventoDespenca[]) {
     if (!jogo || !ev.length) return;
+    if (ev.includes('quatro') || ev.includes('linha')) {
+      const n = jogo.limpas?.length ?? 1;
+      limpas = { linhas: jogo.limpas ?? [], t0: performance.now() };
+      ganho = { n: [0, 100, 300, 500, 800][n] * (Math.floor((jogo.linhas - n) / 10) + 1), id: ganho.id + 1 };
+    }
     if (ev.includes('quatro')) sentir('vitoria');
     else if (ev.includes('linha')) sentir('peca');
     else if (ev.includes('travou')) vibrar(10);
@@ -140,6 +151,16 @@
     for (let y = 0; y < LINHAS; y++) for (let x = 0; x < COLUNAS; x++) {
       const v = casa(jogo, x, y);
       if (v) bloco(ctx, x, y, cores[v - 1]);
+    }
+    if (limpas) {
+      const f = (performance.now() - limpas.t0) / CLARAO;
+      if (f >= 1) limpas = null;
+      else {
+        ctx.fillStyle = '#fff';
+        ctx.globalAlpha = 0.75 * (1 - f);
+        for (const y of limpas.linhas) ctx.fillRect((COLUNAS / 2) * f, y, COLUNAS * (1 - f), 1);
+        ctx.globalAlpha = 1;
+      }
     }
     const p = jogo.peca;
     if (p && !jogo.fim) {
@@ -275,6 +296,8 @@
     pausado = !pausado;
     if (pausado) guardarPartida();
   }
+  // Ajuda ou confirmação por cima do campo: pausa (24/12/2026; antes o jogo seguia atrás da janela).
+  $effect(() => { if (s.coberta) untrack(() => { if (jogo && !pausado && !s.terminou) pausar(); }); });
   const aoEsconder = () => { if (document.visibilityState === 'hidden' && jogo && !pausado && !s.terminou) { pausado = true; guardarPartida(); } };
   const aoTema = new MutationObserver(() => lerCores());
 
@@ -311,6 +334,7 @@
     <div class="ja-despenca">
       <div class="ja-despenca-poco">
         <canvas bind:this={tela} class="ja-arcade-tela" aria-hidden="true"></canvas>
+        {#key ganho.id}{#if ganho.id && !s.terminou}<span class="ja-despenca-ganho" aria-hidden="true">+{ganho.n.toLocaleString('pt-BR')}</span>{/if}{/key}
         {#if pausado && !s.terminou}<span class="ja-arcade-aviso">Pausado: toque para continuar</span>{/if}
       </div>
       <div class="ja-despenca-coluna">

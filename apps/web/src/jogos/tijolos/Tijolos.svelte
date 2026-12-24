@@ -69,9 +69,13 @@
     const dt = Math.min((t - anterior) / 1000, 0.05);
     anterior = t;
     if (!pausado && !s.terminou) {
+      const antes = jogo.tijolos.slice();
       const ev = avancar(jogo, dt);
       if (ev.length) {
-        if (ev.includes('quebrou')) sentir('peca');
+        if (ev.includes('quebrou')) {
+          sentir('peca');
+          for (const x of antes) if (!jogo.tijolos.includes(x)) sumindo.push({ ...x, t0: t });
+        }
         else if (ev.includes('tijolo') || ev.includes('raquete')) vibrar(8);
         if (ev.includes('perdeu')) { sentir('erro'); guardar(); }
         sincronizar();
@@ -92,6 +96,9 @@
       cores[c] = st.getPropertyValue(`--${c}`).trim() || '#888';
     }
   }
+  /** Tijolos que acabaram de cair: crescem um pouco e somem. */
+  let sumindo: { x: number; y: number; w: number; h: number; linha: number; t0: number }[] = [];
+  const SUMIR = 200;
   const LINHAS = ['wine', 'orange', 'violet', 'abyssal', 'teal', 'emerald', 'fern'];
 
   function desenhar() {
@@ -112,6 +119,15 @@
         ctx.beginPath(); ctx.roundRect(t.x + 1.5, t.y + 1.5, t.w - 3, t.h - 3, 2); ctx.stroke();
       }
     }
+    const agora = performance.now();
+    sumindo = sumindo.filter((x) => agora - x.t0 < SUMIR);
+    for (const x of sumindo) {
+      const p = Math.max(0, (agora - x.t0) / SUMIR), g = p * 5;
+      ctx.globalAlpha = (1 - p) * 0.7;
+      ctx.fillStyle = cores[LINHAS[x.linha % LINHAS.length]];
+      ctx.beginPath(); ctx.roundRect(x.x - g, x.y - g, x.w + 2 * g, x.h + 2 * g, 4); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
     const r = jogo.raquete;
     ctx.fillStyle = cores.primaria;
     ctx.beginPath(); ctx.roundRect(r.x - r.w / 2, GEOMETRIA.Y_RAQUETE, r.w, GEOMETRIA.ALT_RAQUETE, 4); ctx.fill();
@@ -156,6 +172,8 @@
     pausado = !pausado;
     if (pausado) guardar();
   }
+  // Ajuda ou confirmação por cima do campo: pausa (24/12/2026; antes o jogo seguia atrás da janela).
+  $effect(() => { if (s.coberta) untrack(() => { if (jogo && !pausado && !s.terminou && !jogo.bola.presa) pausar(); }); });
   const aoEsconder = () => { if (document.visibilityState === 'hidden' && jogo && !pausado) { pausado = true; guardar(); } };
   const aoTema = new MutationObserver(() => lerCores());
 

@@ -2021,3 +2021,8 @@ button.ja-cidade-pessoa:disabled:not([aria-pressed="true"]) { opacity: 0.5; }
 /* Quiz (15/12/2026): cartões de categoria iguais aos da tela inicial, três por linha, texto claro. */
 .ja-temas:has(.ja-tema-cartao) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .ja-tema-cartao .cartao-atalho-nome { color: var(--texto); }
+
+/* Despenca: pontos ganhos ao fechar linhas */
+.ja-despenca-ganho { position: absolute; left: 50%; top: 38%; pointer-events: none; font: 800 26px/1 var(--font-interface); color: var(--texto); text-shadow: 0 1px 6px var(--fundo); opacity: 0; animation: ja-ganho-sobe 0.9s ease-out; }
+@keyframes ja-ganho-sobe { from { opacity: 1; transform: translate(-50%, 10px) scale(0.8); } 25% { opacity: 1; transform: translate(-50%, 0); } to { opacity: 0; transform: translate(-50%, -26px); } }
+@media (prefers-reduced-motion: reduce) { .ja-despenca-ganho { display: none; } }

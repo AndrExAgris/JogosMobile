@@ -77,6 +77,8 @@ export interface EstadoDespenca {
   noChao: boolean;
   renovacoes: number;
   fim: boolean;
+  /** Linhas visíveis que a última trava fechou, na posição de antes de sumirem (só para o efeito na tela). */
+  limpas?: number[];
 }
 
 export type EventoDespenca = 'travou' | 'linha' | 'quatro' | 'fim' | 'girou' | 'moveu' | 'guardou';
@@ -179,10 +181,12 @@ function travar(e: EstadoDespenca, a: Aleatorio): EventoDespenca[] {
   }
   // Linhas completas.
   let n = 0;
+  e.limpas = [];
   for (let y = TOTAL - 1; y >= 0; y--) {
     let cheia = true;
     for (let x = 0; x < COLUNAS; x++) if (!e.poco[indice(x, y)]) { cheia = false; break; }
     if (cheia) {
+      e.limpas.push(y - n - ESCONDIDAS);
       e.poco.splice(y * COLUNAS, COLUNAS);
       e.poco.unshift(...new Array(COLUNAS).fill(0));
       n++;

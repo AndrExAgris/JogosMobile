@@ -14,6 +14,7 @@ Tag de retorno: `pre-melhorias`. Ferramentas da sessão (fora do repositório): 
 | Conexões, Linha do Tempo | Guardam a partida, confirmam antes de reiniciar, "?" durante o jogo, mesmo fim dos outros jogos |
 | Início e lista | Favoritos no início, marca de "partida guardada" nos atalhos, "Todos os jogos" fecha a grade das categorias; descrição em até 2 linhas na lista |
 | Pistas de Cor, Ponto Certo, Dois Eixos, Impostor, Mímica | "Como jogar" acessível durante a partida; reiniciar pergunta antes; botões do Pistas de Cor cabem na tela |
+| Cobrinha, Despenca, Quebra-Tijolos | Corrigido: abrir a ajuda ou o aviso de reiniciar não pausava; Despenca retomado volta pausado; clarão e pontos ao fechar linhas, tijolo some com efeito, som ao comer |
 
 ## Próximas áreas
 

@@ -29,6 +29,19 @@ describe('Despenca', () => {
     const cheias = celulas(tipo, f.r).map(([x, y]) => casa(e, f.x + x, f.y + y - 2));
     expect(cheias.every((v) => v > 0)).toBe(true);
   });
+  it('informa as linhas fechadas na posição de antes de sumirem (para o clarão)', () => {
+    const a = criarAleatorio('clarao');
+    const e = novoDespenca(a);
+    const total = e.poco.length / COLUNAS;
+    // Última e antepenúltima linhas cheias menos as colunas 0 e 1; a do meio com mais um buraco.
+    for (const y of [total - 1, total - 2]) for (let x = 2; x < COLUNAS; x++) e.poco[y * COLUNAS + x] = 1;
+    e.poco[(total - 2) * COLUNAS + 9] = 0;
+    e.peca = { ...e.peca!, tipo: 'O', r: 0 };
+    while (mover(e, -1)) { /* até a parede */ }
+    expect(cairDireto(e, a)).toContain('linha');
+    expect(e.limpas).toEqual([LINHAS - 1]);
+  });
+
   it('linha completa some e pontua', () => {
     const a = criarAleatorio('l');
     const e = novoDespenca(a);

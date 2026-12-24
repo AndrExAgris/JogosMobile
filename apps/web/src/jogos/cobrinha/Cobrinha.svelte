@@ -11,7 +11,7 @@
   import { ADIANTAR, COLUNAS, LINHAS, intervalo, novaCobrinha, passo, virar, type Direcao, type EstadoCobrinha } from '@ja/nucleo-acao/cobrinha';
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
-  import { sentir, vibrar } from '../../lib/sensacao.ts';
+  import { sentir } from '../../lib/sensacao.ts';
   import { lerEstatisticas } from '../../lib/estatisticas.ts';
   import Rodinha from './Rodinha.svelte';
 
@@ -96,7 +96,7 @@
     if (!jogo) return;
     const ev = passo(jogo, aleatorio);
     ultimoPasso = agora;
-    if (ev === 'comeu') { pontos = jogo.pontos; vibrar(12); }
+    if (ev === 'comeu') { pontos = jogo.pontos; sentir('peca'); }
     if (jogo.fim) {
       sentir(ev === 'bateu' ? 'erro' : 'vitoria');
       guardar();
@@ -217,6 +217,8 @@
     if (pausado) guardar();
     else ultimoPasso = performance.now();
   }
+  // Ajuda ou confirmação por cima do campo: pausa (24/12/2026; antes o jogo seguia atrás da janela).
+  $effect(() => { if (s.coberta) untrack(() => { if (jogo && !pausado) pausar(); }); });
   const aoEsconder = () => { if (document.visibilityState === 'hidden' && jogo && !esperando && !pausado && !s.terminou) { pausado = true; guardar(); } };
   const aoTema = new MutationObserver(() => lerCores());
 
