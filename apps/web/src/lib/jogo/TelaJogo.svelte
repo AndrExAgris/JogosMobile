@@ -13,12 +13,17 @@
     comoJogar: string[];
     /** Botão de reiniciar (nova partida) no canto direito da barra superior. */
     aoNova?: () => void;
+    /** Em jogo, sem a faixa comum: o "?" fica na barra superior. */
+    ajudaNaBarra?: boolean;
+    /** Reiniciar pergunta antes (há partida no meio). */
+    confirmarNova?: boolean;
     ajudaAberta?: boolean;
     /** Exemplo desenhado (mini tabuleiro) no alto do "Como jogar". */
     exemplo?: Snippet;
     children: Snippet;
   }
-  let { titulo, comoJogar, aoNova, ajudaAberta = $bindable(false), exemplo, children }: Props = $props();
+  let { titulo, comoJogar, aoNova, ajudaNaBarra = false, confirmarNova = false, ajudaAberta = $bindable(false), exemplo, children }: Props = $props();
+  let confirmando = $state(false);
   // Sem tela anterior (link direto), o voltar leva à categoria do jogo.
   const idJogo = rota.caminho.replace(/^\/jogo\//, '').split('?')[0];
   const grupo = grupoDoJogo(idJogo);
@@ -32,8 +37,11 @@
 
 <Tela {titulo} {voltarPara} livre>
   {#snippet acoes()}
+    {#if ajudaNaBarra}
+      <button class="botao botao-terciario botao-icone" type="button" aria-label="Como jogar" title="Como jogar" onclick={() => (ajudaAberta = true)}><Icone nome="help-circle" /></button>
+    {/if}
     {#if aoNova}
-      <button class="botao botao-terciario botao-icone" type="button" aria-label="Reiniciar partida" title="Reiniciar partida" onclick={aoNova}>
+      <button class="botao botao-terciario botao-icone" type="button" aria-label="Reiniciar partida" title="Reiniciar partida" onclick={() => (confirmarNova ? (confirmando = true) : aoNova?.())}>
         <Icone nome="refresh" />
       </button>
     {/if}
@@ -55,5 +63,13 @@
   </div>
   {#snippet acoes()}
     <button class="botao botao-primario" type="button" onclick={() => (ajudaAberta = false)}><span>Entendi</span></button>
+  {/snippet}
+</Dialogo>
+
+<Dialogo bind:aberto={confirmando} titulo="Começar outra partida?">
+  <p>A partida atual será descartada.</p>
+  {#snippet acoes()}
+    <button class="botao botao-terciario" type="button" onclick={() => (confirmando = false)}><span>Continuar jogando</span></button>
+    <button class="botao botao-primario" type="button" onclick={() => { confirmando = false; aoNova?.(); }}><Icone nome="refresh" /><span>Outra partida</span></button>
   {/snippet}
 </Dialogo>

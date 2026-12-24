@@ -62,7 +62,7 @@
   const rotulo = (t: number) => (t ? `${t} s` : 'Sem tempo');
 </script>
 
-<TelaJogo titulo="Mímica e Desenho" comoJogar={COMO} bind:ajudaAberta={ajuda} aoNova={etapa === 'escolha' ? undefined : () => { clearInterval(relogio); etapa = 'escolha'; }}>
+<TelaJogo titulo="Mímica e Desenho" comoJogar={COMO} bind:ajudaAberta={ajuda} aoNova={etapa === 'escolha' ? undefined : () => { clearInterval(relogio); etapa = 'escolha'; }} ajudaNaBarra={etapa !== 'escolha'}>
   <div class="ja-grupo-tela">
     {#if etapa === 'escolha'}
       <PreJogo aoComoJogar={() => (ajuda = true)} aoJogar={comecarModo}>

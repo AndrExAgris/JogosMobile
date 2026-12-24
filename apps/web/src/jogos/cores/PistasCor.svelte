@@ -66,7 +66,7 @@
   const ranking = $derived(e ? e.pontos.map((p, i) => ({ i, p })).sort((a, b) => b.p - a.p) : []);
 </script>
 
-<TelaJogo titulo="Pistas de Cor" comoJogar={COMO} bind:ajudaAberta={ajuda} aoNova={e ? () => (e = null) : undefined}>
+<TelaJogo titulo="Pistas de Cor" comoJogar={COMO} bind:ajudaAberta={ajuda} aoNova={e ? () => (e = null) : undefined} ajudaNaBarra={!!e} confirmarNova={!!e && !fim}>
   <div class="ja-escala-tela">
     {#if !e}
       <PreJogo aoComoJogar={() => (ajuda = true)} aoJogar={comecar}>
@@ -103,12 +103,12 @@
           {:else}<i class="ja-cor-escondida"></i><span>Cor-alvo<strong>Escondida</strong></span>{/if}
         </div>
         <GradeCores alvo={vendoAlvo ? r.alvo : null} marcas={etapa === 2 ? marcas : []} />
-        <div class="ja-escala-acoes">
+        <div class="ja-escala-acoes ja-acoes-lado">
           <button class="botao ja-botao-alto ja-botao-largo ja-ver-alvo" type="button"
             onpointerdown={(ev) => { ev.preventDefault(); (ev.currentTarget as HTMLElement).setPointerCapture(ev.pointerId); vendoAlvo = true; vibrar(15); }} onpointerup={() => (vendoAlvo = false)} onpointerleave={() => (vendoAlvo = false)} onpointercancel={() => (vendoAlvo = false)} oncontextmenu={(ev) => ev.preventDefault()}>
-            <Icone nome={vendoAlvo ? 'eye' : 'eye-off'} /><span>{vendoAlvo ? 'Solte para esconder' : 'Segure para ver o alvo'}</span>
+            <Icone nome={vendoAlvo ? 'eye' : 'eye-off'} /><span>{vendoAlvo ? 'Solte para esconder' : 'Segure e veja o alvo'}</span>
           </button>
-          <button class="botao botao-primario ja-botao-alto ja-botao-largo" type="button" onclick={() => agir(r.dador, { tipo: 'dei-dica' })}><Icone nome="message-circle" /><span>{etapa === 1 ? 'Dei a dica' : 'Dei a segunda dica'}</span></button>
+          <button class="botao botao-primario ja-botao-alto ja-botao-largo" type="button" onclick={() => agir(r.dador, { tipo: 'dei-dica' })}><Icone nome="message-circle" /><span>{etapa === 1 ? 'Dei a dica' : 'Dei a 2ª dica'}</span></button>
         </div>
       {:else if e.fase === 'marca1' || e.fase === 'marca2'}
         <p class="ja-escala-instrucao">{nome(vezDeMarcar)}: marque {etapa === 1 ? 'uma casa' : 'a segunda casa'}.</p>

@@ -117,7 +117,7 @@
     <button class="botao ja-botao-alto ja-botao-largo ja-ver-alvo" type="button"
       onpointerdown={(e) => { e.preventDefault(); (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); vendoAlvo = true; vibrar(15); }} onpointerup={() => (vendoAlvo = false)} onpointerleave={() => (vendoAlvo = false)} onpointercancel={() => (vendoAlvo = false)}
       oncontextmenu={(e) => e.preventDefault()} onkeydown={(e) => { if (e.key === ' ' || e.key === 'Enter') vendoAlvo = true; }} onkeyup={() => (vendoAlvo = false)}>
-      <Icone nome={vendoAlvo ? 'eye' : 'eye-off'} /><span>{vendoAlvo ? 'Solte para esconder' : 'Segure para ver o alvo'}</span>
+      <Icone nome={vendoAlvo ? 'eye' : 'eye-off'} /><span>{vendoAlvo ? 'Solte para esconder' : tipo === 'termometro' ? 'Segure e veja' : 'Segure para ver o alvo'}</span>
     </button>
     <button class="botao botao-primario ja-botao-alto ja-botao-largo" type="button" onclick={() => { vendoAlvo = false; etapa = 'palpite'; }}><Icone nome="message-circle" /><span>Já dei a dica</span></button>
   {:else if etapa === 'palpite'}
@@ -130,7 +130,7 @@
   {/if}
 {/snippet}
 
-<TelaJogo titulo={NOME} comoJogar={COMO} bind:ajudaAberta={ajuda} aoNova={etapa === 'config' ? undefined : () => (etapa = 'config')}>
+<TelaJogo titulo={NOME} comoJogar={COMO} bind:ajudaAberta={ajuda} aoNova={etapa === 'config' ? undefined : () => (etapa = 'config')} ajudaNaBarra={etapa !== 'config'} confirmarNova={etapa !== 'config' && etapa !== 'fim'}>
   <div class="ja-escala-tela">
     {#if etapa === 'config'}
       <PreJogo aoComoJogar={() => (ajuda = true)} aoJogar={comecar}>

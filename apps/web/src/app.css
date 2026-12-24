@@ -889,10 +889,14 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
 
 /* Início: recentes e categorias em 3 colunas */
 .ja-inicio, .ja-categoria-tela { display: flex; flex-direction: column; gap: calc(var(--e-5) * var(--fator)); }
-.ja-todos-jogos { width: 100%; justify-content: center; }
+.ja-cartao-todos { --cor-categoria: var(--primaria); }
+.ja-favoritos-fila { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: calc((100% - 3 * var(--e-2)) / 4); gap: var(--e-2); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-snap-type: x proximity; }
+.ja-favoritos-fila > * { scroll-snap-align: start; }
+.ja-recente-guardada { position: absolute; right: -5px; bottom: -5px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--primaria); color: var(--primaria-sobre, #fff); box-shadow: 0 0 0 2px var(--fundo); }
+.ja-recente-guardada .icone { width: 12px; height: 12px; }
 .ja-secao { display: flex; flex-direction: column; gap: calc(var(--e-3) * var(--fator)); }
 .ja-secao-titulo { margin: 0; font: 600 13px/18px var(--font-interface); letter-spacing: 0.04em; text-transform: uppercase; color: var(--texto-2); }
-.ja-recente-mini { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; }
+.ja-recente-mini { position: relative; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; }
 .ja-linha-jogo-nome { font: 600 16px/20px var(--font-editorial); }
 /* Título no centro nas telas de primeiro nível; a ação (lupa) fica à direita sem empurrar o título. */
 .barra-superior.ja-barra-centro { position: relative; justify-content: center; }
@@ -918,7 +922,7 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
 .ja-linha-jogo-abrir:active { transform: scale(0.97); }
 .ja-linha-jogo-icone { display: block; flex: none; width: 48px; height: 48px; border-radius: 13px; }
 .ja-linha-jogo-texto { display: flex; flex-direction: column; min-width: 0; }
-.ja-linha-jogo-desc { font: 400 13px/18px var(--font-interface); color: var(--texto-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ja-linha-jogo-desc { font: 400 13px/18px var(--font-interface); color: var(--texto-2); display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .ja-favorito { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border: 0; background: transparent; color: var(--texto-3, var(--texto-2)); cursor: pointer; }
 .ja-favorito[aria-pressed="true"] { color: var(--primaria-texto); }
 .ja-categoria-descricao { margin: 0; color: var(--texto-2); }
@@ -1858,6 +1862,8 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 .ja-escala-instrucao { margin: 0; font: 500 16px/22px var(--font-interface); color: var(--texto); text-align: center; }
 .ja-ver-alvo { user-select: none; -webkit-user-select: none; touch-action: none; }
 .ja-escala-ganho { text-align: center; font: 700 28px/34px var(--font-interface); color: var(--primaria-texto); }
+.ja-acoes-lado.ja-acoes-lado { display: grid; grid-template-columns: 1fr 1fr; }
+.ja-acoes-lado .botao { padding-inline: var(--e-2); }
 .ja-escala-acoes { display: flex; flex-direction: column; gap: var(--e-2); }
 
 /* Pistas de Cor (13/12/2026). */

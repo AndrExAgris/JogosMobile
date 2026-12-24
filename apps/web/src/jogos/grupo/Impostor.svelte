@@ -57,7 +57,7 @@
   const nomeTema = $derived(tema === 'todos' ? 'Aleatório' : TEMAS_IMPOSTOR.find((t) => t.id === tema)?.nome ?? '');
 </script>
 
-<TelaJogo titulo="Impostor" comoJogar={COMO} bind:ajudaAberta={ajuda} aoNova={etapa === 'config' ? undefined : () => (etapa = 'config')}>
+<TelaJogo titulo="Impostor" comoJogar={COMO} bind:ajudaAberta={ajuda} aoNova={etapa === 'config' ? undefined : () => (etapa = 'config')} ajudaNaBarra={etapa !== 'config'} confirmarNova={etapa === 'passar' || etapa === 'discussao'}>
   <div class="ja-grupo-tela">
     {#if etapa === 'config'}
       <PreJogo aoComoJogar={() => (ajuda = true)} aoJogar={comecar}>

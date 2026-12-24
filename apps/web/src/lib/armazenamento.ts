@@ -56,6 +56,12 @@ export async function apagar(loja: Loja, chave: string): Promise<void> {
   await promessa(db.transaction(loja, 'readwrite').objectStore(loja).delete(chave));
 }
 
+/** Só as chaves de uma loja (ex.: quais jogos têm partida guardada). */
+export async function chaves(loja: Loja): Promise<string[]> {
+  const db = await abrir();
+  return (await promessa(db.transaction(loja).objectStore(loja).getAllKeys())).map(String);
+}
+
 async function tudo(loja: Loja): Promise<Record<string, unknown>> {
   const db = await abrir();
   const os = db.transaction(loja).objectStore(loja);
