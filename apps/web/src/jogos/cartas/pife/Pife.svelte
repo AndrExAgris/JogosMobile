@@ -38,7 +38,8 @@
     if (typeof n === 'string') { window.OpenDesign?.toast({ texto: n }); return; }
     s.mudar(n, false);
     if (a.tipo === 'descartar') sentir('peca');
-    if (n.batida) sentir(n.batida.assento === 0 && n.placar[0] > antes ? 'vitoria' : 'erro');
+    // No fim da partida, o som é o da tela de fim.
+    if (n.batida && n.vencedor === null) sentir(n.batida.assento === 0 && n.placar[0] > antes ? 'acerto' : 'erro');
     if (n.vencedor !== null) s.terminarEm(n.vencedor === 0 ? 'vitoria' : 'derrota', 1800);
   }
   // Vez do computador (com mais tempo depois de uma batida, para dar para ver os jogos).

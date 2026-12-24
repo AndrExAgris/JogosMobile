@@ -112,6 +112,17 @@ export function minimoMovimentos(v: Rush, limite = 200000): number {
   return b?.finais.length ? distancias(b)[0] : -1;
 }
 
+/** Primeiro lance de um caminho mais curto até a saída: veículo e quantas casas ele anda. Null se não achar. */
+export function dicaRush(v: Rush, limite = 200000): { k: number; passos: number; faltam: number } | null {
+  const b = explorar(v, limite);
+  if (!b?.finais.length) return null;
+  const d = distancias(b);
+  const j = b.vizinhos[0].find((i) => d[i] >= 0 && d[i] === d[0] - 1);
+  if (j === undefined) return null;
+  const k = b.estados[j].findIndex((p, i) => p !== b.estados[0][i]);
+  return { k, passos: b.estados[j][k] - b.estados[0][k], faltam: d[0] };
+}
+
 /** Tenta pôr `quantos` veículos a mais em lugares livres sorteados. */
 function encher(v: Rush, quantos: number, a: ReturnType<typeof criarAleatorio>): Rush {
   const r = v.slice();

@@ -74,7 +74,10 @@
     const n = marcar(s.estado, j);
     if (n === s.estado) return;
     s.mudar(n, false);
-    if (n.fim) void s.terminar('vitoria');
+    if (!n.fim) return;
+    // Contra o computador, quem somou mais vence (antes a tela comemorava mesmo na derrota).
+    const t = n.tabelas.map((x) => total(x)), max = Math.max(...t);
+    void s.terminar(!s.quebra?.ia || (t[0] === max && t.filter((x) => x === max).length === 1) ? 'vitoria' : t[0] === max ? 'empate' : 'derrota');
   }
   onMount(() => s.carregar());
   onDestroy(() => s.destruir());

@@ -4,7 +4,7 @@
   import { sementeNova } from '@ja/contrato';
   import { aplicarTruco, jogadaTruco, novoTruco, timeDe, visaoTruco, vezTruco, type AcaoTruco, type EstadoTruco } from '@ja/nucleo-cartas/truco';
   import { lerPreferencias, salvarPreferencias } from '../../../lib/jogo/partida.ts';
-  import { vibrar } from '../../../lib/sensacao.ts';
+  import { sentir } from '../../../lib/sensacao.ts';
   import { agendar, nivelDoId, opcoesIA, NOMES_NIVEL, type NivelIA } from '../../../lib/jogo/ia.ts';
   import Casca from '../../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../../lib/jogo/sessao.svelte.ts';
@@ -51,9 +51,8 @@
     const n = aplicarTruco($state.snapshot(e) as EstadoTruco, assento, a);
     if (typeof n === 'string') return;
     s.mudar(n, false);
-    if (a.tipo === 'truco' || a.tipo === 'aumentar') vibrar([20, 40, 20]);
+    if (a.tipo === 'truco' || a.tipo === 'aumentar') sentir('vez');
     if (n.vencedor !== null) {
-      vibrar(n.vencedor === timeDe(0) ? [20, 40, 20] : 40);
       s.terminarEm(contraIA && n.vencedor !== 0 ? 'derrota' : 'vitoria', 1500);
     }
   }

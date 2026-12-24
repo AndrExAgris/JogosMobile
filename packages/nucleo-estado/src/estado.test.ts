@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { TABULEIROS, montar, pecas, pular, pulos } from './resta-um/index.ts';
 import { despejar, gerarSepare, resolverSepare, resolvido as separado } from './separe/index.ts';
-import { gerarRush, minimoMovimentos, resolvido as rushResolvido, limites, mover } from './rush/index.ts';
+import { dicaRush, gerarRush, minimoMovimentos, resolvido as rushResolvido, limites, mover } from './rush/index.ts';
 import { caminhoLivre, gerarSetas, tirar, vazio } from './setas/index.ts';
 import { cruzadas, gerarDesembaraco } from './desembaraco/index.ts';
 
@@ -33,6 +33,12 @@ describe('hora do rush', () => {
       expect(v.x + (v.horizontal ? v.tam : 1)).toBeLessThanOrEqual(6);
       expect(v.y + (v.horizontal ? 1 : v.tam)).toBeLessThanOrEqual(6);
     }
+  });
+  it('seguir a dica resolve no mínimo de movimentos', () => {
+    const r = gerarRush(8, 20, 'dica');
+    let v = r.veiculos;
+    for (let n = r.movimentos; n > 0; n--) { const d = dicaRush(v)!; expect(d.faltam).toBe(n); v = mover(v, d.k, d.passos); }
+    expect(rushResolvido(v)).toBe(true);
   });
   it('limites e mover respeitam os outros carros', () => {
     const v = [{ x: 0, y: 2, tam: 2, horizontal: true }, { x: 3, y: 1, tam: 3, horizontal: false }];
