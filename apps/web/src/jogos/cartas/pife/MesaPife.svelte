@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { usarNovas } from '../../../lib/jogo/novas.svelte.ts';
   /*
    * Mesa do Pife, a mesma no jogo local e no multiplayer: os outros em cima (cartas na mão e
    * batidas), monte e lixo no meio, a sua mão embaixo. Na vez: tocar no monte ou no lixo para
@@ -18,6 +19,7 @@
   const mao = $derived(Array.isArray(e.maos[eu]) ? (e.maos[eu] as CartaPife[]) : []);
   const outros = $derived(Array.from({ length: e.jogadores }, (_, i) => (eu + i) % e.jogadores).filter((s) => s !== eu));
   const topo = $derived(e.lixo.at(-1) ?? null);
+  const novas = usarNovas(() => mao.map((c) => `${c.n}-${c.v}`));
   let sel = $state<number | null>(null);
   $effect(() => { if (!minhaVez || !e.comprou) sel = null; });
 
@@ -88,7 +90,7 @@
       <div class="pife-mao" style:--n={mao.length}>
         {#each grupos.ordem as k, pos (`${e.rodada}-${k}-${mao[k]?.n}-${mao[k]?.v}`)}
           {const c = $derived(mao[k])}
-          <button type="button" data-sel={sel === k || undefined} data-jogo={grupos.jogo.get(k)} class={['pife-carta', grupos.jogo.get(k) === 0 && 'ja-cor-1', grupos.jogo.get(k) === 1 && 'ja-cor-0', grupos.jogo.get(k) === 2 && 'ja-cor-2']} data-separa={(pos > 0 && grupos.jogo.get(k) !== grupos.jogo.get(grupos.ordem[pos - 1])) || undefined} disabled={!minhaVez || !e.comprou} aria-pressed={sel === k} onclick={() => tocarCarta(k)}>
+          <button type="button" data-sel={sel === k || undefined} data-nova={novas.tem(k) || undefined} data-jogo={grupos.jogo.get(k)} class={['pife-carta', grupos.jogo.get(k) === 0 && 'ja-cor-1', grupos.jogo.get(k) === 1 && 'ja-cor-0', grupos.jogo.get(k) === 2 && 'ja-cor-2']} data-separa={(pos > 0 && grupos.jogo.get(k) !== grupos.jogo.get(grupos.ordem[pos - 1])) || undefined} disabled={!minhaVez || !e.comprou} aria-pressed={sel === k} onclick={() => tocarCarta(k)}>
             <Carta carta={carta(c)} />
           </button>
         {/each}
@@ -131,6 +133,7 @@
   .pife-carta[data-separa] { margin-left: calc(var(--carta-l) * -0.2); }
   .pife-carta[data-sel] { translate: 0 -14px; }
   .pife-carta[data-sel] :global(.ja-carta) { box-shadow: 0 0 0 3px var(--primaria); }
+  .pife-carta[data-nova]:not([data-sel]) :global(.ja-carta) { box-shadow: 0 0 0 3px var(--secundaria); }
   .pife-carta:disabled { opacity: 1; }
   .pife-carta[data-jogo]::after { content: ''; position: absolute; left: 3px; right: 3px; bottom: -6px; height: 4px; border-radius: 2px; background: var(--peca); }
 </style>

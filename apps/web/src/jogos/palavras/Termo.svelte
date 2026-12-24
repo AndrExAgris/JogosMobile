@@ -5,7 +5,8 @@
   import Casca from '../../lib/jogo/Casca.svelte';
   import TecladoLetras from '../../lib/jogo/TecladoLetras.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
-  import { vibrar } from '../../lib/sensacao.ts';
+  import { avisar } from '../../lib/aviso.svelte.ts';
+  import { sentir, tremer } from '../../lib/sensacao.ts';
 
   /** `atual` tem sempre 5 posições (espaço = vazia); `cursor` é a casa onde a próxima letra entra. */
   interface Estado { palpites: string[]; atual: string; cursor?: number }
@@ -40,6 +41,13 @@
     for (let k = 0; k < depois; k++) if (c[k] === ' ') return k;
     return 5;
   }
+  let quadros = $state<HTMLElement>();
+  /** Palpite que não vale: não gasta tentativa. */
+  function recusar(texto: string) {
+    sentir('erro');
+    tremer(quadros);
+    avisar(texto);
+  }
   function tecla(l: string) {
     if (!s.estado || s.terminou) return;
     const e = s.estado;
@@ -53,8 +61,9 @@
     }
     if (l === 'enviar') {
       const palavra = c.join('');
-      if (palavra.includes(' ')) { vibrar(60); window.OpenDesign.toast({ texto: 'A palavra tem cinco letras.' }); return; }
-      if (!palavraValida(palavra)) { vibrar(80); window.OpenDesign.toast({ texto: 'Essa palavra não está na lista.' }); return; }
+      if (palavra.includes(' ')) { recusar('A palavra tem cinco letras.'); return; }
+      if (!palavraValida(palavra)) { recusar('Essa palavra não está na lista.'); return; }
+      if (e.palpites.includes(palavra)) { recusar('Você já tentou essa palavra.'); return; }
       const n = { palpites: [...e.palpites, palavra], atual: VAZIA, cursor: 0 };
       s.mudar(n, false);
       terminarSePreciso(n);
@@ -95,7 +104,7 @@
   {#snippet faixa()}{#if s.estado}<span class="ja-placar-item"><span class="ja-numero">{s.estado.palpites.length}</span> / {limite}</span>{/if}{/snippet}
   {#if s.estado && s.quebra}
     {const e = $derived(s.estado)}
-    <div class="ja-termo-quadros" data-n={respostas.length}>
+    <div class="ja-termo-quadros" bind:this={quadros} data-n={respostas.length}>
       {#each respostas as r, k (k)}
         <div class="ja-termo" aria-label="Palavra {k + 1}">
           {#each Array(limite) as _, li (li)}

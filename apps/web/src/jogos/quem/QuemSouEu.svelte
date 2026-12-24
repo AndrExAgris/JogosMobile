@@ -47,7 +47,8 @@
     etapa = 'contagem';
     contagem = 3;
     vibrar(30);
-    const t = setInterval(() => {
+    clearInterval(relogio);
+    const t = relogio = setInterval(() => {
       contagem--;
       vibrar(30);
       if (contagem <= 0) {
@@ -68,11 +69,12 @@
     if (!e || etapa !== 'jogando' || flash) return;
     vibrar(certo ? 60 : [20, 40, 20]);
     flash = certo ? 'certo' : 'passou';
-    const resultados = [...e.resultados, { carta: e.baralho[e.pos % e.baralho.length], certo }];
+    // O resultado entra na hora (o tempo pode acabar durante a pausa); só a carta seguinte espera.
+    s.mudar({ ...e, resultados: [...e.resultados, { carta: e.baralho[e.pos % e.baralho.length], certo }] }, false);
     setTimeout(() => {
       flash = null;
-      if (!s.estado) return;
-      s.mudar({ ...s.estado, pos: s.estado.pos + 1, resultados }, false);
+      if (!s.estado || etapa !== 'jogando') return;
+      s.mudar({ ...s.estado, pos: s.estado.pos + 1 }, false);
     }, 650);
   }
   function terminar() {
@@ -80,7 +82,7 @@
     etapa = 'fim';
     void trava?.release();
     trava = null;
-    vibrar([80, 60, 80]);
+    vibrar([80, 60, 80]); // o celular está na testa: a vibração é o aviso de que acabou
     void s.terminar('vitoria');
   }
   // Inclinar: tela para baixo = acertou; para cima = passou. Volta ao meio entre uma e outra.

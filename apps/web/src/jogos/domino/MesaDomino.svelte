@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { usarNovas } from '../../lib/jogo/novas.svelte.ts';
   /** Mesa do Dominó, vista de um assento: usada no jogo local (contra o computador) e no multiplayer. */
   import { Icone } from '@ja/ui';
   import { ALVO_DOMINO, ladosValidos, pontas, somaPedras, type AcaoDomino, type Lado, type Pedra, type VisaoDomino } from '@ja/nucleo-tabuleiro/domino';
@@ -7,6 +8,7 @@
 
   let { e, eu, nomes, ativo, agir }: { e: VisaoDomino; eu: number; nomes: string[]; ativo: boolean; agir: (a: AcaoDomino) => void } = $props();
   const mao = $derived((Array.isArray(e.maos[eu]) ? e.maos[eu] : []) as Pedra[]);
+  const novas = usarNovas(() => mao.map((p) => `${p[0]}-${p[1]}`));
   const pt = $derived(pontas(e));
   /** Pedra tocada que encaixa nos dois lados: espera a escolha do lado. */
   let escolhendo = $state<number | null>(null);
@@ -84,7 +86,7 @@
     <div class="ja-domino-mao" data-ativo={ativo || undefined} role="group" aria-label="Suas pedras ({somaPedras(mao)} pontos)">
       {#each mao as p, i (`${p[0]}-${p[1]}`)}
         {const serve = $derived(ativo && ladosValidos(e, p).length > 0)}
-        <button type="button" class="ja-domino-pedra" data-serve={serve || undefined} data-escolhida={escolhendo === i || undefined} disabled={!serve}
+        <button type="button" class="ja-domino-pedra" data-nova={novas.tem(i) || undefined} data-serve={serve || undefined} data-escolhida={escolhendo === i || undefined} disabled={!serve}
           aria-label="Pedra {p[0]} e {p[1]}" onclick={() => tocar(i)}>
           <PedraDomino a={p[0]} b={p[1]} />
         </button>

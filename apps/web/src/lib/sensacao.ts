@@ -7,7 +7,7 @@ import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
 import { nativo } from './plataforma.ts';
 import { pref } from './preferencias.svelte.ts';
 
-export type Evento = 'toque' | 'peca' | 'acerto' | 'erro' | 'vitoria' | 'derrota';
+export type Evento = 'toque' | 'peca' | 'vez' | 'acerto' | 'erro' | 'vitoria' | 'derrota';
 
 let audio: AudioContext | null = null;
 function nota(freq: number, inicio: number, dur: number, vol = 0.12, tipo: OscillatorType = 'sine') {
@@ -29,6 +29,7 @@ function som(e: Evento) {
   if (!pref.som) return;
   try {
     if (e === 'peca') nota(660, 0, 0.07, 0.08, 'triangle');
+    else if (e === 'vez') { nota(587, 0, 0.1, 0.08); nota(784, 0.11, 0.16, 0.08); }
     else if (e === 'acerto') { nota(660, 0, 0.09, 0.09, 'triangle'); nota(880, 0.08, 0.14, 0.09, 'triangle'); }
     else if (e === 'toque') nota(520, 0, 0.04, 0.05, 'triangle');
     else if (e === 'erro') { nota(220, 0, 0.12, 0.1, 'square'); nota(180, 0.1, 0.16, 0.08, 'square'); }
@@ -37,7 +38,7 @@ function som(e: Evento) {
   } catch { /* sem áudio */ }
 }
 
-const PADRAO_WEB: Record<Evento, number | number[]> = { toque: 8, peca: 15, acerto: 25, erro: [40, 40, 40], vitoria: [30, 60, 30, 60, 60], derrota: [80] };
+const PADRAO_WEB: Record<Evento, number | number[]> = { toque: 8, peca: 15, vez: [25, 70, 25], acerto: 25, erro: [40, 40, 40], vitoria: [30, 60, 30, 60, 60], derrota: [80] };
 
 /** Quando o último retorno saiu: a jogada comum só soa se o jogo não deu um retorno próprio. */
 let ultimoRetorno = 0;
@@ -69,6 +70,7 @@ export function sentir(e: Evento): void {
     const p = e === 'erro' ? Haptics.notification({ type: NotificationType.Error })
       : e === 'vitoria' ? Haptics.notification({ type: NotificationType.Success })
       : e === 'derrota' ? Haptics.notification({ type: NotificationType.Warning })
+      : e === 'vez' ? Haptics.vibrate({ duration: 60 })
       : Haptics.impact({ style: e === 'peca' || e === 'acerto' ? ImpactStyle.Medium : ImpactStyle.Light });
     void p.catch(() => {});
     return;

@@ -16,6 +16,7 @@
   import ResumoSala from './ResumoSala.svelte';
   import Fim from '../jogo/Fim.svelte';
   import { TABULEIROS, type PropsTabuleiro } from './tabuleiros.ts';
+  import { sentir } from '../sensacao.ts';
   import { registrarHistorico } from '../estatisticas.ts';
 
   let { partida, fim, aoVoltar }: { partida: Partida; fim: FimPartida | null | undefined; aoVoltar: () => void } = $props();
@@ -80,8 +81,17 @@
   function agir(acao: unknown): string | null {
     const erro = sala.cliente?.agir(acao) ?? 'Sem conexão com a sala.';
     aviso = erro ?? '';
+    if (erro) sentir('erro');
     return erro;
   }
+
+  // Chegou a vez: um toque, para quem largou o celular na mesa. Com vários no mesmo aparelho, a vez está sempre ali.
+  let eraMinha: boolean | null = null;
+  $effect(() => {
+    const agora = minhaVez;
+    if (agora && eraMinha === false && !variosAqui) sentir('vez');
+    eraMinha = agora;
+  });
 
   const textoVez = $derived(
     terminou ? '' : partida.pausada ? '' : minhaVez ? (variosAqui ? `Vez de ${nomeDe(assento)}` : 'Sua vez') : vez.length === 1 ? `Vez de ${perfis[vez[0]]?.perfil.apelido ?? 'outro jogador'}` : vez.length ? 'Esperando os outros' : '',

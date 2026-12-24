@@ -13,7 +13,7 @@
   import Faixa from '../../lib/jogo/Faixa.svelte';
   import { Relogio } from '../../lib/jogo/relogio.svelte.ts';
   import { apagarPartida, lerPartida, lerPreferencias, salvarPartida, salvarPreferencias } from '../../lib/jogo/partida.ts';
-  import { vibrar } from '../../lib/sensacao.ts';
+  import { sentir, vibrar } from '../../lib/sensacao.ts';
   import { layout } from '../../lib/layout.svelte.ts';
   import { formatarTempo, registrarHistorico, registrarPartida } from '../../lib/estatisticas.ts';
 
@@ -102,7 +102,6 @@
     await apagarPartida(ID);
     void registrarHistorico(ID, e.resultado === 'vitoria' ? 'vitoria' : 'derrota', relogio.ms).catch(() => {});
     recorde = await registrarPartida(ID, variante, e.resultado === 'vitoria', relogio.ms, nomeVariante());
-    vibrar(e.resultado === 'vitoria' ? [30, 60, 30] : 200);
   }
 
   function nomeVariante() {
@@ -119,7 +118,7 @@
     estado = depois;
     if (depois.tabuleiro.length) relogio.iniciar();
     if (depois.resultado !== 'andamento') void terminar(depois);
-    else void salvar();
+    else { sentir(j.tipo === 'abrir' ? 'peca' : 'toque'); void salvar(); }
   }
 
   // --- Toque: tocar marca bandeira, segurar abre ---
@@ -305,7 +304,7 @@
   });
 </script>
 
-<TelaJogo titulo="Campo Minado" comoJogar={COMO_JOGAR} bind:ajudaAberta={ajuda} aoNova={fase === 'jogo' ? voltarParaEscolha : undefined}>
+<TelaJogo titulo="Campo Minado" comoJogar={COMO_JOGAR} bind:ajudaAberta={ajuda} aoNova={fase === 'jogo' ? voltarParaEscolha : undefined} confirmarNova={comecou && !acabou}>
   {#snippet exemplo()}
     {#each [['1', '1', '1'], ['1', 'b', '1'], ['1', '1', '1']] as linha, k (k)}
       <div class="ja-ex-linha">{#each linha as c, m (m)}<span class="ja-ex-casa" data-e={c === 'f' ? 'fechada' : c === 'b' ? 'fechada' : 'aberta'}>{#if c === 'b'}<Icone nome="flag" />{:else if c !== 'f'}{c}{/if}</span>{/each}</div>

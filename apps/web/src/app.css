@@ -517,6 +517,7 @@ body { overscroll-behavior: none; overflow-wrap: break-word; }
 .ja-domino-pedra:disabled { cursor: default; }
 .ja-domino-mao[data-ativo] .ja-domino-pedra:disabled { opacity: 0.5; }
 .ja-domino-pedra[data-serve] { box-shadow: 0 0 0 2px var(--primaria); }
+.ja-domino-pedra[data-nova] { animation: ja-carta-chega 0.25s ease-out; }
 .ja-domino-pedra[data-escolhida] { transform: translateY(-8px); box-shadow: 0 0 0 3px var(--primaria-texto); }
 /* Mahjong: peças com a arte do conjunto (fundo próprio), camadas deslocadas com sombra; presas mais escuras. */
 .ja-mahjong-area { flex: 1; min-height: 0; width: 100%; display: grid; place-items: center; padding: var(--e-2) 16px; box-sizing: border-box; overflow: hidden; height: calc(var(--altura-tela, 100dvh) - 250px); }
@@ -601,7 +602,7 @@ body { overscroll-behavior: none; overflow-wrap: break-word; }
 .ja-go-ultima { fill: none; stroke-width: 0.07; pointer-events: none; }
 .ja-go-ultima[data-cor="1"] { stroke: var(--ja-branca); } .ja-go-ultima[data-cor="2"] { stroke: var(--ja-preta); }
 @media (prefers-reduced-motion: reduce) { .ja-disco-cai, .ja-disco-vira { animation: none; } }
-:root[data-movimento="reduzido"] :is(.ja-disco-cai, .ja-disco-vira, .ja-despenca-ganho) { animation: none; }
+:root[data-movimento="reduzido"] :is(.ja-disco-cai, .ja-disco-vira, .ja-despenca-ganho, .ja-termo-letra, .ja-domino-pedra) { animation: none; }
 .ja-reversi-casa { box-shadow: inset 0 0 0 0.5px var(--borda); }
 .ja-sobre { position: absolute; }
 .ja-peca-mini { width: 28px; height: 28px; }
@@ -805,6 +806,14 @@ body { overscroll-behavior: none; overflow-wrap: break-word; }
 .ja-termo-quadros[data-n="2"], .ja-termo-quadros[data-n="4"] { grid-template-columns: repeat(2, auto); }
 .ja-termo { --l: min(56px, calc((100vw - 2 * var(--grade-margem-compacta)) / 5.6)); display: grid; grid-template-columns: repeat(5, var(--l)); gap: 4px; }
 .ja-termo-quadros[data-n="2"] .ja-termo, .ja-termo-quadros[data-n="4"] .ja-termo { --l: min(32px, calc((100vw - 2 * var(--grade-margem-compacta) - var(--e-3)) / 11)); }
+/* Palpite enviado: as letras viram uma a uma, da esquerda para a direita. */
+.ja-termo-letra[data-marca] { animation: ja-termo-vira 0.28s ease-out backwards; }
+.ja-termo-letra[data-marca]:nth-child(5n+2) { animation-delay: 0.07s; }
+.ja-termo-letra[data-marca]:nth-child(5n+3) { animation-delay: 0.14s; }
+.ja-termo-letra[data-marca]:nth-child(5n+4) { animation-delay: 0.21s; }
+.ja-termo-letra[data-marca]:nth-child(5n) { animation-delay: 0.28s; }
+@keyframes ja-termo-vira { from { transform: scaleY(0.1); opacity: 0.4; } }
+@media (prefers-reduced-motion: reduce) { .ja-termo-letra[data-marca] { animation: none; } }
 .ja-termo-letra { display: grid; place-items: center; height: var(--l); padding: 0; border-radius: var(--raio-indicador); border: 2px solid var(--borda); background: var(--fundo); color: var(--texto); font: 700 calc(var(--l) * 0.55) / 1 var(--font-interface); text-transform: uppercase; transition: background 0.25s, border-color 0.25s; }
 button.ja-termo-letra { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .ja-termo-letra[data-atual] { border-color: var(--borda-controle); }
@@ -918,7 +927,7 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
 .ja-vazio .botao { margin-top: var(--e-2); }
 /* Todos os jogos: busca, filtro de jogadores e lista com favoritos. */
 .ja-busca { display: flex; align-items: center; gap: var(--e-2); padding: 0 var(--e-3); min-height: 44px; border-radius: var(--raio-controle); background: var(--superficie); box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.15); color: var(--texto-2); }
-.ja-busca input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--texto); font: 400 15px/20px var(--font-interface); outline: none; }
+.ja-busca input { flex: 1; min-width: 0; height: 44px; border: 0; background: transparent; color: var(--texto); font: 400 15px/20px var(--font-interface); outline: none; }
 .ja-busca input::-webkit-search-cancel-button { display: none; }
 .ja-busca-limpar { display: grid; place-items: center; width: 32px; height: 32px; border: 0; background: transparent; color: var(--texto-2); cursor: pointer; }
 .ja-busca-limpar { position: relative; }

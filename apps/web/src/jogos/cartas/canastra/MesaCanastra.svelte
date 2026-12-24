@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { usarNovas } from '../../../lib/jogo/novas.svelte.ts';
   /*
    * Mesa da Canastra, a mesma no jogo local e no multiplayer: os três outros lugares em cima (o
    * parceiro no meio), os jogos das duas duplas, monte, lixo e mortos, e a sua mão embaixo (em
@@ -22,6 +23,7 @@
   const topo = $derived(e.lixo.at(-1) ?? null);
   const qtd = (s: number) => (typeof e.maos[s] === 'number' ? (e.maos[s] as number) : (e.maos[s] as CartaC[]).length);
 
+  const novas = usarNovas(() => mao.map((c) => String(c.id)));
   let sel = $state<number[]>([]);
   $effect(() => { if (!minhaVez || e.fase !== 'jogar') sel = []; });
   $effect(() => { const ids = new Set(mao.map((c) => c.id)); if (sel.some((i) => !ids.has(i))) sel = sel.filter((i) => ids.has(i)); });
@@ -113,8 +115,8 @@
     <div class="ja-truco-recado" aria-live="polite"><span class="ja-cassino-faixa">{recado}</span></div>
     <div class="canastra-eu" data-vez={minhaVez || undefined}>
       <div class="canastra-mao" style:--por={porFila} style:--filas={filas}>
-        {#each mao as c (c.id)}
-          <button class="canastra-carta" type="button" data-sel={sel.includes(c.id) || undefined} disabled={!minhaVez || e.fase !== 'jogar'} aria-pressed={sel.includes(c.id)} onclick={() => tocar(c)}>
+        {#each mao as c, i (c.id)}
+          <button class="canastra-carta" type="button" data-nova={novas.tem(i) || undefined} data-sel={sel.includes(c.id) || undefined} disabled={!minhaVez || e.fase !== 'jogar'} aria-pressed={sel.includes(c.id)} onclick={() => tocar(c)}>
             <Carta carta={aberta(c)} />
           </button>
         {/each}
@@ -203,6 +205,7 @@
     padding-bottom: calc(var(--carta-l) * 1.4 * 0.38 + 2px); padding-right: calc(var(--carta-l) * 0.44);
   }
   .canastra-carta { padding: 0; border: 0; background: none; width: var(--carta-l); transition: translate 0.12s ease-out; }
+  .canastra-carta[data-nova]:not([data-sel]) :global(.ja-carta) { box-shadow: 0 0 0 3px var(--secundaria); }
   .canastra-carta:disabled { opacity: 1; }
   .canastra-carta[data-sel] { translate: 0 -10px; }
   .canastra-carta[data-sel] :global(.ja-carta) { box-shadow: 0 0 0 3px var(--primaria); }

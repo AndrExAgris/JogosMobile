@@ -12,7 +12,7 @@
     {#each estado.casas as c, i (i)}
       <button type="button" class="ja-tab-casa" data-destaque={estado.linhaVencedora.includes(i) || undefined} disabled={!minhaVez}
         aria-label="Coluna {(i % COLUNAS) + 1}{c ? `, peça do jogador ${c}` : ''}" onclick={() => agir({ coluna: i % COLUNAS })}>
-        {#if c}<span class="ja-disco ja-j{c}"></span>{:else}<span class="ja-buraco"></span>{/if}
+        {#if c}<span class="ja-disco ja-disco-cai ja-j{c}" style="--queda:{Math.floor(i / COLUNAS) + 1}"></span>{:else}<span class="ja-buraco"></span>{/if}
       </button>
     {/each}
   </div>

@@ -17,7 +17,7 @@
     {#each estado.casas as c, i (i)}
       <button type="button" class="ja-tab-casa ja-reversi-casa" data-ultimo={estado.ultimo === i || undefined}
         aria-label="Casa {i + 1}{c ? `, jogador ${c}` : lances.has(i) ? ', pode jogar' : ''}" onclick={() => lances.has(i) && agir({ i })}>
-        {#if c}<span class="ja-disco ja-j{c}"></span>{:else if lances.has(i)}<span class="ja-alvo-ponto"></span>{/if}
+        {#if c}{#key c}<span class="ja-disco ja-disco-vira ja-j{c}"></span>{/key}{:else if lances.has(i)}<span class="ja-alvo-ponto"></span>{/if}
       </button>
     {/each}
   </div>

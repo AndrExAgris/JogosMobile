@@ -56,7 +56,8 @@ function escolher<E, L>(r: Regras<E, L>, e: E, nivel: NivelIA, prof: Record<Nive
   const limite = { nos };
   let melhor = ordem[0], mv = -Infinity;
   for (const l of ordem) {
-    const v = busca(r, r.jogar(e, l), prof[nivel] - 1, -Infinity, Infinity, p, limite) + (rnd() - 0.5) * ruido;
+    // Lance que nem com o ruído a favor passa do melhor já achado: a busca pode parar cedo (a escolha é a mesma).
+    const v = busca(r, r.jogar(e, l), prof[nivel] - 1, mv - ruido / 2, Infinity, p, limite) + (rnd() - 0.5) * ruido;
     if (v > mv) { mv = v; melhor = l; }
   }
   // Fácil às vezes joga qualquer coisa.
@@ -65,23 +66,26 @@ function escolher<E, L>(r: Regras<E, L>, e: E, nivel: NivelIA, prof: Record<Nive
 }
 
 // --- Quatro em Linha ---
+/** As 69 linhas de quatro casas, uma atrás da outra (calculadas uma vez: a avaliação roda milhares de vezes por lance). */
+const QUARTETOS: number[] = [];
+for (let y = 0; y < LINHAS; y++) for (let x = 0; x < COLUNAS; x++) for (const [dx, dy] of [[1, 0], [0, 1], [1, 1], [1, -1]]) {
+  const xs = x + dx * 3, ys = y + dy * 3;
+  if (xs < 0 || xs >= COLUNAS || ys < 0 || ys >= LINHAS) continue;
+  for (let k = 0; k < 4; k++) QUARTETOS.push((y + dy * k) * COLUNAS + x + dx * k);
+}
 function avaliarQuatro(e: EstadoQuatro, p: number): number {
   if (e.vencedor === p) return GANHA;
   if (e.vencedor === 'empate') return 0;
   if (e.vencedor) return -GANHA;
   const outro = p === 1 ? 2 : 1;
   let v = 0;
-  for (let y = 0; y < LINHAS; y++) for (let x = 0; x < COLUNAS; x++) {
-    const c = e.casas[y * COLUNAS + x];
-    if (c) v += (c === p ? 1 : -1) * (3 - Math.abs(3 - x));
-    for (const [dx, dy] of [[1, 0], [0, 1], [1, 1], [1, -1]]) {
-      const xs = x + dx * 3, ys = y + dy * 3;
-      if (xs < 0 || xs >= COLUNAS || ys < 0 || ys >= LINHAS) continue;
-      let meu = 0, dele = 0;
-      for (let k = 0; k < 4; k++) { const q = e.casas[(y + dy * k) * COLUNAS + x + dx * k]; if (q === p) meu++; else if (q === outro) dele++; }
-      if (dele === 0) v += meu === 3 ? 50 : meu === 2 ? 8 : 0;
-      if (meu === 0) v -= dele === 3 ? 60 : dele === 2 ? 8 : 0;
-    }
+  const casas = e.casas;
+  for (let i = 0; i < casas.length; i++) if (casas[i]) v += (casas[i] === p ? 1 : -1) * (3 - Math.abs(3 - (i % COLUNAS)));
+  for (let k = 0; k < QUARTETOS.length; k += 4) {
+    let meu = 0, dele = 0;
+    for (let n = k; n < k + 4; n++) { const q = casas[QUARTETOS[n]]; if (q === p) meu++; else if (q === outro) dele++; }
+    if (dele === 0) v += meu === 3 ? 50 : meu === 2 ? 8 : 0;
+    if (meu === 0) v -= dele === 3 ? 60 : dele === 2 ? 8 : 0;
   }
   return v;
 }

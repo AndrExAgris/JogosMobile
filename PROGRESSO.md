@@ -31,6 +31,14 @@ Tag de retorno: `pre-melhorias`. Ferramentas da sessão (fora do repositório): 
 | Desembaraço, Blocos | Toque sem mover não gasta desfazer; som ao limpar |
 | Ligue, Nonograma, Akari, Tendas, Rainhas, Sumplete, Roda | Arrasto rápido não pula mais casas (Nonograma: 3 de 10 antes, 10 de 10 agora) |
 | Ligue, Pontes | Aviso quando os números batem mas ainda falta algo; Pontes explica a ponte que cruza |
+| Quatro, Reversi, Damas, Xadrez, Trilha, Velha | O computador escolhe o mesmo lance (299 de 299 conferidos) em 33% a 65% do tempo de antes |
+| Termo | Letras viram uma a uma; palavra repetida avisa e não gasta tentativa; palpite inválido treme |
+| Quem Sou Eu | Corrigido: o acerto no último segundo não contava; sair na contagem deixava o relógio correndo |
+| Minas | Reiniciar pergunta antes de apagar a partida; som ao abrir e marcar |
+| Slitherlink | Arrasto rápido não pula linhas; fim sem som dobrado |
+| Pife, Canastra, Dominó | A carta ou pedra recém-comprada fica marcada |
+| Multiplayer | Som e vibração quando chega a sua vez; jogada recusada tem retorno; peças do Quatro e do Reversi animam |
+| Mais, Todos os jogos | Ligar Sons ou Vibração já dá uma amostra; o campo de busca inteiro recebe o toque |
 
 ## Decisões para o André conferir
 

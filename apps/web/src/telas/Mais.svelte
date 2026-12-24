@@ -7,6 +7,7 @@
   import { apagarTudo, exportar, importar, validarCopia, type Copia } from '../lib/armazenamento.ts';
   import { salvarArquivo } from '../lib/plataforma.ts';
   import { mudarPreferencia, pref, recarregarPreferencias } from '../lib/preferencias.svelte.ts';
+  import { sentir, vibrar } from '../lib/sensacao.ts';
   import { inicio } from '../lib/inicio.svelte.ts';
 
   let arquivo: HTMLInputElement;
@@ -109,12 +110,12 @@
       <label class="linha-config">
         <Icone nome="volume" />
         <span class="linha-texto"><span class="linha-titulo">Sons</span><span class="linha-descricao">Sons curtos nas peças, nos erros e no fim da partida</span></span>
-        <input class="interruptor" type="checkbox" role="switch" checked={pref.som} onchange={(e) => mudarPreferencia('som', e.currentTarget.checked)}>
+        <input class="interruptor" type="checkbox" role="switch" checked={pref.som} onchange={(e) => { mudarPreferencia('som', e.currentTarget.checked); sentir('peca'); }}>
       </label>
       <label class="linha-config">
         <Icone nome="device-mobile-vibration" />
         <span class="linha-texto"><span class="linha-titulo">Vibração</span><span class="linha-descricao">Ao tocar, encaixar peças, errar e vencer</span></span>
-        <input class="interruptor" type="checkbox" role="switch" checked={pref.vibrar} onchange={(e) => mudarPreferencia('vibrar', e.currentTarget.checked)}>
+        <input class="interruptor" type="checkbox" role="switch" checked={pref.vibrar} onchange={(e) => { mudarPreferencia('vibrar', e.currentTarget.checked); vibrar(40); }}>
       </label>
     </div>
   </section>

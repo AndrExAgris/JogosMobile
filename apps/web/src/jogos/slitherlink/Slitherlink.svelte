@@ -3,10 +3,11 @@
   import { Icone } from '@ja/ui';
   import { sementeNova } from '@ja/contrato';
   import { casasComErro, lados, nArestas, pontas, resolveu, TAMANHO, type NivelSlither, type Slither } from '@ja/nucleo-grade/slitherlink';
+  import { trajeto } from '../../lib/jogo/trajeto.ts';
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
-  import { sentir, vibrar } from '../../lib/sensacao.ts';
+  import { vibrar } from '../../lib/sensacao.ts';
 
   interface Estado { marcas: number[] }
   const s = new Sessao<Slither, Estado>('slitherlink', { venceu: (q, e) => resolveu(q, e.marcas) });
@@ -53,6 +54,8 @@
   // Gestos: toque alterna a linha; segurar marca X; arrastar desenha de ponto em ponto.
   let svg = $state<SVGSVGElement>();
   let gesto: { id: number; x: number; y: number; ponto: number; modo: null | 1 | 0; arrastou: boolean; segurou: boolean; timer: ReturnType<typeof setTimeout> } | null = null;
+  /** Onde o dedo estava no evento anterior (na unidade do desenho). */
+  let dedo: [number, number] = [0, 0];
   function local(ev: PointerEvent) {
     const r = svg!.getBoundingClientRect();
     const k = (q!.l * U + 2 * M) / r.width;
@@ -84,6 +87,7 @@
     if (!q || !e || s.terminou || gesto) return;
     const { x, y } = local(ev);
     svg!.setPointerCapture(ev.pointerId);
+    dedo = [x, y];
     const g = {
       id: ev.pointerId, x, y, ponto: pontoPerto(x, y), modo: null as null | 1 | 0, arrastou: false, segurou: false,
       timer: setTimeout(() => {
@@ -96,8 +100,14 @@
     gesto = g;
   }
   function mover(ev: PointerEvent) {
-    if (!gesto || ev.pointerId !== gesto.id || !q || !e) return;
+    if (!gesto || ev.pointerId !== gesto.id) return;
     const { x, y } = local(ev);
+    const pontos = trajeto(...dedo, x, y, U / 4);
+    dedo = [x, y];
+    for (const [px, py] of pontos) passar(px, py);
+  }
+  function passar(x: number, y: number) {
+    if (!gesto || !q || !e) return;
     if (!gesto.arrastou && Math.hypot(x - gesto.x, y - gesto.y) < U * 0.3) return;
     if (!gesto.arrastou) { gesto.arrastou = true; clearTimeout(gesto.timer); if (gesto.ponto < 0) gesto.ponto = pontoPerto(gesto.x, gesto.y); }
     const p = pontoPerto(x, y);
@@ -121,7 +131,6 @@
     }
     gesto = null;
   }
-  $effect(() => { if (s.terminou === 'vitoria') sentir('vitoria'); });
 
   function limparX() {
     if (!e) return;
