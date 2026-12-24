@@ -67,3 +67,21 @@ describe('canastra', () => {
     }
   }, 60000);
 });
+
+describe('canastra: fim da mão entre computadores', () => {
+  it('a mesma carta não fica circulando pelo lixo para sempre', () => {
+    // Partidas que travavam até 24/12/2026.
+    for (const i of [518, 616, 1200]) {
+      let x = i + 1;
+      const rnd = () => { x = (x * 1103515245 + 12345) & 0x7fffffff; return x / 0x7fffffff; };
+      let e = novaCanastra(`k${i}`), n = 0;
+      while (e.vencedor === null && n < 5000) { const r = aplicarCanastra(e, e.vez, jogadaCanastra(e, e.vez, 'medio', rnd)); if (typeof r === 'string') throw new Error(r); e = r; n++; }
+      expect(e.vencedor).not.toBeNull();
+    }
+    // Uma carta na mão de cada um e outra no lixo, que encaixa num jogo mas não pode ser a última: compra do monte.
+    const c = (id: number, n: number, v: number) => ({ id, n, v });
+    const base = novaCanastra('x');
+    const e = { ...base, vez: 0, maos: [[c(1, 1, 6)], [c(2, 1, 9)], [c(3, 1, 10)], [c(4, 1, 11)]], lixo: [c(5, 3, 6)], mortos: [], jogos: [[{ cartas: [c(6, 3, 3), c(7, 3, 4), c(8, 3, 5)], suja: false }], []] } as unknown as typeof base;
+    expect(jogadaCanastra(e, 0, 'medio', () => 0).tipo).toBe('comprar');
+  });
+});

@@ -311,7 +311,12 @@ export function jogadaCanastra(e: EstadoCanastra, assento: number, nivel: NivelC
     if (!e.lixo.length) return { tipo: 'comprar' };
     if (nivel === 'facil' && rnd() < 0.6) return e.lixo.length >= 3 && rnd() < 0.3 ? { tipo: 'lixo' } : { tipo: 'comprar' };
     const util = e.lixo.filter((c) => meus.some((j) => arrumar([...j.cartas, c])) || novosJogos([...mao, c], false).some((g) => g.includes(c))).length;
-    if (util >= 1 && (e.lixo.length <= 6 || util >= 2)) return { tipo: 'lixo' };
+    if (util >= 1 && (e.lixo.length <= 6 || util >= 2)) {
+      // Só vale se der para baixar algo já nesta vez. Sem isto, no fim da mão, todos com uma carta, a mesma carta
+      // ia do lixo para a mão e de volta, de jogador em jogador, sem nunca acabar (24/12/2026).
+      const depois = aplicarCanastra(e, assento, { tipo: 'lixo' });
+      if (typeof depois !== 'string' && jogadaCanastra(depois, assento, nivel, rnd).tipo !== 'descartar') return { tipo: 'lixo' };
+    }
     if (nivel === 'dificil' && e.lixo.length >= 5 && mao.length <= 8) return { tipo: 'lixo' };
     return { tipo: 'comprar' };
   }
