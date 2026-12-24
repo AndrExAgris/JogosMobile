@@ -2,8 +2,10 @@
   import { onDestroy, onMount } from 'svelte';
   import { criarAleatorio, sementeNova } from '@ja/contrato';
   import { NIVEIS_CACA, ajustarFim, gerarCaca, marcar, quantasAchadas, segmento, venceu, type EstadoCaca, type NivelCaca } from '@ja/nucleo-palavras/caca';
+  import { Icone } from '@ja/ui';
   import Casca from '../../lib/jogo/Casca.svelte';
   import Status from '../../lib/jogo/Status.svelte';
+  import { DicaPedida } from '../../lib/jogo/dicaCasas.svelte.ts';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { sentir } from '../../lib/sensacao.ts';
   import { temasCaca } from './banco.ts';
@@ -20,6 +22,7 @@
     'Arraste o dedo da primeira à última letra da palavra (ou da última à primeira). Também dá para tocar na primeira letra e depois na última.',
     'As palavras se cruzam e dividem letras. Fácil: para a direita, para baixo e na diagonal descendo. Médio: também de trás para a frente na linha e na coluna e na diagonal subindo. Difícil: em qualquer direção, com várias ao contrário e começos de palavras espalhados para enganar.',
     'Cada palavra da lista aparece uma vez só, e nenhuma outra palavra do tema está escondida na grade.',
+    'Travou? A dica marca a primeira letra de uma palavra que falta.',
   ];
 
   const e = $derived(s.estado);
@@ -102,6 +105,13 @@
   });
   const marcadas = $derived(new Set(selecao ?? []));
 
+  const dica = new DicaPedida(() => s.estado);
+  function pedirDica() {
+    if (!e || s.terminou) return;
+    const k = e.achadas.findIndex((v) => !v);
+    aviso = '';
+    if (k >= 0) dica.mostrar(e.palavras[k].casas[0], `${e.palavras[k].texto} começa na letra marcada.`);
+  }
   onMount(() => s.carregar());
   onDestroy(() => s.destruir());
 </script>
@@ -111,13 +121,16 @@
   {#snippet faixa()}
     {#if e}<span class="ja-placar-item"><span class="ja-numero">{quantasAchadas(e)}</span> de {e.palavras.length}</span>{/if}
   {/snippet}
+  {#snippet rodape()}
+    <button class="botao" type="button" disabled={!!s.terminou} onclick={pedirDica}><Icone nome="bulb" /><span>Dica</span></button>
+  {/snippet}
   {#if e}
     <div class="ja-centro">
       <div class="ja-caca" style="--n:{e.lado}">
         <div class="ja-caca-grade" bind:this={grade} role="grid" aria-label="Grade de letras" tabindex="-1"
           onpointerdown={apertar} onpointermove={mover} onpointerup={soltar} onpointercancel={cancelar}>
           {#each e.grade as letra, i (i)}
-            <span class="ja-caca-letra" role="gridcell" data-sel={marcadas.has(i) || undefined}>{letra}</span>
+            <span class="ja-caca-letra" role="gridcell" data-sel={marcadas.has(i) || undefined} data-dica={dica.casa === i || undefined}>{letra}</span>
           {/each}
           <svg class="ja-caca-tracos" viewBox="0 0 {e.lado} {e.lado}" aria-hidden="true">
             {#each e.palavras as p, k (p.letras)}
@@ -143,7 +156,7 @@
           <li data-achada={e.achadas[k] || undefined}>{p.texto}</li>
         {/each}
       </ul>
-      <Status texto={aviso} />
+      <Status texto={aviso || dica.texto} />
     </div>
   {/if}
 </Casca>

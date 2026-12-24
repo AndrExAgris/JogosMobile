@@ -7,9 +7,11 @@
   import EntradaLetras from '../../lib/jogo/EntradaLetras.svelte';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
   import { dicasDeCruzada } from '../../lib/banco.ts';
+  import { avisar } from '../../lib/aviso.svelte.ts';
+  import { sentir } from '../../lib/sensacao.ts';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
 
-  interface Estado { letras: Record<string, string>; verificar: boolean }
+  interface Estado { letras: Record<string, string>; verificar: boolean; reveladas?: string[] }
   const s = new Sessao<Cruzada, Estado>('cruzadas');
   const OPCOES = [
     { id: 'p', titulo: 'Fácil', descricao: 'Cerca de 8 palavras' },
@@ -51,6 +53,7 @@
   const COMO = [
     'Preencha a grade com as respostas das dicas. Respostas sem acento nem cedilha.',
     'Toque numa casa para escolher a palavra (toque de novo para trocar entre horizontal e vertical) e digite no teclado do celular (ele abre ao tocar numa casa). A dica da palavra escolhida aparece acima do teclado; as setas dos lados dela (ou o Enter do teclado) passam para a palavra anterior ou a próxima, em ordem de número.',
+    'Travou? O botão da lâmpada põe a letra certa na casa escolhida (as reveladas ficam em azul). Na lista de todas as dicas, toque numa para ir até a palavra.',
     'Verificar, no alto, marca as letras erradas enquanto estiver ligado. As grades densas, no estilo de jornal, têm casas pretas e quase toda letra pertence a duas palavras. As dicas vêm do Wikcionário (CC BY-SA).',
   ];
   let sel = $state<{ x: number; y: number; horizontal: boolean } | null>(null);
@@ -98,8 +101,37 @@
       const nx = sel.x + (e.horizontal ? 1 : 0), ny = sel.y + (e.horizontal ? 0 : 1);
       if (sol.has(`${nx},${ny}`) && naEntradaPos(e, nx, ny)) sel = { ...sel, x: nx, y: ny, horizontal: e.horizontal };
     }
+    const cheiaAntes = gradeCheia(s.estado.letras);
     s.mudar({ ...s.estado, letras }, false);
-    if ([...sol.entries()].every(([pos, letra]) => letras[pos] === letra)) void s.terminar('vitoria');
+    conferir(letras, cheiaAntes);
+  }
+  const gradeCheia = (l: Record<string, string>) => [...sol.keys()].every((k) => l[k]);
+  function conferir(letras: Record<string, string>, cheiaAntes: boolean) {
+    if ([...sol.entries()].every(([pos, letra]) => letras[pos] === letra)) { void s.terminar('vitoria'); return; }
+    if (!cheiaAntes && gradeCheia(letras) && !s.estado?.verificar) avisar('Grade cheia, mas alguma letra está errada. Verificar mostra qual.');
+  }
+  /** Põe a letra certa na casa escolhida; se ela já está certa, na primeira que falta na palavra. */
+  function revelar() {
+    if (!s.estado || s.terminou) return;
+    const e = entradaAtual;
+    if (!e || !sel) { avisar('Escolha antes a casa ou a palavra.'); return; }
+    const { letras, reveladas = [] } = s.estado;
+    const casas = Array.from({ length: e.palavra.length }, (_, k) => (e.horizontal ? `${e.x + k},${e.y}` : `${e.x},${e.y + k}`));
+    const alvo = [`${sel.x},${sel.y}`, ...casas].find((k) => letras[k] !== sol.get(k));
+    if (!alvo) { avisar('Esta palavra já está certa.'); return; }
+    const [x, y] = alvo.split(',').map(Number);
+    sel = { ...sel, x, y };
+    const novas = { ...letras, [alvo]: sol.get(alvo)! };
+    const cheiaAntes = gradeCheia(letras);
+    sentir('peca');
+    s.mudar({ ...s.estado, letras: novas, reveladas: [...reveladas, alvo] }, false);
+    conferir(novas, cheiaAntes);
+  }
+  /** Da lista de dicas direto para a palavra na grade. */
+  function irParaEntrada(e: Entrada) {
+    sel = { x: e.x, y: e.y, horizontal: e.horizontal };
+    entrada?.novoCampo();
+    mostrarSelecionada();
   }
   /** Ordem fixa das palavras: pelo número; no mesmo número, a horizontal antes. */
   const ordem = $derived([...(s.quebra?.entradas ?? [])].sort((a, b) => a.numero - b.numero || Number(b.horizontal) - Number(a.horizontal)));
@@ -141,7 +173,7 @@
 
 <svelte:window onkeydown={aoTeclado} />
 
-<Casca sessao={s} titulo="Palavras Cruzadas" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} semDesfazer tituloEscolha="Nível" tituloExtras="Grade" resumoExtras={densa ? 'Densa' : 'Livre'}>
+<Casca sessao={s} titulo="Palavras Cruzadas" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} semDesfazer textoFim={s.estado?.reveladas?.length ? `${s.estado.reveladas.length} ${s.estado.reveladas.length === 1 ? 'letra revelada' : 'letras reveladas'}.` : undefined} tituloEscolha="Nível" tituloExtras="Grade" resumoExtras={densa ? 'Densa' : 'Livre'}>
   {#snippet depoisDaEscolha()}
     <label class="ja-regra">
       <span class="escolha"><input type="checkbox" bind:checked={densa} /></span>
@@ -162,7 +194,7 @@
             {const k = $derived(`${x},${y}`)}
             {#if sol.has(k)}
               {const l = $derived(s.estado.letras[k])}
-              <button type="button" class="ja-grade-casa ja-cruz-casa" data-selecionada={(sel?.x === x && sel?.y === y) || undefined} data-relacionada={naEntrada(x, y) || undefined} data-erro={(s.estado.verificar && l && l !== sol.get(k)) || undefined} aria-label="Casa {x + 1}, {y + 1}{l ? `, ${l}` : ''}" onpointerdown={(ev) => entrada?.manterFoco(ev)} onclick={() => tocar(x, y)}>
+              <button type="button" class="ja-grade-casa ja-cruz-casa" data-revelada={(s.estado.reveladas?.includes(k) && l === sol.get(k)) || undefined} data-selecionada={(sel?.x === x && sel?.y === y) || undefined} data-relacionada={naEntrada(x, y) || undefined} data-erro={(s.estado.verificar && l && l !== sol.get(k)) || undefined} aria-label="Casa {x + 1}, {y + 1}{l ? `, ${l}` : ''}" onpointerdown={(ev) => entrada?.manterFoco(ev)} onclick={() => tocar(x, y)}>
                 {#if numeroEm.has(k)}<span class="ja-cruz-num">{numeroEm.get(k)}</span>{/if}
                 <span class="ja-cruz-letra">{(l ?? '').toUpperCase()}</span>
               </button>
@@ -181,6 +213,7 @@
           <p class="ja-cruz-dica">
             {#if entradaAtual}<strong>{entradaAtual.numero}{entradaAtual.horizontal ? 'H' : 'V'} ({entradaAtual.palavra.length})</strong> {entradaAtual.dica}{:else}Toque numa casa para ver a dica.{/if}
           </p>
+          <button class="botao botao-icone" type="button" aria-label="Revelar uma letra" onpointerdown={(ev) => entrada?.manterFoco(ev)} onclick={revelar}><Icone nome="bulb" /></button>
           <button class="botao botao-icone" type="button" aria-label="Próxima palavra" onpointerdown={(ev) => entrada?.manterFoco(ev)} onclick={() => irPara(1)}><Icone nome="chevron-right" /></button>
         </div>
         <EntradaLetras bind:this={entrada} aoTecla={digitar} rotulo="Letras da palavra escolhida" />
@@ -190,7 +223,7 @@
       <summary>Todas as dicas</summary>
       {#each [true, false] as h (h)}
         <h3 class="ui-subtitulo">{h ? 'Horizontais' : 'Verticais'}</h3>
-        <ol>{#each c.entradas.filter((e) => e.horizontal === h).sort((a, b) => a.numero - b.numero) as e (e.numero + e.palavra)}<li value={e.numero}>{e.dica} ({e.palavra.length})</li>{/each}</ol>
+        <ol>{#each c.entradas.filter((e) => e.horizontal === h).sort((a, b) => a.numero - b.numero) as e (e.numero + e.palavra)}<li value={e.numero}><button class="ja-cruz-ir" type="button" disabled={!!s.terminou} onclick={() => irParaEntrada(e)}>{e.dica} ({e.palavra.length})</button></li>{/each}</ol>
       {/each}
     </details>
   {/if}
