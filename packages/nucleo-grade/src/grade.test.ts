@@ -35,6 +35,16 @@ describe('akari', () => {
       expect(contarSolucoesAkari(q)).toBe(1);
     }
   }, 30000);
+  it('conta soluções: várias, nenhuma e única', () => {
+    const L = LIVRE;
+    // Uma casa de lado: acende sozinha. 2 × 2 livre: qualquer diagonal serve.
+    expect(contarSolucoesAkari({ largura: 1, altura: 1, casas: [L] })).toBe(1);
+    expect(contarSolucoesAkari({ largura: 2, altura: 2, casas: [L, L, L, L] }, 10)).toBe(2);
+    expect(contarSolucoesAkari({ largura: 2, altura: 2, casas: [4, L, L, L] })).toBe(0);
+  });
+  it('14×14 sai com solução única', () => {
+    for (const s of ['a', 'b', 'c', 'd']) expect(contarSolucoesAkari(gerarAkari(14, 14, s))).toBe(1);
+  }, 30000);
   it('10×10 também', () => {
     const q = gerarAkari(10, 10, 'grande');
     expect(analisar(q, new Set(q.solucao)).resolvido).toBe(true);

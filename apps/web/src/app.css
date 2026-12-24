@@ -1065,7 +1065,7 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
   /* As pistas da esquerda ficam numa coluna; à direita, uma coluna vazia do mesmo
      tamanho que encolhe quando falta espaço: a grade fica no centro sempre que cabe. */
   --tam: min(calc((100vw - 2 * var(--grade-margem-compacta)) / (var(--l) + var(--pl))), 46px);
-  width: 100%; display: grid; justify-content: center;
+  width: 100%; box-sizing: border-box; padding-inline: var(--grade-margem-compacta); display: grid; justify-content: center;
   grid-template-columns: calc(var(--pl) * var(--tam)) calc(var(--l) * var(--tam)) minmax(0, calc(var(--pl) * var(--tam)));
   grid-template-rows: calc(var(--pc) * var(--tam)) auto;
   user-select: none; -webkit-user-select: none; touch-action: none;
@@ -1876,7 +1876,7 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 .ja-escala-acoes { display: flex; flex-direction: column; gap: var(--e-2); }
 
 /* Pistas de Cor (13/12/2026). */
-.ja-cores { display: grid; grid-template-columns: 16px repeat(var(--colunas), minmax(0, 1fr)); gap: 2px; width: 100%; max-width: min(100%, calc((var(--altura-tela, 100dvh) - 300px) * var(--colunas) / var(--linhas) + 18px)); margin-inline: auto; touch-action: manipulation; }
+.ja-cores { display: grid; grid-template-columns: 16px repeat(var(--colunas), minmax(0, 1fr)); gap: 2px; width: 100%; max-width: min(100%, calc((var(--altura-tela, 100dvh) - 328px) * var(--colunas) / var(--linhas) + 18px)); margin-inline: auto; touch-action: manipulation; }
 .ja-cores-rotulo { display: grid; place-items: center; font: 600 10px/1 var(--font-interface); color: var(--texto-2); }
 .ja-cores-casa { position: relative; aspect-ratio: 1; min-width: 0; padding: 0; border: 0; border-radius: 3px; cursor: pointer; }
 .ja-cores-casa:disabled { cursor: default; opacity: 1; }
@@ -1963,11 +1963,12 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 
 /* Arcade (14/12/2026): campo em canvas, aviso por cima e controles logo abaixo. */
 .ja-arcade { display: flex; flex-direction: column; align-items: center; gap: var(--e-3); width: 100%; }
-.ja-arcade-tela { display: block; width: 100%; height: 100%; border-radius: var(--raio-painel); touch-action: none; background: var(--superficie); box-shadow: inset 0 0 0 2px var(--borda); }
+/* Fora do fluxo: dentro dele, o tamanho interno do desenho podia esticar o campo e sobrar uma faixa vazia embaixo. */
+.ja-arcade-tela { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border-radius: var(--raio-painel); touch-action: none; background: var(--superficie); box-shadow: inset 0 0 0 2px var(--borda); }
 .ja-arcade-pausa { flex: none; }
 .ja-arcade-aviso { position: absolute; left: 50%; top: 50%; translate: -50% -50%; pointer-events: none; white-space: nowrap; padding: 6px 12px; border-radius: var(--raio-controle); background: color-mix(in oklab, var(--fundo) 85%, transparent); font: 600 15px/20px var(--font-interface); color: var(--texto); }
 .ja-arcade-recorde { color: var(--texto-2); font: 500 14px/1 var(--font-interface); align-self: center; }
-.ja-cobra-campo { --w: min(calc(100vw - 2 * var(--grade-margem-compacta)), calc((var(--altura-tela, 100dvh) - 360px) * 15 / 19), 460px); position: relative; width: var(--w); aspect-ratio: 15 / 19; }
+.ja-cobra-campo { --w: min(calc(100vw - 2 * var(--grade-margem-compacta)), calc((var(--altura-tela, 100dvh) - 376px) * 15 / 19), 460px); position: relative; width: var(--w); aspect-ratio: 15 / 19; }
 .ja-rodinha { position: relative; width: 168px; height: 168px; flex: none; border-radius: 50%; background: var(--superficie); box-shadow: var(--sombra-relevo), inset 0 0 0 2px var(--borda); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .ja-rodinha[data-desabilitada] { opacity: 0.5; }
 .ja-rodinha-seta { position: absolute; display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--raio-controle); color: var(--texto-2); pointer-events: none; }

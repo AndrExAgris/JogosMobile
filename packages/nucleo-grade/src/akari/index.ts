@@ -81,53 +81,71 @@ export function analisar(q: QuebraAkari, lampadas: Set<number>, marcas: Set<numb
   return { iluminadas, conflitos, paredesErradas, paredesCertas, resolvido: numerosOk && conflitos.size === 0 && iluminadas.size === livres };
 }
 
-/** Conta soluções até `limite` (backtracking com segmentos e paredes numeradas). */
+/**
+ * Conta soluções até `limite`. Antes de cada tentativa, segue as deduções obrigatórias (parede completa, parede
+ * que precisa de todas as vizinhas, casa que só pode ser iluminada de um lugar); só depois escolhe, começando
+ * pela casa apagada com menos opções. Passou do prazo, responde `limite` (não dá para afirmar que é única).
+ */
 export function contarSolucoesAkari(q: QuebraAkari, limite = 2, prazo = Date.now() + 2000): number {
   const { largura: w, altura: h, casas } = q;
-  const n = w * h;
-  const livres = casas.map((v, i) => (v === LIVRE ? i : -1)).filter((i) => i >= 0);
-  const alc = new Map<number, number[]>();
-  for (const i of livres) alc.set(i, alcance(q, i));
-  const estado = new Int8Array(n); // 0 indefinido, 1 lâmpada, 2 sem lâmpada
-  const luz = new Int16Array(n);
-  const numeradas = casas.map((v, i) => (v >= 0 && v <= 4 ? i : -1)).filter((i) => i >= 0);
-  const viz = new Map<number, number[]>();
-  for (const p of numeradas) viz.set(p, vizinhos4(w, h, p).filter((c) => casas[c] === LIVRE));
-  let total = 0;
+  const livres: number[] = [], numeradas: number[] = [];
+  casas.forEach((v, i) => { if (v === LIVRE) livres.push(i); else if (v >= 0 && v <= 4) numeradas.push(i); });
+  const alc: number[][] = casas.map((v, i) => (v === LIVRE ? alcance(q, i) : []));
+  const viz = numeradas.map((p) => vizinhos4(w, h, p).filter((c) => casas[c] === LIVRE));
+  // 0 pode receber lâmpada, 1 lâmpada, 2 não pode (iluminada por outra ou descartada).
+  let estado = new Int8Array(w * h);
+  let luz = new Uint8Array(w * h);
+  let total = 0, passos = 0;
 
-  const ok = (): boolean => {
-    for (const p of numeradas) {
-      let l = 0, und = 0;
-      for (const c of viz.get(p)!) { if (estado[c] === 1) l++; else if (estado[c] === 0 && luz[c] === 0) und++; }
-      if (l > casas[p] || l + und < casas[p]) return false;
-    }
-    // Toda casa apagada precisa ter alguma candidata ainda possível.
-    for (const i of livres) {
-      if (luz[i] > 0) continue;
-      if (!alc.get(i)!.some((c) => estado[c] === 0 && luz[c] === 0)) return false;
+  const acender = (i: number) => {
+    for (const c of alc[i]) { luz[c] = 1; estado[c] = 2; }
+    estado[i] = 1;
+  };
+  /** Aplica as deduções até não sobrar nenhuma; falso quando dá contradição. */
+  const deduzir = (): boolean => {
+    for (let mudou = true; mudou;) {
+      mudou = false;
+      for (let k = 0; k < numeradas.length; k++) {
+        const v = casas[numeradas[k]];
+        let postas = 0, abertas = 0;
+        for (const c of viz[k]) { if (estado[c] === 1) postas++; else if (estado[c] === 0) abertas++; }
+        if (postas > v || postas + abertas < v) return false;
+        if (!abertas) continue;
+        if (postas === v) { for (const c of viz[k]) if (estado[c] === 0) estado[c] = 2; mudou = true; }
+        else if (postas + abertas === v) {
+          for (const c of viz[k]) if (estado[c] === 0) acender(c);
+          mudou = true;
+        }
+      }
+      for (const i of livres) {
+        if (luz[i]) continue;
+        let opcoes = 0, unica = -1;
+        for (const c of alc[i]) if (estado[c] === 0) { unica = c; if (++opcoes > 1) break; }
+        if (!opcoes) return false;
+        if (opcoes === 1) { acender(unica); mudou = true; }
+      }
     }
     return true;
   };
-
-  const rec = (k: number): boolean => {
-    if (Date.now() > prazo) throw new Error('prazo');
-    if (k === livres.length) {
-      if (livres.every((i) => luz[i] > 0) && ok()) { total++; return total >= limite; }
-      return false;
+  const buscar = (): boolean => {
+    if ((++passos & 63) === 0 && Date.now() > prazo) throw new Error('prazo');
+    if (!deduzir()) return false;
+    let melhor = -1, menos = Infinity;
+    for (const i of livres) {
+      if (luz[i]) continue;
+      let opcoes = 0, uma = -1;
+      for (const c of alc[i]) if (estado[c] === 0) { opcoes++; uma = c; }
+      if (opcoes < menos) { menos = opcoes; melhor = uma; }
     }
-    const i = livres[k];
-    if (luz[i] === 0) {
-      estado[i] = 1;
-      for (const c of alc.get(i)!) luz[c]++;
-      if (ok() && rec(k + 1)) return true;
-      for (const c of alc.get(i)!) luz[c]--;
-    }
-    estado[i] = 2;
-    if (ok() && rec(k + 1)) { estado[i] = 0; return true; }
-    estado[i] = 0;
-    return false;
+    if (melhor < 0) return ++total >= limite; // tudo aceso e as paredes conferidas pela dedução
+    const e = estado.slice(), l = luz.slice();
+    acender(melhor);
+    if (buscar()) return true;
+    estado = e; luz = l;
+    estado[melhor] = 2;
+    return buscar();
   };
-  try { rec(0); } catch { return limite; }
+  try { buscar(); } catch { return limite; }
   return total;
 }
 
@@ -151,7 +169,7 @@ export function gerarAkari(largura: number, altura: number, semente: string): Qu
     // Todas as paredes recebem número; depois tiramos os que não fazem falta.
     for (let i = 0; i < n; i++) if (casas[i] === PAREDE) casas[i] = vizinhos4(largura, altura, i).filter((c) => lampadas.has(c)).length;
     if (contarSolucoesAkari(q) !== 1) {
-      if (tentativa < 40) continue;
+      if (tentativa < 600) continue;
     }
     for (const i of a.embaralhar(casas.map((_, i) => i).filter((i) => casas[i] >= 0 && casas[i] <= 4))) {
       const v = casas[i];

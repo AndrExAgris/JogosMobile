@@ -19,6 +19,9 @@ Tag de retorno: `pre-melhorias`. Ferramentas da sessão (fora do repositório): 
 | Batalha Naval | Corrigido: fechar o app logo depois de um tiro na água deixava a partida guardada parada para sempre |
 | Quatro em Linha, Reversi, Go | Peça cai, peça vira, último lance marcado; Go explica por que um lance não vale |
 | Dado Mentiroso, Gamão | Nomes iguais em toda a tela ("PC 1"); fim do Gamão sem som dobrado |
+| Akari | Difícil gera em 12 ms (antes 1,7 s na mediana, 3,9 s no pior) e sempre com solução única (antes, às vezes não) |
+| Nonograma, Pistas de Cor | Margem da esquerda das pistas; tela sem rolagem de 12 px |
+| Cobrinha, Despenca | Corrigido: o campo às vezes esticava, com uma faixa vazia embaixo e rolagem na tela |
 
 ## Decisões para o André conferir
 
@@ -32,3 +35,5 @@ Resto do catálogo, estatísticas, multiplayer, site.
 ## Sugestões grandes (não feitas)
 
 ## Tentado e desfeito
+
+- Slitherlink: parar a busca assim que o laço fecha. Só 6% mais rápido (304 → 285 ms); não valeu a mudança.
