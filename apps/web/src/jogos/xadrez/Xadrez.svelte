@@ -4,6 +4,9 @@
   import Casca from '../../lib/jogo/Casca.svelte';
   import Mesa from '../../lib/jogo/Mesa.svelte';
   import { deslizarPecas } from '../../lib/jogo/deslize.svelte.ts';
+  import { arrastarPeca } from '../../lib/jogo/arrastarPeca.ts';
+  import { avisar } from '../../lib/aviso.svelte.ts';
+  import { sentir } from '../../lib/sensacao.ts';
   import Dialogo from '../../lib/jogo/Dialogo.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { usarComputador } from '../../lib/jogo/computador.svelte.ts';
@@ -18,7 +21,8 @@
     'Dois jogadores no mesmo aparelho, com o celular deitado na mesa: brancas embaixo, pretas em cima, e cada um tem o seu lado da tela virado para si. As brancas começam. Toque numa peça e depois na casa de destino; os pontos mostram os lances possíveis.',
     'Valem todas as regras: roque (mova o rei duas casas), en passant, promoção do peão, xeque-mate, afogamento, material insuficiente, 50 lances sem captura nem lance de peão e a mesma posição três vezes.',
   ];
-  const deslizar = deslizarPecas<string>({ casas: () => s.estado?.casas, lado: (p) => p === p.toUpperCase() });
+  const deslizar = deslizarPecas<string>({ casas: () => s.estado?.casas, lado: (p) => p === p.toUpperCase(), parado: () => arrasto.soltou() });
+  const arrasto = arrastarPeca({ pode: (k) => !!s.estado && !s.terminou && !(ia && s.estado.vez === 'p') && corDe(s.estado.casas[k]) === s.estado.vez, pegar: (k) => (selecionada = k), soltar: (k) => tocar(k) });
   let selecionada = $state(-1);
   const OPCOES = [...opcoesIA('Você de brancas contra o computador'), { id: '2', titulo: 'Dois jogadores', descricao: 'No mesmo aparelho' }];
   const ia = $derived(s.quebra?.ia);
@@ -55,11 +59,16 @@
     const n = jogarXadrez(s.estado, l);
     selecionada = -1;
     s.mudar(n);
+    if (!n.fim && emXeque(n)) sentir('vez');
     if (n.fim) void s.terminar(!n.fim.vencedor ? 'empate' : ia && n.fim.vencedor === 'p' ? 'derrota' : 'vitoria');
   }
   function tocar(i: number) {
     if (!s.estado || s.terminou || (ia && s.estado.vez === 'p')) return;
-    if (corDe(s.estado.casas[i]) === s.estado.vez) { selecionada = selecionada === i ? -1 : i; return; }
+    if (corDe(s.estado.casas[i]) === s.estado.vez) {
+      selecionada = selecionada === i ? -1 : i;
+      if (selecionada === i && !lances.some((l) => l.de === i)) avisar(xeque >= 0 ? 'Xeque: essa peça não protege o rei.' : 'Essa peça não tem lance agora.');
+      return;
+    }
     const ls = destinos.filter((l) => l.para === i);
     if (!ls.length) { selecionada = -1; return; }
     if (ls.length > 1) { promocao = ls; return; }
@@ -70,17 +79,22 @@
   onDestroy(() => s.destruir());
 </script>
 
+{#snippet tomadas(j: number)}
+  <div class="ja-xadrez-capturadas" data-solta={ia ? '' : undefined} role="img" aria-label="Peças tomadas {ia ? (j ? 'pelo computador' : 'por você') : ''}: {capturadas[j].length}">
+    {#each capturadas[j] as p, k (k)}<img class="ja-peca-mini" src={img(p)} alt="" />{/each}
+  </div>
+{/snippet}
+
 <Casca sessao={s} titulo="Xadrez" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} aoDesfazer={pc.desfazer} tituloEscolha="Quem joga?" tituloFim={textoFim} textoFim="" semRelogio semDesfazer={mesa}>
   {#if s.estado}
     <Mesa ativa={mesa} nomes={ia ? ['Você (brancas)', 'Computador'] : ['Brancas', 'Pretas']} vez={s.terminou ? -1 : s.estado.vez === 'b' ? 0 : 1} pensando={pc.pensando}
       status={xeque >= 0 && !s.terminou ? 'Xeque!' : ''} aoDesfazer={pc.desfazer} podeDesfazer={s.podeDesfazer && !s.terminou}>
       {#snippet lado(j)}
-        <div class="ja-xadrez-capturadas" aria-label="Peças tomadas: {capturadas[j].length}">
-          {#each capturadas[j] as p, k (k)}<img class="ja-peca-mini" src={img(p)} alt="" />{/each}
-        </div>
+        {@render tomadas(j)}
       {/snippet}
+    {#if ia}{@render tomadas(1)}{/if}
     <div class="ja-centro">
-      <div class="ja-tab ja-tab-grade ja-xadrez" style="--ja-colunas:8" {@attach deslizar}>
+      <div class="ja-tab ja-tab-grade ja-xadrez" style="--ja-colunas:8" {@attach deslizar} {@attach arrasto.anexo}>
         {#each ordem as i (i)}
           {const p = $derived(s.estado.casas[i])}
           <button
@@ -99,6 +113,7 @@
         {/each}
       </div>
     </div>
+    {#if ia}{@render tomadas(0)}{/if}
     </Mesa>
   {/if}
 </Casca>
@@ -115,5 +130,6 @@
 
 <style>
   .ja-xadrez-capturadas { display: flex; flex-wrap: wrap; gap: 0; min-height: 22px; }
+  .ja-xadrez-capturadas[data-solta] { width: min(100%, 540px); margin-inline: auto; padding-inline: var(--grade-margem-compacta); box-sizing: border-box; }
   .ja-xadrez-capturadas .ja-peca-mini { width: 22px; height: 22px; margin-right: -4px; }
 </style>

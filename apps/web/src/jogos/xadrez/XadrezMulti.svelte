@@ -4,6 +4,8 @@
   import type { AcaoXadrez } from '@ja/multi/jogos';
   import Status from '../../lib/jogo/Status.svelte';
   import { deslizarPecas } from '../../lib/jogo/deslize.svelte.ts';
+  import { arrastarPeca } from '../../lib/jogo/arrastarPeca.ts';
+  import { avisar } from '../../lib/aviso.svelte.ts';
   import Dialogo from '../../lib/jogo/Dialogo.svelte';
   import type { PropsTabuleiro } from '../../lib/multi/tabuleiros.ts';
 
@@ -13,7 +15,8 @@
 
   let { estado: e, assento, minhaVez, agir }: PropsTabuleiro<EstadoXadrez, EstadoXadrez, AcaoXadrez> = $props();
   const minhaCor = $derived(assento === 1 ? 'p' : 'b');
-  const deslizar = deslizarPecas<string>({ casas: () => e.casas, lado: (p) => p === p.toUpperCase(), posicao: (i) => (minhaCor === 'p' ? 63 - i : i) });
+  const deslizar = deslizarPecas<string>({ casas: () => e.casas, lado: (p) => p === p.toUpperCase(), posicao: (i) => (minhaCor === 'p' ? 63 - i : i), parado: () => arrasto.soltou() });
+  const arrasto = arrastarPeca({ pode: (k) => minhaVez && corDe(e.casas[ordem[k]]) === minhaCor, pegar: (k) => (selecionada = ordem[k]), soltar: (k) => tocar(ordem[k]) });
   let selecionada = $state(-1);
   let promocao = $state<Lance[] | null>(null);
   const lances = $derived(minhaVez ? lancesXadrez(e) : []);
@@ -30,7 +33,11 @@
   }
   function tocar(i: number) {
     if (!minhaVez) return;
-    if (corDe(e.casas[i]) === minhaCor) { selecionada = selecionada === i ? -1 : i; return; }
+    if (corDe(e.casas[i]) === minhaCor) {
+      selecionada = selecionada === i ? -1 : i;
+      if (selecionada === i && !lances.some((l) => l.de === i)) avisar(xeque >= 0 ? 'Xeque: essa peça não protege o rei.' : 'Essa peça não tem lance agora.');
+      return;
+    }
     const ls = destinos.filter((l) => l.para === i);
     if (!ls.length) { selecionada = -1; return; }
     if (ls.length > 1) { promocao = ls; return; }
@@ -41,7 +48,7 @@
 <p class="ja-dica ja-dica-curta">Você joga de {minhaCor === 'b' ? 'brancas' : 'pretas'}</p>
 <Status texto={xeque >= 0 ? (e.vez === minhaCor ? 'Xeque! Proteja o rei.' : 'Xeque!') : ''} />
 <div class="ja-centro">
-  <div class="ja-tab ja-tab-grade ja-xadrez" style="--ja-colunas:8" {@attach deslizar}>
+  <div class="ja-tab ja-tab-grade ja-xadrez" style="--ja-colunas:8" {@attach deslizar} {@attach arrasto.anexo}>
     {#each ordem as i (i)}
       {const p = $derived(e.casas[i])}
       <button type="button" class="ja-tab-casa" data-escura={escura(i) || undefined} data-selecionada={selecionada === i || undefined}

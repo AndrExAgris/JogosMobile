@@ -175,6 +175,9 @@ body { overscroll-behavior: none; overflow-wrap: break-word; }
 .ja-jogador[data-jogador="1"] .ja-jogador-marca { background: var(--primaria); }
 .ja-jogador[data-jogador="2"] .ja-jogador-marca { background: var(--secundaria); }
 .ja-jogador[data-cor] .ja-jogador-marca { background: var(--peca); }
+/* No canto do cartão, fora da linha: dentro dela, o placar quebrava e o tabuleiro pulava a cada lance do computador. */
+.ja-jogador { position: relative; }
+.ja-jogador .ja-pensando { position: absolute; right: 6px; top: 5px; }
 .ja-pensando { display: inline-flex; gap: 3px; align-items: center; flex: none; }
 .ja-pensando span { width: 5px; height: 5px; border-radius: var(--raio-total); background: currentColor; animation: ja-pensar 1s infinite ease-in-out; }
 .ja-pensando span:nth-child(2) { animation-delay: 0.15s; }
@@ -595,6 +598,8 @@ body { overscroll-behavior: none; overflow-wrap: break-word; }
 .ja-tab-casa[data-ultimo][data-escura] { background: color-mix(in oklab, var(--secundaria) 30%, color-mix(in oklab, var(--texto) 18%, var(--superficie))); }
 .ja-tab-casa[data-destaque] .ja-disco { box-shadow: 0 0 0 3px var(--texto); }
 .ja-tab-casa[data-xeque] { background: var(--erro-fundo); }
+/* Damas: com captura obrigatória, as peças que podem capturar ficam contornadas. */
+.ja-tab-casa[data-pode] .ja-disco { outline: 3px solid var(--aviso); outline-offset: 1px; }
 .ja-peca-img { width: 92%; height: 92%; pointer-events: none; }
 .ja-quatro { background: var(--superficie-elevada); gap: 4px; padding: 6px; }
 .ja-quatro .ja-tab-casa { background: transparent; }
@@ -838,6 +843,9 @@ button.ja-termo-letra { cursor: pointer; -webkit-tap-highlight-color: transparen
 .ja-termo-letra[data-cursor] { border-color: var(--texto); border-bottom-width: 5px; }
 /* Cores clássicas do jogo (pedido do André): verde = lugar certo, amarelo = existe em outro lugar */
 .ja-termo-letra[data-marca="certa"] { background: var(--sucesso); color: var(--sucesso-sobre); border-color: var(--sucesso); }
+/* Sem depender só da cor: "existe em outro lugar" tem um ponto no canto. */
+.ja-termo-letra[data-marca] { position: relative; }
+.ja-termo-letra[data-marca="lugar"]::after { content: ""; position: absolute; top: 9%; right: 9%; width: 14%; height: 14%; border-radius: 50%; background: currentColor; }
 .ja-termo-letra[data-marca="lugar"] { background: var(--aviso); color: var(--aviso-sobre); border-color: var(--aviso); }
 .ja-termo-letra[data-marca="nao"] { background: var(--superficie-sutil); color: var(--texto-desabilitado); border-color: var(--superficie-sutil); }
 .ja-teclado-letras { display: flex; flex-direction: column; gap: 6px; padding: var(--e-2) 4px; max-width: 520px; margin-inline: auto; width: 100%; box-sizing: border-box; }

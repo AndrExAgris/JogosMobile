@@ -18,7 +18,7 @@
   ];
   const COMO = [
     'Descubra a palavra de cinco letras. Cada palpite precisa ser uma palavra que existe.',
-    'Depois de cada palpite, as letras mudam de cor: verde é letra certa no lugar certo; amarelo é letra que existe em outro lugar; apagada não existe na palavra.',
+    'Depois de cada palpite, as letras mudam de cor: verde é letra certa no lugar certo; amarelo com um ponto é letra que existe em outro lugar; apagada não existe na palavra.',
     'Toque numa casa da linha atual para escrever nela, em qualquer ordem.',
     'Acentos e cedilha não contam: são preenchidos sozinhos. No Dueto e no Quarteto, cada palpite vale para todas as palavras.',
   ];
@@ -116,7 +116,7 @@
               {#if linhaAtual}
                 <button type="button" class="ja-termo-letra" data-atual data-cursor={cursorDe(e) === ci || undefined} aria-label="Casa {ci + 1}{letra.trim() ? `, ${letra}` : ', vazia'}" onclick={() => irPara(ci)}>{letra.trim()}</button>
               {:else}
-                <span class="ja-termo-letra" data-marca={marcas?.[ci]}>{letra}</span>
+                <span class="ja-termo-letra" data-marca={marcas?.[ci]}>{letra}{#if marcas}<span class="sr-only">{marcas[ci] === 'certa' ? ', certa' : marcas[ci] === 'lugar' ? ', em outro lugar' : ', não tem'}</span>{/if}</span>
               {/if}
             {/each}
           {/each}

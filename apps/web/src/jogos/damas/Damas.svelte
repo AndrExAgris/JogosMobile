@@ -4,6 +4,8 @@
   import { contarDamas, jogarDamas, lancesDamas, novasDamas, type EstadoDamas } from '@ja/nucleo-tabuleiro/damas';
   import Casca from '../../lib/jogo/Casca.svelte';
   import { deslizarPecas } from '../../lib/jogo/deslize.svelte.ts';
+  import { arrastarPeca } from '../../lib/jogo/arrastarPeca.ts';
+  import { avisar } from '../../lib/aviso.svelte.ts';
   import Mesa from '../../lib/jogo/Mesa.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { usarComputador } from '../../lib/jogo/computador.svelte.ts';
@@ -36,7 +38,8 @@
     if (n.vencedor) void s.terminar(ia && n.vencedor === 2 ? 'derrota' : 'vitoria');
     else if (soDamas >= LIMITE_SO_DAMAS) void s.terminar('empate');
   }
-  const deslizar = deslizarPecas<number>({ casas: () => s.estado?.casas, lado: (p) => p % 2 });
+  const deslizar = deslizarPecas<number>({ casas: () => s.estado?.casas, lado: (p) => p % 2, parado: () => arrasto.soltou() });
+  const arrasto = arrastarPeca({ pode: (k) => !s.terminou && !(ia && s.estado?.vez === 2) && origens.has(k), pegar: (k) => (selecionada = k), soltar: (k) => tocar(k) });
   const lances = $derived(s.estado ? lancesDamas(s.estado) : []);
   const origens = $derived(new Set(lances.map((l) => l.de)));
   const destinos = $derived(lances.filter((l) => l.de === selecionada));
@@ -46,6 +49,7 @@
     if (!s.estado || s.terminou || (ia && s.estado.vez === 2)) return;
     if (origens.has(i)) { selecionada = selecionada === i ? -1 : i; return; }
     const l = destinos.find((d) => d.caminho[d.caminho.length - 1] === i);
+    if (!l && s.estado.casas[i] && s.estado.casas[i] % 2 === s.estado.vez % 2) avisar(lances[0]?.capturadas.length ? 'Captura obrigatória: jogue com a peça que toma mais.' : 'Essa peça não tem para onde andar.');
     if (!l) return;
     jogar(l);
   }
@@ -59,13 +63,14 @@
     <Mesa ativa={!ia} {nomes} vez={s.terminou ? -1 : s.estado.vez - 1} pontos={contagem} pensando={pc.pensando} status={lances[0]?.capturadas.length && !s.terminou ? `Captura obrigatória (${lances[0].capturadas.length} ${lances[0].capturadas.length > 1 ? 'peças' : 'peça'}).` : ''}
       aoDesfazer={pc.desfazer} podeDesfazer={s.podeDesfazer && !s.terminou}>
     <div class="ja-centro">
-      <div class="ja-tab ja-tab-grade" style="--ja-colunas:8" {@attach deslizar}>
+      <div class="ja-tab ja-tab-grade" style="--ja-colunas:8" {@attach deslizar} {@attach arrasto.anexo}>
         {#each s.estado.casas as c, i (i)}
           <button
             type="button"
             class="ja-tab-casa"
             data-escura={escura(i) || undefined}
             data-selecionada={selecionada === i || undefined}
+            data-pode={(lances[0]?.capturadas.length && origens.has(i) && !(ia && s.estado.vez === 2)) || undefined}
             data-ultimo={(s.estado.ultimo?.includes(i) && selecionada !== i) || undefined}
             aria-label="Casa {i + 1}{c ? `, ${c >= 3 ? 'dama' : 'peça'} do jogador ${c % 2 === 1 ? 1 : 2}` : ''}"
             onclick={() => tocar(i)}

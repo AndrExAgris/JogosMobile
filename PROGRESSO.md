@@ -68,6 +68,9 @@ Tag de retorno: `pre-melhorias`. Ferramentas da sessão (fora do repositório): 
 | Os 77 jogos | Robô joga ao acaso, sai e retoma: nenhum erro; achou os jogos em grupo que perdiam a partida |
 | Ponto Certo, Dois Eixos, Pistas de Cor, Impostor | A partida fica guardada ao sair da tela, com "Continuar a partida" |
 | Nonograma | X automático ao fechar linha ou coluna (dá para desligar), no mesmo desfazer do traço |
+| Xadrez, Damas | Peças também se arrastam (local e multiplayer); explicam peça sem lance, xeque e captura obrigatória; peças tomadas à vista contra o computador |
+| Trilha, Go | Corrigido: o tabuleiro pulava 20 px quando o computador pensava |
+| Termo | "Em outro lugar" tem um ponto além da cor, e o leitor de tela diz a marca |
 
 ## Próximas áreas
 
