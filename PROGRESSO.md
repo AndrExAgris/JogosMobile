@@ -78,6 +78,9 @@ Tag de retorno: `pre-melhorias`. Ferramentas da sessão (fora do repositório): 
 | Pontes | O gerador agora só entrega grades de solução única |
 | Palavras Cruzadas | Botão que revela uma letra (contadas no fim); aviso quando a grade enche com erro; a lista de dicas leva à palavra |
 | Caça-palavras | Dica marca a primeira letra de uma palavra que falta |
+| Geografia | Som e vibração a cada palpite; o último fica destacado na lista, que se reordena |
+| FreeCell | Dica com um resolvedor: mostra a próxima jogada de um caminho que termina (99 de 100 mãos) |
+| Fluidez | 77 jogos com CPU 4× mais lenta: 60 quadros por segundo nos de ação; nada a corrigir |
 
 ## Próximas áreas
 

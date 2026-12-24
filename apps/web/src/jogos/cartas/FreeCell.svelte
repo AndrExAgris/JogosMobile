@@ -2,6 +2,9 @@
   import { onDestroy, onMount } from 'svelte';
   import { sementeNova } from '@ja/contrato';
   import { destinoFC, moverFC, novoFreecell, venceuFC, type EstadoFreecell, type LocalFC, passoFinalFC, podeTerminarFC, sequencia } from '@ja/nucleo-cartas/freecell';
+  import { aplicarPassoFC, type PassoFC } from '@ja/nucleo-cartas/freecell-dica';
+  import { avisar } from '../../lib/aviso.svelte.ts';
+  import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { vibrar } from '../../lib/sensacao.ts';
@@ -16,6 +19,7 @@
     'Todas as cartas estão abertas. Monte as quatro fundações (à direita), uma por naipe, do Ás ao Rei.',
     'Nas colunas, desça alternando vermelho e preto. As quatro células da esquerda guardam uma carta cada. Sequências andam juntas quando há espaço livre suficiente.',
     'Toque numa carta para movê-la ao melhor lugar, ou selecione e toque no destino.',
+    'Travou? A dica procura um caminho até o fim e mostra a próxima jogada dele.',
   ];
   let sel = $state<LocalFC | null>(null);
 
@@ -35,6 +39,40 @@
     aceita: (de, para) => !!s.estado && !!moverFC(s.estado, de, para),
     soltar: (de, para) => aplicar(s.estado && moverFC(s.estado, de, para)),
   });
+  /**
+   * Dica: o resolvedor acha um caminho inteiro até o fim, guardado posição por posição. Quem segue as dicas (ou
+   * desfaz) continua no mesmo caminho, sem dicas que se contradizem; fora dele, procura outro.
+   */
+  let plano = new Map<string, PassoFC>();
+  let procurando = $state(false);
+  let pedida = $state.raw<{ estado: EstadoFreecell; passo: PassoFC } | null>(null);
+  const dica = $derived(pedida && pedida.estado === s.estado ? pedida.passo : null);
+  const foto = (e: EstadoFreecell) => JSON.stringify([e.colunas, e.celulas, e.fundacoes].map((l) => l.map((x) => (Array.isArray(x) ? x.map((c) => c.n * 13 + c.v) : x && x.n * 13 + x.v))));
+  async function pedirDica() {
+    const agora = s.estado;
+    if (!agora || s.terminou || terminando || procurando) return;
+    sel = null;
+    if (!plano.has(foto(agora))) {
+      procurando = true;
+      const inicio = $state.snapshot(agora) as EstadoFreecell;
+      const passos = await gerarNoFundo<PassoFC[] | null>('dicaFreecell', () => [inicio]).catch(() => null);
+      procurando = false;
+      plano = new Map();
+      let e = inicio;
+      for (const p of passos ?? []) {
+        const r = aplicarPassoFC(e, p);
+        if (!r) break;
+        plano.set(foto(e), { de: p.de, para: r.para });
+        e = r.estado;
+      }
+    }
+    if (s.estado !== agora) return;
+    const passo = plano.get(foto(agora));
+    if (passo) pedida = { estado: agora, passo };
+    else avisar('Não achei saída daqui. Desfaça algumas jogadas e peça de novo.');
+  }
+  const daDica = (tipo: LocalFC['tipo'], i: number, k = 0) => !!dica && dica.de.tipo === tipo && dica.de.i === i && (dica.de.tipo !== 'coluna' || k >= dica.de.k);
+  const paraDica = (tipo: Para['tipo'], i: number) => !!dica && dica.para.tipo === tipo && dica.para.i === i;
   let terminando = $state(false);
   let parar: (() => void) | undefined;
   /** Final automático, carta por carta. Um desfazer volta tudo de uma vez. */
@@ -72,7 +110,8 @@
 
 <Casca sessao={s} titulo="FreeCell" comoJogar={COMO} opcoes={[{ id: 'n', titulo: 'Nova mão', descricao: 'Quase toda mão tem solução' }]} aoEscolher={(id) => s.comecar(id, 'FreeCell', () => ({ quebra: { modo: id }, estado: novoFreecell(sementeNova()) }))} aoDesfazer={desfazer}>
   {#snippet rodape()}
-    {#if s.estado && !s.terminou && podeTerminarFC(s.estado)}<button class="botao botao-primario" type="button" disabled={terminando} onclick={terminarTudo}><Icone nome="player-play" /><span>Terminar sozinho</span></button>{/if}
+    {#if s.estado && !s.terminou && podeTerminarFC(s.estado)}<button class="botao botao-primario" type="button" disabled={terminando} onclick={terminarTudo}><Icone nome="player-play" /><span>Terminar sozinho</span></button>
+    {:else if s.estado && !s.terminou}<button class="botao" type="button" disabled={procurando} aria-busy={procurando} onclick={pedirDica}><Icone nome="bulb" /><span>{procurando ? 'Procurando' : 'Dica'}</span></button>{/if}
   {/snippet}
   {#if s.estado}
     {const e = $derived(s.estado)}
@@ -81,22 +120,22 @@
         {#each e.celulas as c, i (i)}
           {const lugar = $derived(JSON.stringify({ tipo: 'celula', i }))}
           <div class="ja-base" data-para={lugar}>
-            <Carta vazia="" rotulo="Célula livre" aoTocar={() => vazio('celula', i)} />
-            {#if c}{#key idCarta(c)}<div class="ja-na-pilha" style="top:0" data-carta={idCarta(c)} data-de={lugar}><Carta carta={c} selecionada={sel?.tipo === 'celula' && sel.i === i} aoTocar={() => tocar({ tipo: 'celula', i })} /></div>{/key}{/if}
+            <Carta vazia="" rotulo="Célula livre" dica={paraDica('celula', i)} aoTocar={() => vazio('celula', i)} />
+            {#if c}{#key idCarta(c)}<div class="ja-na-pilha" style="top:0" data-carta={idCarta(c)} data-de={lugar}><Carta carta={c} selecionada={sel?.tipo === 'celula' && sel.i === i} dica={daDica('celula', i)} aoTocar={() => tocar({ tipo: 'celula', i })} /></div>{/key}{/if}
           </div>
         {/each}
         {#each e.fundacoes as f, i (i)}
-          <Base cartas={f} {i} aoTocar={() => vazio('fundacao', i)} />
+          <Base cartas={f} {i} dica={paraDica('fundacao', i)} aoTocar={() => vazio('fundacao', i)} />
         {/each}
       </div>
       <div class="ja-mesa-colunas">
         {#each e.colunas as col, i (i)}
           {const d = $derived(deslocamentos(col, 4.5))}
-          <div class="ja-pilha-col" data-para={JSON.stringify({ tipo: 'coluna', i })} style="height:calc(var(--carta-a) * {alturaColuna(col, 4.5)})">
-            {#if !col.length}<Carta vazia="" rotulo="Coluna vazia" aoTocar={() => vazio('coluna', i)} />{/if}
+          <div class="ja-pilha-col" data-para={JSON.stringify({ tipo: 'coluna', i })} data-dica={paraDica('coluna', i) || undefined} style="height:calc(var(--carta-a) * {alturaColuna(col, 4.5)})">
+            {#if !col.length}<Carta vazia="" rotulo="Coluna vazia" dica={paraDica('coluna', i)} aoTocar={() => vazio('coluna', i)} />{/if}
             {#each col as c, k (`${c.n}-${c.v}`)}
               <div class="ja-na-pilha" data-carta={idCarta(c)} data-de={podeSair(e, i, k) ? JSON.stringify({ tipo: 'coluna', i, k }) : undefined} style="top:calc(var(--carta-a) * {d[k]})">
-                <Carta carta={c} selecionada={sel?.tipo === 'coluna' && sel.i === i && k >= sel.k} aoTocar={() => tocar({ tipo: 'coluna', i, k })} />
+                <Carta carta={c} selecionada={sel?.tipo === 'coluna' && sel.i === i && k >= sel.k} dica={daDica('coluna', i, k)} aoTocar={() => tocar({ tipo: 'coluna', i, k })} />
               </div>
             {/each}
           </div>

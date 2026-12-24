@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Carta } from './baralho/index.ts';
+import { aplicarPassoFC, resolverFC } from './freecell-dica/index.ts';
 import { destinoFC, maxMovel, moverFC, novoFreecell, passoFinalFC, podeTerminarFC, venceuFC, type EstadoFreecell } from './freecell/index.ts';
 import { destinoSpider, dicaSpider, distribuir, moverSpider, novoSpider, podeDistribuir, venceuSpider, type EstadoSpider } from './spider/index.ts';
 import { comprar, destinoAutomatico, dicaPaciencia, mover, novaPaciencia, passoFinal, podeTerminarSozinho, venceu, type EstadoPaciencia } from './paciencia/index.ts';
@@ -229,5 +230,17 @@ describe('Vinte e Um', () => {
     }
     expect(e.resultado).toBe('blackjack');
     expect(e.fichas).toBe(90 + 25);
+  });
+});
+
+describe('freecell: resolvedor da dica', () => {
+  it('o caminho só usa jogadas válidas e termina a partida', () => {
+    for (const semente of ['m0', 'm1', 'm2', 'm3']) {
+      let e = novoFreecell(semente);
+      const passos = resolverFC(e)!;
+      expect(passos).not.toBeNull();
+      for (const p of passos) { const r = aplicarPassoFC(e, p); expect(r).not.toBeNull(); e = r!.estado; }
+      expect(venceuFC(e)).toBe(true);
+    }
   });
 });
