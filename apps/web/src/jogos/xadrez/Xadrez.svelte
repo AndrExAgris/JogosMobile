@@ -135,6 +135,6 @@
   .ja-xadrez-tomadas { display: flex; justify-content: space-between; gap: var(--e-2); width: min(100%, 552px); margin-inline: auto; padding-inline: var(--grade-margem-compacta); box-sizing: border-box; }
   .ja-xadrez-tomadas .ja-xadrez-capturadas { flex-wrap: nowrap; }
   .ja-xadrez-tomadas .ja-xadrez-capturadas[data-muitas] .ja-peca-mini:not(:last-child) { margin-right: -12px; }
-  .ja-xadrez[data-tomadas] { --lado: min(calc(100vw - 2 * var(--grade-margem-compacta)), 520px, calc(100dvh - 320px)); }
+  .ja-xadrez[data-tomadas] { --lado: min(calc(100vw - 2 * var(--grade-margem-compacta)), 520px, calc(100dvh - 334px)); }
   .ja-xadrez-capturadas .ja-peca-mini { width: 22px; height: 22px; margin-right: -4px; }
 </style>

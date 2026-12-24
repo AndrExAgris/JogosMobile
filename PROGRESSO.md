@@ -59,12 +59,6 @@ Tag de retorno: `pre-melhorias`. Ferramentas da sessão (fora do repositório): 
 
 | Área | O que mudou |
 | --- | --- |
-## Decisões para o André conferir
-
-- Xadrez: a terceira repetição da posição empata sozinha (na regra oficial, um jogador pede).
-- Quiz, Capitais e Descobre Bandeiras: no acerto, a próxima pergunta vem sozinha depois de 1,1 s.
-- Damas e Trilha: limites de empate do multiplayer passaram a valer também no jogo local.
-
 | Os 77 jogos | Robô joga ao acaso, sai e retoma: nenhum erro; achou os jogos em grupo que perdiam a partida |
 | Ponto Certo, Dois Eixos, Pistas de Cor, Impostor | A partida fica guardada ao sair da tela, com "Continuar a partida" |
 | Nonograma | X automático ao fechar linha ou coluna (dá para desligar), no mesmo desfazer do traço |
@@ -83,14 +77,30 @@ Tag de retorno: `pre-melhorias`. Ferramentas da sessão (fora do repositório): 
 | Fluidez | 77 jogos com CPU 4× mais lenta: 60 quadros por segundo nos de ação; nada a corrigir |
 | Canastra | Corrigido: no fim da mão, computadores com uma carta passavam a mesma carta pelo lixo para sempre (3 em 1.200 partidas simuladas; agora 0 em 3.000) |
 | General, Mentiroso, Ludo, Ur, Gamão | Som e vibração (dado, marcar, comer peça, perder dado); no General, riscar com 0 pede um segundo toque |
+| Partidas antigas | 77 jogos salvos na versão de antes e reabertos na nova: 65 continuaram sem erro, estatísticas idênticas |
+| Letra e densidade maiores, 360 × 640, computador, sem internet | Só detalhes (nome cortado na Velha, Xadrez e Caça-palavras rolando em tela baixa) |
 
-## Próximas áreas
+## Decisões para o André conferir
 
-- Rodada 2 em andamento, com pesquisa por área.
-- No fim: versão 0.35.0, CLAUDE.md do projeto, tag, release e conferência do APK.
+- Xadrez: a terceira repetição da posição empata sozinha (na regra oficial, um jogador pede).
+- Quiz, Capitais e Descobre Bandeiras: no acerto, a próxima pergunta vem sozinha depois de 1,1 s.
+- Damas e Trilha: limites de empate do multiplayer passaram a valer também no jogo local.
+- Nonograma: X automático ligado por padrão.
+- Dicas novas (Desbloqueio, Akari, Tendas, Rainhas, Sumplete, Nonograma, Slitherlink, Pontes, Ligue, Luzes, Caça-palavras, FreeCell, letra nas Cruzadas): sem limite e sem contar nas estatísticas.
+- General: riscar com 0, havendo casa que pontua, pede um segundo toque.
+
+## Situação
+
+Duas rodadas completas e os últimos ciclos só com detalhes. Entregue na v0.35.0 (24/12/2026).
 
 ## Sugestões grandes (não feitas)
+
+- Modo para daltônicos em todo o app (o Separe as Cores depende só da cor).
+- Desafio do dia (o mesmo quebra-cabeça para todos) e compartilhar o resultado.
+- Zoom no Akari Difícil (casas de 23 a 27 px).
+- Rodar as simulações de partidas só entre computadores na CI, para achar impasses raros.
 
 ## Tentado e desfeito
 
 - Slitherlink: parar a busca assim que o laço fecha. Só 6% mais rápido (304 → 285 ms); não valeu a mudança.
+- Quiz: hífen opcional em "Entretenimento", para letra grande. Passou a partir a palavra onde antes ela cabia.

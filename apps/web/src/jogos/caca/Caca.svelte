@@ -121,9 +121,6 @@
   {#snippet faixa()}
     {#if e}<span class="ja-placar-item"><span class="ja-numero">{quantasAchadas(e)}</span> de {e.palavras.length}</span>{/if}
   {/snippet}
-  {#snippet rodape()}
-    <button class="botao" type="button" disabled={!!s.terminou} onclick={pedirDica}><Icone nome="bulb" /><span>Dica</span></button>
-  {/snippet}
   {#if e}
     <div class="ja-centro">
       <div class="ja-caca" style="--n:{e.lado}">
@@ -150,7 +147,10 @@
       </div>
     </div>
     <div class="ja-caca-abaixo">
-      <p class="ja-caca-tema">Tema: <strong>{e.tema}</strong></p>
+      <div class="ja-caca-topo">
+        <p class="ja-caca-tema">Tema: <strong>{e.tema}</strong></p>
+        <button class="botao botao-pequeno" type="button" disabled={!!s.terminou} onclick={pedirDica}><Icone nome="bulb" /><span>Dica</span></button>
+      </div>
       <ul class="ja-caca-lista">
         {#each e.palavras as p, k (p.letras)}
           <li data-achada={e.achadas[k] || undefined}>{p.texto}</li>

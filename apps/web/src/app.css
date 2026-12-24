@@ -633,6 +633,8 @@ body { overscroll-behavior: none; overflow-wrap: break-word; }
 .ja-camada { animation: ja-camada-sobe 0.18s ease-out; transform-origin: bottom; }
 @keyframes ja-camada-sobe { from { transform: scaleY(0); } }
 .ja-rush-carro[data-dica] { outline: 3px solid var(--info); outline-offset: -1px; z-index: 2; }
+.ja-caca-topo { display: flex; align-items: center; justify-content: center; gap: var(--e-3); flex-wrap: wrap; margin-bottom: var(--e-2); }
+.ja-caca-topo .ja-caca-tema { margin: 0; }
 .ja-caca-letra[data-dica] { outline: 3px solid var(--info); outline-offset: -2px; border-radius: var(--raio-total); }
 :is(.ja-grade-casa, .ja-sumplete-casa, .ja-nono-casa, .ja-luz)[data-dica] { outline: 3px solid var(--info); outline-offset: -3px; z-index: 1; }
 .ja-tubo[data-dica] { outline: 3px solid var(--info); outline-offset: 2px; }

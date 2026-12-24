@@ -292,6 +292,8 @@ A cada marco: testes dos núcleos passando, APK gerado no CI e um release para o
 
 Revisão geral para publicar feita em 22/12/2026 (v0.32.0; tag `pre-limpeza` marca o ponto de antes), a segunda rodada no mesmo dia (v0.33.0: Svelte 5.63 sem sintaxe obsoleta, Caça-palavras, Conexões revisto, vários jogadores num aparelho e computador na sala, Vitest 5 e Capacitor 9) e a terceira (v0.34.0: Caça-palavras e Conexões mais difíceis, quebra de linha pela largura da tela, mesa nos jogos a dois de informação aberta, níveis fáceis revistos e textos que saíam da tela no A24). O histórico rodada por rodada está nos commits e nas notas dos releases.
 
+Sessão autônoma de melhorias em 24/12/2026 (v0.35.0; tag `pre-melhorias` marca o ponto de antes): o que mudou em cada jogo, decisões tomadas sem perguntar e sugestões em `PROGRESSO.md`.
+
 - Catálogo: 77 jogos em 11 categorias, mais De 1 a 10 e Cidade Dorme só no multiplayer. Registro em `apps/web/src/jogos/registro.ts`.
 - Site de testes: https://andrexagris.github.io/JogosMobile/ (GitHub Pages, push na main). APK: tag `vX.Y.Z` → `.github/workflows/release.yml` (versionCode = X·10000 + Y·100 + Z), assinado com os secrets do repositório, R8 ligado.
 - `cap sync` e `make apk` precisam do Node 24 (o Capacitor 9 CLI recusa versões anteriores).
@@ -305,6 +307,9 @@ Peças importantes do código:
 - Multiplayer local: lógica pura em `packages/multi` (contrato `JogoMulti`, `Host` com autoridade, sucessão e placar, `Cliente`, testes com bots e quedas; tempos em `tempos.ts`); no app, `lib/multi/` e `telas/multi/`; no APK, plugins Kotlin em `apps/web/android/.../sala/` (`ServidorSalaPlugin` com Java-WebSocket, `RedeSalaPlugin` com LocalOnlyHotspot e WifiNetworkSpecifier, `AparelhoSalaPlugin` e o serviço `SalaServico`). Host de teste no computador: `pnpm --filter @ja/multi host-teste [jogo] [robôs extras] [mínimo para começar]`. Vários jogadores num aparelho (22/12/2026): membros com `dono` (jogam pelo celular do dono, que age pelo lugar da vez) e lugares com o computador (`computador` com o nível; só o host põe; o host pede o lance ao Web Worker pelo `pensar`). Jogos com algo escondido levam `oculto: true` e não começam com jogador a mais; o computador só entra nos jogos com o gancho `computador` (os 10 de tabuleiro com IA no núcleo). Protocolo 2.
 - Sudoku: dica sempre explicada (`dicaSudoku`, técnicas em `RESUMOS`), dificuldade por `medirSudoku` e faixas em `FAIXAS_SUDOKU`; o gerador chama `garantirLogica`, então toda dica sai sem tentativa (a "Tentativa" fica só para busca que estoura o prazo).
 - Conexões (22/12/2026): `tools/dados/conexoes.mjs` só aceita quebra-cabeça com um par de categorias parecidas (dividem 2 ou mais palavras nas listas, e 2 ou mais das 16 caberiam na outra) e 3 ou mais armadilhas, sempre com solução única; os testes conferem pelas listas de `categorias.txt`.
+- Dicas (24/12/2026): marcam a casa e dizem o que fazer, sem jogar pela pessoa. `DicaPedida` e `proximaDica` (`lib/jogo/dicaCasas.svelte.ts`) valem só para a posição em que foram pedidas; Akari, Tendas, Rainhas, Pontes e Ligue guardam a `solucao` na quebra (partidas de versões anteriores ficam sem o botão). FreeCell usa o resolvedor de `@ja/nucleo-cartas/freecell-dica`, no worker, e guarda o caminho inteiro para as dicas não se contradizerem.
+- Peças arrastáveis nos tabuleiros: `lib/jogo/arrastarPeca.ts` (Xadrez e Damas), junto do `deslizarPecas`.
+- Jogos fora da `Sessao` guardam a partida com `lib/jogo/guardada.svelte.ts`.
 - Charada: dificuldade por `medirDificuldade` e `FAIXAS`, reserva de partidas prontas (`charada-reserva-v4`).
 
 - Banco de conhecimento em SQLite (decidido com o André em 28/11/2026, licença CC BY-SA 4.0 para o arquivo todo; 6 categorias mantidas): `tools/dados/montar.mjs` gera `data/conhecimento/banco.sqlite` (não vai para o git; o `pnpm install` gera, inclusive no CI) com as tabelas `perguntas` (todas, com a fonte), `quiz`, `milhao`, `cruzadas` e `fontes`. O app lê com o sql.js (`apps/web/src/lib/banco.ts`); os núcleos recebem a lista pronta. Fontes: modelos do Wikidata (`tools/dados/gerado/wikidata.json`, refeito por `node tools/dados/wikidata.mjs`, que usa o cache em `tools/dados/.cache`), escritas à mão (`tools/dados/curadas/*.txt`, formato `nota|pergunta|certa|errada|errada|errada|dica de cruzada`, `@tema` por bloco), perguntas com imagem (`banco.mjs`) e traduções (`tools/dados/traducoes/*.txt`, formato `id|nota|pergunta|certa|errada|errada|errada|dica`, com `@categoria` e `@tema`; recusadas em `recusadas.txt`).
@@ -315,7 +320,6 @@ Peças importantes do código:
 
 - Traduzir o resto do OpenTriviaQA em lotes: onde parou e como continuar em `PENDENCIAS.md` (não apagar até terminar).
 - TypeScript 7: o `typescript-eslint` 8.77 (o mais novo em 22/12/2026) ainda não aceita (só até 6.0) e o lint se recusa a rodar. Atualizar quando ele aceitar; o svelte-check vai pedir o `@sveltejs/ts-content-mapper` e o `contentMappers` no tsconfig, e o Ponto Certo precisa passar o snippet `acoes` por dentro do `<Termometro>`.
-- Conexões não guarda a partida em andamento (fechar o app no meio perde a partida).
 
 ## Decisões tomadas com o André
 
