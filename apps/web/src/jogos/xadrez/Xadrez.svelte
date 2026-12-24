@@ -80,7 +80,7 @@
 </script>
 
 {#snippet tomadas(j: number)}
-  <div class="ja-xadrez-capturadas" data-solta={ia ? '' : undefined} role="img" aria-label="Peças tomadas {ia ? (j ? 'pelo computador' : 'por você') : ''}: {capturadas[j].length}">
+  <div class="ja-xadrez-capturadas" data-tem={capturadas[j].length > 0 || undefined} data-muitas={(ia && capturadas[j].length > 7) || undefined} role="img" aria-label="Peças tomadas {ia ? (j ? 'pelo computador' : 'por você') : ''}: {capturadas[j].length}">
     {#each capturadas[j] as p, k (k)}<img class="ja-peca-mini" src={img(p)} alt="" />{/each}
   </div>
 {/snippet}
@@ -92,9 +92,9 @@
       {#snippet lado(j)}
         {@render tomadas(j)}
       {/snippet}
-    {#if ia}{@render tomadas(1)}{/if}
+    {#if ia}<div class="ja-xadrez-tomadas">{@render tomadas(0)}{@render tomadas(1)}</div>{/if}
     <div class="ja-centro">
-      <div class="ja-tab ja-tab-grade ja-xadrez" style="--ja-colunas:8" {@attach deslizar} {@attach arrasto.anexo}>
+      <div class="ja-tab ja-tab-grade ja-xadrez" data-tomadas={ia ? '' : undefined} style="--ja-colunas:8" {@attach deslizar} {@attach arrasto.anexo}>
         {#each ordem as i (i)}
           {const p = $derived(s.estado.casas[i])}
           <button
@@ -113,7 +113,6 @@
         {/each}
       </div>
     </div>
-    {#if ia}{@render tomadas(0)}{/if}
     </Mesa>
   {/if}
 </Casca>
@@ -130,6 +129,12 @@
 
 <style>
   .ja-xadrez-capturadas { display: flex; flex-wrap: wrap; gap: 0; min-height: 22px; }
-  .ja-xadrez-capturadas[data-solta] { width: min(100%, 540px); margin-inline: auto; padding-inline: var(--grade-margem-compacta); box-sizing: border-box; }
+  /* Fundo médio: as peças pretas sumiam no fundo escuro do app. */
+  .ja-xadrez-capturadas[data-tem] { background: color-mix(in oklab, var(--ja-branca) 52%, var(--ja-preta)); border-radius: var(--raio-controle); padding-inline: 2px 6px; }
+  /* Contra o computador: as suas à esquerda, as dele à direita, numa linha só; o tabuleiro cede essa altura em telas baixas. */
+  .ja-xadrez-tomadas { display: flex; justify-content: space-between; gap: var(--e-2); width: min(100%, 552px); margin-inline: auto; padding-inline: var(--grade-margem-compacta); box-sizing: border-box; }
+  .ja-xadrez-tomadas .ja-xadrez-capturadas { flex-wrap: nowrap; }
+  .ja-xadrez-tomadas .ja-xadrez-capturadas[data-muitas] .ja-peca-mini:not(:last-child) { margin-right: -12px; }
+  .ja-xadrez[data-tomadas] { --lado: min(calc(100vw - 2 * var(--grade-margem-compacta)), 520px, calc(100dvh - 320px)); }
   .ja-xadrez-capturadas .ja-peca-mini { width: 22px; height: 22px; margin-right: -4px; }
 </style>

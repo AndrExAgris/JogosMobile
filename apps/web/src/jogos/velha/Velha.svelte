@@ -19,7 +19,7 @@
   const OPCOES = [...opcoesIA(), { id: '2', titulo: 'Dois jogadores', descricao: 'No mesmo aparelho' }];
   let modo = $state<ModoVelha>('classico');
   const ia = $derived(s.quebra?.ia);
-  const nomes = $derived(ia ? ['Você (X)', 'Computador (O)'] : ['X', 'O']);
+  const nomes = $derived(ia ? ['Você (X)', 'PC (O)'] : ['X', 'O']);
   const e = $derived(s.estado);
   const fim = $derived(e?.vencedor ? (e.vencedor === 'empate' ? 'Deu velha!' : ia ? (e.vencedor === 1 ? 'Você venceu!' : 'O computador venceu.') : `${e.vencedor === 1 ? 'X' : 'O'} venceu!`) : '');
   const pc = usarComputador<EstadoVelha, number>({ jogo: 'velha', sessao: s, vez: (x) => x.vez === 2, aplicar: (i) => jogar(i) });
