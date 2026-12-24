@@ -3,9 +3,11 @@
   import { Icone } from '@ja/ui';
   import { sementeNova } from '@ja/contrato';
   import { resolvido, somas, type MarcaSumplete, type QuebraSumplete } from '@ja/nucleo-grade/sumplete';
+  import Status from '../../lib/jogo/Status.svelte';
   import Casca from '../../lib/jogo/Casca.svelte';
   import CampoPersonalizado from '../../lib/jogo/CampoPersonalizado.svelte';
   import { Personalizado } from '../../lib/jogo/personalizado.svelte.ts';
+  import { DicaPedida } from '../../lib/jogo/dicaCasas.svelte.ts';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
   import { gestosGrade } from '../../lib/jogo/gestos.ts';
@@ -19,6 +21,7 @@
     'Exemplo: se a linha tem 1, 2 e 3 e o alvo é 4, apague o 2 e mantenha o 1 e o 3.',
     'Toque num número para apagá-lo; toque de novo para marcar que ele fica (com um círculo); mais uma vez para limpar. Segure num número sem marca para marcar direto que ele fica e, sem soltar, arraste pela linha ou coluna para marcar os outros. O alvo fica verde quando a soma bate.',
     'Toda grade tem uma única solução.',
+    'Travou? A dica marca um número e diz se ele sai ou fica.',
   ];
 
   const soma = $derived(s.quebra && s.estado ? somas(s.quebra, s.estado.marcas) : null);
@@ -57,14 +60,30 @@
     s.mudar({ marcas }, guardar);
   }
 
+  const dica = new DicaPedida(() => s.estado);
+  function pedirDica() {
+    const q = s.quebra, e = s.estado;
+    if (!q || !e || !soma || s.terminou) return;
+    const errado = e.marcas.findIndex((m, i) => (m === 1 && q.solucao[i] === 1) || (m === 2 && q.solucao[i] === 0));
+    if (errado >= 0) { dica.mostrar(errado, e.marcas[errado] === 1 ? 'Este número está apagado, mas fica.' : 'Este número está marcado, mas sai.'); return; }
+    // Entre os que ainda saem, o da linha ou coluna com menos números sem marca.
+    const abertos = (i: number) => Math.min(...[0, 1].map((eixo) => e.marcas.filter((m, k) => !m && (eixo ? k % q.n === i % q.n : Math.floor(k / q.n) === Math.floor(i / q.n))).length));
+    const saem = q.solucao.map((_, i) => i).filter((i) => !q.solucao[i] && !e.marcas[i]).sort((a, b) => abertos(a) - abertos(b));
+    if (saem.length) dica.mostrar(saem[0], 'Este número sai.');
+  }
+
   onMount(() => s.carregar());
   onDestroy(() => s.destruir());
 </script>
 
 <Casca sessao={s} titulo="Sumplete" comoJogar={COMO} opcoes={TAMANHOS} aoEscolher={escolher} tituloEscolha="Nível" tituloExtras="Personalizado" resumoExtras={pers.resumo((n) => `${n} × ${n}`)}>
   {#snippet depoisDaEscolha()}<CampoPersonalizado p={pers} />{/snippet}
+  {#snippet rodape()}
+    <button class="botao" type="button" disabled={!!s.terminou} onclick={pedirDica}><Icone nome="bulb" /><span>Dica</span></button>
+  {/snippet}
   {#if s.quebra && s.estado && soma}
     {const q = $derived(s.quebra)}
+    <Status texto={dica.texto} />
     <div class="ja-centro">
       <div class="ja-sumplete ja-gestos" style="--ja-colunas:{q.n + 1}" {@attach gestosGrade({ segurar: segurarCasa, arrastar: marcarCasa, largura: q.n, linha: true })}>
         {#each { length: q.n } as _, y (y)}
@@ -78,6 +97,7 @@
               aria-label="Linha {y + 1}, coluna {x + 1}: {q.numeros[i]}{m === 1 ? ', apagado' : m === 2 ? ', fica' : ''}"
               onclick={() => tocar(i)}
               data-i={i}
+              data-dica={dica.casa === i || undefined}
             >{q.numeros[i]}</button>
           {/each}
           <span class="ja-sumplete-alvo" data-ok={soma.linhas[y] === q.alvoLinhas[y] || undefined} data-faltou={soma.linhas[y] < q.alvoLinhas[y] || undefined} aria-label="Alvo da linha {y + 1}: {q.alvoLinhas[y]}, agora {soma.linhas[y]}">{q.alvoLinhas[y]}</span>

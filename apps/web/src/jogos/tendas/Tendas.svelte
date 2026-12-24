@@ -7,18 +7,20 @@
   import CampoPersonalizado from '../../lib/jogo/CampoPersonalizado.svelte';
   import { Personalizado } from '../../lib/jogo/personalizado.svelte.ts';
   import Status from '../../lib/jogo/Status.svelte';
+  import { DicaPedida, proximaDica } from '../../lib/jogo/dicaCasas.svelte.ts';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
   import { gestosGrade } from '../../lib/jogo/gestos.ts';
 
   interface Estado { tendas: number[]; marcas: number[] }
-  const s = new Sessao<QuebraTendas, Estado>('tendas', { venceu: (q, e) => analisarTendas(q, new Set(e.tendas)).resolvido });
+  const s = new Sessao<QuebraTendas & { solucao?: number[] }, Estado>('tendas', { venceu: (q, e) => analisarTendas(q, new Set(e.tendas)).resolvido });
   const TAMANHOS = [{ id: '6', titulo: 'Fácil', descricao: '6 × 6' }, { id: '8', titulo: 'Médio', descricao: '8 × 8' }, { id: '10', titulo: 'Difícil', descricao: '10 × 10' }];
   const pers = new Personalizado('tendas', 5, 12, 8);
   const COMO = [
     'Cada árvore tem uma tenda ao lado dela (em cima, embaixo ou dos lados), uma tenda por árvore.',
     'Toda tenda fica ao lado da sua árvore (fica vermelha se não tiver nenhuma). Tendas não se encostam, nem na diagonal. Os números da borda dizem quantas tendas há em cada linha e coluna.',
     'Toque numa casa para pôr uma tenda; de novo para marcar grama (sem tenda); mais uma vez para limpar. Segure numa casa para marcar grama direto (ou tirar) e, sem soltar, arraste para marcar as casas por onde o dedo passar.',
+    'Travou? A dica marca uma casa e diz o que fazer nela.',
   ];
 
   const tendas = $derived(new Set(s.estado?.tendas ?? []));
@@ -45,7 +47,7 @@
     const id = String(n);
     void s.comecar(id, `${n} × ${n}`, async () => {
       const q = await gerarNoFundo<QuebraTendas & { solucao: number[] }>('tendas', () => [n, n, sementeNova()]);
-      return { quebra: { largura: q.largura, altura: q.altura, arvores: q.arvores, linhas: q.linhas, colunas: q.colunas }, estado: { tendas: [], marcas: [] } };
+      return { quebra: { largura: q.largura, altura: q.altura, arvores: q.arvores, linhas: q.linhas, colunas: q.colunas, solucao: q.solucao }, estado: { tendas: [], marcas: [] } };
     });
   }
 
@@ -71,15 +73,35 @@
     s.mudar({ ...s.estado, marcas: m }, guardar);
   }
 
+  // A solução vem do gerador; partidas guardadas antes da versão 0.35 não a têm e ficam sem o botão.
+  const dica = new DicaPedida(() => s.estado);
+  function pedirDica() {
+    const q = s.quebra;
+    if (!q?.solucao || !s.estado || s.terminou) return;
+    // Casas livres na linha e na coluna: quanto menos, mais fácil de deduzir.
+    const w = q.largura, livre = (i: number) => !arvores.has(i) && !tendas.has(i) && !marcas.has(i);
+    const opcoes = (c: number) => {
+      const y = Math.floor(c / w), x = c % w;
+      const linha = Array.from({ length: w }, (_, k) => y * w + k).filter(livre).length - (q.linhas[y] - porLinha[y]);
+      const coluna = Array.from({ length: q.altura }, (_, k) => k * w + x).filter(livre).length - (q.colunas[x] - porColuna[x]);
+      return Math.min(linha, coluna);
+    };
+    const d = proximaDica(q.solucao, tendas, marcas, opcoes);
+    if (d) dica.mostrar(d.casa, d.tipo === 'tirar' ? 'Esta tenda não fica aqui.' : d.tipo === 'desmarcar' ? 'Esta casa está com grama, mas tem tenda.' : 'Aqui vai uma tenda.');
+  }
+
   onMount(() => s.carregar());
   onDestroy(() => s.destruir());
 </script>
 
 <Casca sessao={s} titulo="Tendas" comoJogar={COMO} opcoes={TAMANHOS} aoEscolher={escolher} tituloEscolha="Nível" tituloExtras="Personalizado" resumoExtras={pers.resumo((n) => `${n} × ${n}`)}>
   {#snippet depoisDaEscolha()}<CampoPersonalizado p={pers} />{/snippet}
+  {#snippet rodape()}
+    {#if s.quebra?.solucao}<button class="botao" type="button" disabled={!!s.terminou} onclick={pedirDica}><Icone nome="bulb" /><span>Dica</span></button>{/if}
+  {/snippet}
   {#if s.quebra && analise}
     {const w = $derived(s.quebra.largura)}
-    <Status texto={s.terminou ? '' : analise.semPar ? 'Os números batem, mas alguma árvore ficou sem tenda só dela: cada tenda pertence a uma árvore.' : ''} />
+    <Status texto={s.terminou ? '' : dica.texto ? dica.texto : analise.semPar ? 'Os números batem, mas alguma árvore ficou sem tenda só dela: cada tenda pertence a uma árvore.' : ''} />
     <div class="ja-centro">
       <div class="ja-grade ja-grade-bordas ja-gestos" style="--ja-colunas:{w + 1}" {@attach gestosGrade({ segurar: segurarCasa, arrastar: marcarCasa })}>
         <span></span>
@@ -93,7 +115,7 @@
             {#if arvores.has(i)}
               <div class="ja-grade-casa ja-arvore" role="img" aria-label="Árvore"><Icone nome="tree" /></div>
             {:else}
-              <button type="button" class="ja-grade-casa" data-i={i} data-grama={marcas.has(i) || undefined} aria-label={tendas.has(i) ? 'Tenda' : marcas.has(i) ? 'Grama' : 'Vazia'} onclick={() => tocar(i)}>
+              <button type="button" class="ja-grade-casa" data-i={i} data-dica={dica.casa === i || undefined} data-grama={marcas.has(i) || undefined} aria-label={tendas.has(i) ? 'Tenda' : marcas.has(i) ? 'Grama' : 'Vazia'} onclick={() => tocar(i)}>
                 {#if tendas.has(i)}
                   <span class={['ja-icone-primaria', (analise.coladas.has(i) || analise.semArvore.has(i)) && 'ja-erro-icone']}><Icone nome="tent" /></span>
                 {:else if marcas.has(i)}

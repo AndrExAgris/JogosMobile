@@ -71,6 +71,9 @@ Tag de retorno: `pre-melhorias`. Ferramentas da sessão (fora do repositório): 
 | Xadrez, Damas | Peças também se arrastam (local e multiplayer); explicam peça sem lance, xeque e captura obrigatória; peças tomadas à vista contra o computador |
 | Trilha, Go | Corrigido: o tabuleiro pulava 20 px quando o computador pensava |
 | Termo | "Em outro lugar" tem um ponto além da cor, e o leitor de tela diz a marca |
+| General | Corrigido: a partida perdida para o computador era registrada e comemorada como vitória |
+| Desbloqueio | Dica: marca o próximo bloco do caminho mais curto |
+| Akari, Tendas, Rainhas, Sumplete | Dica: aponta primeiro o que está errado, depois a casa mais fácil de deduzir |
 
 ## Próximas áreas
 
