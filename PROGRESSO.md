@@ -74,6 +74,8 @@ Tag de retorno: `pre-melhorias`. Ferramentas da sessão (fora do repositório): 
 | General | Corrigido: a partida perdida para o computador era registrada e comemorada como vitória |
 | Desbloqueio | Dica: marca o próximo bloco do caminho mais curto |
 | Akari, Tendas, Rainhas, Sumplete | Dica: aponta primeiro o que está errado, depois a casa mais fácil de deduzir |
+| Nonograma, Slitherlink, Pontes, Ligue, Luzes | Dica em todos (no Nonograma, diz por qual linha ou coluna dá para deduzir) |
+| Pontes | O gerador agora só entrega grades de solução única |
 
 ## Próximas áreas
 

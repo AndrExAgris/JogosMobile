@@ -348,6 +348,7 @@ body { overscroll-behavior: none; overflow-wrap: break-word; }
 .ja-pontes { width: min(calc(100vw - 2 * var(--grade-margem-compacta)), 520px); height: auto; max-height: 70dvh; touch-action: none; }
 .ja-ponte { stroke: var(--texto); stroke-width: 0.07; stroke-linecap: round; }
 .ja-ponte-arrasto { stroke: var(--primaria-texto); stroke-width: 0.1; stroke-linecap: round; opacity: 0.6; }
+.ja-ponte-dica { stroke: var(--info); stroke-width: 0.28; stroke-linecap: round; opacity: 0.6; }
 .ja-ponte-guia { stroke: var(--primaria-texto); stroke-width: 0.04; stroke-dasharray: 0.12 0.1; opacity: 0.7; }
 .ja-ilha { cursor: pointer; }
 .ja-ilha circle { fill: var(--superficie-elevada); stroke: var(--borda-controle); stroke-width: 0.05; }
@@ -374,6 +375,7 @@ body { overscroll-behavior: none; overflow-wrap: break-word; }
 .ja-ligue-ponta[data-completa] { background: var(--cor); color: #1b2329; }
 .ja-ligue-linhas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
 .ja-ligue-caminho { fill: none; stroke: var(--cor); stroke-width: 0.3; stroke-linecap: round; stroke-linejoin: round; opacity: 0.7; }
+.ja-ligue-dica { fill: none; stroke: var(--info); stroke-width: 0.1; stroke-dasharray: 0.22 0.16; stroke-linecap: round; stroke-linejoin: round; }
 .ja-ligue-caminho[data-completo] { opacity: 1; }
 
 /*
@@ -631,7 +633,7 @@ body { overscroll-behavior: none; overflow-wrap: break-word; }
 .ja-camada { animation: ja-camada-sobe 0.18s ease-out; transform-origin: bottom; }
 @keyframes ja-camada-sobe { from { transform: scaleY(0); } }
 .ja-rush-carro[data-dica] { outline: 3px solid var(--info); outline-offset: -1px; z-index: 2; }
-:is(.ja-grade-casa, .ja-sumplete-casa)[data-dica] { outline: 3px solid var(--info); outline-offset: -3px; z-index: 1; }
+:is(.ja-grade-casa, .ja-sumplete-casa, .ja-nono-casa, .ja-luz)[data-dica] { outline: 3px solid var(--info); outline-offset: -3px; z-index: 1; }
 .ja-tubo[data-dica] { outline: 3px solid var(--info); outline-offset: 2px; }
 .ja-tubo[data-dica="de"] { transform: translateY(-12px); }
 .ja-tubo[data-dica="para"] { outline-style: dashed; }

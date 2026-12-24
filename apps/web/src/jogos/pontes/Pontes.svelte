@@ -2,15 +2,17 @@
   import { onDestroy, onMount } from 'svelte';
   import { sementeNova } from '@ja/contrato';
   import { chave, cruza, grau, resolvido, vizinhas, type Pontes, type QuebraPontes } from '@ja/nucleo-grade/pontes';
+  import { Icone } from '@ja/ui';
   import Casca from '../../lib/jogo/Casca.svelte';
   import Status from '../../lib/jogo/Status.svelte';
   import { avisar } from '../../lib/aviso.svelte.ts';
+  import { DicaPedida } from '../../lib/jogo/dicaCasas.svelte.ts';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
   import { sentir } from '../../lib/sensacao.ts';
 
   interface Estado { pontes: Pontes }
-  const s = new Sessao<QuebraPontes, Estado>('pontes');
+  const s = new Sessao<QuebraPontes & { solucao?: Pontes }, Estado>('pontes');
   const TAMANHOS = [
     { id: 'p', titulo: 'Fácil', descricao: '7 × 7, cerca de 10 ilhas' },
     { id: 'm', titulo: 'Médio', descricao: '9 × 11, cerca de 18 ilhas' },
@@ -19,9 +21,10 @@
   const PARAM: Record<string, [number, number, number]> = { p: [7, 7, 10], m: [9, 11, 18], g: [11, 14, 28] };
   const COMO = [
     'Ligue as ilhas com pontes retas, na horizontal ou na vertical. Entre duas ilhas cabem até duas pontes.',
-    'Cada ilha tem exatamente o número de pontes que mostra. Pontes não se cruzam, e no fim todas as ilhas ficam ligadas entre si.',
+    'Cada ilha tem exatamente o número de pontes que mostra. Pontes não se cruzam, e no fim todas as ilhas ficam ligadas entre si. Só há um jeito de resolver.',
     'Arraste o dedo de uma ilha até a vizinha para pôr uma ponte; repita para pôr a segunda; mais uma vez para tirar as duas.',
     'Também dá para tocar numa ilha e depois na vizinha.',
+    'Travou? A dica mostra uma ponte que falta ou que está sobrando.',
   ];
 
   let selecionada = $state(-1);
@@ -30,8 +33,8 @@
 
   function escolher(id: string) {
     void s.comecar(id, TAMANHOS.find((t) => t.id === id)!.titulo, async () => {
-      const q = await gerarNoFundo<QuebraPontes>('pontes', () => [...PARAM[id], sementeNova()]);
-      return { quebra: { largura: q.largura, altura: q.altura, ilhas: q.ilhas }, estado: { pontes: {} } };
+      const q = await gerarNoFundo<QuebraPontes & { solucao: Pontes; unica: boolean }>('pontes', () => [...PARAM[id], sementeNova()]);
+      return { quebra: { largura: q.largura, altura: q.altura, ilhas: q.ilhas, solucao: q.unica ? q.solucao : undefined }, estado: { pontes: {} } };
     });
     selecionada = -1;
   }
@@ -117,14 +120,31 @@
 
   /** Todos os números batem, mas há grupos de ilhas separados. */
   const separadas = $derived(!!s.quebra && !s.terminou && s.quebra.ilhas.every((il, i) => grau(pontes, i) === il.n) && !resolvido(s.quebra, pontes));
+  const LADO = 1000;
+  const dica = new DicaPedida(() => s.estado);
+  function pedirDica() {
+    const q = s.quebra;
+    if (!q?.solucao || s.terminou) return;
+    const certa = q.solucao, ilhas = (k: string) => k.split('-').map(Number);
+    const mostrar = (k: string, texto: string) => { const [a, b] = ilhas(k); dica.mostrar(a * LADO + b, texto); };
+    const sobra = Object.keys(pontes).find((k) => pontes[k] > (certa[k] ?? 0));
+    if (sobra) { mostrar(sobra, certa[sobra] ? 'Aqui vai uma ponte só.' : 'Aqui não vai ponte.'); return; }
+    // Começa pelas ilhas com menos vizinhas, as mais fáceis de deduzir.
+    const nota = (k: string) => Math.min(...ilhas(k).map((i) => viz[i].length));
+    const falta = Object.keys(certa).filter((k) => certa[k] > (pontes[k] ?? 0)).sort((a, b) => nota(a) - nota(b))[0];
+    if (falta) mostrar(falta, certa[falta] === 2 ? 'Aqui vão duas pontes.' : 'Aqui vai uma ponte.');
+  }
   onMount(() => s.carregar());
   onDestroy(() => s.destruir());
 </script>
 
 <Casca sessao={s} titulo="Pontes" comoJogar={COMO} opcoes={TAMANHOS} aoEscolher={escolher} tituloEscolha="Escolha o tamanho">
+  {#snippet rodape()}
+    {#if s.quebra?.solucao}<button class="botao" type="button" disabled={!!s.terminou} onclick={pedirDica}><Icone nome="bulb" /><span>Dica</span></button>{/if}
+  {/snippet}
   {#if s.quebra}
     {const q = $derived(s.quebra)}
-    <Status texto={separadas ? 'Os números batem, mas as ilhas ficaram em grupos separados: todas têm que se ligar.' : ''} />
+    <Status texto={dica.texto ? dica.texto : separadas ? 'Os números batem, mas as ilhas ficaram em grupos separados: todas têm que se ligar.' : ''} />
     <div class="ja-centro">
       <svg bind:this={svg} class="ja-pontes" onpointerdown={aoPressionar} onpointermove={aoMover} onpointerup={aoSoltar} onpointercancel={() => (arrasto = null)} viewBox="-0.6 -0.6 {q.largura + 0.2} {q.altura + 0.2}" role="group" aria-label="Ilhas">
         {#each Object.entries(pontes) as [k, n] (k)}
@@ -139,6 +159,11 @@
             <line class="ja-ponte" x1={A.x + (h ? 0 : 0.1)} y1={A.y + (h ? 0.1 : 0)} x2={B.x + (h ? 0 : 0.1)} y2={B.y + (h ? 0.1 : 0)} />
           {/if}
         {/each}
+        {#if dica.casa >= 0}
+          {const A = $derived(q.ilhas[Math.floor(dica.casa / LADO)])}
+          {const B = $derived(q.ilhas[dica.casa % LADO])}
+          <line class="ja-ponte-dica" x1={A.x} y1={A.y} x2={B.x} y2={B.y} />
+        {/if}
         {#if selecionada >= 0}
           {#each viz[selecionada] as v (v)}
             <line class="ja-ponte-guia" x1={q.ilhas[selecionada].x} y1={q.ilhas[selecionada].y} x2={q.ilhas[v].x} y2={q.ilhas[v].y} />

@@ -2,22 +2,25 @@
   import { onDestroy, onMount } from 'svelte';
   import { sementeNova } from '@ja/contrato';
   import { resolvidoLigue, type QuebraLigue } from '@ja/nucleo-grade/ligue';
+  import { Icone } from '@ja/ui';
   import Casca from '../../lib/jogo/Casca.svelte';
   import Status from '../../lib/jogo/Status.svelte';
   import { trajeto } from '../../lib/jogo/trajeto.ts';
   import CampoPersonalizado from '../../lib/jogo/CampoPersonalizado.svelte';
   import { Personalizado } from '../../lib/jogo/personalizado.svelte.ts';
+  import { DicaPedida } from '../../lib/jogo/dicaCasas.svelte.ts';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
 
   interface Estado { caminhos: Record<number, number[]> }
-  const s = new Sessao<QuebraLigue, Estado>('ligue');
+  const s = new Sessao<QuebraLigue & { cores?: number[]; solucao?: number[][] }, Estado>('ligue');
   const TAMANHOS = [{ id: '5', titulo: 'Fácil', descricao: '5 × 5' }, { id: '7', titulo: 'Médio', descricao: '7 × 7' }, { id: '9', titulo: 'Difícil', descricao: '9 × 9' }];
   const pers = new Personalizado('ligue', 5, 9, 7);
   const COMO = [
     'Ligue cada par de números iguais com um caminho que anda de casa em casa, sem diagonal.',
     'Os caminhos não se cruzam e, no fim, ocupam a grade toda.',
     'Arraste o dedo a partir de um número. Voltar pelo caminho apaga o trecho; passar por cima de outro caminho corta o outro.',
+    'Travou? A dica mostra o caminho inteiro de um dos números.',
   ];
 
   let desenhando = $state<number | null>(null);
@@ -35,16 +38,16 @@
     const n = pers.tamanho(Number(op));
     const id = String(n);
     void s.comecar(id, `${n} × ${n}`, async () => {
-      const q = await gerarNoFundo<QuebraLigue>('ligue', () => [n, sementeNova()]);
+      const q = await gerarNoFundo<QuebraLigue & { caminhos: number[][] }>('ligue', () => [n, sementeNova()]);
       // Cores sorteadas da paleta ampla, uma por número.
       const cores = Array.from({ length: PALETA }, (_, k) => k).sort(() => Math.random() - 0.5);
-      return { quebra: { n: q.n, pontas: q.pontas, cores }, estado: { caminhos: {} } };
+      return { quebra: { n: q.n, pontas: q.pontas, cores, solucao: q.caminhos }, estado: { caminhos: {} } };
     });
   }
 
   const PALETA = 15;
   function cor(num: number): number {
-    const c = (s.quebra as (QuebraLigue & { cores?: number[] }) | null)?.cores;
+    const c = s.quebra?.cores;
     return c ? c[(num - 1) % c.length] : (num - 1) % PALETA;
   }
 
@@ -149,15 +152,27 @@
     if (![...numeros].every((k) => caminhos[k] && completo(k, caminhos[k]))) return 0;
     return q.pontas.length - dono.size;
   });
+  /** Pode haver mais de uma solução: a dica mostra a do gerador, sem chamar de errado o que já foi feito. */
+  const dica = new DicaPedida(() => s.estado);
+  function pedirDica() {
+    const q = s.quebra;
+    if (!q?.solucao || s.terminou) return;
+    const igual = (c: number[], num: number) => { const f = caminhos[num]; return !!f && (f.join() === c.join() || [...f].reverse().join() === c.join()); };
+    const k = q.solucao.map((_, i) => i).filter((i) => !igual(q.solucao![i], i + 1)).sort((a, b) => q.solucao![a].length - q.solucao![b].length)[0];
+    if (k !== undefined) dica.mostrar(k + 1, `O caminho do ${k + 1} pode ser este.`);
+  }
   onMount(() => s.carregar());
   onDestroy(() => s.destruir());
 </script>
 
 <Casca sessao={s} titulo="Ligue os Números" comoJogar={COMO} opcoes={TAMANHOS} aoEscolher={escolher} tituloEscolha="Nível" tituloExtras="Personalizado" resumoExtras={pers.resumo((n) => `${n} × ${n}`)}>
   {#snippet depoisDaEscolha()}<CampoPersonalizado p={pers} />{/snippet}
+  {#snippet rodape()}
+    {#if s.quebra?.solucao}<button class="botao" type="button" disabled={!!s.terminou} onclick={pedirDica}><Icone nome="bulb" /><span>Dica</span></button>{/if}
+  {/snippet}
   {#if s.quebra}
     {const q = $derived(s.quebra)}
-    <Status texto={sobram ? `Todos ligados, mas ${sobram === 1 ? 'sobrou 1 casa vazia' : `sobraram ${sobram} casas vazias`}: os caminhos têm que ocupar a grade toda.` : ''} />
+    <Status texto={dica.texto ? dica.texto : sobram ? `Todos ligados, mas ${sobram === 1 ? 'sobrou 1 casa vazia' : `sobraram ${sobram} casas vazias`}: os caminhos têm que ocupar a grade toda.` : ''} />
     <div class="ja-centro">
       <div
         class="ja-grade ja-ligue"
@@ -185,6 +200,7 @@
               />
             {/if}
           {/each}
+          {#if dica.casa > 0 && q.solucao && desenhando === null}<polyline class="ja-ligue-dica" points={q.solucao[dica.casa - 1].map((i) => `${centro(i).x},${centro(i).y}`).join(' ')} />{/if}
         </svg>
       </div>
     </div>

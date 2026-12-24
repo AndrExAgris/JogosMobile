@@ -28,4 +28,20 @@ export function gerarLuzes(n: number, semente: string): QuebraLuzes {
   }
 }
 
+/** Menor conjunto de casas a tocar para apagar tudo; null se não houver. A primeira linha decide o resto, então basta testar as 2^n. */
+export function resolverLuzes(acesas: boolean[], n: number): number[] | null {
+  let melhor: number[] | null = null;
+  for (let m = 0; m < 1 << n; m++) {
+    let a = acesas;
+    const toques: number[] = [];
+    for (let i = 0; i < n * n; i++) {
+      if (i < n ? !(m & (1 << i)) : !a[i - n]) continue;
+      a = tocarLuz(a, n, i);
+      toques.push(i);
+    }
+    if (apagadas(a) && (!melhor || toques.length < melhor.length)) melhor = toques;
+  }
+  return melhor;
+}
+
 export const apagadas = (acesas: boolean[]) => acesas.every((v) => !v);

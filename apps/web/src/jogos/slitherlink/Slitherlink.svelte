@@ -4,7 +4,9 @@
   import { sementeNova } from '@ja/contrato';
   import { casasComErro, lados, nArestas, pontas, resolveu, TAMANHO, type NivelSlither, type Slither } from '@ja/nucleo-grade/slitherlink';
   import { trajeto } from '../../lib/jogo/trajeto.ts';
+  import Status from '../../lib/jogo/Status.svelte';
   import Casca from '../../lib/jogo/Casca.svelte';
+  import { DicaPedida } from '../../lib/jogo/dicaCasas.svelte.ts';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
   import { vibrar } from '../../lib/sensacao.ts';
@@ -21,6 +23,7 @@
     'Cada número diz quantos dos quatro lados daquela casa fazem parte do laço. Casas sem número podem ter qualquer quantidade.',
     'Toque num lado para pôr ou tirar uma linha; arraste de ponto em ponto para desenhar várias de uma vez. Segure num lado para marcá-lo com X (ali não passa linha).',
     'Para começar: um 0 tem os quatro lados vazios; um 3 no canto da grade tem as duas linhas do canto; dois 3 vizinhos têm a linha entre eles e as duas paralelas a ela.',
+    'Travou? A dica marca um lado e diz se a linha passa ali.',
   ];
 
   const q = $derived(s.quebra);
@@ -42,6 +45,19 @@
     const [p1, p2] = pontas(q!.l, q!.a, eIdx);
     const L = q!.l + 1;
     return { x1: M + (p1 % L) * U, y1: M + Math.floor(p1 / L) * U, x2: M + (p2 % L) * U, y2: M + Math.floor(p2 / L) * U };
+  }
+
+  const dica = new DicaPedida(() => s.estado);
+  function pedirDica() {
+    if (!q || !e || s.terminou) return;
+    const errado = e.marcas.findIndex((m, i) => (m === 1 && !q.solucao[i]) || (m === 2 && q.solucao[i]));
+    if (errado >= 0) { dica.mostrar(errado, e.marcas[errado] === 1 ? 'A linha não passa por este lado.' : 'Este lado tem X, mas a linha passa aqui.'); return; }
+    // Continua de onde já tem linha; senão, começa ao lado do maior número.
+    const faltam = q.solucao.map((_, i) => i).filter((i) => q.solucao[i] && e.marcas[i] !== 1);
+    const pontos = new Set(e.marcas.flatMap((m, i) => (m === 1 ? pontas(q.l, q.a, i) : [])));
+    const nota = (i: number) => (pontas(q.l, q.a, i).some((p) => pontos.has(p)) ? 10 : 0) + Math.max(0, ...q.pistas.map((p, c) => (p > 0 && lados(q.l, q.a, c).includes(i) ? p : 0)));
+    const melhor = faltam.sort((a, b) => nota(b) - nota(a))[0];
+    if (melhor !== undefined) dica.mostrar(melhor, 'A linha passa por este lado.');
   }
 
   function marcar(idx: number, valor: number, guardar: boolean) {
@@ -144,8 +160,10 @@
 <Casca sessao={s} titulo="Slitherlink" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Tamanho">
   {#snippet rodape()}
     <button class="botao" type="button" disabled={!e?.marcas.includes(2) || !!s.terminou} onclick={limparX}><Icone nome="x" /><span>Tirar os X</span></button>
+    <button class="botao" type="button" disabled={!!s.terminou} onclick={pedirDica}><Icone nome="bulb" /><span>Dica</span></button>
   {/snippet}
   {#if q && e}
+    <Status texto={dica.texto} />
     <div class="ja-centro">
       <svg bind:this={svg} class="slither" viewBox="0 0 {q.l * U + 2 * M} {q.a * U + 2 * M}" style="--n:{q.l}" role="application" aria-label="Grade do Slitherlink {q.l} por {q.a}"
         data-fim={s.terminou ?? undefined} onpointerdown={baixo} onpointermove={mover} onpointerup={cima} onpointercancel={() => { if (gesto) clearTimeout(gesto.timer); gesto = null; }}>
@@ -160,6 +178,7 @@
           {:else if m === 2}{const g = $derived(seg(i))}{const cx = $derived((g.x1 + g.x2) / 2)}{const cy = $derived((g.y1 + g.y2) / 2)}
             <path class="slither-x" d="M{cx - 1.3} {cy - 1.3}l2.6 2.6m0 -2.6l-2.6 2.6" />{/if}
         {/each}
+        {#if dica.casa >= 0}{const g = $derived(seg(dica.casa))}<line class="slither-dica" x1={g.x1} y1={g.y1} x2={g.x2} y2={g.y2} />{/if}
         {#each { length: (q.l + 1) * (q.a + 1) } as _, p (p)}
           <circle class="slither-ponto" cx={M + (p % (q.l + 1)) * U} cy={M + Math.floor(p / (q.l + 1)) * U} r="0.9" />
         {/each}
@@ -180,5 +199,6 @@
   .slither-num[data-erro] { fill: var(--erro-texto); text-decoration: underline; }
   .slither-linha { stroke: var(--primaria); stroke-width: 1.6; stroke-linecap: round; }
   .slither[data-fim="vitoria"] .slither-linha { stroke: var(--sucesso); }
+  .slither-dica { stroke: var(--info); stroke-width: 3; stroke-linecap: round; opacity: 0.6; }
   .slither-x { stroke: color-mix(in oklab, var(--texto) 55%, transparent); stroke-width: 0.6; stroke-linecap: round; fill: none; }
 </style>

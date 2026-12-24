@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { LIVRE, analisar, contarSolucoesAkari, gerarAkari } from './akari/index.ts';
 import { analisarTendas, contarSolucoesTendas, gerarTendas } from './tendas/index.ts';
-import { gerarPontes, resolvido as pontesResolvido } from './pontes/index.ts';
+import { apagadas, gerarLuzes, resolverLuzes, tocarLuz } from './luzes/index.ts';
+import { contarSolucoesPontes, gerarPontes, resolvido as pontesResolvido } from './pontes/index.ts';
 import { analisarRainhas, contarSolucoesRainhas, gerarRainhas } from './rainhas/index.ts';
 import { gerarLigue, resolvidoLigue } from './ligue/index.ts';
 
@@ -70,7 +71,24 @@ describe('tendas', () => {
   });
 });
 
+describe('luzes', () => {
+  it('seguir a solução apaga tudo, sem gastar mais que os toques do sorteio', () => {
+    for (const n of [3, 4, 5, 7]) {
+      const q = gerarLuzes(n, `l${n}`);
+      const r = resolverLuzes(q.acesas, n)!;
+      expect(r.length).toBeLessThanOrEqual(q.toques);
+      expect(r.reduce((a, i) => tocarLuz(a, n, i), q.acesas).some(Boolean)).toBe(false);
+    }
+  });
+});
+
 describe('pontes', () => {
+  it('conta as soluções e gera grades com uma só', () => {
+    // Quadrado com 3 em cada canto: dá para dobrar os lados deitados ou os em pé.
+    const quadrado = { largura: 3, altura: 3, ilhas: [[0, 0], [2, 0], [0, 2], [2, 2]].map(([x, y]) => ({ x, y, n: 3 })) };
+    expect(contarSolucoesPontes(quadrado)).toBe(2);
+    for (const s of ['u1', 'u2', 'u3']) expect(contarSolucoesPontes(gerarPontes(9, 11, 18, s))).toBe(1);
+  });
   it('gera e a solução confere', () => {
     for (const s of ['a', 'b', 'c']) {
       const q = gerarPontes(8, 10, 14, s);
@@ -116,7 +134,6 @@ describe('Sumplete', async () => {
   });
 });
 
-import { apagadas, gerarLuzes, tocarLuz } from './luzes/index.ts';
 import { gerarNonograma, pistas, resolverLinha, resolverPorLinhas } from './nonograma/index.ts';
 describe('luzes e nonograma', () => {
   it('luzes: tocar duas vezes desfaz; gerado tem luz acesa', () => {

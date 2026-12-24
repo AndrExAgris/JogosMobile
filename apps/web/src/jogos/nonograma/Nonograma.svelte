@@ -2,10 +2,12 @@
   import { onDestroy, onMount } from 'svelte';
   import { Icone } from '@ja/ui';
   import { sementeNova } from '@ja/contrato';
-  import { pistas, type QuebraNonograma } from '@ja/nucleo-grade/nonograma';
+  import { pistas, resolverLinha, type QuebraNonograma } from '@ja/nucleo-grade/nonograma';
+  import Status from '../../lib/jogo/Status.svelte';
   import Casca from '../../lib/jogo/Casca.svelte';
   import CampoPersonalizado from '../../lib/jogo/CampoPersonalizado.svelte';
   import { Personalizado } from '../../lib/jogo/personalizado.svelte.ts';
+  import { DicaPedida } from '../../lib/jogo/dicaCasas.svelte.ts';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
   import { trajeto } from '../../lib/jogo/trajeto.ts';
@@ -24,6 +26,7 @@
     'Toque para pintar. Com o modo X ligado, o toque marca as casas que com certeza ficam vazias. Arraste o dedo para pintar várias de uma vez. Segure numa casa vazia para marcar X sem trocar de modo (arrastando depois, segue marcando X).',
     'Quando uma linha ou coluna bate com os números, o resto dela ganha X sozinho (dá para desligar em Opções, antes de começar).',
     'Todo nonograma daqui se resolve só com lógica, sem chute.',
+    'Travou? A dica marca uma casa e diz de qual linha ou coluna dá para deduzir.',
   ];
   let modoX = $state(false);
   const q = $derived(s.quebra);
@@ -120,6 +123,29 @@
     if (ok) void s.terminar('vitoria');
   }
 
+  /** Dica: primeiro um erro; senão, uma casa que já dá para deduzir olhando só uma linha ou coluna (de preferência pintada). */
+  const dica = new DicaPedida(() => s.estado);
+  function pedirDica() {
+    if (!q || !s.estado || s.terminou) return;
+    const { casas } = s.estado, L = q.largura;
+    const errada = casas.findIndex((v, i) => (v === 1 && !q.solucao[i]) || (v === 2 && q.solucao[i]));
+    if (errada >= 0) { dica.mostrar(errada, casas[errada] === 1 ? 'Esta casa não é pintada.' : 'Esta casa tem X, mas é pintada.'); return; }
+    let reserva: [number, string] | null = null;
+    const ver = (pista: number[], idx: number[], nome: string) => {
+      const antes = idx.map((i) => (casas[i] === 1 ? 1 : casas[i] === 2 ? 0 : -1));
+      const r = resolverLinha(pista, antes);
+      if (!r) return false;
+      const k = r.findIndex((v, j) => antes[j] < 0 && v === 1);
+      if (k >= 0) { dica.mostrar(idx[k], `Pela ${nome}, esta casa é pintada.`); return true; }
+      const z = r.findIndex((v, j) => antes[j] < 0 && v === 0);
+      if (z >= 0) reserva ??= [idx[z], `Pela ${nome}, esta casa fica vazia.`];
+      return false;
+    };
+    for (let y = 0; y < q.altura; y++) if (ver(q.linhas[y], Array.from({ length: L }, (_, x) => y * L + x), `linha ${y + 1}`)) return;
+    for (let x = 0; x < L; x++) if (ver(q.colunas[x], Array.from({ length: q.altura }, (_, y) => y * L + x), `coluna ${x + 1}`)) return;
+    if (reserva) dica.mostrar(...(reserva as [number, string]));
+  }
+
   // Largura das pistas da esquerda e altura das de cima, em casas, pelo texto real.
   const larguraPistas = $derived(q ? Math.max(...q.linhas.map((l) => (l.length ? l : [0]).reduce((t, v) => t + String(v).length * 0.25, 0) + (Math.max(l.length, 1) - 1) * 0.16), 0.25) + 0.3 : 1);
   const alturaPistas = $derived(q ? Math.max(...q.colunas.map((c) => Math.max(c.length, 1))) * 0.44 + 0.25 : 1);
@@ -142,8 +168,10 @@
   {/snippet}
   {#snippet rodape()}
     <button class="botao ja-botao-alternar" type="button" aria-pressed={modoX} onclick={() => (modoX = !modoX)}><Icone nome="x" /><span>{modoX ? 'Marcando X' : 'Modo X'}</span></button>
+    <button class="botao" type="button" disabled={!!s.terminou} onclick={pedirDica}><Icone nome="bulb" /><span>Dica</span></button>
   {/snippet}
   {#if q && s.estado}
+    <Status texto={dica.texto} />
     <div class="ja-centro">
       <div class="ja-nonograma" style="--l:{q.largura};--pl:{larguraPistas};--pc:{alturaPistas}" onpointermove={mover} role="grid" aria-label="Nonograma" tabindex="-1">
         <div class="ja-nono-canto"></div>
@@ -157,7 +185,7 @@
           {#each s.estado.casas as v, i (i)}
             {const x = $derived(i % q.largura)}
             {const y = $derived(Math.floor(i / q.largura))}
-            <button type="button" class="ja-nono-casa" data-casa={i} data-v={v || undefined} data-bd={x % 5 === 4 && x < q.largura - 1 || undefined} data-bb={y % 5 === 4 && y < q.altura - 1 || undefined}
+            <button type="button" class="ja-nono-casa" data-casa={i} data-dica={dica.casa === i || undefined} data-v={v || undefined} data-bd={x % 5 === 4 && x < q.largura - 1 || undefined} data-bb={y % 5 === 4 && y < q.altura - 1 || undefined}
               aria-label="Linha {y + 1}, coluna {x + 1}{v === 1 ? ', pintada' : v === 2 ? ', vazia' : ''}" onpointerdown={(e) => pressionar(e, i)}>{#if v === 2}<Icone nome="x" />{/if}</button>
           {/each}
         </div>
