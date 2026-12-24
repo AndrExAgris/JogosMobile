@@ -8,6 +8,7 @@
   import { Personalizado } from '../../lib/jogo/personalizado.svelte.ts';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
+  import { trajeto } from '../../lib/jogo/trajeto.ts';
   import { vibrar } from '../../lib/sensacao.ts';
   import { TEMPO_SEGURAR } from '../../lib/jogo/segurar.ts';
 
@@ -53,6 +54,7 @@
   function pressionar(e: PointerEvent, i: number) {
     if (!s.estado || !q || s.terminou) return;
     e.preventDefault();
+    dedo = [e.clientX, e.clientY];
     const atual = s.estado.casas[i];
     const alvo = modoX ? 2 : 1;
     s.mudar({ ...s.estado }, true); // guarda para desfazer o traço inteiro
@@ -70,9 +72,15 @@
       vibrar(20);
     }, TEMPO_SEGURAR);
   }
+  let dedo: [number, number] = [0, 0];
   function mover(e: PointerEvent) {
+    const pontos = trajeto(...dedo, e.clientX, e.clientY);
+    dedo = [e.clientX, e.clientY];
+    if (arrasto) for (const [x, y] of pontos) passar(x, y);
+  }
+  function passar(px: number, py: number) {
     if (!arrasto || !q) return;
-    const el = document.elementFromPoint(e.clientX, e.clientY) as HTMLElement | null;
+    const el = document.elementFromPoint(px, py) as HTMLElement | null;
     const k = el?.dataset?.casa;
     if (k === undefined) return;
     let i = Number(k);

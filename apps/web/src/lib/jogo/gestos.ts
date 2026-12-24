@@ -11,6 +11,7 @@
  * O clique que viria depois de um toque longo é engolido, para não somar a ação principal.
  */
 import { TEMPO_SEGURAR } from './segurar.ts';
+import { trajeto } from './trajeto.ts';
 import { vibrar } from '../sensacao.ts';
 import type { Attachment } from 'svelte/attachments';
 
@@ -30,6 +31,8 @@ export function gestosGrade<M>(o: OpcoesGestos<M>): Attachment<HTMLElement> {
   return (no) => {
     let temporizador: ReturnType<typeof setTimeout> | null = null;
     let x0 = 0, y0 = 0;
+    /** Onde o dedo estava no evento anterior. */
+    let ux = 0, uy = 0;
     let inicio = -1;
     let modo: M | null = null;
     let segurou = false;
@@ -62,15 +65,21 @@ export function gestosGrade<M>(o: OpcoesGestos<M>): Attachment<HTMLElement> {
       id = e.pointerId;
       segurou = false;
       modo = null;
-      x0 = e.clientX; y0 = e.clientY;
+      x0 = ux = e.clientX; y0 = uy = e.clientY;
       cancelar();
       temporizador = setTimeout(disparar, TEMPO_SEGURAR);
     };
     const mover = (e: PointerEvent) => {
       if (e.pointerId !== id) return;
       if (temporizador && Math.hypot(e.clientX - x0, e.clientY - y0) > FOLGA) cancelar();
-      if (!segurou || modo === null || !o.arrastar) return;
-      let i = casaEm(e.clientX, e.clientY);
+      const pontos = trajeto(ux, uy, e.clientX, e.clientY);
+      ux = e.clientX; uy = e.clientY;
+      if (!segurou) return;
+      for (const [x, y] of pontos) passar(x, y);
+    };
+    const passar = (x: number, y: number) => {
+      if (modo === null || !o.arrastar) return;
+      let i = casaEm(x, y);
       if (i < 0 || feitas.has(i)) return;
       if (o.linha && o.largura) {
         const w = o.largura;

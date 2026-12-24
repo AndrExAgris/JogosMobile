@@ -3,9 +3,11 @@
   import { sementeNova } from '@ja/contrato';
   import { chave, cruza, grau, resolvido, vizinhas, type Pontes, type QuebraPontes } from '@ja/nucleo-grade/pontes';
   import Casca from '../../lib/jogo/Casca.svelte';
+  import Status from '../../lib/jogo/Status.svelte';
+  import { avisar } from '../../lib/aviso.svelte.ts';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
-  import { vibrar } from '../../lib/sensacao.ts';
+  import { sentir } from '../../lib/sensacao.ts';
 
   interface Estado { pontes: Pontes }
   const s = new Sessao<QuebraPontes, Estado>('pontes');
@@ -40,7 +42,7 @@
     const k = chave(a, b);
     const atual = pontes[k] ?? 0;
     const novo = (atual + 1) % 3;
-    if (novo > 0 && atual === 0 && cruza(s.quebra, pontes, a, b)) { vibrar(60); return; }
+    if (novo > 0 && atual === 0 && cruza(s.quebra, pontes, a, b)) { sentir('erro'); avisar('Pontes não se cruzam: tire a outra antes.'); return; }
     const p = { ...pontes };
     if (novo) p[k] = novo; else delete p[k];
     s.mudar({ pontes: p });
@@ -113,6 +115,8 @@
     if (alvo >= 0) { ligar(de, alvo); selecionada = -1; }
   }
 
+  /** Todos os números batem, mas há grupos de ilhas separados. */
+  const separadas = $derived(!!s.quebra && !s.terminou && s.quebra.ilhas.every((il, i) => grau(pontes, i) === il.n) && !resolvido(s.quebra, pontes));
   onMount(() => s.carregar());
   onDestroy(() => s.destruir());
 </script>
@@ -120,6 +124,7 @@
 <Casca sessao={s} titulo="Pontes" comoJogar={COMO} opcoes={TAMANHOS} aoEscolher={escolher} tituloEscolha="Escolha o tamanho">
   {#if s.quebra}
     {const q = $derived(s.quebra)}
+    <Status texto={separadas ? 'Os números batem, mas as ilhas ficaram em grupos separados: todas têm que se ligar.' : ''} />
     <div class="ja-centro">
       <svg bind:this={svg} class="ja-pontes" onpointerdown={aoPressionar} onpointermove={aoMover} onpointerup={aoSoltar} onpointercancel={() => (arrasto = null)} viewBox="-0.6 -0.6 {q.largura + 0.2} {q.altura + 0.2}" role="group" aria-label="Ilhas">
         {#each Object.entries(pontes) as [k, n] (k)}

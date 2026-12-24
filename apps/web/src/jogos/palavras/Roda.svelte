@@ -6,6 +6,7 @@
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { avisar } from '../../lib/aviso.svelte.ts';
+  import { trajeto } from '../../lib/jogo/trajeto.ts';
   import { sentir, tremer, vibrar } from '../../lib/sensacao.ts';
 
   interface Estado { achadas: string[]; bonus: string[]; letras: string[]; dicas: number }
@@ -104,8 +105,11 @@
   }
   function aoMover(e: PointerEvent) {
     if (!arrastando) return;
-    const p = emPorcento(e);
+    const antes = dedo, p = emPorcento(e);
     dedo = p;
+    for (const q of trajeto(...(antes ?? p), ...p, 4)) passar(q);
+  }
+  function passar(p: [number, number]) {
     const j = letraEm(p);
     if (j < 0) return;
     if (atual.length >= 2 && j === atual[atual.length - 2]) { atual = atual.slice(0, -1); vibrar(8); }

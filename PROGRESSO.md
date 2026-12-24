@@ -29,6 +29,8 @@ Tag de retorno: `pre-melhorias`. Ferramentas da sessão (fora do repositório): 
 | Livre as Setas | Corrigido: fechar o app na saída da última seta guardava uma grade vazia sem fim |
 | 2048 | A peça anda durante o gesto, sem esperar soltar o dedo; som ao juntar |
 | Desembaraço, Blocos | Toque sem mover não gasta desfazer; som ao limpar |
+| Ligue, Nonograma, Akari, Tendas, Rainhas, Sumplete, Roda | Arrasto rápido não pula mais casas (Nonograma: 3 de 10 antes, 10 de 10 agora) |
+| Ligue, Pontes | Aviso quando os números batem mas ainda falta algo; Pontes explica a ponte que cruza |
 
 ## Decisões para o André conferir
 

@@ -3,6 +3,8 @@
   import { sementeNova } from '@ja/contrato';
   import { resolvidoLigue, type QuebraLigue } from '@ja/nucleo-grade/ligue';
   import Casca from '../../lib/jogo/Casca.svelte';
+  import Status from '../../lib/jogo/Status.svelte';
+  import { trajeto } from '../../lib/jogo/trajeto.ts';
   import CampoPersonalizado from '../../lib/jogo/CampoPersonalizado.svelte';
   import { Personalizado } from '../../lib/jogo/personalizado.svelte.ts';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
@@ -74,14 +76,31 @@
     }
     if (num === undefined) return;
     grade?.setPointerCapture(e.pointerId);
+    dedo = [e.clientX, e.clientY];
     rascunho = atual;
     desenhando = num;
   }
 
   function mover(e: PointerEvent) {
+    if (desenhando === null) return;
+    const pontos = trajeto(...dedo, e.clientX, e.clientY);
+    dedo = [e.clientX, e.clientY];
+    for (const [x, y] of pontos) {
+      const i = casaEm(x, y);
+      if (i < 0) continue;
+      // Passou pela quina: entra pela casa do lado que estiver livre, em vez de travar o caminho.
+      const ult = rascunho[desenhando].at(-1)!, n = s.quebra!.n;
+      if (Math.abs((i % n) - (ult % n)) === 1 && Math.abs(Math.floor(i / n) - Math.floor(ult / n)) === 1 && !rascunho[desenhando].includes(i)) {
+        const lados = [Math.floor(ult / n) * n + (i % n), Math.floor(i / n) * n + (ult % n)];
+        const meio = lados.find((c) => !dono.has(c) && !s.quebra!.pontas[c]);
+        if (meio !== undefined) avancar(meio);
+      }
+      avancar(i);
+    }
+  }
+  let dedo: [number, number] = [0, 0];
+  function avancar(i: number) {
     if (desenhando === null || !s.quebra) return;
-    const i = casaEm(e.clientX, e.clientY);
-    if (i < 0) return;
     const num = desenhando;
     const c = rascunho[num];
     const ult = c[c.length - 1];
@@ -108,6 +127,7 @@
     if (desenhando === null || !s.quebra) return;
     const final = rascunho;
     desenhando = null;
+    if (JSON.stringify(final) === JSON.stringify(s.estado!.caminhos)) return; // nada mudou: não gasta um desfazer
     s.mudar({ caminhos: final });
     if (resolvidoLigue(s.quebra, final)) void s.terminar('vitoria');
   }
@@ -121,6 +141,14 @@
     return c.length > 1 && s.quebra!.pontas[c[0]] === num && s.quebra!.pontas[c[c.length - 1]] === num && c[0] !== c[c.length - 1];
   }
 
+  /** Todos os pares ligados e ainda não venceu: faltam casas. Sem o aviso, parece que o jogo travou. */
+  const sobram = $derived.by(() => {
+    const q = s.quebra;
+    if (!q || s.terminou || desenhando !== null) return 0;
+    const numeros = new Set(q.pontas.filter(Boolean));
+    if (![...numeros].every((k) => caminhos[k] && completo(k, caminhos[k]))) return 0;
+    return q.pontas.length - dono.size;
+  });
   onMount(() => s.carregar());
   onDestroy(() => s.destruir());
 </script>
@@ -129,6 +157,7 @@
   {#snippet depoisDaEscolha()}<CampoPersonalizado p={pers} />{/snippet}
   {#if s.quebra}
     {const q = $derived(s.quebra)}
+    <Status texto={sobram ? `Todos ligados, mas ${sobram === 1 ? 'sobrou 1 casa vazia' : `sobraram ${sobram} casas vazias`}: os caminhos têm que ocupar a grade toda.` : ''} />
     <div class="ja-centro">
       <div
         class="ja-grade ja-ligue"
