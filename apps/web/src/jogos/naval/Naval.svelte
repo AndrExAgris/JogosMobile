@@ -104,14 +104,14 @@
     const n: Estado = { ...e, mares, ultimo: { de: e.vez, i, resultado: r.resultado }, vencedor: venceu ? e.vez : null };
     s.mudar(n, false);
     if (venceu) { void s.terminar(ia && e.vez === 1 ? 'derrota' : 'vitoria'); return; }
-    // Acertou: atira de novo. Errou: a vez passa depois de dar tempo de ver.
-    if (r.resultado !== 'agua') return;
-    trocar = agendar(() => {
-      if (!s.estado || s.terminou) return;
-      s.mudar({ ...s.estado, vez: alvo, fase: ia ? 'jogar' : 'passar' }, false);
-    }, ia ? 700 : 1100);
   }
-  let trocar: (() => void) | null = null;
+  // Errou: a vez passa sozinha. Sai do estado, e não do tiro, para valer também na partida retomada (antes, fechar
+  // o app logo depois de um tiro na água deixava a partida parada para sempre).
+  $effect(() => {
+    const e = s.estado;
+    if (!e || e.fase !== 'jogar' || s.terminou || !esperando(e)) return;
+    return agendar(() => s.mudar({ ...e, vez: outro(e.vez), fase: ia ? 'jogar' : 'passar' }, false), ia ? 700 : 1100);
+  });
   // Vez do computador.
   $effect(() => {
     const e = s.estado;
@@ -123,7 +123,7 @@
   const meuMar = $derived(s.estado ? s.estado.mares[ia ? 0 : s.estado.vez] : null);
   const restam = (m: Mar) => m.navios.filter((n) => !afundado(m, n)).length;
   onMount(() => s.carregar());
-  onDestroy(() => { trocar?.(); s.destruir(); });
+  onDestroy(() => s.destruir());
 </script>
 
 {#snippet grade(m: Mar, mostrarNavios: boolean, aoTocar: ((i: number) => void) | null, pequena: boolean)}

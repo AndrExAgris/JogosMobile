@@ -22,15 +22,20 @@
   const pc = usarComputador<EstadoReversi, number>({ jogo: 'reversi', sessao: s, vez: (e) => e.vez === 2 && !e.fim, aplicar: (i) => jogar(i) });
   function comecar(id: string) {
     void s.comecar(id, OPCOES.find((o) => o.id === id)!.titulo, () => ({ quebra: { modo: id, ia: nivelDoId(id) }, estado: novoReversi() }));
+    ultima = -1;
   }
 
   function tocar(i: number) {
     if (ia && s.estado?.vez === 2) return;
     jogar(i);
   }
+  /** Última peça posta: anel, para achar o lance do computador. */
+  let ultima = $state(-1);
+  function desfazer() { ultima = -1; pc.desfazer(); }
   function jogar(i: number) {
     if (!s.estado || s.terminou || !lancesReversi(s.estado).includes(i)) return;
     const n = jogarReversi(s.estado, i);
+    ultima = i;
     s.mudar(n);
     if (n.passou) window.OpenDesign.toast({ texto: `${nomes[n.vez === 1 ? 1 : 0]} não tem lance e passou a vez.` });
     if (n.fim) { const [a, b] = placarReversi(n); void s.terminar(a === b ? 'empate' : ia && b > a ? 'derrota' : 'vitoria'); }
@@ -39,15 +44,15 @@
   onDestroy(() => s.destruir());
 </script>
 
-<Casca sessao={s} titulo="Reversi" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} aoDesfazer={pc.desfazer} tituloEscolha="Quem joga?" tituloFim={fim} textoFim="" semRelogio semDesfazer={!ia}>
+<Casca sessao={s} titulo="Reversi" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} aoDesfazer={desfazer} tituloEscolha="Quem joga?" tituloFim={fim} textoFim="" semRelogio semDesfazer={!ia}>
   {#if s.estado}
     <Mesa ativa={!ia} {nomes} vez={s.terminou ? -1 : s.estado.vez - 1} pontos={placar} pensando={pc.pensando}
-      aoDesfazer={pc.desfazer} podeDesfazer={s.podeDesfazer && !s.terminou}>
+      aoDesfazer={desfazer} podeDesfazer={s.podeDesfazer && !s.terminou}>
     <div class="ja-centro">
       <div class="ja-tab ja-tab-grade" style="--ja-colunas:8">
         {#each s.estado.casas as c, i (i)}
           <button type="button" class="ja-tab-casa ja-reversi-casa" aria-label="Casa {i + 1}{c ? `, jogador ${c}` : lances.has(i) ? ', pode jogar' : ''}" onclick={() => tocar(i)}>
-            {#if c}<span class="ja-disco ja-j{c}"></span>{:else if lances.has(i) && !(ia && s.estado.vez === 2)}<span class="ja-alvo-ponto"></span>{/if}
+            {#if c}{#key c}<span class="ja-disco ja-disco-vira ja-j{c}" data-ultima={ultima === i || undefined}></span>{/key}{:else if lances.has(i) && !(ia && s.estado.vez === 2)}<span class="ja-alvo-ponto"></span>{/if}
           </button>
         {/each}
       </div>

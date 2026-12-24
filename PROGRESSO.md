@@ -16,6 +16,9 @@ Tag de retorno: `pre-melhorias`. Ferramentas da sessão (fora do repositório): 
 | Pistas de Cor, Ponto Certo, Dois Eixos, Impostor, Mímica | "Como jogar" acessível durante a partida; reiniciar pergunta antes; botões do Pistas de Cor cabem na tela |
 | Cobrinha, Despenca, Quebra-Tijolos | Corrigido: abrir a ajuda ou o aviso de reiniciar não pausava; Despenca retomado volta pausado; clarão e pontos ao fechar linhas, tijolo some com efeito, som ao comer |
 | Xadrez, Damas, Trilha | Peças deslizam (também o lance do computador e no multiplayer); último lance marcado nas Damas; empate por repetição no Xadrez; Damas e Trilha locais empatam nos mesmos limites do multiplayer (20 lances só de damas, 50 sem tirar peça) |
+| Batalha Naval | Corrigido: fechar o app logo depois de um tiro na água deixava a partida guardada parada para sempre |
+| Quatro em Linha, Reversi, Go | Peça cai, peça vira, último lance marcado; Go explica por que um lance não vale |
+| Dado Mentiroso, Gamão | Nomes iguais em toda a tela ("PC 1"); fim do Gamão sem som dobrado |
 
 ## Decisões para o André conferir
 

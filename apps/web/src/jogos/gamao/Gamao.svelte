@@ -42,7 +42,7 @@
     if (!s.estado) return;
     const inicioVez = jogo.vez === 0 && jogo.dados.length ? (s.estado.jogo.vez === 0 && s.estado.inicioVez ? s.estado.inicioVez : jogo) : null;
     s.mudar({ jogo, inicioVez, aviso }, false);
-    if (jogo.vencedor !== null) { sentir(jogo.vencedor === 0 ? 'vitoria' : 'derrota'); void s.terminar(jogo.vencedor === 0 ? 'vitoria' : 'derrota'); }
+    if (jogo.vencedor !== null) void s.terminar(jogo.vencedor === 0 ? 'vitoria' : 'derrota');
   }
   function lancar() {
     if (!e || !minhaVez || e.dados.length) return;

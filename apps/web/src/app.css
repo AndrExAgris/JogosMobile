@@ -593,6 +593,15 @@ body { overscroll-behavior: none; overflow-wrap: break-word; }
 .ja-quatro { background: var(--superficie-elevada); gap: 4px; padding: 6px; }
 .ja-quatro .ja-tab-casa { background: transparent; }
 .ja-buraco { width: 78%; height: 78%; border-radius: var(--raio-total); background: var(--fundo); box-shadow: var(--sombra-afundado); }
+.ja-disco[data-ultima] { outline: 2px solid var(--texto); outline-offset: -5px; }
+.ja-disco-cai { animation: ja-disco-cai calc(0.12s + var(--queda) * 0.035s) cubic-bezier(.5,0,.9,.6); }
+@keyframes ja-disco-cai { from { transform: translateY(calc(var(--queda) * -128%)); } }
+.ja-disco-vira { animation: ja-disco-vira 0.24s ease-out; }
+@keyframes ja-disco-vira { from { transform: scaleX(0.05); } }
+.ja-go-ultima { fill: none; stroke-width: 0.07; pointer-events: none; }
+.ja-go-ultima[data-cor="1"] { stroke: var(--ja-branca); } .ja-go-ultima[data-cor="2"] { stroke: var(--ja-preta); }
+@media (prefers-reduced-motion: reduce) { .ja-disco-cai, .ja-disco-vira { animation: none; } }
+:root[data-movimento="reduzido"] :is(.ja-disco-cai, .ja-disco-vira, .ja-despenca-ganho) { animation: none; }
 .ja-reversi-casa { box-shadow: inset 0 0 0 0.5px var(--borda); }
 .ja-sobre { position: absolute; }
 .ja-peca-mini { width: 28px; height: 28px; }

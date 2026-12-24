@@ -48,12 +48,11 @@
       else s.mudar(apostar(e, j.quantidade, j.face), false);
     }, 1100);
   });
-  const nome = (i: number) => (contraIA ? (i === 0 ? 'Você' : `Computador ${i}`) : `Jogador ${i + 1}`);
+  const nome = (i: number) => (contraIA ? (i === 0 ? 'Você' : `PC ${i}`) : `Jogador ${i + 1}`);
   let quantidade = $state(1);
   let face = $state(2);
   const sorteio = () => 1 + Math.floor(Math.random() * 6);
-  // Nas fichas dos jogadores, nome curto para caber três lado a lado.
-  const nomes = $derived(s.estado ? s.estado.dados.map((_, i) => (contraIA && i > 0 ? `PC ${i}` : nome(i))) : []);
+  const nomes = $derived(s.estado ? s.estado.dados.map((_, i) => nome(i)) : []);
   const textoTitulo = $derived.by(() => {
     const e = s.estado;
     if (!e) return '';
@@ -141,7 +140,7 @@
       </div>
       <div class="ja-revelacao">
         {#each r.dados as d, j (j)}
-          <div class="ja-dados-linha ja-dados-mini"><span class="ui-pequeno texto-2 ja-revelacao-nome">{contraIA ? (j === 0 ? 'Você' : `C${j}`) : `J${j + 1}`}</span>{#each d as v, k (k)}<Dado valor={v} guardado={v === r.aposta.face || (temCoringa(e) && v === 1)} />{/each}</div>
+          <div class="ja-dados-linha ja-dados-mini"><span class="ui-pequeno texto-2 ja-revelacao-nome">{contraIA ? (j === 0 ? 'Você' : `PC ${j}`) : `J${j + 1}`}</span>{#each d as v, k (k)}<Dado valor={v} guardado={v === r.aposta.face || (temCoringa(e) && v === 1)} />{/each}</div>
         {/each}
       </div>
     {/if}
