@@ -3,7 +3,7 @@
  * de cada naipe do Ás ao Rei. Nas colunas, desça alternando cores; só Rei vai
  * para coluna vazia.
  */
-import { abrir, baralho, vermelha, type Carta } from '../baralho/index.ts';
+import { abrir, baralho, ordemFundacoes, vermelha, type Carta } from '../baralho/index.ts';
 
 export interface EstadoPaciencia {
   estoque: Carta[];
@@ -74,7 +74,7 @@ export function mover(e: EstadoPaciencia, de: Local, para: { tipo: 'fundacao' | 
 
 /** Manda a carta para a fundação certa, se puder (toque duplo). */
 function paraFundacao(e: EstadoPaciencia, de: Local): EstadoPaciencia | null {
-  for (let i = 0; i < 4; i++) { const n = mover(e, de, { tipo: 'fundacao', i }); if (n) return n; }
+  for (const i of ordemFundacoes(pegar(e, de)[0]?.n)) { const n = mover(e, de, { tipo: 'fundacao', i }); if (n) return n; }
   return null;
 }
 
@@ -82,27 +82,60 @@ function paraFundacao(e: EstadoPaciencia, de: Local): EstadoPaciencia | null {
 export function destinoAutomatico(e: EstadoPaciencia, de: Local): EstadoPaciencia | null {
   const unica = de.tipo !== 'coluna' || de.k === e.colunas[de.i].length - 1;
   if (unica && de.tipo !== 'fundacao') { const f = paraFundacao(e, de); if (f) return f; }
-  for (let i = 0; i < 7; i++) { const n = mover(e, de, { tipo: 'coluna', i }); if (n) return n; }
+  for (let i = 0; i < 7; i++) {
+    // O Rei que já é a base de uma coluna não ganha nada indo para outra vazia.
+    if (de.tipo === 'coluna' && de.k === 0 && !e.colunas[i].length) continue;
+    const n = mover(e, de, { tipo: 'coluna', i });
+    if (n) return n;
+  }
   return null;
 }
 
 export const venceu = (e: EstadoPaciencia) => e.fundacoes.every((f) => f.length === 13);
-/** Todas as cartas abertas e estoque vazio: dá para terminar sozinho. */
-export const podeTerminarSozinho = (e: EstadoPaciencia) => !e.estoque.length && !e.descarte.length && e.colunas.every((c) => c.every((x) => x.aberta));
+/**
+ * Dá para terminar sozinho: nenhuma carta virada nas colunas. Virando 1, o monte pode ter cartas: a menor
+ * carta que falta está sempre no fim de uma coluna ou no monte, onde qualquer carta é alcançável.
+ */
+export const podeTerminarSozinho = (e: EstadoPaciencia) =>
+  !venceu(e) && (e.virar === 1 || (!e.estoque.length && !e.descarte.length)) && e.colunas.every((c) => c.every((x) => x.aberta));
 
-export function terminarSozinho(e: EstadoPaciencia): EstadoPaciencia {
-  let atual = e;
-  for (let passos = 0; passos < 60 && !venceu(atual); passos++) {
-    let mexeu = false;
-    for (let i = 0; i < 7 && !mexeu; i++) {
-      const col = atual.colunas[i];
-      if (!col.length) continue;
-      const n = paraFundacao(atual, { tipo: 'coluna', i, k: col.length - 1 });
-      if (n) { atual = n; mexeu = true; }
-    }
-    if (!mexeu) break;
+/** Uma carta a mais nas fundações (o final automático, um passo por vez), ou null. */
+export function passoFinal(e: EstadoPaciencia): EstadoPaciencia | null {
+  for (let i = 0; i < 7; i++) {
+    const n = e.colunas[i].length ? paraFundacao(e, { tipo: 'coluna', i, k: e.colunas[i].length - 1 }) : null;
+    if (n) return n;
   }
-  return atual;
+  const noDescarte = e.descarte.length ? paraFundacao(e, { tipo: 'descarte' }) : null;
+  if (noDescarte) return noDescarte;
+  for (const pilha of ['descarte', 'estoque'] as const) {
+    for (let k = 0; k < e[pilha].length; k++) {
+      const c = abrir(e[pilha][k]);
+      const i = ordemFundacoes(c.n).find((x) => podeNaFundacao(e.fundacoes[x], c));
+      if (i !== undefined) return { ...e, [pilha]: e[pilha].filter((_, x) => x !== k), fundacoes: e.fundacoes.map((f, x) => (x === i ? [...f, c] : f)) };
+    }
+  }
+  return null;
+}
+
+/** Dica: de onde e para onde (ou virar o monte). Nunca sugere só trocar cartas de lugar sem ganho. */
+export type DicaPaciencia = { de: Local; para: { tipo: 'fundacao' | 'coluna'; i: number } } | 'monte' | null;
+export function dicaPaciencia(e: EstadoPaciencia): DicaPaciencia {
+  const destino = (de: Local, tipo: 'fundacao' | 'coluna') => {
+    for (const i of tipo === 'fundacao' ? ordemFundacoes(pegar(e, de)[0]?.n) : e.colunas.keys()) if (mover(e, de, { tipo, i })) return { de, para: { tipo, i } };
+    return null;
+  };
+  // Ás e 2 sobem sempre; o resto sobe quando não segura nada nas colunas.
+  const menor = Math.min(...e.fundacoes.map((f) => f.length));
+  const topos: Local[] = e.colunas.flatMap((c, i): Local[] => (c.length ? [{ tipo: 'coluna', i, k: c.length - 1 }] : []));
+  if (e.descarte.length) topos.push({ tipo: 'descarte' });
+  const valor = (de: Local) => pegar(e, de)[0]?.v ?? 99;
+  for (const de of topos) if (valor(de) <= menor + 2) { const d = destino(de, 'fundacao'); if (d) return d; }
+  // Abrir uma carta virada, começando pela coluna com menos cartas viradas.
+  const viradas = e.colunas.map((c, i) => ({ i, k: c.findIndex((x) => x.aberta) })).filter((x) => x.k > 0).sort((a, b) => a.k - b.k);
+  for (const { i, k } of viradas) { const d = destino({ tipo: 'coluna', i, k }, 'coluna'); if (d) return d; }
+  if (e.descarte.length) { const d = destino({ tipo: 'descarte' }, 'coluna'); if (d) return d; }
+  for (const de of topos) { const d = destino(de, 'fundacao'); if (d) return d; }
+  return e.estoque.length || e.descarte.length ? 'monte' : null;
 }
 
 /** Cartas que chegam ao topo do descarte virando o monte sem fazer outras jogadas. */

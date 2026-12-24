@@ -709,7 +709,8 @@ body { overscroll-behavior: none; overflow-wrap: break-word; }
 .ja-contador { font: 600 13px/1 var(--font-interface); color: var(--texto-2); align-self: center; }
 .ja-na-pilha { position: absolute; left: 0; }
 .ja-descarte { display: flex; }
-.ja-descarte > .ja-carta:not(:first-child) { margin-left: calc(var(--carta-l) * -0.7); }
+.ja-no-descarte { position: relative; flex: none; }
+.ja-descarte > .ja-carta:not(:first-child), .ja-no-descarte:not(:first-child) { margin-left: calc(var(--carta-l) * -0.7); }
 .ja-vinte-mao { display: flex; flex-direction: column; gap: var(--e-2); min-height: calc(var(--carta-a) + 28px); }
 .ja-vinte-mao .ja-mesa-linha { flex-wrap: wrap; }
 
@@ -959,6 +960,16 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
 /* Mesa das cartas: feltro verde */
 .ja-mesa { padding: var(--e-3) var(--grade-margem-compacta); border-radius: var(--raio-painel); background: radial-gradient(ellipse at 50% 30%, #2f6b4a, #1d4a33 75%); box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.35); }
 .ja-mesa .ja-carta-vazia { border-color: rgba(255, 255, 255, 0.35); color: rgba(255, 255, 255, 0.55); background: rgba(0, 0, 0, 0.12); }
+
+/* Paciências: arrastar, destinos acesos e dica */
+.ja-base { position: relative; flex: none; width: var(--carta-l); height: var(--carta-a); }
+.ja-base > .ja-carta { display: block; }
+.ja-mesa [data-de] { touch-action: none; }
+.ja-mesa [data-arrastando] .ja-carta { box-shadow: 0 10px 18px color-mix(in oklab, black 45%, transparent); }
+.ja-mesa [data-alvo] { border-radius: calc(var(--carta-l) * 0.07); outline: 2px solid color-mix(in oklab, white 55%, transparent); outline-offset: 1px; }
+.ja-carta[data-dica], .ja-base[data-dica], .ja-pilha-col[data-dica] { animation: ja-dica-carta 0.9s ease-in-out infinite alternate; border-radius: calc(var(--carta-l) * 0.07); }
+@keyframes ja-dica-carta { from { box-shadow: 0 0 0 2px color-mix(in oklab, var(--ja-dica-cor) 45%, transparent); } to { box-shadow: 0 0 0 4px var(--ja-dica-cor); } }
+.ja-mesa { --ja-dica-cor: #ffd54a; }
 
 /* Celular deitado: barra e faixa mais baixas e cartas limitadas pela altura */
 @media (orientation: landscape) and (max-height: 560px) {
@@ -1888,18 +1899,16 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 .ja-d10-revelado strong { font: 700 18px/1 var(--font-interface); color: var(--texto); }
 
 /* Linha do Tempo (13/12/2026). */
-.ja-lt { height: calc(var(--altura-tela, 100dvh) - 56px); min-height: 0; padding-bottom: var(--e-2); }
+.ja-lt { height: calc(var(--altura-tela, 100dvh) - 56px - 92px); min-height: 0; padding-bottom: var(--e-2); }
 .ja-lt-vidas { display: flex; gap: 2px; color: var(--erro-texto); }
 .ja-lt-novo { display: flex; align-items: center; gap: var(--e-2); padding: var(--e-3); border-radius: var(--raio-controle); background: var(--primaria-fundo); border: 2px solid var(--primaria-texto); color: var(--texto); font: 600 16px/22px var(--font-interface); touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
 .ja-lt-novo span { flex: 1; }
 .ja-lt-novo b { font: 800 18px/1 var(--font-interface); color: var(--primaria-texto); }
 .ja-lt-novo[data-arrastando] { opacity: 0.35; }
 .ja-lt-fantasma { position: fixed; z-index: 50; pointer-events: none; box-shadow: var(--sombra-menu); box-sizing: border-box; }
-.ja-lt-fim { display: flex; flex-direction: column; align-items: center; gap: var(--e-2); }
-.ja-lt-fim strong { font: 700 24px/30px var(--font-interface); color: var(--texto); }
 .ja-lt-linha { list-style: none; margin: 0; padding: 0 0 var(--e-3); flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; overscroll-behavior: contain; }
 .ja-lt-espaco-item { display: flex; }
-.ja-lt-espaco { flex: 1; height: 18px; margin: 0; padding: 0; border: 0; background: none; position: relative; cursor: pointer; }
+.ja-lt-espaco { flex: 1; height: 26px; margin: 0; padding: 0; border: 0; background: none; position: relative; cursor: pointer; }
 .ja-lt-espaco::before { content: ""; position: absolute; left: 14px; right: 14px; top: 50%; height: 2px; margin-top: -1px; border-radius: 1px; background: var(--borda); }
 .ja-lt-espaco[data-alvo]::before, .ja-lt-espaco:focus-visible::before { height: 6px; margin-top: -3px; background: var(--primaria-texto); }
 .ja-lt-cartao { display: flex; align-items: center; gap: var(--e-2); padding: 6px var(--e-3); border-radius: var(--raio-controle); background: var(--superficie); border: var(--borda-fina) solid var(--borda); font: 500 14px/18px var(--font-interface); color: var(--texto); }

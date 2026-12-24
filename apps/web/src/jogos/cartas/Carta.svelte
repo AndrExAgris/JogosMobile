@@ -8,10 +8,12 @@
     selecionada?: boolean;
     livre?: boolean;
     vazia?: string;
+    /** Acesa pela dica. */
+    dica?: boolean;
     aoTocar?: () => void;
     rotulo?: string;
   }
-  let { carta, selecionada = false, livre = true, vazia = '', aoTocar, rotulo }: Props = $props();
+  let { carta, selecionada = false, livre = true, vazia = '', dica = false, aoTocar, rotulo }: Props = $props();
 </script>
 
 {#if carta}
@@ -22,6 +24,7 @@
     data-vermelha={(carta.aberta && vermelha(carta)) || undefined}
     data-selecionada={selecionada || undefined}
     data-bloqueada={(!livre && carta.aberta) || undefined}
+    data-dica={dica || undefined}
     aria-label={rotulo ?? (carta.v === 0 && carta.aberta ? 'curinga' : nomeCarta(carta))}
     onclick={aoTocar}
   >
@@ -29,5 +32,5 @@
     {#if carta.aberta && carta.v > 0}<span class="ja-carta-indice" aria-hidden="true">{VALORES[carta.v]}<span>{NAIPES[carta.n]}</span></span>{/if}
   </button>
 {:else}
-  <button type="button" class="ja-carta ja-carta-vazia" aria-label={rotulo ?? 'Espaço vazio'} onclick={aoTocar}>{vazia}</button>
+  <button type="button" class="ja-carta ja-carta-vazia" data-dica={dica || undefined} aria-label={rotulo ?? 'Espaço vazio'} onclick={aoTocar}>{vazia}</button>
 {/if}

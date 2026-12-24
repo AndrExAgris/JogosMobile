@@ -63,7 +63,12 @@ export function destinoSpider(e: EstadoSpider, de: number, k: number): EstadoSpi
     const nota = (col: Carta[]) => (!col.length ? 1 : col[col.length - 1].v === c.v + 1 ? (col[col.length - 1].n === c.n ? 3 : 2) : 0);
     return nota(pb) - nota(pa);
   });
-  for (const i of ordem) { const n = moverSpider(e, de, k, i); if (n) return n; }
+  for (const i of ordem) {
+    // Coluna inteira para outra vazia não muda nada.
+    if (k === 0 && !e.colunas[i].length) continue;
+    const n = moverSpider(e, de, k, i);
+    if (n) return n;
+  }
   return null;
 }
 
@@ -78,3 +83,28 @@ export function distribuir(e: EstadoSpider): EstadoSpider | null {
 }
 
 export const venceuSpider = (e: EstadoSpider) => e.completas === 8;
+
+/** Dica: mover do mesmo naipe, depois abrir carta virada, depois juntar; senão, o monte. */
+export function dicaSpider(e: EstadoSpider): { de: number; k: number; para: number } | 'monte' | null {
+  let melhor: { de: number; k: number; para: number } | null = null, nota = 0;
+  for (let de = 0; de < 10; de++) {
+    const col = e.colunas[de];
+    let k = col.length - 1;
+    while (k > 0 && movel(col, k - 1)) k--;
+    if (k < 0 || !col.length) continue;
+    const c = col[k], embaixo = col[k - 1];
+    for (let para = 0; para < 10; para++) {
+      const d = e.colunas[para];
+      if (para === de || (d.length ? d[d.length - 1].v !== c.v + 1 : k === 0)) continue;
+      const mesmo = d.length > 0 && d[d.length - 1].n === c.n;
+      const abre = k > 0 && !embaixo.aberta;
+      // Já está sobre uma carta um valor acima: só vale a pena sair para juntar o mesmo naipe.
+      const jaCerta = k > 0 && embaixo.aberta && embaixo.v === c.v + 1;
+      if (jaCerta && !mesmo) continue;
+      if (!d.length && !abre) continue;
+      const n = (mesmo ? 40 : 0) + (abre ? 25 : 0) + (k === 0 ? 20 : 0) + (d.length ? 10 : 0) + c.v / 100;
+      if (n > nota) { nota = n; melhor = { de, k, para }; }
+    }
+  }
+  return melhor ?? (e.estoque.length ? 'monte' : null);
+}

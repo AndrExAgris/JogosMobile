@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { Carta } from './baralho/index.ts';
-import { destinoFC, maxMovel, moverFC, novoFreecell, venceuFC, type EstadoFreecell } from './freecell/index.ts';
-import { destinoSpider, distribuir, moverSpider, novoSpider, podeDistribuir, venceuSpider, type EstadoSpider } from './spider/index.ts';
-import { mover, podeTerminarSozinho, terminarSozinho, venceu, type EstadoPaciencia } from './paciencia/index.ts';
+import { destinoFC, maxMovel, moverFC, novoFreecell, passoFinalFC, podeTerminarFC, venceuFC, type EstadoFreecell } from './freecell/index.ts';
+import { destinoSpider, dicaSpider, distribuir, moverSpider, novoSpider, podeDistribuir, venceuSpider, type EstadoSpider } from './spider/index.ts';
+import { comprar, destinoAutomatico, dicaPaciencia, mover, novaPaciencia, passoFinal, podeTerminarSozinho, venceu, type EstadoPaciencia } from './paciencia/index.ts';
 import { apostar, dobrar, novoVinte, parar, pedir, pontos, type EstadoVinte } from './vinte-e-um/index.ts';
 
 /** Carta aberta: naipe 0 ♠, 1 ♥, 2 ♦, 3 ♣. */
@@ -64,6 +64,17 @@ describe('FreeCell', () => {
     expect(destinoFC(e, { tipo: 'coluna', i: 0, k: 0 })?.fundacoes.some((f) => f.length === 1)).toBe(true);
   });
 
+  it('termina sozinho quando nenhuma carta segura outra menor', () => {
+    let e = vazio();
+    for (let n = 0; n < 4; n++) e.colunas[n] = fundacaoCompleta(n).reverse();
+    expect(podeTerminarFC(e)).toBe(true);
+    for (let n: EstadoFreecell | null = e; n; n = passoFinalFC(n)) e = n;
+    expect(venceuFC(e)).toBe(true);
+    const presa = vazio();
+    presa.colunas[0] = [c(1), c(5)];
+    expect(podeTerminarFC(presa)).toBe(false);
+  });
+
   it('vence com as quatro fundações completas', () => {
     const e = vazio();
     expect(venceuFC(e)).toBe(false);
@@ -95,6 +106,18 @@ describe('Spider', () => {
     expect(n.completas).toBe(8);
     expect(n.colunas[0]).toEqual([c(5, 1, true)]);
     expect(venceuSpider(n)).toBe(true);
+  });
+
+  it('a dica é sempre uma jogada válida e termina', () => {
+    let e = novoSpider('dica', 2), jogadas = 0;
+    for (; jogadas < 500; jogadas++) {
+      const d = dicaSpider(e);
+      const n = d === 'monte' ? distribuir(e) : d && moverSpider(e, d.de, d.k, d.para);
+      if (d && d !== 'monte') expect(n).not.toBeNull();
+      if (!n) break;
+      e = n;
+    }
+    expect(jogadas).toBeLessThan(500);
   });
 
   it('prefere a coluna com o mesmo naipe', () => {
@@ -134,8 +157,35 @@ describe('Paciência', () => {
     // Cada coluna com um naipe, do Rei (fundo) ao Ás (topo): a fundação pega tudo.
     for (let n = 0; n < 4; n++) e.colunas[n] = Array.from({ length: 13 }, (_, i) => c(13 - i, n));
     expect(podeTerminarSozinho(e)).toBe(true);
-    expect(venceu(terminarSozinho(e))).toBe(true);
-    expect(podeTerminarSozinho({ ...e, estoque: [c(1, 0, false)] })).toBe(false);
+    const ate = (x: EstadoPaciencia) => { for (let n: EstadoPaciencia | null = x; n; n = passoFinal(n)) x = n; return x; };
+    expect(venceu(ate(e))).toBe(true);
+    // Virando 1, o que falta pode estar no monte ou no descarte; virando 3, não.
+    const comMonte = { ...e, colunas: e.colunas.map((col, i) => (i === 0 ? [] : col)), estoque: e.colunas[0].slice(0, 7).map((x) => ({ ...x, aberta: false })), descarte: e.colunas[0].slice(7) };
+    expect(podeTerminarSozinho(comMonte)).toBe(true);
+    expect(venceu(ate(comMonte))).toBe(true);
+    expect(podeTerminarSozinho({ ...comMonte, virar: 3 })).toBe(false);
+  });
+
+  it('o toque não troca um Rei de uma coluna para outra vazia', () => {
+    const e = base();
+    e.colunas[0] = [c(13, 1)];
+    expect(destinoAutomatico(e, { tipo: 'coluna', i: 0, k: 0 })).toBeNull();
+  });
+
+  it('seguir as dicas nunca trava numa jogada inválida nem repete para sempre as mesmas colunas', () => {
+    for (const s of ['a', 'b', 'c', 'd']) {
+      let e = novaPaciencia(s, 1), viradas = 0;
+      for (let k = 0; k < 400 && viradas < 60; k++) {
+        const d = dicaPaciencia(e);
+        if (!d) break;
+        if (d === 'monte') { e = comprar(e); viradas++; continue; }
+        viradas = 0;
+        const n = mover(e, d.de, d.para);
+        expect(n).not.toBeNull();
+        e = n!;
+        expect(k).toBeLessThan(399);
+      }
+    }
   });
 });
 

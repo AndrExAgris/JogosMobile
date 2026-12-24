@@ -7,15 +7,13 @@
    * inverte); cartões compactos, rolagem automática mais rápida perto das bordas e, durante o arrasto, o
    * intervalo de anos do espaço escolhido; os acontecimentos das últimas partidas ficam para o fim do baralho.
    */
-  import { tick } from 'svelte';
+  import { onDestroy, onMount, tick } from 'svelte';
   import { Icone } from '@ja/ui';
   import { criarAleatorio, sementeNova } from '@ja/contrato';
   import { acabou, atual, colocar, formatarAno, novaLinha, VIDAS, type EstadoLinha } from '@ja/nucleo-trivia/linha-tempo';
-  import TelaJogo from '../../lib/jogo/TelaJogo.svelte';
-  import PreJogo from '../../lib/jogo/PreJogo.svelte';
-  import { vibrar } from '../../lib/sensacao.ts';
-  import { registrarHistorico, registrarPartida } from '../../lib/estatisticas.ts';
-  import { fraseDosPontos } from '../../lib/tipos-jogo.ts';
+  import Casca from '../../lib/jogo/Casca.svelte';
+  import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
+  import { sentir } from '../../lib/sensacao.ts';
 
   const ID = 'linha-tempo';
   const COMO = [
@@ -25,11 +23,13 @@
     'Acontecimentos do mesmo ano podem ficar em qualquer ordem entre si. Com três erros a partida acaba; a pontuação é o número de acertos.',
   ];
 
-  let e = $state<EstadoLinha | null>(null);
-  let ajuda = $state(false);
+  // A partida fica guardada (24/12/2026): sair no meio e voltar continua de onde estava.
+  const resultado = (x: EstadoLinha) => (x.erros < VIDAS ? 'vitoria' as const : 'derrota' as const);
+  const s = new Sessao<{ modo: string }, EstadoLinha>(ID, { pontuacao: (x) => x.acertos, fim: (_q, x) => (acabou(x) ? resultado(x) : null) });
+  const e = $derived(s.estado);
+  onMount(() => s.carregar());
+  onDestroy(() => { cancelAnimationFrame(rolando); s.destruir(); });
   let ultimo = $state<{ onde: number; certo: boolean } | null>(null);
-  let recorde = $state(false);
-  let inicio = 0;
   let lista = $state<HTMLOListElement>();
 
   // Acontecimentos das últimas partidas, guardados no aparelho para não repetir logo.
@@ -43,24 +43,18 @@
   }
 
   function comecar() {
-    e = novaLinha(criarAleatorio(sementeNova()), lerVistos());
     ultimo = null;
-    recorde = false;
-    inicio = Date.now();
+    void s.comecar('padrao', 'Linha do Tempo', () => ({ quebra: { modo: 'padrao' }, estado: novaLinha(criarAleatorio(sementeNova()), lerVistos()) }));
   }
 
   async function escolher(pos: number) {
     if (!e || acabou(e)) return;
     const r = colocar(e, pos);
-    e = r.estado;
+    s.mudar(r.estado, false);
     ultimo = { onde: r.onde, certo: r.certo };
-    vibrar(r.certo ? 20 : [40, 60, 40]);
+    sentir(r.certo ? 'peca' : 'erro');
     guardarVistos();
-    if (acabou(e)) {
-      const t = Date.now() - inicio;
-      recorde = await registrarPartida(ID, 'padrao', e.erros < VIDAS, t, 'Linha do Tempo', e.acertos).catch(() => false);
-      void registrarHistorico(ID, e.erros < VIDAS ? 'vitoria' : 'derrota', t).catch(() => {});
-    }
+    if (acabou(r.estado)) s.terminarEm(resultado(r.estado), 1100);
     await tick();
     lista?.querySelector(`[data-indice="${r.onde}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
@@ -125,27 +119,19 @@
   const fim = $derived(e ? acabou(e) : false);
 </script>
 
-<TelaJogo titulo="Linha do Tempo" comoJogar={COMO} bind:ajudaAberta={ajuda} aoNova={e ? () => (e = null) : undefined}>
-  <div class="ja-escala-tela ja-lt">
-    {#if !e}
-      <PreJogo aoComoJogar={() => (ajuda = true)} aoJogar={comecar} />
-    {:else}
-      <div class="ja-escala-topo">
-        <span>Acertos: <strong>{e.acertos}</strong></span>
-        <span class="ja-lt-vidas" aria-label="{VIDAS - e.erros} vidas">{#each Array(VIDAS) as _, i (i)}<Icone nome="heart" preenchido={i < VIDAS - e.erros} />{/each}</span>
-      </div>
+<Casca sessao={s} titulo="Linha do Tempo" comoJogar={COMO} opcoes={[{ id: 'padrao', titulo: 'Jogar' }]} aoEscolher={comecar} semDesfazer semRelogio fimNeutro tituloFim={s.recorde ? 'Novo recorde!' : 'Fim de jogo'}>
+  {#snippet faixa()}
+    {#if e}<span class="ja-lt-vidas" aria-label="{VIDAS - e.erros} vidas">{#each Array(VIDAS) as _, i (i)}<Icone nome="heart" preenchido={i < VIDAS - e.erros} />{/each}</span>{/if}
+  {/snippet}
+  {#snippet centro()}{#if e}<span class="ja-placar-item"><span class="ja-numero">{e.acertos}</span> {e.acertos === 1 ? 'acerto' : 'acertos'}</span>{/if}{/snippet}
+  {#if e}
+    <div class="ja-escala-tela ja-lt">
       {#if ev && !fim}
         <div class="ja-lt-novo" role="button" tabindex="-1" aria-label="Acontecimento da vez: {ev.texto}. Arraste até a linha ou toque num espaço."
           onpointerdown={pegar} onpointermove={mover} onpointerup={soltar} onpointercancel={soltar} data-arrastando={arrasto ? '' : undefined}>
           <Icone nome="grip-vertical" /><span>{ev.texto}</span><b>?</b>
         </div>
         <p class="ja-dica ja-sem-margem ja-centro-texto">Arraste até o lugar certo na linha (ou toque num espaço).</p>
-      {:else}
-        <div class="ja-lt-fim">
-          <strong>{fraseDosPontos(ID, e.acertos)}</strong>
-          {#if recorde}<span class="etiqueta">Recorde</span>{/if}
-          <button class="botao botao-primario ja-botao-alto ja-botao-largo" type="button" onclick={comecar}><Icone nome="refresh" /><span>Jogar de novo</span></button>
-        </div>
       {/if}
       <ol class="ja-lt-linha" bind:this={lista}>
         <li class="ja-lt-ponta"><Icone nome="arrow-up" pequeno />Mais recente (depois)</li>
@@ -164,12 +150,12 @@
         {/each}
         <li class="ja-lt-ponta"><Icone nome="arrow-down" pequeno />Mais antigo (antes)</li>
       </ol>
-    {/if}
-  </div>
+    </div>
+  {/if}
   {#if arrasto && ev}
     <div class="ja-lt-novo ja-lt-fantasma" style="left: {arrasto.x - arrasto.dx}px; top: {arrasto.y - arrasto.dy}px; width: {arrasto.largura}px" aria-hidden="true">
       <Icone nome="grip-vertical" /><span>{ev.texto}</span><b>?</b>
       {#if intervalo}<small class="ja-lt-intervalo">{intervalo}</small>{/if}
     </div>
   {/if}
-</TelaJogo>
+</Casca>

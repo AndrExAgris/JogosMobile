@@ -3,7 +3,7 @@
  * carta cada. Fundações do Ás ao Rei por naipe; colunas descem alternando
  * cores. Dá para mover várias cartas de uma vez se houver espaço livre suficiente.
  */
-import { abrir, baralho, vermelha, type Carta } from '../baralho/index.ts';
+import { abrir, baralho, ordemFundacoes, vermelha, type Carta } from '../baralho/index.ts';
 
 export interface EstadoFreecell { colunas: Carta[][]; celulas: (Carta | null)[]; fundacoes: Carta[][] }
 export type LocalFC = { tipo: 'celula'; i: number } | { tipo: 'coluna'; i: number; k: number } | { tipo: 'fundacao'; i: number };
@@ -15,7 +15,7 @@ export function novoFreecell(semente: string): EstadoFreecell {
   return { colunas, celulas: [null, null, null, null], fundacoes: [[], [], [], []] };
 }
 
-const sequencia = (col: Carta[], k: number) => {
+export const sequencia = (col: Carta[], k: number) => {
   for (let i = k + 1; i < col.length; i++) if (col[i].v !== col[i - 1].v - 1 || vermelha(col[i]) === vermelha(col[i - 1])) return false;
   return true;
 };
@@ -52,13 +52,29 @@ export function moverFC(e: EstadoFreecell, de: LocalFC, para: { tipo: 'celula' |
   return n;
 }
 
+const cartaEm = (e: EstadoFreecell, de: LocalFC) => (de.tipo === 'celula' ? e.celulas[de.i] : de.tipo === 'coluna' ? e.colunas[de.i][de.k] : e.fundacoes[de.i].at(-1));
+
 export function destinoFC(e: EstadoFreecell, de: LocalFC): EstadoFreecell | null {
   const unica = de.tipo !== 'coluna' || de.k === e.colunas[de.i].length - 1;
-  if (unica && de.tipo !== 'fundacao') for (let i = 0; i < 4; i++) { const n = moverFC(e, de, { tipo: 'fundacao', i }); if (n) return n; }
+  if (unica && de.tipo !== 'fundacao') for (const i of ordemFundacoes(cartaEm(e, de)?.n)) { const n = moverFC(e, de, { tipo: 'fundacao', i }); if (n) return n; }
   for (let i = 0; i < 8; i++) if (e.colunas[i].length) { const n = moverFC(e, de, { tipo: 'coluna', i }); if (n) return n; }
-  for (let i = 0; i < 8; i++) if (!e.colunas[i].length) { const n = moverFC(e, de, { tipo: 'coluna', i }); if (n) return n; }
+  // Coluna inteira para outra vazia não muda nada.
+  if (de.tipo !== 'coluna' || de.k > 0) for (let i = 0; i < 8; i++) if (!e.colunas[i].length) { const n = moverFC(e, de, { tipo: 'coluna', i }); if (n) return n; }
   if (unica && de.tipo === 'coluna') for (let i = 0; i < 4; i++) { const n = moverFC(e, de, { tipo: 'celula', i }); if (n) return n; }
   return null;
 }
 
 export const venceuFC = (e: EstadoFreecell) => e.fundacoes.every((f) => f.length === 13);
+
+/** Dá para terminar sozinho: nenhuma carta está em cima de outra menor. */
+export const podeTerminarFC = (e: EstadoFreecell) => !venceuFC(e) && e.colunas.every((c) => c.every((x, k) => k === 0 || x.v <= c[k - 1].v));
+
+/** Uma carta a mais nas fundações, ou null. */
+export function passoFinalFC(e: EstadoFreecell): EstadoFreecell | null {
+  const locais: LocalFC[] = [
+    ...e.colunas.flatMap((c, i): LocalFC[] => (c.length ? [{ tipo: 'coluna', i, k: c.length - 1 }] : [])),
+    ...e.celulas.flatMap((c, i): LocalFC[] => (c ? [{ tipo: 'celula', i }] : [])),
+  ];
+  for (const de of locais) for (const i of ordemFundacoes(cartaEm(e, de)?.n)) { const n = moverFC(e, de, { tipo: 'fundacao', i }); if (n) return n; }
+  return null;
+}

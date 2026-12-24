@@ -10,10 +10,12 @@ Tag de retorno: `pre-melhorias`. Ferramentas da sessão (fora do repositório): 
 | Progresso | A cópia leva também favoritos, recentes e escolhas de cada jogo |
 | Memória em Cores | Corrigido: partida nova com a mesma primeira cor não mostrava a sequência; reiniciar no meio misturava duas; ao errar, pisca a cor certa |
 | Desbloqueio | Gerador novo (busca local): Difícil sai sempre na faixa e em menos de 1 s |
+| Paciência, FreeCell, Spider | Arrastar cartas (destinos acesos), cartas voam até o lugar, dica (Paciência e Spider), final automático carta por carta também com monte (virando 1) e no FreeCell; o toque não troca mais coluna inteira por outra vazia; o Ás vai para a casa do naipe dele |
+| Conexões, Linha do Tempo | Guardam a partida, confirmam antes de reiniciar, "?" durante o jogo, mesmo fim dos outros jogos |
 
 ## Próximas áreas
 
-Paciências (arrastar cartas, animação), Conexões e Linha do Tempo (guardar a partida), jogos em grupo, resto do catálogo, início, estatísticas, site.
+Jogos em grupo, resto do catálogo, início, estatísticas, site.
 
 ## Sugestões grandes (não feitas)
 
