@@ -9,13 +9,15 @@
     pontos?: (number | string)[];
     /** O jogador da vez (computador) está pensando: mostra reticências animadas no lugar, sem mexer no layout. */
     pensando?: boolean;
+    /** Classe da cor de cada jogador (ex.: `ja-cor-2`), quando a peça dele não é a primária ou a secundária. */
+    cores?: string[];
   }
-  let { nomes, vez, pontos, pensando = false }: Props = $props();
+  let { nomes, vez, pontos, pensando = false, cores }: Props = $props();
 </script>
 
 <div class="ja-jogadores" data-muitos={nomes.length > 2 || undefined} role="status" aria-live="polite">
   {#each nomes as nome, i (i)}
-    <div class="ja-jogador" data-jogador={i + 1} aria-current={vez === i ? 'true' : undefined}>
+    <div class={['ja-jogador', cores?.[i]]} data-cor={cores?.[i] ? '' : undefined} data-jogador={i + 1} aria-current={vez === i ? 'true' : undefined}>
       <span class="ja-jogador-marca" aria-hidden="true"></span>
       <span class="ja-jogador-nome">{nome}</span>
       {#if pensando && vez === i}<span class="ja-pensando" aria-label="pensando"><span></span><span></span><span></span></span>{/if}

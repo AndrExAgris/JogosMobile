@@ -23,6 +23,10 @@ describe('quebrarLinhas', () => {
     expect(montar('INCONSTITUCIONAL DE', 10)).toEqual(['INCONSTIT-', 'UCIONAL DE']);
   });
 
+  it('palavra partida não deixa uma ou duas letras sozinhas', () => {
+    expect(montar('ABCDEFGHIJK', 10)).toEqual(['ABCDEFGH-', 'IJK']);
+  });
+
   it('nenhuma linha passa da largura e nenhuma letra se perde', () => {
     const frase = 'PARALELEPIPEDO OTORRINOLARINGOLOGISTA E UM A DE PNEUMOULTRAMICROSCOPICOSSILICOVULCANOCONIOTICO FIM';
     for (const largura of [2, 3, 5, 8, 12, 20, 60]) {

@@ -74,7 +74,7 @@
   {@render children()}
   {@render ladoDaMesa(baixo, false)}
 {:else}
-  <Jogadores {nomes} {vez} {pontos} {pensando} />
+  <Jogadores {nomes} {vez} {pontos} {pensando} {cores} />
   {#if status !== undefined}<Status texto={status} />{/if}
   {@render children()}
 {/if}

@@ -7,7 +7,7 @@
   import Mesa from '../../lib/jogo/cassino/Mesa.svelte';
   import Ficha from '../../lib/jogo/cassino/Ficha.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
-  import { vibrar } from '../../lib/sensacao.ts';
+  import { sentir, vibrar } from '../../lib/sensacao.ts';
   import Carta from './Carta.svelte';
 
   const s = new Sessao<{ semente: string }, EstadoVinte>('vinte-e-um', { semRelogio: true, pontuacao: (e) => e.fichas,
@@ -33,7 +33,7 @@
   }
   function jogar(n: EstadoVinte) {
     s.mudar(n, false);
-    if (n.fase === 'fim') vibrar(n.resultado === 'derrota' ? 40 : [20, 40, 20]);
+    if (n.fase === 'fim') sentir(n.resultado === 'derrota' ? 'erro' : n.resultado === 'empate' ? 'peca' : 'acerto');
     if (n.fase === 'fim' && n.fichas <= 0) s.terminarEm('derrota', 900);
   }
   function porFicha(v: number) {

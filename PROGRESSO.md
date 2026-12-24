@@ -47,7 +47,18 @@ Tag de retorno: `pre-melhorias`. Ferramentas da sessão (fora do repositório): 
 | Separe as Cores | Dica (origem sobe, destino tracejado); avisa quando dali não há mais saída; camadas animam |
 | Trilha | Peças deslizam (também no multiplayer); última peça marcada no jogo local; som no moinho |
 | Spider, Resta Um | Spider avisa quando não há jogada útil e soa ao completar; no Resta Um, peça sem pulo treme |
+| Ludo | Corrigido: contra um computador, o placar mostrava a cor errada (verde; as peças são roxas) |
+| Quiz | Botão "Outra de (categoria)" para repetir com um toque |
+| Vinte e Um, Escada | Som do resultado e da dica; cartas chegam uma depois da outra |
+| Criptograma, Forca | Palavra partida não deixa uma letra sozinha na linha |
+| Telas de 360 × 740 | Os 77 jogos medidos: nada para fora da tela; "Conhecimento" e "Entretenimento" não partem mais; Pistas de Cor cabe; números da Charada com toque maior |
 
+**Rodada 1 completa em 24/12/2026.**
+
+## Rodada 2
+
+| Área | O que mudou |
+| --- | --- |
 ## Decisões para o André conferir
 
 - Xadrez: a terceira repetição da posição empata sozinha (na regra oficial, um jogador pede).
@@ -56,9 +67,7 @@ Tag de retorno: `pre-melhorias`. Ferramentas da sessão (fora do repositório): 
 
 ## Próximas áreas
 
-- Falta na Rodada 1: site (abertura e instalação) e telas de 360 × 740.
-- Depois: Rodada 2 inteira, com pesquisa por área.
-- Itens abertos: Escada sem som na dica; Akari Difícil com casas de 27 px; Charada com botões de 19 px; Início passa da dobra com favoritos; Criptograma rola 2 px; Perguntas pede a categoria a cada pergunta; Vinte e Um sem animação de chegada.
+- Rodada 2 em andamento, com pesquisa por área.
 - No fim: versão 0.35.0, CLAUDE.md do projeto, tag, release e conferência do APK.
 
 ## Sugestões grandes (não feitas)

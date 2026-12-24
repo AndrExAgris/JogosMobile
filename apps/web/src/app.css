@@ -174,6 +174,7 @@ body { overscroll-behavior: none; overflow-wrap: break-word; }
 .ja-jogador-marca { width: 12px; height: 12px; border-radius: var(--raio-total); background: var(--texto-2); flex: none; }
 .ja-jogador[data-jogador="1"] .ja-jogador-marca { background: var(--primaria); }
 .ja-jogador[data-jogador="2"] .ja-jogador-marca { background: var(--secundaria); }
+.ja-jogador[data-cor] .ja-jogador-marca { background: var(--peca); }
 .ja-pensando { display: inline-flex; gap: 3px; align-items: center; flex: none; }
 .ja-pensando span { width: 5px; height: 5px; border-radius: var(--raio-total); background: currentColor; animation: ja-pensar 1s infinite ease-in-out; }
 .ja-pensando span:nth-child(2) { animation-delay: 0.15s; }
@@ -1134,7 +1135,8 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
 .ja-charada-topo { padding-block: var(--e-1) 0; }
 .ja-charada-tabela { display: grid; grid-template-columns: 28px repeat(var(--n), minmax(0, 1fr)); gap: 3px; padding-inline: var(--grade-margem-compacta); width: 100%; max-width: 560px; margin-inline: auto; box-sizing: border-box; align-items: stretch; }
 .ja-charada-casa-num, .ja-charada-cat { border: 0; background: transparent; border-radius: var(--raio-indicador); cursor: pointer; -webkit-tap-highlight-color: transparent; color: var(--texto-2); }
-.ja-charada-casa-num { display: flex; align-items: center; justify-content: center; font: 600 13px/1 var(--font-interface); padding: 3px 0; }
+.ja-charada-casa-num { display: flex; align-items: center; justify-content: center; font: 600 13px/1 var(--font-interface); padding: 3px 0; position: relative; }
+.ja-charada-casa-num::before { content: ""; position: absolute; inset: -12px 0 -2px; } /* toque maior que o número */
 .ja-charada-cat { display: grid; place-items: center; padding: 0; font: 500 10px/1 var(--font-interface); }
 .ja-charada-cat .icone { width: 20px; height: 20px; }
 .ja-charada-casa-num[aria-pressed="true"], .ja-charada-cat[aria-pressed="true"] { background: var(--superficie); color: var(--texto); box-shadow: inset 0 0 0 var(--borda-fina) var(--secundaria-texto); }
@@ -1450,6 +1452,7 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
 .ja-cassino-cartas > .ja-carta + .ja-carta { margin-left: 6px; }
 /* Com muitas cartas, elas se sobrepõem para caber na largura. */
 .ja-cassino-cartas:has(> .ja-carta:nth-child(4)) > .ja-carta + .ja-carta { margin-left: calc(var(--carta-l) * -0.42); }
+.ja-cassino-cartas > .ja-carta:nth-child(2) { animation-delay: 0.12s; }
 @keyframes ja-carta-chega { from { transform: translateY(-40px) rotate(-6deg); opacity: 0; } }
 .ja-cassino-recado { display: flex; align-items: center; justify-content: center; gap: var(--e-2); min-height: 44px; text-align: center; font: 600 16px/22px var(--font-interface); }
 .ja-cassino-faixa { padding: 6px 16px; border-radius: 22px; background: color-mix(in oklab, black 35%, transparent); }
@@ -1902,7 +1905,7 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 .ja-escala-acoes { display: flex; flex-direction: column; gap: var(--e-2); }
 
 /* Pistas de Cor (13/12/2026). */
-.ja-cores { display: grid; grid-template-columns: 16px repeat(var(--colunas), minmax(0, 1fr)); gap: 2px; width: 100%; max-width: min(100%, calc((var(--altura-tela, 100dvh) - 328px) * var(--colunas) / var(--linhas) + 18px)); margin-inline: auto; touch-action: manipulation; }
+.ja-cores { display: grid; grid-template-columns: 16px repeat(var(--colunas), minmax(0, 1fr)); gap: 2px; width: 100%; max-width: min(100%, calc((var(--altura-tela, 100dvh) - 350px) * var(--colunas) / var(--linhas) + 18px)); margin-inline: auto; touch-action: manipulation; }
 .ja-cores-rotulo { display: grid; place-items: center; font: 600 10px/1 var(--font-interface); color: var(--texto-2); }
 .ja-cores-casa { position: relative; aspect-ratio: 1; min-width: 0; padding: 0; border: 0; border-radius: 3px; cursor: pointer; }
 .ja-cores-casa:disabled { cursor: default; opacity: 1; }
@@ -2063,3 +2066,11 @@ button.ja-cidade-pessoa:disabled:not([aria-pressed="true"]) { opacity: 0.5; }
 .ja-despenca-ganho { position: absolute; left: 50%; top: 38%; pointer-events: none; font: 800 26px/1 var(--font-interface); color: var(--texto); text-shadow: 0 1px 6px var(--fundo); opacity: 0; animation: ja-ganho-sobe 0.9s ease-out; }
 @keyframes ja-ganho-sobe { from { opacity: 1; transform: translate(-50%, 10px) scale(0.8); } 25% { opacity: 1; transform: translate(-50%, 0); } to { opacity: 0; transform: translate(-50%, -26px); } }
 @media (prefers-reduced-motion: reduce) { .ja-despenca-ganho { display: none; } }
+
+/* Celulares estreitos (360 px): "Conhecimento", "Entretenimento" e "Computador 9 peças" cabem sem quebrar. */
+@media (max-width: 380px) {
+  .cartao-atalho { padding-inline: 2px; }
+  .cartao-atalho-nome { font-size: 12.5px; }
+  .ja-jogador { padding-inline: var(--e-2); gap: 5px; font-size: 13.5px; }
+  .ja-jogador-pontos { font-size: 13px; }
+}

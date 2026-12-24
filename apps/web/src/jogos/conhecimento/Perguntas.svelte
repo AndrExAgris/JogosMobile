@@ -45,11 +45,14 @@
     return v.length > 1 ? `Empate com ${max} pontos.` : `Jogador ${v[0]} venceu com ${max} pontos!`;
   });
 
+  /** Última categoria pedida: repetir fica a um toque (sozinho). */
+  let ultima = $state('');
   function escolherCategoria(c: string) {
     if (!s.estado || !s.quebra) return;
     if (!banco) { avisar('O banco de perguntas ainda está carregando.'); return; }
     const q = sortearPergunta(banco, c, s.estado.usadas, aleatorioDaRodada(s.quebra.semente, s.estado.usadas.length));
     if (!q) { avisar('As perguntas dessa categoria acabaram. Escolha outra.'); return; }
+    ultima = c;
     s.mudar({ ...s.estado, categoria: c, pergunta: q, usadas: [...s.estado.usadas, chave(q)] }, false);
   }
   function responder(op: string) {
@@ -102,6 +105,9 @@
     {#if !e.pergunta}
       <p class="ja-dica">{s.quebra.jogadores > 1 ? `Jogador ${e.vez + 1}, escolha` : 'Escolha'} uma categoria:</p>
       <CartoesCategoria aoEscolher={escolherCategoria} />
+      {#if ultima && s.quebra.jogadores === 1}
+        <div class="ja-botoes"><button class="botao botao-primario" type="button" onclick={() => escolherCategoria(ultima)}><Icone nome="repeat" /><span>Outra de {ultima}</span></button></div>
+      {/if}
     {:else}
       <div class="ja-pergunta">
         <span class="etiqueta" data-cor="secundaria">{e.categoria}</span>

@@ -106,9 +106,10 @@
     if (!e || s.terminou) return;
     const d = dicionario(e.inicio.length);
     const p = dica(e, d.comuns, d.todas);
-    if (!p) { aviso = 'Daqui não há caminho: desfaça um degrau.'; return; }
+    if (!p) { aviso = 'Daqui não há caminho: desfaça um degrau.'; sentir('erro'); return; }
     aviso = '';
     const novo = { ...subir(e, p), dicas: e.dicas + 1 };
+    sentir('peca');
     s.mudar(novo);
     if (chegou(novo)) void s.terminar('vitoria');
   }

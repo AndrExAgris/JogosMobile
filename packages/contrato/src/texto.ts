@@ -37,8 +37,11 @@ export function quebrarLinhas(tamanhos: readonly number[], largura: number, espa
     fechar();
     let i = 0;
     while (n - i > w) {
-      linhas.push([{ palavra, inicio: i, fim: i + w - 1, continua: true }]);
-      i += w - 1;
+      // O último pedaço não fica com uma ou duas letras sozinhas: o anterior cede algumas (em linhas largas).
+      const sobra = n - i - (w - 1);
+      const passo = w >= 8 && sobra < 3 ? w - 1 - (3 - sobra) : w - 1;
+      linhas.push([{ palavra, inicio: i, fim: i + passo, continua: true }]);
+      i += passo;
     }
     linha.push({ palavra, inicio: i, fim: n, continua: false });
     usado = n - i;
