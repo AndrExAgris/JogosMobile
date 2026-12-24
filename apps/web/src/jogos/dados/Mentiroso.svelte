@@ -6,6 +6,7 @@
   import { agendar, nivelDoId, opcoesIA, NOMES_NIVEL, type NivelIA } from '../../lib/jogo/ia.ts';
   import Casca from '../../lib/jogo/Casca.svelte';
   import Jogadores from '../../lib/jogo/Jogadores.svelte';
+  import { sentir } from '../../lib/sensacao.ts';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import Dado from './Dado.svelte';
 
@@ -45,7 +46,7 @@
     return agendar(() => {
       const j = jogadaIA($state.snapshot(e) as EstadoMentiroso, nivel);
       if (j.tipo === 'duvidar') fazerDuvido(true);
-      else s.mudar(apostar(e, j.quantidade, j.face), false);
+      else { sentir('peca'); s.mudar(apostar(e, j.quantidade, j.face), false); }
     }, 1100);
   });
   const nome = (i: number) => (contraIA ? (i === 0 ? 'Você' : `PC ${i}`) : `Jogador ${i + 1}`);
@@ -85,12 +86,15 @@
 
   function fazerAposta() {
     if (!s.estado || vezIA) return;
+    sentir('peca');
     s.mudar(apostar(s.estado, quantidade, face), false);
     vendoManual = false;
   }
   function fazerDuvido(peloComputador = false) {
     if (!s.estado || (vezIA && !peloComputador)) return;
     const n = duvidar(s.estado, sorteio);
+    // Perder um dado soa como erro; sair ileso, como acerto.
+    if (n.vencedor === null && n.dados[0].length) sentir(n.dados[0].length < s.estado.dados[0].length ? 'erro' : 'acerto');
     s.mudar(n, false);
     rodada++;
     vendoManual = false;

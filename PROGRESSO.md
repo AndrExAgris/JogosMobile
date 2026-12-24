@@ -81,6 +81,8 @@ Tag de retorno: `pre-melhorias`. Ferramentas da sessão (fora do repositório): 
 | Geografia | Som e vibração a cada palpite; o último fica destacado na lista, que se reordena |
 | FreeCell | Dica com um resolvedor: mostra a próxima jogada de um caminho que termina (99 de 100 mãos) |
 | Fluidez | 77 jogos com CPU 4× mais lenta: 60 quadros por segundo nos de ação; nada a corrigir |
+| Canastra | Corrigido: no fim da mão, computadores com uma carta passavam a mesma carta pelo lixo para sempre (3 em 1.200 partidas simuladas; agora 0 em 3.000) |
+| General, Mentiroso, Ludo, Ur, Gamão | Som e vibração (dado, marcar, comer peça, perder dado); no General, riscar com 0 pede um segundo toque |
 
 ## Próximas áreas
 

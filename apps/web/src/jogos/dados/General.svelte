@@ -3,8 +3,10 @@
   import { Icone } from '@ja/ui';
   import { NOMES_JOGADA, VALORES_REGRA, jogadaGeneralIA, ordemJogadas, type RegraGeneral, guardar, lancar, marcar, novoGeneral, pontosJogada, total, type EstadoGeneral, type Jogada } from '@ja/nucleo-dados/general';
   import { agendar, nivelDoId, opcoesIA, type NivelIA } from '../../lib/jogo/ia.ts';
+  import { avisar } from '../../lib/aviso.svelte.ts';
   import Casca from '../../lib/jogo/Casca.svelte';
   import Jogadores from '../../lib/jogo/Jogadores.svelte';
+  import { sentir } from '../../lib/sensacao.ts';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import Dado from './Dado.svelte';
   import { lerPreferencias, salvarPreferencias } from '../../lib/jogo/partida.ts';
@@ -35,6 +37,7 @@
       else {
         let n = e;
         if (n.lancamentos > 0) n.dados.forEach((_, i) => { if (n.guardados[i] !== j.guardados[i]) n = guardar(n, i); });
+        sentir('toque');
         s.mudar(lancar(n, () => 1 + Math.floor(Math.random() * 6)), false);
       }
     }, e.lancamentos === 0 ? 700 : 1000);
@@ -67,12 +70,22 @@
 
   function rolar() {
     if (!s.estado || s.terminou || vezIA) return;
+    sentir('peca');
     s.mudar(lancar(s.estado, () => 1 + Math.floor(Math.random() * 6)), false);
   }
+  /** Riscar com 0 havendo casa que pontua: o primeiro toque avisa, o segundo confirma (não dá para desfazer). */
+  let riscar: { estado: EstadoGeneral; j: Jogada } | null = null;
   function anotar(j: Jogada, peloComputador = false) {
     if (!s.estado || s.terminou || (vezIA && !peloComputador)) return;
-    const n = marcar(s.estado, j);
-    if (n === s.estado) return;
+    const e = s.estado, pontos = (x: Jogada) => pontosJogada(e.dados, x, e.lancamentos === 1, e.regra);
+    if (!peloComputador && !pontos(j) && !(riscar?.estado === e && riscar.j === j) && ordemJogadas(regraJogo).some((x) => e.tabelas[e.vez][x] === undefined && pontos(x))) {
+      riscar = { estado: e, j };
+      avisar(`${NOMES_JOGADA[j]} daria 0. Toque de novo para riscar.`);
+      return;
+    }
+    const n = marcar(e, j);
+    if (n === e) return;
+    if (!n.fim) sentir(peloComputador ? 'toque' : pontos(j) ? 'acerto' : 'erro');
     s.mudar(n, false);
     if (!n.fim) return;
     // Contra o computador, quem somou mais vence (antes a tela comemorava mesmo na derrota).

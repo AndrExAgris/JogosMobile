@@ -46,6 +46,7 @@
   }
   function lancar() {
     if (!e || !minhaVez || e.dados.length) return;
+    sentir('toque');
     const n = lancarGamao(e, dado(), dado());
     if (!movimentosGamao(n).length) { aplicarJogo(passarGamao(n), `Saiu ${n.lancados.join(' e ')}: sem movimento, a vez passa.`); return; }
     aplicarJogo(n);
@@ -54,7 +55,7 @@
     if (!e || !minhaVez) return;
     const n = moverGamao(e, m);
     if (!n) return;
-    sentir('peca');
+    sentir(n.barra[1] > e.barra[1] ? 'acerto' : 'peca');
     aplicarJogo(n);
   }
   function desfazerVez() {
@@ -80,6 +81,8 @@
       if (!m) { aplicarJogo(passarGamao(jogo)); return; }
       const n = moverGamao(jogo, m);
       if (!n) { fila = []; aplicarJogo(passarGamao(jogo)); return; }
+      // Peça sua mandada para a barra soa como erro.
+      sentir(n.barra[0] > jogo.barra[0] ? 'erro' : 'toque');
       aplicarJogo(n, s.estado?.aviso ?? '');
     }, 650);
   });

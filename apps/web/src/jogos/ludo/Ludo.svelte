@@ -4,6 +4,7 @@
   import { CHEGADA, moverLudo, movimentosLudo, novoLudo, rolar, type EstadoLudo } from '@ja/nucleo-tabuleiro/ludo';
   import Casca from '../../lib/jogo/Casca.svelte';
   import Mesa from '../../lib/jogo/Mesa.svelte';
+  import { sentir } from '../../lib/sensacao.ts';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { iaLudo } from '@ja/nucleo-tabuleiro/ia';
   import { agendar, nivelDoId, opcoesIA, type NivelIA } from '../../lib/jogo/ia.ts';
@@ -48,12 +49,16 @@
     if (!s.estado || s.terminou || s.estado.dado !== null || (vezIA && !doComputador)) return;
     const v = 1 + Math.floor(Math.random() * 6);
     const n = rolar(s.estado, v);
+    sentir('toque');
     s.mudar(n);
     if (n.dado === null && !doComputador) window.OpenDesign.toast({ texto: `${ia ? '' : `${NOMES_COR[corVez]}: `}saiu ${v}${n.vez !== s.estado.vez || v !== 6 ? ', sem movimento. A vez passa.' : '.'}`.replace(/^s/, 'S') });
   }
   function mover(k: number, doComputador = false) {
     if (!s.estado || !movs.has(k) || (vezIA && !doComputador)) return;
     const n = moverLudo(s.estado, k);
+    // Peça do outro mandada de volta soa como acerto; a própria, como erro.
+    const voltou = n.peoes.findIndex((l, j) => l.some((v, i) => v < s.estado!.peoes[j][i]));
+    if (n.vencedor === null) sentir(voltou < 0 ? 'peca' : ia && voltou === n.cores[0] ? 'erro' : 'acerto');
     s.mudar(n);
     if (n.vencedor !== null) void s.terminar(ia && n.vencedor !== n.cores[0] ? 'derrota' : 'vitoria');
   }
