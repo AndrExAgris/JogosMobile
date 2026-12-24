@@ -65,6 +65,10 @@ Tag de retorno: `pre-melhorias`. Ferramentas da sessão (fora do repositório): 
 - Quiz, Capitais e Descobre Bandeiras: no acerto, a próxima pergunta vem sozinha depois de 1,1 s.
 - Damas e Trilha: limites de empate do multiplayer passaram a valer também no jogo local.
 
+| Os 77 jogos | Robô joga ao acaso, sai e retoma: nenhum erro; achou os jogos em grupo que perdiam a partida |
+| Ponto Certo, Dois Eixos, Pistas de Cor, Impostor | A partida fica guardada ao sair da tela, com "Continuar a partida" |
+| Nonograma | X automático ao fechar linha ou coluna (dá para desligar), no mesmo desfazer do traço |
+
 ## Próximas áreas
 
 - Rodada 2 em andamento, com pesquisa por área.

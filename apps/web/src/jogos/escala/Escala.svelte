@@ -12,8 +12,9 @@
   import { MAXIMO, PARES_TERMOMETRO, pontosEixos, pontosTermometro, sortearAlvo, sortearEixos, sortearPar, sortearPonto, type SorteioEixos } from '@ja/nucleo-trivia/escala';
   import TelaJogo from '../../lib/jogo/TelaJogo.svelte';
   import PreJogo from '../../lib/jogo/PreJogo.svelte';
+  import { guardarPartida } from '../../lib/jogo/guardada.svelte.ts';
   import { lerPreferencias, salvarPreferencias } from '../../lib/jogo/partida.ts';
-  import { vibrar } from '../../lib/sensacao.ts';
+  import { sentir, vibrar } from '../../lib/sensacao.ts';
   import { registrarHistorico } from '../../lib/estatisticas.ts';
   import Termometro from './Termometro.svelte';
   import Quadro from './Quadro.svelte';
@@ -83,7 +84,7 @@
     if (palpite === null || !r) return;
     ganho = tipo === 'termometro' ? pontosTermometro(r.alvo as number, palpite as number) : pontosEixos(r.alvo as Ponto, palpite as Ponto);
     placar[lado] += ganho;
-    vibrar(ganho >= 3 ? [30, 60, 30] : 30);
+    sentir(ganho >= 2 ? 'acerto' : ganho ? 'peca' : 'erro');
     etapa = 'revelado';
   }
   function proxima() {
@@ -98,6 +99,9 @@
     vendoAlvo = false;
     etapa = 'dica';
   }
+  // svelte-ignore state_referenced_locally
+  const partida = guardarPartida(ID, () => (etapa === 'config' || etapa === 'fim' ? null : { etapa, rodadas, atual, palpite, ganho, placar, gasto: Date.now() - inicio }),
+    (g) => { ({ rodadas, atual, palpite, ganho, placar } = g); inicio = Date.now() - g.gasto; etapa = g.etapa; });
   const resultado = $derived(placar[0] === placar[1] ? 'Empate!' : `Jogador ${placar[0] > placar[1] ? 1 : 2} venceu!`);
   const ex = $derived(r?.eixos ? r.eixos : null);
 </script>
@@ -133,7 +137,7 @@
 <TelaJogo titulo={NOME} comoJogar={COMO} bind:ajudaAberta={ajuda} aoNova={etapa === 'config' ? undefined : () => (etapa = 'config')} ajudaNaBarra={etapa !== 'config'} confirmarNova={etapa !== 'config' && etapa !== 'fim'}>
   <div class="ja-escala-tela">
     {#if etapa === 'config'}
-      <PreJogo aoComoJogar={() => (ajuda = true)} aoJogar={comecar}>
+      <PreJogo aoContinuar={partida.continuar} aoComoJogar={() => (ajuda = true)} aoJogar={comecar}>
         {#snippet pe()}
           <div class="segmentado ja-segmentado-largo" role="group" aria-label="Modo">
             <button type="button" aria-pressed={modo === 'frases'} onclick={() => (modo = 'frases')}>{tipo === 'termometro' ? 'Com frases' : 'Com eixos'}</button>

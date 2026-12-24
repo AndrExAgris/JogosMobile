@@ -16,6 +16,8 @@
   interface Props {
     aoComoJogar?: () => void;
     aoJogar: () => void;
+    /** Há partida guardada: botão de continuar, acima do "Jogar". */
+    aoContinuar?: () => void;
     textoJogar?: string;
     desativado?: boolean;
     /** Variante cujo recorde aparece (quando bate com a chave das estatísticas). */
@@ -25,7 +27,7 @@
     /** Controles compactos, logo acima do "Jogar". */
     pe?: Snippet;
   }
-  let { aoComoJogar, aoJogar, textoJogar = 'Jogar', desativado = false, variante = '', children, pe }: Props = $props();
+  let { aoComoJogar, aoJogar, aoContinuar, textoJogar = 'Jogar', desativado = false, variante = '', children, pe }: Props = $props();
   const jogo = acharJogo(rota.caminho.replace(/^\/jogo\//, '').split('?')[0]);
 
   let estats = $state<EstatisticasJogo>({});
@@ -88,8 +90,11 @@
 
   <div class="ja-escolha-pe">
     {@render pe?.()}
-    <button data-od-navega class="botao botao-primario ja-botao-jogar" type="button" disabled={desativado} onclick={aoJogar}>
-      <Icone nome="player-play" /><span>{textoJogar}</span>
+    {#if aoContinuar}
+      <button data-od-navega class="botao botao-primario ja-botao-alto ja-botao-largo" type="button" onclick={aoContinuar}><Icone nome="player-play" /><span>Continuar a partida</span></button>
+    {/if}
+    <button data-od-navega class={['botao ja-botao-jogar', !aoContinuar && 'botao-primario']} type="button" disabled={desativado} onclick={aoJogar}>
+      <Icone nome={aoContinuar ? 'refresh' : 'player-play'} /><span>{aoContinuar ? 'Nova partida' : textoJogar}</span>
     </button>
   </div>
 </div>

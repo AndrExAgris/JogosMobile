@@ -9,7 +9,8 @@
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
   import { trajeto } from '../../lib/jogo/trajeto.ts';
-  import { vibrar } from '../../lib/sensacao.ts';
+  import { lerPreferencias, salvarPreferencias } from '../../lib/jogo/partida.ts';
+  import { sentir, vibrar } from '../../lib/sensacao.ts';
   import { TEMPO_SEGURAR } from '../../lib/jogo/segurar.ts';
 
   /** 0 = vazia, 1 = pintada, 2 = marcada com X. */
@@ -21,6 +22,7 @@
     'Pinte as casas certas. Os números de cada linha e coluna são os tamanhos dos blocos pintados, na ordem, com pelo menos uma casa vazia entre eles.',
     'Exemplo: "3 1" numa linha quer dizer um bloco de três casas, uma ou mais vazias, e um bloco de uma.',
     'Toque para pintar. Com o modo X ligado, o toque marca as casas que com certeza ficam vazias. Arraste o dedo para pintar várias de uma vez. Segure numa casa vazia para marcar X sem trocar de modo (arrastando depois, segue marcando X).',
+    'Quando uma linha ou coluna bate com os números, o resto dela ganha X sozinho (dá para desligar em Opções, antes de começar).',
     'Todo nonograma daqui se resolve só com lógica, sem chute.',
   ];
   let modoX = $state(false);
@@ -29,6 +31,7 @@
   function escolher(op: string) {
     const n = pers.tamanho(Number(op));
     const id = String(n);
+    void salvarPreferencias('nonograma', { xAuto });
     void s.comecar(id, `${n} × ${n}`, async () => {
       const quebra = await gerarNoFundo<QuebraNonograma>('nonograma', () => [n, n, sementeNova()]);
       return { quebra, estado: { casas: new Array(n * n).fill(0) } };
@@ -92,10 +95,26 @@
     if (arrasto.eixo === 'y') i = y * q.largura + x0;
     aplicar(i);
   }
+  /** X automático (24/12/2026): linha ou coluna que bate com as pistas ganha X no resto. Entra no mesmo desfazer do traço. */
+  let xAuto = $state(true);
+  function fecharCompletas(antes: number[]) {
+    if (!q || !s.estado) return;
+    const L = q.largura, casas = [...s.estado.casas];
+    const mudou = casas.map((v, i) => (v !== antes[i] ? i : -1)).filter((i) => i >= 0);
+    const ys = [...new Set(mudou.map((i) => Math.floor(i / L)))].filter(linhaOk), xs = [...new Set(mudou.map((i) => i % L))].filter(colunaOk);
+    if (!ys.length && !xs.length) return;
+    sentir('peca');
+    if (!xAuto) return;
+    for (const y of ys) for (let x = 0; x < L; x++) if (!casas[y * L + x]) casas[y * L + x] = 2;
+    for (const x of xs) for (let y = 0; y < q.altura; y++) if (!casas[y * L + x]) casas[y * L + x] = 2;
+    s.mudar({ casas }, false);
+  }
   function soltar() {
     pararTempo();
     if (!arrasto || !q || !s.estado) return;
+    const { valor, antes } = arrasto;
     arrasto = null;
+    if (valor === 1) fecharCompletas(antes);
     // Vale qualquer pintura que bata com todas as pistas, não só a guardada.
     const ok = q.linhas.every((_, y) => linhaOk(y)) && q.colunas.every((_, x) => colunaOk(x));
     if (ok) void s.terminar('vitoria');
@@ -104,14 +123,23 @@
   // Largura das pistas da esquerda e altura das de cima, em casas, pelo texto real.
   const larguraPistas = $derived(q ? Math.max(...q.linhas.map((l) => (l.length ? l : [0]).reduce((t, v) => t + String(v).length * 0.25, 0) + (Math.max(l.length, 1) - 1) * 0.16), 0.25) + 0.3 : 1);
   const alturaPistas = $derived(q ? Math.max(...q.colunas.map((c) => Math.max(c.length, 1))) * 0.44 + 0.25 : 1);
-  onMount(() => s.carregar());
+  onMount(async () => {
+    xAuto = (await lerPreferencias('nonograma', { xAuto: true })).xAuto;
+    await s.carregar();
+  });
   onDestroy(() => s.destruir());
 </script>
 
 <svelte:window onpointerup={soltar} onpointercancel={soltar} />
 
-<Casca sessao={s} titulo="Nonograma" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Nível" tituloExtras="Personalizado" resumoExtras={pers.resumo((n) => `${n} × ${n}`)}>
-  {#snippet depoisDaEscolha()}<CampoPersonalizado p={pers} />{/snippet}
+<Casca sessao={s} titulo="Nonograma" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Nível" tituloExtras="Opções" resumoExtras={pers.resumo((n) => `${n} × ${n}`)}>
+  {#snippet depoisDaEscolha()}
+    <CampoPersonalizado p={pers} />
+    <label class="ja-regra">
+      <span class="escolha"><input type="checkbox" bind:checked={xAuto} /></span>
+      <span class="linha-texto"><span class="linha-titulo">X automático</span><span class="linha-descricao">Quando uma linha ou coluna bate com os números, o resto dela ganha X</span></span>
+    </label>
+  {/snippet}
   {#snippet rodape()}
     <button class="botao ja-botao-alternar" type="button" aria-pressed={modoX} onclick={() => (modoX = !modoX)}><Icone nome="x" /><span>{modoX ? 'Marcando X' : 'Modo X'}</span></button>
   {/snippet}

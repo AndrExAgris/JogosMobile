@@ -12,6 +12,7 @@
   import { CORES, nomeCasa } from '@ja/nucleo-trivia/cores';
   import TelaJogo from '../../lib/jogo/TelaJogo.svelte';
   import PreJogo from '../../lib/jogo/PreJogo.svelte';
+  import { guardarPartida } from '../../lib/jogo/guardada.svelte.ts';
   import { lerPreferencias, salvarPreferencias } from '../../lib/jogo/partida.ts';
   import { vibrar } from '../../lib/sensacao.ts';
   import { registrarHistorico } from '../../lib/estatisticas.ts';
@@ -63,13 +64,14 @@
   const etapa = $derived(e?.fase === 'marca2' || e?.fase === 'pista2' ? 2 : 1);
   // Num aparelho só as marcas ficam à vista, como no tabuleiro de verdade.
   const marcas = $derived(e ? e.marcas.flatMap((m, i) => m.filter((c): c is number => c !== null).map((casa) => ({ casa, rotulo: curto(i) }))) : []);
+  const partida = guardarPartida(ID, () => (e && !fim ? { e, gasto: Date.now() - inicio } : null), (g) => { e = g.e; escolhida = null; inicio = Date.now() - g.gasto; });
   const ranking = $derived(e ? e.pontos.map((p, i) => ({ i, p })).sort((a, b) => b.p - a.p) : []);
 </script>
 
 <TelaJogo titulo="Pistas de Cor" comoJogar={COMO} bind:ajudaAberta={ajuda} aoNova={e ? () => (e = null) : undefined} ajudaNaBarra={!!e} confirmarNova={!!e && !fim}>
   <div class="ja-escala-tela">
     {#if !e}
-      <PreJogo aoComoJogar={() => (ajuda = true)} aoJogar={comecar}>
+      <PreJogo aoContinuar={partida.continuar} aoComoJogar={() => (ajuda = true)} aoJogar={comecar}>
         {#snippet pe()}
           <div class="ja-grupo-linha">
             <span><strong>Jogadores</strong><small>De 3 a 10, passando o celular</small></span>

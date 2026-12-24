@@ -11,6 +11,7 @@
   import TelaJogo from '../../lib/jogo/TelaJogo.svelte';
   import PreJogo from '../../lib/jogo/PreJogo.svelte';
   import Dialogo from '../../lib/jogo/Dialogo.svelte';
+  import { guardarPartida } from '../../lib/jogo/guardada.svelte.ts';
   import { lerPreferencias, salvarPreferencias } from '../../lib/jogo/partida.ts';
   import { vibrar } from '../../lib/sensacao.ts';
 
@@ -52,6 +53,9 @@
     if (vez + 1 >= jogadores) etapa = 'discussao';
     else vez++;
   }
+  // A palavra aberta nunca é guardada como aberta: quem retoma precisa tocar para ver.
+  const partida = guardarPartida('impostor', () => (rodada && (etapa === 'passar' || etapa === 'discussao') ? { rodada, vez, etapa, jogadores } : null),
+    (g) => { ({ rodada, vez, jogadores } = g); vendo = false; etapa = g.etapa; });
   let ajuda = $state(false);
   let folha = $state<'' | 'tema' | 'opcoes'>('');
   const nomeTema = $derived(tema === 'todos' ? 'Aleatório' : TEMAS_IMPOSTOR.find((t) => t.id === tema)?.nome ?? '');
@@ -60,7 +64,7 @@
 <TelaJogo titulo="Impostor" comoJogar={COMO} bind:ajudaAberta={ajuda} aoNova={etapa === 'config' ? undefined : () => (etapa = 'config')} ajudaNaBarra={etapa !== 'config'} confirmarNova={etapa === 'passar' || etapa === 'discussao'}>
   <div class="ja-grupo-tela">
     {#if etapa === 'config'}
-      <PreJogo aoComoJogar={() => (ajuda = true)} aoJogar={comecar}>
+      <PreJogo aoContinuar={partida.continuar} aoComoJogar={() => (ajuda = true)} aoJogar={comecar}>
         {#snippet pe()}
           <div class="ja-grupo-linha">
             <span><strong>Jogadores</strong><small>De 3 a 15</small></span>
