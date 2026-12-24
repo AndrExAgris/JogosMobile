@@ -6,6 +6,7 @@
    */
   import { Icone } from '@ja/ui';
   import { BLIND_GRANDE, limites, pote, type AcaoPoquer, type CartaPoquer, type VisaoPoquer } from '@ja/nucleo-cartas/poquer';
+  import { sentir } from '../../../lib/sensacao.ts';
   import Carta from '../Carta.svelte';
 
   interface Props {
@@ -24,6 +25,9 @@
   const total = $derived(pote(e));
   /** Logo depois de uma mão, antes de qualquer jogada da próxima: mostra como acabou. */
   const resultado = $derived(e.ultima === null && e.ultimaMao ? e.ultimaMao : null);
+  // Levou o pote: retorno na hora (o fim da partida tem o dele).
+  const ganheiMao = $derived(!!resultado?.ganhos.some((g) => g.assento === eu) && e.vencedor === null);
+  $effect(() => { if (ganheiMao) sentir('acerto'); });
   const mostrada = (s: number) => resultado?.mostradas.find((m) => m.assento === s);
   const outros = $derived(Array.from({ length: e.jogadores }, (_, i) => (eu + i) % e.jogadores).filter((s) => s !== eu));
   const situacao = (s: number) => (e.fora[s] ? 'Fora' : e.largou[s] ? 'Largou' : e.fichas[s] === 0 && e.total[s] > 0 ? 'Tudo' : '');

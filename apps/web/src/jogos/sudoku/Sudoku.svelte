@@ -9,6 +9,7 @@
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
   import { lerPreferencias, salvarPreferencias } from '../../lib/jogo/partida.ts';
   import { vibrar, sentir, tremer } from '../../lib/sensacao.ts';
+  import { trajeto } from '../../lib/jogo/trajeto.ts';
   import { TEMPO_SEGURAR } from '../../lib/jogo/segurar.ts';
 
   /** `semVidas`: regra extra "Sem vidas" (13/12/2026). `dicas`: quantas dicas foram pedidas (contam mesmo sem aplicar). */
@@ -165,10 +166,29 @@
       notas[casa] = 0;
       if (q.solucao[casa] !== d && !e.semVidas) { erros++; sentir('erro'); tremer(document.querySelector('.ja-sudoku')); } else sentir('peca');
       // Tira a nota desse dígito das casas que não podem repetir o número.
-      for (let i = 0; i < 81; i++) if (relacionada(i, casa)) notas[i] &= ~(1 << d);
+      for (const v of proibidas[casa] ?? []) notas[v] &= ~(1 << d);
     }
     s.mudar({ ...e, grade, notas, erros }, guardar);
+    if (!tem) comemorar(grade, [casa]);
     fimDaJogada(grade, erros);
+  }
+
+  /** Casas da linha, coluna ou caixa que acabou de ficar completa e certa (com a ordem da onda, a partir da casa escrita). */
+  let completas = $state<Map<number, number>>(new Map());
+  let limpaCompletas: ReturnType<typeof setTimeout> | undefined;
+  function comemorar(grade: number[], casas: number[]) {
+    if (!q || grade.every((v, i) => v === q.solucao[i])) return; // o fim da partida já tem a festa dele
+    const m = new Map<number, number>();
+    for (const c of casas) for (const parte of [linha, coluna, caixa]) {
+      const g = Array.from({ length: 81 }, (_, i) => i).filter((i) => parte(i) === parte(c));
+      if (!g.every((i) => grade[i] === q.solucao[i])) continue;
+      for (const i of g) m.set(i, Math.max(Math.abs(linha(i) - linha(c)), Math.abs(coluna(i) - coluna(c))));
+    }
+    if (!m.size) return;
+    completas = m;
+    sentir('acerto');
+    clearTimeout(limpaCompletas);
+    limpaCompletas = setTimeout(() => (completas = new Map()), 900);
   }
 
   function fimDaJogada(grade: number[], erros: number) {
@@ -209,9 +229,10 @@
         if (q.solucao[c] !== d && !e.semVidas) erros++;
         for (const v of proibidas[c] ?? []) notas[v] &= ~(1 << d);
       }
-      if (erros > e.erros) vibrar(40);
+      if (erros > e.erros) { sentir('erro'); tremer(document.querySelector('.ja-sudoku')); }
     }
     s.mudar({ ...e, grade, notas, erros });
+    if (!notasModo) comemorar(grade, casas);
     fimDaJogada(grade, erros);
   }
 
@@ -263,6 +284,7 @@
     const i = casaNoPonto(ev.clientX, ev.clientY);
     if (i < 0) return;
     if (emDica) return;
+    ultimoPonto = [ev.clientX, ev.clientY];
     if (!travado) {
       escolhendo = true;
       arrastou = false;
@@ -279,9 +301,16 @@
     (ev.currentTarget as HTMLElement).setPointerCapture(ev.pointerId);
     aplicarTravado(i);
   }
+  let ultimoPonto: [number, number] = [0, 0];
   function moverArrasto(ev: PointerEvent) {
+    if (!escolhendo && !arrasto) return;
+    const [x0, y0] = ultimoPonto;
+    ultimoPonto = [ev.clientX, ev.clientY];
+    for (const [x, y] of trajeto(x0, y0, ev.clientX, ev.clientY)) passarPor(x, y);
+  }
+  function passarPor(x: number, y: number) {
     if (escolhendo) {
-      const i = casaNoPonto(ev.clientX, ev.clientY);
+      const i = casaNoPonto(x, y);
       if (i < 0 || (arrastou && grupo.includes(i)) || (!arrastou && i === inicioEscolha)) return;
       // Só vira seleção múltipla quando o dedo sai da primeira casa. Depois de um toque longo, o caminho soma à seleção.
       if (!arrastou) {
@@ -296,7 +325,7 @@
       return;
     }
     if (!arrasto) return;
-    const i = casaNoPonto(ev.clientX, ev.clientY);
+    const i = casaNoPonto(x, y);
     if (i >= 0) aplicarTravado(i);
   }
   function fimArrasto(ev?: PointerEvent) {
@@ -447,7 +476,7 @@
     marcadas = (pref.marcadas ?? []).filter((r) => r === SEM_VIDAS || TODAS.includes(r as Regra));
     await s.carregar();
   });
-  onDestroy(() => { clearTimeout(temporizador); clearTimeout(temporizadorCasa); s.destruir(); });
+  onDestroy(() => { clearTimeout(temporizador); clearTimeout(temporizadorCasa); clearTimeout(limpaCompletas); s.destruir(); });
 </script>
 
 <svelte:window onkeydown={aoTecla} />
@@ -560,6 +589,8 @@
             data-i={i}
             data-mesmo={(v && ativo === v && !emDica) || undefined}
             data-dada={dada || undefined}
+            data-completa={completas.has(i) || undefined}
+            style:--onda={completas.get(i)}
             data-erro={erradas.has(i) || undefined}
             data-dica-area={areaDica.has(i) || undefined}
             data-dica-chave={chaveDica.has(i) || undefined}

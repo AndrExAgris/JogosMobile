@@ -39,6 +39,11 @@ Tag de retorno: `pre-melhorias`. Ferramentas da sessão (fora do repositório): 
 | Pife, Canastra, Dominó | A carta ou pedra recém-comprada fica marcada |
 | Multiplayer | Som e vibração quando chega a sua vez; jogada recusada tem retorno; peças do Quatro e do Reversi animam |
 | Mais, Todos os jogos | Ligar Sons ou Vibração já dá uma amostra; o campo de busca inteiro recebe o toque |
+| Sudoku | Linha, coluna ou caixa completa brilha e soa; arrasto rápido não pula casas; corrigido: com várias casas escolhidas, o número escrito com dígito travado não limpava as notas |
+| Charada de Einstein | Som próprio quando a jogada cumpre ou quebra uma dica |
+| Mahjong Paciência | O par sai com animação; peça presa treme e explica por quê |
+| Mahjong, Pôquer, Pôquer Fechado | Aviso quando um descarte serve; som ao levar o pote |
+| Livre as Setas | Corrigido: a seta bloqueada saltava 6 casas ao tremer (duas animações com o mesmo nome) |
 
 ## Decisões para o André conferir
 

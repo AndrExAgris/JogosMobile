@@ -2,6 +2,7 @@
   /** Mesa do Mahjong vista de um lugar: usada no jogo local (contra o computador) e no multiplayer. */
   import { Icone } from '@ja/ui';
   import { MAOS_MAHJONG, NOMES_VENTO, fechou, ventoDe, type AcaoMahjong, type VisaoMahjong } from '@ja/nucleo-cartas/mahjong';
+  import { sentir } from '../../../lib/sensacao.ts';
   import Status from '../../../lib/jogo/Status.svelte';
   import { nomePeca } from '../../../lib/mahjong/pecas.ts';
   import PecaMahjong from './PecaMahjong.svelte';
@@ -20,7 +21,7 @@
 
   function tocar(i: number) {
     if (!minhaVezDescartar) return;
-    if (escolhida === i) { escolhida = -1; agir({ tipo: 'descartar', peca: mao[i] }); }
+    if (escolhida === i) { escolhida = -1; sentir('peca'); agir({ tipo: 'descartar', peca: mao[i] }); }
     else escolhida = i;
   }
   const texto = $derived.by(() => {

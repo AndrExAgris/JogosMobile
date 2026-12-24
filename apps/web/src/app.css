@@ -246,6 +246,10 @@ body { overscroll-behavior: none; overflow-wrap: break-word; }
 /* Seleção sutil (pedido do André, 02/12/2026): só a borda laranja e um cinza claro. Todos os números em negrito; os do jogador mudam só a cor. */
 .ja-sudoku-casa[data-selecionada] { background: color-mix(in oklab, var(--texto) 12%, var(--superficie-elevada)); box-shadow: inset 0 0 0 2px var(--ja-selecao); }
 .ja-sudoku-casa[data-dada] { color: var(--texto); }
+/* Linha, coluna ou caixa completa: um brilho que sai da casa escrita. */
+.ja-sudoku-casa[data-completa]::after { content: ""; position: absolute; inset: 0; background: var(--sucesso); opacity: 0; pointer-events: none; animation: ja-sudoku-onda 0.45s ease-out calc(var(--onda, 0) * 45ms); }
+@keyframes ja-sudoku-onda { 35% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { .ja-sudoku-casa[data-completa]::after { animation-delay: 0s; } }
 .ja-sudoku-casa[data-dica-area] { background: color-mix(in oklab, var(--ja-dica) 16%, var(--superficie-elevada)); }
 .ja-sudoku-casa[data-dica-chave] { box-shadow: inset 0 0 0 2px var(--ja-dica); }
 .ja-sudoku-casa[data-dica-alvo] { background: var(--ja-selecao-fundo); box-shadow: inset 0 0 0 2px var(--ja-selecao); }
@@ -448,8 +452,8 @@ body { overscroll-behavior: none; overflow-wrap: break-word; }
 .ja-seta-ponta { fill: var(--cor); stroke: var(--cor); stroke-width: 0.06; stroke-linejoin: round; }
 .ja-seta-linha[data-culpada] .ja-seta-corpo { stroke: var(--erro); stroke-width: 0.28; }
 .ja-seta-linha[data-culpada] .ja-seta-ponta { fill: var(--erro); stroke: var(--erro); }
-.ja-seta-linha[data-treme] { animation: ja-tremer 0.3s; }
-@keyframes ja-tremer { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-0.12px, 0); } 75% { transform: translate(0.12px, 0); } }
+.ja-seta-linha[data-treme] { animation: ja-seta-treme 0.3s; }
+@keyframes ja-seta-treme { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-0.12px, 0); } 75% { transform: translate(0.12px, 0); } }
 .ja-grade-casa[data-treme] { animation: ja-treme 0.3s; color: var(--erro-texto); }
 @keyframes ja-treme { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
 
@@ -1710,7 +1714,7 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 /* Toque que afunda: botões e cartões. */
 .botao:not(:disabled):active, .ja-cartao-opcao:active, .ja-chip-opcao:active { transform: scale(0.97); }
 .botao { transition: transform 0.1s var(--curva); }
-@media (prefers-reduced-motion: reduce) { .ja-confete, .ja-tremer { animation: none !important; display: none; } .ja-tremer { display: initial; } }
+@media (prefers-reduced-motion: reduce) { .ja-confete { display: none; } .ja-tremer, .ja-seta-linha[data-treme] { animation: none; } }
 :root[data-movimento="reduzido"] .ja-confete { display: none; }
 :root[data-movimento="reduzido"] .ja-tremer { animation: none; }
 /* View Transition do ícone do jogo: do cartão ao cabeçalho da tela antes do jogo. */

@@ -1,12 +1,14 @@
 <script lang="ts">
   import { onDestroy, onMount } from 'svelte';
+  import { scale } from 'svelte/transition';
   import { Icone } from '@ja/ui';
   import { sementeNova } from '@ja/contrato';
   import { FORMACOES, acharFormacao, combinam, dica as acharDica, embaralhar, livresDe, novaPaciencia, paresLivres, retirar, venceu, type EstadoPaciencia } from '@ja/nucleo-cartas/mahjong-paciencia';
   import Casca from '../../../lib/jogo/Casca.svelte';
   import Status from '../../../lib/jogo/Status.svelte';
   import { Sessao } from '../../../lib/jogo/sessao.svelte.ts';
-  import { vibrar } from '../../../lib/sensacao.ts';
+  import { menosMovimento, sentir, tremer, vibrar } from '../../../lib/sensacao.ts';
+  import { avisar } from '../../../lib/aviso.svelte.ts';
   import { artePeca, nomePeca } from '../../../lib/mahjong/pecas.ts';
 
   const s = new Sessao<{ formacao: string }, EstadoPaciencia>('mahjong-paciencia');
@@ -17,6 +19,7 @@
     'As quatro estações combinam entre si, e as quatro flores também, mesmo com desenhos diferentes.',
     'Toda partida tem solução. Travou? A dica mostra um par; se não houver mais pares livres, embaralhe as peças que sobraram (a nova arrumação também tem solução).',
   ];
+  let area = $state<HTMLElement>();
   let escolhida = $state(-1);
   let destaque = $state<[number, number] | null>(null);
   let largura = $state(360);
@@ -50,14 +53,14 @@
   function tocar(i: number) {
     if (!e || s.terminou || e.pecas[i] < 0) return;
     destaque = null;
-    if (!livres[i]) { vibrar(30); return; }
+    if (!livres[i]) { vibrar(30); tremer(area?.querySelector<HTMLElement>(`[data-peca="${i}"]`)); avisar('Peça presa: precisa de um lado livre e nada por cima.'); return; }
     if (escolhida === i) { escolhida = -1; return; }
     if (escolhida >= 0 && combinam(e.pecas[escolhida], e.pecas[i])) {
       const n = retirar(e, escolhida, i);
       escolhida = -1;
       if (!n) return;
       s.mudar(n);
-      vibrar(20);
+      sentir('peca');
       if (venceu(n)) void s.terminar('vitoria');
       return;
     }
@@ -91,12 +94,12 @@
   {#if e && f}
     <Status texto={s.terminou ? '' : !pares ? 'Sem pares livres: embaralhe as peças.' : escolhida >= 0 ? nomePeca(e.pecas[escolhida]) : `${pares} ${pares === 1 ? 'par livre' : 'pares livres'}`} />
     <div class="ja-mahjong-area" bind:clientWidth={largura} bind:clientHeight={altura}>
-      <div class="ja-mahjong" style="width:{medida.w}px;height:{medida.h}px;--u:{medida.u}px">
+      <div class="ja-mahjong" bind:this={area} style="width:{medida.w}px;height:{medida.h}px;--u:{medida.u}px">
         {#each ordem as i (i)}
           {const p = $derived(f.posicoes[i])}
           {const t = $derived(e.pecas[i])}
           {#if t >= 0}
-            <button type="button" class="ja-mahjong-peca" data-presa={!livres[i] || undefined} data-escolhida={escolhida === i || undefined}
+            <button type="button" class="ja-mahjong-peca" data-peca={i} out:scale={{ duration: menosMovimento() ? 0 : 220, start: 0.6 }} data-presa={!livres[i] || undefined} data-escolhida={escolhida === i || undefined}
               data-dica={(destaque && (destaque[0] === i || destaque[1] === i)) || undefined}
               style="left:{(p.x + ((medida.mz ?? 0) - p.z) * CAMADA) * medida.u}px;top:{(p.y * PROP + ((medida.mz ?? 0) - p.z) * CAMADA) * medida.u}px;z-index:{p.z * 100 + p.y}"
               aria-label="{nomePeca(t)}{livres[i] ? '' : ', presa'}" onclick={() => tocar(i)}>

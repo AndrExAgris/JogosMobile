@@ -7,6 +7,7 @@
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
+  import { menosMovimento, sentir } from '../../lib/sensacao.ts';
   import { segurar } from '../../lib/jogo/segurar.ts';
   import { encherReserva, parametros, tirarDaReserva } from './reserva.ts';
   import { ICONE_CATEGORIA, simbolo } from './simbolos.ts';
@@ -70,13 +71,17 @@
     painel = 'um';
   }
 
+  const contarQuebradas = (atrib: number[][]) => q!.dicas.filter((d) => avaliarDica(q!.casas, d, atrib) === false).length;
   function definir(c: number, casa: number, v: number) {
     if (!s.estado || !q || s.terminou) return;
     const atrib = s.estado.atrib.map((l) => l.slice());
     // O valor sai de onde estava (cada valor fica numa casa só).
     if (v >= 0) atrib[c] = atrib[c].map((x) => (x === v ? -1 : x));
     atrib[c][casa] = v;
+    const antes = cumpridas.size, quebradas = contarQuebradas(s.estado.atrib);
     s.mudar({ ...s.estado, atrib });
+    // Mesma informação do ✓ e do ✗ da lista, para quem está olhando o tabuleiro.
+    if (v >= 0) sentir(contarQuebradas(atrib) > quebradas ? 'erro' : cumpridas.size > antes ? 'acerto' : 'peca');
     if (atrib.every((l, ci) => l.every((x, h) => x >= 0 && q.solucao[ci][x] === h))) void s.terminar('vitoria');
   }
   /** Segurar numa opção: descarta (ou devolve) a opção naquela casa. */
@@ -270,7 +275,7 @@
           {#each ordemDicas as k (k)}
             {const d = $derived(q.dicas[k])}
             {const usada = $derived(cumpridas.has(k))}
-            <li class="ja-charada-dica" animate:flip={{ duration: 250 }} data-riscada={usada || undefined} data-foco={relacionada(d) || undefined}>
+            <li class="ja-charada-dica" animate:flip={{ duration: menosMovimento() ? 0 : 250 }} data-riscada={usada || undefined} data-foco={relacionada(d) || undefined}>
               {@render marcaDica(k, d, usada)}
               {@render textoDaDica(d)}
             </li>

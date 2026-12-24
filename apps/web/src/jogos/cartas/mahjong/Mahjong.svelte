@@ -3,7 +3,7 @@
   import { sementeNova } from '@ja/contrato';
   import { aplicarMahjong, jogadaMahjong, novoMahjong, vezMahjong, visaoMahjong, type AcaoMahjong, type EstadoMahjong } from '@ja/nucleo-cartas/mahjong';
   import { agendar, nivelDoId, opcoesIA, NOMES_NIVEL, type NivelIA } from '../../../lib/jogo/ia.ts';
-  import { vibrar } from '../../../lib/sensacao.ts';
+  import { sentir, vibrar } from '../../../lib/sensacao.ts';
   import Casca from '../../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../../lib/jogo/sessao.svelte.ts';
   import MesaMahjong from './MesaMahjong.svelte';
@@ -44,6 +44,9 @@
     const nova = estado.ultimaMao && estado.descartes.every((d) => !d.length) && estado.expostos.every((g) => !g.length);
     return agendar(() => agir(j, jogadaMahjong(estado, j, nivel)), nova ? 2600 : estado.fase === 'reivindicar' ? 350 : 800);
   });
+  // Um descarte serve para você: um toque, porque a mesa espera a sua decisão. (Em rede, a tela da partida já avisa.)
+  const devoDecidir = $derived(vezMinha && e?.fase === 'reivindicar');
+  $effect(() => { if (devoDecidir) sentir('vez'); });
   const tituloFim = $derived(!e?.vencedores ? '' : e.vencedores.includes(0) ? (e.vencedores.length > 1 ? 'Empate na liderança!' : 'Você venceu!') : `${NOMES[e.vencedores[0]]} venceu`);
   const textoFim = $derived(!e?.vencedores ? '' : `${e.pontos.map((p, j) => `${NOMES[j]} ${p}`).join(', ')}. Nível: ${NOMES_NIVEL[s.quebra!.ia!].toLowerCase()}.`);
 

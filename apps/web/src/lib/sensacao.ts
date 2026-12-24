@@ -78,9 +78,12 @@ export function sentir(e: Evento): void {
   try { navigator.vibrate?.(PADRAO_WEB[e]); } catch { /* sem vibração */ }
 }
 
+/** A pessoa pediu menos movimento (no sistema ou na Aparência): animações feitas no código não rodam. */
+export const menosMovimento = () => matchMedia('(prefers-reduced-motion: reduce)').matches || ['nenhum', 'reduzido'].includes(document.documentElement.dataset.movimento ?? '');
+
 /** Tremida curta no elemento (erro). Sem efeito com movimento reduzido. */
 export function tremer(el: Element | null | undefined): void {
-  if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.movimento === 'reduzido') return;
+  if (!el || menosMovimento()) return;
   el.classList.remove('ja-tremer');
   void (el as HTMLElement).offsetWidth;
   el.classList.add('ja-tremer');
