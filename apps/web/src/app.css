@@ -803,6 +803,8 @@ body { overscroll-behavior: none; overflow-wrap: break-word; }
 .ja-palpites { display: flex; flex-direction: column; gap: var(--e-1); padding-inline: var(--grade-margem-compacta); max-width: 520px; margin-inline: auto; width: 100%; box-sizing: border-box; }
 .ja-palpite { display: flex; align-items: center; gap: var(--e-2); padding: var(--e-2) var(--e-3); border-radius: var(--raio-controle); background: var(--superficie); border: var(--borda-fina) solid var(--borda); font: 500 14px/20px var(--font-interface); }
 .ja-palpite[data-certo] { background: var(--primaria-fundo); border-color: var(--primaria-texto); }
+/* O último palpite: a lista se reordena, e sem isto ele se perdia no meio. */
+:is(.ja-palpite, .ja-pista-cartao)[data-ultimo]:not([data-certo]) { border-color: var(--texto-2); animation: ja-aparecer 0.35s var(--curva); }
 .ja-palpite-nome { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ja-palpite-valor { font-variant-numeric: tabular-nums; color: var(--texto-2); }
 .ja-seta { font: 700 18px/1 var(--font-interface); color: var(--primaria-texto); width: 20px; text-align: center; }

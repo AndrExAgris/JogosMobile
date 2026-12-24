@@ -2,6 +2,7 @@
   import { onDestroy, onMount } from 'svelte';
   import { sementeNova } from '@ja/contrato';
   import { caixa, caminhoFronteiras, pais, sortearViagem, type Pais } from '@ja/geo/paises';
+  import { sentir } from '../../lib/sensacao.ts';
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import CampoPais from './CampoPais.svelte';
@@ -47,6 +48,7 @@
     s.mudar({ palpites }, false);
     if (caminhoFronteiras(s.quebra.de, s.quebra.para, new Set(palpites))) void s.terminar('vitoria');
     else if (palpites.length >= limite) void s.terminar('derrota');
+    else sentir(otimos.has(p.id) ? 'peca' : 'erro');
   }
   onMount(() => s.carregar());
   onDestroy(() => s.destruir());

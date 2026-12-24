@@ -2,6 +2,7 @@
   import { onDestroy, onMount } from 'svelte';
   import { sementeNova } from '@ja/contrato';
   import { cardeal, distanciaBordas, pais, rumo, seta, sortearPais, type Pais } from '@ja/geo/paises';
+  import { sentir } from '../../lib/sensacao.ts';
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import CampoPais from './CampoPais.svelte';
@@ -22,6 +23,8 @@
     const km = p.id === s.quebra.segredo ? 0 : Math.max(distanciaBordas(p.id, s.quebra.segredo), 0);
     s.mudar({ palpites: [...s.estado.palpites, { id: p.id, km }] }, false);
     if (p.id === s.quebra.segredo) void s.terminar('vitoria');
+    // Mais perto que todos os anteriores soa diferente de um palpite que não ajudou.
+    else sentir(s.estado.palpites.slice(0, -1).every((x) => x.km > km) ? 'peca' : 'erro');
   }
   const desistir = () => s.estado && void s.terminar('derrota');
   onMount(() => s.carregar());
@@ -38,7 +41,7 @@
     {/if}
     <div class="ja-palpites">
       {#each ordenados as p (p.id)}
-        <div class="ja-palpite" data-certo={p.id === s.quebra.segredo || undefined}><span class="ja-palpite-nome">{pais(p.id).nome}</span><span class="ja-palpite-valor">{p.id === s.quebra.segredo ? 'é este!' : `${p.km.toLocaleString('pt-BR')} km`}</span>{#if p.id !== s.quebra.segredo}{const r = $derived(rumo(pais(p.id).latlon, pais(s.quebra.segredo).latlon))}<span class="ja-rumo"><span class="ja-seta" aria-hidden="true">{seta(r)}</span>{cardeal(r)}</span>{/if}</div>
+        <div class="ja-palpite" data-certo={p.id === s.quebra.segredo || undefined} data-ultimo={p.id === s.estado.palpites.at(-1)?.id || undefined}><span class="ja-palpite-nome">{pais(p.id).nome}</span><span class="ja-palpite-valor">{p.id === s.quebra.segredo ? 'é este!' : `${p.km.toLocaleString('pt-BR')} km`}</span>{#if p.id !== s.quebra.segredo}{const r = $derived(rumo(pais(p.id).latlon, pais(s.quebra.segredo).latlon))}<span class="ja-rumo"><span class="ja-seta" aria-hidden="true">{seta(r)}</span>{cardeal(r)}</span>{/if}</div>
       {/each}
     </div>
   {/if}

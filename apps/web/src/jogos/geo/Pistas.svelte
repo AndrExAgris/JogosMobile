@@ -2,6 +2,7 @@
   import { onDestroy, onMount } from 'svelte';
   import { sementeNova } from '@ja/contrato';
   import { REGIOES, cardeal, distanciaCentros, pais, rumo, seta, sortearPais, type Pais } from '@ja/geo/paises';
+  import { sentir } from '../../lib/sensacao.ts';
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import CampoPais from './CampoPais.svelte';
@@ -23,6 +24,7 @@
     s.mudar({ palpites }, false);
     if (p.id === seg.id) void s.terminar('vitoria');
     else if (palpites.length >= MAX) void s.terminar('derrota');
+    else sentir('erro');
   }
   onMount(() => s.carregar());
   onDestroy(() => s.destruir());
@@ -38,7 +40,7 @@
         {#each [...s.estado.palpites].sort((a, b) => distanciaCentros(a, seg.id) - distanciaCentros(b, seg.id)) as id (id)}
           {const p = $derived(pais(id))}
           {const certo = $derived(id === seg.id)}
-          <li class="ja-pista-cartao" data-certo={certo || undefined}>
+          <li class="ja-pista-cartao" data-certo={certo || undefined} data-ultimo={id === s.estado.palpites.at(-1) || undefined}>
             <div class="ja-pista-topo">
               <span class="ja-pista-nome">{p.nome}</span>
               {#if certo}<span class="ja-pista-dist">é este!</span>
