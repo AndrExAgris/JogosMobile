@@ -59,6 +59,14 @@ describe('damas', () => {
 });
 
 describe('xadrez', () => {
+  it('a mesma posição pela terceira vez é empate; captura e peão zeram a conta', () => {
+    let e = novoXadrez();
+    const vai = (de: string, para: string) => (e = lance(e, de, para));
+    vai('e2', 'e4'); vai('e7', 'e5');
+    for (let k = 0; k < 2; k++) { expect(e.fim).toBeNull(); vai('g1', 'f3'); vai('g8', 'f6'); vai('f3', 'g1'); vai('f6', 'g8'); }
+    expect(e.fim).toEqual({ tipo: 'repeticao', vencedor: null });
+    expect(lancesXadrez(e)).toHaveLength(0);
+  });
   const lance = (e: EstadoXadrez, de: string, para: string) => {
     const c = (s: string) => (8 - Number(s[1])) * 8 + (s.charCodeAt(0) - 97);
     const l = lancesXadrez(e).find((x) => x.de === c(de) && x.para === c(para) && (!x.promocao || x.promocao.toLowerCase() === 'q'));

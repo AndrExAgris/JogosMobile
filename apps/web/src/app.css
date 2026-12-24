@@ -1955,6 +1955,7 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 /* Arcade (14/12/2026): campo em canvas, aviso por cima e controles logo abaixo. */
 .ja-arcade { display: flex; flex-direction: column; align-items: center; gap: var(--e-3); width: 100%; }
 .ja-arcade-tela { display: block; width: 100%; height: 100%; border-radius: var(--raio-painel); touch-action: none; background: var(--superficie); box-shadow: inset 0 0 0 2px var(--borda); }
+.ja-arcade-pausa { flex: none; }
 .ja-arcade-aviso { position: absolute; left: 50%; top: 50%; translate: -50% -50%; pointer-events: none; white-space: nowrap; padding: 6px 12px; border-radius: var(--raio-controle); background: color-mix(in oklab, var(--fundo) 85%, transparent); font: 600 15px/20px var(--font-interface); color: var(--texto); }
 .ja-arcade-recorde { color: var(--texto-2); font: 500 14px/1 var(--font-interface); align-self: center; }
 .ja-cobra-campo { --w: min(calc(100vw - 2 * var(--grade-margem-compacta)), calc((var(--altura-tela, 100dvh) - 360px) * 15 / 19), 460px); position: relative; width: var(--w); aspect-ratio: 15 / 19; }

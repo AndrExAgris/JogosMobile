@@ -4,7 +4,7 @@ import { recusar, type JogoMulti } from '../contrato.ts';
 
 export type AcaoXadrez = Pick<Lance, 'de' | 'para' | 'promocao'>;
 
-const MOTIVOS = { mate: 'Xeque-mate', afogamento: 'Afogamento', material: 'Material insuficiente', '50 lances': 'Regra dos 50 lances' } as const;
+const MOTIVOS = { mate: 'Xeque-mate', afogamento: 'Afogamento', material: 'Material insuficiente', '50 lances': 'Regra dos 50 lances', repeticao: 'Posição repetida três vezes' } as const;
 
 export const xadrezMulti: JogoMulti<EstadoXadrez, AcaoXadrez> = {
   id: 'xadrez',

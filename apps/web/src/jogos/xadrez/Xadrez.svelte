@@ -3,6 +3,7 @@
   import { corDe, emXeque, jogarXadrez, lancesXadrez, novoXadrez, type EstadoXadrez, type Lance } from '@ja/nucleo-tabuleiro/xadrez';
   import Casca from '../../lib/jogo/Casca.svelte';
   import Mesa from '../../lib/jogo/Mesa.svelte';
+  import { deslizarPecas } from '../../lib/jogo/deslize.svelte.ts';
   import Dialogo from '../../lib/jogo/Dialogo.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { usarComputador } from '../../lib/jogo/computador.svelte.ts';
@@ -15,8 +16,9 @@
   const s = new Sessao<{ modo: string; ia?: NivelIA }, EstadoXadrez>('xadrez', { semRelogio: true, semEstatisticas: true });
   const COMO = [
     'Dois jogadores no mesmo aparelho, com o celular deitado na mesa: brancas embaixo, pretas em cima, e cada um tem o seu lado da tela virado para si. As brancas começam. Toque numa peça e depois na casa de destino; os pontos mostram os lances possíveis.',
-    'Valem todas as regras: roque (mova o rei duas casas), en passant, promoção do peão, xeque-mate, afogamento, material insuficiente e 50 lances sem captura nem lance de peão.',
+    'Valem todas as regras: roque (mova o rei duas casas), en passant, promoção do peão, xeque-mate, afogamento, material insuficiente, 50 lances sem captura nem lance de peão e a mesma posição três vezes.',
   ];
+  const deslizar = deslizarPecas<string>({ casas: () => s.estado?.casas, lado: (p) => p === p.toUpperCase() });
   let selecionada = $state(-1);
   const OPCOES = [...opcoesIA('Você de brancas contra o computador'), { id: '2', titulo: 'Dois jogadores', descricao: 'No mesmo aparelho' }];
   const ia = $derived(s.quebra?.ia);
@@ -45,7 +47,7 @@
     const f = s.estado?.fim;
     if (!f) return '';
     if (f.tipo === 'mate') return ia ? (f.vencedor === 'b' ? 'Xeque-mate: você venceu!' : 'Xeque-mate: o computador venceu.') : `Xeque-mate: ${f.vencedor === 'b' ? 'brancas' : 'pretas'} venceram!`;
-    return { afogamento: 'Empate por afogamento.', material: 'Empate: material insuficiente.', '50 lances': 'Empate pela regra dos 50 lances.' }[f.tipo];
+    return { afogamento: 'Empate por afogamento.', material: 'Empate: material insuficiente.', '50 lances': 'Empate pela regra dos 50 lances.', repeticao: 'Empate: a mesma posição apareceu três vezes.' }[f.tipo];
   });
 
   function jogar(l: Lance) {
@@ -78,7 +80,7 @@
         </div>
       {/snippet}
     <div class="ja-centro">
-      <div class="ja-tab ja-tab-grade ja-xadrez" style="--ja-colunas:8">
+      <div class="ja-tab ja-tab-grade ja-xadrez" style="--ja-colunas:8" {@attach deslizar}>
         {#each ordem as i (i)}
           {const p = $derived(s.estado.casas[i])}
           <button

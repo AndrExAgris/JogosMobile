@@ -1,6 +1,6 @@
 /*
  * Xadrez com as regras completas: roque, en passant, promoção, xeque, xeque-mate,
- * afogamento, material insuficiente e regra dos 50 lances.
+ * afogamento, material insuficiente regra dos 50 lances e repetição da posição pela terceira vez.
  * Casas 0..63, a8 = 0 (linha de cima, lado das pretas) e h1 = 63.
  * Peças: 'P N B R Q K' (brancas) e 'p n b r q k' (pretas); '' é vazia.
  */
@@ -14,8 +14,10 @@ export interface EstadoXadrez {
   /** Casa de en passant (atrás do peão que andou duas), ou -1. */
   enPassant: number;
   meioLances: number;
-  fim: null | { tipo: 'mate' | 'afogamento' | 'material' | '50 lances'; vencedor: Cor | null };
+  fim: null | { tipo: 'mate' | 'afogamento' | 'material' | '50 lances' | 'repeticao'; vencedor: Cor | null };
   ultimo: [number, number] | null;
+  /** Resumo das posições desde a última captura ou lance de peão, para o empate por repetição (partidas antigas não têm). */
+  posicoes?: number[];
 }
 
 export interface Lance { de: number; para: number; promocao?: string; roque?: boolean; enPassant?: boolean }
@@ -152,10 +154,25 @@ function materialInsuficiente(casas: string[]): boolean {
   return pecas.length === 0 || (pecas.length === 1 && (pecas[0] === 'n' || pecas[0] === 'b'));
 }
 
+/** Número que identifica a posição (peças, vez, roques e en passant, este só quando dá mesmo para capturar, como na regra oficial); 53 bits, colisão desprezível. */
+function resumo(e: EstadoXadrez): number {
+  let a = 2166136261, b = 5381;
+  const soma = (v: number) => { a = Math.imul(a ^ v, 16777619); b = Math.imul(b, 33) ^ v; };
+  for (const c of e.casas) soma(c ? c.charCodeAt(0) : 1);
+  soma(e.vez === 'b' ? 2 : 3);
+  for (const c of e.roques) soma(c.charCodeAt(0));
+  soma(e.enPassant >= 0 && lancesXadrez({ ...e, fim: null }).some((l) => l.enPassant) ? 200 + e.enPassant : 199);
+  return (a >>> 0) * 2 ** 21 + ((b >>> 0) & 0x1fffff);
+}
+
 export function jogarXadrez(e: EstadoXadrez, l: Lance): EstadoXadrez {
   const n = aplicar(e, l);
   if (!lancesXadrez(n).length) n.fim = emXeque(n) ? { tipo: 'mate', vencedor: e.vez } : { tipo: 'afogamento', vencedor: null };
   else if (materialInsuficiente(n.casas)) n.fim = { tipo: 'material', vencedor: null };
   else if (n.meioLances >= 100) n.fim = { tipo: '50 lances', vencedor: null };
+  // Mesma posição pela terceira vez: empate. Captura ou lance de peão torna as anteriores impossíveis de repetir.
+  const agora = resumo(n);
+  n.posicoes = n.meioLances === 0 ? [agora] : [...(e.posicoes ?? [resumo(e)]), agora];
+  if (!n.fim && n.posicoes.filter((x) => x === agora).length >= 3) n.fim = { tipo: 'repeticao', vencedor: null };
   return n;
 }

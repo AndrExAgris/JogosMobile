@@ -324,10 +324,10 @@
     <button class="botao botao-icone ja-arcade-pausa" type="button" disabled={!!s.terminou} onclick={pausar} aria-label={pausado ? 'Continuar' : 'Pausar'}>
       <Icone nome={pausado ? 'player-play' : 'player-pause'} />
     </button>
-    <span class="ja-placar-item"><span class="ja-numero">{placar.pontos.toLocaleString('pt-BR')}</span> pontos</span>
+    <span class="ja-placar-item"><span class="ja-numero">{placar.pontos.toLocaleString('pt-BR')}</span> pts</span>
   {/snippet}
   {#snippet centro()}
-    <span class="ja-placar-item"><span class="ja-numero">{placar.linhas}</span> linhas · vel. {placar.velocidade + 1}</span>
+    <span class="ja-placar-item"><span class="ja-numero">{placar.linhas}</span> {placar.linhas === 1 ? 'linha' : 'linhas'} · vel. {placar.velocidade + 1}</span>
   {/snippet}
   <div class="ja-arcade" bind:this={area} role="application" aria-label="Despenca: arraste para mover, toque para girar, deslize para baixo para cair"
     onpointerdown={controle === 'gestos' ? baixo : undefined} onpointermove={moverDedo} onpointerup={cima} onpointercancel={() => (gesto = null)} oncontextmenu={(e) => e.preventDefault()}>

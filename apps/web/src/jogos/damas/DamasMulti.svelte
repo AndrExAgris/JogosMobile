@@ -3,6 +3,7 @@
   import { Icone } from '@ja/ui';
   import { lancesDamas } from '@ja/nucleo-tabuleiro/damas';
   import type { AcaoDamas, EstadoDamasMulti } from '@ja/multi/jogos';
+  import { deslizarPecas } from '../../lib/jogo/deslize.svelte.ts';
   import Status from '../../lib/jogo/Status.svelte';
   import type { PropsTabuleiro } from '../../lib/multi/tabuleiros.ts';
 
@@ -10,6 +11,7 @@
   let selecionada = $state(-1);
   const virado = $derived(assento === 1);
   const ordem = $derived(Array.from({ length: 64 }, (_, k) => (virado ? 63 - k : k)));
+  const deslizar = deslizarPecas<number>({ casas: () => estado.casas, lado: (p) => p % 2, posicao: (i) => (virado ? 63 - i : i) });
   const lances = $derived(minhaVez && !terminou ? lancesDamas(estado) : []);
   const origens = $derived(new Set(lances.map((l) => l.de)));
   const destinos = $derived(lances.filter((l) => l.de === selecionada));
@@ -28,7 +30,7 @@
 
 <Status texto={obrigatoria ? `Captura obrigatória (${obrigatoria} ${obrigatoria > 1 ? 'peças' : 'peça'}).` : estado.soDamas >= 10 && !terminou ? `${estado.soDamas} de 20 lances só de damas, sem captura: em 20, empate.` : ''} />
 <div class="ja-centro">
-  <div class="ja-tab ja-tab-grade" style="--ja-colunas:8" data-espera={!minhaVez || undefined}>
+  <div class="ja-tab ja-tab-grade" style="--ja-colunas:8" {@attach deslizar} data-espera={!minhaVez || undefined}>
     {#each ordem as i (i)}
       {const c = $derived(estado.casas[i])}
       <button type="button" class="ja-tab-casa" data-escura={escura(i) || undefined} data-selecionada={selecionada === i || undefined} data-ultimo={marcadas.has(i) || undefined}

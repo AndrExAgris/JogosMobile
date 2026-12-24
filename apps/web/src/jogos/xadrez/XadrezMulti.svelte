@@ -3,6 +3,7 @@
   import { corDe, emXeque, lancesXadrez, type EstadoXadrez, type Lance } from '@ja/nucleo-tabuleiro/xadrez';
   import type { AcaoXadrez } from '@ja/multi/jogos';
   import Status from '../../lib/jogo/Status.svelte';
+  import { deslizarPecas } from '../../lib/jogo/deslize.svelte.ts';
   import Dialogo from '../../lib/jogo/Dialogo.svelte';
   import type { PropsTabuleiro } from '../../lib/multi/tabuleiros.ts';
 
@@ -12,6 +13,7 @@
 
   let { estado: e, assento, minhaVez, agir }: PropsTabuleiro<EstadoXadrez, EstadoXadrez, AcaoXadrez> = $props();
   const minhaCor = $derived(assento === 1 ? 'p' : 'b');
+  const deslizar = deslizarPecas<string>({ casas: () => e.casas, lado: (p) => p === p.toUpperCase(), posicao: (i) => (minhaCor === 'p' ? 63 - i : i) });
   let selecionada = $state(-1);
   let promocao = $state<Lance[] | null>(null);
   const lances = $derived(minhaVez ? lancesXadrez(e) : []);
@@ -39,7 +41,7 @@
 <p class="ja-dica ja-dica-curta">Você joga de {minhaCor === 'b' ? 'brancas' : 'pretas'}</p>
 <Status texto={xeque >= 0 ? (e.vez === minhaCor ? 'Xeque! Proteja o rei.' : 'Xeque!') : ''} />
 <div class="ja-centro">
-  <div class="ja-tab ja-tab-grade ja-xadrez" style="--ja-colunas:8">
+  <div class="ja-tab ja-tab-grade ja-xadrez" style="--ja-colunas:8" {@attach deslizar}>
     {#each ordem as i (i)}
       {const p = $derived(e.casas[i])}
       <button type="button" class="ja-tab-casa" data-escura={escura(i) || undefined} data-selecionada={selecionada === i || undefined}

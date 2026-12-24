@@ -15,6 +15,12 @@ Tag de retorno: `pre-melhorias`. Ferramentas da sessão (fora do repositório): 
 | Início e lista | Favoritos no início, marca de "partida guardada" nos atalhos, "Todos os jogos" fecha a grade das categorias; descrição em até 2 linhas na lista |
 | Pistas de Cor, Ponto Certo, Dois Eixos, Impostor, Mímica | "Como jogar" acessível durante a partida; reiniciar pergunta antes; botões do Pistas de Cor cabem na tela |
 | Cobrinha, Despenca, Quebra-Tijolos | Corrigido: abrir a ajuda ou o aviso de reiniciar não pausava; Despenca retomado volta pausado; clarão e pontos ao fechar linhas, tijolo some com efeito, som ao comer |
+| Xadrez, Damas, Trilha | Peças deslizam (também o lance do computador e no multiplayer); último lance marcado nas Damas; empate por repetição no Xadrez; Damas e Trilha locais empatam nos mesmos limites do multiplayer (20 lances só de damas, 50 sem tirar peça) |
+
+## Decisões para o André conferir
+
+- Xadrez: a terceira repetição da posição empata sozinha (na regra oficial, um jogador pede).
+- Damas e Trilha: limites de empate do multiplayer passaram a valer também no jogo local.
 
 ## Próximas áreas
 
