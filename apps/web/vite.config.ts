@@ -87,7 +87,7 @@ function regras(): Plugin {
       const mapa: Record<string, string> = {};
       for (const [, jogo, arq] of registro.matchAll(/j\('([^']+)'[^\n]*?import\('\.\/([^']+)'\)/g)) {
         let fonte = readFileSync(join(pastaJogos, arq), 'utf8');
-        // Telas que só repassam para outra (Cifra de César → Criptograma).
+        // Telas que só repassam para outra (Ponto Certo, Dois Eixos).
         const repassa = /import \w+ from '\.\/(\w+\.svelte)'/.exec(fonte);
         if (!textosComo(fonte).length && repassa) fonte = readFileSync(join(pastaJogos, arq, '..', repassa[1]), 'utf8');
         this.addWatchFile(join(pastaJogos, arq));

@@ -1,6 +1,6 @@
 /**
- * Quebra de texto em linhas de largura fixa, para frases montadas casa por casa (Criptograma, Cifra
- * de César), onde o navegador não sabe quebrar sozinho. A linha tem `largura` casas; entre duas
+ * Quebra de texto em linhas de largura fixa, para frases montadas casa por casa (como no
+ * Criptograma), onde o navegador não sabe quebrar sozinho. A linha tem `largura` casas; entre duas
  * palavras na mesma linha vai `espaco` casas. Quebra entre palavras; a palavra que sozinha não cabe
  * numa linha é partida, e cada pedaço que continua na linha seguinte termina com um hífen (uma casa).
  */

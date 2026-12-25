@@ -15,7 +15,7 @@ O projeto é **código aberto**, sob a licença [GPL-3.0](LICENSE): qualquer pes
 2. Toque em **Adicionar app** e cole `https://github.com/AndrExAgris/JogosMobile`.
 3. Confirme. O Obtainium baixa o `.apk` do último release (`minijogos-vX.Y.Z.apk`) e avisa quando sair versão nova.
 
-Requer Android 7.0 ou mais novo.
+Requer Android 8.0 ou mais novo.
 
 ## Jogos
 
@@ -35,7 +35,7 @@ Requer Android 7.0 ou mais novo.
 E mais 67, entre eles:
 
 - **Lógica e números:** Nonograma, Charada de Einstein, Akari, Tendas, Pontes, Rainhas, Slitherlink, Sumplete, 2048, Blocos.
-- **Palavras:** Forca (sozinho ou a dois), Escada de Palavras, Criptograma, Cifra de César, Roda de Letras.
+- **Palavras:** Forca (sozinho ou a dois), Escada de Palavras, Criptograma, Roda de Letras.
 - **Arcade:** Cobrinha, Despenca (blocos que caem) e Quebra-Tijolos.
 - **Mover e encaixar:** Torre de Hanói, Resta Um, Separe as Cores.
 - **Conhecimento:** Quem Quer Ter um Milhão, Adivinhe o Filme e sete jogos de geografia.

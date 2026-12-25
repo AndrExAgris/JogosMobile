@@ -1,13 +1,10 @@
 /*
- * Criptograma e Cifra de César: uma frase com cada letra trocada por um símbolo (um número, no
- * Criptograma, ou a letra deslocada, na César: todas as letras andam o mesmo tanto). Acentos e cedilha não contam: Á, Ã e A viram o mesmo símbolo. O
- * jogador escolhe um símbolo e diz que letra ele é; certo, a letra aparece em todos os lugares do
- * símbolo; errado, conta um erro (três erros acabam a partida).
+ * Criptograma: uma frase com cada letra trocada por um número. Acentos e cedilha não contam: Á, Ã e A
+ * viram o mesmo número. O jogador escolhe um número e diz que letra ele é; certo, a letra aparece em
+ * todos os lugares dele; errado, conta um erro (três erros acabam a partida).
  */
 import type { Aleatorio } from '@ja/contrato';
 
-/** A cifra de letras trocadas por letras sem ordem saiu em 07/12/2026 (igual à de números, só mais confusa). */
-export type Cifra = 'numeros' | 'cesar';
 export const MAX_ERROS = 3;
 const ALFABETO = 'abcdefghijklmnopqrstuvwxyz';
 
@@ -15,7 +12,6 @@ export interface Frase { texto: string; autor: string }
 export interface EstadoCripto {
   texto: string;
   autor: string;
-  cifra: Cifra;
   /** Símbolo de cada letra (letra base → símbolo). */
   codigo: Record<string, string>;
   /** Letras já descobertas (ou dadas no começo). */
@@ -34,24 +30,9 @@ export function lerFrases(txt: string): Frase[] {
   return txt.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => { const [texto, autor = ''] = l.split('|'); return { texto: texto.trim(), autor: autor.trim() }; });
 }
 
-export function gerarCodigo(cifra: Cifra, rnd: Aleatorio): Record<string, string> {
-  const c: Record<string, string> = {};
-  const a = [...ALFABETO];
-  if (cifra === 'cesar') {
-    // Um deslocamento só para o alfabeto inteiro (de 3 a 23, para não ficar óbvio).
-    const k = 3 + rnd.inteiro(21);
-    a.forEach((l, i) => (c[l] = a[(i + k) % 26]));
-  } else {
-    const n = rnd.embaralhar(a.map((_, i) => String(i + 1)));
-    a.forEach((l, i) => (c[l] = n[i]));
-  }
-  return c;
-}
-
-/** Deslocamento da cifra de César (quantas letras o A andou), ou null se não for César. */
-export function deslocamento(e: EstadoCripto): number | null {
-  if (e.cifra !== 'cesar') return null;
-  return (e.codigo.a.charCodeAt(0) - 97 + 26) % 26;
+export function gerarCodigo(rnd: Aleatorio): Record<string, string> {
+  const n = rnd.embaralhar([...ALFABETO].map((_, i) => String(i + 1)));
+  return Object.fromEntries([...ALFABETO].map((l, i) => [l, n[i]]));
 }
 
 export type NivelCripto = 'facil' | 'medio' | 'dificil';
@@ -59,7 +40,7 @@ export type NivelCripto = 'facil' | 'medio' | 'dificil';
  * Fácil: frases curtas e cerca de 40% das letras já reveladas. Médio: frases médias, 2 letras.
  * Difícil: frases longas (mais pistas de padrão) e nenhuma letra revelada.
  */
-export function novoCripto(frases: Frase[], nivel: NivelCripto, cifra: Cifra, rnd: Aleatorio, recentes: string[] = []): EstadoCripto {
+export function novoCripto(frases: Frase[], nivel: NivelCripto, rnd: Aleatorio, recentes: string[] = []): EstadoCripto {
   const tam = (f: Frase) => [...f.texto].filter((c) => base(c)).length;
   let lista = frases.filter((f) => (nivel === 'facil' ? tam(f) <= 30 : nivel === 'medio' ? tam(f) >= 18 && tam(f) <= 50 : tam(f) >= 30));
   const frescas = lista.filter((f) => !recentes.includes(f.texto));
@@ -67,7 +48,7 @@ export function novoCripto(frases: Frase[], nivel: NivelCripto, cifra: Cifra, rn
   const f = lista[rnd.inteiro(lista.length)];
   const letras = rnd.embaralhar(letrasDa(f.texto));
   const n = nivel === 'facil' ? Math.round(letras.length * 0.4) : nivel === 'medio' ? 2 : 0;
-  return { texto: f.texto, autor: f.autor, cifra, codigo: gerarCodigo(cifra, rnd), descobertas: letras.slice(0, n), erros: 0 };
+  return { texto: f.texto, autor: f.autor, codigo: gerarCodigo(rnd), descobertas: letras.slice(0, n), erros: 0 };
 }
 
 /** Letra que o símbolo representa. */

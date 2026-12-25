@@ -1,3 +1,38 @@
+# Rodada de dezembro de 2026 (início: 25/12/2026), rumo à 0.36.0
+
+Tag de retorno: `antes-rodada-dez-2026`. O que está marcado já tem commit.
+
+## Seção 3: itens
+
+- [x] Remover a Cifra de César (as estatísticas antigas ficam no banco, sem aparecer)
+- [x] README: Android 8.0
+- [x] Juntar Capitais do Mundo e Descobre Bandeiras num jogo só, com os dados dos dois
+- [x] Tela antes do jogo: prévia do tabuleiro, sem estatísticas zeradas
+- [x] 15 deslizante
+- [x] Código da Cor
+- [x] País pela Distância: modo só com capitais
+- [x] Símbolos no Separe as Cores
+- [ ] Grade de Países
+- [ ] Mancala (computador, a dois, multiplayer)
+- [ ] Problemas de xadrez (banco do Lichess, CC0)
+- [ ] Canastra: buraco aberto e fechado
+- [ ] Truco: paulista, mineiro e gaudério
+- [ ] Multiplayer: salas abertas na mesma rede Wi-Fi
+- [ ] CLAUDE.md, README, CREDITS, PENDENCIAS
+
+## Fontes das regras
+
+- Truco gaudério: regulamento do Truco Cego da CBTG (cbtg.com.br, documento 20190326033714_5777) e pagat.com/put/truco_ar.html. Partida em 24 tentos, mão geral.
+- Truco mineiro: verbete Truco da Wikipédia em português e pagat.com/put/truco_br.html. Mão 2, truco 4, seis 8, nove 10, doze 12, mão de dez.
+- Buraco fechado: jogosdorei.com.br/regras-buraco-fechado.php e pagat.com/rummy/buraco.html.
+- Mancala: verbete Kalah da Wikipédia.
+
+## Rodadas de autocrítica
+
+Nenhuma feita ainda.
+
+---
+
 # Progresso da sessão de melhorias (início: 24/12/2026, 03:26 UTC)
 
 Tag de retorno: `pre-melhorias`. Ferramentas da sessão (fora do repositório): fotos com Playwright em 411 × 830 (A24).
