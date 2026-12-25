@@ -12,19 +12,21 @@
   import Carregando from '../lib/Carregando.svelte';
   import Miniatura from '../jogos/Miniatura.svelte';
   import { acharJogo, grupoDoJogo } from '../jogos/registro.ts';
-  import { formatarDuracao, formatarTempo, lerEstatisticas, lerHistorico, resumir, type EstatisticasJogo, type Resumo } from '../lib/estatisticas.ts';
+  import { formatarDuracao, formatarTempo, lerEstatisticasDoJogo, lerHistoricoDoJogo, resumir, type EstatisticasJogo, type Resumo } from '../lib/estatisticas.ts';
   import { formatarPontos, numerosDoJogo, tipoDoJogo } from '../lib/tipos-jogo.ts';
+  import { idAtual } from '../lib/jogos-unidos.ts';
   import { ir } from '../lib/rotas.svelte.ts';
   import NaoEncontrada from './NaoEncontrada.svelte';
   import GraficoBarras from '../lib/GraficoBarras.svelte';
 
-  let { id }: { id: string } = $props();
+  let { id: pedido }: { id: string } = $props();
+  const id = $derived(idAtual(pedido));
   const jogo = $derived(acharJogo(id));
   let dados = $state<{ resumo: Resumo; est: EstatisticasJogo } | null>(null);
 
   $effect(() => {
     const atual = id;
-    Promise.all([lerHistorico(atual), lerEstatisticas(atual)]).then(([h, est]) => {
+    Promise.all([lerHistoricoDoJogo(atual), lerEstatisticasDoJogo(atual)]).then(([h, est]) => {
       if (atual === id) dados = { resumo: resumir(h), est };
     }).catch(() => (dados = { resumo: resumir([]), est: {} }));
   });

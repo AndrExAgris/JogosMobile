@@ -7,6 +7,7 @@ import { impostorMulti } from './impostor.ts';
 import { mentirosoMulti } from './mentiroso.ts';
 import { navalMulti } from './naval.ts';
 import { quatroMulti } from './quatro.ts';
+import { mancalaMulti } from './mancala.ts';
 import { ludoMulti } from './ludo.ts';
 import { poquerMulti } from './poquer.ts';
 import { poquerFechadoMulti } from './poquer-fechado.ts';
@@ -28,7 +29,7 @@ import { coresMulti } from './cores.ts';
 import { de1a10Multi } from './de1a10.ts';
 import { cidadeMulti } from './cidade.ts';
 
-export { damasMulti, generalMulti, goMulti, impostorMulti, ludoMulti, mentirosoMulti, navalMulti, poquerMulti, poquerFechadoMulti, quizMulti, quatroMulti, reversiMulti, trilhaMulti, trucoMulti, urMulti, xadrezMulti, velhaMulti, pontinhosMulti, dominoMulti, mahjongMulti, gamaoMulti, pifeMulti, canastraMulti, termometroMulti, doisEixosMulti, coresMulti, de1a10Multi, cidadeMulti };
+export { damasMulti, generalMulti, goMulti, impostorMulti, ludoMulti, mentirosoMulti, navalMulti, poquerMulti, poquerFechadoMulti, quizMulti, quatroMulti, reversiMulti, trilhaMulti, trucoMulti, urMulti, xadrezMulti, velhaMulti, pontinhosMulti, dominoMulti, mahjongMulti, gamaoMulti, pifeMulti, canastraMulti, mancalaMulti, termometroMulti, doisEixosMulti, coresMulti, de1a10Multi, cidadeMulti };
 export type { AcaoDe1a10, EstadoDe1a10 } from './de1a10.ts';
 export type { AcaoCidade, EstadoCidade, VisaoCidade, PapelCidade, TemaCidade, FaseCidade } from './cidade.ts';
 export { NOMES_TEMA, alvosNoite, quantosViloes, vivosDe } from './cidade.ts';
@@ -39,6 +40,7 @@ export type { EstadoMahjongMulti } from './mahjong.ts';
 export type { AcaoVelha } from './velha.ts';
 export type { AcaoPontinhos } from './pontinhos.ts';
 export type { AcaoQuatro } from './quatro.ts';
+export type { AcaoMancala } from './mancala.ts';
 export type { AcaoTrilha, EstadoTrilhaMulti } from './trilha.ts';
 export type { AcaoXadrez } from './xadrez.ts';
 export type { AcaoNaval, EstadoNavalMulti, VisaoNaval } from './naval.ts';
@@ -56,5 +58,5 @@ export type { AcaoLudo, EstadoLudoMulti } from './ludo.ts';
 export { frotaValida } from './naval.ts';
 
 export const JOGOS_MULTI: Record<string, QualquerJogo> = Object.fromEntries(
-  [trilhaMulti, xadrezMulti, damasMulti, quatroMulti, reversiMulti, goMulti, urMulti, navalMulti, mentirosoMulti, generalMulti, quizMulti, impostorMulti, trucoMulti, poquerMulti, poquerFechadoMulti, ludoMulti, velhaMulti, pontinhosMulti, dominoMulti, mahjongMulti, gamaoMulti, pifeMulti, canastraMulti, termometroMulti, doisEixosMulti, coresMulti, de1a10Multi, cidadeMulti].map((j) => [j.id, j]),
+  [trilhaMulti, xadrezMulti, damasMulti, quatroMulti, reversiMulti, goMulti, urMulti, navalMulti, mentirosoMulti, generalMulti, quizMulti, impostorMulti, trucoMulti, poquerMulti, poquerFechadoMulti, ludoMulti, velhaMulti, pontinhosMulti, dominoMulti, mahjongMulti, gamaoMulti, pifeMulti, canastraMulti, mancalaMulti, termometroMulti, doisEixosMulti, coresMulti, de1a10Multi, cidadeMulti].map((j) => [j.id, j]),
 );

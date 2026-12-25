@@ -16,6 +16,8 @@
   interface Props {
     titulo?: string;
     opcoes: Opcao[];
+    /** Chave dos dados, quando não é o id do jogo (jogos unidos). */
+    fonte?: string;
     aoEscolher: (id: string) => void;
     /** Abre o "Como jogar" da tela do jogo. */
     aoComoJogar?: () => void;
@@ -34,7 +36,7 @@
     /** Rótulo (não botão) à esquerda do botão das opções extras: diz como a partida vai ser ("Jogo normal", "2 modificações"). */
     rotuloExtras?: { titulo: string; valor: string };
   }
-  let { titulo = 'Partida', opcoes, aoEscolher, aoComoJogar, antes, noPe, extras, tituloExtras = 'Opções', resumoExtras = '', opcaoPadrao, rotuloExtras }: Props = $props();
+  let { titulo = 'Partida', opcoes, fonte, aoEscolher, aoComoJogar, antes, noPe, extras, tituloExtras = 'Opções', resumoExtras = '', opcaoPadrao, rotuloExtras }: Props = $props();
   const id = rota.caminho.replace(/^\/jogo\//, '').split('?')[0];
 
   /*
@@ -108,7 +110,7 @@
 
 </script>
 
-<PreJogo {aoComoJogar} aoJogar={jogar} desativado={!valida} variante={valida}>
+<PreJogo {fonte} {aoComoJogar} aoJogar={jogar} desativado={!valida} variante={valida}>
   {@render antes?.()}
   {#snippet pe()}
     {@render noPe?.(valida)}

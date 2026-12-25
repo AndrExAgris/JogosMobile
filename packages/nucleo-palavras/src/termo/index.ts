@@ -5,9 +5,10 @@
  */
 import { criarAleatorio } from '@ja/contrato';
 import dados from '../../../../data/palavras/termo.json';
+import { marcar, melhoresMarcas, type Marca } from '../marcas.ts';
 import { semAcento } from '../normalizar.ts';
 
-export type Marca = 'certa' | 'lugar' | 'nao';
+export type { Marca };
 const RESPOSTAS = (dados.respostas as string[]).slice(0, 1600);
 const PALPITES = new Set(dados.palpites as string[]);
 for (const r of RESPOSTAS) PALPITES.add(semAcento(r));
@@ -27,29 +28,7 @@ export function sortearRespostas(modo: Modo, semente: string): string[] {
   return escolhidas;
 }
 
-/** Marca cada letra do palpite contra a resposta (letras repetidas contadas certo). */
-export function avaliar(palpite: string, resposta: string): Marca[] {
-  const p = semAcento(palpite), r = semAcento(resposta);
-  const marcas: Marca[] = Array(5).fill('nao');
-  const sobra: Record<string, number> = {};
-  for (let i = 0; i < 5; i++) {
-    if (p[i] === r[i]) marcas[i] = 'certa';
-    else sobra[r[i]] = (sobra[r[i]] ?? 0) + 1;
-  }
-  for (let i = 0; i < 5; i++) {
-    if (marcas[i] === 'certa') continue;
-    if (sobra[p[i]]) { marcas[i] = 'lugar'; sobra[p[i]]--; }
-  }
-  return marcas;
-}
-
+/** Marca cada letra do palpite contra a resposta (acentos não contam). */
+export const avaliar = (palpite: string, resposta: string): Marca[] => marcar(semAcento(palpite), semAcento(resposta));
 /** Melhor marca já vista para cada letra (para o teclado). */
-export function marcasDoTeclado(palpites: string[], resposta: string): Record<string, Marca> {
-  const r: Record<string, Marca> = {};
-  const ordem = { nao: 0, lugar: 1, certa: 2 };
-  for (const p of palpites) avaliar(p, resposta).forEach((m, i) => {
-    const l = semAcento(p)[i];
-    if (!r[l] || ordem[m] > ordem[r[l]]) r[l] = m;
-  });
-  return r;
-}
+export const marcasDoTeclado = (palpites: string[], resposta: string): Record<string, Marca> => melhoresMarcas(palpites.map(semAcento), semAcento(resposta));

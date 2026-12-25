@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { resumir, type EstatisticasJogo, type Registro } from './estatisticas.ts';
+import { idAtual } from './jogos-unidos.ts';
 import { GRUPOS } from '../jogos/registro.ts';
 import { JOGOS_PONTOS, JOGOS_TEMPO, formatarPontos, fraseDosPontos, numerosDoJogo, tipoDoJogo } from './tipos-jogo.ts';
 
@@ -11,7 +12,7 @@ const est = (e: Partial<EstatisticasJogo[string]>): EstatisticasJogo[string] => 
 describe('tipos de jogo', () => {
   it('todo id das listas existe no catálogo e nenhum está nas duas', () => {
     const ids = new Set(GRUPOS.flatMap((g) => g.jogos.map((j) => j.id)));
-    for (const id of [...JOGOS_PONTOS, ...JOGOS_TEMPO]) expect(ids.has(id), id).toBe(true);
+    for (const id of [...JOGOS_PONTOS, ...JOGOS_TEMPO]) expect(ids.has(idAtual(id)), id).toBe(true);
     for (const id of JOGOS_PONTOS) expect((JOGOS_TEMPO as readonly string[]).includes(id)).toBe(false);
     expect(tipoDoJogo('2048')).toBe('pontos');
     expect(tipoDoJogo('nonograma')).toBe('tempo');

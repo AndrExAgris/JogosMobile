@@ -5,7 +5,7 @@ import type { Cliente } from './cliente.ts';
 import type { Host } from './host.ts';
 import { jogadaPife, type EstadoPife } from '@ja/nucleo-cartas/pife';
 import { jogadaCanastra, type EstadoCanastra } from '@ja/nucleo-cartas/canastra';
-import { damasMulti, frotaValida, generalMulti, mentirosoMulti, goMulti, navalMulti, reversiMulti, trilhaMulti, urMulti, xadrezMulti, gamaoMulti, pifeMulti, canastraMulti, type VisaoNaval } from './jogos/index.ts';
+import { damasMulti, frotaValida, generalMulti, mentirosoMulti, goMulti, navalMulti, reversiMulti, trilhaMulti, urMulti, xadrezMulti, gamaoMulti, pifeMulti, canastraMulti, mancalaMulti, type VisaoNaval } from './jogos/index.ts';
 
 const iguais = (host: Host, clientes: Cliente[]) => {
   for (const c of clientes) if (c.situacao === 'conectado') expect(c.partida?.estado).toEqual(host.partidaAtual?.estado);
@@ -63,6 +63,20 @@ describe('jogos do piloto com bots', () => {
 });
 
 describe('jogos de 2 da etapa 9 com bots', () => {
+  it('mancala: partidas inteiras terminam com o placar das 48 sementes', () => {
+    for (let i = 0; i < 12; i++) {
+      const r = partidaComBots({ jogo: mancalaMulti, jogadores: 2, semente: `m${i}`, quedas: i % 2 ? 0.1 : 0, conferir: iguais });
+      const [a, b] = r.fim!.motivo!.split(' a ').map(Number);
+      expect(a + b).toBe(48);
+      expect(!!r.fim!.empate).toBe(a === b);
+    }
+    const e = mancalaMulti.setup(2, {}, 's');
+    expect('erro' in mancalaMulti.aplicarAcao(e, 1, { casa: 7 })).toBe(true);
+    expect('erro' in mancalaMulti.aplicarAcao(e, 0, { casa: 7 })).toBe(true);
+    expect('erro' in mancalaMulti.aplicarAcao(e, 0, { casa: 6 })).toBe(true);
+  });
+
+
   it('damas: partidas inteiras terminam (vitória ou empate só de damas)', () => {
     for (let i = 0; i < 8; i++) {
       const r = partidaComBots({ jogo: damasMulti, jogadores: 2, semente: `d${i}`, quedas: i % 2 ? 0.05 : 0, conferir: iguais, maxPassos: 3000 });

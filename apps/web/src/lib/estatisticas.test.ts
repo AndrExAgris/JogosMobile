@@ -78,3 +78,25 @@ describe('formatos', () => {
     expect(formatarDuracao(3 * 3_600_000 + 5 * 60_000)).toBe('3 h 05 min');
   });
 });
+
+describe('jogos unidos', () => {
+  it('Capitais e Bandeiras soma os dois jogos antigos, sem mexer no que estava guardado', async () => {
+    const { lerEstatisticasDoJogo, lerHistoricoDoJogo } = await import('./estatisticas.ts');
+    await registrarPartida('capitais', 'todos', true, 1000, 'O mundo todo', 7);
+    await registrarPartida('descobre-bandeiras', 'todos', true, 1000, 'O mundo todo', 9);
+    await registrarPartida('descobre-bandeiras', 'todos', true, 1000, 'O mundo todo', 4);
+    await registrarHistorico('descobre-bandeiras', 'vitoria', 10);
+    await registrarHistorico('capitais', 'vitoria', 20);
+    const e = await lerEstatisticasDoJogo('capitais');
+    expect(Object.values(e).map((x) => [x.nome, x.jogadas, x.melhorPontuacao])).toEqual([['Capitais: O mundo todo', 1, 7], ['Bandeiras: O mundo todo', 2, 9]]);
+    const h = await lerHistoricoDoJogo('capitais');
+    expect(h).toHaveLength(2);
+    expect(h[0].t).toBeLessThanOrEqual(h[1].t);
+    expect((await lerEstatisticas('descobre-bandeiras')).todos.jogadas).toBe(2);
+  });
+
+  it('favoritos e recentes antigos passam para o jogo de hoje, sem repetir', async () => {
+    const { atualizarIds } = await import('./jogos-unidos.ts');
+    expect(atualizarIds(['minas', 'descobre-bandeiras', 'capitais', 'go'])).toEqual(['minas', 'capitais', 'go']);
+  });
+});

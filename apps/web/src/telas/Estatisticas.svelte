@@ -6,7 +6,7 @@
   import Carregando from '../lib/Carregando.svelte';
   import Miniatura from '../jogos/Miniatura.svelte';
   import { ir } from '../lib/rotas.svelte.ts';
-  import { formatarDuracao, juntarTotais, lerEstatisticas, lerHistorico, resumir } from '../lib/estatisticas.ts';
+  import { formatarDuracao, juntarTotais, lerEstatisticasDoJogo, lerHistoricoDoJogo, resumir } from '../lib/estatisticas.ts';
   import { GRUPOS } from '../jogos/registro.ts';
 
   type Linha = { id: string; nome: string; icone: string; partidas: number; tempo: number; ultima: number };
@@ -16,7 +16,7 @@
   Promise.all(GRUPOS.map(async (g) => ({
     id: g.id, nome: g.nome,
     jogos: await Promise.all(g.jogos.map(async (j) => {
-      const [h, est] = await Promise.all([lerHistorico(j.id), lerEstatisticas(j.id)]);
+      const [h, est] = await Promise.all([lerHistoricoDoJogo(j.id), lerEstatisticasDoJogo(j.id)]);
       const r = resumir(h);
       // Conta também as partidas de antes do histórico detalhado (15/12/2026).
       return { id: j.id, nome: j.nome, icone: j.icone, partidas: juntarTotais(r, est).partidas, tempo: r.tempoTotal, ultima: r.ultima ?? 0 };

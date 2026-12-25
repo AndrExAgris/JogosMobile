@@ -182,18 +182,6 @@ icones.forca = [
   icones.ur = d;
 }
 
-// Cifra de César: "A → D", a letra deslocada três casas, com o alfabeto em pontos embaixo.
-{
-  const e = 40;
-  const A = [linha(50, 360, 120, 140, e), linha(120, 140, 190, 360, e), ret(78, 272, 84, 32, 6)];
-  const seta = [ret(214, 238, 74, 34, 10), `M280 206L336 255L280 304z`];
-  // D: haste e meia-volta (anel cortado ao meio, com retas em cima e embaixo).
-  const D = [ret(354, 140, e, 220, 10), `M374 140h20a110 110 0 0 1 0 220h-20v-${e}h20a70 70 0 0 0 0 -140h-20z`];
-  const pontos = [];
-  for (let k = 0; k < 7; k++) pontos.push(circ(70 + k * 62, 430, k === 0 || k === 3 ? 18 : 10));
-  icones.cesar = [...A, ...seta, ...D, ...pontos];
-}
-
 // Torre de Hanói: base, três hastes e a torre de discos na primeira, com um disco já na última.
 {
   const d = [ret(16, 432, 480, 44, 14)];
@@ -216,6 +204,57 @@ icones.forca = [
   d.push(moldura(36, 148, 440, 112, 56, 20));
   d.push({ d: outras.join(''), opacidade: 0.5 });
   icones.caca = d;
+}
+
+// 15 deslizante: grade 3 × 3 com o canto vazio e a peça de baixo a caminho dele.
+{
+  let d = '';
+  for (let k = 0; k < 8; k++) {
+    const x = 40 + (k % 3) * 150 + (k === 7 ? 62 : 0), y = 40 + Math.floor(k / 3) * 150;
+    d += k % 2 ? moldura(x, y, 132, 132, 22, 28) : ret(x, y, 132, 132, 22);
+  }
+  icones.deslizante = d;
+}
+
+// Código da Cor: o jogo da velha do hexadecimal (#) e, embaixo, três amostras de cor.
+{
+  const e = 44;
+  icones['codigo-cor'] = [
+    linha(206, 40, 166, 330, e), linha(346, 40, 306, 330, e), ret(96, 112, 330, e, 14), ret(86, 214, 330, e, 14),
+    ret(70, 384, 112, 88, 20), moldura(200, 384, 112, 88, 20, 24), ret(330, 384, 112, 88, 20),
+  ];
+}
+
+// Grade de Países: as pistas no alto e à esquerda, e bandeiras em algumas casas da grade 3 × 3.
+{
+  const d = [];
+  for (let k = 0; k < 3; k++) d.push(ret(164 + k * 112, 48, 92, 40, 14), ret(48, 164 + k * 112, 40, 92, 14));
+  for (let k = 0; k < 9; k++) {
+    const x = 152 + (k % 3) * 112 + 8, y = 152 + Math.floor(k / 3) * 112 + 8;
+    if (k === 0 || k === 5) d.push(ret(x, y, 100, 28, 6) + ret(x, y + 72, 100, 28, 6));
+    else if (k === 4) d.push(moldura(x, y, 100, 100, 12, 14) + circ(x + 50, y + 50, 22));
+    else if (k === 6) d.push(ret(x, y, 28, 100, 6) + ret(x + 72, y, 28, 100, 6));
+    else d.push(moldura(x, y, 100, 100, 12, 14));
+  }
+  icones['grade-paises'] = d;
+}
+
+// Mancala: o tabuleiro deitado, com os dois depósitos nas pontas, as casas em duas fileiras e sementes.
+{
+  let d = ret(16, 120, 480, 272, 90) + ret(44, 168, 64, 176, 32) + ret(404, 168, 64, 176, 32);
+  for (let k = 0; k < 6; k++) {
+    const cx = 172 + (k % 3) * 84, cy = 194 + Math.floor(k / 3) * 124;
+    d += circ(cx, cy, 34);
+    if (k !== 1) d += circ(cx - 11, cy + 6, 11) + circ(cx + 12, cy - 6, 11);
+  }
+  icones.mancala = [d, circ(76, 300, 15) + circ(76, 262, 15) + circ(436, 300, 15)];
+}
+
+// Problemas de xadrez: um pedaço do tabuleiro com a casa do lance marcada por um alvo.
+{
+  let d = moldura(32, 32, 448, 448, 40, 24);
+  for (let l = 0; l < 4; l++) for (let c = 0; c < 4; c++) if ((l + c) % 2 === 0 && !(l === 1 && c === 1)) d += ret(56 + c * 100, 56 + l * 100, 100, 100);
+  icones['problemas-xadrez'] = [d, anel(206, 206, 72, 22) + circ(206, 206, 24)];
 }
 
 for (const [nome, d] of Object.entries(icones)) {

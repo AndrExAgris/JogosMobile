@@ -12,6 +12,7 @@
   import { ir } from '../lib/rotas.svelte.ts';
   import { inicio } from '../lib/inicio.svelte.ts';
   import { chaves } from '../lib/armazenamento.ts';
+  import { idAtual } from '../lib/jogos-unidos.ts';
   import { pref } from '../lib/preferencias.svelte.ts';
   import { lembrarRolagem } from '../lib/rolagem.ts';
   import Miniatura from '../jogos/Miniatura.svelte';
@@ -23,7 +24,7 @@
   const favoritos = $derived(pref.favoritos.map(acharJogo).filter((j) => j?.carregar));
   /** Jogos com partida guardada: ganham a marca de continuar. */
   let guardadas = $state(new Set<string>());
-  onMount(() => { chaves('partidas').then((c) => (guardadas = new Set(c))).catch(() => {}); });
+  onMount(() => { chaves('partidas').then((c) => (guardadas = new Set(c.map(idAtual)))).catch(() => {}); });
 
 </script>
 

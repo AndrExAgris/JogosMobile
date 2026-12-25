@@ -1,4 +1,5 @@
 import { gravar, ler } from './armazenamento.ts';
+import { fontesDoJogo } from './jogos-unidos.ts';
 
 /** Estatísticas de uma variante de um jogo (um nível, um tamanho...). */
 interface Estatistica {
@@ -22,6 +23,17 @@ export const vazia = (): Estatistica => ({
 
 export async function lerEstatisticas(jogo: string): Promise<EstatisticasJogo> {
   return (await ler<EstatisticasJogo>('estatisticas', jogo)) ?? {};
+}
+
+/** Estatísticas de tudo o que o jogo é hoje: nos jogos unidos, as opções de cada modo com o nome dele. */
+export async function lerEstatisticasDoJogo(jogo: string): Promise<EstatisticasJogo> {
+  const fontes = fontesDoJogo(jogo);
+  if (fontes.length === 1) return lerEstatisticas(fontes[0].id);
+  const r: EstatisticasJogo = {};
+  for (const f of fontes) {
+    for (const [v, e] of Object.entries(await lerEstatisticas(f.id))) r[`${f.id}:${v}`] = { ...e, nome: `${f.nome}: ${e.nome ?? v}` };
+  }
+  return r;
 }
 
 let filaEstatisticas: Promise<unknown> = Promise.resolve();
@@ -95,6 +107,12 @@ const chaveHistorico = (jogo: string) => `historico:${jogo}`;
 
 export async function lerHistorico(jogo: string): Promise<Registro[]> {
   return (await ler<Registro[]>('estatisticas', chaveHistorico(jogo))) ?? [];
+}
+
+/** Histórico de tudo o que o jogo é hoje (nos jogos unidos, o de cada modo, em ordem de data). */
+export async function lerHistoricoDoJogo(jogo: string): Promise<Registro[]> {
+  const listas = await Promise.all(fontesDoJogo(jogo).map((f) => lerHistorico(f.id)));
+  return listas.length === 1 ? listas[0] : listas.flat().sort((a, b) => a.t - b.t);
 }
 
 let filaHistorico: Promise<unknown> = Promise.resolve();

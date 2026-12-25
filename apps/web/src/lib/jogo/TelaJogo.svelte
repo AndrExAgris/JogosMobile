@@ -5,6 +5,7 @@
   import Dialogo from './Dialogo.svelte';
   import { rota } from '../rotas.svelte.ts';
   import { acharJogo, grupoDoJogo } from '../../jogos/registro.ts';
+  import { imagemDoJogo } from './imagens.ts';
   import Miniatura from '../../jogos/Miniatura.svelte';
 
   interface Props {
@@ -29,10 +30,7 @@
   const grupo = grupoDoJogo(idJogo);
   const item = acharJogo(idJogo);
   const voltarPara = grupo ? `/categoria/${grupo.id}` : '/';
-  // Exemplo de partida de cada jogo (no Difícil, quando há níveis), capturado por tools/como-jogar/capturar.mjs.
-  // Só os endereços entram no pacote; a imagem carrega quando o "Como jogar" abre.
-  const IMAGENS = import.meta.glob<string>('../../assets/como-jogar/*.webp', { eager: true, query: '?url', import: 'default' });
-  const imagem = item ? IMAGENS[`../../assets/como-jogar/${item.id}.webp`] : undefined;
+  const imagem = item ? imagemDoJogo(item.id) : undefined;
 </script>
 
 <Tela {titulo} {voltarPara} livre>

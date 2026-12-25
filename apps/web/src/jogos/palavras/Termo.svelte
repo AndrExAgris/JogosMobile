@@ -5,6 +5,7 @@
   import Casca from '../../lib/jogo/Casca.svelte';
   import TecladoLetras from '../../lib/jogo/TecladoLetras.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
+  import { digitar } from '../../lib/jogo/digitar.ts';
   import { avisar } from '../../lib/aviso.svelte.ts';
   import { sentir, tremer } from '../../lib/sensacao.ts';
 
@@ -36,11 +37,6 @@
   const VAZIA = '     ';
   const casas = (e: Estado) => (e.atual + VAZIA).slice(0, 5).split('');
   const cursorDe = (e: Estado) => e.cursor ?? Math.min(e.atual.trimEnd().length, 5);
-  function proximaVazia(c: string[], depois: number): number {
-    for (let k = depois; k < 5; k++) if (c[k] === ' ') return k;
-    for (let k = 0; k < depois; k++) if (c[k] === ' ') return k;
-    return 5;
-  }
   let quadros = $state<HTMLElement>();
   /** Palpite que não vale: não gasta tentativa. */
   function recusar(texto: string) {
@@ -51,16 +47,8 @@
   function tecla(l: string) {
     if (!s.estado || s.terminou) return;
     const e = s.estado;
-    const c = casas(e);
-    let cur = cursorDe(e);
-    if (l === 'apagar') {
-      if (cur < 5 && c[cur] !== ' ') c[cur] = ' ';
-      else if (cur > 0) { cur--; c[cur] = ' '; }
-      s.mudar({ ...e, atual: c.join(''), cursor: cur }, false);
-      return;
-    }
     if (l === 'enviar') {
-      const palavra = c.join('');
+      const palavra = casas(e).join('');
       if (palavra.includes(' ')) { recusar('A palavra tem cinco letras.'); return; }
       if (!palavraValida(palavra)) { recusar('Essa palavra não está na lista.'); return; }
       if (e.palpites.includes(palavra)) { recusar('Você já tentou essa palavra.'); return; }
@@ -69,9 +57,8 @@
       terminarSePreciso(n);
       return;
     }
-    if (cur >= 5) return;
-    c[cur] = l;
-    s.mudar({ ...e, atual: c.join(''), cursor: proximaVazia(c, cur + 1) }, false);
+    const n = digitar(casas(e).join(''), cursorDe(e), l);
+    if (n) s.mudar({ ...e, ...n }, false);
   }
   function irPara(k: number) {
     if (!s.estado || s.terminou) return;

@@ -9,6 +9,7 @@ import { jogarDamas, lancesDamas, type EstadoDamas, type Lance as LanceDamas } f
 import { jogarXadrez, lancesXadrez, type EstadoXadrez, type Lance as LanceXadrez } from '../xadrez/index.ts';
 import { MOINHOS, colocar, destinos, fase, moverTrilha, remover, removiveis, type EstadoTrilha } from '../trilha/index.ts';
 import { FIM, ROSETAS, destinoUr, movimentosUr, type EstadoUr } from '../ur/index.ts';
+import { jogarMancala, lancesMancala, type EstadoMancala } from '../mancala/index.ts';
 import { LINHAS_VELHA, jogarVelha, lancesVelha, type EstadoVelha } from '../velha/index.ts';
 import { grupo, jogarGo, passarGo, pontuacaoGo, vizinhos, type EstadoGo } from '../go/index.ts';
 import { CHEGADA, SEGURAS, absoluta, destino, movimentosLudo, type EstadoLudo } from '../ludo/index.ts';
@@ -460,6 +461,28 @@ export function iaLudo(e: EstadoLudo, nivel: NivelIA, rnd = Math.random): number
 }
 
 /** Ponto único para o Web Worker: escolhe o lance do computador no jogo pedido. */
+// --- Mancala ---
+const regrasMancala: Regras<EstadoMancala, number> = {
+  lances: lancesMancala,
+  jogar: jogarMancala,
+  vez: (e) => e.vez,
+  fim: (e) => e.fim,
+  avaliar(e, p) {
+    const saldo = (e.casas[6] - e.casas[13]) * (p === 0 ? 1 : -1);
+    // Passou da metade das 48 sementes: ganhou, mesmo sem acabar.
+    if (e.casas[6] > 24 || e.casas[13] > 24) return Math.sign(saldo) * GANHA + saldo * 100;
+    if (e.fim) return 0;
+    // Sementes do próprio lado tendem a ser recolhidas no fim.
+    let lado = 0;
+    for (let i = 0; i < 6; i++) lado += e.casas[p * 7 + i] - e.casas[(1 - p) * 7 + i];
+    return saldo * 100 + lado * 12;
+  },
+  // As que caem no próprio depósito primeiro: repetem a vez e costumam ser as melhores.
+  ordenar: (e, l) => l.map((i) => ({ i, d: i + e.casas[i] === e.vez * 7 + 6 ? 1 : 0 })).sort((a, b) => b.d - a.d || b.i - a.i).map((x) => x.i),
+};
+export const iaMancala = (e: EstadoMancala, nivel: NivelIA, rnd = Math.random): number =>
+  escolher(regrasMancala, e, nivel, { facil: 1, medio: 4, dificil: 11 }, rnd, 250_000);
+
 export function jogarIA(jogo: string, estado: unknown, nivel: NivelIA): unknown {
   switch (jogo) {
     case 'quatro': return iaQuatro(estado as EstadoQuatro, nivel);
@@ -471,6 +494,7 @@ export function jogarIA(jogo: string, estado: unknown, nivel: NivelIA): unknown 
     case 'velha': return iaVelha(estado as EstadoVelha, nivel);
     case 'go': return iaGo(estado as EstadoGo, nivel);
     case 'ludo': return iaLudo(estado as EstadoLudo, nivel);
+    case 'mancala': return iaMancala(estado as EstadoMancala, nivel);
     case 'pontinhos': return iaPontinhos(estado as EstadoPontinhos, nivel);
     default: throw new Error(`Sem computador para ${jogo}`);
   }

@@ -38,6 +38,7 @@ export const TABULEIROS: Record<string, Carregar> = {
   poquer: () => import('../../jogos/cartas/poquer/PoquerMulti.svelte'),
   'poquer-fechado': () => import('../../jogos/cartas/fechado/FechadoMulti.svelte'),
   ludo: () => import('../../jogos/ludo/LudoMulti.svelte'),
+  mancala: () => import('../../jogos/mancala/MancalaMulti.svelte'),
   velha: () => import('../../jogos/velha/VelhaMulti.svelte'),
   pontinhos: () => import('../../jogos/pontinhos/PontinhosMulti.svelte'),
   domino: () => import('../../jogos/domino/DominoMulti.svelte'),

@@ -11,6 +11,7 @@
   import type { Sessao } from './sessao.svelte.ts';
   import { formatarTempo } from '../estatisticas.ts';
   import { fraseDosPontos } from '../tipos-jogo.ts';
+  import { fontesDoJogo, idAtual } from '../jogos-unidos.ts';
   import { rota } from '../rotas.svelte.ts';
 
   interface Props {
@@ -58,6 +59,9 @@
     semDesfazer = false, aoDesfazer, semRelogio = false, faixa, centro, rodape, exemplo, children,
   }: Props = $props();
   let ajuda = $state(false);
+  const idJogo = rota.caminho.replace(/^\/jogo\//, '').split('?')[0];
+  /** Jogos unidos: os números da tela antes do jogo são os do modo escolhido. */
+  const fonte = $derived(fontesDoJogo(idAtual(idJogo)).some((f) => f.id === sessao.jogo) ? sessao.jogo : undefined);
 
   /*
    * Jogo com um modo só: sem tela de escolha, começa direto. Com partida guardada, mostra a tela
@@ -87,7 +91,6 @@
     else confirmarReinicio = true;
   }
   /** "De novo": mesma opção da última partida (guardada pela Escolha), sem passar pela tela de escolha. */
-  const idJogo = rota.caminho.replace(/^\/jogo\//, '').split('?')[0];
   function aoDeNovo() {
     let v = '';
     try { v = localStorage.getItem(`ja-escolha:${idJogo}`) ?? ''; } catch { /* sem armazenamento */ }
@@ -99,7 +102,7 @@
 
 <TelaJogo {titulo} {comoJogar} {exemplo} bind:ajudaAberta={ajuda} aoNova={sessao.fase === 'jogo' ? reiniciar : undefined}>
   {#if (sessao.fase === 'retomar' && sessao.pendente) || (sessao.fase === 'escolha' && (!unica || naTelaInicial || sessao.erro))}
-    <Escolha titulo={tituloEscolha} {opcoes} aoEscolher={escolherNova} aoComoJogar={() => (ajuda = true)} noPe={antesDaEscolha} extras={depoisDaEscolha} {tituloExtras} {resumoExtras} {opcaoPadrao} {rotuloExtras}>
+    <Escolha titulo={tituloEscolha} {opcoes} {fonte} aoEscolher={escolherNova} aoComoJogar={() => (ajuda = true)} noPe={antesDaEscolha} extras={depoisDaEscolha} {tituloExtras} {resumoExtras} {opcaoPadrao} {rotuloExtras}>
       {#snippet antes()}
         {#if sessao.fase === 'retomar' && sessao.pendente}
           <div class="ja-continuar-meio">

@@ -1,11 +1,13 @@
 /** Estado da tela inicial que sobrevive à ida e volta de um jogo: jogos recentes e rolagem de cada tela. */
+import { atualizarIds } from './jogos-unidos.ts';
+
 const CHAVE = 'ja-recentes';
 const MAX = 6;
 
 function lerRecentes(): string[] {
   try {
     const v = JSON.parse(localStorage.getItem(CHAVE) ?? 'null') as unknown;
-    return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string').slice(0, MAX) : [];
+    return Array.isArray(v) ? atualizarIds(v.filter((x): x is string => typeof x === 'string')).slice(0, MAX) : [];
   } catch {
     return [];
   }

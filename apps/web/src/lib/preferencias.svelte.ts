@@ -3,6 +3,8 @@
  * som e favoritos. Ficam no localStorage; as visuais viram atributos na raiz (`data-ja-*`) para o CSS.
  * Som vem desligado e a vibração ligada (pedido do André, 03/12/2026: ninguém leva susto ao atualizar).
  */
+import { atualizarIds } from './jogos-unidos.ts';
+
 const CHAVE = 'ja-preferencias';
 
 export interface Preferencias {
@@ -20,7 +22,7 @@ const PADRAO: Preferencias = { estiloIcone: 'escuro', corIcone: 'categoria', vib
 function ler(): Preferencias {
   try {
     const v = JSON.parse(localStorage.getItem(CHAVE) ?? 'null') as Partial<Preferencias> | null;
-    return { ...PADRAO, ...(v ?? {}), favoritos: Array.isArray(v?.favoritos) ? v.favoritos.filter((x) => typeof x === 'string') : [] };
+    return { ...PADRAO, ...(v ?? {}), favoritos: Array.isArray(v?.favoritos) ? atualizarIds(v.favoritos.filter((x) => typeof x === 'string')) : [] };
   } catch {
     return { ...PADRAO };
   }

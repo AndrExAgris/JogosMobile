@@ -1,4 +1,5 @@
 import type { Component } from 'svelte';
+import { idAtual } from '../lib/jogos-unidos.ts';
 
 /** Catálogo da v1. Cada jogo é carregado só quando aberto (o app inicia leve). */
 export type Jogadores = '1' | '2' | '1-2' | '2-4' | '1-4' | '2+' | '3+';
@@ -38,6 +39,7 @@ export const GRUPOS: GrupoJogos[] = [
       j('rainhas', 'Rainhas', 'Uma coroa por linha, coluna e região', 'crown', '1', () => import('./rainhas/Rainhas.svelte')),
       j('ligue', 'Ligue os Números', 'Ligue os pares e preencha a grade', 'route', '1', () => import('./ligue/Ligue.svelte')),
       j('luzes', 'Apague as Luzes', 'Cada toque inverte uma cruz', 'bulb-off', '1', () => import('./luzes/Luzes.svelte')),
+      j('codigo-cor', 'Código da Cor', 'Ache o hexadecimal em seis palpites', 'color-swatch', '1', () => import('./codigo-cor/CodigoCor.svelte')),
       j('slitherlink', 'Slitherlink', 'Um laço só, pelos números', 'route', '1', () => import('./slitherlink/Slitherlink.svelte')),
     ],
   },
@@ -55,6 +57,7 @@ export const GRUPOS: GrupoJogos[] = [
       j('resta-um', 'Resta Um', 'Pule as peças até sobrar uma', 'circle-dot', '1', () => import('./resta-um/RestaUm.svelte')),
       j('separe', 'Separe as Cores', 'Uma cor em cada tubo', 'test-pipe', '1', () => import('./separe/Separe.svelte')),
       j('rush', 'Desbloqueio', 'Deslize os blocos e liberte a peça', 'arrows-move', '1', () => import('./rush/Rush.svelte')),
+      j('deslizante', '15 Deslizante', 'Ponha os números em ordem', 'grid-3x3', '1', () => import('./deslizante/Deslizante.svelte')),
       j('setas', 'Livre as Setas', 'Tire as setas na ordem certa', 'arrow-big-right', '1', () => import('./setas/Setas.svelte')),
       j('hanoi', 'Torre de Hanói', 'Leve a torre de uma haste para outra', 'stack-2', '1', () => import('./hanoi/Hanoi.svelte')),
       j('desembaraco', 'Desembaraço', 'Arraste até nenhuma linha cruzar', 'vector-triangle', '1', () => import('./desembaraco/Desembaraco.svelte')),
@@ -76,7 +79,6 @@ export const GRUPOS: GrupoJogos[] = [
       j('cruzadas', 'Palavras Cruzadas', 'Grade livre ou densa, com dicas curtas', 'keyboard', '1', () => import('./palavras/Cruzadas.svelte')),
       j('escada', 'Escada de Palavras', 'Troque uma letra por vez até a palavra final', 'stairs', '1', () => import('./escada/Escada.svelte')),
       j('criptograma', 'Criptograma', 'Cada letra virou um número', 'lock', '1', () => import('./criptograma/Criptograma.svelte')),
-      j('cesar', 'Cifra de César', 'Todas as letras andaram o mesmo tanto', 'lock', '1', () => import('./criptograma/Cesar.svelte')),
       j('caca', 'Caça-palavras', 'Ache as palavras do tema escondidas na grade', 'search', '1', () => import('./caca/Caca.svelte')),
     ],
   },
@@ -102,10 +104,9 @@ export const GRUPOS: GrupoJogos[] = [
   {
     id: 'geografia', icone: 'world', nome: 'Geografia', descricao: 'Países, capitais e bandeiras', jogos: [
       j('pais-distancia', 'País pela Distância', 'Ache o país secreto pelo mapa de calor', 'world', '1', () => import('./geo/Distancia.svelte')),
-      j('capitais', 'Capitais do Mundo', 'Qual é a capital deste país?', 'map-pin', '1', () => import('./geo/Capitais.svelte')),
+      j('capitais', 'Capitais e Bandeiras', 'Qual é a capital? De quem é a bandeira?', 'map-pin', '1', () => import('./geo/Capitais.svelte')),
       j('pais-contorno', 'País pelo Contorno', 'Que país tem esse formato?', 'map', '1', () => import('./geo/Contorno.svelte')),
       j('bandeira-revelada', 'Bandeira Revelada', 'A bandeira aparece aos poucos', 'flag-question', '1', () => import('./geo/BandeiraRevelada.svelte')),
-      j('descobre-bandeiras', 'Descobre Bandeiras', 'De que país é esta bandeira?', 'flag', '1', () => import('./geo/DescobreBandeiras.svelte')),
       j('viagem-fronteiras', 'Viagem pelas Fronteiras', 'De um país a outro só por terra', 'route-2', '1', () => import('./geo/Viagem.svelte')),
       j('pais-pistas', 'País pelas Pistas', 'Continente, população, área e distância', 'world-search', '1', () => import('./geo/Pistas.svelte')),
     ],
@@ -138,6 +139,7 @@ export const GRUPOS: GrupoJogos[] = [
       j('reversi', 'Reversi', 'Cerque e vire as peças', 'contrast', '1-2', () => import('./reversi/Reversi.svelte')),
       j('velha', 'Jogo da Velha', 'Clássico e 3 × 3 tabuleiros', 'x', '1-2', () => import('./velha/Velha.svelte')),
       j('pontinhos', 'Pontinhos', 'Feche mais caixas', 'grid-dots', '1-2', () => import('./pontinhos/Pontinhos.svelte')),
+      j('mancala', 'Mancala', 'Semeie as casas e junte mais sementes', 'circles', '1-2', () => import('./mancala/Mancala.svelte')),
       j('trilha', 'Trilha', 'Forme moinhos e tire peças', 'square-dot', '1-2', () => import('./trilha/Trilha.svelte')),
       j('go', 'Go', '9×9, 13×13 e 19×19', 'circle-dashed', '1-2', () => import('./go/Go.svelte')),
       j('ludo', 'Ludo', 'De 2 a 4 jogadores', 'dice-3', '1-4', () => import('./ludo/Ludo.svelte')),
@@ -151,9 +153,10 @@ export const GRUPOS: GrupoJogos[] = [
 ];
 
 export const acharGrupo = (id: string) => GRUPOS.find((g) => g.id === id);
-export const grupoDoJogo = (id: string) => GRUPOS.find((g) => g.jogos.some((j) => j.id === id));
+export const grupoDoJogo = (id: string) => GRUPOS.find((g) => g.jogos.some((j) => j.id === idAtual(id)));
 
-export function acharJogo(id: string): ItemJogo | undefined {
+export function acharJogo(pedido: string): ItemJogo | undefined {
+  const id = idAtual(pedido);
   for (const g of GRUPOS) for (const jogo of g.jogos) if (jogo.id === id) return jogo;
   return undefined;
 }

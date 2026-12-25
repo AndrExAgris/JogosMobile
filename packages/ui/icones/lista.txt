@@ -153,6 +153,7 @@ transfer
 trash
 tree
 triangle
+triangle-square-circle
 trophy
 upload
 user
