@@ -105,6 +105,7 @@ export const GRUPOS: GrupoJogos[] = [
     id: 'geografia', icone: 'world', nome: 'Geografia', descricao: 'Países, capitais e bandeiras', jogos: [
       j('pais-distancia', 'País pela Distância', 'Ache o país secreto pelo mapa de calor', 'world', '1', () => import('./geo/Distancia.svelte')),
       j('capitais', 'Capitais e Bandeiras', 'Qual é a capital? De quem é a bandeira?', 'map-pin', '1', () => import('./geo/Capitais.svelte')),
+      j('grade-paises', 'Grade de Países', 'Um país para cada par de pistas', 'grid-3x3', '1', () => import('./geo/GradePaises.svelte')),
       j('pais-contorno', 'País pelo Contorno', 'Que país tem esse formato?', 'map', '1', () => import('./geo/Contorno.svelte')),
       j('bandeira-revelada', 'Bandeira Revelada', 'A bandeira aparece aos poucos', 'flag-question', '1', () => import('./geo/BandeiraRevelada.svelte')),
       j('viagem-fronteiras', 'Viagem pelas Fronteiras', 'De um país a outro só por terra', 'route-2', '1', () => import('./geo/Viagem.svelte')),
@@ -136,6 +137,7 @@ export const GRUPOS: GrupoJogos[] = [
       j('quatro', 'Quatro em Linha', 'Alinhe quatro peças primeiro', 'circles', '1-2', () => import('./quatro/Quatro.svelte')),
       j('damas', 'Damas', 'Regra brasileira', 'circle-half-2', '1-2', () => import('./damas/Damas.svelte')),
       j('xadrez', 'Xadrez', 'Contra o computador ou a dois', 'chess-knight', '1-2', () => import('./xadrez/Xadrez.svelte')),
+      j('problemas-xadrez', 'Problemas de Xadrez', 'Ache o melhor lance', 'chess-knight', '1', () => import('./problemas-xadrez/Problemas.svelte')),
       j('reversi', 'Reversi', 'Cerque e vire as peças', 'contrast', '1-2', () => import('./reversi/Reversi.svelte')),
       j('velha', 'Jogo da Velha', 'Clássico e 3 × 3 tabuleiros', 'x', '1-2', () => import('./velha/Velha.svelte')),
       j('pontinhos', 'Pontinhos', 'Feche mais caixas', 'grid-dots', '1-2', () => import('./pontinhos/Pontinhos.svelte')),

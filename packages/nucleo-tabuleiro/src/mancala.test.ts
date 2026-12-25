@@ -15,8 +15,8 @@ describe('mancala', () => {
   });
 
   it('pula o depósito do outro numa volta longa', () => {
-    const e = jogarMancala(com([0, 0, 0, 0, 0, 9, 0, 1, 1, 1, 1, 1, 1, 0]), 5);
-    expect(e.casas).toEqual([1, 1, 0, 0, 0, 0, 1, 2, 2, 2, 2, 2, 2, 0]);
+    const e = jogarMancala(com([0, 1, 0, 0, 0, 9, 0, 1, 1, 1, 1, 1, 1, 0]), 5);
+    expect(e.casas).toEqual([1, 2, 0, 0, 0, 0, 1, 2, 2, 2, 2, 2, 2, 0]);
   });
 
   it('captura ao cair numa casa própria vazia com sementes em frente, e só nesse caso', () => {

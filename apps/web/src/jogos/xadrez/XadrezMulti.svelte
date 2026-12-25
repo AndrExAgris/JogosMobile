@@ -1,5 +1,5 @@
 <script lang="ts">
-  /** Tabuleiro do Xadrez no multiplayer: cada um vê as próprias peças embaixo. */
+  /** Tabuleiro do Xadrez no multiplayer e nos Problemas de Xadrez: cada um vê as próprias peças embaixo. */
   import { corDe, emXeque, lancesXadrez, type EstadoXadrez, type Lance } from '@ja/nucleo-tabuleiro/xadrez';
   import type { AcaoXadrez } from '@ja/multi/jogos';
   import Status from '../../lib/jogo/Status.svelte';
@@ -13,7 +13,8 @@
   const img = (p: string) => imagens[Object.keys(imagens).find((k) => k.endsWith(`/${p === p.toUpperCase() ? 'w' : 'b'}${p.toUpperCase()}.svg`))!];
   const NOMES: Record<string, string> = { k: 'rei', q: 'dama', r: 'torre', b: 'bispo', n: 'cavalo', p: 'peão' };
 
-  let { estado: e, assento, minhaVez, agir }: PropsTabuleiro<EstadoXadrez, EstadoXadrez, AcaoXadrez> = $props();
+  /** `semCor`: quem usa já diz com que cor se joga. */
+  let { estado: e, assento, minhaVez, agir, semCor = false }: PropsTabuleiro<EstadoXadrez, EstadoXadrez, AcaoXadrez> & { semCor?: boolean } = $props();
   const minhaCor = $derived(assento === 1 ? 'p' : 'b');
   const deslizar = deslizarPecas<string>({ casas: () => e.casas, lado: (p) => p === p.toUpperCase(), posicao: (i) => (minhaCor === 'p' ? 63 - i : i), parado: () => arrasto.soltou() });
   const arrasto = arrastarPeca({ pode: (k) => minhaVez && corDe(e.casas[ordem[k]]) === minhaCor, pegar: (k) => (selecionada = ordem[k]), soltar: (k) => tocar(ordem[k]) });
@@ -45,7 +46,7 @@
   }
 </script>
 
-<p class="ja-dica ja-dica-curta">Você joga de {minhaCor === 'b' ? 'brancas' : 'pretas'}</p>
+{#if !semCor}<p class="ja-dica ja-dica-curta">Você joga de {minhaCor === 'b' ? 'brancas' : 'pretas'}</p>{/if}
 <Status texto={xeque >= 0 ? (e.vez === minhaCor ? 'Xeque! Proteja o rei.' : 'Xeque!') : ''} />
 <div class="ja-centro">
   <div class="ja-tab ja-tab-grade ja-xadrez" style="--ja-colunas:8" {@attach deslizar} {@attach arrasto.anexo}>
