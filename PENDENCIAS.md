@@ -30,3 +30,9 @@ Como continuar:
 2. Listar um lote: `node tools/dados/fontes/pendentes.mjs otqa <categoria> 150`.
 3. Escrever as traduções no `.txt` da categoria (`id|nota|pergunta|certa|errada|errada|errada[|dica]`, com `@categoria` e `@tema` antes de cada bloco) e pôr os ids não aproveitados em `recusadas.txt` (`id motivo | pergunta original`).
 4. `node tools/dados/montar.mjs` e `corepack pnpm test`.
+
+## Truco gaudério: o que ficou de fora do regulamento
+
+O jogo segue o regulamento do truco cego da CBTG, menos três pontos: quem canta flor não aumenta depois que o outro responde só "flor"; não há "peço flor" nem multa para quem esconde a flor (basta não cantar); e vale a regra da mão geral também no 1 contra 1, sem os valores reduzidos do jogo de testa (falta envido a 6).
+
+O truco mineiro varia de lugar para lugar: aqui o seis vale 8 e o nove vale 10 (Wikipédia e pagat.com); há quem jogue com 6 e 10.

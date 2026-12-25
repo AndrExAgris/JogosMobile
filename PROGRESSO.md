@@ -58,6 +58,23 @@ Imagens renderizadas no navegador: 411 × 830, 360 × 640, letra 30% maior e dei
 - Letra grande: "Vermelho" quebrava em duas linhas no Código da Cor. Corrigido.
 - Toque: todo botão tem 48 px de área pelo Open Design; as casas de tabuleiro cabem na largura da tela. Leitor de tela: nenhum botão sem nome nos jogos novos.
 
+### 4. Desempenho (feita)
+
+- Geradores, 400 partidas por nível: Grade de Países 3 a 5 ms na mediana e 59 ms no pior caso; 15 Deslizante menos de 4 ms.
+- Mancala no Difícil chegava a 1 s por lance no servidor: a busca foi cortada pela metade. Roda no Web Worker, sem travar a tela.
+- No navegador com a CPU 5 vezes mais lenta, todo jogo novo abre em menos de 1 s, com no máximo uma pausa de 0,45 s ao montar a tela. Memória do JavaScript: 9 MB depois de abrir dez jogos.
+- Bateria: a procura de salas só roda com a tela Entrar aberta e visível.
+- APK sem assinatura: 9.955.838 bytes, contra 9.696.446 da 0.35.0 (2,7% a mais; o recorte dos problemas de xadrez é a maior parte).
+
+### 5. Revisão final (feita)
+
+- Usado do começo ao fim como pessoa nova, no navegador: lista, categoria, Grade de Países completa, problema resolvido até o fim, Código da Cor acertado, Mancala a dois, ajuda do Truco e estatísticas.
+- Conferidos créditos (Lichess no CREDITS e no Sobre), README, CLAUDE.md, travessões e restos da Cifra de César e do Descobre Bandeiras.
+- Funções do truco usadas só no próprio arquivo deixaram de ser exportadas.
+- Suíte completa: 453 testes passando, lint e tipos sem erro, build e APK de release locais sem falha.
+
+Entregue na v0.36.0 (25/12/2026).
+
 ---
 
 # Progresso da sessão de melhorias (início: 24/12/2026, 03:26 UTC)

@@ -221,7 +221,7 @@ export function podePedir(e: Omit<EstadoTruco, 'maos'>, assento: number): boolea
 const recebidas = (e: EstadoTruco, s: number) => [...e.maos[s], ...[...e.jogadas.flat(), ...e.mesa].filter((j) => j.assento === s).map((j) => j.carta)];
 /** Valor da carta no envido e na flor: as negras (10, 11 e 12) não contam. */
 const branca = (c: CartaTruco) => (c.v >= 10 ? 0 : c.v);
-export const temFlor = (cartas: CartaTruco[]) => cartas.length === 3 && cartas.every((c) => c.n === cartas[0].n);
+const temFlor = (cartas: CartaTruco[]) => cartas.length === 3 && cartas.every((c) => c.n === cartas[0].n);
 export const pontosFlor = (cartas: CartaTruco[]) => 20 + cartas.reduce((t, c) => t + branca(c), 0);
 /** Duas do mesmo naipe: 20 mais as duas maiores. Senão, a maior carta branca; só negras valem menos que o Ás (0,12 o Rei, 0,11 o Cavalo, 0,1 a Sota). */
 export function pontosEnvido(cartas: CartaTruco[]): number {
@@ -232,7 +232,7 @@ export function pontosEnvido(cartas: CartaTruco[]): number {
   }
   return melhor || Math.max(...cartas.map((c) => branca(c) || c.v / 100));
 }
-export const textoPontos = (p: number) => (p >= 1 ? String(p) : ({ 12: 'Rei', 11: 'Cavalo', 10: 'Sota' } as Record<number, string>)[Math.round(p * 100)]);
+const textoPontos = (p: number) => (p >= 1 ? String(p) : ({ 12: 'Rei', 11: 'Cavalo', 10: 'Sota' } as Record<number, string>)[Math.round(p * 100)]);
 
 /** Antes da própria primeira carta, na primeira rodada, e com os cantos da mão ainda em aberto. */
 const antesDaPrimeira = (e: EstadoTruco, s: number) => varianteDe(e) === 'gauderio' && e.vencedor === null && !e.cantoFeito && e.rodadas.length === 0 && e.maos[s].length === 3;

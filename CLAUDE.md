@@ -294,6 +294,8 @@ Revisão geral para publicar feita em 22/12/2026 (v0.32.0; tag `pre-limpeza` mar
 
 Sessão autônoma de melhorias em 24/12/2026 (v0.35.0; tag `pre-melhorias` marca o ponto de antes): o que mudou em cada jogo, decisões tomadas sem perguntar e sugestões em `PROGRESSO.md`.
 
+Rodada de 25/12/2026 (v0.36.0; tag local `antes-rodada-dez-2026` marca o ponto de antes): cinco jogos novos, variantes do Truco e da Canastra, Capitais e Bandeiras num jogo só, prévia antes do jogo e lista de salas na mesma rede. Itens, fontes das regras e autocrítica em `PROGRESSO.md`.
+
 - Catálogo: 80 jogos em 11 categorias, mais De 1 a 10 e Cidade Dorme só no multiplayer. Registro em `apps/web/src/jogos/registro.ts`.
 - Jogos unidos (25/12/2026): `apps/web/src/lib/jogos-unidos.ts`. O id do catálogo é `capitais`; cada modo guarda partida e estatísticas na chave de sempre (`capitais` e `descobre-bandeiras`), sem migração, e os ids antigos em favoritos, recentes e links são trocados na leitura.
 - Problemas de Xadrez: `data/xadrez/problemas.txt` (4.500, CC0, gerado por `tools/dados/problemas-xadrez.mjs`). O primeiro lance é do adversário; qualquer mate resolve.
