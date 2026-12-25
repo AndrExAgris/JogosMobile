@@ -106,8 +106,8 @@
   onDestroy(() => s.destruir());
 </script>
 
-<Casca sessao={s} titulo="Problemas de Xadrez" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} semRelogio semDesfazer
-  tituloFim={s.terminou === 'derrota' ? 'A solução' : 'Resolvido!'} textoFim={p ? `${s.terminou === 'derrota' ? `${solucao[0]?.toUpperCase()}${solucao.slice(1)}. ` : ''}Dificuldade ${p.nota}.` : ''}
+<Casca fimNeutro sessao={s} titulo="Problemas de Xadrez" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} semRelogio semDesfazer
+  tituloFim={s.terminou === 'derrota' ? '' : 'Resolvido!'} textoFim={p ? `${s.terminou === 'derrota' ? `Solução: ${solucao}. ` : ''}Dificuldade ${p.nota}.` : ''}
   errosFim={e?.erros} detalhesFim={e?.dicas ? [['Dicas', String(e.dicas)]] : []}>
   {#snippet centro()}{#if e?.erros}<span class="ja-placar-item"><span class="ja-numero">{e.erros}</span> {e.erros === 1 ? 'erro' : 'erros'}</span>{/if}{/snippet}
   {#snippet rodape()}

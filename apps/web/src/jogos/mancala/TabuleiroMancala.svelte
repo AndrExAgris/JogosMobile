@@ -77,7 +77,7 @@
 
 <style>
   .mancala {
-    display: flex; flex-direction: column; gap: var(--e-3); width: 100%; max-width: 520px; padding: var(--e-3) var(--e-2); box-sizing: border-box;
+    display: flex; flex-direction: column; gap: var(--e-3); width: calc(100% - 2 * var(--grade-margem-compacta)); max-width: 520px; margin-inline: auto; padding: var(--e-3) var(--e-2); box-sizing: border-box;
     border-radius: 28px; background: var(--superficie-elevada); box-shadow: var(--sombra-relevo);
   }
   .fileira { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }

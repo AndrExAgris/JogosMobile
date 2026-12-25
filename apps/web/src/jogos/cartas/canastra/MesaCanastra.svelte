@@ -172,7 +172,7 @@
 </Dialogo>
 
 <style>
-  .canastra-lixo-todo { --carta-l: 44px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .canastra-lixo-todo { --carta-l: 44px; --carta-a: 62px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
   .canastra-ver { min-height: 48px; color: var(--ja-branca); }
   .canastra { position: relative; }
   .canastra-feltro { grid-template-rows: auto auto minmax(0, 1fr) auto auto auto; gap: 8px; min-width: 0; padding: 10px; }

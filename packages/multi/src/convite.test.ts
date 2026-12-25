@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { codificarConvite, ipDoWifi, lerConvite } from './convite.ts';
+import { codificarConvite, dadosDoAnuncio, ipDoWifi, lerAnuncio, lerConvite } from './convite.ts';
 import { PROTOCOLO } from './mensagens.ts';
 
 describe('convite do QR', () => {
@@ -17,5 +17,19 @@ describe('convite do QR', () => {
   it('IP do Wi-Fi ignora dados móveis e hotspot', () => {
     expect(ipDoWifi([{ interface: 'rmnet_data0', ip: '10.1.2.3' }, { interface: 'swlan0', ip: '192.168.43.1' }, { interface: 'wlan0', ip: '192.168.0.7' }])).toBe('192.168.0.7');
     expect(ipDoWifi([{ interface: 'rmnet_data0', ip: '10.1.2.3' }])).toBeNull();
+  });
+});
+
+describe('sala anunciada na rede', () => {
+  const convite = { protocolo: 1, codigo: 'abc123XYZ0', ip: '192.168.0.7', porta: 8765 };
+  it('vai e volta com o apelido, e nunca leva a senha de uma rede', () => {
+    const d = dadosDoAnuncio({ ...convite, rede: { nome: 'AndroidShare', senha: 'segredo' } }, 'Ana');
+    expect(JSON.stringify(d)).not.toContain('segredo');
+    expect(lerAnuncio(d)).toEqual({ convite, apelido: 'Ana' });
+    expect(lerAnuncio({ ...d, a: '  ' })?.apelido).toBe('Alguém');
+  });
+  it('recusa anúncio torto', () => {
+    const d = dadosDoAnuncio(convite, 'Ana');
+    for (const ruim of [null, {}, { ...d, h: 'exemplo.com:80' }, { ...d, h: '192.168.0.999:80' }, { ...d, h: '192.168.0.7:99999' }, { ...d, v: 'x' }, { ...d, s: '<b>' }, { ...d, h: undefined }]) expect(lerAnuncio(ruim)).toBeNull();
   });
 });

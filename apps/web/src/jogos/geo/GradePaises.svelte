@@ -75,12 +75,12 @@
   onDestroy(() => s.destruir());
 </script>
 
-<Casca sessao={s} titulo="Grade de Países" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} semDesfazer
+<Casca fimNeutro sessao={s} titulo="Grade de Países" comoJogar={COMO} opcoes={OPCOES} aoEscolher={comecar} semDesfazer
   tituloFim={s.terminou === 'derrota' ? 'Uma solução' : undefined} textoFim={s.terminou === 'derrota' ? 'As casas que faltavam mostram países que serviam.' : ''} errosFim={e?.erros}>
   {#snippet faixa()}{#if e}<span class="ja-placar-item"><span class="ja-numero">{usados.length}</span> de 9{e.erros ? ` · ${e.erros} ${e.erros === 1 ? 'erro' : 'erros'}` : ''}</span>{/if}{/snippet}
   {#if g && e}
     <div class="ja-centro">
-      <div class="grade" bind:this={tabuleiro}>
+      <div class="grade-paises" bind:this={tabuleiro}>
         <span></span>
         {#each g.colunas as q, k (k)}<span class="pista" data-ativa={(!s.terminou && sel >= 0 && sel % 3 === k) || undefined}>{textoPista(q)}</span>{/each}
         {#each g.linhas as q, li (li)}
@@ -113,7 +113,7 @@
 </Dialogo>
 
 <style>
-  .grade { display: grid; grid-template-columns: minmax(0, 0.95fr) repeat(3, minmax(0, 1fr)); gap: 5px; width: 100%; max-width: 480px; }
+  .grade-paises { display: grid; grid-template-columns: minmax(0, 0.95fr) repeat(3, minmax(0, 1fr)); gap: 5px; width: calc(100% - 2 * var(--grade-margem-compacta)); max-width: 480px; }
   .pista { display: grid; place-items: center; padding: 6px 4px; border-radius: var(--raio-controle); background: var(--superficie); color: var(--texto-2); font: 600 12px/15px var(--font-interface); text-align: center; overflow-wrap: anywhere; hyphens: auto; }
   .pista[data-ativa] { background: var(--secundaria-fundo); color: var(--secundaria-texto); }
   .casa {

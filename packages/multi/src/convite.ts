@@ -40,6 +40,22 @@ export function lerConvite(texto: string): Convite | null {
   }
 }
 
+/** Sala achada na mesma rede Wi-Fi: o convite e o apelido de quem abriu. */
+export interface SalaPerto { convite: Convite; apelido: string }
+
+/** O que o host anuncia na rede. Nunca nome nem senha: na rede criada pelo app, só o QR serve. */
+export const dadosDoAnuncio = (c: Convite, apelido: string): Record<string, string> => ({ v: String(c.protocolo), s: c.codigo, h: `${c.ip}:${c.porta}`, a: apelido.slice(0, 40) });
+
+/** Confere um anúncio que chegou pela rede (qualquer aparelho pode mandar um). Null se não serve. */
+export function lerAnuncio(d: Partial<Record<string, unknown>> | null | undefined): SalaPerto | null {
+  if (!d || typeof d.v !== 'string' || typeof d.s !== 'string' || typeof d.h !== 'string') return null;
+  const [, ip, p] = /^(\d{1,3}(?:\.\d{1,3}){3}):(\d{1,5})$/.exec(d.h) ?? [];
+  const protocolo = Number(d.v), porta = Number(p);
+  if (!ip || ip.split('.').some((n) => Number(n) > 255) || !Number.isInteger(protocolo) || porta < 1 || porta > 65535 || !/^[\w-]{1,40}$/.test(d.s)) return null;
+  const apelido = typeof d.a === 'string' ? d.a.trim().slice(0, 40) : '';
+  return { convite: { protocolo, codigo: d.s, ip, porta }, apelido: apelido || 'Alguém' };
+}
+
 /** Escolhe o IP para o modo "Usar esta rede": o do Wi-Fi (wlan), nunca o dos dados móveis. */
 export function ipDoWifi(enderecos: { interface: string; ip: string }[]): string | null {
   const wifi = enderecos.filter((e) => /^wlan/.test(e.interface));

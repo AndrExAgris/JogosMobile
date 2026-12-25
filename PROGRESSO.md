@@ -17,7 +17,7 @@ Tag de retorno: `antes-rodada-dez-2026`. O que está marcado já tem commit.
 - [x] Problemas de xadrez (banco do Lichess, CC0)
 - [x] Canastra: buraco aberto e fechado
 - [x] Truco: paulista, mineiro e gaudério
-- [ ] Multiplayer: salas abertas na mesma rede Wi-Fi
+- [x] Multiplayer: salas abertas na mesma rede Wi-Fi
 - [ ] CLAUDE.md, README, CREDITS, PENDENCIAS
 
 ## Fontes das regras

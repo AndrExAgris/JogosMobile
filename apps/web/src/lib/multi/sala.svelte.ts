@@ -19,6 +19,7 @@ import { JOGOS_MULTI } from '@ja/multi/jogos';
 import { nativo } from '../plataforma.ts';
 import { abrirServidor, enderecosLocais, type ServidorAberto } from './nativo.ts';
 import { conectarWs } from './ws.ts';
+import { anunciar, calar } from './perto.ts';
 import { RedeSala, motivo, type DadosRede } from './rede.ts';
 import { servicoHost, telaLigada } from './aparelho.ts';
 import { perguntasDoQuiz } from '../banco.ts';
@@ -177,6 +178,8 @@ class SalaApp {
     if (!this.bancoQuiz) void perguntasDoQuiz().then((q) => { this.bancoQuiz = q; this.host?.recursosProntos(); }).catch(() => {});
     this.convite = { protocolo: PROTOCOLO, codigo, ip, porta: servidor.porta, ...(rede ? { rede: { nome: rede.nome, senha: rede.senha, ...(rede.bssid ? { bssid: rede.bssid } : {}) } } : {}) };
     this.qr = codificarConvite(this.convite);
+    // Na rede criada pelo app não adianta anunciar: quem não leu o QR nem está nela.
+    if (!rede) void anunciar(this.convite, perfil.apelido);
     this.perfil = perfil;
     const cliente = this._cliente && continuar ? this._cliente : this.novoCliente(perfil, codigo, ip);
     const [a, b] = parLocal();
@@ -342,6 +345,7 @@ class SalaApp {
     const host = this.host, servidor = this.servidor;
     this.host = null;
     this.servidor = null;
+    void calar();
     clearInterval(this.sondagem);
     host?.fechar('Esta sala passou para outro host.');
     await servidor?.parar().catch(() => {});
@@ -378,6 +382,7 @@ class SalaApp {
                 this.host = null;
                 const servidor = this.servidor;
                 this.servidor = null;
+                void calar();
                 clearInterval(this.sondagem);
                 host.fechar('Esta sala passou para outro host.');
                 void servidor?.parar();
@@ -439,6 +444,7 @@ class SalaApp {
     const c = this._cliente, host = this.host, servidor = this.servidor;
     this.pararTentativas();
     clearInterval(this.sondagem);
+    if (host) void calar();
     this.host = null;
     this.servidor = null;
     this.qr = null;

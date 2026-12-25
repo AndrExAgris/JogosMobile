@@ -12,7 +12,7 @@ const sharp = require('../icones/node_modules/sharp');
 const RAIZ = new URL('../../', import.meta.url);
 const SAIDA = new URL('apps/web/src/assets/como-jogar/', RAIZ);
 // Jogos sem tabuleiro para mostrar (ficam com o ícone): de grupo e de digitar.
-const SEM_IMAGEM = new Set(['impostor', 'mimica', 'quem', 'stop', 'pais-pistas', 'filme', 'canastra']);
+const SEM_IMAGEM = new Set(['impostor', 'mimica', 'quem', 'stop', 'pais-pistas', 'filme']);
 const ESPERA = { rush: 12000 };
 let ids = process.argv.slice(2);
 if (!ids.length) ids = [...readFileSync(new URL('apps/web/src/jogos/registro.ts', RAIZ), 'utf8').matchAll(/j\('([a-z0-9-]+)'/g)].map((m) => m[1]).filter((id) => !SEM_IMAGEM.has(id));

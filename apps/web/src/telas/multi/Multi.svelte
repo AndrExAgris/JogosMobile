@@ -30,7 +30,7 @@
     {#if !sala.ativa && sala.saiuParado}
       <div class="aviso" role="status">
         <Icone nome="clock" />
-        <div><p class="aviso-titulo">Você saiu da sala</p><p>O celular ficou 10 minutos sem uso (ou o app foi fechado). Para jogar de novo, entre lendo o QR do host.</p></div>
+        <div><p class="aviso-titulo">Você saiu da sala</p><p>O celular ficou 10 minutos sem uso (ou o app foi fechado). Para jogar de novo, entre de novo pela lista de salas ou pelo QR do host.</p></div>
       </div>
     {/if}
     {#if sala.ativa}
@@ -43,7 +43,7 @@
       </div>
       <div class="grupo-acoes"><button data-od-navega class="botao botao-primario" type="button" onclick={() => ir('/multi/sala')}><Icone nome="arrow-right" /><span>Voltar para a sala</span></button></div>
     {/if}
-    <p class="ui texto-2 ja-sem-margem">Jogue com quem está perto: um celular abre a sala e os outros entram lendo o QR. Não precisa de internet.</p>
+    <p class="ui texto-2 ja-sem-margem">Jogue com quem está perto: um celular abre a sala e os outros entram com um toque, se estiverem no mesmo Wi-Fi, ou lendo o QR. Não precisa de internet.</p>
     <div class="ja-multi-inicio">
       <button data-od-navega class="ja-multi-perfil" type="button" onclick={() => ir('/multi/perfil')} aria-label="Editar perfil">
         {#if perfil?.apelido}<Avatar {perfil} tamanho={96} />{:else}<span class="ja-multi-sem-foto"><Icone nome="user-edit" /></span>{/if}

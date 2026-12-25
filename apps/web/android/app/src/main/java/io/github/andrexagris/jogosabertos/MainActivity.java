@@ -4,6 +4,7 @@ import android.os.Bundle;
 
 import com.getcapacitor.BridgeActivity;
 
+import io.github.andrexagris.jogosabertos.sala.AnuncioSalaPlugin;
 import io.github.andrexagris.jogosabertos.sala.AparelhoSalaPlugin;
 import io.github.andrexagris.jogosabertos.sala.RedeSalaPlugin;
 import io.github.andrexagris.jogosabertos.sala.ServidorSalaPlugin;
@@ -15,6 +16,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(ServidorSalaPlugin.class);
         registerPlugin(RedeSalaPlugin.class);
         registerPlugin(AparelhoSalaPlugin.class);
+        registerPlugin(AnuncioSalaPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }
