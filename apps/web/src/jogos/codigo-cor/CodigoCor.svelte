@@ -107,16 +107,24 @@
   .amostras { display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 420px; }
   figure { margin: 0; display: flex; flex-direction: column; gap: var(--e-1); }
   /* Sem vão entre as duas: a diferença de cor aparece na emenda. */
-  .amostra { display: grid; place-items: center; height: clamp(56px, 13vh, 120px); border: 2px solid var(--borda-controle); border-radius: var(--raio-painel) 0 0 var(--raio-painel); border-right: 0; }
+  .amostra { display: grid; place-items: center; height: clamp(56px, 11vh, 120px); border: 2px solid var(--borda-controle); border-radius: var(--raio-painel) 0 0 var(--raio-painel); border-right: 0; }
   figure + figure .amostra { border-radius: 0 var(--raio-painel) var(--raio-painel) 0; border-right: 2px solid var(--borda-controle); border-left: 0; }
   .amostra[data-vazia] { background: var(--superficie-sutil); color: var(--texto-2); font: 700 28px/1 var(--font-interface); }
   figcaption { font: 500 13px/18px var(--font-interface); color: var(--texto-2); text-align: center; }
-  .codigo-grade { --l: min(44px, calc((100vw - 2 * var(--grade-margem-compacta)) / 7.6), calc((var(--altura-tela, 100dvh) - 430px) / 6)); display: flex; flex-direction: column; gap: 4px; }
+  .codigo-grade { --l: min(44px, calc((100vw - 2 * var(--grade-margem-compacta)) / 7.6), calc((var(--altura-tela, 100dvh) - 464px) / 6)); display: flex; flex-direction: column; gap: 4px; }
   .linha, .canais { display: grid; grid-template-columns: repeat(6, var(--l)) calc(var(--l) * 0.6); gap: 4px; }
-  .canais span { grid-column: span 2; text-align: center; font: 600 12px/16px var(--font-interface); color: var(--texto-2); }
+  .canais span { grid-column: span 2; text-align: center; white-space: nowrap; font: 600 11px/16px var(--font-interface); color: var(--texto-2); }
   .linha > :nth-child(3), .linha > :nth-child(5) { margin-inline-start: 2px; }
   .previa { align-self: stretch; margin-inline-start: 4px; border-radius: var(--raio-indicador); }
   .teclado { display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 420px; }
   .teclado :global(.ja-tecla-letra) { max-width: none; height: 50px; }
   .teclado :global(.larga) { flex: 1.6; }
+  /* Deitado: a grade de um lado, a cor e o teclado do outro. */
+  @media (orientation: landscape) and (max-height: 560px) {
+    .codigo-cor { display: grid; grid-template-columns: auto minmax(0, 420px); justify-content: center; align-items: center; gap: var(--e-2) var(--e-6); }
+    .codigo-grade { grid-row: 1 / 3; --l: clamp(28px, calc((100dvh - 150px) / 6), 40px); }
+    .teclado { grid-column: 2; }
+    .amostras { grid-column: 2; grid-row: 1; }
+    .teclado :global(.ja-tecla-letra) { height: 48px; }
+  }
 </style>

@@ -481,7 +481,7 @@ const regrasMancala: Regras<EstadoMancala, number> = {
   ordenar: (e, l) => l.map((i) => ({ i, d: i + e.casas[i] === e.vez * 7 + 6 ? 1 : 0 })).sort((a, b) => b.d - a.d || b.i - a.i).map((x) => x.i),
 };
 export const iaMancala = (e: EstadoMancala, nivel: NivelIA, rnd = Math.random): number =>
-  escolher(regrasMancala, e, nivel, { facil: 1, medio: 4, dificil: 11 }, rnd, 250_000);
+  escolher(regrasMancala, e, nivel, { facil: 1, medio: 4, dificil: 11 }, rnd, 120_000);
 
 export function jogarIA(jogo: string, estado: unknown, nivel: NivelIA): unknown {
   switch (jogo) {

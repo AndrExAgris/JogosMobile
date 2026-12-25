@@ -121,5 +121,6 @@
 </Casca>
 
 <style>
+  @media (orientation: landscape) and (max-height: 560px) { :global(.ja-jogo:has(.problema-texto) .ja-xadrez) { --lado: max(calc(100dvh - 140px), 264px); } }
   .problema-texto { margin: 0; min-height: 24px; padding-inline: var(--grade-margem-compacta); text-align: center; font: 600 16px/24px var(--font-interface); color: var(--texto); }
 </style>

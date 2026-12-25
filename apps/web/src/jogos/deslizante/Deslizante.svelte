@@ -82,6 +82,7 @@
 
 <style>
   .deslizante { touch-action: none; }
+  @media (orientation: landscape) and (max-height: 560px) { .deslizante { --lado: max(calc(100dvh - 140px), 240px); } }
   .peca { padding: 0; border: 0; cursor: pointer; background: var(--superficie-elevada); color: var(--texto); box-shadow: inset 0 0 0 1px var(--borda-forte, var(--borda)); }
   .peca[data-certa] { background: var(--primaria-fundo); color: var(--primaria-texto, var(--texto)); box-shadow: inset 0 0 0 1px var(--primaria); }
 </style>

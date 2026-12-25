@@ -49,6 +49,15 @@ Comparado item por item com a seção 3 e com as fontes das regras.
 - Anúncio de sala torto ou falso na rede: recusado (teste).
 - Estilo `grade` do Código da Cor com o mesmo nome de uma classe do Open Design (o mesmo defeito que desmontou a Grade de Países): renomeado.
 
+### 3. Uso e aparência (feita)
+
+Imagens renderizadas no navegador: 411 × 830, 360 × 640, letra 30% maior e deitado (830 × 384), nos jogos novos e alterados.
+
+- Deitado: Código da Cor e 15 Deslizante encolhiam até não dar para usar, e no Truco e na Canastra a mão ficava cortada. Agora o Código da Cor põe a grade ao lado do teclado, os tabuleiros têm tamanho mínimo e as mesas de cartas rolam.
+- 360 × 640: a última fileira de teclas do Código da Cor ficava fora da tela, e as cartas do Truco em duplas cobriam as dos lados. Corrigido.
+- Letra grande: "Vermelho" quebrava em duas linhas no Código da Cor. Corrigido.
+- Toque: todo botão tem 48 px de área pelo Open Design; as casas de tabuleiro cabem na largura da tela. Leitor de tela: nenhum botão sem nome nos jogos novos.
+
 ---
 
 # Progresso da sessão de melhorias (início: 24/12/2026, 03:26 UTC)
