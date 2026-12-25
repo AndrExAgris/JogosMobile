@@ -73,7 +73,7 @@ Imagens renderizadas no navegador: 411 × 830, 360 × 640, letra 30% maior e dei
 - Funções do truco usadas só no próprio arquivo deixaram de ser exportadas.
 - Suíte completa: 453 testes passando, lint e tipos sem erro, build e APK de release locais sem falha.
 
-Entregue na v0.36.0 (25/12/2026).
+Versão 0.36.0 pronta e com commit local, ainda NÃO publicada: o envio da main e da tag `v0.36.0` foi bloqueado pela permissão automática do Claude Code. Falta: enviar a main, criar e enviar a tag, conferir o APK assinado e pôr as notas na release.
 
 ---
 
