@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CARTA_ESCONDIDA, aplicarTruco, baralhoEspanhol, forca, jogadaTruco, jogadasTruco, manilhaDa, novoTruco, vencedorDaMao, vezTruco, visaoTruco, type EstadoTruco, type NivelTruco } from './truco/index.ts';
+import { CARTA_ESCONDIDA, VARIANTES, aplicarTruco, baralhoEspanhol, cantosPossiveis, forca, jogadaTruco, jogadasTruco, manilhaDa, novoTruco, vencedorDaMao, vezTruco, visaoTruco, pontosEnvido, pontosFlor, podePedir, type CartaTruco, type EstadoTruco, type NivelTruco } from './truco/index.ts';
 
 const aplicar = (e: EstadoTruco, s: number, a: Parameters<typeof aplicarTruco>[2]) => {
   const r = aplicarTruco(e, s, a);
@@ -114,3 +114,196 @@ function novoTrucoCom(e: EstadoTruco): EstadoTruco {
   const t = aplicar(base, base.vez, { tipo: 'truco' });
   return aplicar(t, t.pedido!.responde, { tipo: 'correr' });
 }
+
+const carta = (t: string): CartaTruco => ({ n: ({ o: 'oros', c: 'copas', e: 'espadas', b: 'bastos' } as const)[t.slice(-1) as 'o'], v: Number(t.slice(0, -1)) });
+const cartas = (t: string) => t.split(' ').map(carta);
+/** Partida de 2 com as mãos dadas; o assento 0 é o mão. */
+const mesa = (variante: 'mineiro' | 'gauderio', a: string, b: string, extra: Partial<EstadoTruco> = {}): EstadoTruco => ({ ...novoTruco(2, 'm', variante), maos: [cartas(a), cartas(b)], ...extra });
+const jogar = (e: EstadoTruco, s: number, c: string) => aplicar(e, s, { tipo: 'jogar', carta: carta(c) });
+
+describe('truco mineiro', () => {
+  it('manilhas fixas: 4 de paus, 7 de copas, Ás de espadas e 7 de ouros', () => {
+    const f = (t: string) => forca(carta(t), 0, 'mineiro');
+    const ordem = ['4b', '7c', '1e', '7o', '3o', '2e', '1o', '12b', '11b', '10b', '7e', '6o', '5o', '4o'].map(f);
+    expect([...ordem].sort((x, y) => y - x)).toEqual(ordem);
+    expect(new Set(ordem).size).toBe(ordem.length);
+  });
+
+  it('a mão vale 2 e os pedidos 4, 8, 10 e 12; correr dá o valor anterior', () => {
+    let e = novoTruco(2, 'x', 'mineiro');
+    expect(e).toMatchObject({ valor: 2, vira: null });
+    e = aplicar(e, 0, { tipo: 'truco' });
+    expect(aplicar(e, 1, { tipo: 'correr' }).pontos).toEqual([2, 0]);
+    e = aplicar(e, 1, { tipo: 'aumentar' });
+    expect(aplicar(e, 0, { tipo: 'correr' }).pontos).toEqual([0, 4]);
+    e = aplicar(e, 0, { tipo: 'aumentar' });
+    e = aplicar(e, 1, { tipo: 'aumentar' });
+    expect(e.pedido!.valor).toBe(12);
+    expect(typeof aplicarTruco(e, 0, { tipo: 'aumentar' })).toBe('string');
+  });
+
+  const ate = (p: [number, number]) => {
+    const e = aplicar({ ...novoTruco(2, 'dez', 'mineiro'), pontos: [p[0] - 2, p[1]] }, 0, { tipo: 'truco' });
+    return aplicar(e, 1, { tipo: 'correr' });
+  };
+  it('mão de dez: jogar vale 4 sem truco, correr dá 2', () => {
+    const e = ate([10, 6]);
+    expect(e.onze).toEqual({ time: 0 });
+    expect(aplicar(e, e.vez, { tipo: 'onze', joga: false }).pontos).toEqual([10, 8]);
+    const j = aplicar(e, e.vez, { tipo: 'onze', joga: true });
+    expect(j.valor).toBe(4);
+    expect(podePedir(j, j.vez)).toBe(false);
+  });
+
+  it('mão de ferro: ninguém vê as cartas e joga-se pela posição', () => {
+    const e = ate([10, 10]);
+    expect(e).toMatchObject({ ferro: true, onze: null });
+    expect(visaoTruco(e, 0).maos).toEqual([3, 3]);
+    expect(typeof aplicarTruco(e, e.vez, { tipo: 'jogar', carta: e.maos[e.vez][0] })).toBe('string');
+    const n = aplicar(e, e.vez, { tipo: 'cega', indice: 1 });
+    expect(n.mesa[0].carta).toEqual(e.maos[e.vez][1]);
+    expect(typeof aplicarTruco(n, n.vez, { tipo: 'cega', indice: 5 })).toBe('string');
+  });
+});
+
+describe('truco gaudério', () => {
+  it('ordem das cartas', () => {
+    const f = (t: string) => forca(carta(t), 0, 'gauderio');
+    const ordem = ['1e', '1b', '7e', '7o', '3c', '2c', '1c', '12c', '11c', '10c', '7c', '6c', '5c', '4c'].map(f);
+    expect([...ordem].sort((x, y) => y - x)).toEqual(ordem);
+    expect(new Set(ordem).size).toBe(ordem.length);
+    expect(f('1o')).toBe(f('1c'));
+    expect(f('7b')).toBe(f('7c'));
+  });
+
+  it('pontos do envido e da flor', () => {
+    expect(pontosEnvido(cartas('7c 6c 1e'))).toBe(33);
+    expect(pontosEnvido(cartas('5o 10o 3b'))).toBe(25);
+    expect(pontosEnvido(cartas('12o 10o 3b'))).toBe(20);
+    expect(pontosEnvido(cartas('2o 4c 7e'))).toBe(7);
+    expect(pontosEnvido(cartas('12o 10c 11e'))).toBeLessThan(pontosEnvido(cartas('1o 10c 11e')));
+    expect(pontosFlor(cartas('7o 6o 5o'))).toBe(38);
+    expect(pontosFlor(cartas('10o 11o 12o'))).toBe(20);
+  });
+
+  const A = '7c 6c 4e', B = '5o 4o 1b'; // 33 contra 29
+  const canto = (e: EstadoTruco, s: number, c: 'envido' | 'real' | 'falta' | 'flor' | 'contraflor' | 'resto') => aplicar(e, s, { tipo: 'canto', canto: c });
+  const quero = (e: EstadoTruco, s: number) => aplicar(e, s, { tipo: 'quero' });
+  const nao = (e: EstadoTruco, s: number) => aplicar(e, s, { tipo: 'naoQuero' });
+
+  it('envido: valores aceitos e recusados, e a vez volta para quem ia jogar', () => {
+    const e = mesa('gauderio', A, B);
+    const env = canto(e, 0, 'envido');
+    expect(vezTruco(env)).toBe(1);
+    expect(quero(env, 1)).toMatchObject({ pontos: [2, 0], cantoFeito: true, canto: null });
+    expect(vezTruco(quero(env, 1))).toBe(0);
+    expect(nao(env, 1).pontos).toEqual([1, 0]);
+    expect(quero(canto(e, 0, 'real'), 1).pontos).toEqual([3, 0]);
+    // Envido, envido, real: 7; recusado, 4.
+    const sete = canto(canto(env, 1, 'envido'), 0, 'real');
+    expect(quero(sete, 1).pontos).toEqual([7, 0]);
+    expect(nao(sete, 1).pontos).toEqual([4, 0]);
+    // Envido, real, falta: recusado, 5; aceito, o que falta a quem vai na frente.
+    const cinco = canto(canto(env, 1, 'real'), 0, 'falta');
+    expect(nao(cinco, 1).pontos).toEqual([5, 0]);
+    expect(quero({ ...cinco, pontos: [3, 10] }, 1).pontos).toEqual([17, 10]);
+    expect(cantosPossiveis(canto(e, 0, 'real'), 1)).toEqual(['falta']);
+    expect(cantosPossiveis(quero(env, 1), 0)).toEqual([]);
+  });
+
+  it('empate no envido fica com o mão, e quem já jogou carta não abre envido', () => {
+    const e = mesa('gauderio', '7c 6e 4o', '7o 6b 4c', { pontos: [0, 0] });
+    expect(quero(canto(e, 0, 'envido'), 1).pontos).toEqual([2, 0]);
+    const n = jogar(mesa('gauderio', A, B), 0, '4e');
+    expect(cantosPossiveis(n, 1)).toContain('envido');
+    // A carta já jogada continua valendo nos pontos: 7 e 6 de copas, 33.
+    const j = jogar(mesa('gauderio', A, B), 0, '7c');
+    expect(quero(canto(j, 1, 'envido'), 0).pontos).toEqual([2, 0]);
+    expect(cantosPossiveis(jogar(n, 1, '1b'), 1)).toEqual([]);
+  });
+
+  it('o envido se resolve antes de responder ao truco, e depois do truco aceito já passou', () => {
+    const t = aplicar(mesa('gauderio', A, B), 0, { tipo: 'truco' });
+    const env = canto(t, 1, 'envido');
+    expect(vezTruco(env)).toBe(0);
+    const depois = quero(env, 0);
+    expect(depois.pontos).toEqual([2, 0]);
+    expect(vezTruco(depois)).toBe(1);
+    expect(depois.pedido).toMatchObject({ valor: 2 });
+    const aceito = aplicar(t, 1, { tipo: 'aceitar' });
+    expect(aceito.valor).toBe(2);
+    expect(cantosPossiveis(aceito, 0)).toEqual([]);
+  });
+
+  it('flor vale 3 e anula o envido; contra flor, 6, 4 e o resto', () => {
+    const uma = mesa('gauderio', A, '7o 5o 2o');
+    const r = canto(canto(uma, 0, 'envido'), 1, 'flor');
+    expect(r).toMatchObject({ pontos: [0, 3], cantoFeito: true });
+    const duas = mesa('gauderio', '7c 6c 1c', '7o 5o 2o'); // 34 em cada
+    expect(cantosPossiveis(duas, 0)).toEqual(['flor']);
+    const f = canto(duas, 0, 'flor');
+    expect(vezTruco(f)).toBe(1);
+    expect(quero(f, 1).pontos).toEqual([6, 0]); // empate: o mão
+    expect(nao(f, 1).pontos).toEqual([4, 0]);
+    const cf = canto(f, 1, 'contraflor');
+    expect(nao(cf, 0).pontos).toEqual([0, 4]);
+    expect(quero(cf, 0).pontos).toEqual([6, 0]);
+    const resto = canto(cf, 0, 'resto');
+    expect(nao(resto, 1).pontos).toEqual([6, 0]);
+    expect(quero({ ...resto, pontos: [2, 15] }, 1).pontos).toEqual([17, 15]);
+    expect(nao(canto(f, 1, 'resto'), 0).pontos).toEqual([0, 4]);
+  });
+
+  it('truco 2, retruco 3, vale quatro 4; tudo empatado leva o mão; o canto pode fechar a partida', () => {
+    let e = aplicar(mesa('gauderio', A, B), 0, { tipo: 'truco' });
+    expect(aplicar(e, 1, { tipo: 'correr' }).pontos).toEqual([1, 0]);
+    e = aplicar(e, 1, { tipo: 'aumentar' });
+    expect(aplicar(e, 0, { tipo: 'correr' }).pontos).toEqual([0, 2]);
+    e = aplicar(e, 0, { tipo: 'aumentar' });
+    expect(aplicar(e, 1, { tipo: 'correr' }).pontos).toEqual([3, 0]);
+    expect(typeof aplicarTruco(e, 1, { tipo: 'aumentar' })).toBe('string');
+    let p = mesa('gauderio', '3c 2c 4e', '3o 2o 4b');
+    for (const [s, c] of [[0, '3c'], [1, '3o'], [0, '2c'], [1, '2o'], [0, '4e'], [1, '4b']] as const) p = jogar(p, s, c);
+    expect(p.pontos).toEqual([1, 0]);
+    const fim = quero(canto(mesa('gauderio', A, B, { pontos: [23, 20] }), 0, 'envido'), 1);
+    expect(fim).toMatchObject({ vencedor: 0, pontos: [24, 20] });
+    expect(vezTruco(fim)).toBeNull();
+  });
+
+  it('ir ao baralho: 2 antes de jogar sem canto, 1 depois; sem carta coberta', () => {
+    const e = mesa('gauderio', A, B);
+    expect(aplicar(e, 0, { tipo: 'baralho' }).pontos).toEqual([0, 2]);
+    expect(aplicar(nao(canto(e, 0, 'envido'), 1), 0, { tipo: 'baralho' }).pontos).toEqual([1, 1]);
+    const n = jogar(jogar(e, 0, '7c'), 1, '1b');
+    expect(aplicar(n, 1, { tipo: 'baralho' }).pontos).toEqual([1, 0]);
+    expect(typeof aplicarTruco(n, 1, { tipo: 'jogar', carta: carta('4o'), coberta: true })).toBe('string');
+  });
+
+  it('em duplas, a flor do parceiro entra no lugar do envido e a visão não mostra as cartas de ninguém', () => {
+    const e: EstadoTruco = { ...novoTruco(4, 'd', 'gauderio'), maos: ['7c 6c 4e', '5o 4o 1b', '1o 2o 3o', '7e 5b 3e'].map(cartas) };
+    expect(canto(e, 0, 'envido')).toMatchObject({ pontos: [3, 0], cantoFeito: true });
+    expect(visaoTruco(e, 0).maos.slice(1)).toEqual([3, 3, 3]);
+  });
+});
+
+describe('partidas inteiras entre computadores nas outras variantes', () => {
+  it('chegam ao fim, de 2 e de 4, e toda ação sugerida vale', () => {
+    for (const v of ['mineiro', 'gauderio'] as const) for (const n of [2, 4] as const) for (const nivel of ['facil', 'medio', 'dificil'] as NivelTruco[]) {
+      const usadas = new Set<string>();
+      for (let k = 0; k < 15; k++) {
+        let e = novoTruco(n, `v-${v}-${n}-${nivel}-${k}`, v), x = k + 7, passos = 0;
+        while (e.vencedor === null && passos < 8000) {
+          const s = vezTruco(e)!;
+          x = (x * 1103515245 + 12345) & 0x7fffffff;
+          for (const a of jogadasTruco(e, s)) expect(typeof aplicarTruco(e, s, a), JSON.stringify(a)).toBe('object');
+          const a = jogadaTruco(e, s, nivel, x / 0x7fffffff);
+          usadas.add(a.tipo === 'canto' ? a.canto : a.tipo);
+          e = aplicar(e, s, a);
+          passos++;
+        }
+        expect(Math.max(...e.pontos)).toBe(VARIANTES[v].meta);
+      }
+      if (v === 'gauderio') for (const c of ['envido', 'flor', 'quero', 'naoQuero']) expect([...usadas]).toContain(c);
+    }
+  }, 60_000);
+});

@@ -3,21 +3,22 @@
  * 1 contra 1 ou 2 contra 2 (parceiros sentados um de frente para o outro: assentos pares
  * contra ímpares). Cada aparelho vê só as próprias cartas (e as do parceiro na mão de onze).
  */
-import { aplicarTruco, jogadasTruco, novoTruco, timeDe, vezTruco, visaoTruco, type AcaoTruco, type EstadoTruco, type VisaoTruco } from '@ja/nucleo-cartas/truco';
+import { VARIANTES, aplicarTruco, jogadasTruco, novoTruco, timeDe, vezTruco, visaoTruco, type AcaoTruco, type EstadoTruco, type VarianteTruco, type VisaoTruco } from '@ja/nucleo-cartas/truco';
 import { recusar, type JogoMulti } from '../contrato.ts';
 
 export const trucoMulti: JogoMulti<EstadoTruco, AcaoTruco, Record<string, string>, VisaoTruco> = {
   id: 'truco',
   nome: 'Truco',
-  versao: 1,
+  versao: 2,
   min: 2,
   max: 4,
   quantidades: [2, 4],
   duplas: true,
   turno: 'sequencial',
   oculto: true,
-  opcoesPadrao: {},
-  setup: (n, _o, semente) => novoTruco(n === 4 ? 4 : 2, semente),
+  opcoes: [{ id: 'variante', titulo: 'Variante', valores: Object.entries(VARIANTES).map(([id, v]) => ({ id, titulo: v.nome })) }],
+  opcoesPadrao: { variante: 'paulista' },
+  setup: (n, o, semente) => novoTruco(n === 4 ? 4 : 2, semente, o.variante in VARIANTES ? (o.variante as VarianteTruco) : 'paulista'),
   aplicarAcao(e, jogador, a) {
     const r = aplicarTruco(e, jogador, a);
     return typeof r === 'string' ? recusar(r) : { estado: r };

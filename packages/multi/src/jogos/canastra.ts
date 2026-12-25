@@ -8,13 +8,14 @@ import { recusar, type JogoMulti } from '../contrato.ts';
 export const canastraMulti: JogoMulti<EstadoCanastra, AcaoCanastra, Record<string, string>, VisaoCanastra> = {
   id: 'canastra',
   nome: 'Canastra',
-  versao: 1,
+  versao: 2,
   min: 4,
   max: 4,
   turno: 'sequencial',
   oculto: true,
-  opcoesPadrao: {},
-  setup: (_n, _o, semente) => novaCanastra(semente),
+  opcoes: [{ id: 'regra', titulo: 'Regra', valores: [{ id: 'aberto', titulo: 'Buraco aberto' }, { id: 'fechado', titulo: 'Buraco fechado' }] }],
+  opcoesPadrao: { regra: 'aberto' },
+  setup: (_n, o, semente) => novaCanastra(semente, o.regra === 'fechado'),
   aplicarAcao(e, jogador, a) {
     const r = aplicarCanastra(e, jogador, a);
     return typeof r === 'string' ? recusar(r) : { estado: r };

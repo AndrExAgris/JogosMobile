@@ -1,4 +1,6 @@
 /*
+ * Truco em três variantes: paulista (a de sempre, e a das partidas sem o campo `variante`), mineiro e gaudério.
+ *
  * Truco paulista com o baralho espanhol de 40 cartas (sem 8 e 9), decidido com o André em
  * 02/12/2026. Três cartas para cada um e uma carta virada (a vira): a manilha é o valor
  * seguinte na ordem 4 5 6 7 10 11 12 1 2 3 (depois do 3 volta ao 4). Manilhas por naipe:
@@ -14,6 +16,15 @@
  *
  * Carta coberta (14/12/2026): da segunda rodada em diante, dá para jogar uma carta virada para
  * baixo. Ela não vale nada (perde para qualquer carta aberta) e ninguém mais vê qual era.
+ *
+ * Truco mineiro: igual, mas sem vira. As manilhas são fixas (4 de paus > 7 de copas > Ás de espadas > 7 de
+ * ouros), a mão vale 2 e os pedidos valem 4, 8, 10 e 12. Mão de dez: quem tem 10 decide se joga (vale 4, sem
+ * truco) ou corre (o outro marca 2). Os dois com 10: mão de ferro, cada um joga sem ver as próprias cartas.
+ *
+ * Truco gaudério (regulamento do truco cego da CBTG): partida a 24, ordem espanhola das cartas (`FORCA_GAUDERIO`),
+ * mão 1, truco 2, retruco 3, vale quatro 4, e antes da primeira carta de cada um os cantos: envido, real envido
+ * e falta envido (pontos de duas cartas do mesmo naipe) e a flor (três do mesmo naipe). Os cantos se resolvem
+ * antes de responder ao truco. Tudo empatado, ganha o mão. Não há carta coberta nem mão de onze.
  */
 import { criarAleatorio } from '@ja/contrato';
 
@@ -22,18 +33,37 @@ export interface CartaTruco { n: NaipeTruco; v: number }
 
 export const NAIPES_TRUCO: NaipeTruco[] = ['oros', 'copas', 'espadas', 'bastos'];
 const ORDEM_TRUCO = [4, 5, 6, 7, 10, 11, 12, 1, 2, 3];
+export type VarianteTruco = 'paulista' | 'mineiro' | 'gauderio';
 /** Força da manilha por naipe (maior vence). */
 const NAIPE_MANILHA: Record<NaipeTruco, number> = { oros: 1, espadas: 2, copas: 3, bastos: 4 };
 export const NOME_NAIPE_TRUCO: Record<NaipeTruco, string> = { oros: 'ouros', copas: 'copas', espadas: 'espadas', bastos: 'paus' };
-const PONTOS_PARA_VENCER = 12;
-/** Valores da mão, do normal ao doze. */
-const VALORES_MAO = [1, 3, 6, 9, 12];
-export const NOME_PEDIDO: Record<number, string> = { 3: 'Truco', 6: 'Seis', 9: 'Nove', 12: 'Doze' };
+/** Valores da mão (do normal ao último pedido), nome dos pedidos, pontos da partida e da mão de onze ou de dez. */
+export const VARIANTES: Record<VarianteTruco, { nome: string; meta: number; valores: number[]; pedidos: string[]; especial: { em: number; nome: string; vale: number; corre: number } | null }> = {
+  paulista: { nome: 'Paulista', meta: 12, valores: [1, 3, 6, 9, 12], pedidos: ['Truco', 'Seis', 'Nove', 'Doze'], especial: { em: 11, nome: 'Mão de onze', vale: 3, corre: 1 } },
+  mineiro: { nome: 'Mineiro', meta: 12, valores: [2, 4, 8, 10, 12], pedidos: ['Truco', 'Seis', 'Nove', 'Doze'], especial: { em: 10, nome: 'Mão de dez', vale: 4, corre: 2 } },
+  gauderio: { nome: 'Gaudério', meta: 24, valores: [1, 2, 3, 4], pedidos: ['Truco', 'Retruco', 'Vale quatro'], especial: null },
+};
+type ComVariante = { variante?: VarianteTruco };
+export const varianteDe = (e: ComVariante): VarianteTruco => e.variante ?? 'paulista';
+export const regrasDe = (e: ComVariante) => VARIANTES[varianteDe(e)];
+export const nomePedido = (e: ComVariante, valor: number) => regrasDe(e).pedidos[regrasDe(e).valores.indexOf(valor) - 1] ?? '';
+/** Truco mineiro: manilhas fixas. */
+const MANILHAS_MINEIRO: [NaipeTruco, number][] = [['oros', 7], ['espadas', 1], ['copas', 7], ['bastos', 4]];
+/** Truco gaudério: as quatro cartas de cima, e as outras pelo número. */
+const FORCA_GAUDERIO: Record<number, number> = { 4: 1, 5: 2, 6: 3, 7: 4, 10: 5, 11: 6, 12: 7, 1: 8, 2: 9, 3: 10 };
+const MATADORAS_GAUDERIO: [NaipeTruco, number][] = [['oros', 7], ['espadas', 7], ['bastos', 1], ['espadas', 1]];
+
+/** Cantos do gaudério: a disputa do envido e a da flor. */
+export type Canto = 'envido' | 'real' | 'falta' | 'flor' | 'contraflor' | 'resto';
+export const NOME_CANTO: Record<Canto, string> = { envido: 'Envido', real: 'Real envido', falta: 'Falta envido', flor: 'Flor', contraflor: 'Contraflor', resto: 'Contraflor e o resto' };
+interface DisputaCanto { cantos: Canto[]; de: number; responde: number }
 
 /** `coberta`: jogada virada para baixo, não vale nada. */
 export interface Jogada { assento: number; carta: CartaTruco; coberta?: boolean }
 
 export interface EstadoTruco {
+  /** Ausente nas partidas antigas: paulista. */
+  variante?: VarianteTruco;
   semente: string;
   jogadores: 2 | 4;
   pontos: [number, number];
@@ -41,7 +71,8 @@ export interface EstadoTruco {
   numero: number;
   /** Quem joga primeiro nesta mão (gira a cada mão). */
   inicio: number;
-  vira: CartaTruco;
+  /** Só no paulista (nas outras, null e 0). */
+  vira: CartaTruco | null;
   manilha: number;
   maos: CartaTruco[][];
   mesa: Jogada[];
@@ -56,16 +87,24 @@ export interface EstadoTruco {
   pedido: { de: number; valor: number; responde: number; volta: number } | null;
   /** Time que fez o último aumento aceito: só o outro pode pedir o próximo. */
   ultimoPedido: number | null;
-  /** Mão de onze esperando a decisão do time com 11. */
+  /** Mão de onze (ou de dez) esperando a decisão do time que chegou lá. */
   onze: { time: number } | null;
   semTruco: boolean;
   /** Última rodada fechada, para mostrar. */
   ultimaRodada: { jogadas: Jogada[]; time: number } | null;
   /** Como acabou a mão anterior. */
-  ultimaMao: { time: number | null; pontos: number; motivo: string; vira: CartaTruco; jogadas: Jogada[][] } | null;
+  ultimaMao: { time: number | null; pontos: number; motivo: string; vira: CartaTruco | null; jogadas: Jogada[][] } | null;
   /** Cartas jogadas em cada rodada desta mão. */
   jogadas: Jogada[][];
   vencedor: number | null;
+  /** Mineiro, os dois com 10: joga-se sem ver as cartas. */
+  ferro?: boolean;
+  /** Gaudério: canto esperando resposta (vem antes do truco). */
+  canto?: DisputaCanto | null;
+  /** Gaudério: o envido ou a flor desta mão já se resolveu. */
+  cantoFeito?: boolean;
+  /** Como se resolveu, para mostrar até o fim da mão. */
+  ultimoCanto?: { time: number; pontos: number; texto: string } | null;
 }
 
 export type AcaoTruco =
@@ -74,18 +113,28 @@ export type AcaoTruco =
   | { tipo: 'aceitar' }
   | { tipo: 'correr' }
   | { tipo: 'aumentar' }
-  | { tipo: 'onze'; joga: boolean };
+  | { tipo: 'onze'; joga: boolean }
+  /** Mão de ferro: a carta pela posição. */
+  | { tipo: 'cega'; indice: number }
+  | { tipo: 'canto'; canto: Canto }
+  | { tipo: 'quero' }
+  | { tipo: 'naoQuero' }
+  | { tipo: 'baralho' };
 
 export const timeDe = (assento: number) => assento % 2;
 export const iguais = (a: CartaTruco, b: CartaTruco) => a.n === b.n && a.v === b.v;
 export const manilhaDa = (vira: CartaTruco) => ORDEM_TRUCO[(ORDEM_TRUCO.indexOf(vira.v) + 1) % ORDEM_TRUCO.length];
-/** Força da carta: 0 a 9 pela ordem; manilhas de 11 a 14. */
-export const forca = (c: CartaTruco, manilha: number) => (c.v === manilha ? 10 + NAIPE_MANILHA[c.n] : ORDEM_TRUCO.indexOf(c.v));
+/** Força da carta: 0 a 10 pela ordem; as especiais (manilhas) de 11 a 14. */
+export function forca(c: CartaTruco, manilha: number, variante: VarianteTruco = 'paulista'): number {
+  if (variante === 'paulista') return c.v === manilha ? 10 + NAIPE_MANILHA[c.n] : ORDEM_TRUCO.indexOf(c.v);
+  const topo = (variante === 'mineiro' ? MANILHAS_MINEIRO : MATADORAS_GAUDERIO).findIndex(([n, v]) => n === c.n && v === c.v);
+  return topo >= 0 ? 11 + topo : variante === 'mineiro' ? ORDEM_TRUCO.indexOf(c.v) : FORCA_GAUDERIO[c.v];
+}
 /** Força de uma carta jogada: a coberta perde para todas. */
-export const forcaJogada = (j: Jogada, manilha: number) => (j.coberta ? -1 : forca(j.carta, manilha));
-/** Carta coberta só da segunda rodada em diante. */
-export const podeCobrir = (e: Pick<EstadoTruco, 'rodadas'>) => e.rodadas.length >= 1;
-export const proximoValor = (v: number) => VALORES_MAO[VALORES_MAO.indexOf(v) + 1] ?? null;
+export const forcaJogada = (j: Jogada, manilha: number, variante?: VarianteTruco) => (j.coberta ? -1 : forca(j.carta, manilha, variante));
+/** Carta coberta só da segunda rodada em diante, e nunca no gaudério. */
+export const podeCobrir = (e: Pick<EstadoTruco, 'rodadas'> & ComVariante & { ferro?: boolean }) => e.rodadas.length >= 1 && varianteDe(e) !== 'gauderio' && !e.ferro;
+export const proximoValor = (e: ComVariante, v: number): number | null => { const vs = regrasDe(e).valores; return vs[vs.indexOf(v) + 1] ?? null; };
 
 export function baralhoEspanhol(): CartaTruco[] {
   return NAIPES_TRUCO.flatMap((n) => ORDEM_TRUCO.map((v) => ({ n, v })));
@@ -95,19 +144,22 @@ function dar(e: Omit<EstadoTruco, 'vira' | 'manilha' | 'maos'> & Partial<EstadoT
   const a = criarAleatorio(`${e.semente}:mao:${e.numero}`);
   const b = a.embaralhar(baralhoEspanhol());
   const maos = Array.from({ length: e.jogadores }, (_, i) => b.slice(i * 3, i * 3 + 3));
-  const vira = b[e.jogadores * 3];
-  const onzes = [0, 1].filter((t) => e.pontos[t] === PONTOS_PARA_VENCER - 1);
-  // Mão de onze: decide o primeiro do time com 11 na ordem da mão.
+  const { especial, valores } = regrasDe(e);
+  const vira = varianteDe(e) === 'paulista' ? b[e.jogadores * 3] : null;
+  const onzes = [0, 1].filter((t) => e.pontos[t] === especial?.em);
+  // Mão de onze (ou de dez): decide o primeiro do time que chegou lá, na ordem da mão.
   const onze = onzes.length === 1 ? { time: onzes[0] } : null;
   const decide = onze ? [0, 1, 2, 3].map((k) => (e.inicio + k) % e.jogadores).find((s) => timeDe(s) === onze.time)! : e.inicio;
   return {
-    ...e, vira, manilha: manilhaDa(vira), maos, mesa: [], rodadas: [], lider: e.inicio, vez: decide, valor: 1, pedido: null,
+    ...e, vira, manilha: vira ? manilhaDa(vira) : 0, maos, mesa: [], rodadas: [], lider: e.inicio, vez: decide, valor: valores[0], pedido: null,
     ultimoPedido: null, onze, semTruco: onzes.length > 0, ultimaRodada: null, jogadas: [], vencedor: null,
+    ...(varianteDe(e) === 'mineiro' ? { ferro: onzes.length === 2 } : {}),
+    ...(varianteDe(e) === 'gauderio' ? { canto: null, cantoFeito: false, ultimoCanto: null } : {}),
   } as EstadoTruco;
 }
 
-export function novoTruco(jogadores: 2 | 4, semente: string): EstadoTruco {
-  return dar({ semente, jogadores, pontos: [0, 0], numero: 0, inicio: 0, ultimaMao: null } as EstadoTruco);
+export function novoTruco(jogadores: 2 | 4, semente: string, variante: VarianteTruco = 'paulista'): EstadoTruco {
+  return dar({ ...(variante === 'paulista' ? {} : { variante }), semente, jogadores, pontos: [0, 0], numero: 0, inicio: 0, ultimaMao: null } as EstadoTruco);
 }
 
 /** Vencedor da mão pelas rodadas: time, null (empate total) ou undefined (ainda não decidido). */
@@ -127,16 +179,17 @@ export function vencedorDaMao(r: number[]): number | null | undefined {
 /** Fecha a mão: marca os pontos e dá a próxima (ou acaba a partida). */
 function fecharMao(e: EstadoTruco, time: number | null, pontos: number, motivo: string): EstadoTruco {
   const p: [number, number] = [...e.pontos];
-  if (time !== null) p[time] = Math.min(PONTOS_PARA_VENCER, p[time] + pontos);
+  const { meta } = regrasDe(e);
+  if (time !== null) p[time] = Math.min(meta, p[time] + pontos);
   const jogadas = e.mesa.length ? [...e.jogadas, e.mesa] : e.jogadas;
   const ultimaMao = { time, pontos: time === null ? 0 : pontos, motivo, vira: e.vira, jogadas };
-  const vencedor = p[0] >= PONTOS_PARA_VENCER ? 0 : p[1] >= PONTOS_PARA_VENCER ? 1 : null;
-  if (vencedor !== null) return { ...e, pontos: p, ultimaMao, vencedor, pedido: null, onze: null, jogadas, mesa: [] };
+  const vencedor = p[0] >= meta ? 0 : p[1] >= meta ? 1 : null;
+  if (vencedor !== null) return { ...e, pontos: p, ultimaMao, vencedor, pedido: null, onze: null, ...(e.canto ? { canto: null } : {}), jogadas, mesa: [] };
   return dar({ ...e, pontos: p, ultimaMao, numero: e.numero + 1, inicio: (e.inicio + 1) % e.jogadores });
 }
 
 function fecharRodada(e: EstadoTruco): EstadoTruco {
-  const fs = e.mesa.map((j) => forcaJogada(j, e.manilha));
+  const fs = e.mesa.map((j) => forcaJogada(j, e.manilha, e.variante));
   const max = Math.max(...fs);
   const topo = e.mesa.filter((_, i) => fs[i] === max);
   const times = new Set(topo.map((j) => timeDe(j.assento)));
@@ -144,10 +197,13 @@ function fecharRodada(e: EstadoTruco): EstadoTruco {
   const rodadas = [...e.rodadas, time];
   const ultimaRodada = { jogadas: e.mesa, time };
   const jogadas = [...e.jogadas, e.mesa];
-  const v = vencedorDaMao(rodadas);
+  let v = vencedorDaMao(rodadas);
+  // Gaudério, as três empatadas: leva o mão, isto é, quem jogou primeiro entre as cartas que empataram a última.
+  const pardas = v === null && varianteDe(e) === 'gauderio';
+  if (pardas) v = timeDe(topo[0].assento);
   if (v !== undefined) {
     const n = { ...e, rodadas, ultimaRodada, jogadas, mesa: [] };
-    return fecharMao(n, v, e.valor, v === null ? 'Tudo empatado' : 'Venceu as rodadas');
+    return fecharMao(n, v, e.valor, v === null ? 'Tudo empatado' : pardas ? 'Tudo empatado, leva o mão' : 'Venceu as rodadas');
   }
   // Quem fez a carta mais forte começa a próxima; no empate, quem começou esta.
   const lider = time === -1 ? e.lider : topo[0].assento;
@@ -155,25 +211,134 @@ function fecharRodada(e: EstadoTruco): EstadoTruco {
 }
 
 export function podePedir(e: Omit<EstadoTruco, 'maos'>, assento: number): boolean {
-  return e.vencedor === null && !e.pedido && !e.onze && !e.semTruco && e.vez === assento
-    && e.valor < PONTOS_PARA_VENCER && e.ultimoPedido !== timeDe(assento);
+  return e.vencedor === null && !e.pedido && !e.canto && !e.onze && !e.semTruco && e.vez === assento
+    && proximoValor(e, e.valor) !== null && e.ultimoPedido !== timeDe(assento);
+}
+
+// --- Cantos do gaudério ---
+
+/** As três cartas que o jogador recebeu (as da mão e as que já jogou). */
+const recebidas = (e: EstadoTruco, s: number) => [...e.maos[s], ...[...e.jogadas.flat(), ...e.mesa].filter((j) => j.assento === s).map((j) => j.carta)];
+/** Valor da carta no envido e na flor: as negras (10, 11 e 12) não contam. */
+const branca = (c: CartaTruco) => (c.v >= 10 ? 0 : c.v);
+export const temFlor = (cartas: CartaTruco[]) => cartas.length === 3 && cartas.every((c) => c.n === cartas[0].n);
+export const pontosFlor = (cartas: CartaTruco[]) => 20 + cartas.reduce((t, c) => t + branca(c), 0);
+/** Duas do mesmo naipe: 20 mais as duas maiores. Senão, a maior carta branca; só negras valem menos que o Ás (0,12 o Rei, 0,11 o Cavalo, 0,1 a Sota). */
+export function pontosEnvido(cartas: CartaTruco[]): number {
+  let melhor = 0;
+  for (const n of NAIPES_TRUCO) {
+    const vs = cartas.filter((c) => c.n === n).map(branca).sort((a, b) => b - a);
+    if (vs.length >= 2) melhor = Math.max(melhor, 20 + vs[0] + vs[1]);
+  }
+  return melhor || Math.max(...cartas.map((c) => branca(c) || c.v / 100));
+}
+export const textoPontos = (p: number) => (p >= 1 ? String(p) : ({ 12: 'Rei', 11: 'Cavalo', 10: 'Sota' } as Record<number, string>)[Math.round(p * 100)]);
+
+/** Antes da própria primeira carta, na primeira rodada, e com os cantos da mão ainda em aberto. */
+const antesDaPrimeira = (e: EstadoTruco, s: number) => varianteDe(e) === 'gauderio' && e.vencedor === null && !e.cantoFeito && e.rodadas.length === 0 && e.maos[s].length === 3;
+const floresDo = (e: EstadoTruco, time: number) => e.maos.map((_, s) => s).filter((s) => timeDe(s) === time && temFlor(recebidas(e, s)));
+
+/** Cantos que o jogador pode fazer agora: abrir (na vez, ou antes de responder ao truco) ou aumentar o que está na mesa. */
+export function cantosPossiveis(e: EstadoTruco, assento: number): Canto[] {
+  if (varianteDe(e) !== 'gauderio' || vezTruco(e) !== assento) return [];
+  const flor = temFlor(recebidas(e, assento));
+  if (!e.canto) {
+    if (!antesDaPrimeira(e, assento)) return [];
+    if (flor) return ['flor'];
+    // Depois de aceito o truco, o envido já passou; a flor ainda vale.
+    return e.valor === 1 && (!e.pedido || e.pedido.valor === 2) ? ['envido', 'real', 'falta'] : [];
+  }
+  const cs = e.canto.cantos, ultimo = cs[cs.length - 1];
+  if (ultimo === 'flor') return ['contraflor', 'resto'];
+  if (ultimo === 'contraflor') return ['resto'];
+  if (ultimo === 'resto') return [];
+  if (flor && antesDaPrimeira(e, assento)) return ['flor'];
+  if (ultimo === 'falta') return [];
+  if (ultimo === 'real') return ['falta'];
+  return cs.length === 1 ? ['envido', 'real', 'falta'] : ['real', 'falta'];
+}
+
+/** Tentos que faltam a quem vai na frente (falta envido e contraflor e o resto). */
+const falta = (e: EstadoTruco) => regrasDe(e).meta - Math.max(...e.pontos);
+const somaEnvido = (cs: Canto[]) => cs.reduce((t, c) => t + (c === 'real' ? 3 : c === 'envido' ? 2 : 0), 0);
+
+/** Marca os tentos do canto e devolve a vez a quem precisa responder ao truco ou jogar. */
+function fecharCanto(e: EstadoTruco, time: number, pontos: number, texto: string): EstadoTruco {
+  const { meta } = regrasDe(e);
+  const p: [number, number] = [...e.pontos];
+  p[time] = Math.min(meta, p[time] + pontos);
+  const n: EstadoTruco = { ...e, pontos: p, canto: null, cantoFeito: true, ultimoCanto: { time, pontos, texto } };
+  return p[time] >= meta ? { ...n, vencedor: time, pedido: null } : n;
+}
+
+/** Quem ganha entre os jogadores: mais pontos e, no empate, o primeiro a partir do mão. */
+function melhorCanto(e: EstadoTruco, quem: number[], pontos: (c: CartaTruco[]) => number): { time: number; pontos: number } {
+  const ordem = [...quem].sort((a, b) => ((a - e.inicio + e.jogadores) % e.jogadores) - ((b - e.inicio + e.jogadores) % e.jogadores));
+  const s = ordem.reduce((m, x) => (pontos(recebidas(e, x)) > pontos(recebidas(e, m)) ? x : m));
+  return { time: timeDe(s), pontos: pontos(recebidas(e, s)) };
+}
+
+function cantar(e: EstadoTruco, assento: number, canto: Canto): EstadoTruco | string {
+  if (!cantosPossiveis(e, assento).includes(canto)) return 'Agora não dá para cantar isso.';
+  const outro = 1 - timeDe(assento);
+  const seguinte = (assento + 1) % e.jogadores;
+  if (canto === 'flor') {
+    // A flor anula o envido. Sem flor do outro lado, vale 3 por flor do time.
+    const minhas = floresDo(e, timeDe(assento)), deles = floresDo(e, outro);
+    if (!deles.length) return fecharCanto(e, timeDe(assento), 3 * minhas.length, 'Flor');
+    return { ...e, canto: { cantos: ['flor'], de: assento, responde: deles.includes(seguinte) ? seguinte : deles[0] } };
+  }
+  if (!e.canto) {
+    // Quem envida com flor do parceiro na mesa: a flor é acusada na hora, no lugar do envido.
+    const parceiro = floresDo(e, timeDe(assento)).find((s) => s !== assento);
+    if (parceiro !== undefined && e.maos[parceiro].length === 3) return cantarFlorDoParceiro(e, parceiro);
+    const comFlor = floresDo(e, outro).find((s) => e.maos[s].length === 3);
+    return { ...e, canto: { cantos: [canto], de: assento, responde: comFlor ?? seguinte } };
+  }
+  // Aumento: responde quem tinha cantado antes.
+  return { ...e, canto: { cantos: [...e.canto.cantos, canto], de: assento, responde: e.canto.de } };
+}
+function cantarFlorDoParceiro(e: EstadoTruco, parceiro: number): EstadoTruco {
+  const outro = 1 - timeDe(parceiro), deles = floresDo(e, outro);
+  if (!deles.length) return fecharCanto(e, timeDe(parceiro), 3 * floresDo(e, timeDe(parceiro)).length, 'Flor');
+  return { ...e, canto: { cantos: ['flor'], de: parceiro, responde: deles[0] } };
+}
+
+function responderCanto(e: EstadoTruco, quero: boolean): EstadoTruco {
+  const { cantos, de } = e.canto!;
+  const quemPediu = timeDe(de);
+  const ultimo = cantos[cantos.length - 1];
+  if (cantos[0] === 'flor') {
+    const dele = floresDo(e, quemPediu).length, meu = floresDo(e, 1 - quemPediu).length, todas = 3 * (dele + meu);
+    if (!quero) return fecharCanto(e, quemPediu, ultimo === 'resto' && cantos.includes('contraflor') ? todas : 3 * dele + meu, `${NOME_CANTO[ultimo]} não aceita`);
+    const g = melhorCanto(e, [...floresDo(e, 0), ...floresDo(e, 1)], pontosFlor);
+    return fecharCanto(e, g.time, todas + (ultimo === 'resto' ? falta(e) : 0), `${NOME_CANTO[ultimo]}: ${g.pontos}`);
+  }
+  if (!quero) return fecharCanto(e, quemPediu, Math.max(1, somaEnvido(cantos.slice(0, -1))), `${NOME_CANTO[ultimo]} não aceito`);
+  const g = melhorCanto(e, e.maos.map((_, s) => s), pontosEnvido);
+  return fecharCanto(e, g.time, ultimo === 'falta' ? falta(e) : somaEnvido(cantos), `${NOME_CANTO[ultimo]}: ${textoPontos(g.pontos)}`);
 }
 
 export function aplicarTruco(e: EstadoTruco, assento: number, a: AcaoTruco): EstadoTruco | string {
   if (e.vencedor !== null) return 'A partida acabou.';
   if (e.onze) {
-    if (a.tipo !== 'onze') return 'Decida se joga a mão de onze.';
+    if (a.tipo !== 'onze') return `Decida se joga a ${regrasDe(e).especial!.nome.toLowerCase()}.`;
     if (assento !== e.vez) return 'Não é a sua vez.';
-    if (!a.joga) return fecharMao({ ...e, onze: null }, 1 - e.onze.time, 1, 'Correu da mão de onze');
-    return { ...e, onze: null, valor: 3, vez: e.inicio };
+    if (!a.joga) return fecharMao({ ...e, onze: null }, 1 - e.onze.time, regrasDe(e).especial!.corre, `Correu da ${regrasDe(e).especial!.nome.toLowerCase()}`);
+    return { ...e, onze: null, valor: regrasDe(e).especial!.vale, vez: e.inicio };
+  }
+  if (a.tipo === 'canto') return assento === vezTruco(e) ? cantar(e, assento, a.canto) : 'Não é a sua vez.';
+  if (e.canto) {
+    if (assento !== e.canto.responde || (a.tipo !== 'quero' && a.tipo !== 'naoQuero')) return 'Responda ao canto.';
+    return responderCanto(e, a.tipo === 'quero');
   }
   if (e.pedido) {
     if (assento !== e.pedido.responde) return 'Responda ao pedido.';
     const p = e.pedido;
     if (a.tipo === 'aceitar') return { ...e, valor: p.valor, pedido: null, ultimoPedido: timeDe(p.de), vez: p.volta };
-    if (a.tipo === 'correr') return fecharMao({ ...e, pedido: null }, timeDe(p.de), e.valor, `Correu do ${NOME_PEDIDO[p.valor].toLowerCase()}`);
+    if (a.tipo === 'correr') return fecharMao({ ...e, pedido: null }, timeDe(p.de), e.valor, `Correu do ${nomePedido(e, p.valor).toLowerCase()}`);
     if (a.tipo === 'aumentar') {
-      const prox = proximoValor(p.valor);
+      const prox = proximoValor(e, p.valor);
       if (!prox) return 'Não dá para aumentar mais.';
       // Aceitou o pedido e devolve maior: quem pediu antes responde.
       return { ...e, valor: p.valor, ultimoPedido: timeDe(p.de), pedido: { de: assento, valor: prox, responde: p.de, volta: p.volta } };
@@ -183,32 +348,49 @@ export function aplicarTruco(e: EstadoTruco, assento: number, a: AcaoTruco): Est
   if (assento !== e.vez) return 'Não é a sua vez.';
   if (a.tipo === 'truco') {
     if (!podePedir(e, assento)) return 'Agora não dá para pedir.';
-    const valor = proximoValor(e.valor)!;
+    const valor = proximoValor(e, e.valor)!;
     return { ...e, pedido: { de: assento, valor, responde: (assento + 1) % e.jogadores, volta: assento }, vez: (assento + 1) % e.jogadores };
   }
+  if (a.tipo === 'baralho') {
+    if (varianteDe(e) !== 'gauderio') return 'Jogada inválida.';
+    // Antes da primeira carta e sem canto, o outro marca também o tento do envido.
+    return fecharMao(e, 1 - timeDe(assento), e.valor + (antesDaPrimeira(e, assento) ? 1 : 0), 'Foi ao baralho');
+  }
+  if (a.tipo === 'cega') {
+    const carta = e.ferro ? e.maos[assento][a.indice] : undefined;
+    return carta ? porNaMesa(e, assento, carta) : 'Jogada inválida.';
+  }
   if (a.tipo === 'jogar') {
+    if (e.ferro) return 'Na mão de ferro, joga-se sem ver as cartas.';
     const mao = e.maos[assento];
     const i = mao.findIndex((c) => iguais(c, a.carta));
     if (i < 0) return 'Essa carta não está na sua mão.';
-    if (a.coberta && !podeCobrir(e)) return 'Na primeira rodada não dá para jogar coberta.';
-    const maos = e.maos.slice();
-    maos[assento] = mao.filter((_, k) => k !== i);
-    const mesa = [...e.mesa, { assento, carta: a.carta, ...(a.coberta ? { coberta: true } : {}) }];
-    const n = { ...e, maos, mesa };
-    if (mesa.length === e.jogadores) return fecharRodada(n);
-    return { ...n, vez: (assento + 1) % e.jogadores };
+    if (a.coberta && !podeCobrir(e)) return varianteDe(e) === 'gauderio' ? 'No gaudério não se joga carta coberta.' : 'Na primeira rodada não dá para jogar coberta.';
+    return porNaMesa(e, assento, mao[i], a.coberta);
   }
   return 'Jogada inválida.';
 }
 
+function porNaMesa(e: EstadoTruco, assento: number, carta: CartaTruco, coberta = false): EstadoTruco {
+  const maos = e.maos.slice();
+  maos[assento] = maos[assento].filter((c) => !iguais(c, carta));
+  const mesa = [...e.mesa, { assento, carta, ...(coberta ? { coberta: true } : {}) }];
+  const n = { ...e, maos, mesa };
+  if (mesa.length === e.jogadores) return fecharRodada(n);
+  return { ...n, vez: (assento + 1) % e.jogadores };
+}
+
 /** Quem pode agir agora. */
-export const vezTruco = (e: Omit<EstadoTruco, 'maos'>) => (e.vencedor !== null ? null : e.pedido ? e.pedido.responde : e.vez);
+export const vezTruco = (e: Omit<EstadoTruco, 'maos'>) => (e.vencedor !== null ? null : e.canto ? e.canto.responde : e.pedido ? e.pedido.responde : e.vez);
 
 export function jogadasTruco(e: EstadoTruco, assento: number): AcaoTruco[] {
   if (e.vencedor !== null || vezTruco(e) !== assento) return [];
   if (e.onze) return [{ tipo: 'onze', joga: true }, { tipo: 'onze', joga: false }];
-  if (e.pedido) return [{ tipo: 'aceitar' }, { tipo: 'correr' }, ...(proximoValor(e.pedido.valor) ? [{ tipo: 'aumentar' as const }] : [])];
-  return [...e.maos[assento].map((carta) => ({ tipo: 'jogar' as const, carta })), ...(podeCobrir(e) ? e.maos[assento].map((carta) => ({ tipo: 'jogar' as const, carta, coberta: true })) : []), ...(podePedir(e, assento) ? [{ tipo: 'truco' as const }] : [])];
+  const cantos = cantosPossiveis(e, assento).map((canto) => ({ tipo: 'canto' as const, canto }));
+  if (e.canto) return [{ tipo: 'quero' }, { tipo: 'naoQuero' }, ...cantos];
+  if (e.pedido) return [{ tipo: 'aceitar' }, { tipo: 'correr' }, ...(proximoValor(e, e.pedido.valor) ? [{ tipo: 'aumentar' as const }] : []), ...cantos];
+  if (e.ferro) return e.maos[assento].map((_, indice) => ({ tipo: 'cega' as const, indice }));
+  return [...cantos, ...(varianteDe(e) === 'gauderio' ? [{ tipo: 'baralho' as const }] : []), ...e.maos[assento].map((carta) => ({ tipo: 'jogar' as const, carta })), ...(podeCobrir(e) ? e.maos[assento].map((carta) => ({ tipo: 'jogar' as const, carta, coberta: true })) : []), ...(podePedir(e, assento) ? [{ tipo: 'truco' as const }] : [])];
 }
 
 // --- Computador ---
@@ -216,23 +398,54 @@ export function jogadasTruco(e: EstadoTruco, assento: number): AcaoTruco[] {
 export type NivelTruco = 'facil' | 'medio' | 'dificil';
 
 /** Força média da mão de 0 a 1 (manilhas e 3 contam muito). */
-function forcaDaMao(cartas: CartaTruco[], manilha: number): number {
+function forcaDaMao(cartas: CartaTruco[], e: EstadoTruco): number {
   if (!cartas.length) return 0;
-  return cartas.reduce((s, c) => s + forca(c, manilha) / 14, 0) / cartas.length;
+  // No gaudério a escala das cartas comuns começa mais alto: desconta para as mesmas decisões de truco.
+  return cartas.reduce((s, c) => s + forca(c, e.manilha, e.variante) / 14, 0) / cartas.length - (varianteDe(e) === 'gauderio' ? 0.05 : 0);
+}
+
+/** Decisão do computador nos cantos do gaudério, só pelas próprias cartas; null: nada a cantar. */
+function cantoDoComputador(e: EstadoTruco, assento: number, nivel: NivelTruco, r: number): AcaoTruco | null {
+  const cartas = recebidas(e, assento), pode = cantosPossiveis(e, assento);
+  if (pode.includes('flor')) return { tipo: 'canto', canto: 'flor' };
+  const ruido = nivel === 'facil' ? (r - 0.5) * 8 : 0;
+  if (!e.canto) {
+    if (!pode.length) return null;
+    const p = pontosEnvido(cartas) + ruido;
+    if (p >= 32 && nivel === 'dificil') return { tipo: 'canto', canto: r < 0.5 ? 'real' : 'envido' };
+    if (p >= (nivel === 'facil' ? 29 : 27)) return { tipo: 'canto', canto: 'envido' };
+    // Blefe de vez em quando, que com o adversário fraco rende o tento da recusa.
+    return nivel !== 'facil' && r > 0.96 ? { tipo: 'canto', canto: 'envido' } : null;
+  }
+  const { cantos } = e.canto, ultimo = cantos[cantos.length - 1];
+  if (cantos[0] === 'flor') {
+    const p = pontosFlor(cartas) + ruido;
+    if (ultimo === 'flor') return p >= 34 && nivel !== 'facil' ? { tipo: 'canto', canto: 'contraflor' } : p >= 24 ? { tipo: 'quero' } : { tipo: 'naoQuero' };
+    return { tipo: p >= (ultimo === 'resto' ? 35 : 30) ? 'quero' : 'naoQuero' };
+  }
+  const p = pontosEnvido(cartas) + ruido;
+  if (nivel !== 'facil' && p >= 31 && pode.includes('real')) return { tipo: 'canto', canto: 'real' };
+  if (nivel === 'dificil' && p >= 33 && pode.includes('falta')) return { tipo: 'canto', canto: 'falta' };
+  const minimo = ultimo === 'falta' ? 31 : ultimo === 'real' ? 28 : cantos.length > 1 ? 28 : 26;
+  return { tipo: p >= minimo ? 'quero' : 'naoQuero' };
 }
 
 /** Jogada do computador. `r` é um número de 0 a 1 (sorteio do blefe). */
 export function jogadaTruco(e: EstadoTruco, assento: number, nivel: NivelTruco, r: number): AcaoTruco {
   const meu = timeDe(assento);
   const mao = e.maos[assento];
-  const f = forcaDaMao(mao, e.manilha);
+  if (e.ferro) return { tipo: 'cega', indice: Math.floor(r * mao.length) % mao.length };
+  const canto = cantoDoComputador(e, assento, nivel, r);
+  if (canto) return canto;
+  const f = forcaDaMao(mao, e);
   // Rodadas já ganhas pelo meu time (pesa nas decisões de truco).
   const ganhas = e.rodadas.filter((t) => t === meu).length - e.rodadas.filter((t) => t === 1 - meu).length;
   const confianca = f + ganhas * 0.25 + (nivel === 'facil' ? (r - 0.5) * 0.4 : 0);
   if (e.onze) return { tipo: 'onze', joga: confianca > (nivel === 'dificil' ? 0.5 : 0.42) };
   if (e.pedido) {
-    if (confianca > 0.78 && proximoValor(e.pedido.valor) && nivel !== 'facil') return { tipo: 'aumentar' };
-    const limite = e.pedido.valor >= 9 ? 0.62 : e.pedido.valor >= 6 ? 0.55 : 0.45;
+    if (confianca > 0.78 && proximoValor(e, e.pedido.valor) && nivel !== 'facil') return { tipo: 'aumentar' };
+    const degrau = regrasDe(e).valores.indexOf(e.pedido.valor);
+    const limite = degrau >= 3 ? 0.62 : degrau === 2 ? 0.55 : 0.45;
     return confianca > limite || (nivel === 'facil' && r < 0.3) ? { tipo: 'aceitar' } : { tipo: 'correr' };
   }
   // Pede truco com mão boa ou, às vezes, blefando.
@@ -240,7 +453,7 @@ export function jogadaTruco(e: EstadoTruco, assento: number, nivel: NivelTruco, 
     const blefe = nivel === 'dificil' ? 0.12 : nivel === 'medio' ? 0.07 : 0.03;
     if ((confianca > 0.72 && e.mesa.length > 0) || confianca > 0.85 || r < blefe) return { tipo: 'truco' };
   }
-  const fs = mao.map((c) => forca(c, e.manilha));
+  const fs = mao.map((c) => forca(c, e.manilha, e.variante));
   const ordem = mao.map((c, i) => ({ c, f: fs[i] })).sort((a, b) => a.f - b.f);
   if (nivel === 'facil' && r < 0.35) return { tipo: 'jogar', carta: mao[Math.floor(r * 100) % mao.length] };
   if (!e.mesa.length) {
@@ -248,7 +461,7 @@ export function jogadaTruco(e: EstadoTruco, assento: number, nivel: NivelTruco, 
     const c = e.rodadas.length === 0 && ordem.length === 3 ? ordem[1].c : ordem[ordem.length - 1].c;
     return { tipo: 'jogar', carta: c };
   }
-  const fMesa = e.mesa.map((j) => forcaJogada(j, e.manilha));
+  const fMesa = e.mesa.map((j) => forcaJogada(j, e.manilha, e.variante));
   const max = Math.max(...fMesa);
   const quemGanha = e.mesa[fMesa.indexOf(max)].assento;
   const parceiroGanha = timeDe(quemGanha) === meu && e.mesa.filter((_, i) => fMesa[i] === max).every((j) => timeDe(j.assento) === meu);
@@ -265,7 +478,7 @@ export function jogadaTruco(e: EstadoTruco, assento: number, nivel: NivelTruco, 
 
 // --- Visão de um jogador ---
 
-/** O que um jogador vê: as próprias cartas e, na mão de onze, as do parceiro; dos outros, só quantas são. */
+/** O que um jogador vê: as próprias cartas (menos na mão de ferro) e, na mão de onze, as do parceiro; dos outros, só quantas são. */
 export type VisaoTruco = Omit<EstadoTruco, 'maos'> & { maos: (CartaTruco[] | number)[] };
 
 /** Carta que fica no lugar da coberta na visão dos outros (v 0 não existe no baralho). */
@@ -280,6 +493,6 @@ export function visaoTruco(e: EstadoTruco, assento: number): VisaoTruco {
     jogadas: e.jogadas.map(tapar),
     ultimaRodada: e.ultimaRodada && { ...e.ultimaRodada, jogadas: tapar(e.ultimaRodada.jogadas) },
     ultimaMao: e.ultimaMao && { ...e.ultimaMao, jogadas: e.ultimaMao.jogadas.map(tapar) },
-    maos: e.maos.map((m, i) => (i === assento || (e.onze?.time === meu && timeDe(i) === meu) || e.vencedor !== null ? m : m.length)),
+    maos: e.maos.map((m, i) => ((i === assento && !e.ferro) || (e.onze?.time === meu && timeDe(i) === meu) || e.vencedor !== null ? m : m.length)),
   };
 }

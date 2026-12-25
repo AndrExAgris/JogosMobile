@@ -6,6 +6,11 @@
  * cartas aos da dupla, e descarta uma. Quem fica sem cartas pega o morto da dupla (uma vez por
  * dupla). Bate quem fica sem cartas depois de a dupla já ter pego o morto e ter uma canastra limpa.
  * Canastra: 7 ou mais cartas; limpa (sem curinga) vale 200, suja 100. Partida até 1.500 pontos.
+ *
+ * Duas regras. No buraco aberto (a de sempre), o lixo fica todo à vista e é levado livremente. No buraco
+ * fechado (`fechado`), só o topo do lixo aparece e ele só é levado se essa carta for usada na hora, num jogo
+ * novo com cartas da mão ou num jogo da dupla que já está na mesa; valem também as trincas (3 ou mais cartas
+ * do mesmo número, com no máximo um curinga); e para bater basta uma canastra qualquer, limpa ou suja.
  */
 import { criarAleatorio } from '@ja/contrato';
 
@@ -25,6 +30,8 @@ export interface ResultadoMao {
 
 export interface EstadoCanastra {
   semente: string;
+  /** Buraco fechado (partidas antigas não têm: são do aberto). */
+  fechado?: boolean;
   rodada: number;
   maos: CartaC[][];
   monte: CartaC[];
@@ -45,7 +52,8 @@ export interface EstadoCanastra {
 
 export type AcaoCanastra =
   | { tipo: 'comprar' }
-  | { tipo: 'lixo' }
+  /** No fechado, `cartas` da mão que formam jogo com o topo, ou `jogo` da dupla em que ele entra (com ou sem `cartas`). */
+  | { tipo: 'lixo'; cartas?: number[]; jogo?: number }
   | { tipo: 'baixar'; cartas: number[] }
   | { tipo: 'juntar'; jogo: number; cartas: number[] }
   | { tipo: 'descartar'; carta: number };
@@ -68,9 +76,20 @@ const ordenarMao = (m: CartaC[]) => [...m].sort(ordemMao);
 /**
  * Arruma cartas numa sequência válida (na ordem, com o curinga no lugar), preferindo a limpa
  * (um 2 do naipe no lugar dele conta como natural). Devolve null se não forma sequência.
+ * Com `trincas` (buraco fechado), valem também 3 ou mais cartas do mesmo número.
  */
-export function arrumar(cartas: CartaC[]): JogoMesa | null {
+export function arrumar(cartas: CartaC[], trincas = false): JogoMesa | null {
   if (cartas.length < 3) return null;
+  return sequencia(cartas) ?? (trincas ? trinca(cartas) : null);
+}
+
+function trinca(cartas: CartaC[]): JogoMesa | null {
+  const firmes = cartas.filter((c) => !curinga(c)), livres = cartas.filter(curinga);
+  if (livres.length > 1 || !firmes.length || firmes.some((c) => c.v !== firmes[0].v)) return null;
+  return { cartas: [...firmes.sort((a, b) => a.n - b.n || a.id - b.id), ...livres], suja: livres.length > 0 };
+}
+
+function sequencia(cartas: CartaC[]): JogoMesa | null {
   const firmes = cartas.filter((c) => !curinga(c));
   const doisList = cartas.filter((c) => c.v === 2);
   const coringas = cartas.filter((c) => c.v === 0);
@@ -114,7 +133,7 @@ export function arrumar(cartas: CartaC[]): JogoMesa | null {
 export const canastra = (j: JogoMesa) => j.cartas.length >= 7;
 export const limpa = (j: JogoMesa) => canastra(j) && !j.suja;
 
-function distribuir(semente: string, rodada: number, placar: [number, number], fora: boolean[]): EstadoCanastra {
+function distribuir(semente: string, rodada: number, placar: [number, number], fora: boolean[], fechado: boolean): EstadoCanastra {
   const cartas: CartaC[] = [];
   let id = 0;
   for (let b = 0; b < 2; b++) {
@@ -126,16 +145,18 @@ function distribuir(semente: string, rodada: number, placar: [number, number], f
   const mortos = [monte.splice(0, NA_MAO), monte.splice(0, NA_MAO)];
   const lixo = [monte.pop()!];
   return {
-    semente, rodada, maos, monte, lixo, mortos, pegouMorto: [false, false], jogos: [[], []], vez: rodada % 4, fase: 'comprar',
+    semente, ...(fechado ? { fechado } : {}), rodada, maos, monte, lixo, mortos, pegouMorto: [false, false], jogos: [[], []], vez: rodada % 4, fase: 'comprar',
     placar, ultima: null, ultimaMao: null, vencedor: null, fora,
   };
 }
 
-export function novaCanastra(semente: string): EstadoCanastra {
-  return distribuir(semente, 0, [0, 0], [false, false, false, false]);
+export function novaCanastra(semente: string, fechado = false): EstadoCanastra {
+  return distribuir(semente, 0, [0, 0], [false, false, false, false], fechado);
 }
 
-const temLimpa = (e: EstadoCanastra, d: number) => e.jogos[d].some(limpa);
+/** Os jogos têm a canastra que a regra pede para bater: limpa no aberto, qualquer uma no fechado. */
+const serveParaBater = (fechado: boolean | undefined, jogos: JogoMesa[]) => jogos.some(fechado ? canastra : limpa);
+const temCanastra = (e: EstadoCanastra, d: number) => serveParaBater(e.fechado, e.jogos[d]);
 const mortoDisponivel = (e: EstadoCanastra, d: number) => !e.pegouMorto[d] && e.mortos.length > 0;
 
 /** Pontos de uma mão encerrada. */
@@ -157,7 +178,7 @@ function encerrarMao(e: EstadoCanastra, bateu: number | null): EstadoCanastra {
   if (Math.max(...placar) >= META && placar[0] !== placar[1]) {
     return { ...e, placar, ultimaMao: r, vencedor: placar[0] > placar[1] ? 0 : 1 };
   }
-  return { ...distribuir(e.semente, e.rodada + 1, placar, e.fora), ultimaMao: r };
+  return { ...distribuir(e.semente, e.rodada + 1, placar, e.fora, !!e.fechado), ultimaMao: r };
 }
 
 const proximo = (e: EstadoCanastra, a: number) => (a + 1) % 4;
@@ -173,15 +194,44 @@ function maoVazia(e: EstadoCanastra, assento: number, porDescarte: boolean): Est
     const n = { ...e, mortos, pegouMorto, maos: e.maos.map((m, j) => (j === assento ? morto : m)), ultima: { assento, texto: 'Pegou o morto' } };
     return porDescarte ? { ...n, vez: proximo(e, assento), fase: 'comprar' } : n;
   }
-  if (e.pegouMorto[d] && temLimpa(e, d)) return encerrarMao(e, assento);
-  return 'Para bater, a dupla precisa ter pego o morto e ter uma canastra limpa.';
+  if (e.pegouMorto[d] && temCanastra(e, d)) return encerrarMao(e, assento);
+  return `Para bater, a dupla precisa ter pego o morto e ter uma canastra${e.fechado ? '' : ' limpa'}.`;
 }
 
 /** A mão pode ficar com estas cartas depois de baixar? (Não pode travar sem poder descartar.) */
 function podeFicar(e: EstadoCanastra, assento: number, resta: number, jogosDepois: JogoMesa[]): boolean {
   if (resta >= 2) return true;
   const d = dupla(assento);
-  return mortoDisponivel(e, d) || (e.pegouMorto[d] && jogosDepois.some(limpa));
+  return mortoDisponivel(e, d) || (e.pegouMorto[d] && serveParaBater(e.fechado, jogosDepois));
+}
+
+/** Buraco fechado: o topo do lixo entra num jogo na mesma hora, e só então o resto vai para a mão. */
+function levarFechado(e: EstadoCanastra, assento: number, a: { cartas?: number[]; jogo?: number }): EstadoCanastra | string {
+  const d = dupla(assento);
+  const mao = e.maos[assento];
+  const topo = e.lixo[e.lixo.length - 1];
+  const ids = new Set(a.cartas ?? []);
+  const escolhidas = mao.filter((c) => ids.has(c.id));
+  if (escolhidas.length !== (a.cartas?.length ?? 0)) return 'Carta que não está na mão.';
+  let jogos: JogoMesa[];
+  if (a.jogo === undefined) {
+    const j = arrumar([...escolhidas, topo], true);
+    if (!j) return 'Para levar o lixo, use a carta de cima: escolha cartas da mão que formem um jogo com ela, ou um jogo da dupla em que ela entre.';
+    jogos = [...e.jogos[d], j];
+  } else {
+    const atual = e.jogos[d][a.jogo];
+    const j = atual && arrumar([...atual.cartas, ...escolhidas, topo], true);
+    if (!j) return 'A carta de cima do lixo não entra nesse jogo.';
+    jogos = e.jogos[d].map((x, k) => (k === a.jogo ? j : x));
+  }
+  const nova = ordenarMao([...mao.filter((c) => !ids.has(c.id)), ...e.lixo.slice(0, -1)]);
+  if (!podeFicar(e, assento, nova.length, jogos)) return 'Ainda não dá para bater, e levar o lixo deixaria você sem carta para descartar.';
+  const todos: [JogoMesa[], JogoMesa[]] = d === 0 ? [jogos, e.jogos[1]] : [e.jogos[0], jogos];
+  const n: EstadoCanastra = {
+    ...e, ultimaMao: null, lixo: [], jogos: todos, fase: 'jogar', maos: e.maos.map((m, j) => (j === assento ? nova : m)),
+    ultima: { assento, texto: e.lixo.length === 1 ? 'Usou a carta do lixo' : `Levou o lixo (${e.lixo.length} cartas)` },
+  };
+  return nova.length ? n : maoVazia(n, assento, false);
 }
 
 export function aplicarCanastra(e: EstadoCanastra, assento: number, a: AcaoCanastra): EstadoCanastra | string {
@@ -194,6 +244,7 @@ export function aplicarCanastra(e: EstadoCanastra, assento: number, a: AcaoCanas
     if (e.fase !== 'comprar') return 'Você já comprou.';
     if (a.tipo === 'lixo') {
       if (!e.lixo.length) return 'O lixo está vazio.';
+      if (e.fechado) return levarFechado(e, assento, a);
       return { ...base, lixo: [], maos: e.maos.map((m, j) => (j === assento ? ordenarMao([...m, ...e.lixo]) : m)), fase: 'jogar', ultima: { assento, texto: e.lixo.length === 1 ? 'Pegou a carta do lixo' : `Levou o lixo (${e.lixo.length} cartas)` } };
     }
     let monte = e.monte, mortos = e.mortos;
@@ -214,13 +265,13 @@ export function aplicarCanastra(e: EstadoCanastra, assento: number, a: AcaoCanas
     if (escolhidas.length !== a.cartas.length) return 'Carta que não está na mão.';
     let jogos: JogoMesa[];
     if (a.tipo === 'baixar') {
-      const j = arrumar(escolhidas);
-      if (!j) return escolhidas.length < 3 ? 'Um jogo precisa de pelo menos 3 cartas.' : 'Essas cartas não formam uma sequência do mesmo naipe (com no máximo um curinga).';
+      const j = arrumar(escolhidas, e.fechado);
+      if (!j) return escolhidas.length < 3 ? 'Um jogo precisa de pelo menos 3 cartas.' : `Essas cartas não formam uma sequência do mesmo naipe${e.fechado ? ' nem uma trinca' : ''} (com no máximo um curinga).`;
       jogos = [...e.jogos[d], j];
     } else {
       const atual = e.jogos[d][a.jogo];
       if (!atual) return 'Jogo inválido.';
-      const j = arrumar([...atual.cartas, ...escolhidas]);
+      const j = arrumar([...atual.cartas, ...escolhidas], e.fechado);
       if (!j) return 'Essas cartas não encaixam nesse jogo.';
       jogos = e.jogos[d].map((x, k) => (k === a.jogo ? j : x));
     }
@@ -250,16 +301,26 @@ export function retirarCanastra(e: EstadoCanastra, assento: number): EstadoCanas
 
 export type VisaoCanastra = Omit<EstadoCanastra, 'maos' | 'monte' | 'mortos'> & { maos: (CartaC[] | number)[]; monte: number; mortos: number };
 export function visaoCanastra(e: EstadoCanastra, assento: number): VisaoCanastra {
-  return { ...e, maos: e.maos.map((m, j) => (j === assento ? m : m.length)), monte: e.monte.length, mortos: e.mortos.length };
+  // No fechado, só o topo do lixo é visto.
+  const lixo = e.fechado ? e.lixo.map((c, i) => (i === e.lixo.length - 1 ? c : { id: -1 - i, n: 0, v: -1 })) : e.lixo;
+  return { ...e, lixo, maos: e.maos.map((m, j) => (j === assento ? m : m.length)), monte: e.monte.length, mortos: e.mortos.length };
 }
 
 // --- Computador ---
 
 export type NivelCanastra = 'facil' | 'medio' | 'dificil';
 
-/** Maiores sequências que dá para baixar só com a mão (com um curinga, se `comCuringa`). */
-function novosJogos(mao: CartaC[], comCuringa: boolean): CartaC[][] {
+/** Maiores jogos que dá para baixar só com a mão (com um curinga, se `comCuringa`; com trincas no fechado). */
+function novosJogos(mao: CartaC[], comCuringa: boolean, trincas = false): CartaC[][] {
   const r: CartaC[][] = [];
+  if (trincas) {
+    const livre = mao.find(curinga);
+    for (const v of new Set(mao.filter((c) => !curinga(c)).map((c) => c.v))) {
+      const iguais = mao.filter((c) => c.v === v);
+      if (iguais.length >= 3) r.push(iguais);
+      else if (comCuringa && livre && iguais.length === 2) r.push([...iguais, livre]);
+    }
+  }
   for (let n = 0; n < 4; n++) {
     // O 2 do naipe entra como natural; os outros 2 e os curingas são os curingas.
     const firmes = mao.filter((c) => c.n === n && c.v !== 0);
@@ -284,23 +345,42 @@ function novosJogos(mao: CartaC[], comCuringa: boolean): CartaC[][] {
       }
     }
   }
-  return r.filter((g) => arrumar(g));
+  return r.filter((g) => arrumar(g, trincas));
 }
 
 /** Utilidade de manter a carta na mão (maior = guardar). */
-function utilidade(c: CartaC, mao: CartaC[], meus: JogoMesa[], deles: JogoMesa[], nivel: NivelCanastra): number {
+function utilidade(c: CartaC, mao: CartaC[], meus: JogoMesa[], deles: JogoMesa[], nivel: NivelCanastra, fechado = false): number {
   if (curinga(c)) return 100;
   let u = 0;
   for (const x of mao) {
-    if (x.id === c.id || curinga(x) || x.n !== c.n) continue;
+    if (x.id === c.id || curinga(x)) continue;
+    if (fechado && x.v === c.v) { u += 4; continue; }
+    if (x.n !== c.n) continue;
     const d = Math.abs(x.v - c.v);
     if (d === 0) u -= 1; // repetida: uma delas sobra
     else if (d === 1) u += 4;
     else if (d === 2) u += 2;
   }
-  for (const j of meus) if (arrumar([...j.cartas, c])) u += 6;
-  if (nivel === 'dificil') for (const j of deles) if (arrumar([...j.cartas, c])) u += 8; // não entregar
+  for (const j of meus) if (arrumar([...j.cartas, c], fechado)) u += 6;
+  if (nivel === 'dificil') for (const j of deles) if (arrumar([...j.cartas, c], fechado)) u += 8; // não entregar
   return u - pontosCarta(c) / 20;
+}
+
+/** Buraco fechado: o melhor jeito de usar o topo do lixo agora, ou null. */
+function usoDoLixo(e: EstadoCanastra, assento: number, nivel: NivelCanastra): AcaoCanastra | null {
+  const d = dupla(assento), mao = e.maos[assento], topo = e.lixo[e.lixo.length - 1];
+  const serve = (a: AcaoCanastra) => typeof aplicarCanastra(e, assento, a) !== 'string';
+  for (let k = 0; k < e.jogos[d].length; k++) {
+    const antes = e.jogos[d][k], j = arrumar([...antes.cartas, topo], true);
+    const a: AcaoCanastra = { tipo: 'lixo', jogo: k };
+    if (j && (!j.suja || antes.suja || e.lixo.length >= 5) && serve(a)) return a;
+  }
+  const comCuringa = nivel !== 'facil' && e.lixo.length >= 4;
+  for (const g of novosJogos([...mao, topo], comCuringa, true).filter((x) => x.includes(topo)).sort((a, b) => b.length - a.length)) {
+    const a: AcaoCanastra = { tipo: 'lixo', cartas: g.filter((c) => c !== topo).map((c) => c.id) };
+    if (serve(a)) return a;
+  }
+  return null;
 }
 
 export function jogadaCanastra(e: EstadoCanastra, assento: number, nivel: NivelCanastra, rnd: () => number = Math.random): AcaoCanastra {
@@ -309,6 +389,8 @@ export function jogadaCanastra(e: EstadoCanastra, assento: number, nivel: NivelC
   const meus = e.jogos[d], deles = e.jogos[1 - d];
   if (e.fase === 'comprar') {
     if (!e.lixo.length) return { tipo: 'comprar' };
+    // Como usar o topo põe cartas na mesa, levar o lixo no fechado sempre adianta a mão.
+    if (e.fechado) return (nivel === 'facil' && rnd() < 0.5 ? null : usoDoLixo(e, assento, nivel)) ?? { tipo: 'comprar' };
     if (nivel === 'facil' && rnd() < 0.6) return e.lixo.length >= 3 && rnd() < 0.3 ? { tipo: 'lixo' } : { tipo: 'comprar' };
     const util = e.lixo.filter((c) => meus.some((j) => arrumar([...j.cartas, c])) || novosJogos([...mao, c], false).some((g) => g.includes(c))).length;
     if (util >= 1 && (e.lixo.length <= 6 || util >= 2)) {
@@ -325,15 +407,15 @@ export function jogadaCanastra(e: EstadoCanastra, assento: number, nivel: NivelC
   for (const c of mao) {
     if (c.v === 0) continue;
     for (let k = 0; k < meus.length; k++) {
-      const j = arrumar([...meus[k].cartas, c]);
+      const j = arrumar([...meus[k].cartas, c], e.fechado);
       if (!j || (j.suja && !meus[k].suja)) continue;
       const a: AcaoCanastra = { tipo: 'juntar', jogo: k, cartas: [c.id] };
       if (tenta(a)) return a;
     }
   }
   // 2) Baixar sequências novas (com curinga só no médio e no difícil: mão muito cheia, já com canastra limpa ou para fechar).
-  const comCuringa = nivel !== 'facil' && (mao.length >= 14 || temLimpa(e, d) || (e.pegouMorto[d] && mao.length <= 4));
-  for (const g of novosJogos(mao, comCuringa).sort((a, b) => b.length - a.length)) {
+  const comCuringa = nivel !== 'facil' && (mao.length >= 14 || temCanastra(e, d) || (e.pegouMorto[d] && mao.length <= 4));
+  for (const g of novosJogos(mao, comCuringa, e.fechado).sort((a, b) => b.length - a.length)) {
     const a: AcaoCanastra = { tipo: 'baixar', cartas: g.map((c) => c.id) };
     if (tenta(a)) return a;
   }
@@ -341,9 +423,9 @@ export function jogadaCanastra(e: EstadoCanastra, assento: number, nivel: NivelC
   for (const c of mao.filter(curinga)) {
     for (let k = 0; k < meus.length; k++) {
       if (meus[k].suja) continue;
-      // Só suja um jogo quando a dupla já tem canastra limpa (a que é preciso para bater).
-      const vira = meus[k].cartas.length === 6 && temLimpa(e, d);
-      if ((vira || mao.length <= 3) && arrumar([...meus[k].cartas, c])) {
+      // Só suja um jogo quando a dupla já tem canastra limpa (a que é preciso para bater); no fechado a suja já serve.
+      const vira = meus[k].cartas.length === 6 && (e.fechado || temCanastra(e, d));
+      if ((vira || mao.length <= 3) && arrumar([...meus[k].cartas, c], e.fechado)) {
         const a: AcaoCanastra = { tipo: 'juntar', jogo: k, cartas: [c.id] };
         if (tenta(a)) return a;
       }
@@ -351,7 +433,7 @@ export function jogadaCanastra(e: EstadoCanastra, assento: number, nivel: NivelC
   }
   // 4) Descartar a de menor utilidade (que dê para descartar).
   const opcoes = mao
-    .map((c) => ({ c, u: utilidade(c, mao, meus, deles, nivel) + (nivel === 'facil' ? rnd() * 6 : rnd() * 0.01) }))
+    .map((c) => ({ c, u: utilidade(c, mao, meus, deles, nivel, e.fechado) + (nivel === 'facil' ? rnd() * 6 : rnd() * 0.01) }))
     .sort((a, b) => a.u - b.u);
   for (const o of opcoes) {
     const a: AcaoCanastra = { tipo: 'descartar', carta: o.c.id };
@@ -362,6 +444,9 @@ export function jogadaCanastra(e: EstadoCanastra, assento: number, nivel: NivelC
 
 export function jogadasCanastra(e: EstadoCanastra, assento: number): AcaoCanastra[] {
   if (e.vencedor !== null || e.vez !== assento) return [];
-  if (e.fase === 'comprar') return e.lixo.length ? [{ tipo: 'comprar' }, { tipo: 'lixo' }] : [{ tipo: 'comprar' }];
+  if (e.fase === 'comprar') {
+    const lixo: AcaoCanastra | null = !e.lixo.length ? null : e.fechado ? usoDoLixo(e, assento, 'dificil') : { tipo: 'lixo' };
+    return [{ tipo: 'comprar' }, ...(lixo ? [lixo] : [])];
+  }
   return e.maos[assento].map((c) => ({ tipo: 'descartar' as const, carta: c.id })).filter((a) => typeof aplicarCanastra(e, assento, a) !== 'string');
 }

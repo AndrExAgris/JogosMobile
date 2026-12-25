@@ -1521,6 +1521,10 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
 .ja-truco-placar strong { font: 700 20px/22px var(--font-interface); font-variant-numeric: tabular-nums; }
 .ja-truco-info { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
 .ja-truco-valor { padding: 3px 10px; border-radius: var(--raio-controle); background: var(--aviso); color: var(--aviso-sobre); font: 700 14px/18px var(--font-interface); }
+.ja-truco-valor small { font: 500 12px/18px var(--font-interface); }
+.ja-truco-canto { margin: 0; text-align: center; font: 500 13px/18px var(--font-interface); opacity: 0.9; }
+.ja-truco-feltro:has(.ja-truco-canto) { grid-template-rows: auto auto 1fr auto auto; }
+.ja-truco-cantos { margin-bottom: var(--e-2); }
 .ja-truco-rodadas { display: flex; gap: 5px; }
 .ja-truco-rodada { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 2px color-mix(in oklab, #f3f7f2 60%, transparent); }
 .ja-truco-rodada[data-r="nos"] { background: var(--primaria); box-shadow: none; }

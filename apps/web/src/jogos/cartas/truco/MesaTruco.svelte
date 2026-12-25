@@ -5,7 +5,7 @@
    * meio; a mão de quem está vendo embaixo; ações (truco, aceitar, correr...) no pé.
    */
   import { Icone } from '@ja/ui';
-  import { NOME_PEDIDO, forcaJogada, manilhaDa, podeCobrir, podePedir, proximoValor, timeDe, vezTruco, type AcaoTruco, type CartaTruco, type Jogada, type VisaoTruco } from '@ja/nucleo-cartas/truco';
+  import { NOME_CANTO, cantosPossiveis, forcaJogada, manilhaDa, nomePedido, regrasDe, varianteDe, podeCobrir, podePedir, proximoValor, timeDe, vezTruco, type AcaoTruco, type EstadoTruco, type CartaTruco, type Jogada, type VisaoTruco } from '@ja/nucleo-cartas/truco';
   import CartaEspanhola from './CartaEspanhola.svelte';
 
   interface Props {
@@ -29,6 +29,9 @@
   const eles = $derived(e.pontos[1 - meu]);
   const vez = $derived(vezTruco(e));
   const minhaVez = $derived(ativo && vez === eu);
+  const especial = $derived(regrasDe(e).especial);
+  /** Cantos do gaudério: só olham as cartas de quem está vendo, que a visão traz. */
+  const cantos = $derived(minhaVez && varianteDe(e) === 'gauderio' && Array.isArray(e.maos[eu]) ? cantosPossiveis(e as EstadoTruco, eu) : []);
   const minhaMao = $derived(Array.isArray(e.maos[eu]) ? (e.maos[eu] as CartaTruco[]) : []);
   /** Próxima carta sai coberta (virada para baixo, não vale nada). Desliga sozinho depois de jogar. */
   let cobrir = $state(false);
@@ -47,29 +50,42 @@
   });
   const maisForte = $derived.by(() => {
     if (!meio.jogadas.length) return -1;
-    const m = meio.antiga && !e.mesa.length && !e.rodadas.length ? (e.ultimaMao ? manilhaDa(e.ultimaMao.vira) : e.manilha) : e.manilha;
-    const fs = meio.jogadas.map((j) => forcaJogada(j, m));
+    const m = meio.antiga && !e.mesa.length && !e.rodadas.length ? (e.ultimaMao?.vira ? manilhaDa(e.ultimaMao.vira) : e.manilha) : e.manilha;
+    const fs = meio.jogadas.map((j) => forcaJogada(j, m, e.variante));
     const max = Math.max(...fs);
     return fs.filter((f) => f === max).length === 1 ? meio.jogadas[fs.indexOf(max)].assento : -1;
   });
 
   const recado = $derived.by(() => {
     if (e.vencedor !== null) return `${time(e.vencedor)} ${e.vencedor === meu && n === 2 ? 'venceu' : e.vencedor === meu ? 'vencemos' : n === 4 ? 'venceram' : 'venceu'} a partida`;
+    if (e.canto) {
+      const c = NOME_CANTO[e.canto.cantos.at(-1)!];
+      return e.canto.responde === eu ? `${nome(e.canto.de)} cantou ${c}!` : `${nome(e.canto.de)} cantou ${c}. ${nome(e.canto.responde)} responde…`;
+    }
     if (e.pedido) {
-      const pede = NOME_PEDIDO[e.pedido.valor];
+      const pede = nomePedido(e, e.pedido.valor);
       return e.pedido.responde === eu ? `${nome(e.pedido.de)} pediu ${pede}!` : `${nome(e.pedido.de)} pediu ${pede}. ${nome(e.pedido.responde)} responde…`;
     }
-    if (e.onze) return e.onze.time === meu ? 'Mão de onze: jogar (vale 3) ou correr (eles marcam 1)?' : `Mão de onze: ${time(e.onze.time)} ${n === 4 ? 'decidem' : 'decide'} se joga.`;
+    if (e.onze) return e.onze.time === meu ? `${especial!.nome}: jogar (vale ${especial!.vale}) ou correr (eles marcam ${especial!.corre})?` : `${especial!.nome}: ${time(e.onze.time)} ${n === 4 ? 'decidem' : 'decide'} se joga.`;
     if (!e.mesa.length && !e.rodadas.length && e.ultimaMao) {
       const u = e.ultimaMao;
       return u.time === null ? `${u.motivo}: ninguém marcou` : `${u.motivo}: ${time(u.time)} +${u.pontos}`;
     }
     if (!e.mesa.length && e.ultimaRodada) return e.ultimaRodada.time === -1 ? 'A rodada empatou' : `${time(e.ultimaRodada.time)} ${e.ultimaRodada.time === meu && n === 4 ? 'levamos' : e.ultimaRodada.time === meu ? 'levou' : n === 4 ? 'levaram' : 'levou'} a rodada`;
+    if (e.ferro && !e.mesa.length && !e.rodadas.length) return `Mão de ferro: ninguém vê as cartas. ${vez === eu ? 'Escolha uma' : `Vez de ${nome(vez ?? 0)}`}`;
     return vez === eu ? 'Sua vez' : `Vez de ${nome(vez ?? 0)}`;
   });
   const parceiro = $derived(n === 4 ? (eu + 2) % 4 : -1);
   const outros = $derived(Array.from({ length: n }, (_, i) => i).filter((s) => s !== eu));
 </script>
+
+{#snippet abrirCantos()}
+  {#if cantos.length}
+    <div class="ja-cassino-botoes ja-truco-cantos">
+      {#each cantos as c (c)}<button class="botao" type="button" onclick={() => agir({ tipo: 'canto', canto: c })}><span>{NOME_CANTO[c]}</span></button>{/each}
+    </div>
+  {/if}
+{/snippet}
 
 <div class="ja-truco">
   <div class="ja-truco-feltro">
@@ -79,7 +95,7 @@
         <span><small>{n === 4 ? 'Eles' : nome(1 - eu)}</small><strong>{eles}</strong></span>
       </span>
       <span class="ja-truco-info">
-        <span class="ja-truco-valor">Vale {e.valor}</span>
+        <span class="ja-truco-valor">Vale {e.valor} <small>até {regrasDe(e).meta}</small></span>
         <span class="ja-truco-rodadas" aria-label="Rodadas">
           {#each [0, 1, 2] as k (k)}
             {const r = $derived(e.rodadas[k])}
@@ -88,6 +104,10 @@
         </span>
       </span>
     </div>
+
+    {#if varianteDe(e) === 'gauderio'}
+      <p class="ja-truco-canto" aria-live="polite">{#if e.ultimoCanto}{e.ultimoCanto.texto}. {time(e.ultimoCanto.time)} +{e.ultimoCanto.pontos}{:else}Envido e flor em aberto{/if}</p>
+    {/if}
 
     <div class="ja-truco-mesa">
       {#each outros as s (s)}
@@ -107,20 +127,24 @@
           <div class="ja-truco-jogada" data-pos={posicao(j.assento)}><CartaEspanhola carta={j.coberta ? null : j.carta} rotulo={j.coberta ? 'Carta coberta' : undefined} apagada={meio.antiga} destaque={j.assento === maisForte && meio.jogadas.length > 1} /></div>
         {/each}
       </div>
-      <div class="ja-truco-vira" aria-label="Vira e manilha">
-        <CartaEspanhola carta={e.vira} />
-        <small>Manilha: {e.manilha === 1 ? 'Ás' : e.manilha}</small>
-      </div>
+      {#if e.vira}
+        <div class="ja-truco-vira" aria-label="Vira e manilha">
+          <CartaEspanhola carta={e.vira} />
+          <small>Manilha: {e.manilha === 1 ? 'Ás' : e.manilha}</small>
+        </div>
+      {/if}
     </div>
 
     <div class="ja-truco-recado" aria-live="polite"><span class="ja-cassino-faixa">{recado}</span></div>
 
     <div class="ja-truco-mao">
-      {#if escondida}
+      {#if typeof e.maos[eu] === 'number'}
+        {#each Array(e.maos[eu]) as _, k (k)}<CartaEspanhola rotulo="Carta {k + 1}, sem ver" desabilitada={!minhaVez} aoTocar={() => agir({ tipo: 'cega', indice: k })} />{/each}
+      {:else if escondida}
         {#each minhaMao as _, k (k)}<CartaEspanhola />{/each}
       {:else}
         {#each minhaMao as c (`${c.n}-${c.v}`)}
-          <CartaEspanhola carta={c} desabilitada={!minhaVez || !!e.pedido || !!e.onze} aoTocar={() => jogar(c)} />
+          <CartaEspanhola carta={c} desabilitada={!minhaVez || !!e.pedido || !!e.onze || !!e.canto} aoTocar={() => jogar(c)} />
         {/each}
       {/if}
     </div>
@@ -131,19 +155,28 @@
       {#if e.onze}
         <div class="ja-cassino-botoes">
           <button class="botao" type="button" onclick={() => agir({ tipo: 'onze', joga: false })}><Icone nome="run" /><span>Correr</span></button>
-          <button class="botao botao-primario" type="button" onclick={() => agir({ tipo: 'onze', joga: true })}><Icone nome="cards" /><span>Jogar (vale 3)</span></button>
+          <button class="botao botao-primario" type="button" onclick={() => agir({ tipo: 'onze', joga: true })}><Icone nome="cards" /><span>Jogar (vale {especial!.vale})</span></button>
+        </div>
+      {:else if e.canto}
+        {@render abrirCantos()}
+        <div class="ja-cassino-botoes">
+          <button class="botao" type="button" onclick={() => agir({ tipo: 'naoQuero' })}><Icone nome="x" /><span>{e.canto.cantos[0] === 'flor' ? 'Me achico' : 'Não quero'}</span></button>
+          <button class="botao botao-primario" type="button" onclick={() => agir({ tipo: 'quero' })}><Icone nome="check" /><span>{e.canto.cantos.at(-1) === 'flor' ? 'Tenho flor também' : 'Quero'}</span></button>
         </div>
       {:else if e.pedido}
-        {const prox = $derived(proximoValor(e.pedido.valor))}
+        {const prox = $derived(proximoValor(e, e.pedido.valor))}
+        {@render abrirCantos()}
         <div class="ja-cassino-botoes">
           <button class="botao" type="button" onclick={() => agir({ tipo: 'correr' })}><Icone nome="run" /><span>Correr</span></button>
-          {#if prox}<button class="botao" type="button" onclick={() => agir({ tipo: 'aumentar' })}><Icone nome="arrow-up" /><span>{NOME_PEDIDO[prox]}!</span></button>{/if}
+          {#if prox}<button class="botao" type="button" onclick={() => agir({ tipo: 'aumentar' })}><Icone nome="arrow-up" /><span>{nomePedido(e, prox)}!</span></button>{/if}
           <button class="botao botao-primario" type="button" onclick={() => agir({ tipo: 'aceitar' })}><Icone nome="check" /><span>Aceitar</span></button>
         </div>
       {:else}
+        {@render abrirCantos()}
         <div class="ja-cassino-botoes">
+          {#if varianteDe(e) === 'gauderio'}<button class="botao" type="button" onclick={() => agir({ tipo: 'baralho' })}><Icone nome="run" /><span>Ir ao baralho</span></button>{/if}
           {#if podeCobrir(e)}<button class="botao" type="button" aria-pressed={cobrir} data-ligado={cobrir || undefined} onclick={() => (cobrir = !cobrir)}><Icone nome={cobrir ? 'eye-off' : 'eye'} /><span>{cobrir ? 'Coberta' : 'Cobrir'}</span></button>{/if}
-          <button class="botao botao-primario" type="button" disabled={!podePedir(e, eu)} onclick={() => agir({ tipo: 'truco' })}><Icone nome="flame" /><span>{proximoValor(e.valor) ? `${NOME_PEDIDO[proximoValor(e.valor)!]}!` : 'Truco!'}</span></button>
+          <button class="botao botao-primario" type="button" disabled={!podePedir(e, eu)} onclick={() => agir({ tipo: 'truco' })}><Icone nome="flame" /><span>{proximoValor(e, e.valor) ? `${nomePedido(e, proximoValor(e, e.valor)!)}!` : 'Truco!'}</span></button>
         </div>
       {/if}
     {:else}

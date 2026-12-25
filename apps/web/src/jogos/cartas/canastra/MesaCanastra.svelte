@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Dialogo from '../../../lib/jogo/Dialogo.svelte';
   import { usarNovas } from '../../../lib/jogo/novas.svelte.ts';
   /*
    * Mesa da Canastra, a mesma no jogo local e no multiplayer: os três outros lugares em cima (o
@@ -25,18 +26,26 @@
 
   const novas = usarNovas(() => mao.map((c) => String(c.id)));
   let sel = $state<number[]>([]);
-  $effect(() => { if (!minhaVez || e.fase !== 'jogar') sel = []; });
+  /** No fechado, antes de comprar já se escolhem as cartas que vão com o topo do lixo. */
+  const escolhendo = $derived(minhaVez && (e.fase === 'jogar' || !!e.fechado));
+  const comTopo = $derived(!!e.fechado && e.fase === 'comprar' && !!topo);
+  $effect(() => { if (!escolhendo) sel = []; });
   $effect(() => { const ids = new Set(mao.map((c) => c.id)); if (sel.some((i) => !ids.has(i))) sel = sel.filter((i) => ids.has(i)); });
   const escolhidas = $derived(mao.filter((c) => sel.includes(c.id)));
-  const podeBaixar = $derived(escolhidas.length >= 3 && !!arrumar(escolhidas));
+  const podeBaixar = $derived(escolhidas.length >= 3 && !!arrumar(escolhidas, e.fechado));
+  /** O lixo pode ser levado agora com o que está escolhido (jogo novo com o topo). */
+  const podeLevar = $derived(!!topo && (!e.fechado || (escolhidas.length >= 2 && !!arrumar([...escolhidas, topo], true))));
+  let verLixo = $state(false);
   /** Jogos da dupla em que as escolhidas encaixam (para destacar). */
-  const encaixa = $derived(new Set(escolhidas.length ? e.jogos[nos].map((j, k) => (arrumar([...j.cartas, ...escolhidas]) ? k : -1)).filter((k) => k >= 0) : []));
+  const encaixa = $derived(new Set(minhaVez && (comTopo || (e.fase === 'jogar' && escolhidas.length)) ? e.jogos[nos].map((j, k) => (arrumar([...j.cartas, ...escolhidas, ...(comTopo ? [topo!] : [])], e.fechado) ? k : -1)).filter((k) => k >= 0) : []));
 
   function tocar(c: CartaC) {
-    if (!minhaVez || e.fase !== 'jogar') return;
+    if (!escolhendo) return;
     sel = sel.includes(c.id) ? sel.filter((i) => i !== c.id) : [...sel, c.id];
   }
+  function levar() { agir(e.fechado ? { tipo: 'lixo', cartas: sel } : { tipo: 'lixo' }); }
   function juntar(k: number) {
+    if (minhaVez && comTopo) { agir({ tipo: 'lixo', jogo: k, cartas: sel }); return; }
     if (!minhaVez || e.fase !== 'jogar' || !sel.length) return;
     agir({ tipo: 'juntar', jogo: k, cartas: sel });
   }
@@ -54,7 +63,7 @@
   const recado = $derived.by(() => {
     if (e.vencedor !== null) return e.vencedor === nos ? 'Sua dupla venceu!' : 'A outra dupla venceu';
     if (!minhaVez) return e.ultima && e.ultima.assento === e.vez ? `${nome(e.vez)}: ${e.ultima.texto.toLowerCase()}` : `Vez de ${nome(e.vez)}`;
-    if (e.fase === 'comprar') return 'Sua vez: compre do monte ou leve o lixo';
+    if (e.fase === 'comprar') return !e.fechado ? 'Sua vez: compre do monte ou leve o lixo' : podeLevar ? 'Pode levar o lixo com essas cartas' : encaixa.size ? 'Compre, ou toque no jogo destacado para usar o lixo' : 'Compre, ou escolha cartas que formem jogo com a do lixo';
     if (!sel.length) return 'Escolha cartas para baixar, juntar ou descartar';
     if (sel.length === 1 && !encaixa.size) return 'Descarte, ou escolha mais cartas';
     return encaixa.size ? 'Toque no jogo destacado para juntar' : podeBaixar ? 'Pode baixar esse jogo' : 'Essas cartas ainda não formam jogo';
@@ -86,7 +95,7 @@
           <h3 class="canastra-titulo">{d === nos ? 'Nós' : 'Eles'} <span>{pontosJogos(d)} pts{e.pegouMorto[d] ? ' · pegou o morto' : ''}</span></h3>
           <div class="canastra-jogos">
             {#each e.jogos[d] as j, k (k)}
-              <button class="canastra-jogo" type="button" disabled={d !== nos || !minhaVez || e.fase !== 'jogar' || !sel.length} data-encaixa={(d === nos && encaixa.has(k)) || undefined} data-canastra={canastra(j) ? (j.suja ? 'suja' : 'limpa') : undefined} onclick={() => juntar(k)} aria-label="Jogo de {j.cartas.length} cartas{canastra(j) ? (j.suja ? ', canastra suja' : ', canastra limpa') : ''}">
+              <button class="canastra-jogo" type="button" disabled={d !== nos || !minhaVez || (comTopo ? !encaixa.has(k) : e.fase !== 'jogar' || !sel.length)} data-encaixa={(d === nos && encaixa.has(k)) || undefined} data-canastra={canastra(j) ? (j.suja ? 'suja' : 'limpa') : undefined} onclick={() => juntar(k)} aria-label="Jogo de {j.cartas.length} cartas{canastra(j) ? (j.suja ? ', canastra suja' : ', canastra limpa') : ''}">
                 {#each j.cartas as c (c.id)}<Carta carta={aberta(c)} />{/each}
                 {#if canastra(j)}<span class="canastra-selo">{j.suja ? 'Suja' : 'Limpa'}</span>{/if}
               </button>
@@ -101,9 +110,9 @@
       <button class="canastra-pilha" type="button" disabled={!minhaVez || e.fase !== 'comprar'} aria-label="Comprar do monte ({e.monte} cartas)" onclick={() => agir({ tipo: 'comprar' })}>
         <Carta carta={verso} /><span class="canastra-conta">monte {e.monte}</span>
       </button>
-      <button class="canastra-pilha" type="button" disabled={!minhaVez || e.fase !== 'comprar' || !topo} aria-label="Levar o lixo ({e.lixo.length} cartas)" onclick={() => agir({ tipo: 'lixo' })}>
+      <button class="canastra-pilha" type="button" disabled={!minhaVez || e.fase !== 'comprar' || !podeLevar} aria-label="Levar o lixo ({e.lixo.length} cartas)" onclick={levar}>
         <span class="canastra-lixo">
-          {#each e.lixo.slice(-4) as c (c.id)}<Carta carta={aberta(c)} />{:else}<Carta carta={null} vazia="vazio" />{/each}
+          {#each e.lixo.slice(e.fechado ? -1 : -4) as c (c.id)}<Carta carta={aberta(c)} />{:else}<Carta carta={null} vazia="vazio" />{/each}
         </span>
         <span class="canastra-conta">lixo {e.lixo.length}</span>
       </button>
@@ -111,12 +120,13 @@
         <span class="canastra-mortos-pilha">{#each { length: e.mortos } as _, k (k)}<Carta carta={verso} />{/each}</span>
         <span class="canastra-conta">{e.mortos === 1 ? '1 morto' : `${e.mortos} mortos`}</span>
       </div>
+      {#if !e.fechado && e.lixo.length > 1}<button class="botao botao-terciario canastra-ver" type="button" onclick={() => (verLixo = true)}><span>Ver o lixo</span></button>{/if}
     </div>
     <div class="ja-truco-recado" aria-live="polite"><span class="ja-cassino-faixa">{recado}</span></div>
     <div class="canastra-eu" data-vez={minhaVez || undefined}>
       <div class="canastra-mao" style:--por={porFila} style:--filas={filas}>
         {#each mao as c, i (c.id)}
-          <button class="canastra-carta" type="button" data-nova={novas.tem(i) || undefined} data-sel={sel.includes(c.id) || undefined} disabled={!minhaVez || e.fase !== 'jogar'} aria-pressed={sel.includes(c.id)} onclick={() => tocar(c)}>
+          <button class="canastra-carta" type="button" data-nova={novas.tem(i) || undefined} data-sel={sel.includes(c.id) || undefined} disabled={!escolhendo} aria-pressed={sel.includes(c.id)} onclick={() => tocar(c)}>
             <Carta carta={aberta(c)} />
           </button>
         {/each}
@@ -126,7 +136,7 @@
   <div class="ja-cassino-acoes">
     <div class="ja-cassino-botoes">
       {#if minhaVez && e.fase === 'comprar'}
-        <button class="botao" type="button" disabled={!topo} onclick={() => agir({ tipo: 'lixo' })}><Icone nome="stack-2" /><span>Levar o lixo</span></button>
+        <button class="botao" type="button" disabled={!podeLevar} onclick={levar}><Icone nome="stack-2" /><span>Levar o lixo</span></button>
         <button class="botao botao-primario" type="button" onclick={() => agir({ tipo: 'comprar' })}><Icone nome="cards" /><span>Comprar</span></button>
       {:else}
         <button class="botao" type="button" disabled={!minhaVez || !podeBaixar} onclick={() => agir({ tipo: 'baixar', cartas: sel })}><Icone nome="arrow-up" /><span>Baixar</span></button>
@@ -156,7 +166,14 @@
   {/if}
 </div>
 
+<Dialogo bind:aberto={verLixo} titulo="Lixo ({e.lixo.length} cartas)">
+  <div class="canastra-lixo-todo">{#each e.lixo as c (c.id)}<Carta carta={aberta(c)} />{/each}</div>
+  {#snippet acoes()}<button class="botao botao-primario" type="button" onclick={() => (verLixo = false)}><span>Fechar</span></button>{/snippet}
+</Dialogo>
+
 <style>
+  .canastra-lixo-todo { --carta-l: 44px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .canastra-ver { min-height: 48px; color: var(--ja-branca); }
   .canastra { position: relative; }
   .canastra-feltro { grid-template-rows: auto auto minmax(0, 1fr) auto auto auto; gap: 8px; min-width: 0; padding: 10px; }
   .canastra-feltro > :global(*) { min-width: 0; }

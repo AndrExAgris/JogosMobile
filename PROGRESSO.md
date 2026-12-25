@@ -12,11 +12,11 @@ Tag de retorno: `antes-rodada-dez-2026`. O que está marcado já tem commit.
 - [x] Código da Cor
 - [x] País pela Distância: modo só com capitais
 - [x] Símbolos no Separe as Cores
-- [ ] Grade de Países
-- [ ] Mancala (computador, a dois, multiplayer)
-- [ ] Problemas de xadrez (banco do Lichess, CC0)
-- [ ] Canastra: buraco aberto e fechado
-- [ ] Truco: paulista, mineiro e gaudério
+- [x] Grade de Países
+- [x] Mancala (computador, a dois, multiplayer)
+- [x] Problemas de xadrez (banco do Lichess, CC0)
+- [x] Canastra: buraco aberto e fechado
+- [x] Truco: paulista, mineiro e gaudério
 - [ ] Multiplayer: salas abertas na mesma rede Wi-Fi
 - [ ] CLAUDE.md, README, CREDITS, PENDENCIAS
 

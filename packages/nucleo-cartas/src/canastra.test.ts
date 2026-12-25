@@ -85,3 +85,67 @@ describe('canastra: fim da mão entre computadores', () => {
     expect(jogadaCanastra(e, 0, 'medio', () => 0).tipo).toBe('comprar');
   });
 });
+
+describe('canastra: buraco fechado', () => {
+  const fechada = (sem: string) => novaCanastra(sem, true);
+  const com = (e: EstadoCanastra, mao: CartaC[], lixo: CartaC[], extra: Partial<EstadoCanastra> = {}): EstadoCanastra => ({ ...e, vez: 0, fase: 'comprar', maos: [mao, ...e.maos.slice(1)], lixo, ...extra });
+
+  it('trincas valem só no fechado, com no máximo um curinga', () => {
+    expect(arrumar([c(9, 0), c(9, 1), c(9, 1)])).toBeNull();
+    expect(arrumar([c(9, 0), c(9, 1), c(9, 1)], true)?.suja).toBe(false);
+    expect(arrumar([c(9, 0), c(2, 1), c(9, 1)], true)?.suja).toBe(true);
+    expect(arrumar([c(9, 0), c(2, 1), c(0, 1), c(9, 1)], true)).toBeNull();
+    expect(arrumar([c(9, 0), c(9, 1), c(8, 1)], true)).toBeNull();
+    // A sequência continua sendo sequência.
+    expect(arrumar([c(5, 1), c(4, 1), c(3, 1)], true)?.cartas.map((x) => x.v)).toEqual([3, 4, 5]);
+  });
+
+  it('o lixo só sai usando a carta de cima na hora', () => {
+    const mao = [c(4, 0), c(5, 0), c(9, 2), c(11, 3)], base = c(13, 3), topo = c(6, 0);
+    const e = com(fechada('f'), mao, [base, topo]);
+    expect(typeof aplicarCanastra(e, 0, { tipo: 'lixo' })).toBe('string');
+    expect(typeof aplicarCanastra(e, 0, { tipo: 'lixo', cartas: [mao[0].id, mao[2].id] })).toBe('string');
+    const r = aplicarCanastra(e, 0, { tipo: 'lixo', cartas: [mao[0].id, mao[1].id] }) as EstadoCanastra;
+    expect(r.jogos[0][0].cartas.map((x) => x.v)).toEqual([4, 5, 6]);
+    expect(r.maos[0].map((x) => x.id).sort()).toEqual([mao[2].id, mao[3].id, base.id].sort());
+    expect(r).toMatchObject({ fase: 'jogar', lixo: [] });
+    // Num jogo que já está na mesa, sem gastar carta da mão.
+    const m = com(fechada('f'), mao, [base, topo], { jogos: [[{ cartas: [c(7, 0), c(8, 0), c(9, 0)], suja: false }], []] });
+    expect((aplicarCanastra(m, 0, { tipo: 'lixo', jogo: 0 }) as EstadoCanastra).jogos[0][0].cartas).toHaveLength(4);
+    expect(typeof aplicarCanastra(m, 0, { tipo: 'lixo', jogo: 3 })).toBe('string');
+  });
+
+  it('bate com canastra suja, o que o aberto não deixa', () => {
+    const suja = { cartas: [7, 8, 9, 10, 11, 12].map((v) => c(v, 1)).concat(c(0, 0)), suja: true };
+    for (const fechado of [true, false]) {
+      const carta = c(9, 2);
+      const e: EstadoCanastra = { ...com(novaCanastra('s', fechado), [carta], []), fase: 'jogar', pegouMorto: [true, false], jogos: [[suja], []] };
+      const r = aplicarCanastra(e, 0, { tipo: 'descartar', carta: carta.id });
+      if (fechado) expect((r as EstadoCanastra).ultimaMao?.bateu).toBe(0); else expect(typeof r).toBe('string');
+    }
+  });
+
+  it('a visão mostra só o topo do lixo, e a mão seguinte continua fechada', () => {
+    const e = com(fechada('v'), [c(4, 0)], [c(13, 3), c(6, 0)]);
+    expect(visaoCanastra(e, 1).lixo.map((x) => x.v)).toEqual([-1, 6]);
+    expect(visaoCanastra({ ...e, fechado: undefined }, 1).lixo.map((x) => x.v)).toEqual([13, 6]);
+  });
+
+  it('partidas entre computadores terminam, levando o lixo às vezes', () => {
+    let lixos = 0;
+    for (let k = 0; k < 12; k++) {
+      let e = fechada(`pf${k}`), x = k + 1, passos = 0;
+      const rnd = () => { x = (x * 1103515245 + 12345) & 0x7fffffff; return x / 0x7fffffff; };
+      for (; passos < 20000 && e.vencedor === null; passos++) {
+        const a = jogadaCanastra(e, e.vez, (['facil', 'medio', 'dificil', 'medio'] as const)[e.vez], rnd);
+        if (a.tipo === 'lixo') lixos++;
+        const r = aplicarCanastra(e, e.vez, a);
+        if (typeof r === 'string') throw new Error(`${r} ${JSON.stringify(a)}`);
+        e = r;
+        expect(e.fechado).toBe(true);
+      }
+      expect(e.vencedor).not.toBeNull();
+    }
+    expect(lixos).toBeGreaterThan(12);
+  }, 60000);
+});
