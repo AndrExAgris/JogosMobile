@@ -18,18 +18,27 @@ Tag de retorno: `antes-rodada-dez-2026`. O que está marcado já tem commit.
 - [x] Canastra: buraco aberto e fechado
 - [x] Truco: paulista, mineiro e gaudério
 - [x] Multiplayer: salas abertas na mesma rede Wi-Fi
-- [ ] CLAUDE.md, README, CREDITS, PENDENCIAS
+- [x] CLAUDE.md, README, CREDITS, PENDENCIAS
 
 ## Fontes das regras
 
-- Truco gaudério: regulamento do Truco Cego da CBTG (cbtg.com.br, documento 20190326033714_5777) e pagat.com/put/truco_ar.html. Partida em 24 tentos, mão geral.
+- Truco gaudério: regulamento do Truco Cego da CBTG (cbtg.com.br/documentos/10/20190326033714_5777.pdf) e pagat.com/put/truco_ar.html. Partida em 24 tentos, mão geral.
 - Truco mineiro: verbete Truco da Wikipédia em português e pagat.com/put/truco_br.html. Mão 2, truco 4, seis 8, nove 10, doze 12, mão de dez.
 - Buraco fechado: jogosdorei.com.br/regras-buraco-fechado.php e pagat.com/rummy/buraco.html.
 - Mancala: verbete Kalah da Wikipédia.
 
 ## Rodadas de autocrítica
 
-Nenhuma feita ainda.
+### 1. Pedido e regras (feita)
+
+Comparado item por item com a seção 3 e com as fontes das regras.
+
+- Truco gaudério: o regulamento deixa repetir o real envido, e o jogo só deixava um. Corrigido.
+- País pelas Pistas e Adivinhe o Filme ficavam sem prévia antes do jogo. Agora têm (só Impostor, Mímica e Quem Sou Eu, que não têm tabuleiro, ficam sem).
+- Truco: a descrição na lista ainda dizia só paulista. Corrigido.
+- Problemas de Xadrez e Grade de Países: ver a solução aparecia como "Derrota". Agora é "Fim de jogo".
+- Faltava teste do truco mineiro e gaudério e da canastra fechada em rede. Feito.
+- Travessão como valor vazio nas estatísticas: trocado.
 
 ---
 

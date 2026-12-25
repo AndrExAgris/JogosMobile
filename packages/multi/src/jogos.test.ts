@@ -132,6 +132,8 @@ describe('jogos de 2 da etapa 9 com bots', () => {
     const jogo = { ...canastraMulti, jogadasValidas: (e: EstadoCanastra, a: number) => (e.vez === a ? [jogadaCanastra(e, a, 'medio')] : []) };
     const r = partidaComBots({ jogo, jogadores: 4, semente: 'c', quedas: 0.02, maxPassos: 20000 });
     expect(r.fim?.vencedores.length).toBe(2);
+    const f = partidaComBots({ jogo, opcoes: { regra: 'fechado' }, jogadores: 4, semente: 'cf', quedas: 0.02, maxPassos: 20000 });
+    expect(f.fim?.vencedores.length).toBe(2);
   }, 60000);
 
   it('damas: captura obrigatória pela lei da maioria', () => {

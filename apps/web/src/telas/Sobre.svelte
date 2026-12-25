@@ -19,6 +19,7 @@
     { item: 'Baralho espanhol', autor: 'Basquetteur, Germarquezm e gjenkins20', licenca: 'CC BY-SA 3.0' },
     { item: 'Peças de Mahjong', autor: 'samoheen', licenca: 'CC0' },
     { item: 'Peças de xadrez Cburnett', autor: 'Colin M.L. Burnett', licenca: 'GPLv2+' },
+    { item: 'Problemas de xadrez', autor: 'Lichess (database.lichess.org)', licenca: 'CC0' },
     { item: 'Bandeiras (flag-icons)', autor: 'Panayiotis Lipiridis', licenca: 'MIT' },
     { item: 'Base de países', autor: 'mledoze/countries', licenca: 'ODbL 1.0' },
     { item: 'Mapas', autor: 'Natural Earth', licenca: 'Domínio público' },

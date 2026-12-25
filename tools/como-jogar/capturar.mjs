@@ -12,8 +12,20 @@ const sharp = require('../icones/node_modules/sharp');
 const RAIZ = new URL('../../', import.meta.url);
 const SAIDA = new URL('apps/web/src/assets/como-jogar/', RAIZ);
 // Jogos sem tabuleiro para mostrar (ficam com o ícone): de grupo e de digitar.
-const SEM_IMAGEM = new Set(['impostor', 'mimica', 'quem', 'stop', 'pais-pistas', 'filme']);
+const SEM_IMAGEM = new Set(['impostor', 'mimica', 'quem', 'stop']);
 const ESPERA = { rush: 12000 };
+// Jogos que só mostram o tabuleiro depois de jogar um pouco.
+const PASSOS = {
+  'pais-pistas': async (p) => {
+    for (const nome of ['Brasil', 'Japão', 'Egito']) {
+      await p.locator('.ja-campo-pais input').fill(nome);
+      await p.locator('.ja-sugestao').first().click();
+      await p.waitForTimeout(400);
+    }
+    await p.locator('.ja-campo-pais input').blur();
+  },
+  filme: async (p) => { for (let k = 0; k < 2; k++) await p.getByRole('button', { name: 'Pista', exact: true }).click(); },
+};
 let ids = process.argv.slice(2);
 if (!ids.length) ids = [...readFileSync(new URL('apps/web/src/jogos/registro.ts', RAIZ), 'utf8').matchAll(/j\('([a-z0-9-]+)'/g)].map((m) => m[1]).filter((id) => !SEM_IMAGEM.has(id));
 mkdirSync(SAIDA, { recursive: true });
@@ -31,6 +43,7 @@ for (const id of ids) {
     const jogar = p.locator('.ja-botao-jogar');
     if (await jogar.count()) await jogar.first().click();
     await p.waitForTimeout(ESPERA[id] ?? 2500);
+    await PASSOS[id]?.(p);
     const png = await p.screenshot({ clip: { x: 0, y: 56, width: 412, height: 520 } });
     await sharp(png).resize({ width: 360 }).webp({ quality: 62, effort: 6 }).toFile(new URL(`${id}.webp`, SAIDA).pathname);
     console.log('ok', id);

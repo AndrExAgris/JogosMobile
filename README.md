@@ -19,7 +19,7 @@ Requer Android 8.0 ou mais novo.
 
 ## Jogos
 
-76 jogos (mais o De 1 a 10 e a Cidade Dorme, só no multiplayer), em 11 categorias (Lógica, Números, Mover e encaixar, Arcade, Palavras, Conhecimento e memória, Em grupo, Geografia, Paciência, Cartas e peças, Tabuleiro e dados). Os dez principais:
+80 jogos (mais o De 1 a 10 e a Cidade Dorme, só no multiplayer), em 11 categorias (Lógica, Números, Mover e encaixar, Arcade, Palavras, Conhecimento e memória, Em grupo, Geografia, Paciência, Cartas e peças, Tabuleiro e dados). Os dez principais:
 
 1. **Sudoku**, clássico ou com regras combinadas (killer, termômetro, Kropki, XV, anti-cavalo e outras), com dica que explica a próxima jogada.
 2. **Campo Minado**, sem chute: todo tabuleiro tem solução lógica.
@@ -27,24 +27,24 @@ Requer Android 8.0 ou mais novo.
 4. **Palavras Cruzadas**, geradas na hora, com dicas em português.
 5. **Quiz**, com mais de 5 mil perguntas em seis categorias, sozinho ou em grupo.
 6. **Paciência** (Klondike), além de Spider, FreeCell e Mahjong Paciência.
-7. **Truco** paulista, contra o computador ou em rede.
-8. **Canastra** em duplas, com morto, e **Pife**, contra o computador ou em rede.
-9. **Xadrez**, contra o computador, no mesmo aparelho ou em rede.
+7. **Truco** paulista, mineiro ou gaudério (com envido e flor), contra o computador ou em rede.
+8. **Canastra** em duplas, com buraco aberto ou fechado, e **Pife**, contra o computador ou em rede.
+9. **Xadrez**, contra o computador, no mesmo aparelho ou em rede, e 4.500 **Problemas de Xadrez**.
 10. **Dominó**, de 2 a 4, com duplas.
 
-E mais 67, entre eles:
+E mais, entre eles:
 
-- **Lógica e números:** Nonograma, Charada de Einstein, Akari, Tendas, Pontes, Rainhas, Slitherlink, Sumplete, 2048, Blocos.
+- **Lógica e números:** Nonograma, Charada de Einstein, Akari, Tendas, Pontes, Rainhas, Slitherlink, Sumplete, Código da Cor, 2048, Blocos.
 - **Palavras:** Forca (sozinho ou a dois), Escada de Palavras, Criptograma, Roda de Letras.
 - **Arcade:** Cobrinha, Despenca (blocos que caem) e Quebra-Tijolos.
-- **Mover e encaixar:** Torre de Hanói, Resta Um, Separe as Cores.
-- **Conhecimento:** Quem Quer Ter um Milhão, Adivinhe o Filme e sete jogos de geografia.
+- **Mover e encaixar:** Torre de Hanói, Resta Um, 15 Deslizante, Separe as Cores (com símbolos opcionais para quem não distingue bem as cores).
+- **Conhecimento:** Quem Quer Ter um Milhão, Adivinhe o Filme e sete jogos de geografia, entre eles Grade de Países, País pela Distância e Capitais e Bandeiras.
 - **Em grupo:** Impostor, Quem Sou Eu, Mímica e Desenho.
-- **Cartas e tabuleiro:** Pôquer (Texas Hold'em e Fechado), Mahjong, Gamão, Go, Damas, Ludo, Batalha Naval, General, Dado Mentiroso.
+- **Cartas e tabuleiro:** Pôquer (Texas Hold'em e Fechado), Mahjong, Gamão, Go, Damas, Mancala, Ludo, Batalha Naval, General, Dado Mentiroso.
 
 Contra o computador (fácil, médio e difícil) em quase todos os jogos para dois ou mais. O computador é próprio do projeto (minimax com poda alfa-beta num Web Worker nos jogos de tabuleiro; regras e simulação nas cartas), sem motor externo.
 
-Multiplayer local, cada um no seu celular, na mesma rede Wi-Fi ou numa rede criada pelo host, sem internet: tabuleiros, cartas (Truco, Canastra, Pife, Pôquer, Mahjong, Dominó), dados, Quiz, Impostor e Cidade Dorme.
+Multiplayer local, cada um no seu celular, na mesma rede Wi-Fi (as salas abertas aparecem numa lista, e o QR continua) ou numa rede criada pelo host, sem internet: tabuleiros, cartas (Truco, Canastra, Pife, Pôquer, Mahjong, Dominó), dados, Quiz, Impostor e Cidade Dorme.
 
 ## Bancos de dados
 
@@ -55,6 +55,7 @@ node tools/dados/paises.mjs     # data/paises: mledoze/countries (ODbL), Wikidat
 node tools/dados/palavras.mjs   # data/palavras: pythonprobr/palavras, AOSP LatinIME, Wikcionário
 node tools/dados/wikidata.mjs   # data/conhecimento/filmes.json e tools/dados/gerado/wikidata.json (perguntas de modelo)
 node tools/dados/montar.mjs     # data/conhecimento/banco.sqlite (o pnpm install já roda)
+zstd -dc lichess_db_puzzle.csv.zst | node tools/dados/problemas-xadrez.mjs  # data/xadrez: recorte do banco do Lichess (CC0)
 node tools/dados/dificuldade.mjs  # nota de dificuldade (1 a 5) das perguntas, usada no Quem Quer Ter um Milhão
 ```
 

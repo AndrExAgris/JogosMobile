@@ -14,6 +14,7 @@ Código, dados e recursos de terceiros usados no Minijogos. Cada item vem com a 
 | Symbols Nerd Font 3.4.0 | Ryan L McIntyre e colaboradores | MIT (os conjuntos de ícones incluídos têm licenças próprias) | https://github.com/ryanoasis/nerd-fonts |
 | Gerador e solucionador do Minas, portados de `mines.c` | Simon Tatham e colaboradores | MIT | https://www.chiark.greenend.org.uk/~sgtatham/puzzles/ |
 | Peças de xadrez "Cburnett" (`packages/ui/pecas/cburnett/`) | Colin M.L. Burnett | GPLv2 ou posterior | https://github.com/lichess-org/lila/tree/master/public/piece/cburnett |
+| Problemas de xadrez (`data/xadrez/problemas.txt`, recorte de 4.500) | Lichess e colaboradores | CC0 1.0 | https://database.lichess.org/#puzzles |
 | Bandeiras flag-icons 7.6.0, formato 4:3 (`packages/geo/bandeiras/`) | Panayiotis Lipiridis e colaboradores | MIT | https://github.com/lipis/flag-icons |
 | Base de países (`data/paises/paises.json`, derivada) | Mohammed Le Doze (mledoze/countries) | ODbL 1.0 | https://github.com/mledoze/countries |
 | Capitais, coordenadas e população dos países | Colaboradores do Wikidata | CC0 | https://www.wikidata.org |

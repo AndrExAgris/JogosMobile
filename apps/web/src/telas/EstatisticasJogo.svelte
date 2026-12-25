@@ -40,14 +40,14 @@
       .map(([v, e]) => {
         const nome = e.nome ?? v;
         if (tipo === 'pontos') {
-          return { nome, valor: e.melhorPontuacao != null ? formatarPontos(id, e.melhorPontuacao) : '—', detalhe: `${e.jogadas} ${e.jogadas === 1 ? 'partida' : 'partidas'}` };
+          return { nome, valor: e.melhorPontuacao != null ? formatarPontos(id, e.melhorPontuacao) : '-', detalhe: `${e.jogadas} ${e.jogadas === 1 ? 'partida' : 'partidas'}` };
         }
         if (tipo === 'tempo') {
-          return { nome, valor: e.melhorTempo != null ? formatarTempo(e.melhorTempo) : '—', detalhe: `${e.vitorias} ${e.vitorias === 1 ? 'concluída' : 'concluídas'}` };
+          return { nome, valor: e.melhorTempo != null ? formatarTempo(e.melhorTempo) : '-', detalhe: `${e.vitorias} ${e.vitorias === 1 ? 'concluída' : 'concluídas'}` };
         }
         return {
           nome,
-          valor: e.melhorPontuacao != null ? formatarPontos(id, e.melhorPontuacao) : e.melhorTempo != null ? formatarTempo(e.melhorTempo) : '—',
+          valor: e.melhorPontuacao != null ? formatarPontos(id, e.melhorPontuacao) : e.melhorTempo != null ? formatarTempo(e.melhorTempo) : '-',
           detalhe: `${e.vitorias} de ${e.jogadas} ${e.jogadas === 1 ? 'vencida' : 'vencidas'} (${Math.round((100 * e.vitorias) / Math.max(1, e.jogadas))}%)${e.maiorSequencia > 1 ? `, maior sequência ${e.maiorSequencia}` : ''}`,
         };
       }),
@@ -100,13 +100,13 @@
         <div class="metrica"><span class="metrica-rotulo"><Icone nome="clock" pequeno />Tempo jogado</span><span class="metrica-valor">{formatarDuracao(r.tempoTotal)}</span></div>
         <div class="metrica"><span class="metrica-rotulo"><Icone nome="device-gamepad-2" pequeno />{tipo === 'tempo' ? 'Concluídas' : 'Partidas'}</span><span class="metrica-valor">{tot.partidas}</span></div>
         {#if tipo === 'pontos'}
-          <div class="metrica"><span class="metrica-rotulo"><Icone nome="trophy" pequeno />Melhor pontuação</span><span class="metrica-valor">{tot.melhorPontos != null ? formatarPontos(id, tot.melhorPontos) : '—'}</span></div>
+          <div class="metrica"><span class="metrica-rotulo"><Icone nome="trophy" pequeno />Melhor pontuação</span><span class="metrica-valor">{tot.melhorPontos != null ? formatarPontos(id, tot.melhorPontos) : '-'}</span></div>
         {:else if tipo === 'tempo'}
-          <div class="metrica"><span class="metrica-rotulo"><Icone nome="trophy" pequeno />Melhor tempo</span><span class="metrica-valor">{tot.melhorTempo != null ? formatarTempo(tot.melhorTempo) : '—'}</span></div>
+          <div class="metrica"><span class="metrica-rotulo"><Icone nome="trophy" pequeno />Melhor tempo</span><span class="metrica-valor">{tot.melhorTempo != null ? formatarTempo(tot.melhorTempo) : '-'}</span></div>
         {:else}
           <div class="metrica"><span class="metrica-rotulo"><Icone nome="trophy" pequeno />Vitórias</span><span class="metrica-valor">{tot.vitorias}{#if tot.partidas}<small>{Math.round((100 * tot.vitorias) / tot.partidas)}%</small>{/if}</span></div>
         {/if}
-        <div class="metrica"><span class="metrica-rotulo"><Icone nome="calendar" pequeno />Última partida</span><span class="metrica-valor ja-est-data">{r.ultima ? quando(r.ultima) : '—'}</span></div>
+        <div class="metrica"><span class="metrica-rotulo"><Icone nome="calendar" pequeno />Última partida</span><span class="metrica-valor ja-est-data">{r.ultima ? quando(r.ultima) : '-'}</span></div>
       </div>
 
       {#if tipo === 'resultado' && (r.derrotas || r.empates)}

@@ -254,8 +254,9 @@ export function cantosPossiveis(e: EstadoTruco, assento: number): Canto[] {
   if (ultimo === 'resto') return [];
   if (flor && antesDaPrimeira(e, assento)) return ['flor'];
   if (ultimo === 'falta') return [];
-  if (ultimo === 'real') return ['falta'];
-  return cs.length === 1 ? ['envido', 'real', 'falta'] : ['real', 'falta'];
+  // O real envido pode ser repetido (até passar do que vale a partida); o envido não responde a ele.
+  const maisReal: Canto[] = somaEnvido(cs) + 3 < regrasDe(e).meta ? ['real'] : [];
+  return [...(ultimo === 'envido' && cs.length === 1 ? ['envido' as const] : []), ...maisReal, 'falta'];
 }
 
 /** Tentos que faltam a quem vai na frente (falta envido e contraflor e o resto). */
@@ -424,7 +425,7 @@ function cantoDoComputador(e: EstadoTruco, assento: number, nivel: NivelTruco, r
     return { tipo: p >= (ultimo === 'resto' ? 35 : 30) ? 'quero' : 'naoQuero' };
   }
   const p = pontosEnvido(cartas) + ruido;
-  if (nivel !== 'facil' && p >= 31 && pode.includes('real')) return { tipo: 'canto', canto: 'real' };
+  if (nivel !== 'facil' && p >= 31 && pode.includes('real') && !cantos.includes('real')) return { tipo: 'canto', canto: 'real' };
   if (nivel === 'dificil' && p >= 33 && pode.includes('falta')) return { tipo: 'canto', canto: 'falta' };
   const minimo = ultimo === 'falta' ? 31 : ultimo === 'real' ? 28 : cantos.length > 1 ? 28 : 26;
   return { tipo: p >= minimo ? 'quero' : 'naoQuero' };

@@ -102,6 +102,14 @@ import { trucoMulti } from './jogos/truco.ts';
 import { cabe } from './contrato.ts';
 
 describe('truco em rede', () => {
+  it('mineiro e gaudério: partidas de 2 e de 4 terminam, com quedas', () => {
+    for (const [variante, meta] of [['mineiro', 12], ['gauderio', 24]] as const) for (const n of [2, 4]) {
+      const r = partidaComBots({ jogo: trucoMulti, opcoes: { variante }, jogadores: n, semente: `v${n}`, quedas: 0.02, conferir: iguais, maxPassos: 20000 });
+      expect(r.fim?.vencedores).toHaveLength(n / 2);
+      expect(r.fim?.motivo).toMatch(new RegExp(`^${meta} a`));
+    }
+  }, 60000);
+
   it('partidas de 2 e de 4 chegam ao fim, com a dupla vencedora inteira', () => {
     for (const n of [2, 4]) {
       const r = partidaComBots({ jogo: trucoMulti, jogadores: n, semente: `t${n}`, quedas: 0.02, conferir: iguais, maxPassos: 8000 });

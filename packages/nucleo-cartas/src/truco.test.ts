@@ -207,7 +207,9 @@ describe('truco gaudério', () => {
     const cinco = canto(canto(env, 1, 'real'), 0, 'falta');
     expect(nao(cinco, 1).pontos).toEqual([5, 0]);
     expect(quero({ ...cinco, pontos: [3, 10] }, 1).pontos).toEqual([17, 10]);
-    expect(cantosPossiveis(canto(e, 0, 'real'), 1)).toEqual(['falta']);
+    expect(cantosPossiveis(canto(e, 0, 'real'), 1)).toEqual(['real', 'falta']);
+    expect(quero(canto(canto(e, 0, 'real'), 1, 'real'), 0).pontos).toEqual([6, 0]);
+    expect(cantosPossiveis(canto(e, 0, 'falta'), 1)).toEqual([]);
     expect(cantosPossiveis(quero(env, 1), 0)).toEqual([]);
   });
 
