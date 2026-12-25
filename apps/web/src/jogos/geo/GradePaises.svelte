@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onDestroy, onMount } from 'svelte';
+  import { onDestroy, onMount, untrack } from 'svelte';
   import { Icone } from '@ja/ui';
   import { criarAleatorio, sementeNova } from '@ja/contrato';
   import { conferirCasa, gerarGrade, textoPista, type GradePaises, type NivelGrade } from '@ja/geo/grade';
@@ -70,7 +70,7 @@
     // A solução guardada vale inteira; misturar com o que a pessoa pôs poderia repetir país.
     return e.casas.every((x) => !x || !g.solucao.includes(x) || g.solucao.indexOf(x) === e.casas.indexOf(x)) ? e.casas.map((x, i) => x ?? g.solucao[i]) : g.solucao;
   });
-  $effect(() => { if (s.fase === 'jogo' && s.retomada) sel = proximaVazia(s.estado?.casas ?? [], 0); });
+  $effect(() => { if (s.fase === 'jogo' && s.retomada) untrack(() => (sel = proximaVazia(s.estado?.casas ?? [], 0))); });
   onMount(() => s.carregar());
   onDestroy(() => s.destruir());
 </script>

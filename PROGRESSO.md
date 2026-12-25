@@ -40,6 +40,15 @@ Comparado item por item com a seção 3 e com as fontes das regras.
 - Faltava teste do truco mineiro e gaudério e da canastra fechada em rede. Feito.
 - Travessão como valor vazio nas estatísticas: trocado.
 
+### 2. Erros e dados (feita)
+
+- Migração conferida com dados de verdade: partidas jogadas no app da 0.35.0 (o que está no APK publicado) abertas na versão nova, no navegador. O banco fica idêntico, as partidas de Capitais, Bandeiras, Truco e Canastra continuam, os números aparecem somados por modo e a Cifra de César some dos recentes sem erro.
+- Grade de Países: numa partida retomada, tirar um país mudava a casa escolhida para outra. Corrigido.
+- 70 toques ao acaso em cada jogo novo ou mudado, com a tela virando e o app fechado e reaberto no meio: nenhum erro de página.
+- Fila dos problemas de xadrez com valor inválido no aparelho: recomeça sem travar.
+- Anúncio de sala torto ou falso na rede: recusado (teste).
+- Estilo `grade` do Código da Cor com o mesmo nome de uma classe do Open Design (o mesmo defeito que desmontou a Grade de Países): renomeado.
+
 ---
 
 # Progresso da sessão de melhorias (início: 24/12/2026, 03:26 UTC)

@@ -68,7 +68,7 @@
           <figcaption>{ultimo ? `Seu palpite, #${ultimo.toUpperCase()}` : 'Seu palpite'}</figcaption>
         </figure>
       </div>
-      <div class="grade" bind:this={grade}>
+      <div class="codigo-grade" bind:this={grade}>
         <div class="canais" aria-hidden="true"><span>Vermelho</span><span>Verde</span><span>Azul</span></div>
         {#each { length: TENTATIVAS } as _, li (li)}
           {const palpite = $derived(e.palpites[li])}
@@ -111,7 +111,7 @@
   figure + figure .amostra { border-radius: 0 var(--raio-painel) var(--raio-painel) 0; border-right: 2px solid var(--borda-controle); border-left: 0; }
   .amostra[data-vazia] { background: var(--superficie-sutil); color: var(--texto-2); font: 700 28px/1 var(--font-interface); }
   figcaption { font: 500 13px/18px var(--font-interface); color: var(--texto-2); text-align: center; }
-  .grade { --l: min(44px, calc((100vw - 2 * var(--grade-margem-compacta)) / 7.6), calc((var(--altura-tela, 100dvh) - 430px) / 6)); display: flex; flex-direction: column; gap: 4px; }
+  .codigo-grade { --l: min(44px, calc((100vw - 2 * var(--grade-margem-compacta)) / 7.6), calc((var(--altura-tela, 100dvh) - 430px) / 6)); display: flex; flex-direction: column; gap: 4px; }
   .linha, .canais { display: grid; grid-template-columns: repeat(6, var(--l)) calc(var(--l) * 0.6); gap: 4px; }
   .canais span { grid-column: span 2; text-align: center; font: 600 12px/16px var(--font-interface); color: var(--texto-2); }
   .linha > :nth-child(3), .linha > :nth-child(5) { margin-inline-start: 2px; }
