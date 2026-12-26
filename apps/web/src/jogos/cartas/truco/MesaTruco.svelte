@@ -5,7 +5,7 @@
    * meio; a mão de quem está vendo embaixo; ações (truco, aceitar, correr...) no pé.
    */
   import { Icone } from '@ja/ui';
-  import { NOME_CANTO, cantosPossiveis, forcaJogada, manilhaDa, nomePedido, regrasDe, varianteDe, podeCobrir, podePedir, proximoValor, timeDe, vezTruco, type AcaoTruco, type EstadoTruco, type CartaTruco, type Jogada, type VisaoTruco } from '@ja/nucleo-cartas/truco';
+  import { NOME_CANTO, cantosPossiveis, florAPedir, respostasCanto, forcaJogada, manilhaDa, nomePedido, regrasDe, varianteDe, podeCobrir, podePedir, proximoValor, timeDe, vezTruco, type AcaoTruco, type EstadoTruco, type CartaTruco, type Jogada, type VisaoTruco } from '@ja/nucleo-cartas/truco';
   import CartaEspanhola from './CartaEspanhola.svelte';
 
   interface Props {
@@ -32,6 +32,8 @@
   const especial = $derived(regrasDe(e).especial);
   /** Cantos do gaudério: só olham as cartas de quem está vendo, que a visão traz. */
   const cantos = $derived(minhaVez && varianteDe(e) === 'gauderio' && Array.isArray(e.maos[eu]) ? cantosPossiveis(e as EstadoTruco, eu) : []);
+  const respostas = $derived(minhaVez && e.canto && Array.isArray(e.maos[eu]) ? respostasCanto(e as EstadoTruco, eu) : []);
+  const pedirFlorA = $derived(minhaVez && Array.isArray(e.maos[eu]) ? florAPedir(e as EstadoTruco, eu) : []);
   const minhaMao = $derived(Array.isArray(e.maos[eu]) ? (e.maos[eu] as CartaTruco[]) : []);
   /** Próxima carta sai coberta (virada para baixo, não vale nada). Desliga sozinho depois de jogar. */
   let cobrir = $state(false);
@@ -60,6 +62,7 @@
     if (e.vencedor !== null) return `${time(e.vencedor)} ${e.vencedor === meu && n === 2 ? 'venceu' : e.vencedor === meu ? 'vencemos' : n === 4 ? 'venceram' : 'venceu'} a partida`;
     if (e.canto) {
       const c = NOME_CANTO[e.canto.cantos.at(-1)!];
+      if (e.canto.mostrada) return e.canto.responde === eu ? `${nome(e.canto.de)} também tem flor. Aumentar ou deixar assim?` : `${nome(e.canto.de)} também tem flor. ${nome(e.canto.responde)} decide se aumenta…`;
       return e.canto.responde === eu ? `${nome(e.canto.de)} cantou ${c}!` : `${nome(e.canto.de)} cantou ${c}. ${nome(e.canto.responde)} responde…`;
     }
     if (e.pedido) {
@@ -69,7 +72,8 @@
     if (e.onze) return e.onze.time === meu ? `${especial!.nome}: jogar (vale ${especial!.vale}) ou correr (eles marcam ${especial!.corre})?` : `${especial!.nome}: ${time(e.onze.time)} ${n === 4 ? 'decidem' : 'decide'} se joga.`;
     if (!e.mesa.length && !e.rodadas.length && e.ultimaMao) {
       const u = e.ultimaMao;
-      return u.time === null ? `${u.motivo}: ninguém marcou` : `${u.motivo}: ${time(u.time)} +${u.pontos}`;
+      const flor = (u.flores ?? []).map((f) => `${f.escondeu ? `${nome(f.alvo)} escondeu a flor` : 'Não havia flor'}: ${time(f.time)} +${f.pontos}. `).join('');
+      return flor + (u.time === null ? `${u.motivo}: ninguém marcou` : `${u.motivo}: ${time(u.time)} +${u.pontos}`);
     }
     if (!e.mesa.length && e.ultimaRodada) return e.ultimaRodada.time === -1 ? 'A rodada empatou' : `${time(e.ultimaRodada.time)} ${e.ultimaRodada.time === meu && n === 4 ? 'levamos' : e.ultimaRodada.time === meu ? 'levou' : n === 4 ? 'levaram' : 'levou'} a rodada`;
     if (e.ferro && !e.mesa.length && !e.rodadas.length) return `Mão de ferro: ninguém vê as cartas. ${vez === eu ? 'Escolha uma' : `Vez de ${nome(vez ?? 0)}`}`;
@@ -83,6 +87,11 @@
   {#if cantos.length}
     <div class="ja-cassino-botoes ja-truco-cantos">
       {#each cantos as c (c)}<button class="botao" type="button" onclick={() => agir({ tipo: 'canto', canto: c })}><span>{NOME_CANTO[c]}</span></button>{/each}
+    </div>
+  {/if}
+  {#if pedirFlorA.length}
+    <div class="ja-cassino-botoes ja-truco-cantos">
+      {#each pedirFlorA as s (s)}<button class="botao" type="button" onclick={() => agir({ tipo: 'pecoFlor', alvo: s })}><span>Peço flor{n === 4 ? ` a ${nome(s)}` : ''}</span></button>{/each}
     </div>
   {/if}
 {/snippet}
@@ -106,7 +115,7 @@
     </div>
 
     {#if varianteDe(e) === 'gauderio'}
-      <p class="ja-truco-canto" aria-live="polite">{#if e.ultimoCanto}{e.ultimoCanto.texto}. {time(e.ultimoCanto.time)} +{e.ultimoCanto.pontos}{:else}Envido e flor em aberto{/if}</p>
+      <p class="ja-truco-canto" aria-live="polite">{#if e.ultimoCanto}{e.ultimoCanto.texto}. {time(e.ultimoCanto.time)} +{e.ultimoCanto.pontos}.{:else}Envido e flor em aberto.{/if}{#each e.pedidosFlor ?? [] as p (p.alvo)}<span> {nome(p.de)} pediu flor a {p.alvo === eu ? 'você' : nome(p.alvo)}: acerta no fim da mão.</span>{/each}</p>
     {/if}
 
     <div class="ja-truco-mesa">
@@ -160,8 +169,9 @@
       {:else if e.canto}
         {@render abrirCantos()}
         <div class="ja-cassino-botoes">
-          <button class="botao" type="button" onclick={() => agir({ tipo: 'naoQuero' })}><Icone nome="x" /><span>{e.canto.cantos[0] === 'flor' ? 'Me achico' : 'Não quero'}</span></button>
-          <button class="botao botao-primario" type="button" onclick={() => agir({ tipo: 'quero' })}><Icone nome="check" /><span>{e.canto.cantos.at(-1) === 'flor' ? 'Tenho flor também' : 'Quero'}</span></button>
+          {#if respostas.includes('naoQuero')}<button class="botao" type="button" onclick={() => agir({ tipo: 'naoQuero' })}>{#if respostas.length < 3}<Icone nome="x" />{/if}<span>{e.canto.cantos[0] === 'flor' ? 'Me achico' : 'Não quero'}</span></button>{/if}
+          {#if respostas.includes('boa')}<button class={['botao', respostas.length === 1 && 'botao-primario']} type="button" onclick={() => agir({ tipo: 'boa' })}><span>É boa</span></button>{/if}
+          {#if respostas.includes('quero')}<button class="botao botao-primario" type="button" onclick={() => agir({ tipo: 'quero' })}>{#if respostas.length < 3}<Icone nome="check" />{/if}<span>{e.canto.mostrada ? 'Deixar assim' : e.canto.cantos.at(-1) === 'flor' ? 'Tenho flor' : 'Quero'}</span></button>{/if}
         </div>
       {:else if e.pedido}
         {const prox = $derived(proximoValor(e, e.pedido.valor))}
