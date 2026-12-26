@@ -129,7 +129,7 @@ describe('truco mineiro', () => {
     expect(new Set(ordem).size).toBe(ordem.length);
   });
 
-  it('a mão vale 2 e os pedidos 4, 8, 10 e 12; correr dá o valor anterior', () => {
+  it('a mão vale 2 e os pedidos 4, 6, 10 e 12; correr dá o valor anterior', () => {
     let e = novoTruco(2, 'x', 'mineiro');
     expect(e).toMatchObject({ valor: 2, vira: null });
     e = aplicar(e, 0, { tipo: 'truco' });

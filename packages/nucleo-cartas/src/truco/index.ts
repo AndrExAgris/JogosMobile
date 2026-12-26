@@ -18,7 +18,7 @@
  * baixo. Ela não vale nada (perde para qualquer carta aberta) e ninguém mais vê qual era.
  *
  * Truco mineiro: igual, mas sem vira. As manilhas são fixas (4 de paus > 7 de copas > Ás de espadas > 7 de
- * ouros), a mão vale 2 e os pedidos valem 4, 8, 10 e 12. Mão de dez: quem tem 10 decide se joga (vale 4, sem
+ * ouros), a mão vale 2 e os pedidos (truco, seis, dez e doze) valem 4, 6, 10 e 12. Mão de dez: quem tem 10 decide se joga (vale 4, sem
  * truco) ou corre (o outro marca 2). Os dois com 10: mão de ferro, cada um joga sem ver as próprias cartas.
  *
  * Truco gaudério (regulamento do truco cego da CBTG): partida a 24, ordem espanhola das cartas (`FORCA_GAUDERIO`),
@@ -40,13 +40,15 @@ export const NOME_NAIPE_TRUCO: Record<NaipeTruco, string> = { oros: 'ouros', cop
 /** Valores da mão (do normal ao último pedido), nome dos pedidos, pontos da partida e da mão de onze ou de dez. */
 export const VARIANTES: Record<VarianteTruco, { nome: string; meta: number; valores: number[]; pedidos: string[]; especial: { em: number; nome: string; vale: number; corre: number } | null }> = {
   paulista: { nome: 'Paulista', meta: 12, valores: [1, 3, 6, 9, 12], pedidos: ['Truco', 'Seis', 'Nove', 'Doze'], especial: { em: 11, nome: 'Mão de onze', vale: 3, corre: 1 } },
-  mineiro: { nome: 'Mineiro', meta: 12, valores: [2, 4, 8, 10, 12], pedidos: ['Truco', 'Seis', 'Nove', 'Doze'], especial: { em: 10, nome: 'Mão de dez', vale: 4, corre: 2 } },
+  mineiro: { nome: 'Mineiro', meta: 12, valores: [2, 4, 6, 10, 12], pedidos: ['Truco', 'Seis', 'Dez', 'Doze'], especial: { em: 10, nome: 'Mão de dez', vale: 4, corre: 2 } },
   gauderio: { nome: 'Gaudério', meta: 24, valores: [1, 2, 3, 4], pedidos: ['Truco', 'Retruco', 'Vale quatro'], especial: null },
 };
 type ComVariante = { variante?: VarianteTruco };
 export const varianteDe = (e: ComVariante): VarianteTruco => e.variante ?? 'paulista';
 export const regrasDe = (e: ComVariante) => VARIANTES[varianteDe(e)];
-export const nomePedido = (e: ComVariante, valor: number) => regrasDe(e).pedidos[regrasDe(e).valores.indexOf(valor) - 1] ?? '';
+/** Degrau do valor (0: a mão sem pedido). Uma mão mineira guardada antes da 0.37, com o seis valendo 8, continua no degrau do seis. */
+const degrauDe = (e: ComVariante, valor: number) => regrasDe(e).valores.filter((v) => v <= valor).length - 1;
+export const nomePedido = (e: ComVariante, valor: number) => regrasDe(e).pedidos[degrauDe(e, valor) - 1] ?? '';
 /** Truco mineiro: manilhas fixas. */
 const MANILHAS_MINEIRO: [NaipeTruco, number][] = [['oros', 7], ['espadas', 1], ['copas', 7], ['bastos', 4]];
 /** Truco gaudério: as quatro cartas de cima, e as outras pelo número. */
@@ -134,7 +136,7 @@ export function forca(c: CartaTruco, manilha: number, variante: VarianteTruco = 
 export const forcaJogada = (j: Jogada, manilha: number, variante?: VarianteTruco) => (j.coberta ? -1 : forca(j.carta, manilha, variante));
 /** Carta coberta só da segunda rodada em diante, e nunca no gaudério. */
 export const podeCobrir = (e: Pick<EstadoTruco, 'rodadas'> & ComVariante & { ferro?: boolean }) => e.rodadas.length >= 1 && varianteDe(e) !== 'gauderio' && !e.ferro;
-export const proximoValor = (e: ComVariante, v: number): number | null => { const vs = regrasDe(e).valores; return vs[vs.indexOf(v) + 1] ?? null; };
+export const proximoValor = (e: ComVariante, v: number): number | null => regrasDe(e).valores.find((x) => x > v) ?? null;
 
 export function baralhoEspanhol(): CartaTruco[] {
   return NAIPES_TRUCO.flatMap((n) => ORDEM_TRUCO.map((v) => ({ n, v })));
@@ -445,7 +447,7 @@ export function jogadaTruco(e: EstadoTruco, assento: number, nivel: NivelTruco, 
   if (e.onze) return { tipo: 'onze', joga: confianca > (nivel === 'dificil' ? 0.5 : 0.42) };
   if (e.pedido) {
     if (confianca > 0.78 && proximoValor(e, e.pedido.valor) && nivel !== 'facil') return { tipo: 'aumentar' };
-    const degrau = regrasDe(e).valores.indexOf(e.pedido.valor);
+    const degrau = degrauDe(e, e.pedido.valor);
     const limite = degrau >= 3 ? 0.62 : degrau === 2 ? 0.55 : 0.45;
     return confianca > limite || (nivel === 'facil' && r < 0.3) ? { tipo: 'aceitar' } : { tipo: 'correr' };
   }

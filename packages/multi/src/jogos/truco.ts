@@ -9,7 +9,7 @@ import { recusar, type JogoMulti } from '../contrato.ts';
 export const trucoMulti: JogoMulti<EstadoTruco, AcaoTruco, Record<string, string>, VisaoTruco> = {
   id: 'truco',
   nome: 'Truco',
-  versao: 2,
+  versao: 3,
   min: 2,
   max: 4,
   quantidades: [2, 4],
