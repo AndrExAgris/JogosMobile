@@ -292,9 +292,9 @@ A cada marco: testes dos núcleos passando, APK gerado no CI e um release para o
 
 Revisão geral para publicar feita em 22/12/2026 (v0.32.0; tag `pre-limpeza` marca o ponto de antes), a segunda rodada no mesmo dia (v0.33.0: Svelte 5.63 sem sintaxe obsoleta, Caça-palavras, Conexões revisto, vários jogadores num aparelho e computador na sala, Vitest 5 e Capacitor 9) e a terceira (v0.34.0: Caça-palavras e Conexões mais difíceis, quebra de linha pela largura da tela, mesa nos jogos a dois de informação aberta, níveis fáceis revistos e textos que saíam da tela no A24). O histórico rodada por rodada está nos commits e nas notas dos releases.
 
-Sessão autônoma de melhorias em 24/12/2026 (v0.35.0; tag `pre-melhorias` marca o ponto de antes): o que mudou em cada jogo, decisões tomadas sem perguntar e sugestões em `PROGRESSO.md`.
+Sessão autônoma de melhorias em 24/12/2026 (v0.35.0; tag `pre-melhorias` marca o ponto de antes): melhorias em todos os jogos. O detalhe está nos commits e nas notas do release.
 
-Rodada de 25/12/2026 (v0.36.0; tag local `antes-rodada-dez-2026` marca o ponto de antes): cinco jogos novos, variantes do Truco e da Canastra, Capitais e Bandeiras num jogo só, prévia antes do jogo e lista de salas na mesma rede. Itens, fontes das regras e autocrítica em `PROGRESSO.md`.
+Rodada de 25/12/2026 (v0.36.0; tag local `antes-rodada-dez-2026` marca o ponto de antes): cinco jogos novos, variantes do Truco e da Canastra, Capitais e Bandeiras num jogo só, prévia antes do jogo e lista de salas na mesma rede. Fontes das regras: Truco gaudério, regulamento do Truco Cego da CBTG e pagat.com/put/truco_ar.html; Buraco fechado, jogosdorei.com.br e pagat.com/rummy/buraco.html; Mancala, verbete Kalah da Wikipédia.
 
 - Catálogo: 80 jogos em 11 categorias, mais De 1 a 10 e Cidade Dorme só no multiplayer. Registro em `apps/web/src/jogos/registro.ts`.
 - Jogos unidos (25/12/2026): `apps/web/src/lib/jogos-unidos.ts`. O id do catálogo é `capitais`; cada modo guarda partida e estatísticas na chave de sempre (`capitais` e `descobre-bandeiras`), sem migração, e os ids antigos em favoritos, recentes e links são trocados na leitura.
