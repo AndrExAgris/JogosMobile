@@ -19,15 +19,13 @@
   const COMO = [
     'Ponha uma coroa em cada linha, em cada coluna e em cada região (as áreas separadas pelas bordas grossas).',
     'Duas coroas nunca se encostam, nem na diagonal.',
-    'Toque numa casa para pôr a coroa; toque de novo para trocar por um X (lugar sem coroa); mais uma vez para limpar. Segure numa casa para pôr o X direto (ou tirar) e, sem soltar, arraste para marcar X nas casas por onde o dedo passar.',
+    'Toque numa casa para marcar um X (lugar sem coroa); toque de novo para limpar. Toque e segure para pôr a coroa; segure de novo para tirar.',
     'Travou? A dica marca uma casa e diz o que fazer nela.',
   ];
 
   const coroas = $derived(new Set(s.estado?.coroas ?? []));
   const marcas = $derived(new Set(s.estado?.marcas ?? []));
   const analise = $derived(s.quebra ? analisarRainhas(s.quebra, coroas) : null);
-
-  const podeMarcar = (_i: number) => true;
 
   function escolher(op: string) {
     const n = pers.tamanho(Number(op));
@@ -38,26 +36,21 @@
     });
   }
 
+  /** Tocar descarta a casa (X); numa casa com X, limpa. Tocar numa coroa troca por X. */
   function tocar(i: number) {
-    if (!s.quebra || s.terminou) return;
-    const c = new Set(coroas), m = new Set(marcas);
-    if (c.has(i)) { c.delete(i); m.add(i); }
-    else if (m.has(i)) m.delete(i);
-    else c.add(i);
-    s.mudar({ coroas: [...c], marcas: [...m] });
+    if (!s.quebra || !s.estado || s.terminou) return;
+    const m = new Set(marcas);
+    if (!m.delete(i)) m.add(i);
+    s.mudar({ coroas: [...coroas].filter((x) => x !== i), marcas: [...m] });
   }
 
-  /** Segurar marca a casa (ou tira a marca); arrastando depois, faz o mesmo nas casas por onde o dedo passa. */
-  function segurarCasa(i: number): 'marcar' | 'limpar' | null {
-    if (!s.quebra || !s.estado || s.terminou || coroas.has(i) || !podeMarcar(i)) return null;
-    const modo = marcas.has(i) ? 'limpar' : 'marcar';
-    marcarCasa(i, modo, true);
-    return modo;
-  }
-  function marcarCasa(i: number, modo: 'marcar' | 'limpar', guardar = false) {
-    if (!s.estado || s.terminou || coroas.has(i) || !podeMarcar(i) || marcas.has(i) === (modo === 'marcar')) return;
-    const m = modo === 'marcar' ? [...marcas, i] : [...marcas].filter((x) => x !== i);
-    s.mudar({ ...s.estado, marcas: m }, guardar);
+  /** Tocar e segurar põe a coroa (ou tira a que está lá). Não há arrasto: devolve null. */
+  function segurarCasa(i: number): null {
+    if (!s.quebra || !s.estado || s.terminou) return null;
+    const c = new Set(coroas);
+    if (!c.delete(i)) c.add(i);
+    s.mudar({ coroas: [...c], marcas: [...marcas].filter((x) => x !== i) });
+    return null;
   }
 
   // Linhas simples entre regiões diferentes, desenhadas por cima da grade.
@@ -101,7 +94,7 @@
     {const q = $derived(s.quebra)}
     <Status texto={dica.texto} />
     <div class="ja-centro">
-      <div class="ja-grade ja-rainhas ja-gestos" style="--ja-colunas:{q.n}" {@attach gestosGrade({ segurar: segurarCasa, arrastar: marcarCasa })}>
+      <div class="ja-grade ja-rainhas ja-gestos" style="--ja-colunas:{q.n}" {@attach gestosGrade({ segurar: segurarCasa })}>
         {#each q.regioes as r, i (i)}
           <button
             type="button"
