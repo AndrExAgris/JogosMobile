@@ -328,7 +328,12 @@ body { overscroll-behavior: none; overflow-wrap: break-word; }
 .ja-marca-x { color: var(--texto-2); display: grid; }
 
 /* Akari */
-.ja-grade-casa[data-acesa] { background: color-mix(in oklab, var(--primaria) 22%, var(--fundo)); }
+/* Casa iluminada: a cor de destaque clareada, para parecer luz acesa em qualquer fundo; o que fica em cima é escuro. */
+.ja-grade-casa[data-acesa] { background: color-mix(in oklab, var(--primaria) 62%, var(--ja-branca)); background: oklch(from var(--primaria) 0.79 0.17 calc(h + 14)); color: var(--ja-preta); }
+.ja-grade-casa[data-acesa] .ja-icone-primaria { color: var(--ja-preta); }
+.ja-grade-casa[data-acesa]:has(.ja-erro-icone) { background: var(--erro); }
+.ja-grade-casa[data-acesa] .ja-erro-icone { color: var(--erro-sobre); }
+.ja-grade-casa[data-acesa] .ja-marca-ponto { background: var(--ja-preta); }
 .ja-parede { background: var(--texto); color: var(--fundo); cursor: default; }
 /* Parede numerada: vermelha quando já não tem como ficar certa (lâmpadas demais ou lugares de menos), verde quando
    tem exatamente as lâmpadas certas. O sublinhado do erro mantém o estado sem depender só da cor. */
