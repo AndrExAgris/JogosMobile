@@ -21,7 +21,7 @@
   const OPCOES = [{ id: 'classico', titulo: 'Nova partida', descricao: 'Encaixe as peças e feche linhas' }];
   const COMO = [
     'As peças caem no poço. Encaixe-as para completar linhas inteiras, que somem. A partida acaba quando a pilha chega ao topo.',
-    'Dois controles, à escolha no botão embaixo. Gestos: em qualquer lugar da tela de jogo (no poço ou embaixo dele, onde o dedo não cobre nada), arraste para os lados e a peça vai junto, uma coluna por vez; arraste para baixo para descer mais rápido; deslize rápido para baixo e ela cai direto. Um toque curto gira a peça (na metade esquerda para a esquerda, na direita para a direita); deslizar para cima guarda a peça (uma troca por peça).',
+    'Dois controles, à escolha no botão embaixo. Gestos: em qualquer lugar da tela de jogo (no poço ou embaixo dele, onde o dedo não cobre nada), arraste para os lados e a peça vai junto, uma coluna por vez; arraste para baixo para descer mais rápido; deslize rápido para baixo e ela cai direto. Um toque curto gira a peça (na metade esquerda para a esquerda, na direita para a direita); deslizar para cima ou tocar na caixa "Guardada" guarda a peça (uma troca por peça).',
     'Botões: setas para os lados e para baixo (segurar repete, como num controle), girar para cada lado, Cair e Guardar. No teclado: setas, Z e X para girar, espaço para cair e C para guardar.',
     'A sombra mostra onde a peça vai parar, e as três próximas ficam à direita. Fechar 1, 2, 3 ou 4 linhas de uma vez vale 100, 300, 500 ou 800 pontos, vezes a velocidade. A cada 10 linhas, as peças caem mais rápido.',
   ];
@@ -342,6 +342,7 @@
         <canvas bind:this={lado} aria-label="Peça guardada e próximas peças"></canvas>
         <span style="top: 0">Guardada</span>
         <span style="top: 28.6%">Próximas</span>
+        <button class="ja-despenca-guarda" type="button" tabindex="-1" aria-label="Guardar a peça" onpointerdown={(e) => segurarBotao(e, acao.guardar, false)}></button>
       </div>
       <span class="ja-despenca-recorde">Recorde<br />{Math.max(recorde, placar.pontos).toLocaleString('pt-BR')}</span>
       </div>
