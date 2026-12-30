@@ -882,6 +882,8 @@ button.ja-termo-letra { cursor: pointer; -webkit-tap-highlight-color: transparen
 .ja-roda-letra { position: absolute; width: 56px; height: 56px; transform: translate(-50%, -50%); border-radius: var(--raio-total); border: 0; background: var(--superficie-elevada); box-shadow: var(--sombra-relevo); color: var(--texto); font: 700 24px/1 var(--font-interface); text-transform: uppercase; cursor: pointer; pointer-events: none; z-index: 1; }
 .ja-roda-letra[data-usada] { background: var(--primaria); color: var(--primaria-sobre); }
 .ja-cruzadas { --lado-max: min(calc(100vw - 2 * var(--grade-margem-compacta)), 560px); background: transparent; border-color: transparent; }
+/* No computador a janela é larga e baixa: a grade cabe na altura, com a barra da dica à vista. */
+@media (min-width: 840px) and (min-height: 560px) { .ja-cruzadas { --casa: min(calc(var(--lado-max) / var(--ja-colunas)), 52px, max(24px, calc((100dvh - 250px) / var(--ja-linhas)))); } }
 .ja-cruz-vazia { background: transparent; }
 .ja-cruz-vazia[data-preta] { background: var(--ja-preta); box-shadow: 0 0 0 1px var(--borda-controle); }
 .ja-botao-alternar[aria-pressed="true"] { background: var(--secundaria-fundo); color: var(--secundaria-texto); border-color: var(--secundaria); }
@@ -914,6 +916,8 @@ button.ja-termo-letra { cursor: pointer; -webkit-tap-highlight-color: transparen
 :root[data-teclado] .ja-cruz-lista { display: none; }
 :root[data-teclado] .ja-jogo:has(.ja-cruzadas) > .ja-painel-teclado { margin-top: 0; }
 .ja-cruz-lista { padding-inline: var(--grade-margem-compacta); color: var(--texto-2); font: 400 14px/20px var(--font-interface); max-width: 560px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+.ja-cruz-ir[data-cheia] { color: var(--texto-desabilitado); }
+.ja-cruz-lista summary small { margin-left: var(--e-2); font-weight: 400; color: var(--texto-2); }
 .ja-cruz-lista summary { cursor: pointer; color: var(--texto); font-weight: 600; min-height: 44px; display: flex; align-items: center; }
 
 /* Conhecimento */

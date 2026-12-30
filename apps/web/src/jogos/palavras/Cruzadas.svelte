@@ -52,7 +52,7 @@
   const PARAM: Record<string, [number, number, number]> = { p: [8, 9, 6000], m: [14, 12, 9000], g: [20, 13, 12000] };
   const COMO = [
     'Preencha a grade com as respostas das dicas. Respostas sem acento nem cedilha.',
-    'Toque numa casa para escolher a palavra (toque de novo para trocar entre horizontal e vertical) e digite no teclado do celular (ele abre ao tocar numa casa). A dica da palavra escolhida aparece acima do teclado; as setas dos lados dela (ou o Enter do teclado) passam para a palavra anterior ou a próxima, em ordem de número.',
+    'Toque numa casa para escolher a palavra (toque de novo para trocar entre horizontal e vertical) e digite no teclado do celular (ele abre ao tocar numa casa). A dica da palavra escolhida aparece acima do teclado; as setas dos lados dela (ou o Enter do teclado) passam para a palavra anterior ou a próxima, em ordem de número. No computador, as setas do teclado andam pela grade e o Tab passa para a próxima palavra.',
     'Travou? O botão da lâmpada põe a letra certa na casa escolhida (as reveladas ficam em azul). Na lista de todas as dicas, toque numa para ir até a palavra.',
     'Verificar, no alto, marca as letras erradas enquanto estiver ligado. As grades densas, no estilo de jornal, têm casas pretas e quase toda letra pertence a duas palavras. As dicas vêm do Wikcionário (CC BY-SA).',
   ];
@@ -97,8 +97,16 @@
         if (sol.has(`${px},${py}`)) { delete letras[`${px},${py}`]; sel = { ...sel, x: px, y: py }; }
       }
     } else {
+      const vazia = !letras[k];
       letras[k] = l;
-      const nx = sel.x + (e.horizontal ? 1 : 0), ny = sel.y + (e.horizontal ? 0 : 1);
+      const dx = e.horizontal ? 1 : 0, dy = e.horizontal ? 0 : 1;
+      let nx = sel.x + dx, ny = sel.y + dy;
+      // Escrevendo numa casa vazia, pula as que já têm letra (de uma palavra que cruza); corrigindo, anda uma por vez.
+      if (vazia) {
+        let px = nx, py = ny;
+        while (naEntradaPos(e, px, py) && letras[`${px},${py}`]) { px += dx; py += dy; }
+        if (naEntradaPos(e, px, py)) { nx = px; ny = py; }
+      }
       if (sol.has(`${nx},${ny}`) && naEntradaPos(e, nx, ny)) sel = { ...sel, x: nx, y: ny, horizontal: e.horizontal };
     }
     const cheiaAntes = gradeCheia(s.estado.letras);
@@ -149,13 +157,37 @@
     entrada?.encerrar();
   }
   const naEntradaPos = (e: Entrada, x: number, y: number) => (e.horizontal ? y === e.y && x < e.x + e.palavra.length : x === e.x && y < e.y + e.palavra.length);
+  /** Seta: na outra direção, primeiro vira a palavra; na mesma, vai para a próxima casa daquele lado. */
+  function andar(dx: number, dy: number) {
+    if (!sel || !s.quebra) return;
+    const horizontal = dx !== 0, { x, y } = sel;
+    if (sel.horizontal !== horizontal && s.quebra.entradas.some((e) => e.horizontal === horizontal && naEntradaPos(e, x, y) && (horizontal ? x >= e.x : y >= e.y))) {
+      sel = { ...sel, horizontal };
+      return;
+    }
+    let nx = x + dx, ny = y + dy;
+    while (nx >= 0 && ny >= 0 && nx < s.quebra.largura && ny < s.quebra.altura) {
+      if (sol.has(`${nx},${ny}`)) {
+        sel = { x: nx, y: ny, horizontal };
+        if (entradaAtual) sel = { ...sel, horizontal: entradaAtual.horizontal };
+        entrada?.encerrar();
+        return;
+      }
+      nx += dx; ny += dy;
+    }
+  }
+  /** Palavra com todas as casas escritas: fica apagada na lista de dicas. */
+  const cheia = (e: Entrada) => Array.from({ length: e.palavra.length }, (_, k) => (e.horizontal ? `${e.x + k},${e.y}` : `${e.x},${e.y + k}`)).every((k) => s.estado?.letras[k]);
   function aoTeclado(ev: KeyboardEvent) {
+    if (ev.ctrlKey || ev.metaKey || ev.altKey || !s.estado || s.terminou) return;
+    // Setas e Tab valem também com o campo do teclado em foco (no computador, clicar numa casa põe o foco nele).
+    const seta = ({ ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] } as Record<string, [number, number]>)[ev.key];
+    if (seta) { ev.preventDefault(); if (sel) andar(...seta); else irPara(1); return; }
+    if (ev.key === 'Tab' && sel) { ev.preventDefault(); irPara(ev.shiftKey ? -1 : 1); return; }
     // Com o campo do teclado em foco, as letras chegam pelo próprio campo.
-    if (ev.ctrlKey || ev.metaKey || entrada?.focado()) return;
+    if (entrada?.focado()) return;
     if (ev.key === 'Backspace') digitar('apagar');
     else if (ev.key === 'Enter' && sel) { ev.preventDefault(); irPara(1); }
-    else if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') irPara(1);
-    else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') irPara(-1);
     else if (/^[a-zA-Z]$/.test(ev.key)) digitar(ev.key.toLowerCase());
   }
   // A casa escolhida fica à vista, também quando o teclado abre e a tela encolhe.
@@ -220,10 +252,10 @@
       </div>
     {/if}
     <details class="ja-cruz-lista">
-      <summary>Todas as dicas</summary>
+      <summary>Todas as dicas <small>{c.entradas.filter(cheia).length} de {c.entradas.length}</small></summary>
       {#each [true, false] as h (h)}
         <h3 class="ui-subtitulo">{h ? 'Horizontais' : 'Verticais'}</h3>
-        <ol>{#each c.entradas.filter((e) => e.horizontal === h).sort((a, b) => a.numero - b.numero) as e (e.numero + e.palavra)}<li value={e.numero}><button class="ja-cruz-ir" type="button" disabled={!!s.terminou} onclick={() => irParaEntrada(e)}>{e.dica} ({e.palavra.length})</button></li>{/each}</ol>
+        <ol>{#each c.entradas.filter((e) => e.horizontal === h).sort((a, b) => a.numero - b.numero) as e (e.numero + e.palavra)}<li value={e.numero}><button class="ja-cruz-ir" type="button" data-cheia={cheia(e) || undefined} disabled={!!s.terminou} onclick={() => irParaEntrada(e)}>{e.dica} ({e.palavra.length})</button></li>{/each}</ol>
       {/each}
     </details>
   {/if}
