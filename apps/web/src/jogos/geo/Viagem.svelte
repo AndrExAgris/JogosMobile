@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onDestroy, onMount } from 'svelte';
   import { sementeNova } from '@ja/contrato';
-  import { caixa, caminhoFronteiras, pais, sortearViagem, type Pais } from '@ja/geo/paises';
+  import { caminhoFronteiras, enquadrarViagem, pais, sortearViagem, type Pais } from '@ja/geo/paises';
   import { sentir } from '../../lib/sensacao.ts';
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
@@ -35,11 +35,7 @@
   const visao = $derived.by((): [number, number, number, number] => {
     if (!s.quebra) return [-170, -84, 345, 145];
     const c = caminhoFronteiras(s.quebra.de, s.quebra.para) ?? [s.quebra.de, s.quebra.para];
-    const cx = c.map(caixa);
-    const x0 = Math.min(...cx.map((b) => b[0])), y0 = Math.min(...cx.map((b) => b[1]));
-    const x1 = Math.max(...cx.map((b) => b[0] + b[2])), y1 = Math.max(...cx.map((b) => b[1] + b[3]));
-    const m = 6;
-    return [x0 - m, y0 - m, x1 - x0 + 2 * m, y1 - y0 + 2 * m];
+    return enquadrarViagem(c);
   });
 
   function tentar(p: Pais) {

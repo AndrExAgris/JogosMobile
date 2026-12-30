@@ -155,6 +155,36 @@ export function caixa(id: string): [number, number, number, number] {
   return [x0, y0, x1 - x0, y1 - y0];
 }
 
+/** Caixa da parte principal do país: sem territórios do outro lado do mundo (Guiana Francesa, Havaí). */
+function caixaPrincipal(id: string): [number, number, number, number] {
+  const partes = (FORMAS[id] ?? []).map((anel) => {
+    const xs = anel.map(([lo]) => lo), ys = anel.map(([, la]) => -la);
+    return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+  });
+  if (!partes.length) return caixa(id);
+  const maior = partes.reduce((a, b) => ((b[2] - b[0]) * (b[3] - b[1]) > (a[2] - a[0]) * (a[3] - a[1]) ? b : a));
+  const perto = partes.filter((b) => b[0] < maior[2] + 15 && b[2] > maior[0] - 15 && b[1] < maior[3] + 15 && b[3] > maior[1] - 15);
+  const x0 = Math.min(...perto.map((b) => b[0])), y0 = Math.min(...perto.map((b) => b[1]));
+  return [x0, y0, Math.max(...perto.map((b) => b[2])) - x0, Math.max(...perto.map((b) => b[3])) - y0];
+}
+
+/**
+ * Pedaço do mapa para uma viagem: as duas pontas inteiras e, dos países do meio, só o que fica na região
+ * delas. Sem isso, um país enorme no caminho (Rússia) abria o mapa e deixava as pontas minúsculas.
+ */
+export function enquadrarViagem(caminho: string[]): [number, number, number, number] {
+  const unir = (l: [number, number, number, number][]) => {
+    const x0 = Math.min(...l.map((b) => b[0])), y0 = Math.min(...l.map((b) => b[1]));
+    return [x0, y0, Math.max(...l.map((b) => b[0] + b[2])), Math.max(...l.map((b) => b[1] + b[3]))];
+  };
+  const [x0, y0, x1, y1] = unir([caixaPrincipal(caminho[0]), caixaPrincipal(caminho[caminho.length - 1])]);
+  const folga = Math.max(6, 0.15 * Math.max(x1 - x0, y1 - y0));
+  const [mx0, my0, mx1, my1] = unir(caminho.map(caixaPrincipal));
+  const ax = Math.max(mx0, x0 - folga), ay = Math.max(my0, y0 - folga);
+  const m = 3;
+  return [ax - m, ay - m, Math.min(mx1, x1 + folga) - ax + 2 * m, Math.min(my1, y1 + folga) - ay + 2 * m];
+}
+
 export const SETAS = ['↑', '↗', '→', '↘', '↓', '↙', '←', '↖'];
 export const seta = (graus: number) => SETAS[Math.round(graus / 45) % 8];
 const CARDEAIS = ['Norte', 'Nordeste', 'Leste', 'Sudeste', 'Sul', 'Sudoeste', 'Oeste', 'Noroeste'];
