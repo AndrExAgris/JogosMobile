@@ -173,7 +173,7 @@
   {#if q && s.estado}
     <Status texto={dica.texto} />
     <div class="ja-centro">
-      <div class="ja-nonograma" style="--l:{q.largura};--pl:{larguraPistas};--pc:{alturaPistas}" onpointermove={mover} role="grid" aria-label="Nonograma" tabindex="-1">
+      <div class="ja-nonograma" style="--l:{q.largura};--a:{q.altura};--pl:{larguraPistas};--pc:{alturaPistas}" onpointermove={mover} role="grid" aria-label="Nonograma" tabindex="-1">
         <div class="ja-nono-canto"></div>
         <div class="ja-nono-colunas">
           {#each q.colunas as c, x (x)}<div class="ja-nono-pista-col" data-ok={colunaOk(x) || undefined} data-quinta={x % 5 === 4 && x < q.largura - 1 || undefined}>{#each c.length ? c : [0] as v, k (k)}<span>{v}</span>{/each}</div>{/each}
