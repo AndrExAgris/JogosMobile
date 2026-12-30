@@ -7,7 +7,7 @@ vi.mock('./armazenamento.ts', () => ({
   gravar: async (loja: string, chave: string, valor: unknown) => { await new Promise((r) => setTimeout(r, 1)); banco.set(`${loja}/${chave}`, structuredClone(valor)); },
 }));
 
-const { formatarDuracao, formatarTempo, juntarTotais, lerEstatisticas, lerHistorico, registrarHistorico, registrarPartida, resumir } = await import('./estatisticas.ts');
+const { duracaoMedia, sequenciaAtual, formatarDuracao, formatarTempo, juntarTotais, lerEstatisticas, lerHistorico, registrarHistorico, registrarPartida, resumir } = await import('./estatisticas.ts');
 
 beforeEach(() => banco.clear());
 
@@ -45,6 +45,15 @@ describe('registrarPartida', () => {
 });
 
 describe('histórico', () => {
+  it('sequência atual e duração média', () => {
+    const h = (['v', 'd', 'v', 'v'] as const).map((r, i) => ({ t: i, d: i * 1000, r }));
+    expect(sequenciaAtual(h)).toBe(2);
+    expect(sequenciaAtual(h.slice(0, 2))).toBe(0);
+    expect(duracaoMedia(h)).toBe(2000);
+    expect(duracaoMedia(h, true)).toBe(2500);
+    expect(duracaoMedia([])).toBeNull();
+  });
+
   it('guarda uma linha por partida, em fila', async () => {
     await Promise.all([registrarHistorico('velha', 'vitoria', 1000), registrarHistorico('velha', 'derrota', 2000), registrarHistorico('velha', 'empate', 3000)]);
     expect((await lerHistorico('velha')).map((r) => r.r)).toEqual(['v', 'd', 'e']);

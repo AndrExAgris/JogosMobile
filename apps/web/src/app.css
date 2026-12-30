@@ -1862,6 +1862,12 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 .ja-numeros-rapidos small { font: 500 12px/16px var(--font-interface); color: var(--texto-2); }
 .ja-est-linha-mini { width: 36px; flex: none; }
 /* Segurar o cartão do jogo por 1,2 s abre as estatísticas: uma faixa enche por baixo enquanto o dedo está nele. */
+@media (min-width: 840px) { .ja-est-metricas { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); } }
+.ja-est-metricas .metrica-valor small { margin-left: 0.4em; }
+.ja-est-ultimas { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ja-est-ultimas li { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--raio-controle); background: var(--superficie-elevada); color: var(--texto); font: 700 13px/1 var(--font-interface); }
+.ja-est-ultimas li[data-r="v"] { background: var(--sucesso); color: var(--sucesso-sobre); }
+.ja-est-ultimas li[data-r="d"] { background: var(--erro); color: var(--erro-sobre); }
 .cartao-atalho, .atalho, .ja-linha-jogo-abrir { position: relative; }
 .cartao-atalho[data-segurando]::after, .atalho[data-segurando]::after, .ja-linha-jogo-abrir[data-segurando]::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 0; border-radius: 0 2px 2px 0; background: var(--primaria-texto); animation: ja-enchendo 1.2s linear forwards; pointer-events: none; }
 @keyframes ja-enchendo { from { width: 0; } to { width: 100%; } }

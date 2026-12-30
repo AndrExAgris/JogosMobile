@@ -12,7 +12,7 @@
   import Carregando from '../lib/Carregando.svelte';
   import Miniatura from '../jogos/Miniatura.svelte';
   import { acharJogo, grupoDoJogo } from '../jogos/registro.ts';
-  import { formatarDuracao, formatarTempo, lerEstatisticasDoJogo, lerHistoricoDoJogo, resumir, type EstatisticasJogo, type Resumo } from '../lib/estatisticas.ts';
+  import { duracaoMedia, sequenciaAtual, formatarDuracao, formatarTempo, lerEstatisticasDoJogo, lerHistoricoDoJogo, resumir, type EstatisticasJogo, type Registro, type Resumo } from '../lib/estatisticas.ts';
   import { formatarPontos, numerosDoJogo, tipoDoJogo } from '../lib/tipos-jogo.ts';
   import { idAtual } from '../lib/jogos-unidos.ts';
   import { ir } from '../lib/rotas.svelte.ts';
@@ -22,13 +22,13 @@
   let { id: pedido }: { id: string } = $props();
   const id = $derived(idAtual(pedido));
   const jogo = $derived(acharJogo(id));
-  let dados = $state<{ resumo: Resumo; est: EstatisticasJogo } | null>(null);
+  let dados = $state<{ resumo: Resumo; est: EstatisticasJogo; lista: Registro[] } | null>(null);
 
   $effect(() => {
     const atual = id;
     Promise.all([lerHistoricoDoJogo(atual), lerEstatisticasDoJogo(atual)]).then(([h, est]) => {
-      if (atual === id) dados = { resumo: resumir(h), est };
-    }).catch(() => (dados = { resumo: resumir([]), est: {} }));
+      if (atual === id) dados = { resumo: resumir(h), est, lista: h };
+    }).catch(() => (dados = { resumo: resumir([]), est: {}, lista: [] }));
   });
 
   /** Tipo do jogo (22/12/2026): resultado (vitórias), pontos (melhor pontuação) ou tempo (concluídas e melhor tempo). */
@@ -96,6 +96,7 @@
     {:else}
       {const r = $derived(dados.resumo)}
       {const tot = $derived(totais!)}
+      {const media = $derived(duracaoMedia(dados.lista, tipo === 'tempo'))}
       <div class="ja-est-metricas">
         <div class="metrica"><span class="metrica-rotulo"><Icone nome="clock" pequeno />Tempo jogado</span><span class="metrica-valor">{formatarDuracao(r.tempoTotal)}</span></div>
         <div class="metrica"><span class="metrica-rotulo"><Icone nome="device-gamepad-2" pequeno />{tipo === 'tempo' ? 'Concluídas' : 'Partidas'}</span><span class="metrica-valor">{tot.partidas}</span></div>
@@ -106,9 +107,23 @@
         {:else}
           <div class="metrica"><span class="metrica-rotulo"><Icone nome="trophy" pequeno />Vitórias</span><span class="metrica-valor">{tot.vitorias}{#if tot.partidas}<small>{Math.round((100 * tot.vitorias) / tot.partidas)}%</small>{/if}</span></div>
         {/if}
+        {#if tipo === 'resultado'}
+          <div class="metrica"><span class="metrica-rotulo"><Icone nome="flame" pequeno />Vitórias seguidas</span><span class="metrica-valor">{sequenciaAtual(dados.lista)}</span></div>
+        {/if}
+        <div class="metrica"><span class="metrica-rotulo"><Icone nome="hourglass" pequeno />Duração média</span><span class="metrica-valor">{media != null ? formatarTempo(media) : '-'}</span></div>
         <div class="metrica"><span class="metrica-rotulo"><Icone nome="calendar" pequeno />Última partida</span><span class="metrica-valor ja-est-data">{r.ultima ? quando(r.ultima) : '-'}</span></div>
       </div>
 
+      {#if tipo === 'resultado' && dados.lista.length > 1}
+        {const ultimas = $derived(dados.lista.slice(-10))}
+        <section class="ja-est-secao" aria-labelledby="est-ult">
+          <h2 class="grupo-config-titulo" id="est-ult">Últimas partidas</h2>
+          <ol class="ja-est-ultimas">
+            {#each ultimas as x, k (k)}<li data-r={x.r}><span aria-hidden="true">{x.r.toUpperCase()}</span><span class="sr-only">{x.r === 'v' ? 'Vitória' : x.r === 'd' ? 'Derrota' : 'Empate'}</span></li>{/each}
+          </ol>
+          <p class="ui-pequeno texto-2">V vitória, D derrota, E empate. A mais recente fica à direita.</p>
+        </section>
+      {/if}
       {#if tipo === 'resultado' && (r.derrotas || r.empates)}
         <p class="ui-pequeno texto-2">{r.derrotas} {r.derrotas === 1 ? 'derrota' : 'derrotas'}{r.empates ? `, ${r.empates} ${r.empates === 1 ? 'empate' : 'empates'}` : ''}.</p>
       {/if}

@@ -159,6 +159,19 @@ export function resumir(lista: Registro[]): Resumo {
   return res;
 }
 
+/** Vitórias seguidas até a última partida (empate também interrompe). A lista vem em ordem de data. */
+export function sequenciaAtual(lista: Registro[]): number {
+  let n = 0;
+  for (let i = lista.length - 1; i >= 0 && lista[i].r === 'v'; i--) n++;
+  return n;
+}
+
+/** Duração média das partidas; com `soVitorias`, só das vencidas. Partida sem duração não conta. */
+export function duracaoMedia(lista: Registro[], soVitorias = false): number | null {
+  const d = lista.filter((x) => x.d > 0 && (!soVitorias || x.r === 'v')).map((x) => x.d);
+  return d.length ? d.reduce((t, x) => t + x, 0) / d.length : null;
+}
+
 /** Duração longa por extenso curto: "3 h 05 min", "12 min", "40 s". */
 export function formatarDuracao(ms: number): string {
   const s = Math.round(ms / 1000);
