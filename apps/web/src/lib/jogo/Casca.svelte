@@ -102,11 +102,11 @@
 
 <TelaJogo {titulo} {comoJogar} {exemplo} bind:ajudaAberta={ajuda} aoNova={sessao.fase === 'jogo' ? reiniciar : undefined}>
   {#if (sessao.fase === 'retomar' && sessao.pendente) || (sessao.fase === 'escolha' && (!unica || naTelaInicial || sessao.erro))}
-    <Escolha titulo={tituloEscolha} {opcoes} {fonte} aoEscolher={escolherNova} aoComoJogar={() => (ajuda = true)} noPe={antesDaEscolha} extras={depoisDaEscolha} {tituloExtras} {resumoExtras} {opcaoPadrao} {rotuloExtras}>
+    <Escolha titulo={tituloEscolha} {opcoes} {fonte} guardada={sessao.pendente} guardaUltimo={sessao.guardaUltimo} aoEscolher={escolherNova} aoComoJogar={() => (ajuda = true)} noPe={antesDaEscolha} extras={depoisDaEscolha} {tituloExtras} {resumoExtras} {opcaoPadrao} {rotuloExtras}>
       {#snippet antes()}
         {#if sessao.fase === 'retomar' && sessao.pendente}
           <div class="ja-continuar-meio">
-            <button class="botao ja-continuar-partida" type="button" onclick={() => sessao.continuar()}>
+            <button class="botao botao-primario ja-continuar-partida" type="button" onclick={() => sessao.continuar()}>
               <Icone nome="player-play" /><span>Continuar partida</span>
             </button>
             <small>{sessao.pendente.nomeVariante}{semRelogio || !sessao.pendente.tempo ? '' : ` · ${formatarTempo(sessao.pendente.tempo)}`}</small>

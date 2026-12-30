@@ -20,6 +20,8 @@
     aoJogar: () => void;
     /** Há partida guardada: botão de continuar, acima do "Jogar". */
     aoContinuar?: () => void;
+    /** A partida guardada já tem o seu botão no meio da tela: o do pé começa outra e deixa de ser o principal. */
+    haGuardada?: boolean;
     textoJogar?: string;
     desativado?: boolean;
     /** Chave dos dados, quando não é o id do jogo (jogos unidos: o modo escolhido tem os dele). */
@@ -31,7 +33,7 @@
     /** Controles compactos, logo acima do "Jogar". */
     pe?: Snippet;
   }
-  let { aoComoJogar, aoJogar, aoContinuar, textoJogar = 'Jogar', desativado = false, fonte, variante = '', children, pe }: Props = $props();
+  let { aoComoJogar, aoJogar, aoContinuar, haGuardada = !!aoContinuar, textoJogar = 'Jogar', desativado = false, fonte, variante = '', children, pe }: Props = $props();
   const jogo = acharJogo(rota.caminho.replace(/^\/jogo\//, '').split('?')[0]);
 
   let estats = $state<EstatisticasJogo>({});
@@ -98,8 +100,8 @@
     {#if aoContinuar}
       <button data-od-navega class="botao botao-primario ja-botao-alto ja-botao-largo" type="button" onclick={aoContinuar}><Icone nome="player-play" /><span>Continuar a partida</span></button>
     {/if}
-    <button data-od-navega class={['botao ja-botao-jogar', !aoContinuar && 'botao-primario']} type="button" disabled={desativado} onclick={aoJogar}>
-      <Icone nome={aoContinuar ? 'refresh' : 'player-play'} /><span>{aoContinuar ? 'Nova partida' : textoJogar}</span>
+    <button data-od-navega class={['botao ja-botao-jogar', !haGuardada && 'botao-primario']} type="button" disabled={desativado} onclick={aoJogar}>
+      <Icone nome={haGuardada ? 'refresh' : 'player-play'} /><span>{haGuardada ? 'Nova partida' : textoJogar}</span>
     </button>
   </div>
 </div>

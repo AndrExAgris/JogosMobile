@@ -312,11 +312,11 @@
     <small>Cada número diz quantas minas há nas oito casas em volta. Aqui, a única casa fechada em volta dos 1 é a do meio: ali tem uma mina.</small>
   {/snippet}
   {#if (fase === 'retomar' && estado) || fase === 'escolha'}
-    <Escolha titulo="Nível" opcoes={opcoes} aoEscolher={escolher} aoComoJogar={() => (ajuda = true)} tituloExtras="Personalizado" resumoExtras={usarPersonalizado ? `${campos.largura} × ${campos.altura}, ${campos.minas} minas` : 'Desligado'}>
+    <Escolha titulo="Nível" guardada={fase === 'retomar' && estado ? { nomeVariante: nomeVariante(), tempo: relogio.ms } : null} opcoes={opcoes} aoEscolher={escolher} aoComoJogar={() => (ajuda = true)} tituloExtras="Personalizado" resumoExtras={usarPersonalizado ? `${campos.largura} × ${campos.altura}, ${campos.minas} minas` : 'Desligado'}>
       {#snippet antes()}
         {#if fase === 'retomar' && estado}
           <div class="ja-continuar-meio">
-            <button class="botao ja-continuar-partida" type="button" onclick={continuar}><Icone nome="player-play" /><span>Continuar partida</span></button>
+            <button class="botao botao-primario ja-continuar-partida" type="button" onclick={continuar}><Icone nome="player-play" /><span>Continuar partida</span></button>
             <small>{nomeVariante()} · {formatarTempo(relogio.ms)}</small>
           </div>
         {/if}

@@ -10,6 +10,7 @@
   import type { Opcao } from './tipos.ts';
   import Dialogo from './Dialogo.svelte';
   import PreJogo from './PreJogo.svelte';
+  import { formatarTempo } from '../estatisticas.ts';
   import { rota } from '../rotas.svelte.ts';
   import { acharJogo } from '../../jogos/registro.ts';
 
@@ -23,6 +24,10 @@
     aoComoJogar?: () => void;
     /** Conteúdo no meio da tela (continuar o jogo anterior, avisos). */
     antes?: Snippet;
+    /** Partida guardada que começar outra descarta. Com tempo de jogo de verdade, pede confirmação. */
+    guardada?: { nomeVariante: string; tempo: number } | null;
+    /** A partida guardada não se perde ao começar outra (vira o "jogo anterior"). */
+    guardaUltimo?: boolean;
     /** Controle compacto do jogo (um segmentado), no pé, logo acima das opções. Recebe a opção marcada. */
     noPe?: Snippet<[string]>;
     /** Opções extras do jogo (listas, interruptores): ficam na folha "Opções". */
@@ -36,7 +41,7 @@
     /** Rótulo (não botão) à esquerda do botão das opções extras: diz como a partida vai ser ("Jogo normal", "2 modificações"). */
     rotuloExtras?: { titulo: string; valor: string };
   }
-  let { titulo = 'Partida', opcoes, fonte, aoEscolher, aoComoJogar, antes, noPe, extras, tituloExtras = 'Opções', resumoExtras = '', opcaoPadrao, rotuloExtras }: Props = $props();
+  let { titulo = 'Partida', opcoes, fonte, aoEscolher, aoComoJogar, antes, guardada = null, guardaUltimo = false, noPe, extras, tituloExtras = 'Opções', resumoExtras = '', opcaoPadrao, rotuloExtras }: Props = $props();
   const id = rota.caminho.replace(/^\/jogo\//, '').split('?')[0];
 
   /*
@@ -78,9 +83,9 @@
 
   // Última escolha guardada (id da opção).
   const CHAVE = `ja-escolha:${id}`;
-  let guardada = '';
-  try { guardada = localStorage.getItem(CHAVE) ?? ''; } catch { /* sem armazenamento */ }
-  let escolhida = $state(guardada);
+  let anterior = '';
+  try { anterior = localStorage.getItem(CHAVE) ?? ''; } catch { /* sem armazenamento */ }
+  let escolhida = $state(anterior);
   // Sem escolha guardada, vem a opção do meio (Médio, quando são Fácil, Médio e Difícil).
   const padrao = $derived.by(() => {
     if (opcaoPadrao && opcoes.some((o) => o.id === opcaoPadrao)) return opcaoPadrao;
@@ -103,6 +108,13 @@
     } else escolhida = m.id;
     folha = '';
   }
+  /** Menos que isto não é partida que faça falta: começa outra sem perguntar. */
+  const TEMPO_QUE_CONTA = 10_000;
+  let confirmar = $state(false);
+  function pedirJogar() {
+    if (guardada && !guardaUltimo && guardada.tempo >= TEMPO_QUE_CONTA) confirmar = true;
+    else jogar();
+  }
   function jogar() {
     try { localStorage.setItem(CHAVE, valida); } catch { /* sem armazenamento */ }
     aoEscolher(valida);
@@ -110,7 +122,7 @@
 
 </script>
 
-<PreJogo {fonte} {aoComoJogar} aoJogar={jogar} desativado={!valida} variante={valida}>
+<PreJogo {fonte} {aoComoJogar} aoJogar={pedirJogar} haGuardada={!!guardada} desativado={!valida} variante={valida}>
   {@render antes?.()}
   {#snippet pe()}
     {@render noPe?.(valida)}
@@ -171,3 +183,10 @@
     {/snippet}
   </Dialogo>
 {/if}
+<Dialogo bind:aberto={confirmar} titulo="Começar outra partida?">
+  <p>A partida guardada ({guardada?.nomeVariante}, {formatarTempo(guardada?.tempo ?? 0)}) será descartada.</p>
+  {#snippet acoes()}
+    <button class="botao botao-terciario" type="button" onclick={() => (confirmar = false)}><span>Cancelar</span></button>
+    <button class="botao botao-primario" type="button" onclick={() => { confirmar = false; jogar(); }}><Icone nome="refresh" /><span>Nova partida</span></button>
+  {/snippet}
+</Dialogo>
