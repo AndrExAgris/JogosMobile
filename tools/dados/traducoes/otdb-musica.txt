@@ -106,3 +106,8 @@ otdb:1ad88b6793|3|Qual álbum do Pink Floyd também virou filme?|The Wall|The Da
 otdb:27dbcb43fc|5|Slash, do Guns N' Roses, é famoso por tocar qual guitarra?|Gibson Les Paul|Fender Stratocaster|Fender Telecaster|Gretsch Falcon
 otdb:f1094ac8c7|4|Quem é o vocalista do Arctic Monkeys?|Alex Turner|Jamie Cook|Matt Helders|Nick O'Malley
 otdb:22582aa2d6|4|Qual destes NÃO é um instrumento de sopro de madeira?|Trombone|Oboé|Clarinete|Fagote
+@categoria artes
+@tema musica
+otdb:aa8e1bd888|3|O DJ Marshmello toca com um balde na cabeça em forma de quê?|Marshmallow|Abóbora|Capacete de astronauta|Cabeça de robô
+otdb:5b94545076|5|O baterista do Def Leppard continuou na banda depois de perder o quê?|Um braço|A visão|Uma perna|A audição
+otdb:8bea8888bb|3|Qual DJ sueco fez "Wake Me Up" e "Levels"?|Avicii|David Guetta|Calvin Harris|Tiësto

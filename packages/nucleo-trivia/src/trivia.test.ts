@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import initSqlJs from 'sql.js';
-import { CATEGORIAS, aleatorioDaRodada as rodada, chave, daLinha, quantasNaCategoria as quantas, sortearNivel as nivel, sortearPergunta as sortear, type LinhaBanco, type Pergunta } from './perguntas/index.ts';
+import { CATEGORIAS, aleatorioDaRodada as rodada, chave, daLinha, familia, quantasNaCategoria as quantas, sortearNivel as nivel, sortearPergunta as sortear, type LinhaBanco, type Pergunta } from './perguntas/index.ts';
 import paises from '../../../data/paises/paises.json';
 import { FILMES, LISTAS, filmesDaLista, pistas, sortearFilme, sugerirFilmes } from './filme/index.ts';
 
@@ -65,6 +65,12 @@ describe('banco variado', () => {
     for (let i = 0; i < 40; i++) cats.add(sortearPergunta('Variedades', [], aleatorioDaRodada('mix', i))!.c);
     expect(cats.has('Variedades')).toBe(true);
     expect(cats.size).toBeGreaterThan(2);
+  });
+  it('temas com nomes diferentes contam como o mesmo assunto no sorteio', () => {
+    expect(familia('artes:livros')).toBe(familia('livro'));
+    expect(familia('artes:filmes')).toBe(familia('diretor'));
+    expect(familia('ciencia:corpo')).toBe(familia('ciencia:corpo-humano'));
+    expect(familia('ciencia:espaco')).not.toBe(familia('ciencia:animais'));
   });
   it('perguntas com imagem apontam para países da base e não se repetem', () => {
     const ids = new Set((paises as { id: string }[]).map((p) => p.id));

@@ -85,3 +85,240 @@ otqa:3d78e17f17|4|Qual ponte suspensa dos Estados Unidos caiu em 1940 por causa 
 @tema negocios
 otqa:f5fab3dbd3|3|Em 1985, qual refrigerante mudou a fórmula e, depois de meses de reclamações, voltou à receita original?|Coca-Cola|Pepsi|Guaraná Antarctica|Fanta
 otqa:0be253aaeb|2|Levi Strauss ficou rico na corrida do ouro da Califórnia vendendo qual produto?|Calça jeans|Lâmpada|Picareta|Dinamite
+@categoria mundo
+@tema seculo-xx
+otqa:197ac36686|2|Quem foi o último czar da Rússia?|Nicolau II|Pedro, o Grande|Ivan, o Terrível|Alexandre I
+otqa:5468aacb26|4|Como se chama a câmara dos deputados da Rússia?|Duma|Reichstag|Bundestag|Knesset
+otqa:1f02a953ce|3|O revolucionário russo Leon Trotsky foi assassinado em qual país?|México|Rússia|França|Cuba
+otqa:3dc8935071|4|Na Revolução de 1917, qual cidade era a capital da Rússia?|São Petersburgo (Petrogrado)|Moscou|Kiev|Kazan
+otqa:5c88ce02f3|3|A Guerra do Vietnã acabou em 1975 com a tomada de qual cidade?|Saigon|Hanói|Bangcoc|Phnom Penh
+otqa:eb1c290a86|2|Qual líder ficou do lado do Eixo na Segunda Guerra?|Benito Mussolini|Winston Churchill|Charles de Gaulle|Franklin Roosevelt
+otqa:c4f3d35f0b|5|Qual general alemão se rendeu em Stalingrado?|Friedrich Paulus|Erwin Rommel|Heinrich Himmler|Hermann Göring
+otqa:81b641a165|2|Quem governava a União Soviética durante a Segunda Guerra?|Josef Stalin|Vladimir Lenin|Nikita Khrushchov|Mikhail Gorbachev
+otqa:f4a7c4f834|3|Qual tratado, assinado em 1992, criou a União Europeia?|Tratado de Maastricht|Tratado de Versalhes|Tratado de Roma|Tratado de Lisboa
+otqa:73a5d9a31f|5|O búlgaro Georgi Markov foi envenenado em Londres, em 1978, com um golpe de quê?|Guarda-chuva|Caneta|Bengala|Seringa
+otqa:8f239ccaf1|5|A Grande Exposição de Londres, em 1851, foi feita em qual prédio de vidro?|Palácio de Cristal|Big Ben|Torre Eiffel|Palácio de Buckingham
+otqa:1834c19bf7|4|Qual navio argentino foi afundado pelos ingleses na Guerra das Malvinas?|General Belgrano|Graf Spee|Lusitania|Bismarck
+otqa:1efa3cb12d|3|Qual navio de passageiros foi torpedeado pelos alemães em 1915?|Lusitania|Titanic|Britannic|Queen Mary
+otqa:45d74de5dc|5|A Declaração Balfour, de 1917, apoiava a criação de um lar nacional para qual povo?|Os judeus|Os armênios|Os curdos|Os irlandeses
+otqa:1a1e149011|5|Em 2004, terroristas fizeram mais de mil reféns numa escola de qual cidade russa?|Beslan|Moscou|Sochi|Vladivostok
+otqa:88cdbdd744|3|A Nasa foi criada em qual década?|1950|1930|1970|1980
+otqa:4ceb8fabd4|5|Qual evento deu o empurrão final para a guerra de 1969 entre El Salvador e Honduras?|Jogos de futebol das eliminatórias|Um assalto a banco|Um casamento real|Um terremoto
+otqa:3c8eeb4e74|3|Qual pandemia matou dezenas de milhões de pessoas a partir de 1918?|Gripe espanhola|Peste negra|Cólera|Varíola
+otqa:bbec77d4f4|4|O primeiro turista espacial, em 2001, foi o empresário Dennis Tito. Ele viajou para onde?|Estação Espacial Internacional|Lua|Marte|Estação Mir
+otqa:095af784ce|4|Como ficou conhecida a corrida das potências europeias para dividir a África, no fim do século XIX?|Partilha da África|Marcha para o Oeste|Grande Trek|Guerra do Ópio
+otqa:d04d2fde55|4|Qual organização de 1951 foi a semente da União Europeia?|Comunidade Europeia do Carvão e do Aço|Otan|ONU|Pacto de Varsóvia
+otqa:91d8fcf3d4|3|O tratado que criou a União Europeia foi assinado em qual cidade holandesa?|Maastricht|Amsterdã|Roterdã|Haia
+otqa:aa30561077|1|Qual cidade é a capital da Alemanha unificada desde 1990?|Berlim|Bonn|Munique|Frankfurt
+otqa:6e78887942|4|Qual era o objetivo da Operação Leão-Marinho, de Hitler?|Invadir a Inglaterra|Invadir a Rússia|Tomar Paris|Conquistar o Egito
+otqa:d8b91d8e99|4|O homem que atirou no papa João Paulo II, em 1981, era de qual país?|Turquia|Polônia|Irã|Rússia
+otqa:b49d3f4dfb|4|Qual foi o primeiro ônibus espacial a ir ao espaço, em 1981?|Columbia|Challenger|Discovery|Atlantis
+otqa:742fa2f180|2|Quantos anos separam o fim da Primeira Guerra do começo da Segunda?|21|10|35|50
+otqa:b6d63ca0d4|3|Quais eram os apelidos das bombas atômicas jogadas no Japão em 1945?|Little Boy e Fat Man|Tom e Jerry|Romeu e Julieta|Sol e Lua
+otqa:899846845e|1|Qual país foi dividido em Oriental e Ocidental durante a Guerra Fria?|Alemanha|França|Itália|Espanha
+otqa:2218c5b928|4|Qual país se rebelou contra os soviéticos em 1956 e foi invadido?|Hungria|Finlândia|Áustria|Grécia
+otqa:3c36cda77b|4|Qual país foi invadido pelas tropas soviéticas em 1968?|Tchecoslováquia|Iugoslávia|Áustria|Turquia
+otqa:a7084f5d7a|4|Como ficou conhecida a abertura política da Tchecoslováquia em 1968?|Primavera de Praga|Revolução dos Cravos|Primavera Árabe|Outubro Vermelho
+otqa:7711911722|3|Qual aliança militar dos países comunistas foi criada para se opor à Otan?|Pacto de Varsóvia|Tríplice Entente|Liga Árabe|Eixo
+otqa:d8c2d56284|4|O sindicato Solidariedade, de Lech Walesa, surgiu em qual país?|Polônia|Hungria|Romênia|Bulgária
+otqa:f5c6e0edd2|5|Qual líder da Revolução de Veludo, além de presidente, era escritor de teatro?|Václav Havel|Lech Walesa|Boris Yeltsin|Josip Tito
+otqa:9c99034de6|4|Qual destes ditadores morreu por último?|Francisco Franco|Josef Stalin|Benito Mussolini|Adolf Hitler
+otqa:22ef909740|3|Em qual país Che Guevara foi morto?|Bolívia|Cuba|Argentina|México
+otqa:c9d29b0c82|4|Qual imperatriz levou Rasputin para dentro da corte russa?|Alexandra|Catarina, a Grande|Anastásia|Elizabeth
+otqa:d062caf310|2|As duas Guerras do Golfo foram contra qual país?|Iraque|Irã|Kuwait|Afeganistão
+otqa:c37e6cf49d|4|Quem governava a União Soviética na Crise dos Mísseis de Cuba?|Nikita Khrushchov|Josef Stalin|Mikhail Gorbachev|Vladimir Lenin
+otqa:6b96332e8b|4|A invasão soviética do Afeganistão começou em 1979 e durou quantos anos?|Cerca de 9|2|20|30
+otqa:cc9500f5f2|3|Em que mês de 1939 a Alemanha invadiu a Polônia?|Setembro|Janeiro|Maio|Dezembro
+otqa:4991f7247b|3|A Operação Barbarossa foi a invasão alemã de qual país?|União Soviética|França|Inglaterra|Polônia
+otqa:d941158a1a|2|Como se chamava a bomba jogada em Hiroshima?|Little Boy|Fat Man|Enola Gay|Trinity
+otqa:95285210d4|5|Qual marechal soviético comandou a tomada de Berlim?|Georgy Zhukov|Leon Trotsky|Mikhail Kutuzov|Semyon Timoshenko
+otqa:fa21f22a71|1|Quem foi o primeiro homem a pisar na Lua, e em que ano?|Neil Armstrong, em 1969|Yuri Gagarin, em 1961|Buzz Aldrin, em 1972|John Glenn, em 1965
+otqa:6051d89374|3|Qual era o apelido do general alemão Erwin Rommel?|Raposa do Deserto|Lobo do Mar|Águia Negra|Barão Vermelho
+otqa:0b5032528b|3|Em que dia de 1944 foi o Dia D?|6 de junho|7 de setembro|8 de maio|25 de dezembro
+otqa:daedcf3956|2|O desembarque do Dia D foi em qual região da França?|Normandia|Provença|Borgonha|Alsácia
+otqa:83f892c06b|4|Como Yuri Gagarin morreu, em 1968?|Num acidente de avião|Numa missão espacial|De câncer|Num acidente de carro
+otqa:2eae44229d|1|Quem foi a primeira pessoa a ir ao espaço?|Yuri Gagarin|Neil Armstrong|Valentina Tereshkova|John Glenn
+otqa:c0a79381f2|4|Qual batalha de 1942 virou a Guerra do Pacífico a favor dos Estados Unidos?|Midway|Pearl Harbor|Okinawa|Iwo Jima
+otqa:fe7daf34fe|4|Quantos anos durou o Terceiro Reich de Hitler?|12|5|25|40
+otqa:de07a6eb85|4|Quem chefiou o governo francês de Vichy, que colaborou com os nazistas?|Marechal Pétain|Charles de Gaulle|Napoleão III|Georges Clemenceau
+otqa:c60775df2a|5|Quem Stalin indicou como sucessor antes de morrer?|Ninguém|Khrushchov|Trotsky|Lenin
+otqa:8897c2340d|5|O que eram os "órgãos de Stalin" na Segunda Guerra?|Lançadores de foguetes|Tanques|Aviões|Submarinos
+otqa:a46f85c05a|3|Qual cientista alemão criou o foguete V-2 e depois trabalhou para a Nasa?|Wernher von Braun|Albert Einstein|Robert Oppenheimer|Max Planck
+otqa:f80b6c1dcb|2|O Titanic afundou e a Primeira Guerra começou em qual década?|1910|1890|1920|1930
+otqa:bd8c756ede|3|A Índia ficou independente e Israel foi criado em qual década?|1940|1920|1960|1970
+otqa:30a9e92825|3|Em qual década Hitler chegou ao poder na Alemanha?|1930|1910|1920|1940
+otqa:dd9f2a2a7c|3|John Kennedy e Martin Luther King foram assassinados em qual década?|1960|1940|1950|1980
+otqa:92b162c55a|3|Em que ano foi a Crise dos Mísseis de Cuba?|1962|1945|1975|1989
+otqa:764b9410d8|5|Em qual país lutaram australianos e neozelandeses na batalha de Galípoli, em 1915?|Turquia|França|Egito|Grécia
+otqa:c062fd7fed|2|Qual fato deu início à Primeira Guerra, em 1914?|O assassinato do arquiduque Francisco Ferdinando|A invasão da Polônia|O ataque a Pearl Harbor|A Revolução Russa
+otqa:3012392ca9|4|Em que ano Mikhail Gorbachev assumiu o comando da União Soviética?|1985|1953|1975|1995
+otqa:f33473144e|5|Qual general comandou as tropas da ONU no começo da Guerra da Coreia?|Douglas MacArthur|George Patton|Dwight Eisenhower|Colin Powell
+otqa:b5193da7c5|2|Hitler foi líder de qual partido?|Partido Nazista|Partido Comunista|Partido Fascista|Partido Republicano
+otqa:633950cb6c|4|O que a Alemanha e a União Soviética combinaram no pacto de 1939?|Não se atacar e dividir o Leste Europeu|Atacar juntas a Inglaterra|Trocar de território|Criar a ONU
+otqa:dd5d42ecb1|4|Qual foi a maior batalha de tanques da história, em 1943?|Kursk|Stalingrado|Normandia|El Alamein
+otqa:b80bf5ccd1|3|Em qual conferência de 1945 Churchill, Roosevelt e Stalin planejaram o pós-guerra?|Ialta|Viena|Genebra|Versalhes
+otqa:616eef066d|1|Qual organização foi criada em 1945 para manter a paz no mundo?|ONU|Otan|União Europeia|Unesco
+otqa:6f05f365b7|4|Qual batalha de 1916, na França, foi uma das mais sangrentas da Primeira Guerra?|Somme|Waterloo|Normandia|Austerlitz
+otqa:289adf740b|5|Em qual batalha de 1954 os franceses perderam a Indochina?|Dien Bien Phu|Saigon|Argel|Verdun
+otqa:eb1f44a5b6|4|Na Guerra dos Seis Dias, em 1967, Israel lutou contra Egito, Síria e qual outro país?|Jordânia|Turquia|Irã|Líbia
+otqa:7b63bf28ce|5|Antes de voltar ao Afeganistão, Osama bin Laden viveu em qual país africano?|Sudão|Egito|Líbia|Marrocos
+otqa:4f4491d220|4|A Revolta da Páscoa, em 1916, foi contra o domínio britânico em qual país?|Irlanda|Índia|Egito|Canadá
+otqa:7dbd5e63cf|3|Qual paralelo separou as duas Coreias depois da Segunda Guerra?|Paralelo 38|Paralelo 17|Paralelo 49|Paralelo 90
+otqa:1c978a74c6|5|A Operação Husky, de 1943, foi a tomada de qual ilha?|Sicília|Creta|Malta|Córsega
+otqa:172e529d78|3|Quem ganhou o Nobel da Paz de 1989?|Dalai Lama|Nelson Mandela|Madre Teresa|Mikhail Gorbachev
+@tema historia-antiga
+otqa:689d64fd30|4|Qual autor de tragédias gregas é chamado de "pai do teatro trágico"?|Ésquilo|Homero|Aristóteles|Platão
+otqa:0fa95c5726|3|Quem é chamado de "Pai da História"?|Heródoto|Homero|Sócrates|Virgílio
+otqa:9d2fd8db80|3|Quem era o pai de Alexandre, o Grande?|Filipe II da Macedônia|Leônidas|Péricles|Dario III
+otqa:8743148145|2|Qual rei comandou os 300 de Esparta?|Leônidas|Péricles|Aquiles|Menelau
+otqa:b4ddc124d9|4|Como se chamava o cavalo de Alexandre, o Grande?|Bucéfalo|Pégaso|Incitatus|Rocinante
+otqa:73033e5f9b|5|Qual legislador reformou as leis de Atenas e abriu caminho para a democracia?|Sólon|Drácon|Leônidas|Homero
+otqa:3bdc12193f|4|Quem esculpiu o "Discóbolo", o atirador de disco?|Míron|Fídias|Michelangelo|Rodin
+otqa:927939f903|3|Quem esperou 20 anos pela volta de Ulisses?|Penélope|Helena|Circe|Cassandra
+otqa:37584a2e89|5|A Epopeia de Homero sobre a Guerra de Troia se chama Ilíada. Qual outra é dele?|Odisseia|Eneida|Os Lusíadas|Teogonia
+otqa:2aa34b9f5d|3|Qual povo da Mesopotâmia inventou uma das primeiras escritas?|Sumérios|Fenícios|Maias|Vikings
+otqa:390fbd7d26|3|A Pedra de Roseta ajudou a decifrar a escrita de qual povo?|Egípcios|Gregos|Maias|Persas
+otqa:dedb610eaf|4|A civilização minoica, da lenda do Minotauro, surgiu em qual ilha?|Creta|Sicília|Chipre|Malta
+otqa:c165de7eef|5|Qual era a principal religião do Império Persa antigo?|Zoroastrismo|Islamismo|Budismo|Hinduísmo
+otqa:77df55dd77|3|Qual povo do México central falava náuatle?|Astecas|Maias|Incas|Guaranis
+otqa:ff8a1be0ea|1|Segundo a lenda, qual animal amamentou Rômulo e Remo?|Uma loba|Uma ursa|Uma leoa|Uma cabra
+otqa:382eac5886|4|O templo de Abu Simbel foi feito por qual faraó?|Ramsés II|Tutancâmon|Quéops|Cleópatra
+otqa:19e09e9441|5|Qual animal era sagrado para maias e astecas na figura do deus Quetzalcóatl?|Serpente emplumada|Touro|Elefante|Lobo
+otqa:80c72ffdba|3|Qual é a construção mais marcante dos maias?|Pirâmides em degraus|Templos redondos|Pontes em arco|Torres de madeira
+otqa:5d2886f1cd|3|As Guerras Púnicas foram entre Roma e qual cidade?|Cartago|Atenas|Esparta|Tróia
+otqa:302d8e1a29|4|Quem governou Atenas na sua época de ouro?|Péricles|Leônidas|Alexandre|Sócrates
+otqa:18b07f328a|3|Como se chamava a praça principal das cidades gregas?|Ágora|Fórum|Coliseu|Acrópole
+otqa:475db82e97|3|A Batalha de Maratona foi contra qual povo?|Persas|Romanos|Egípcios|Troianos
+otqa:b771ac6824|2|Qual batalha contra os persas deu nome a uma prova olímpica?|Maratona|Salamina|Troia|Termópilas
+otqa:88accbaac5|2|Qual mês tem o nome de Júlio César?|Julho|Agosto|Junho|Janeiro
+otqa:1b4b5bf2fd|2|Qual guerreiro grego só podia ser ferido no calcanhar?|Aquiles|Heitor|Ulisses|Páris
+otqa:6f56a69337|4|O Exército de Terracota guarda o túmulo de quem?|Do primeiro imperador da China|De Gengis Khan|De Confúcio|De Marco Polo
+otqa:3803b4ae66|5|Qual dinastia chinesa sucedeu a Qin e abriu a Rota da Seda?|Han|Ming|Tang|Yuan
+otqa:f86fe18a99|4|Qual neto de Gengis Khan virou imperador da China e recebeu Marco Polo?|Kublai Khan|Átila|Tamerlão|Ögedei
+otqa:d0cf7541d0|4|A Cidade Proibida, em Pequim, foi construída por qual dinastia?|Ming|Han|Qin|Tang
+otqa:0bf6ed47cf|5|Cleópatra era de qual dinastia, de origem grega?|Ptolomaica|Ramessida|Flávia|Seljúcida
+otqa:0a8418419b|3|Conta a lenda que Cleópatra foi levada a Júlio César escondida onde?|Num tapete enrolado|Num barril|Num sarcófago|Num cavalo de madeira
+otqa:942f2c6b2b|4|Cleópatra teve três filhos com qual general romano?|Marco Antônio|Júlio César|Pompeu|Brutus
+otqa:fb4d7344a6|3|Quem escreveu a peça "Antônio e Cleópatra"?|William Shakespeare|Molière|Sófocles|Goethe
+otqa:4e30eba4ab|2|Segundo a tradição, como Cleópatra morreu?|Picada por uma cobra|Afogada no Nilo|Numa batalha|De velhice
+otqa:c2cecdecca|5|Átila, rei dos hunos, dividiu o trono no começo com quem?|O irmão Bleda|O pai|O filho|A esposa
+otqa:baa59b79b6|3|Qual era o apelido de Átila, rei dos hunos?|Flagelo de Deus|Coração de Leão|O Conquistador|O Terrível
+otqa:c473851f33|5|O centro do império de Átila ficava em qual atual país?|Hungria|Mongólia|Alemanha|Turquia
+otqa:c25a804c29|5|O apelido "Calígula", do imperador romano, quer dizer o quê?|Botinha|Pequeno rei|Cabeça quente|Leãozinho
+otqa:1b261043ee|4|Qual imperador romano teria querido fazer do seu cavalo um cônsul?|Calígula|Nero|Augusto|Tito
+otqa:c8af498f61|4|A Batalha das Termópilas, dos 300 de Esparta, foi em que tipo de lugar?|Uma passagem estreita|Uma ilha|Uma planície aberta|Um deserto
+otqa:820dcc5e96|4|Quem traiu os gregos nas Termópilas e mostrou um atalho aos persas?|Efialtes|Páris|Brutus|Judas
+otqa:58d5df211f|4|Depois da queda de Roma, qual império continuou, com capital em Constantinopla?|Império Bizantino|Império Persa|Sacro Império|Império Mongol
+otqa:099b7a8aca|3|Em qual século viveram Júlio César e Cleópatra?|I antes de Cristo|I depois de Cristo|V antes de Cristo|III depois de Cristo
+otqa:4726c0aedd|5|O Partenon, em Atenas, foi feito em homenagem a qual deusa?|Atena|Afrodite|Hera|Ártemis
+otqa:ff678ba597|4|Qual das Sete Maravilhas do Mundo Antigo foi esculpida por Fídias?|A Estátua de Zeus|O Colosso de Rodes|O Farol de Alexandria|O Mausoléu de Halicarnasso
+otqa:a21d4450e7|5|Qual orador grego treinava a fala com pedrinhas na boca?|Demóstenes|Sócrates|Péricles|Arquimedes
+otqa:c299a8a7a9|2|Qual cidade era a grande rival de Atenas?|Esparta|Troia|Corinto|Tebas
+otqa:3efedbce21|3|A Grande Pirâmide de Gizé foi o túmulo de qual faraó?|Quéops|Tutancâmon|Ramsés II|Cleópatra
+otqa:93089612ab|3|As pirâmides de Gizé ficam perto de qual cidade?|Cairo|Alexandria|Luxor|Assuã
+otqa:e1cb6169b3|4|Qual era a altura original da Grande Pirâmide?|Cerca de 147 metros|Cerca de 50 metros|Cerca de 300 metros|Cerca de 500 metros
+otqa:2fafc276f2|1|O que falta no rosto da Esfinge de Gizé?|O nariz|Os olhos|A boca|A testa
+otqa:ecfab25be9|5|Marco Aurélio, imperador de Roma, também ficou famoso como o quê?|Filósofo|Pintor|Médico|Arquiteto
+@tema idade-media-e-moderna
+otqa:a13796ca53|4|Quem escreveu, com Engels, o "Manifesto Comunista"?|Karl Marx|Lenin|Stalin|Che Guevara
+otqa:618361d5f0|3|Qual livro de Karl Marx, de 1867, analisa a economia capitalista?|O Capital|O Príncipe|A Riqueza das Nações|Leviatã
+otqa:be96228b0a|4|Exames em fios de cabelo de Napoleão levantaram a suspeita de envenenamento por qual substância?|Arsênico|Cianeto|Mercúrio|Chumbo
+otqa:2a246a3d81|5|Qual foi o primeiro selo postal do mundo, de 1840?|Penny Black|Olho de Boi|Mauritius Azul|Red Cross
+otqa:248456905f|4|Em 1692, as famosas "bruxas" foram julgadas em qual cidade da América do Norte?|Salem|Nova York|Boston|Quebec
+otqa:23ba1d2ce5|2|Quem começou a Reforma Protestante?|Martinho Lutero|João Calvino|Henrique VIII|Papa Leão X
+otqa:d7c4aa1728|2|Em qual país começou a Revolução Industrial?|Inglaterra|França|Alemanha|Estados Unidos
+otqa:3ac9b0f26e|3|Qual ordem militar das Cruzadas é famosa por lendas sobre o Santo Graal?|Templários|Franciscanos|Jesuítas|Beneditinos
+otqa:d81dacc839|4|Qual navegador comandou a saída da primeira viagem de volta ao mundo, em 1519?|Fernão de Magalhães|Vasco da Gama|Cristóvão Colombo|Américo Vespúcio
+otqa:76b5705d6b|5|Quem liderou a revolta dos escravizados que levou à independência do Haiti?|Toussaint Louverture|Simón Bolívar|Zumbi|José Martí
+otqa:8ace5223b4|3|A Guerra do Ópio, no século XIX, foi entre a China e qual país?|Grã-Bretanha|Japão|Rússia|Portugal
+otqa:96930450fb|4|Qual navio levou os peregrinos ingleses para a América do Norte em 1620?|Mayflower|Santa Maria|Titanic|Endeavour
+otqa:238679e60c|5|Guilherme de Orange, o "Taciturno", liderou a independência de qual país?|Holanda|Bélgica|Escócia|Suécia
+otqa:305e236537|5|Qual batalha de 1805 é considerada a obra-prima de Napoleão?|Austerlitz|Waterloo|Trafalgar|Leipzig
+otqa:2be59a8104|3|Por que a mesa do rei Arthur era redonda?|Para ninguém ficar na cabeceira|Porque era feita de uma roda|Para caber na torre|Para girar com a comida
+otqa:d1d9843ec6|3|Qual era o regime da França antes da Revolução Francesa?|Monarquia absoluta|República|Democracia direta|Parlamentarismo
+otqa:f689e4d8cb|5|Na Guerra da Crimeia, no século XIX, França e Grã-Bretanha lutaram contra quem?|Rússia|Alemanha|Itália|Espanha
+otqa:cceaa7109c|3|Quem foi a primeira esposa de Napoleão?|Josefina|Maria Antonieta|Joana d'Arc|Catarina de Médici
+otqa:86c59606ff|2|Onde Napoleão foi derrotado de vez, em 1815?|Waterloo|Austerlitz|Trafalgar|Moscou
+otqa:eda827660a|3|Qual papa mandou Michelangelo pintar o teto da Capela Sistina?|Júlio II|João Paulo II|Pio XII|Bento XVI
+otqa:c0ba0c354d|5|O Davi de Michelangelo é de mármore. E o Davi de Donatello, feito antes, é de quê?|Bronze|Madeira|Ouro|Barro
+otqa:de2335b82f|3|O que era um feudo na Idade Média?|Terra dada a um vassalo|Um tipo de espada|Um imposto em dinheiro|Uma ordem de cavaleiros
+otqa:0553150de0|2|O que era um servo na Idade Média?|Um camponês preso à terra do senhor|Um cavaleiro rico|Um padre|Um comerciante
+otqa:172a883749|5|Os normandos, que conquistaram a Inglaterra em 1066, descendiam de qual povo?|Vikings|Romanos|Celtas|Hunos
+otqa:dc899e3f1e|3|Qual língua era usada pelos estudiosos de toda a Europa na Idade Média?|Latim|Inglês|Francês|Alemão
+otqa:27e191bd7d|4|Qual dinastia governou a Rússia de 1613 até a revolução de 1917?|Romanov|Habsburgo|Bourbon|Tudor
+otqa:b6c59acf76|4|Qual era a capital da Rússia antes de Pedro, o Grande criar São Petersburgo?|Moscou|Kiev|Novgorod|Kazan
+otqa:a0b6c874c6|3|Quantos anos durou a Guerra dos Cem Anos?|116|100|90|150
+otqa:877ff6a4b9|5|Qual guerra entre as famílias York e Lancaster dividiu a Inglaterra no século XV?|Guerra das Duas Rosas|Guerra dos Cem Anos|Guerra dos Trinta Anos|Guerra Civil Inglesa
+otqa:4651e85cb1|3|A Guerra dos Cem Anos foi entre quais países?|França e Inglaterra|Espanha e Portugal|Alemanha e Rússia|Itália e Áustria
+otqa:867bbdaf3c|5|O último imperador inca, capturado por Pizarro em 1532, era quem?|Atahualpa|Montezuma|Túpac Amaru|Cuauhtémoc
+otqa:718d54646e|2|O calendário que usamos tem o nome de quem?|Do papa Gregório XIII|De Júlio César|Do imperador Augusto|De Galileu
+otqa:fc3d65c735|4|Por que setembro, o nono mês, tem nome de "sete"?|Era o sétimo mês do antigo calendário romano|Tem sete feriados|Foi criado no ano 7|É homenagem a um rei
+otqa:a0bf9674be|5|Quando a França adotou um calendário com semanas de 10 dias?|Na Revolução Francesa|Na Idade Média|Na Segunda Guerra|No reinado de Luís XIV
+otqa:739a5f4c3b|4|O que ajudou a destruir a Invencível Armada espanhola em 1588?|Tempestades|Um terremoto|Uma epidemia|Um motim
+otqa:054353aaee|4|Quem governou a Inglaterra como "Lorde Protetor" depois da execução do rei Carlos I?|Oliver Cromwell|Winston Churchill|Henrique VIII|Guilherme, o Conquistador
+otqa:3930b91487|5|A família real britânica adotou qual sobrenome em 1917, no lugar do nome alemão?|Windsor|Tudor|Stuart|Lancaster
+otqa:4bf80d710c|4|Em quais guerras aconteceram as batalhas de Austerlitz e Waterloo?|Guerras Napoleônicas|Cruzadas|Guerras Púnicas|Guerra dos Cem Anos
+otqa:bd1086de92|4|Em qual revolução houve o período chamado "Terror"?|Francesa|Russa|Industrial|Mexicana
+otqa:c06cc3c16d|4|Catarina, a Grande chegou ao trono da Rússia depois de derrubar quem?|O marido|O pai|O irmão|O filho
+otqa:a63e6ec7f6|5|Qual rei inglês é acusado de sumir com os sobrinhos na Torre de Londres?|Ricardo III|Henrique V|Carlos I|Jorge VI
+otqa:aee032fd81|4|Napoleão III, imperador da França, era o que de Napoleão Bonaparte?|Sobrinho|Filho|Neto|Irmão
+otqa:97fbbe00fa|3|Qual czar modernizou a Rússia e fundou São Petersburgo?|Pedro, o Grande|Ivan, o Terrível|Nicolau II|Alexandre II
+otqa:5c12973053|4|Em qual século viveram Nostradamus e Martinho Lutero?|XVI|XII|XIV|XIX
+otqa:58a5f294fd|3|Em qual século a peste negra matou cerca de um terço da Europa?|XIV|X|XVII|XIX
+otqa:7b0bd5721e|5|Em 1314, os escoceses venceram os ingleses em Bannockburn sob o comando de quem?|Robert the Bruce|William Wallace|Ricardo Coração de Leão|Rob Roy
+otqa:6088e8eb76|4|Quem conquistou a Inglaterra na Batalha de Hastings, em 1066?|Os normandos|Os romanos|Os espanhóis|Os holandeses
+otqa:4d78e8c127|5|Qual rei virou o primeiro soberano da Itália unificada, em 1861?|Vítor Emanuel II|Giuseppe Garibaldi|Umberto I|Napoleão III
+otqa:af69e911a0|4|A Cruz Vermelha nasceu depois que Henry Dunant viu os feridos de qual batalha?|Solferino|Waterloo|Verdun|Lepanto
+otqa:12ee4acf4f|4|O Grande Incêndio de Londres foi em qual século?|XVII|XII|XV|XX
+@categoria sociedade
+@tema personalidades
+otqa:85b774f3f5|3|O apresentador Steve Irwin, o "Caçador de Crocodilos", morreu atacado por qual animal?|Arraia|Crocodilo|Tubarão|Cobra
+otqa:2d59555432|5|Quem a revista Time escolheu como personalidade do ano de 2006?|Você|Barack Obama|Bill Gates|Vladimir Putin
+otqa:ee4d76d44f|5|Qual estilista inglesa popularizou a minissaia nos anos 1960?|Mary Quant|Coco Chanel|Donatella Versace|Vivienne Westwood
+otqa:49aae08ae8|3|Qual estilista lançou o perfume "Nº 5"?|Coco Chanel|Christian Dior|Yves Saint Laurent|Giorgio Armani
+otqa:b2e3c5276a|5|A ovelha Dolly recebeu esse nome em homenagem a quem?|À cantora Dolly Parton|À filha do cientista|A uma boneca|A uma rainha
+otqa:9c2a90868c|5|Qual atriz francesa do século XIX escandalizou por usar calças?|Sarah Bernhardt|Brigitte Bardot|Catherine Deneuve|Edith Piaf
+otqa:b39e7b0762|4|De que cor foi o vestido de noiva da rainha Vitória, que lançou moda?|Branco|Azul|Rosa|Vermelho
+otqa:6bff8de010|3|Qual roupa de trabalho Levi Strauss patenteou em 1873, com rebites de cobre?|Calça jeans|Macacão|Jaleco|Colete
+otqa:b3a2be1772|4|Quem a revista Time escolheu como personalidade do ano de 2007?|Vladimir Putin|Barack Obama|Steve Jobs|Angela Merkel
+otqa:b091afd717|2|Qual ator inglês, nascido em 1989, fez o Harry Potter?|Daniel Radcliffe|Rupert Grint|Tom Holland|Robert Pattinson
+otqa:4607376cb2|3|Qual pintor espanhol, de bigode famoso, morreu em 1989?|Salvador Dalí|Pablo Picasso|Joan Miró|Goya
+@tema costumes
+otqa:2a149caf76|4|Antes de virar enfeite, as joias eram usadas como o quê?|Amuletos|Armas|Remédios|Brinquedos
+otqa:0eeec25835|4|A palavra "samurai" quer dizer o quê?|Aquele que serve|Homem sem medo|Filho do dragão|Senhor da espada
+otqa:0766c4389d|3|O que era o seppuku dos samurais?|Um suicídio ritual|Uma dança|Uma espada curta|Uma cerimônia do chá
+otqa:03766c6c85|2|Em que mês se comemora o Dia Internacional da Mulher?|Março|Maio|Agosto|Outubro
+otqa:b2e1a6f3e0|4|Qual tom de pele era moda entre os nobres da Europa antiga?|Muito pálido|Bronzeado|Dourado|Avermelhado
+@categoria ciencia
+@tema invencoes
+otqa:1993a38293|5|Qual escala de temperatura foi criada primeiro?|Fahrenheit|Celsius|Kelvin|Nasceram juntas
+otqa:b6836b0ceb|3|Samuel Colt ficou famoso por fabricar qual arma?|Revólver|Canhão|Metralhadora|Espingarda
+otqa:cf1c71d2c2|5|A foto mais antiga que se conhece, de cerca de 1826, foi feita por quem?|Joseph Niépce|Irmãos Lumière|Thomas Edison|Robert Capa
+otqa:2148c3ec47|1|Qual ferramenta de bolso, com várias lâminas, tem o nome de um exército?|Canivete suíço|Chave inglesa|Faca de Tramontina|Alicate francês
+otqa:d8866df63e|4|O que Willis Carrier inventou em 1902?|O ar-condicionado moderno|O chuveiro elétrico|A geladeira|O micro-ondas
+otqa:7086072273|4|O que foi patenteado em 1952 e hoje está em quase toda embalagem?|Código de barras|Prazo de validade|Lacre de alumínio|QR Code
+otqa:0022e2d528|3|Qual sistema de fita de vídeo da Sony perdeu a disputa para o VHS?|Betamax|Super 8|Laserdisc|Walkman
+otqa:ea474ba080|4|O telefone, a lâmpada de Edison e o fonógrafo surgiram em qual década?|1870|1820|1900|1930
+otqa:ce42f3ff37|5|A lâmpada de neon foi apresentada em 1910 pelo francês Georges Claude em qual cidade?|Paris|Las Vegas|Londres|Nova York
+otqa:11af2dd921|3|O que é o GPS, criado pelos militares americanos?|Um sistema de localização por satélite|Um tipo de radar de avião|Um telefone sem fio|Um rádio de longo alcance
+otqa:fb2e4ad131|2|Quem patenteou, em 1886, o carro considerado o primeiro automóvel?|Karl Benz|Henry Ford|Enzo Ferrari|Ferdinand Porsche
+otqa:b36d8d4d65|2|O motor a combustão fez disparar a procura por qual recurso?|Petróleo|Carvão|Ouro|Cobre
+otqa:0c6b3e7c88|5|O frisbee surgiu de uma brincadeira de jogar qual objeto?|Forma de torta|Tampa de panela|Chapéu|Disco de vinil
+otqa:cca1ccb9b9|3|O que Benjamin Franklin mostrou ao soltar uma pipa numa tempestade?|Que o raio é eletricidade|Que o vento tem peso|Que a chuva é salgada|Que o som viaja no ar
+otqa:4f97c0e5f6|5|Qual cientista patenteou um modelo de geladeira?|Albert Einstein|Isaac Newton|Marie Curie|Stephen Hawking
+@tema astronomia
+otqa:fc389a6554|3|O cometa Halley passa perto da Terra a cada quantos anos, mais ou menos?|76|10|30|150
+otqa:3a2bf7e087|5|Em qual época geológica vivemos, segundo a classificação oficial?|Holoceno|Jurássico|Pleistoceno|Mioceno
+otqa:8d3a607567|5|Os ictiossauros, da época dos dinossauros, viviam onde?|No mar|No ar|Embaixo da terra|Nas árvores
+@categoria artes
+@tema cinema
+otqa:a2cfa1d30a|2|Qual é o primeiro filme de John Rambo?|Rambo: Programado para Matar|Rocky, um Lutador|Predador|Comando para Matar
+otqa:c97819512d|3|Quem estrelou "Waterworld" e "O Mensageiro"?|Kevin Costner|Mel Gibson|Tom Cruise|Bruce Willis
+otqa:824a85a1f7|2|Qual filme de George Lucas estreou em maio de 1977?|Star Wars|Indiana Jones|E.T.|Tubarão
+otqa:f558fc626d|4|Qual destes filmes levou os cinco Oscars principais: filme, direção, ator, atriz e roteiro?|O Silêncio dos Inocentes|Titanic|Forrest Gump|A Lista de Schindler
+otqa:dbfa550f73|3|Qual personagem mal-humorado da Disney estreou em 1934?|Pato Donald|Pateta|Mickey|Pluto
+otqa:887f0599ea|4|Qual filme com Tom Cruise e Dustin Hoffman ganhou o Oscar em 1989?|Rain Man|Top Gun|Kramer vs. Kramer|Platoon
+@tema livros
+otqa:102f4e51c3|4|Quem escreveu "Mulherzinhas" (também "Adoráveis Mulheres"), de 1868?|Louisa May Alcott|Jane Austen|Virginia Woolf|Agatha Christie
+otqa:c4f88a4999|2|Quem criou o detetive Sherlock Holmes?|Arthur Conan Doyle|Agatha Christie|Edgar Allan Poe|Charles Dickens
+otqa:42ba8ecd80|5|Qual poeta italiano do século XIV, famoso pelos sonetos a Laura, foi pioneiro do Renascimento?|Petrarca|Dante|Boccaccio|Maquiavel

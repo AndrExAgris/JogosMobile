@@ -1,0 +1,121 @@
+# OpenTriviaQA, categoria geography (CC BY-SA 4.0). Traduzido e adaptado.
+@categoria mundo
+@tema geografia
+otqa:32f6430e8b|1|Como se chama a linha imaginária que divide a Terra em norte e sul?|Equador|Greenwich|Trópico de Câncer|Meridiano
+otqa:3ef9605271|2|O que a rosa dos ventos mostra num mapa?|As direções|A altitude|As cidades|O clima
+otqa:5908ea8aaf|3|Em qual oceano fica o ponto mais fundo do mundo?|Pacífico|Atlântico|Índico|Ártico
+otqa:2e99f093bf|5|Tejo, Ebro e Douro são rios que nascem em qual país?|Espanha|Portugal|França|Itália
+otqa:c1c86b1a4b|1|O Monte Fuji fica em qual país?|Japão|China|Coreia do Sul|Tailândia
+otqa:127234b1f6|5|A Caverna de Chauvet, com pinturas de mais de 30 mil anos, fica em qual país?|França|Egito|México|Grécia
+otqa:fc128e92eb|4|Israel e qual outro país têm margens no Mar Morto?|Jordânia|Egito|Turquia|Líbano
+otqa:53bf9b8e4b|4|Quantos quilômetros tem a volta da Terra no equador?|40 mil|10 mil|100 mil|400 mil
+otqa:f6d07a4c67|3|O Mar Cáspio, sem ligação com o oceano, é considerado o maior o quê?|Lago do mundo|Golfo do mundo|Rio do mundo|Deserto do mundo
+otqa:d5eb5f4ae9|3|O Etna é um vulcão de qual país?|Itália|Grécia|Islândia|Espanha
+otqa:876ba8e591|5|O Chimborazo, vulcão mais alto do Equador, fica em qual cordilheira?|Andes|Rochosas|Alpes|Himalaia
+otqa:e276410fbf|5|O ponto mais alto da Espanha, o vulcão Teide, fica em qual ilha?|Tenerife|Ibiza|Maiorca|Sicília
+otqa:bf8395975f|4|Qual mar fica entre a Inglaterra e a Dinamarca?|Mar do Norte|Mar Negro|Mar Báltico|Mar Adriático
+otqa:b2967d97b5|3|"Österreich" é o nome de qual país na própria língua?|Áustria|Austrália|Noruega|Suíça
+otqa:4ccdd751b4|3|Qual ilha é dividida entre gregos e turcos?|Chipre|Creta|Malta|Sicília
+otqa:4e64a6b891|5|Suécia, Finlândia e qual país nórdico fazem parte da União Europeia?|Dinamarca|Noruega|Islândia|Groenlândia
+otqa:97f1141a22|3|Qual destes países europeus tem milhares de ilhas?|Grécia|Bélgica|Áustria|Polônia
+otqa:93b6e4d4c4|3|Qual país europeu tem boa parte do território abaixo do nível do mar?|Holanda|Suíça|Portugal|Itália
+otqa:cdea1e788b|3|Qual país no meio da Europa nunca entrou na União Europeia?|Suíça|Áustria|Bélgica|Alemanha
+otqa:5307f3c2c9|5|Dácia era o nome romano de qual país?|Romênia|Dinamarca|Suíça|Escócia
+otqa:ca8ebad1e1|5|O húngaro é parente de qual destas línguas?|Finlandês|Alemão|Romeno|Russo
+otqa:f82079d6e0|4|Dentro da Itália ficam dois outros países: o Vaticano e qual?|San Marino|Mônaco|Malta|Andorra
+otqa:1c196528d7|3|Napoleão nasceu em qual ilha?|Córsega|Sicília|Elba|Santa Helena
+otqa:6653ca08b4|4|As ruínas da cidade de Troia ficam em qual país?|Turquia|Grécia|Itália|Egito
+otqa:c03964c6af|4|Haile Selassie, venerado pelos rastafáris, foi imperador de qual país?|Etiópia|Jamaica|Egito|Nigéria
+otqa:215b040681|3|Qual cidade da Ásia é também um país?|Singapura|Hong Kong|Bangcoc|Xangai
+otqa:7f6f7243e4|5|A Organização Mundial do Comércio e a da Saúde ficam em qual cidade?|Genebra|Nova York|Bruxelas|Viena
+otqa:13ea9f2e96|1|Por que é fácil boiar no Mar Morto?|A água é muito salgada|A água é gelada|É muito raso|Tem muitas ondas
+otqa:58e528945b|3|Na Bíblia, a mulher de Ló virou o quê?|Estátua de sal|Pedra|Árvore|Pomba
+otqa:f8ff0caa5a|4|A estátua do almirante Nelson fica em qual praça de Londres?|Trafalgar Square|Piccadilly Circus|Hyde Park|Covent Garden
+otqa:2a50487300|2|A Praça da Paz Celestial fica em qual cidade?|Pequim|Tóquio|Seul|Xangai
+otqa:4d23cd2212|2|Em qual praça de Nova York se comemora a virada do ano?|Times Square|Union Square|Central Park|Wall Street
+otqa:a2fad5aa9f|2|A Praça de São Pedro fica em qual lugar?|Vaticano|Veneza|Lisboa|Jerusalém
+otqa:6e196680dd|4|A Grand Place, com tapete de flores, fica em qual cidade?|Bruxelas|Paris|Genebra|Amsterdã
+otqa:20d5cbda6c|3|A Praça de São Marcos, cheia de pombos, fica em qual cidade?|Veneza|Roma|Florença|Milão
+otqa:ca3a7199c8|3|A Praça da Revolução, com o rosto de Che Guevara, fica em qual cidade?|Havana|Caracas|Buenos Aires|Cidade do México
+otqa:58391c787b|4|Vermelho, branco e azul, na horizontal, é a bandeira de qual país?|Holanda|França|Itália|Bélgica
+otqa:3c08b95059|3|Qual ilha é dividida entre uma república e uma parte do Reino Unido?|Irlanda|Islândia|Escócia|Malta
+otqa:f2dc63784e|5|Bornéu é dividida entre Indonésia, Malásia e qual país?|Brunei|Filipinas|Singapura|Tailândia
+otqa:c479d546db|3|Haiti divide uma ilha com qual país?|República Dominicana|Cuba|Jamaica|Porto Rico
+otqa:e49282db15|4|Papua-Nova Guiné divide uma ilha com qual país?|Indonésia|Austrália|Filipinas|Nova Zelândia
+otqa:7d34a9a659|5|Saint Martin, no Caribe, é dividida entre a França e qual país?|Holanda|Espanha|Inglaterra|Dinamarca
+otqa:e476f50990|2|Quanto da Terra é coberto por água?|Mais de dois terços|Metade|Um terço|Um quarto
+otqa:873a18845a|4|Quem deu nome ao oceano Pacífico, por achar as águas calmas?|Fernão de Magalhães|Cristóvão Colombo|Vasco da Gama|James Cook
+otqa:7337793d8c|5|Qual mar não tem praias, só água em volta?|Mar dos Sargaços|Mar Morto|Mar Vermelho|Mar Egeu
+otqa:f352dbc3f7|2|Qual estreito liga o Mediterrâneo ao Atlântico?|Gibraltar|Bering|Magalhães|Bósforo
+otqa:2f0983c695|3|Os uros vivem em ilhas flutuantes feitas de quê?|Junco|Gelo|Madeira|Garrafas
+otqa:7d3401fd66|4|Em que ano as notas de euro começaram a circular?|2002|1990|2010|1985
+otqa:e7b9abe49b|3|Qual montanha é chamada de Sagarmatha no Nepal?|Everest|K2|Kilimanjaro|Fuji
+otqa:2fa88632fc|4|George Everest, que dá nome à montanha, trabalhava com quê?|Fazia mapas|Era alpinista|Era rei|Era pintor
+otqa:8a82724eb1|4|Junko Tabei, primeira mulher a chegar ao topo do Everest, era de qual país?|Japão|China|Nepal|Coreia do Sul
+otqa:3787344032|5|Reinhold Messner subiu o Everest pela primeira vez sem o quê?|Garrafa de oxigênio|Roupa de frio|Mapa|Botas
+otqa:c1e9176f86|1|Qual ilha africana é a terra dos lêmures?|Madagascar|Zanzibar|Cabo Verde|Seicheles
+otqa:32ce219aa0|4|Jacarta, uma das maiores cidades do mundo, fica em qual ilha?|Java|Bali|Sumatra|Bornéu
+otqa:9864d532a3|5|O rio Reno nasce em qual país?|Suíça|Alemanha|França|Holanda
+otqa:07c4118967|5|A ponte Vasco da Gama, uma das mais compridas da Europa, fica em qual cidade?|Lisboa|Porto|Madri|Veneza
+otqa:6c38f92c1f|5|Qual cordilheira corta a Itália de norte a sul?|Apeninos|Pirineus|Cárpatos|Urais
+otqa:054ab0a200|1|O mapa da Itália parece o quê?|Uma bota|Um peixe|Uma mão|Uma estrela
+otqa:f2d1966154|2|Qual é a altura do Everest?|8.849 metros|5.895 metros|10.500 metros|6.961 metros
+otqa:9ffd6fab93|4|No Everest, o que é a "zona da morte"?|A parte acima de 8 mil metros|O acampamento base|Um vale com lobos|Uma caverna
+otqa:0e3100f033|4|Lutécia era o nome romano de qual cidade?|Paris|Londres|Lisboa|Viena
+otqa:b72caad33a|3|Qual capital é chamada de "cidade das cem torres"?|Praga|Berlim|Moscou|Lisboa
+otqa:2580c69c87|3|Bora Bora fica em qual arquipélago francês?|Polinésia|Seicheles|Antilhas|Açores
+otqa:ccf03fe225|2|Casablanca é uma cidade de qual país?|Marrocos|Espanha|Egito|Argélia
+otqa:a2afe1a710|3|Qual país é formado por mais de mil ilhas baixinhas no oceano Índico?|Maldivas|Bahamas|Fiji|Islândia
+otqa:30d784f4e0|3|Os portugueses chamaram qual ilha de Formosa?|Taiwan|Hong Kong|Java|Madagascar
+otqa:aeb8b79c90|5|Nicósia é a capital de qual ilha?|Chipre|Malta|Creta|Córsega
+otqa:2c4e084af9|1|Qual é o ingrediente principal da paella?|Arroz|Batata|Macarrão|Feijão
+otqa:70a794c14b|4|Pablo Picasso criou qual estilo de pintura?|Cubismo|Impressionismo|Barroco|Pop art
+otqa:c4c3f1ef95|4|Annie Taylor, de 63 anos, desceu as Cataratas do Niágara dentro de quê?|Um barril|Um barco|Um caiaque|Uma bola
+otqa:efa29cb0f0|3|As Cataratas do Niágara ficam entre o Canadá e qual país?|Estados Unidos|México|Groenlândia|Rússia
+otqa:ff89cfe2be|5|Áustria e Hungria formaram um império até o fim de qual guerra?|Primeira Guerra Mundial|Segunda Guerra Mundial|Guerra Fria|Guerra dos Cem Anos
+otqa:1b64f5ee3d|4|Liubliana é a capital de qual país?|Eslovênia|Eslováquia|Croácia|Letônia
+otqa:b1f37fd472|2|Qual desenho tem a bandeira da Suíça?|Uma cruz branca|Uma estrela|Uma águia|Um leão
+otqa:b7ac2ce357|3|Qual é a maior cidade da Suíça?|Zurique|Genebra|Berna|Basileia
+otqa:8c526103aa|5|O filósofo Rousseau nasceu em qual cidade?|Genebra|Paris|Londres|Viena
+otqa:0baec26675|2|Qual é a capital da Coreia do Norte?|Pyongyang|Seul|Hanói|Pequim
+otqa:d7bb8ccc72|2|Suécia, Noruega e Dinamarca têm o que em comum na bandeira?|Uma cruz|Uma estrela|Uma lua|Um leão
+otqa:69aef65bb8|2|As casas de Santorini, na Grécia, são de quais cores?|Branco e azul|Amarelo e vermelho|Verde e rosa|Preto e branco
+otqa:2bfe6ed88d|5|O canal de Corinto fica em qual país?|Grécia|Turquia|Itália|Egito
+otqa:9e0ccdf708|5|Qual cidade foi capital do Japão por mais de mil anos?|Quioto|Tóquio|Osaka|Hiroshima
+otqa:175ff77074|3|Como se chama o suicídio ritual dos samurais?|Harakiri|Kamikaze|Bushido|Katana
+otqa:a9645ae6ca|5|As Cataratas do Reno ficam em qual país?|Suíça|Áustria|Dinamarca|Bélgica
+otqa:846ec68d3b|4|Além do malgaxe, qual língua europeia é oficial em Madagascar?|Francês|Português|Alemão|Espanhol
+otqa:ce5955bbdc|4|Madagascar é o maior produtor de qual tempero doce?|Baunilha|Canela|Cravo|Noz-moscada
+otqa:3b6ad70697|5|Papua-Nova Guiné ficou independente de qual país, em 1975?|Austrália|Holanda|Japão|França
+otqa:bf1c7803b6|4|Mais ou menos quantas ilhas tem a Indonésia?|17 mil|170|1.500|100 mil
+otqa:3b10f34efa|3|Qual mar banha o Egito a leste?|Vermelho|Negro|Cáspio|Morto
+otqa:f0e82ae013|3|A ilha de Santorini é o que sobrou de quê?|Um vulcão|Um meteoro|Uma geleira|Um recife
+otqa:f819ff6c1b|5|O reino de Daomé, de guerreiras famosas, ficava em qual país de hoje?|Benin|Egito|Angola|Quênia
+otqa:92a4090c68|4|Os fenícios, grandes navegadores, viviam onde hoje é qual país?|Líbano|Espanha|Iraque|Etiópia
+@tema capitais
+otqa:95afebb315|3|Qual é a capital do Afeganistão?|Cabul|Teerã|Bagdá|Islamabad
+otqa:d9f99269ec|2|Qual é a capital da Austrália?|Camberra|Sydney|Melbourne|Perth
+otqa:2516b054d7|5|Qual é a capital de Madagascar?|Antananarivo|Maputo|Nairóbi|Luanda
+otqa:3966fc18e5|5|Tegucigalpa é a capital de qual país?|Honduras|Guatemala|Nicarágua|Panamá
+otqa:97cefe5b19|3|Qual é a capital do Líbano?|Beirute|Damasco|Amã|Cairo
+otqa:531ec2ac07|3|Katmandu é a capital de qual país?|Nepal|Butão|Tailândia|Mongólia
+otqa:abc616785c|4|Qual é a capital do Marrocos?|Rabat|Casablanca|Marraquexe|Túnis
+otqa:7d36042480|2|Quito é a capital de qual país?|Equador|Peru|Bolívia|Colômbia
+otqa:d4ad93ad23|5|Harare é a capital de qual país?|Zimbábue|Zâmbia|Quênia|Gana
+otqa:63079172c3|3|Nairóbi é a capital de qual país?|Quênia|Nigéria|Tanzânia|Uganda
+otqa:035c3b1124|5|Brazzaville e Kinshasa, separadas por um rio, são capitais de países com qual nome?|Congo|Guiné|Sudão|Níger
+@categoria sociedade
+@tema costumes
+otqa:8fccfcf48c|4|O lederhosen, calça curta de couro com suspensório, é traje de qual região?|Baviera|Escócia|Sicília|Lapônia
+otqa:f34182476c|2|O hijab é o quê?|Um véu que cobre o cabelo|Um sapato|Um cinto|Uma capa de chuva
+otqa:f21dceaaba|4|Os homens da religião sikh usam o que na cabeça?|Turbante|Boina|Coroa|Sombrero
+otqa:82b350d7aa|4|O fez, chapéu vermelho sem aba, era comum em qual país?|Turquia|Escócia|México|Rússia
+otqa:0e1e3efcde|5|Smalahove, prato típico da Noruega, é feito com a cabeça de qual animal?|Ovelha|Peixe|Porco|Rena
+otqa:1242b443f4|4|Quem foi o primeiro presidente da Rússia depois da União Soviética?|Boris Yeltsin|Vladimir Putin|Mikhail Gorbachev|Dmitri Medvedev
+otqa:b6a6608bbb|5|Qual czar mandou construir a colorida Catedral de São Basílio?|Ivan, o Terrível|Pedro, o Grande|Nicolau II|Alexandre III
+otqa:f95bbb8b28|4|O estado da Louisiana, nos Estados Unidos, tem o nome de quem?|Do rei Luís XIV|De uma santa|De um explorador|De uma flor
+otqa:325a20b4e2|4|O surströmming, comida sueca de cheiro fortíssimo, é o quê?|Peixe fermentado|Queijo azul|Repolho cru|Ovo cozido
+otqa:7f4624b6b3|1|Quais são as cores da bandeira do Brasil?|Verde, amarelo, azul e branco|Verde, amarelo e vermelho|Verde e amarelo|Azul e branco
+otqa:aca2d7be57|2|A moqueca é um ensopado de quê?|Peixe|Frango|Carne de sol|Porco
+otqa:5ee8f354da|3|No Rio, onde desfilam as escolas de samba?|Sapucaí|Copacabana|Maracanã|Lapa
+otqa:44db759c94|1|Quais são as cores da bandeira da Suécia?|Azul e amarelo|Vermelho e branco|Verde e branco|Azul e vermelho

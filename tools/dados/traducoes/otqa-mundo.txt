@@ -65,3 +65,409 @@ otqa:bd399a1b24|4|Qual destes NÃO é nome de uma rena do Papai Noel?|Clemente|C
 @tema cinema
 otqa:7615835927|2|Quem interpretou o Grinch no filme "O Grinch" (2000)?|Jim Carrey|Danny DeVito|Eddie Murphy|Robin Williams
 otqa:83af9e720d|5|No filme "A Felicidade Não se Compra" (1946), como se chama o anjo da guarda de George Bailey?|Clarence|Gabriel|Miguel|Samuel
+@categoria mundo
+@tema geografia
+otqa:514a53e074|2|O Salto Ángel, a cachoeira mais alta do mundo, fica em qual país?|Venezuela|Brasil|Canadá|Zimbábue
+otqa:f482dc7ab5|4|Arica, uma das cidades mais secas do mundo, fica em qual país?|Chile|Egito|Austrália|México
+otqa:94bad4a91f|5|O recorde de frio na Terra, quase 90 graus negativos, foi medido na base Vostok. Onde ela fica?|Antártida|Sibéria|Groenlândia|Alasca
+otqa:01d5634291|2|Qual é o lago mais fundo do mundo?|Baikal|Titicaca|Vitória|Superior
+otqa:8f2aeeba35|3|O terremoto mais forte já medido, em 1960, foi em qual país?|Chile|Japão|Indonésia|Turquia
+otqa:87b710f288|4|Qual mar separa o Egito da Arábia Saudita?|Vermelho|Negro|Morto|Cáspio
+otqa:fa3cf43a5a|4|A Baía dos Porcos fica em qual país?|Cuba|México|Panamá|Filipinas
+otqa:52c5cd33f1|5|Qual mar separa a Itália dos Bálcãs?|Adriático|Negro|Báltico|Tirreno
+otqa:9d7db48cd9|3|O Canal de Suez liga o Mar Vermelho a qual mar?|Mediterrâneo|Negro|Cáspio|Arábico
+otqa:c2d9db7461|1|O Triângulo das Bermudas fica em qual oceano?|Atlântico|Pacífico|Índico|Ártico
+otqa:864ee31da4|1|Qual país é cortado por um canal que liga o Atlântico ao Pacífico?|Panamá|Egito|Costa Rica|México
+otqa:85afa0c056|4|Huang He é o nome chinês de qual rio?|Rio Amarelo|Rio Yangtzé|Rio Mekong|Rio Ganges
+otqa:95180bafff|4|O Mar Branco fica em qual país?|Rússia|Noruega|Canadá|Islândia
+otqa:fa5b0fdf16|3|A Groenlândia fica entre quais oceanos?|Ártico e Atlântico|Ártico e Pacífico|Atlântico e Índico|Pacífico e Índico
+otqa:cc457d909f|4|Qual estreito, que corta Istambul, liga o Mar Negro ao Mar de Mármara?|Bósforo|Gibraltar|Bering|Magalhães
+otqa:d74b289000|3|O Mont Blanc, um dos picos mais altos da Europa, fica na fronteira da França com qual país?|Itália|Espanha|Alemanha|Bélgica
+otqa:458495c6c6|4|Em qual destes países dá para ver o sol da meia-noite?|Rússia|Portugal|Grécia|Itália
+otqa:f872b042a1|3|Qual país fica entre a Rússia e a China?|Mongólia|Coreia do Sul|Índia|Nepal
+otqa:e6b93879d8|3|Qual pequeno país fica inteiro dentro da África do Sul?|Lesoto|Botsuana|Namíbia|Moçambique
+otqa:a9b4b34e0b|4|Qual é o único país do Sudeste Asiático sem saída para o mar?|Laos|Camboja|Vietnã|Tailândia
+otqa:849a81e523|4|Ceuta e Melilla, cidades no norte da África, pertencem a qual país?|Espanha|França|Portugal|Itália
+otqa:6a73d75c8f|5|Além de França, Itália, Alemanha e Áustria, qual país faz fronteira com a Suíça?|Liechtenstein|Luxemburgo|Bélgica|Eslovênia
+otqa:88e231d182|5|A Ilha Christmas (Ilha do Natal), no oceano Índico, pertence a qual país?|Austrália|Índia|Reino Unido|Indonésia
+otqa:de86cc3ff0|2|A Ilha de Páscoa fica em qual oceano?|Pacífico|Atlântico|Índico|Ártico
+otqa:503b2800c5|3|O Mar da Galileia, onde Jesus teria andado sobre a água, é na verdade o quê?|Um lago|Um golfo|Um rio|Um oceano
+otqa:274cba865f|3|Qual rio separa Israel da Jordânia e deságua no Mar Morto?|Jordão|Nilo|Eufrates|Tigre
+otqa:f78f73ff9e|3|Qual é o ponto mais baixo da superfície da Terra?|Mar Morto|Vale da Morte|Mar Cáspio|Grand Canyon
+otqa:2299620da9|4|Qual é o maior país do mundo sem saída para o mar?|Cazaquistão|Mongólia|Bolívia|Chade
+otqa:f15ae59f50|3|O nome de qual cordilheira quer dizer "morada da neve"?|Himalaia|Andes|Alpes|Urais
+otqa:a67fe0121d|5|Qual cordilheira fica entre o Mar Negro e o Mar Cáspio?|Cáucaso|Urais|Alpes|Cárpatos
+otqa:95efb2b512|4|Quantos países tem a África?|54|27|38|72
+otqa:a3328c0071|3|Como se chama o supercontinente que juntava todos os continentes?|Pangeia|Atlântida|Oceania|Eurásia
+otqa:1c6cdfe591|4|O nome da Índia vem de qual rio?|Indo|Ganges|Nilo|Eufrates
+otqa:78701cd6ca|2|Qual casa de espetáculos com telhado em forma de velas foi inaugurada em 1973?|Ópera de Sydney|Scala de Milão|Teatro Amazonas|Royal Albert Hall
+otqa:a31bf88d2a|4|A Península Balcânica tem o nome de quê?|De uma cadeia de montanhas|De um rei|De um rio|De um povo
+otqa:fce0b81333|2|A Groenlândia pertence a qual país?|Dinamarca|Canadá|Noruega|Islândia
+otqa:dd0ee42dad|4|Qual é o povo originário da Groenlândia?|Inuítes|Maoris|Vikings|Lapões
+otqa:af54f520a6|5|Uma ponte sobre o rio Oiapoque liga o Brasil a qual território francês?|Guiana Francesa|Martinica|Guadalupe|Polinésia Francesa
+otqa:953720990f|4|Além do maltês, qual é a língua oficial de Malta?|Inglês|Italiano|Francês|Árabe
+otqa:6e3e6a6513|4|A Bolívia não tem mar, mas tem marinha. Onde ela navega?|Lago Titicaca|Rio Amazonas|Lago Poopó|Rio da Prata
+otqa:5678392bcf|2|O nome do Equador vem de quê?|Da linha do equador|De um rei inca|De um vulcão|De uma ave
+otqa:0e3b4d958d|3|As ilhas de Java e Bali fazem parte de qual país?|Indonésia|Filipinas|Malásia|Tailândia
+otqa:bff210aba8|5|Qual rio atravessa Praga?|Moldava|Danúbio|Vístula|Reno
+otqa:c2c3115379|5|O Ucayali, no Peru, é um dos formadores de qual rio?|Amazonas|Paraná|Orinoco|São Francisco
+otqa:086534554e|3|Ibiza, a ilha das festas, fica em qual mar?|Mediterrâneo|Caribe|Báltico|Negro
+otqa:8b2680d558|2|Ibiza pertence a qual país?|Espanha|Itália|Grécia|França
+@tema paises
+otqa:7961c4a0db|4|"Polska" é o nome de qual país na própria língua?|Polônia|Portugal|Finlândia|Eslováquia
+otqa:d2132d95c0|3|"Deutschland" é o nome de qual país na própria língua?|Alemanha|Dinamarca|Holanda|Áustria
+otqa:0fbd8a05fe|4|"Suomi" é o nome de qual país na própria língua?|Finlândia|Suécia|Suíça|Estônia
+otqa:afab0d19ce|4|"Sverige" é o nome de qual país na própria língua?|Suécia|Suíça|Sérvia|Noruega
+otqa:7b9ddb128e|5|"Magyarország" é o nome de qual país na própria língua?|Hungria|Macedônia do Norte|Romênia|Bulgária
+otqa:0a0dd30e04|5|"Hellas" ou "Ellada" é o nome de qual país na própria língua?|Grécia|Irlanda|Holanda|Albânia
+otqa:9ab0e6b035|4|"Hrvatska", que aparece na camisa de um time de futebol xadrez, é qual país?|Croácia|Sérvia|Eslovênia|Hungria
+otqa:a202e6dab3|4|Qual é a capital mais ao norte entre os países independentes?|Reykjavik|Oslo|Moscou|Helsinque
+otqa:fd7e64042e|5|Diz a lenda que Ulisses fundou qual capital europeia?|Lisboa|Roma|Madri|Atenas
+otqa:696bf93b20|5|A Opep, organização dos países exportadores de petróleo, tem sede em qual cidade?|Viena|Riad|Caracas|Dubai
+otqa:22a6bfc3db|4|Qual país africano tem um nome que quer dizer "serra das leoas"?|Serra Leoa|Camarões|Quênia|Nigéria
+otqa:82261f6b73|3|O nome de qual país vem da palavra latina para prata?|Argentina|Chile|Bolívia|México
+otqa:8f577a59e3|4|O nome da China, em chinês, quer dizer o quê?|País do Meio|Terra do Dragão|Grande Muralha|Sol Nascente
+otqa:1d3d1b0874|4|O nome de qual país quer dizer "Rússia branca"?|Belarus|Ucrânia|Letônia|Geórgia
+otqa:041a2b6f8a|5|O nome de qual país africano vem de "terra dos negros", em árabe?|Sudão|Argélia|Egito|Líbia
+otqa:bcfcc23ad4|5|Qual reino alemão, famoso pelo exército, deixou de existir no século XX?|Prússia|Pérsia|Boêmia|Gália
+otqa:389a1de6c9|3|Qual destes países tem uma cor no nome?|Cabo Verde|Costa Rica|Serra Leoa|Granada
+otqa:d6e4192a58|4|Qual cidade era a capital da Alemanha Ocidental?|Bonn|Berlim|Munique|Hamburgo
+otqa:a5d0ccd645|5|Qual destes países foi um dos seis fundadores da atual União Europeia?|Luxemburgo|Lituânia|Letônia|Suíça
+otqa:df007c3ab6|4|Letônia, Estônia e Lituânia ficam na beira de qual mar?|Báltico|Negro|Adriático|do Norte
+otqa:5c591f8de6|4|Qual país da Europa Ocidental faz fronteira com nove países?|Alemanha|França|Itália|Espanha
+otqa:a036d45773|5|Kaliningrado, entre a Polônia e a Lituânia, pertence a qual país?|Rússia|Alemanha|Polônia|Belarus
+otqa:554f878027|4|Como se chamava São Petersburgo nos tempos soviéticos?|Leningrado|Stalingrado|Volgogrado|Petrópolis
+otqa:1abc13b5c0|4|Stalingrado, palco de uma batalha famosa, hoje se chama como?|Volgogrado|São Petersburgo|Moscou|Kaliningrado
+otqa:e42b7efe2c|3|Saigon, no Vietnã, hoje se chama como?|Cidade de Ho Chi Minh|Hanói|Da Nang|Phnom Penh
+otqa:dd6808fdc7|3|Qual cidade foi construída em cima da capital asteca, Tenochtitlán?|Cidade do México|Lima|Bogotá|Guadalajara
+otqa:93e601c1c7|3|Edo é o antigo nome de qual cidade?|Tóquio|Quioto|Seul|Pequim
+otqa:325548b043|4|Quais países têm bandeiras com as mesmas cores em faixas, uma de cabeça para baixo da outra?|Mônaco e Polônia|Itália e Irlanda|Suécia e Finlândia|Áustria e Hungria
+otqa:8803aaa20a|2|A bandeira da Itália é verde, branca e vermelha. E a camisa da seleção?|Azul|Vermelha|Verde|Branca
+otqa:715143971d|3|Qual cor representa a Holanda no esporte, mesmo sem estar na bandeira?|Laranja|Verde|Amarelo|Roxo
+otqa:a460fccb1f|2|Quantas pontas tem a Estrela de Davi, da bandeira de Israel?|6|5|7|8
+otqa:0e3d938b8f|5|Qual destes países é um sultanato?|Omã|Jordânia|Marrocos|Arábia Saudita
+otqa:5cd2ed8358|3|Qual destes países é uma república, sem rei nem rainha?|Itália|Espanha|Suécia|Bélgica
+otqa:f83143a29a|4|Qual país sul-americano tem duas capitais, La Paz e Sucre?|Bolívia|Colômbia|Equador|Paraguai
+otqa:65d1aaa5be|4|Suva é a capital de qual país do Pacífico?|Fiji|Samoa|Tonga|Vanuatu
+otqa:a090937312|3|Em Belém, na Palestina, a Basílica da Natividade marca qual lugar?|Onde Jesus nasceu|Onde Jesus morreu|Onde Moisés nasceu|Onde Davi morreu
+otqa:f6aa048592|2|Quais são as cores da bandeira de Israel?|Azul e branco|Vermelho e branco|Verde e branco|Preto e branco
+otqa:b23229f33d|4|Kampuchea é o antigo nome de qual país?|Camboja|Vietnã|Mianmar|Laos
+otqa:7c215b8bb3|4|As Índias Orientais Holandesas hoje são qual país?|Indonésia|Índia|Malásia|Suriname
+otqa:c38ab7464e|3|Quantos emirados formam os Emirados Árabes Unidos?|7|3|5|12
+otqa:4cc5a244ed|2|Qual capital abriga as principais instituições da União Europeia?|Bruxelas|Paris|Berlim|Roma
+otqa:700f98b2cf|4|Abissínia é o antigo nome de qual país?|Etiópia|Egito|Irã|Turquia
+otqa:f305830adb|4|Além do híndi, qual língua é usada oficialmente pelo governo da Índia?|Inglês|Português|Árabe|Francês
+otqa:32d8319a6e|3|Sião é o antigo nome de qual país?|Tailândia|Vietnã|Camboja|Índia
+otqa:9908c84b26|2|Qual é a principal religião da Tailândia?|Budismo|Islamismo|Hinduísmo|Cristianismo
+otqa:c9ef33fc05|3|Qual destas línguas é a mais falada no dia a dia do Vaticano?|Italiano|Latim|Francês|Alemão
+otqa:183f77fab6|5|Polônia, Hungria e outros oito países entraram na União Europeia em qual ano?|2004|1992|1986|2016
+otqa:83c50be752|3|Quais são as cores da bandeira da Polônia?|Branco e vermelho|Azul e branco|Verde e vermelho|Azul e amarelo
+otqa:63f1e209b1|3|A antiga Mesopotâmia ficava, na maior parte, em qual país de hoje?|Iraque|Egito|Turquia|Grécia
+otqa:0065876e21|5|As Ilhas Faroé pertencem a qual país?|Dinamarca|Reino Unido|Islândia|Portugal
+otqa:76a7af4182|3|Quais são as cores das faixas da bandeira da Índia?|Laranja, branco e verde|Vermelho, branco e azul|Verde, amarelo e azul|Preto, vermelho e dourado
+otqa:c4f4a74ad5|5|Azul, amarelo e vermelho em faixas verticais são as cores da bandeira de qual país?|Romênia|Bulgária|Rússia|Hungria
+otqa:971ace65aa|3|Qual é a língua com mais falantes nativos na Europa?|Russo|Alemão|Inglês|Francês
+otqa:46d0aadb0b|4|A bandeira de qual ilha do Caribe parece a de Cuba com as cores trocadas?|Porto Rico|Jamaica|Barbados|Martinica
+otqa:b8e2e2a1dd|3|Quais animais aparecem na bandeira do México?|Águia e serpente|Onça e jacaré|Touro e galo|Lobo e coruja
+otqa:0e6178d0d4|5|Bujumbura é a maior cidade de qual país africano?|Burundi|Ruanda|Uganda|Malaui
+otqa:fe0b550d0f|4|As ilhas Seicheles, destino de lua de mel, são de qual continente?|África|Ásia|Oceania|América
+otqa:2f14934008|1|Qual país tem a bandeira com uma faixa azul e uma amarela?|Ucrânia|Suécia|Colômbia|Cazaquistão
+otqa:c25dd7b2da|2|Qual país tem a bandeira vermelha com a lua crescente e uma estrela brancas?|Turquia|Marrocos|China|Vietnã
+otqa:23ab8b8d38|4|Qual país tem a bandeira vinho e branca com uma borda serrilhada?|Catar|Letônia|Omã|Líbano
+otqa:4832a494da|3|Qual árvore aparece na bandeira do Líbano?|Cedro|Oliveira|Palmeira|Figueira
+otqa:61fc39fb47|5|Qual país tem na bandeira um sol amarelo com oito raios sobre fundo vermelho?|Macedônia do Norte|Uruguai|Japão|Quirguistão
+otqa:b6e209597f|4|Pristina é a capital de qual território que se separou da Sérvia em 2008?|Kosovo|Montenegro|Bósnia|Croácia
+otqa:75341d5f59|1|Em 1990, quais países se juntaram de novo?|Alemanha Oriental e Ocidental|As duas Coreias|Tchéquia e Eslováquia|Vietnã do Norte e do Sul
+otqa:ed4ee06614|4|Qual instrumento é símbolo da Irlanda e aparece nas moedas do país?|Harpa|Violino|Gaita|Tambor
+otqa:c640290cac|2|Quais são as duas cores principais da bandeira de Portugal?|Verde e vermelho|Azul e branco|Verde e amarelo|Vermelho e branco
+otqa:d41acd374e|1|Qual animal é símbolo da Rússia?|Urso|Lobo|Tigre|Alce
+otqa:64ff864382|2|Qual ave é símbolo da França?|Galo|Pavão|Cisne|Águia
+otqa:d281f85afd|2|A bandeira da Inglaterra é branca com uma cruz de qual cor?|Vermelha|Azul|Preta|Dourada
+otqa:26a676d500|3|Qual flor é símbolo da Inglaterra?|Rosa|Tulipa|Lírio|Margarida
+otqa:be6d069930|4|Qual destes Estados é uma monarquia em que o rei é escolhido por votação?|Vaticano|Mônaco|Espanha|Suécia
+otqa:18edf62365|2|Quais são as cores da bandeira da China?|Vermelho e amarelo|Vermelho e branco|Azul e vermelho|Verde e amarelo
+otqa:7e50bf0c66|4|Qual animal é símbolo de Madagascar?|Lêmure|Canguru|Leão|Zebra
+otqa:7a6732ba00|1|Quais são as cores da bandeira da Alemanha?|Preto, vermelho e amarelo|Azul, branco e vermelho|Verde, branco e vermelho|Vermelho e branco
+otqa:f6e49167a1|4|Qual destes países é uma monarquia absoluta?|Arábia Saudita|Suécia|Japão|Holanda
+otqa:4cb0e260bd|4|Qual arma aparece na bandeira da Arábia Saudita?|Espada|Lança|Arco|Machado
+otqa:c5958a1e83|1|Na Guerra do Paraguai, quem lutou ao lado do Brasil?|Argentina e Uruguai|Chile e Bolívia|Peru e Colômbia|Portugal e Espanha
+otqa:502694b5ee|2|Verde, preto e amarelo são as cores da bandeira de qual país?|Jamaica|Cuba|África do Sul|Etiópia
+otqa:33c662a030|2|Qual é a língua oficial da Jamaica?|Inglês|Espanhol|Francês|Português
+otqa:e943e8e2dd|4|Qual é a religião da maioria em Bali?|Hinduísmo|Islamismo|Cristianismo|Judaísmo
+otqa:4f70ddc26b|5|O raï, ritmo do cantor Khaled, nasceu em qual país?|Argélia|Egito|Turquia|Líbano
+otqa:e5393f7d30|3|Colômbia, Venezuela e qual outro país têm bandeiras amarela, azul e vermelha?|Equador|Peru|Chile|Paraguai
+otqa:fd80ac0663|4|O nome da Venezuela é inspirado em qual cidade?|Veneza|Viena|Valência|Verona
+otqa:c3637c777b|2|Quais são as cores da bandeira do Peru?|Vermelho e branco|Azul e branco|Verde e branco|Amarelo e vermelho
+otqa:da5bf474dc|2|O ceviche, prato famoso do Peru, é feito de quê?|Peixe cru com limão|Carne de porco|Frango frito|Feijão
+otqa:51cacdae34|4|Marrocos tem na bandeira uma estrela de cinco pontas de qual cor?|Verde|Branca|Amarela|Preta
+otqa:9fca10a786|4|Qual país tem o desenho de um templo na bandeira?|Camboja|Tailândia|Índia|Grécia
+otqa:98c46f91ed|5|O hino de qual país se chama "Hatikvah", que quer dizer "a esperança"?|Israel|Turquia|Líbano|Egito
+@tema cidades-e-monumentos
+otqa:8162bb3034|3|Qual das Sete Maravilhas do Mundo Antigo ainda está de pé?|A Grande Pirâmide de Gizé|O Farol de Alexandria|O Colosso de Rodes|Os Jardins Suspensos
+otqa:c3eb216ad1|4|O Colosso de Rodes era a estátua de qual deus grego?|Hélio, o Sol|Zeus|Poseidon|Apolo
+otqa:e8093d6fe9|3|Os Jardins Suspensos ficavam em qual cidade antiga?|Babilônia|Alexandria|Atenas|Cartago
+otqa:660b0f6c8e|5|A palavra "mausoléu" vem do nome de quem?|Do rei Mausolo|De um arquiteto romano|De um faraó|De um papa
+otqa:2ea94fa7be|4|O templo de Borobudur, o maior templo budista do mundo, fica em qual país?|Indonésia|Tailândia|Índia|China
+otqa:d85c0e7183|1|Como se chama a casa feita de blocos de neve?|Iglu|Oca|Cabana|Chalé
+otqa:c096678db2|4|Em qual país surgiram os hotéis-cápsula?|Japão|China|Alemanha|Estados Unidos
+otqa:6e218f9fe4|3|A London Eye, em Londres, é o quê?|Uma roda-gigante|Um telescópio|Uma ponte|Um museu
+otqa:1a3ec2e742|5|Em qual catedral de Londres Charles e Diana se casaram?|São Paulo|Westminster|Canterbury|Notre-Dame
+otqa:64b689865c|3|Em qual cidade está o túmulo de Napoleão?|Paris|Londres|Roma|Santa Helena
+otqa:839aa01848|3|A escultura "Pietà", de Michelangelo, fica em qual lugar?|Basílica de São Pedro|Museu do Louvre|Capela Sistina|Catedral de Milão
+otqa:d94fc38d46|3|A estátua do menino fazendo xixi é símbolo de qual cidade?|Bruxelas|Amsterdã|Paris|Viena
+otqa:388ec746f2|3|O teatro de ópera La Scala fica em qual cidade?|Milão|Roma|Veneza|Nápoles
+otqa:bacb3d5532|3|A estátua original de Davi, de Michelangelo, está em qual cidade?|Florença|Roma|Veneza|Paris
+otqa:e1302d602a|3|O Museu Van Gogh fica em qual cidade?|Amsterdã|Paris|Bruxelas|Berlim
+otqa:7cdcc81ca8|2|A estátua da Pequena Sereia fica em qual cidade?|Copenhague|Estocolmo|Oslo|Amsterdã
+otqa:b15d770e2b|4|Em 1940, mais de 300 mil soldados aliados fugiram pelo mar de qual cidade francesa?|Dunquerque|Marselha|Nice|Bordeaux
+otqa:deee70726d|1|O que a Torre de Pisa tem de diferente?|É inclinada|Não tem porta|É de vidro|Fica dentro da água
+otqa:8d624c66d1|5|A Torre de Pisa foi construída para ser o quê?|A torre do sino de uma catedral|Um farol|Uma prisão|Um palácio
+otqa:6db20be877|4|Por que a Torre de Pisa se inclinou?|O solo era mole demais|Um terremoto|Foi feita assim de propósito|Uma guerra
+otqa:1e7f895b0d|2|Em qual prédio de Nova York o King Kong sobe no filme de 1933?|Empire State|Chrysler|World Trade Center|Flatiron
+otqa:c8fa35b44f|5|Os templos de pedra de Ggantija, mais antigos que as pirâmides, ficam em qual país?|Malta|Irlanda|Grécia|Turquia
+otqa:6004aea583|4|Quantos presidentes estão esculpidos no Monte Rushmore?|4|3|5|7
+otqa:439abd7eb1|3|A Torre de Tóquio foi inspirada em qual construção?|Torre Eiffel|Big Ben|Torre de Pisa|Empire State
+otqa:9d563c3aee|4|O arranha-céu Taipei 101 fica em qual lugar?|Taiwan|Hong Kong|Singapura|Malásia
+otqa:41550f83da|2|As torres gêmeas Petronas ficam em qual cidade?|Kuala Lumpur|Dubai|Xangai|Cingapura
+otqa:e4f45047ae|3|O hotel Burj Al Arab, de Dubai, tem o formato de quê?|Uma vela de barco|Uma palmeira|Um camelo|Uma pirâmide
+otqa:c017cec951|1|Para que foi construída a Muralha da China?|Proteger dos invasores|Segurar enchentes|Marcar estradas|Homenagear um rei
+otqa:09b46d1e2d|4|A maior parte da Muralha da China que vemos hoje foi feita por qual dinastia?|Ming|Han|Qin|Tang
+otqa:0b8ec5e70f|5|O Palio, corrida de cavalos na praça, acontece em qual cidade italiana?|Siena|Florença|Verona|Pisa
+otqa:ac75c4ebb6|4|Guilherme Tell, que acertou uma maçã na cabeça do filho, é herói de qual país?|Suíça|Escócia|Alemanha|Áustria
+otqa:fee803fc26|4|O castelo de Neuschwanstein, que inspirou o da Bela Adormecida da Disney, fica em qual país?|Alemanha|França|Inglaterra|Suíça
+otqa:200e482fc3|4|A Capadócia, famosa pelos passeios de balão, fica em qual país?|Turquia|Grécia|Egito|Marrocos
+otqa:2497ec40b2|5|Qual cidade perto de Lisboa, cheia de palácios, encantou o poeta Lord Byron?|Sintra|Porto|Évora|Faro
+otqa:c317fb57c4|1|Como se chama a residência oficial do presidente do Brasil?|Palácio da Alvorada|Palácio do Itamaraty|Palácio Guanabara|Casa Rosada
+otqa:a7f164cfb2|2|O Taj Mahal é feito principalmente de qual pedra?|Mármore branco|Granito preto|Arenito vermelho|Jade
+otqa:c8f70a703d|2|Quem mora no número 10 da Downing Street, em Londres?|O primeiro-ministro|O rei|O prefeito|O arcebispo
+otqa:459b09081c|4|Quem são os "Beefeaters" de Londres?|Os guardas da Torre de Londres|Os motoristas de táxi|Os cozinheiros do rei|Os sineiros do Big Ben
+otqa:7a2fa6bab8|4|Keukenhof, na Holanda, é famoso por quê?|Jardins de tulipas|Moinhos de vento|Fábricas de queijo|Canais
+otqa:1fbb2c6e45|3|O que Howard Carter descobriu em 1922?|A tumba de Tutancâmon|A Pedra de Roseta|Machu Picchu|O túmulo de Cleópatra
+otqa:3c918789fa|5|O templo de Karnak fica perto de qual cidade egípcia?|Luxor|Cairo|Alexandria|Gizé
+otqa:06e876c303|1|Em qual rio fica a cidade do Cairo?|Nilo|Eufrates|Tigre|Jordão
+otqa:497f16c75a|2|Qual cidade do litoral do Rio de Janeiro ficou famosa depois da visita de Brigitte Bardot?|Búzios|Paraty|Cabo Frio|Angra dos Reis
+otqa:a4c516bd17|3|O GP de Mônaco de Fórmula 1 é corrido onde?|Nas ruas da cidade|Num autódromo|Num aeroporto|No deserto
+otqa:2e7f3ce07a|2|Istambul já teve qual nome?|Constantinopla|Troia|Cartago|Alexandria
+otqa:92631f8a26|3|A Hagia Sophia, em Istambul, foi igreja, mesquita e o que mais?|Museu|Prisão|Palácio|Teatro
+otqa:5308e5679b|3|Qual museu fica no antigo Palácio de Inverno, em São Petersburgo?|Hermitage|Louvre|Prado|Uffizi
+otqa:07fbd759e3|5|A estátua do "Cavaleiro de Bronze", em São Petersburgo, mostra qual czar?|Pedro, o Grande|Ivan, o Terrível|Nicolau II|Alexandre I
+otqa:bfa5aef85c|1|Qual montanha era a morada dos deuses gregos?|Olimpo|Etna|Parnaso|Everest
+otqa:7e0e65eae6|4|Qual cidade murada da Croácia serviu de cenário para "Game of Thrones"?|Dubrovnik|Zagreb|Split|Belgrado
+otqa:585cf68b7c|2|Machu Picchu aparece em qual filme sobre a juventude de Che Guevara?|Diários de Motocicleta|Che|Cidade de Deus|Central do Brasil
+otqa:ef2856e56d|1|Qual estátua brasileira é uma das Novas Sete Maravilhas do Mundo?|Cristo Redentor|Padre Cícero|Os Candangos|Estátua da Liberdade
+otqa:ad6c0689f9|1|Qual é a capital do Ceará?|Fortaleza|Natal|Recife|Teresina
+otqa:9f587aab82|2|Olinda fica em qual estado?|Pernambuco|Bahia|Paraíba|Alagoas
+otqa:9535c54a75|4|Qual é a altura do Burj Khalifa, em Dubai?|828 metros|381 metros|509 metros|1.200 metros
+otqa:5a9d78c411|4|O palácio de Alhambra fica em qual cidade espanhola?|Granada|Sevilha|Madri|Toledo
+otqa:fd5f09b7a6|5|Pablo Picasso nasceu em qual cidade espanhola?|Málaga|Barcelona|Madri|Valência
+otqa:9ac468baf2|3|Qual cidade perto de Tóquio tem o mesmo nome de uma marca de motos?|Kawasaki|Yamaha|Suzuki|Honda
+otqa:b724d47226|5|Os telhados da Cidade Proibida, em Pequim, são de qual cor, reservada ao imperador?|Amarelo|Vermelho|Azul|Verde
+otqa:4b0b7ef2f6|2|Uma das maiores estátuas do mundo, na China, com 128 metros, mostra quem?|Buda|Confúcio|Mao Tsé-Tung|Gengis Khan
+@tema historia
+otqa:366bd8e3a5|4|Qual líder renunciou no Natal de 1991, um dia antes do fim da União Soviética?|Mikhail Gorbachev|Boris Yeltsin|Josef Stalin|Vladimir Putin
+otqa:d3efc1109d|3|No Natal de 1914, soldados inimigos pararam a guerra, cantaram e até jogaram futebol. Eram ingleses e quem mais?|Alemães|Russos|Turcos|Italianos
+otqa:6ba3fa8267|2|Como morreu o filósofo Sócrates?|Bebendo veneno|Numa batalha|Afogado|De velhice
+otqa:38c62e3dec|5|Ensinar fazendo perguntas, até a pessoa achar a resposta, é o método de qual filósofo?|Sócrates|Aristóteles|Platão|Epicuro
+otqa:ff7d4e773a|1|Quantas viagens o Titanic completou?|Nenhuma|Uma|Dez|Três
+otqa:c9de0a77b4|2|Em qual mês de 1912 o Titanic afundou?|Abril|Janeiro|Julho|Dezembro
+otqa:5d3337f66a|5|Qual navio resgatou os sobreviventes do Titanic?|Carpathia|Lusitania|Olympic|Queen Mary
+otqa:f5ed58d6c6|4|Depois de bater no iceberg, quanto tempo o Titanic levou para afundar?|Menos de 3 horas|10 minutos|12 horas|2 dias
+otqa:40c03d8a82|5|Quem comandou a expedição que achou os restos do Titanic, em 1985?|Robert Ballard|James Cameron|Jacques Cousteau|Neil Armstrong
+otqa:15f845c311|4|O Titanic partiu de qual porto da Inglaterra?|Southampton|Liverpool|Londres|Dover
+otqa:1221ed3f86|5|O Titanic tinha quatro chaminés. O que havia de estranho numa delas?|Era quase só enfeite|Era de madeira|Era pintada de verde|Não tinha buraco
+otqa:f20c29ce5c|3|O Código de Hamurabi, uma das leis mais antigas do mundo, é famoso por qual ideia?|Olho por olho, dente por dente|Todos são iguais|Amar o próximo|Ninguém é preso
+otqa:05c3df7c01|3|Quem pregou 95 teses na porta de uma igreja em Wittenberg?|Martinho Lutero|João Calvino|Erasmo|Galileu
+otqa:e0e4066186|5|Em 1683, qual cidade resistiu ao cerco do exército turco?|Viena|Paris|Roma|Berlim
+otqa:383f197582|4|Qual ditador era chamado de "El Caudillo"?|Franco, da Espanha|Salazar, de Portugal|Mussolini, da Itália|Tito, da Iugoslávia
+otqa:a0bf40237e|4|Júlio César foi assassinado nos "idos" de qual mês?|Março|Janeiro|Julho|Outubro
+otqa:c7b21d813e|5|Além dos portugueses, qual povo europeu pôde negociar com o Japão fechado, até o século XIX?|Holandeses|Franceses|Espanhóis|Russos
+otqa:727d8ea95e|3|Qual presidente disse "Ich bin ein Berliner" diante do muro?|John Kennedy|Ronald Reagan|Richard Nixon|Bill Clinton
+otqa:a569f0fea3|4|Qual presidente disse a Gorbachev: "Derrube este muro!"?|Ronald Reagan|John Kennedy|Jimmy Carter|George Bush
+otqa:805a2bc93a|5|Qual país ficou independente da Rússia em dezembro de 1917?|Finlândia|Suécia|Noruega|Alemanha
+otqa:80e44dd0c0|3|Qual organização existiu antes da ONU, entre as duas guerras?|Liga das Nações|Otan|Unesco|Cruz Vermelha
+otqa:66ee061234|1|Como as pessoas faziam comércio antes de existir dinheiro?|Trocando coisas|Com cheque|Com cartão|Com moedas de ouro
+otqa:bd7b74116f|3|O que já foi usado como dinheiro em várias partes do mundo antigo?|Conchas|Areia|Folhas secas|Penas de galinha
+otqa:ed3cba5e62|3|Em qual país surgiram as primeiras notas de dinheiro?|China|Itália|Egito|Inglaterra
+otqa:1ab2d29fca|5|Qual presidente do Egito fez as pazes com Israel nos acordos de Camp David?|Anwar Sadat|Gamal Nasser|Hosni Mubarak|Yasser Arafat
+otqa:d269e6e4e7|4|Os reis Dario e Xerxes, que tentaram invadir a Grécia, eram de qual império?|Persa|Romano|Egípcio|Otomano
+otqa:f383e67dc5|5|Qual ideologia, de Bakunin, defende uma sociedade sem governo?|Anarquismo|Socialismo|Liberalismo|Fascismo
+otqa:40a051cf1c|5|O padre Miguel Hidalgo deu início à independência de qual país?|México|Argentina|Peru|Cuba
+otqa:3efc2d27bc|5|O "Cinco de Mayo" celebra uma vitória do México contra qual país?|França|Espanha|Estados Unidos|Inglaterra
+otqa:3a2a388ad5|4|Quem ficou conhecido como Unabomber por mandar bombas pelo correio?|Ted Kaczynski|Charles Manson|Lee Harvey Oswald|Ted Bundy
+otqa:3682524f6a|2|O papa Bento XVI nasceu em qual país?|Alemanha|Polônia|Itália|Áustria
+otqa:477dc53b22|4|A Bolívia ganhou esse nome em homenagem a quem?|Simón Bolívar|Um rei inca|Um conquistador|Um santo
+otqa:565983f648|4|Madre Teresa de Calcutá nasceu em uma família de qual origem?|Albanesa|Indiana|Italiana|Irlandesa
+otqa:a21505efb3|1|Nelson Mandela foi presidente de qual país?|África do Sul|Angola|Nigéria|Quênia
+otqa:a2add3ff96|2|Qual líder negro americano ganhou o Nobel da Paz em 1964?|Martin Luther King|Malcolm X|Muhammad Ali|Barack Obama
+otqa:03af682f62|5|Quem foi a primeira mulher a ganhar o Nobel da Paz, em 1905?|Bertha von Suttner|Marie Curie|Madre Teresa|Eleanor Roosevelt
+otqa:d982ebc45d|1|Moçambique foi colônia de qual país?|Portugal|Inglaterra|França|Holanda
+otqa:8a7bdf6601|5|Os Emirados Árabes ficaram independentes em 1971. De qual país?|Reino Unido|França|Arábia Saudita|Turquia
+otqa:909e90b44f|5|Em qual década Tóquio recebeu os Jogos Olímpicos pela primeira vez?|1960|1940|1980|2020
+otqa:29b86d9fb3|4|Singapura foi colônia de qual país até o século XX?|Reino Unido|Holanda|Portugal|França
+otqa:7d17c3ea6e|4|Qual chanceler alemão reunificou o país em 1990?|Helmut Kohl|Angela Merkel|Willy Brandt|Konrad Adenauer
+otqa:48dfc713e9|4|A Revolução de Veludo acabou com o comunismo em qual país?|Tchecoslováquia|Romênia|Polônia|Hungria
+otqa:d62475d32a|4|Em qual país o ditador comunista Ceausescu foi executado em 1989?|Romênia|Bulgária|Hungria|Albânia
+otqa:837d03672c|3|Em 1989, um homem parou sozinho uma fila de tanques em qual cidade?|Pequim|Moscou|Praga|Budapeste
+otqa:15ac83e745|4|Qual líder soviético teria batido com o sapato na mesa da ONU em 1960?|Nikita Khrushchov|Josef Stalin|Leonid Brejnev|Mikhail Gorbachev
+@tema religiao
+otqa:da41c5e2ef|2|O Halloween é a véspera de qual dia santo católico?|Todos os Santos|Finados|Natal|Páscoa
+otqa:fa3efa58e2|5|O Halloween vem do Samhain, uma festa de qual povo antigo?|Celtas|Romanos|Vikings|Gregos
+otqa:d52625d99e|2|Qual data cristã é comemorada em 6 de janeiro?|Dia de Reis|Páscoa|Corpus Christi|São João
+otqa:18af5a3787|1|Qual destes presentes os Reis Magos levaram para Jesus?|Mirra|Prata|Mel|Azeite
+otqa:4451e4b36e|2|José e Maria moravam em qual cidade antes de Jesus nascer?|Nazaré|Belém|Jerusalém|Jericó
+otqa:b2a16d4b8b|2|Na Bíblia, os anjos anunciaram o nascimento de Jesus primeiro a quem?|Aos pastores|Aos soldados|Aos reis|Aos pescadores
+otqa:f2e1d7a09f|4|São Nicolau, que inspirou o Papai Noel, viveu no território de qual país atual?|Turquia|Finlândia|Itália|Alemanha
+otqa:7c40818c5d|1|O que a Páscoa cristã comemora?|A ressurreição de Jesus|O nascimento de Jesus|O batismo de Jesus|A chegada dos Reis Magos
+otqa:540140a417|1|Qual é o primeiro dia da Quaresma?|Quarta-feira de Cinzas|Domingo de Ramos|Sexta-feira Santa|Terça-feira de Carnaval
+otqa:e12debf6e4|5|A cruz em X da bandeira da Escócia é de qual santo?|Santo André|São Jorge|São Patrício|São Pedro
+otqa:b9df7adb42|2|Qual rei de Israel nasceu em Belém e venceu Golias?|Davi|Salomão|Saul|Herodes
+otqa:872e409aff|3|Quantas eram as tribos de Israel?|12|7|10|40
+otqa:4e9ab38040|4|Qual sobrinho de Abraão fugiu da destruição de Sodoma?|Ló|Isaac|Jacó|Esaú
+otqa:8fd87760bd|2|O que a Quinta-feira Santa lembra?|A Última Ceia|A crucificação|A ressurreição|O batismo de Jesus
+otqa:18656f3ed2|3|O Calvário também é conhecido por qual nome?|Gólgota|Getsêmani|Sinai|Sião
+otqa:e423e87b7c|3|Qual festa cristã, 50 dias depois da Páscoa, celebra a vinda do Espírito Santo?|Pentecostes|Corpus Christi|Epifania|Advento
+otqa:c3300d2627|1|Como se chama o domingo que abre a Semana Santa?|Domingo de Ramos|Domingo de Páscoa|Domingo de Pentecostes|Domingo do Advento
+otqa:d3a7c8e58e|5|Os jardins em terraços de Haifa, em Israel, são de qual religião?|Bahá'í|Judaísmo|Islamismo|Budismo
+otqa:c43c72fe37|3|A Páscoa cristã está ligada a qual festa judaica, que lembra a saída do Egito?|Pessach|Hanucá|Yom Kippur|Purim
+otqa:4ae9f239a8|3|Em qual país o Natal é comemorado em 7 de janeiro?|Rússia|Itália|Alemanha|Noruega
+otqa:c7c900bcad|5|O Monte Atos, na Grécia, é habitado só por quem?|Monges homens|Pescadores|Pastores|Soldados
+otqa:fddbc498d2|2|Desmond Tutu, Nobel da Paz que lutou contra o apartheid, era o quê?|Arcebispo|Médico|Advogado|General
+@categoria sociedade
+@tema costumes
+otqa:b2c082f240|3|Como se chama o Papai Noel na França?|Père Noël|Santa Claus|Babbo Natale|Pai Natal
+otqa:0d908b1ab7|5|O sati, costume antigo em que a viúva era queimada com o marido morto, existiu em qual país?|Índia|China|Japão|Egito
+otqa:bd7ba89275|4|Qual criatura da Irlanda guarda um pote de ouro no fim do arco-íris?|Leprechaun|Duende verde|Troll|Elfo
+otqa:24767e2ffc|2|Qual planta é símbolo da Irlanda e do Dia de São Patrício?|Trevo|Rosa|Azevinho|Carvalho
+otqa:ccef748bb5|4|Diz a lenda que São Patrício expulsou quais animais da Irlanda?|Cobras|Lobos|Ratos|Sapos
+otqa:b0a5816e8f|1|Qual cor se usa no Dia de São Patrício?|Verde|Vermelho|Azul|Laranja
+otqa:8bc5d854d9|3|Em que mês cai o Ano-Novo chinês?|Janeiro ou fevereiro|Março ou abril|Junho ou julho|Setembro ou outubro
+otqa:59ca2bb2d0|2|Em que dia a França comemora a Queda da Bastilha?|14 de julho|4 de julho|7 de setembro|1º de maio
+otqa:94dbe905f6|1|Em 7 de setembro, o Brasil comemora a independência de qual país?|Portugal|Espanha|França|Holanda
+otqa:a1c9935a9c|4|Por que se penduram meias na lareira no Natal?|São Nicolau teria jogado moedas numa delas|Para secar da neve|Para espantar os maus espíritos|Porque o fogo traz sorte
+otqa:c3b77abbed|3|A "cidade do Papai Noel", Rovaniemi, fica em qual país?|Finlândia|Noruega|Canadá|Dinamarca
+otqa:25343b637c|5|Em qual país é tradição enfeitar a árvore de Natal com teias de aranha?|Ucrânia|México|Espanha|Austrália
+otqa:ec8176726d|2|Nos países de língua inglesa, o que ganha no Natal a criança que se comportou mal?|Carvão|Uma pedra|Uma batata|Uma vassoura
+otqa:cef8e1731c|1|Qual rena do Papai Noel tem o nariz vermelho?|Rodolfo|Trovão|Corredor|Cupido
+otqa:b53526d2a1|3|A árvore de Natal enfeitada é uma tradição que começou em qual país?|Alemanha|Finlândia|Estados Unidos|Rússia
+otqa:66b87ef181|1|O Ano-Novo de qual país é comemorado com danças do dragão?|China|Índia|Rússia|Grécia
+otqa:99bf728151|4|Como os franceses chamam a brincadeira de 1º de abril?|Peixe de abril|Dia do bobo|Gato de abril|Coelho de abril
+otqa:8fcaf6e951|3|O Dia do Pi é comemorado em 14 de março por quê?|Em inglês a data se escreve 3/14|Pi nasceu nesse dia|É o aniversário de Pitágoras|É o começo das aulas
+otqa:155ac605ba|5|O "Bloomsday", em 16 de junho, homenageia qual livro de James Joyce?|Ulisses|Dublinenses|Moby Dick|Drácula
+otqa:051d1139de|3|O esperanto é a língua materna de qual povo?|Nenhum, foi inventado|Poloneses|Ciganos|Bascos
+otqa:6b42782461|1|"Feliz ano novo", em inglês, é como?|Happy New Year|Merry Christmas|Happy Birthday|Good Luck
+otqa:195213b0b4|3|"Buon Natale" é "Feliz Natal" em qual língua?|Italiano|Espanhol|Francês|Romeno
+otqa:d9662aba8f|3|"Frohe Weihnachten" é "Feliz Natal" em qual língua?|Alemão|Holandês|Sueco|Inglês
+otqa:3ca1b19356|4|"Te iubesc" quer dizer "eu te amo" em qual língua?|Romeno|Italiano|Polonês|Grego
+otqa:f3956de438|5|No Japão, o tamanho dos quartos é medido em quê?|Tatames|Passos|Janelas|Camas
+otqa:38ee8cb53a|2|Como se chama o boneco cheio de doces que se quebra com um pau nas festas mexicanas?|Pinhata|Sombrero|Maracas|Pau de sebo
+otqa:9c608bc131|5|Antes da abóbora, as lanternas do Halloween irlandês eram feitas de quê?|Nabo|Melão|Repolho|Batata
+otqa:6cebd7fa9f|3|Juntar as palmas das mãos e dizer "namastê" é um cumprimento de qual país?|Índia|Japão|Rússia|Grécia
+otqa:4274d05afd|2|Como é o "beijo de esquimó"?|Esfregando os narizes|Beijando a testa|Tocando as mãos|Beijando os dois lados do rosto
+otqa:a828e41d57|4|Como se chama a aprendiz de gueixa?|Maiko|Samurai|Geta|Sensei
+otqa:76283d2c3d|5|Em cerimônias antigas, gueixas pintavam os dentes de qual cor?|Preto|Dourado|Vermelho|Azul
+otqa:3618bde144|4|O que é o ao dai, típico do Vietnã?|Uma roupa|Uma sopa|Uma dança|Um barco
+otqa:4e42db8571|3|O que anfitrião e convidado fazem ao entregar a tigela na cerimônia do chá japonesa?|Uma reverência|Um brinde|Um aperto de mão|Uma dança
+otqa:0eec80b613|4|Nos filmes de Natal, o casal se beija debaixo de qual planta?|Visco|Azevinho|Pinheiro|Trevo
+otqa:8cd9292797|3|O haggis, prato típico da Escócia, é feito com miúdos de qual animal?|Ovelha|Porco|Galinha|Peixe
+otqa:f5dbac06b1|1|Qual figura com arco e flecha representa o amor no Dia dos Namorados?|Cupido|Hermes|Robin Hood|Apolo
+otqa:b00573dcaf|5|A abóbora de Halloween se chama "Jack-o'-lantern" por causa de um Jack que enganou quem?|O diabo|A morte|Uma bruxa|O rei
+otqa:e28d2dea9d|3|Qual escritora criou os detetives Hercule Poirot e Miss Marple?|Agatha Christie|J. K. Rowling|Mary Shelley|Jane Austen
+@tema dinheiro
+otqa:1c804926db|4|Qual moeda é usada no México, na Argentina e nas Filipinas?|Peso|Dólar|Real|Bolívar
+otqa:28806b452d|3|Qual era a moeda da Alemanha antes do euro?|Marco|Franco|Lira|Florim
+otqa:bd48828ae8|3|Qual era a moeda da Grécia antes do euro?|Dracma|Lira|Peseta|Escudo
+otqa:cf25484687|2|Qual é a moeda da Rússia?|Rublo|Rupia|Marco|Coroa
+otqa:2807b634ab|2|Qual é a moeda do Japão?|Iene|Yuan|Won|Rupia
+otqa:e99f10457f|2|Qual era a moeda da Itália antes do euro?|Lira|Franco|Peseta|Marco
+otqa:a67bdc9b9f|4|Qual é a moeda da Tailândia?|Baht|Rupia|Dong|Ringgit
+otqa:ab62d19345|5|Qual é a moeda da Arábia Saudita?|Rial|Dinar|Lira|Dirham
+otqa:dc1fc21900|5|A moeda da Nicarágua, o córdoba, tem o nome de quem?|De um conquistador espanhol|De uma cidade|De um vulcão|De um pássaro
+@tema comida
+otqa:ab5ddc543e|4|Qual bebida de Natal americana é feita de leite, ovos e açúcar?|Eggnog|Milk-shake|Sidra|Quentão
+otqa:89309b9ac6|2|Qual alimento faltou na Irlanda no século XIX, causando a Grande Fome?|Batata|Arroz|Trigo|Milho
+otqa:9f8b7fa636|2|O que não pode faltar num sushi?|Arroz temperado|Peixe cru|Alga|Gengibre
+otqa:a0a7b05a30|5|Quais eram os alimentos básicos dos sumérios?|Pão e cerveja|Arroz e peixe|Milho e feijão|Batata e carne
+otqa:55ed0ab5cf|3|Qual bebida alcoólica vai no Bloody Mary, com suco de tomate?|Vodca|Rum|Gim|Tequila
+otqa:a3003318e4|4|A bouillabaisse, prato francês, é uma sopa de quê?|Peixe|Cebola|Batata|Ervilha
+otqa:bebb86e823|2|Qual é a bebida quente mais popular da Índia?|Chá|Café|Chocolate|Mate
+otqa:b767d9b6fc|2|O que não falta no café da manhã inglês completo?|Ovos com bacon|Pão de queijo|Croissant|Tapioca
+otqa:7202b4601d|1|Qual alimento é a base da comida do Vietnã?|Arroz|Milho|Batata|Trigo
+otqa:7a44bc8a7c|4|O pho, prato mais famoso do Vietnã, é o quê?|Uma sopa com macarrão|Um doce|Um pão|Uma salada
+otqa:9df3d0564a|4|O mojito nasceu em qual país?|Cuba|México|Brasil|Espanha
+otqa:f1497bab15|4|Qual é a bebida tradicional do Marrocos?|Chá de hortelã|Café com leite|Vinho|Suco de uva
+otqa:4a03b8fc45|4|A pavlova é um doce de suspiro com frutas que leva o nome de quem?|Uma bailarina russa|Uma rainha|Uma cidade|Uma cantora de ópera
+otqa:7545f2b638|3|O pandoro é um pão doce de Natal de qual país?|Itália|Portugal|Alemanha|França
+otqa:050dcd7895|5|O stollen, pão de Natal com frutas, vem de qual país?|Alemanha|Itália|Inglaterra|Suécia
+@tema personalidades
+otqa:c845912e39|3|Qual cantor de "New York, New York" era chamado de "A Voz"?|Frank Sinatra|Elvis Presley|Dean Martin|Tony Bennett
+otqa:204f273f95|1|Cassius Clay ficou famoso com qual nome?|Muhammad Ali|Mike Tyson|Malcolm X|George Foreman
+otqa:251ee22956|3|Quem fez a primeira transmissão de rádio através do Atlântico, em 1901?|Guglielmo Marconi|Thomas Edison|Graham Bell|Nikola Tesla
+otqa:eea9512992|3|Qual casal ganhou o Nobel de Física em 1903?|Pierre e Marie Curie|Albert e Mileva Einstein|Bill e Melinda Gates|John e Alicia Nash
+otqa:0caf158393|5|Jacqueline Kennedy casou de novo com qual milionário grego?|Aristóteles Onassis|Stavros Niarchos|Costa-Gavras|Yanni
+otqa:34339378e9|4|Qual estilista ajudou a pôr a pele bronzeada na moda nos anos 1920?|Coco Chanel|Christian Dior|Giorgio Armani|Gucci
+otqa:9e49247b16|3|Quem a revista Time escolheu como personalidade do século XX?|Albert Einstein|Mahatma Gandhi|John Kennedy|Winston Churchill
+otqa:9e46d40afd|5|Em 1982, a revista Time trocou a "pessoa do ano" por qual máquina?|O computador|O avião|O robô|A televisão
+otqa:50e69f1535|3|Grace Kelly largou o cinema para ser princesa de qual lugar?|Mônaco|Inglaterra|Espanha|Suécia
+otqa:ee2623a975|5|Edward Bernays, pai das relações públicas, era sobrinho de quem?|Sigmund Freud|Albert Einstein|Karl Marx|Walt Disney
+otqa:c3e64727cc|3|Antes de virar primeira-dama da Argentina, Evita trabalhava como o quê?|Atriz|Enfermeira|Professora|Costureira
+otqa:5ef7c1845c|1|Qual cantora pop nasceu em Barranquilla, na Colômbia?|Shakira|Anitta|Thalía|Rosalía
+otqa:6ace2a3711|3|Buddy Holly e Ritchie Valens, de "La Bamba", morreram em qual tipo de acidente?|De avião|De carro|De trem|De barco
+otqa:be28519bc9|4|Quem estava na capa da primeira edição da revista Rolling Stone, em 1967?|John Lennon|Mick Jagger|Bob Dylan|Elvis Presley
+otqa:bfca5af7e4|4|Qual primeira-ministra da Índia foi assassinada em 1984?|Indira Gandhi|Benazir Bhutto|Margaret Thatcher|Golda Meir
+otqa:112aa8db0d|4|Benazir Bhutto foi primeira-ministra de qual país?|Paquistão|Índia|Irã|Turquia
+@categoria artes
+@tema musica-e-livros
+otqa:7cbde22fb1|3|O famoso coro "Aleluia" faz parte de "O Messias", de quem?|Händel|Bach|Vivaldi|Mozart
+otqa:95fdc95801|3|A música "Noite Feliz" foi composta em qual país?|Áustria|Alemanha|Inglaterra|Itália
+otqa:4c0b5d4fc3|1|Quem escreveu "Um Conto de Natal", com o avarento Scrooge?|Charles Dickens|Mark Twain|Oscar Wilde|Júlio Verne
+otqa:356f11dd3c|3|"A Última Ceia", de Leonardo da Vinci, está em qual cidade?|Milão|Roma|Florença|Veneza
+otqa:2d5eb30069|5|Em "Um Conto de Natal", quem é Tiny Tim?|O filho doente do empregado de Scrooge|O fantasma|O sobrinho de Scrooge|O sócio morto
+otqa:99fe3764dc|3|O Nautilus, submarino de "Vinte Mil Léguas Submarinas", é comandado por quem?|Capitão Nemo|Capitão Ahab|Capitão Gancho|Barba Negra
+otqa:9c05898e12|3|Como se chamava o navio de Jasão na lenda do Velocino de Ouro?|Argo|Nautilus|Pérola Negra|Trirreme
+otqa:16346f7cab|1|Como se chama o navio do capitão Jack Sparrow?|Pérola Negra|Holandês Voador|Barba Negra|Nautilus
+otqa:8c28252df7|3|Qual atriz sai do mar de biquíni branco em "007 Contra o Satânico Dr. No"?|Ursula Andress|Brigitte Bardot|Sophia Loren|Jane Fonda
+otqa:8b8796472b|5|A canção "Summertime" é da ópera "Porgy and Bess", de quem?|George Gershwin|Giuseppe Verdi|Cole Porter|Louis Armstrong
+otqa:eff84f39eb|2|Qual é o nome do hino da França?|A Marselhesa|Ode à Alegria|A Internacional|Le Tricolore
+otqa:61e38e0bf0|4|Como se chama a figura de mulher que simboliza a República Francesa?|Marianne|Joana|Amélie|Brigitte
+otqa:0140aee695|2|No filme, E.T. sai no Halloween fantasiado de quê?|Fantasma|Bruxa|Múmia|Robô
+otqa:d0291972b3|4|Em qual filme Jack, o Rei das Abóboras, resolve roubar o Natal?|O Estranho Mundo de Jack|A Noiva Cadáver|O Grinch|Os Fantasmas se Divertem
+otqa:88c95d5839|5|"Cidadão Kane" foi inspirado na vida de um dono de quê?|Jornais|Petroleiras|Bancos|Cassinos
+otqa:be12207036|4|"O Sol Também se Levanta", sobre as touradas da Espanha, é de qual escritor?|Ernest Hemingway|John Steinbeck|William Faulkner|Mark Twain
+otqa:c4b4d8f468|3|Claude Monet pintou dezenas de quadros de quais flores do seu jardim?|Ninfeias|Girassóis|Rosas|Tulipas
+otqa:ddfff133d4|3|Quem estrelou "Último Tango em Paris"?|Marlon Brando|Al Pacino|Robert De Niro|Alain Delon
+otqa:91517762b6|3|Quem dirigiu "A Paixão de Cristo"?|Mel Gibson|Martin Scorsese|Ridley Scott|Franco Zeffirelli
+otqa:2e9667ec56|3|Em qual conto de Andersen o menino Kay é levado para um palácio de gelo?|A Rainha da Neve|A Pequena Sereia|O Patinho Feio|O Soldadinho de Chumbo
+otqa:d8a68d5288|2|Em qual série de livros Lúcia entra num guarda-roupa e chega a um mundo de neve?|As Crônicas de Nárnia|Harry Potter|O Senhor dos Anéis|A Bússola de Ouro
+otqa:093e62cbdd|4|Em qual livro ursos-polares usam armadura?|A Bússola de Ouro|O Hobbit|Harry Potter|As Crônicas de Nárnia
+otqa:02e0c93431|4|Quem escreveu "As Viagens de Gulliver"?|Jonathan Swift|Daniel Defoe|Júlio Verne|Lewis Carroll
+otqa:b913b782d0|5|Quem criou o Ursinho Pooh nos livros?|A. A. Milne|Walt Disney|Lewis Carroll|Beatrix Potter
+otqa:c8b568421a|5|John le Carré ficou famoso escrevendo que tipo de livro?|Espionagem|Terror|Romance|Poesia
+otqa:5534812326|5|Em "Hamlet", quem enlouquece e morre afogada?|Ofélia|Julieta|Desdêmona|Lady Macbeth
+@categoria ciencia
+@tema ciencia-e-invencoes
+otqa:46d47e3901|3|Qual cientista inglês nasceu no Natal de 1642, pelo calendário da época?|Isaac Newton|Charles Darwin|Stephen Hawking|Michael Faraday
+otqa:8d3c674586|4|O jogo Tetris foi criado em qual país?|União Soviética|Japão|Estados Unidos|Alemanha
+otqa:23a153cb59|2|O springbok, símbolo da África do Sul, é que tipo de animal?|Antílope|Ave|Felino|Macaco
+otqa:e793a1b788|4|Como se chama o corpo do avião, onde ficam os passageiros?|Fuselagem|Asa|Trem de pouso|Leme
+otqa:06076eff57|3|O que a água faz de diferente de quase todas as substâncias quando congela?|Aumenta de volume|Muda de cor|Fica mais pesada|Encolhe
+otqa:59df8ad198|1|A molécula da água tem quais átomos?|Dois de hidrogênio e um de oxigênio|Dois de oxigênio e um de hidrogênio|Um de carbono e dois de oxigênio|Três de hidrogênio
+otqa:08af41d9f9|2|O que é o gelo-seco?|Gás carbônico congelado|Água destilada congelada|Oxigênio congelado|Sal com gelo
+otqa:b769671140|4|Qual tipo de ponte permite os maiores vãos?|Ponte pênsil|Ponte em arco|Ponte de pedra|Ponte levadiça
+otqa:9699d0bf51|4|Quem projetou, no século XIX, uma máquina que é considerada avó dos computadores?|Charles Babbage|Alan Turing|Bill Gates|Thomas Edison
+otqa:117a2d23fa|5|Qual cientista mostrou em equações que a luz é uma onda eletromagnética?|James Maxwell|Isaac Newton|Albert Einstein|Galileu Galilei
+@categoria esporte
+@tema esporte
+otqa:1aed7198f9|4|Muhammad Ali ganhou ouro olímpico em 1960 em qual cidade?|Roma|Tóquio|Londres|Paris
+otqa:e7c7d348f9|3|O primeiro jogo oficial entre seleções de futebol, em 1872, foi Escócia contra quem?|Inglaterra|Brasil|França|Itália
+otqa:c759398af1|1|Qual prova de ciclismo dura cerca de três semanas, em julho?|Volta da França|Volta da Espanha|Giro d'Italia|Paris-Roubaix
+otqa:040189f0db|3|O rali Dakar tem o nome da capital de qual país?|Senegal|Marrocos|Argélia|Mali
+otqa:2caf2db99b|1|Qual esporte japonês é disputado por lutadores enormes num ringue redondo?|Sumô|Judô|Caratê|Kendô
+otqa:4be9c27749|3|Qual golfista ganhou o Masters de 1997 com 21 anos?|Tiger Woods|Jack Nicklaus|Phil Mickelson|Rory McIlroy
+otqa:945a79ba19|3|O go, criado na China há milhares de anos, é jogado com o quê?|Pedras pretas e brancas|Cartas|Dados|Peças de dominó
+otqa:52014b744e|3|Usain Bolt, Shelly-Ann Fraser-Pryce e Veronica Campbell-Brown são de qual país?|Jamaica|Bahamas|Estados Unidos|Trinidad e Tobago
+@categoria sociedade
+@tema personalidades
+otqa:2c930f124b|2|Qual herói inglês roubava dos ricos para dar aos pobres com seus "homens alegres"?|Robin Hood|Barba Azul|Zorro|Rei Arthur
+@categoria mundo
+@tema geografia
+otqa:80dcaf0710|3|Phuket, com praias famosas, fica em qual país?|Tailândia|Filipinas|Indonésia|Índia

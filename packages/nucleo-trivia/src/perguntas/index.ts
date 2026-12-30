@@ -43,11 +43,37 @@ const FAMILIAS: Record<string, string> = {
   'variedades:marcas': 'marcas', 'variedades:marcas-e-simbolos': 'marcas', 'variedades:marcas-de-tecnologia': 'marcas',
   'variedades:comidas': 'comida', 'variedades:comida-e-bebida': 'comida',
 };
+/** Temas com nomes diferentes nos arquivos de tradução que são o mesmo assunto: sem isto, ele teria peso em dobro. */
+const TEMAS: Record<string, string> = Object.fromEntries(Object.entries({
+  filmes: ['cinema', 'atores', 'cinema-e-tv', 'personagens'],
+  literatura: ['livros', 'contos', 'livros-e-desenhos', 'harry-potter', 'musica-e-livros'],
+  animais: ['animais-e-plantas', 'bichos', 'biologia', 'natureza'],
+  corpo: ['corpo-humano', 'corpo-e-saude', 'saude', 'psicologia'],
+  espaco: ['astronomia', 'espaco-e-terra'],
+  fisica: ['fisica-e-quimica'],
+  invencoes: ['inventores', 'invencoes-e-construcoes', 'ciencia-e-invencoes', 'tecnologia', 'computador-e-internet', 'siglas'],
+  matematica: ['numeros', 'medidas'],
+  cientistas: ['pessoas-da-ciencia'],
+  'geografia-fisica': ['geografia', 'fenomenos-naturais', 'terra-e-clima'],
+  paises: ['capitais', 'moedas', 'geopolitica'],
+  linguas: ['idiomas', 'linguas-e-palavras', 'proverbios'],
+  religiao: ['religiao-e-mitologia'],
+  comida: ['gastronomia', 'comidas', 'comida-e-bebida'],
+  costumes: ['culturas'],
+  folclore: ['folclore-regional'],
+  marcas: ['marcas-e-moda', 'negocios', 'compras-e-negocios', 'dinheiro', 'economia'],
+  historia: ['historia-moderna', 'historia-personagens', 'idade-media', 'idade-media-e-moderna', 'seculo-xviii-e-xix'],
+  personalidades: ['celebridades'],
+  olimpiadas: ['olimpiadas-e-recordes'],
+  'outros-esportes': ['atletismo-e-outros', 'esporte', 'tenis', 'tenis-e-golfe', 'lutas', 'mergulho'],
+  medos: ['fobias'],
+  signos: ['astrologia'],
+}).flatMap(([f, ts]) => ts.map((t) => [t, f])));
 export function familia(t = 'outro'): string {
   if (FAMILIAS[t]) return FAMILIAS[t];
   const tema = t.includes(':') ? t.slice(t.indexOf(':') + 1) : t;
   if (/guerra|seculo-xx$/.test(tema)) return 'seculo-xx';
-  return tema;
+  return TEMAS[tema] ?? tema;
 }
 
 /**
@@ -91,10 +117,14 @@ function sortearVariado(livres: Pergunta[], a: Aleatorio, recentes: string[] = [
 
 const comOpcoes = (q: Pergunta, a: Aleatorio) => ({ ...q, opcoes: a.embaralhar([q.r, ...q.e]) });
 
+/** Índice por chave de cada lista: montar de novo a cada sorteio pesa com 8 mil perguntas. */
+const INDICES = new WeakMap<Pergunta[], Map<string, Pergunta>>();
+
 /** Tipos das últimas perguntas já feitas (de `usadas`, em ordem) que passam no filtro. */
 function tiposRecentes(todas: Pergunta[], usadas: string[], filtro: (q: Pergunta) => boolean, n = 12): string[] {
   if (!usadas.length) return [];
-  const porChave = new Map(todas.map((q) => [chave(q), q]));
+  let porChave = INDICES.get(todas);
+  if (!porChave) INDICES.set(todas, porChave = new Map(todas.map((q) => [chave(q), q])));
   const r: string[] = [];
   for (let i = usadas.length - 1; i >= 0 && r.length < n; i--) {
     const q = porChave.get(usadas[i]);

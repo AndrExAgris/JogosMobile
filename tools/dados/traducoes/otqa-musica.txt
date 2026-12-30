@@ -1,0 +1,127 @@
+# OpenTriviaQA, categoria music (CC BY-SA 4.0). Traduzido e adaptado.
+@categoria artes
+@tema musica
+otqa:591f8bd9ee|1|Qual é o disco mais vendido da história, de Michael Jackson?|Thriller|Bad|Dangerous|Off the Wall
+otqa:378c1e3615|2|Qual dos Beatles foi morto a tiros em 1980?|John Lennon|Paul McCartney|George Harrison|Ringo Starr
+otqa:c387047864|4|"Light My Fire" é de qual banda?|The Doors|The Beatles|Queen|The Who
+otqa:f63bc810ad|4|Jimmy Page foi guitarrista de qual banda?|Led Zeppelin|Pink Floyd|Queen|Rolling Stones
+otqa:ee8e1e4c4a|3|Qual era o apelido de Elvis Presley?|O Rei do Rock|O Rei do Pop|O Príncipe|O Chefe
+otqa:16e306a683|5|"Os Reis do Iê-Iê-Iê" é um filme de qual banda?|Beatles|Rolling Stones|Jackson 5|Bee Gees
+otqa:d23161f92d|4|A foto dos Beatles atravessando na faixa é a capa de qual disco?|Abbey Road|Help!|Let It Be|Sgt. Pepper's
+otqa:5280dccc87|4|Os Beatles se separaram em qual ano?|1970|1960|1980|1965
+otqa:b120d5c724|3|O bebê nadando atrás de uma nota de dinheiro é a capa de qual banda?|Nirvana|Pearl Jam|Guns N' Roses|Metallica
+otqa:af61a3aa1c|5|Bob Dylan ganhou qual prêmio em 2016, surpreendendo muita gente?|Nobel de Literatura|Oscar de melhor ator|Nobel da Paz|Bola de Ouro
+otqa:920987442d|4|Phil Collins era cantor e baterista de qual banda?|Genesis|Queen|The Police|U2
+otqa:d40459cd90|2|Qual música da dupla Los del Río virou dança no mundo todo em 1996?|Macarena|Aserejé|La Bamba|Lambada
+otqa:00cb3d03d4|4|Elvis adorava sanduíche de pasta de amendoim com quê?|Banana|Presunto|Peixe|Morango
+otqa:045fe916fd|5|Jim Morrison foi cantor de qual banda?|The Doors|The Who|Queen|The Police
+otqa:946acf44da|5|Ozzy Osbourne ficou famoso por morder qual bicho no palco?|Um morcego|Um rato|Uma cobra|Um peixe
+otqa:d6e3613f4c|2|Michael Jackson começou cantando com quem?|Os irmãos|Os primos|O pai|Os vizinhos
+otqa:8b1738448f|4|"I Shot the Sheriff" é de qual cantor de reggae?|Bob Marley|Jimmy Cliff|Peter Tosh|Shaggy
+otqa:4cd07dc672|5|Qual dos Beatles é canhoto e toca baixo ao contrário?|Paul McCartney|John Lennon|George Harrison|Pete Best
+otqa:0726914a88|5|Qual dos Beatles se aproximou do hinduísmo e tocava cítara?|George Harrison|Ringo Starr|Paul McCartney|John Lennon
+otqa:156d4a7f75|2|Com quem John Lennon era casado quando morreu?|Yoko Ono|Linda|Cynthia|Pattie
+otqa:a7bb7055b5|3|Onde Elvis está enterrado?|Na casa dele, Graceland|Em Las Vegas|Em Nova York|No Havaí
+otqa:888bb4e278|4|"Numb" e "In the End" são de qual banda?|Linkin Park|Evanescence|Green Day|Coldplay
+otqa:014bdacfdf|3|Marshall Mathers é o nome verdadeiro de qual rapper?|Eminem|50 Cent|Jay-Z|Snoop Dogg
+otqa:a876aa991f|5|Eddie Van Halen tocou o solo de guitarra de qual sucesso de Michael Jackson?|Beat It|Billie Jean|Bad|Ben
+otqa:f7cef0ab74|4|Stevie Wonder, de "I Just Called to Say I Love You", tem qual deficiência?|É cego|É surdo|É mudo|Não anda
+otqa:1fef0c0308|5|"Tears in Heaven", de Eric Clapton, foi feita para quem?|O filho que morreu|A mãe|Um amigo|O avô
+otqa:22c5aee869|4|"You Give Love a Bad Name" é de qual banda?|Bon Jovi|Kiss|Aerosmith|Scorpions
+otqa:0338669a41|4|Bach e Vivaldi são de qual período da música?|Barroco|Romântico|Moderno|Medieval
+otqa:d243a84f6f|4|Itzhak Perlman e Paganini ficaram famosos com qual instrumento?|Violino|Piano|Flauta|Trompete
+otqa:803d7a7ec9|4|"Carmen", a ópera da cigana, se passa em qual país?|Espanha|França|Itália|Portugal
+otqa:ab3a3cba3b|3|B.B. King era o rei de qual estilo?|Blues|Rock|Jazz|Reggae
+otqa:e37d1b0b29|5|"Satisfaction" é o maior sucesso de qual banda?|Rolling Stones|Beatles|The Who|Queen
+otqa:f1521cc7b3|3|Qual instrumento de sopro com um saco é típico da Escócia?|Gaita de foles|Oboé|Sanfona|Trompa
+otqa:f2a12cf4c1|4|Na música, o que é um crescendo?|O som ficar mais forte|Ficar mais lento|Parar de repente|Repetir o refrão
+otqa:6370ae4f82|4|Na música, "allegro" quer dizer o quê?|Rápido|Lento|Triste|Baixo
+otqa:d17f0efbaf|3|Jimi Hendrix ficou famoso com qual instrumento?|Guitarra|Bateria|Piano|Saxofone
+otqa:9af6e86350|4|"Livin' on a Prayer" é de qual banda?|Bon Jovi|Guns N' Roses|Europe|Aerosmith
+otqa:aacfccf2f1|3|Beethoven nasceu em qual país?|Alemanha|Áustria|Itália|Polônia
+otqa:52de396c7d|1|Qual compositor ficou surdo e continuou compondo?|Beethoven|Mozart|Bach|Chopin
+otqa:9e963796d0|3|Quantas sinfonias Beethoven compôs?|9|5|3|41
+otqa:bea82fa468|1|Quem era o cantor do Queen?|Freddie Mercury|Brian May|Roger Taylor|David Bowie
+otqa:6bf87a802a|4|Sex Pistols é uma banda de qual estilo?|Punk|Reggae|Jazz|Disco
+otqa:22658f5e57|5|"Like a Virgin" e "Vogue" são de qual cantora?|Madonna|Cher|Cyndi Lauper|Whitney Houston
+otqa:e6435f4cf5|5|Louis Armstrong e Miles Davis tocavam qual instrumento?|Trompete|Saxofone|Piano|Bateria
+otqa:94d0c55b97|5|Les Paul dá nome a um modelo de quê?|Guitarra|Piano|Bateria|Microfone
+otqa:e8db93adbe|4|Qual cantor nasceu Reginald Dwight e usa óculos extravagantes?|Elton John|George Michael|David Bowie|Rod Stewart
+otqa:7e1ed04554|4|"Weird Al" Yankovic ficou famoso por fazer o quê?|Paródias de músicas|Óperas|Música sertaneja|Trilhas de filme
+otqa:f5c7b33ae2|4|Mozart tinha uma irmã que também tocava bem qual instrumento?|Cravo|Tambor|Harpa|Trompete
+otqa:562df31987|5|"Layla" e "Cocaine" são sucessos de qual guitarrista?|Eric Clapton|Jimi Hendrix|Santana|Slash
+otqa:38859e3223|3|Como se chama a pecinha para tocar as cordas da guitarra?|Palheta|Baqueta|Arco|Traste
+otqa:f498ebdd90|3|Dave Grohl, do Nirvana, criou qual banda?|Foo Fighters|Pearl Jam|Green Day|Oasis
+otqa:a15ccdc42d|3|"Another Brick in the Wall" é de qual banda?|Pink Floyd|Led Zeppelin|The Who|Genesis
+otqa:8cdc439609|4|Quem cantava "New York, New York" e "My Way"?|Frank Sinatra|Elvis Presley|Tony Bennett|Dean Martin
+otqa:9d98c21cc5|4|"Angie" é uma música lenta de qual banda?|Rolling Stones|Beatles|Kiss|Aerosmith
+otqa:f04ff05da4|3|"Roxanne" e "Every Breath You Take" são de qual banda?|The Police|U2|Queen|The Cure
+otqa:88aec275c7|4|"Don Giovanni" e "A Flauta Mágica" são óperas de quem?|Mozart|Verdi|Puccini|Wagner
+otqa:2a0de7426b|2|"Waterloo", do ABBA, venceu qual concurso em 1974?|Eurovision|Grammy|Oscar|The Voice
+otqa:381a8ad9d5|3|"Smoke on the Water" é de qual banda?|Deep Purple|Black Sabbath|Led Zeppelin|Kiss
+otqa:7d31c2941e|1|Os Beatles são de qual cidade?|Liverpool|Londres|Manchester|Dublin
+otqa:b54dc4ab58|5|O "Álbum Branco" é de qual banda?|Beatles|Pink Floyd|Rolling Stones|Metallica
+otqa:9edb201fa7|4|"Kiss from a Rose", da trilha de "Batman Eternamente", é de quem?|Seal|Prince|Sting|Bryan Adams
+otqa:3e88ca2d8e|3|"November Rain" e "Sweet Child o' Mine" são de qual banda?|Guns N' Roses|Bon Jovi|Scorpions|Aerosmith
+otqa:806e645d31|4|Freddie Mercury morreu por causa de qual doença?|Aids|Câncer|Malária|Tuberculose
+otqa:869b0c5a4f|5|"Like a Prayer" causou polêmica e é de qual cantora?|Madonna|Lady Gaga|Britney Spears|Rihanna
+otqa:2889588310|5|Qual dos Beatles canta "Yellow Submarine"?|Ringo Starr|Paul McCartney|John Lennon|George Harrison
+otqa:c0d56ce8cf|2|De que cor é a chuva na música mais famosa de Prince?|Roxa|Azul|Vermelha|Dourada
+otqa:9175735fef|5|"The Sound of Silence" é de qual dupla?|Simon & Garfunkel|Sonny & Cher|Roxette|Eurythmics
+otqa:a1367ba706|4|"Born in the U.S.A." é de quem?|Bruce Springsteen|Bon Jovi|Bob Dylan|Bryan Adams
+otqa:15ab5873c9|5|"Hound Dog" e "Love Me Tender" são de quem?|Elvis Presley|Chuck Berry|Johnny Cash|Buddy Holly
+otqa:09dcdf7bb4|4|Anthony Quinn dança na praia em qual filme, com música grega famosa?|Zorba, o Grego|Mamma Mia!|Troia|Fúria de Titãs
+otqa:c838cfbff3|5|Bono e The Edge são de qual banda?|U2|Coldplay|Oasis|R.E.M.
+otqa:6255ebf8a5|4|Qual cantora de "Believe" também ganhou o Oscar de melhor atriz?|Cher|Madonna|Barbra Streisand|Tina Turner
+otqa:efb3dd8d92|2|"Imagine" é de qual cantor?|John Lennon|Paul McCartney|Elton John|Sting
+otqa:fd36b30b27|5|"Goodbye Yellow Brick Road", de Elton John, fala da estrada de qual história?|O Mágico de Oz|Alice|Peter Pan|Nárnia
+otqa:08375cf6d6|3|"What's Love Got to Do with It" é de qual cantora?|Tina Turner|Whitney Houston|Diana Ross|Donna Summer
+otqa:08a261229b|5|"Oops!... I Did It Again" é de qual cantora?|Britney Spears|Christina Aguilera|Shakira|Jennifer Lopez
+otqa:3d6b905ce2|2|Quem canta "My Heart Will Go On", do filme "Titanic"?|Celine Dion|Whitney Houston|Mariah Carey|Barbra Streisand
+otqa:30dd6d663d|5|"Heal the World" e "We Are the World" têm a mão de qual cantor?|Michael Jackson|Stevie Wonder|Prince|George Michael
+otqa:b2d06d1a45|4|Sting era cantor de qual banda antes da carreira solo?|The Police|Genesis|Queen|Duran Duran
+otqa:63e6989b77|3|O "tchan-tchan-tchan-tchaaan" é o começo de qual sinfonia de Beethoven?|Quinta|Nona|Terceira|Sétima
+otqa:f481899b08|4|"Ode à Alegria" está em qual sinfonia de Beethoven?|Nona|Quinta|Primeira|Sexta
+otqa:192d5b3c82|4|"Madame Butterfly", de Puccini, se passa em qual país?|Japão|China|Itália|Índia
+otqa:af9f47984b|4|Qual cantora volta às paradas todo ano com uma música de Natal?|Mariah Carey|Celine Dion|Adele|Beyoncé
+otqa:4af243b588|3|Qual das Spice Girls se casou com David Beckham?|Victoria|Geri|Emma|Mel B
+otqa:cbb91f80c9|2|Qual é o símbolo dos Rolling Stones?|Uma boca com a língua para fora|Uma caveira|Uma águia|Uma guitarra quebrada
+otqa:0fd6e98475|5|"American Idiot" é de qual banda?|Green Day|Blink-182|Linkin Park|The Offspring
+otqa:e6aca38187|5|"All You Need Is Love" é de qual banda?|Beatles|ABBA|Queen|Bee Gees
+otqa:b32b209cee|4|"Bring Me to Life" é de qual banda?|Evanescence|Linkin Park|Paramore|Nightwish
+otqa:88985bbf8f|4|"I Don't Want to Miss a Thing", de "Armageddon", é de qual banda?|Aerosmith|Bon Jovi|U2|Scorpions
+otqa:2c3514269c|5|Paul McCartney e Stevie Wonder comparam as teclas do piano a quê em "Ebony and Ivory"?|Pessoas negras e brancas|Dia e noite|Homem e mulher|Bem e mal
+otqa:8ddd5b96d2|3|Em qual clipe de Michael Jackson o chão acende quando ele pisa?|Billie Jean|Thriller|Bad|Beat It
+otqa:f5b25b3d57|4|Em qual clipe Michael Jackson se inclina para a frente sem cair?|Smooth Criminal|Thriller|Black or White|Ben
+otqa:4dd1a1c4fe|4|"Earth Song", de Michael Jackson, fala de quê?|Da destruição do planeta|De um amor|Da infância|Da fama
+otqa:787c32173f|3|No clipe de "Thriller", Michael Jackson dança com quem?|Zumbis|Vampiros|Robôs|Palhaços
+otqa:e433cc8034|3|Os Bee Gees eram o que um do outro?|Irmãos|Primos|Vizinhos|Pai e filhos
+otqa:c5444aedf0|5|"Bandas de guitarra estão acabando." Uma gravadora disse isso ao recusar quem?|Beatles|Queen|U2|Nirvana
+otqa:9fc4d96e31|4|Em 1997, Elton John refez "Candle in the Wind" para quem?|Princesa Diana|Madre Teresa|Freddie Mercury|John Lennon
+otqa:685264e272|4|"Enter Sandman" e "Nothing Else Matters" são de qual banda?|Metallica|Iron Maiden|Megadeth|Slayer
+otqa:80f0c76bf5|4|Bono, do U2, nasceu em qual país?|Irlanda|Inglaterra|Escócia|Estados Unidos
+otqa:b1201a8fe7|5|"Another Day in Paradise", de Phil Collins, fala de quem?|Moradores de rua|Turistas|Soldados|Presos
+otqa:7485bc3aac|5|Qual destes instrumentos não faz parte da orquestra sinfônica comum?|Sanfona|Oboé|Fagote|Trompa
+otqa:a431f3a117|4|"In the Mood" é um sucesso da orquestra de quem?|Glenn Miller|Ray Conniff|Frank Sinatra|André Rieu
+otqa:0bc99dc2d4|5|"Stand by Me" quer dizer o quê?|Fique ao meu lado|Levante-se|Espere por mim|Vá embora
+otqa:c41dd533c0|4|Whitney Houston canta "I Will Always Love You" em qual filme?|O Guarda-Costas|Ghost|Titanic|Uma Linda Mulher
+otqa:32a9077e25|5|Maria Callas ficou famosa cantando o quê?|Ópera|Jazz|Fado|Samba
+otqa:49db4f22c7|5|Na ópera "Turandot", o que acontece com quem erra as charadas da princesa?|Perde a cabeça|Vira sapo|É expulso|Vira escravo
+otqa:b29f9d69fe|4|"Nessun Dorma" ficou famosa na voz de quem?|Luciano Pavarotti|Andrea Bocelli|Frank Sinatra|Caetano Veloso
+otqa:ed918de180|2|Rihanna nasceu em qual país?|Barbados|Jamaica|Trinidad e Tobago|Bahamas
+otqa:3e97b27076|5|Rihanna é o nome do meio da cantora. Qual é o primeiro?|Robyn|Rachel|Rose|Ruby
+otqa:bf194686d2|4|"Creep" é de qual banda?|Radiohead|Coldplay|Oasis|Muse
+otqa:367c2280ea|5|O clipe de "November Rain" mostra o casamento de quem?|Axl Rose|Bon Jovi|Kurt Cobain|Steven Tyler
+otqa:bf431f057f|5|Em "Toxic", Britney Spears aparece vestida de quê?|Aeromoça|Enfermeira|Noiva|Policial
+otqa:36cac870bc|4|"Careless Whisper", com o solo de saxofone, é de quem?|George Michael|Phil Collins|Lionel Richie|Rick Astley
+otqa:94a6b4e9ce|2|Chopin nasceu em qual país?|Polônia|França|Áustria|Rússia
+otqa:19d599e2ab|3|Quantos filhos Bach teve?|20|2|7|12
+otqa:ad770ac7f2|4|Ray Charles, do filme "Ray", tocava piano mesmo com qual deficiência?|Era cego|Era surdo|Não tinha um braço|Era mudo
+otqa:90bdee18f6|4|"Back to Black" e "Rehab" são de qual cantora?|Amy Winehouse|Adele|Duffy|Norah Jones
+otqa:8cdc845348|2|Shakira nasceu em qual país?|Colômbia|México|Venezuela|Espanha
+otqa:9165608fe6|4|Scary, Baby, Ginger, Posh e Sporty eram apelidos de qual grupo?|Spice Girls|Destiny's Child|Pussycat Dolls|Rouge
+otqa:9816aebb6f|5|"As Bodas de Fígaro" é uma ópera de quem?|Mozart|Verdi|Bizet|Puccini
+otqa:d99ec6b7d0|5|Lars Ulrich, da Dinamarca, é baterista de qual banda?|Metallica|Iron Maiden|AC/DC|Slipknot
+otqa:87acb86a4d|4|Qual obra Mozart deixou inacabada ao morrer?|Réquiem|A Flauta Mágica|Don Giovanni|As Bodas de Fígaro
+otqa:8b2ab91a2a|4|Flea, dos Red Hot Chili Peppers, toca qual instrumento?|Baixo|Bateria|Teclado|Guitarra
+otqa:7f742a83e1|3|"Zombie" é de qual banda irlandesa?|The Cranberries|U2|The Corrs|Westlife

@@ -61,3 +61,442 @@ otqa:f7d83bc0b4|1|Sean Connery, Roger Moore e Pierce Brosnan interpretaram qual 
 @categoria esporte
 @tema futebol
 otqa:4fbba78f42|2|Qual país recebeu a Copa do Mundo de 1962, a do bi do Brasil?|Chile|Suécia|México|Itália
+@categoria sociedade
+@tema historia
+otqa:203e224520|5|Qual jornal revelou o escândalo de Watergate?|Washington Post|New York Times|Le Monde|USA Today
+otqa:628a3f290d|4|Pu Yi foi o último imperador de qual país?|China|Japão|Coreia|Vietnã
+otqa:264e1a9f42|2|Huitzilopochtli, deus do sol e da guerra, era adorado por qual povo?|Astecas|Egípcios|Gregos|Vikings
+otqa:d377c610f6|5|A guerra de 1870 contra a Prússia derrubou o imperador de qual país?|França|Áustria|Rússia|Itália
+otqa:e0f4d9ecfe|3|Qual foi a segunda mulher de Henrique VIII, que ele mandou decapitar?|Ana Bolena|Catarina de Aragão|Maria Stuart|Jane Seymour
+otqa:4e9a93e3a9|4|Qual doença foi declarada extinta no mundo em 1980?|Varíola|Sarampo|Tuberculose|Poliomielite
+otqa:e3e23bb6e8|5|A capital de qual país tem um nome oficial que começa com "cidade dos anjos"?|Tailândia|Vietnã|Índia|Camboja
+otqa:76150ceed4|5|O que a Magna Carta, de 1215, limitou?|O poder do rei|O número de soldados|O tamanho das terras|A viagem dos navios
+otqa:1e7afcb7d6|4|Quantas esposas teve o rei Henrique VIII?|6|2|4|10
+otqa:1b147e2ac4|2|O budismo nasceu em qual região?|Índia e Nepal|Japão|Grécia|Arábia
+otqa:8cd96d40a2|4|Catarina, a Grande, governou qual país?|Rússia|Áustria|Inglaterra|Suécia
+otqa:df15f04f3d|5|Na batalha de Maratona, os gregos venceram quem?|Persas|Romanos|Troianos|Egípcios
+otqa:61c13aff2b|5|Em 1054, a Igreja Católica se separou de qual outra?|Ortodoxa|Anglicana|Luterana|Copta
+otqa:7f318b0e04|5|As falsas "aldeias de Potemkin" foram montadas para impressionar qual imperatriz?|Catarina, a Grande|Cleópatra|Maria Teresa|Rainha Vitória
+otqa:a8ee3bb1ec|4|Quem deu nome ao rio Amazonas, depois de dizer que lutou com mulheres guerreiras?|Francisco de Orellana|Cristóvão Colombo|Pedro Álvares Cabral|Francisco Pizarro
+otqa:b6d0a56885|5|Quem fundou o Exército Vermelho e depois foi assassinado no México?|Trotsky|Lenin|Stalin|Bakunin
+otqa:d09b109fd0|4|A Otan foi criada depois de qual guerra?|Segunda Guerra Mundial|Primeira Guerra Mundial|Guerra do Vietnã|Guerra da Coreia
+otqa:8f37d1abbc|5|Quisling virou sinônimo de traidor porque ajudou quem na Segunda Guerra?|Os nazistas|Os soviéticos|Os japoneses|Os americanos
+otqa:50a2c4b12b|4|O coquetel molotov tem esse nome por causa de quê?|De um ministro soviético|De uma cidade russa|De um tipo de vodca|De um general alemão
+otqa:3c8c85e37e|4|Shaka foi rei de qual povo guerreiro da África?|Zulu|Massai|Tuaregue|Berbere
+otqa:6fa718a252|5|Quem foi o primeiro califa depois da morte de Maomé?|Abu Bakr|Saladino|Ali Babá|Solimão
+otqa:eed758ccba|4|Jesse James ficou famoso como o quê?|Fora da lei do Velho Oeste|Xerife de Nova York|General da Guerra Civil|Inventor do revólver
+otqa:b28b643d6c|5|Casanova ficou famoso por fugir de uma prisão em qual cidade?|Veneza|Paris|Londres|Viena
+otqa:46d7547be8|3|Qual imperador teria tocado música enquanto Roma pegava fogo?|Nero|Calígula|Augusto|Júlio César
+otqa:a1778f613b|3|Qual rei inglês era chamado de Coração de Leão?|Ricardo I|João Sem Terra|Henrique VIII|Eduardo I
+otqa:1430beb3e4|3|Qual batalha contra os nazistas durou de 1942 a 1943 e virou a guerra na Rússia?|Stalingrado|Waterloo|Verdun|Dunquerque
+otqa:174bf56c93|5|Lady Jane Grey foi rainha da Inglaterra por quanto tempo?|Nove dias|Nove meses|Um ano|Uma hora
+otqa:2ec20c6f93|4|Em qual país as meninas tinham os pés amarrados para ficarem pequenos?|China|Índia|Japão|Mongólia
+otqa:99f3754a63|3|O Vlad que inspirou o Drácula era conhecido por qual castigo?|Empalar os inimigos|Jogar aos leões|Congelar os presos|Cortar as orelhas
+otqa:9bdd581cfd|4|Por que o Taj Mahal foi construído?|Para guardar o túmulo de uma esposa|Para ser um palácio de verão|Para ser um templo hindu|Para celebrar uma vitória
+otqa:b1c861e6bc|4|Qual presidente do Chile morreu no golpe de 1973?|Salvador Allende|Augusto Pinochet|Eduardo Frei|Pablo Neruda
+otqa:19070ea097|5|Os soldados da Austrália e da Nova Zelândia são lembrados por qual batalha de 1915, na Turquia?|Galípoli|Somme|Verdun|Dunquerque
+otqa:c572a5ef0f|4|O principado de Kiev deu origem à Ucrânia, à Belarus e a qual outro país?|Rússia|Polônia|Hungria|Finlândia
+otqa:15cfa2fb1e|5|Níjni Novgorod teve por décadas o nome de qual escritor russo?|Górki|Tolstói|Púchkin|Tchekhov
+otqa:bfde9b4d80|3|De quem Elizabeth II herdou o trono, em 1952?|Do pai, George VI|Da mãe|Do marido|Do irmão
+otqa:4923532ef6|5|O que quer dizer a palavra russa "soviete"?|Conselho|União|Trabalhador|Vermelho
+otqa:44e8db2857|3|Os guardas suíços, de uniforme colorido, protegem quem?|O papa|O rei da Bélgica|O presidente da Suíça|O rei da Espanha
+otqa:4f6a6fbce5|2|Qual doença ficou conhecida como Peste Negra?|Peste bubônica|Varíola|Cólera|Lepra
+otqa:a89442c4b8|4|Qual país da América Central não tem exército desde 1948?|Costa Rica|Panamá|Nicarágua|Honduras
+otqa:ab430d5259|5|Qual destes países foi um dos primeiros a dar o voto às mulheres?|Finlândia|Suíça|França|Portugal
+@tema religiao-e-mitologia
+otqa:cc42ba0deb|4|Rosh Hashaná é o Ano-Novo de qual religião?|Judaísmo|Islamismo|Hinduísmo|Budismo
+otqa:68ca446c31|2|Quantos são os pecados capitais?|7|10|5|12
+otqa:ff36f0d758|2|Como se chama, na Índia, a ideia de que nossos atos voltam para nós?|Carma|Nirvana|Mantra|Ioga
+otqa:7cc9472813|3|Aquiles morreu com uma flechada em qual parte do corpo?|Calcanhar|Coração|Olho|Pescoço
+otqa:a548698ca6|3|Na Bíblia, quantos dias Jonas ficou dentro do grande peixe?|3|7|40|1
+otqa:583b7a9955|4|Na Bíblia, Rebeca casou com quem?|Isaque|Jacó|Moisés|Davi
+otqa:dadf221bf1|3|Como o monstro do Lago Ness costuma ser desenhado?|De pescoço comprido|Com asas|Com oito braços|Com chifre
+otqa:b39a6a193c|4|Na Bíblia, quem foi vendido como escravo pelos irmãos e interpretou sonhos na prisão?|José|Daniel|Moisés|Samuel
+otqa:541c3c359a|4|Na Bíblia, quem teve um filho aos 90 anos?|Sara|Maria|Rebeca|Eva
+otqa:f4adacc3dd|3|Quem raptou Helena e causou a Guerra de Troia?|Páris|Aquiles|Ulisses|Heitor
+otqa:6da49de542|3|Qual cavaleiro se apaixonou pela rainha Guinevere, mulher do rei Artur?|Lancelote|Merlin|Percival|Galahad
+otqa:41dcb06fc0|4|Qual herói grego matou o Leão de Nemeia no seu primeiro trabalho?|Hércules|Perseu|Teseu|Aquiles
+otqa:515f2a6891|3|Qual cor é ligada ao islamismo?|Verde|Azul|Vermelho|Branco
+otqa:886904321a|3|Nas lendas, como as sereias atraem os marinheiros?|Cantando|Dançando|Com ouro|Com luzes
+otqa:f6047769ec|4|No conto original de Andersen, o que acontece com a Pequena Sereia no fim?|Vira espuma do mar|Casa com o príncipe|Volta para o pai|Vira uma estrela
+otqa:cbb0162945|4|O Ragnarok é o fim do mundo na mitologia de qual povo?|Vikings|Gregos|Astecas|Egípcios
+otqa:712c801d37|1|Qual apóstolo traiu Jesus com um beijo?|Judas|Pedro|Tomé|João
+otqa:a861473b68|4|O Velocino de Ouro era a lã de qual animal?|Carneiro|Cabra|Lhama|Bode
+otqa:55bda4e595|4|Na lenda grega, por que Édipo casou com a própria mãe?|Não sabia quem ela era|Para virar rei|Um deus mandou|Foi enfeitiçado
+otqa:b1caa7e8ed|4|Qual navio-fantasma nunca pode atracar, segundo a lenda?|Holandês Voador|Pérola Negra|Argo|Mary Celeste
+@tema costumes
+otqa:1261bebd10|3|Em qual parte do corpo a tatuagem costuma doer menos?|Parte de fora do braço|Costela|Pé|Joelho
+otqa:4d4ce611f5|2|Como se remove uma tatuagem?|Com laser|Com água quente|Com álcool|Com luz do sol
+otqa:23b97dd6f1|3|Qual é a cor tradicional do vestido de noiva na China?|Vermelho|Branco|Azul|Dourado
+otqa:a7cc5cc593|4|No começo do século XX, em vários lugares, a cor rosa era indicada para quem?|Meninos|Meninas|Noivas|Viúvas
+otqa:c1d830e7af|1|O Outubro Rosa alerta sobre qual doença?|Câncer de mama|Diabetes|Dengue|Asma
+otqa:c3887780a0|3|Na lenda, onde aparece a Bloody Mary quando chamam o nome dela três vezes?|No espelho|Na janela|Debaixo da cama|No armário
+otqa:f82b514a3e|4|No tabuleiro ouija, as pessoas tentam falar com quem?|Espíritos|Extraterrestres|Animais|O futuro
+otqa:957cc4cf62|1|Numa guerra, o que quer dizer levantar uma bandeira branca?|Rendição ou trégua|Ataque|Vitória|Pedido de comida
+otqa:c99f4f2096|3|O que lê quem pratica quiromancia?|As mãos|As cartas|A borra do café|Os astros
+otqa:c23eb8abaf|4|Qual destes nomes quer dizer "presente de Deus"?|Mateus|Pedro|Paulo|André
+otqa:7eb6dd0113|5|O nome Tomás quer dizer o quê, em aramaico?|Gêmeo|Guerreiro|Rei|Pescador
+otqa:ef0cb4d3cb|5|Segundo uma superstição russa, elogiar um bebê dá azar. O que se faz para evitar?|Finge cuspir três vezes|Bate palmas|Dá um presente|Fecha os olhos
+otqa:5758ccd0e7|4|Em qual país assoar o nariz em público é considerado falta de educação?|Japão|Estados Unidos|Itália|Austrália
+otqa:43b7adc3ad|4|O que é chamado de "quarto poder"?|A imprensa|O exército|A igreja|Os bancos
+otqa:b09389be40|2|"Se alguma coisa pode dar errado, vai dar." Qual é o nome dessa lei?|Lei de Murphy|Lei de Newton|Lei de Gérson|Lei do retorno
+otqa:75dcf0b3d3|5|A Lei de Parkinson diz que o trabalho aumenta até ocupar todo o quê?|O tempo disponível|O escritório|O salário|O computador
+otqa:69ff88ec3a|3|Qual revista escolhe a "Pessoa do Ano"?|Time|Vogue|Forbes|People
+otqa:41ab9bf7c4|3|O Prêmio Nobel leva o nome do inventor de quê?|Dinamite|Telefone|Lâmpada|Vacina
+otqa:2f7d00c0a8|4|O prêmio Ig Nobel é dado para que tipo de pesquisa?|Pesquisas engraçadas|As mais caras|As de crianças|As que deram errado
+@tema comida
+otqa:fd22bfe2b2|4|Quantas partes tem o estômago da vaca?|4|2|3|1
+otqa:abb3a88c0e|2|Qual bebida foi vendida no começo como remédio, em 1886?|Coca-Cola|Leite|Cerveja|Café
+otqa:a4ab90950a|3|Qual fruta é conhecida por ter muito potássio e ajudar contra cãibras?|Banana|Uva|Melancia|Morango
+otqa:7a71822cf9|5|O retsina é um vinho com gosto de resina típico de qual país?|Grécia|Itália|França|Portugal
+otqa:ff801e91d0|3|O que mais alivia a boca depois de comer pimenta?|Leite|Água|Refrigerante|Vinho
+otqa:9dad663ed5|4|Porcos e cães são treinados para farejar qual alimento caríssimo?|Trufa|Caviar|Açafrão|Baunilha
+otqa:eadf4752fc|3|Qual fruta de casca vermelha tem centenas de sementes suculentas dentro?|Romã|Goiaba|Lichia|Ameixa
+otqa:b071ebe3fe|5|"Cranberry" é o nome em inglês de qual fruta?|Oxicoco|Framboesa|Cereja|Amora
+@tema marcas-e-moda
+otqa:e7999fbe27|3|Qual carro da Toyota ficou famoso por ser o primeiro híbrido de sucesso?|Prius|Corolla|Yaris|Hilux
+otqa:b293ae0a01|5|Os tratores John Deere são de qual cor?|Verde|Vermelho|Azul|Laranja
+otqa:19cc50e207|4|Os irmãos Maserati ficaram famosos fabricando o quê?|Carros|Relógios|Motos|Sapatos
+otqa:022da750f3|3|O francês Louis Réard inventou qual roupa, em 1946?|Biquíni|Minissaia|Calça jeans|Sutiã
+otqa:25626cc700|1|Barbie, Ken, Skipper e Chelsea são o quê?|Bonecas|Personagens do Mario|Sereias|Cantoras
+otqa:97c6b1154b|3|Qual marca de carro italiana tem um touro no símbolo?|Lamborghini|Ferrari|Fiat|Maserati
+otqa:33ea2d9fc0|3|O 911 é o modelo mais famoso de qual marca alemã?|Porsche|BMW|Audi|Mercedes
+otqa:17a57088ba|5|O que a Opel fabricava antes de fazer carros?|Máquinas de costura|Aviões|Relógios|Geladeiras
+otqa:9482556ade|4|O nome Mercedes, do carro, veio de quem?|Da filha de um empresário|De uma santa|Da mulher do inventor|De uma cidade
+otqa:1f777552ab|5|O primeiro produto a passar num leitor de código de barras foi o quê?|Chiclete|Refrigerante|Sabonete|Livro
+@categoria mundo
+@tema geografia
+otqa:40258206e4|2|O kiwi, além de fruta, é uma ave símbolo de qual país?|Nova Zelândia|Austrália|África do Sul|Chile
+otqa:d96ee666ba|3|Birmânia é o antigo nome de qual país?|Mianmar|Vietnã|Malásia|Nepal
+otqa:a060f647a2|3|Qual é a capital da Finlândia?|Helsinque|Oslo|Estocolmo|Copenhague
+otqa:98dfee766b|4|Além de alemão, francês e italiano, a Suíça tem uma quarta língua oficial. Qual?|Romanche|Holandês|Catalão|Latim
+otqa:05a77b8f5f|4|Qual é a maior ilha do Mediterrâneo?|Sicília|Sardenha|Chipre|Creta
+otqa:103cef683a|4|Qual é o país com mais gente por quilômetro quadrado?|Mônaco|China|Índia|Japão
+otqa:eed7951c3f|3|Munique é a capital de qual estado alemão?|Baviera|Saxônia|Hesse|Brandemburgo
+otqa:52a71d9552|5|O nome das Ilhas Canárias vem de qual animal, em latim?|Cachorro|Canário|Cabra|Foca
+otqa:0e2d64da9f|3|Bahía Blanca é uma cidade de qual país?|Argentina|México|Espanha|Chile
+otqa:aaf4a77858|5|Almaty é a maior cidade de qual país?|Cazaquistão|Mongólia|Ucrânia|Irã
+otqa:20f06fdfb6|5|Qual é a capital mais ao sul do mundo?|Wellington|Buenos Aires|Montevidéu|Pretória
+otqa:da5797d495|5|O finlandês é parente próximo de qual língua?|Estoniano|Sueco|Russo|Norueguês
+otqa:52d967e030|5|Do pé, no fundo do mar, até o topo, qual montanha é mais alta que o Everest?|Mauna Kea, no Havaí|K2|Aconcágua|Monte Fuji
+otqa:814d5ba392|3|Qual destes países fica no Extremo Oriente?|Japão|Israel|Egito|Arábia Saudita
+otqa:a601d50d04|4|A "Estrada da Morte", uma das mais perigosas do mundo, fica em qual país?|Bolívia|Suíça|Austrália|Itália
+otqa:6f7e4b2b24|5|A sereia é símbolo e brasão de qual capital?|Varsóvia|Lisboa|Atenas|Londres
+otqa:2acfc62596|3|Bratislava é a capital de qual país?|Eslováquia|Eslovênia|Sérvia|Croácia
+otqa:8b4fe8aeb5|3|As esmeraldas mais famosas do mundo vêm de qual país?|Colômbia|Chile|Egito|Japão
+otqa:aad1d39f94|5|O Uzbequistão e qual outro país são cercados só por países sem mar?|Liechtenstein|Suíça|Paraguai|Mongólia
+otqa:01a04fd9f8|3|Qual capital é famosa por ter mais bicicletas do que carros?|Copenhague|Madri|Moscou|Roma
+otqa:5fbbc9718d|4|Qual destes países costuma ter pouca corrupção nas pesquisas?|Dinamarca|Venezuela|Rússia|Nigéria
+otqa:8cae5da4ed|3|Qual continente tem um só país ocupando quase todo o seu território?|Oceania|África|Europa|América do Sul
+otqa:c960471aa9|3|A sigla CH, em carros e sites, é de qual país?|Suíça|China|Chile|Chipre
+otqa:3e2cb0c2f9|3|Quais países formam o Reino Unido, além da Inglaterra?|Escócia, Gales e Irlanda do Norte|Irlanda, Islândia e Gales|Escócia, Dinamarca e Gales|Holanda, Bélgica e Escócia
+otqa:ade451f622|3|Qual é a capital dos Emirados Árabes Unidos?|Abu Dhabi|Dubai|Doha|Riad
+otqa:ec14901d87|5|San Marino é um país que fica todo dentro de qual outro?|Itália|França|Espanha|Suíça
+otqa:12cfd39342|5|A "Casa Azul" foi por décadas a residência do presidente de qual país?|Coreia do Sul|Argentina|Rússia|Portugal
+otqa:2ee6004748|4|A Cordilheira dos Andes passa por qual destes países?|Equador|Paraguai|Uruguai|Guiana
+otqa:120f1d5df7|5|A sede da Interpol, a polícia internacional, fica em qual país?|França|Suíça|Estados Unidos|Bélgica
+@categoria variedades
+@tema linguas-e-palavras
+otqa:896ef4638a|2|"Manzana" é qual fruta em espanhol?|Maçã|Manga|Laranja|Mamão
+otqa:0e708943f7|3|Como se diz "neve" em francês?|Neige|Pluie|Glace|Soleil
+otqa:799e0cf50e|3|Uma palavra que se lê igual de trás para frente, como "arara", é o quê?|Palíndromo|Anagrama|Sinônimo|Acrônimo
+otqa:6d62f0ac8c|5|"Jó reggelt" quer dizer "bom dia" em qual língua?|Húngaro|Turco|Finlandês|Grego
+otqa:cd3ee078c5|4|"Depois de mim, o dilúvio" é uma frase ligada a qual rei francês?|Luís XV|Napoleão|Carlos Magno|Henrique IV
+otqa:0d9d47aa55|2|Qual destas palavras é um número ordinal?|Terceiro|Três|Triplo|Trinta
+otqa:c878d2a80c|2|"Penso, logo existo" é de qual filósofo?|Descartes|Platão|Nietzsche|Aristóteles
+otqa:ab16465b3e|4|A história da Atlântida apareceu primeiro nos textos de qual filósofo?|Platão|Sócrates|Aristóteles|Pitágoras
+otqa:63896554da|3|Num filme ou livro, como se chama o final, quando tudo se resolve?|Desfecho|Prólogo|Clímax|Prefácio
+@tema medos
+otqa:39f48102da|3|O que teme quem tem entomofobia?|Insetos|Altura|Sangue|Palhaços
+otqa:c6b8e5b7ea|4|O que teme quem tem heliofobia?|Luz do sol|Helicópteros|Sapos|Água
+otqa:05c14dbb1a|5|O que teme quem tem gimnofobia?|Nudez|Exercício|Ginásios|Escadas
+otqa:974d304c71|3|O que teme quem tem coulrofobia?|Palhaços|Cobras|Corujas|Cores
+otqa:a946f7b090|5|O que teme quem tem tafofobia?|Ser enterrado vivo|Tapetes|Tempestades|Tubarões
+otqa:62d6fd6321|2|Quem tem acrofobia tem medo de quê?|Altura|Aranhas|Água|Multidões
+otqa:6f5234dcad|3|Quem tem nictofobia tem medo de quê?|Escuro|Gatos|Dentista|Neve
+otqa:49d09c6b81|2|O que é xenofobia?|Aversão a estrangeiros|Medo de altura|Medo de fantasmas|Aversão a barulho
+otqa:f3e414393c|4|Quem tem selacofobia tem medo de qual animal?|Tubarão|Cachorro|Rato|Pombo
+otqa:d63c7cc36b|4|Quem tem ailurofobia tem medo de qual animal?|Gato|Cavalo|Pássaro|Sapo
+otqa:e94769213c|5|Quem tem corofobia tem medo de quê?|Dançar|Cantar|Cozinhar|Dormir
+otqa:b1c0393774|4|Quem tem catoptrofobia ou espectrofobia tem medo de quê?|Espelhos|Balões|Botões|Vento
+otqa:e99eae13bb|5|Quem tem equinofobia tem medo de qual animal?|Cavalo|Ouriço|Boi|Galinha
+otqa:9417735b48|5|Quem tem mirmecofobia tem medo de qual inseto?|Formiga|Barata|Mosca|Abelha
+otqa:34a404e80d|5|Quem tem samhainofobia tem medo de qual festa?|Halloween|Natal|Carnaval|Páscoa
+otqa:68d957e02e|4|Hipopotomonstrosesquipedaliofobia é o medo de quê?|Palavras compridas|Hipopótamos|Monstros|Pedais
+otqa:0f0c678faf|3|Quem tem tanatofobia tem medo de quê?|Da morte|De tomates|De trovão|De tartaruga
+@tema curiosidades
+otqa:008a6d7f31|3|Johan Vaaler é lembrado por ter patenteado qual objeto de escritório?|Clipe de papel|Grampeador|Caneta|Tesoura
+otqa:63aa48b2b0|5|Quantas vezes por dia os ponteiros do relógio ficam um em cima do outro?|22|24|12|2
+otqa:dfd46d8ddc|3|Um formigueiro é a casa de quê?|Formigas|Cupins|Abelhas|Vespas
+otqa:1a0668674c|5|A ideia do micro-ondas surgiu quando o que derreteu no bolso de um cientista?|Uma barra de chocolate|Um sorvete|Uma vela|Um queijo
+otqa:c4d3bfe07e|4|Potinhos de plástico com tampa que veda bem são conhecidos pelo nome de qual marca?|Tupperware|Pyrex|Lego|Velcro
+otqa:2c4bb7c5b5|4|O sudoku ficou famoso no mundo a partir de qual país?|Japão|China|França|Índia
+otqa:08781b896b|1|Quais cores representam o Halloween?|Laranja e preto|Verde e vermelho|Azul e branco|Rosa e amarelo
+otqa:fa2539fd78|2|Quantas semanas tem uma quinzena?|2|1|3|4
+otqa:8e3c4c932a|4|Qual ser vivo pode passar de 4 mil anos de idade?|Um pinheiro|Uma tartaruga|Um elefante|Uma baleia
+otqa:b987b9525f|2|Para que serve o parquímetro?|Cobrar o estacionamento|Medir a velocidade|Contar os carros|Medir o combustível
+otqa:303f1a6307|4|Por que as janelas dos navios costumam ser redondas?|Aguentam melhor a pressão|São mais baratas|Entra mais luz|Por tradição dos piratas
+otqa:e934e44672|4|O homem mais alto já medido, Robert Wadlow, tinha quanto de altura?|2,72 metros|2,20 metros|3,50 metros|2,05 metros
+otqa:b49d274ecb|5|O que estuda a vexilologia?|Bandeiras|Moedas|Selos|Vacinas
+otqa:7b2dbc18f9|2|Quanto vale o L nos números romanos?|50|100|500|5
+otqa:5a08b74514|4|Uma das maiores águas-marinhas do mundo, a Dom Pedro, foi achada em qual país?|Brasil|Portugal|África do Sul|Índia
+otqa:33e0a37c7b|4|Qual é a cor de diamante mais rara?|Vermelho|Amarelo|Marrom|Transparente
+otqa:8e3e47b7a6|4|Qual pedra preciosa é a mais dura de todas?|Diamante|Rubi|Esmeralda|Safira
+otqa:b70ce5b034|4|De qual cor é a esmeralda?|Verde|Azul|Vermelha|Roxa
+otqa:0dfb61dbdc|3|De qual cor é a ametista?|Roxa|Verde|Amarela|Vermelha
+otqa:9442dd28bf|4|Fotos antigas em sépia são de qual cor?|Marrom|Azul|Verde|Vermelho
+otqa:ee47d3b0ce|3|O açafrão deixa a comida de qual cor?|Amarela|Azul|Verde|Vermelha
+otqa:1dc37003c8|4|A cor "púrpura" fica entre o vermelho e qual outra cor?|Azul|Amarelo|Verde|Branco
+otqa:f77a077a00|5|Do que era feito o chiclete no século XIX?|Seiva de árvore|Petróleo|Gelatina|Cera de abelha
+otqa:8af9d96f5b|2|Qual era a cor do primeiro chiclete de bola, em 1928?|Rosa|Azul|Verde|Branco
+otqa:f0cebe3931|3|O que ajuda a tirar chiclete grudado na roupa?|Gelo|Açúcar|Sal|Leite
+otqa:ba5f6916be|3|Qual objeto tem varetas, cabo e tecido e serve para um dia de chuva?|Guarda-chuva|Galocha|Barraca|Pipa
+otqa:1af451aada|2|O camelo tem duas corcovas. Quantas tem o dromedário?|Uma|Duas|Três|Nenhuma
+otqa:f4d9a0005d|2|Qual avião de passageiros tem dois andares inteiros e é o maior do mundo?|Airbus A380|Boeing 737|Concorde|Embraer 190
+otqa:19894b673a|4|Qual é a causa mais comum dos acidentes de avião?|Erro humano|Raio|Pássaros|Falta de combustível
+otqa:2bdf185de6|4|O skatista Danny Way ficou famoso por saltar qual construção, em 2005?|Muralha da China|Torre Eiffel|Coliseu|Cristo Redentor
+@categoria ciencia
+@tema corpo-e-saude
+otqa:b64e49fee0|4|Os glóbulos brancos do sangue servem para quê?|Defender o corpo|Levar oxigênio|Dar cor ao sangue|Fazer a digestão
+otqa:9039fc0d13|3|O que o teste de DNA permite descobrir?|Quem é o pai|A idade exata|O signo|O peso
+otqa:1e475bd000|3|Joelho, cotovelo e ombro são o quê?|Articulações|Músculos|Órgãos|Glândulas
+otqa:df5521ebd5|4|O bebê nasce com mais ou menos ossos que o adulto?|Mais|Menos|O mesmo número|Nasce sem ossos
+otqa:ec786f7e96|1|Qual doença é transmitida pela picada de mosquito?|Malária|Gripe|Sarampo|Catapora
+otqa:043dd2d0af|3|Qual elemento está em todos os seres vivos e no carvão?|Carbono|Ferro|Ouro|Hélio
+otqa:e81d0e0eb6|3|A lactose é o açúcar de qual alimento?|Leite|Mel|Fruta|Pão
+otqa:2d1bafb04d|3|Como se chama a parte mole da cabeça do bebê?|Moleira|Nuca|Têmpora|Molar
+otqa:93a5e70278|3|Qual parte do sangue faz parar o sangramento?|Plaquetas|Plasma|Glóbulos brancos|Hemoglobina
+otqa:227e533b36|5|A máquina de diálise faz o trabalho de qual órgão?|Rim|Coração|Pulmão|Estômago
+otqa:5614d6eebf|4|O primeiro bebê de proveta, Louise Brown, nasceu em qual década?|1970|1950|1990|2000
+otqa:f1438fe663|4|O músculo mais forte do corpo, para o seu tamanho, é usado para quê?|Mastigar|Piscar|Escrever|Correr
+otqa:9dbbc273f2|3|Quem tem as impressões digitais iguais às suas?|Ninguém|Seus irmãos|Seus pais|Um gêmeo idêntico
+otqa:26a73a5d4c|2|Alexander Fleming ganhou o Nobel por descobrir o quê?|Penicilina|Raio X|Vacina da raiva|Insulina
+otqa:7639b73b9c|4|O iodo é colocado no sal para evitar problema em qual glândula?|Tireoide|Pâncreas|Hipófise|Fígado
+otqa:d7ac86fb7b|4|Qual destas partes do corpo continua crescendo a vida toda?|Unhas|Olhos|Dentes|Ossos da perna
+otqa:9514fc795c|5|Em qual dedo a unha cresce mais rápido?|Dedo médio|Polegar|Mindinho|Todos iguais
+otqa:020138e7cb|4|A varicela é mais conhecida por qual nome?|Catapora|Sarampo|Caxumba|Rubéola
+otqa:0ebd418837|3|Quem doa sangue O negativo pode doar para quem?|Todo mundo|Só para O negativo|Só para a família|Ninguém
+otqa:7b377203dd|4|Qual é o tipo de sangue mais comum no Brasil?|O positivo|AB negativo|B negativo|O negativo
+otqa:fef645336c|4|O sangue vai do coração para onde pegar oxigênio?|Pulmões|Fígado|Estômago|Cérebro
+otqa:945e8356c6|3|O que o médico Christiaan Barnard fez pela primeira vez, em 1967?|Transplante de coração|Vacina contra a gripe|Cirurgia plástica|Raio X
+otqa:b2ebd8f050|2|Qual substância dá cor à pele, aos olhos e aos cabelos?|Melanina|Hemoglobina|Queratina|Insulina
+otqa:e63229b382|4|Por que o cabelo fica branco com a idade?|Perde melanina|Falta sol|Excesso de sal|Falta de lavar
+@tema espaco-e-terra
+otqa:b274a518f0|1|Como se chama a teoria sobre o começo do universo?|Big Bang|Buraco negro|Relatividade|Evolução
+otqa:643827b33e|4|Daqui a bilhões de anos, o Sol vai virar primeiro o quê?|Uma gigante vermelha|Um planeta|Um buraco negro|Um cometa
+otqa:8962426372|2|Como se chamam as luzes coloridas no céu perto do Polo Norte?|Aurora boreal|Arco-íris|Eclipse|Estrela cadente
+otqa:5cb61a3410|5|Titã, uma lua com lagos e atmosfera, gira em volta de qual planeta?|Saturno|Júpiter|Marte|Netuno
+otqa:dc514407ed|2|Qual é o quinto planeta a partir do Sol?|Júpiter|Marte|Saturno|Terra
+otqa:0f6b363952|5|Quem disse, na Grécia antiga, que a Terra gira em volta do Sol?|Aristarco|Ptolomeu|Aristóteles|Homero
+otqa:e3d8a6aa6e|1|Como se chama a camada de gases em volta da Terra?|Atmosfera|Crosta|Manto|Órbita
+otqa:ab07091f6d|5|Por que existem as estações do ano?|A Terra é inclinada|A Terra se afasta do Sol|A Lua esfria a Terra|O Sol muda de tamanho
+otqa:dbf83b0927|4|A pedra-pomes, que boia na água, vem de onde?|De vulcões|De conchas|De árvores|De meteoros
+otqa:97e9fae75e|3|Qual é o lugar mais fundo do oceano?|Fossa das Marianas|Mar Morto|Triângulo das Bermudas|Fossa do Atlântico
+otqa:79790f5c73|3|Qual é a distância da Terra até a Lua?|384 mil km|3 mil km|40 milhões de km|150 milhões de km
+otqa:61575f4a94|4|Em qual planeta o dia dura mais do que o ano?|Vênus|Júpiter|Marte|Netuno
+otqa:b4a9fa4ce6|4|Quanto da água da Terra é doce?|Menos de 5%|Metade|25%|70%
+otqa:da01471b30|4|O Mauna Loa, um dos maiores vulcões do mundo, fica onde?|Havaí|Japão|Itália|México
+otqa:2684d52a65|3|Quem pisou na Lua logo depois de Neil Armstrong?|Buzz Aldrin|Michael Collins|Yuri Gagarin|John Glenn
+otqa:ece7d5530a|4|Quanto dura um dia em Marte?|Pouco mais de 24 horas|10 horas|3 dias|1 mês
+otqa:ae73f96cc8|2|Como se chama o dia mais longo do ano?|Solstício de verão|Solstício de inverno|Equinócio|Eclipse
+otqa:6360a14d8b|5|Qual cosmonauta foi o primeiro a flutuar fora da nave, em 1965?|Alexei Leonov|Yuri Gagarin|Neil Armstrong|Buzz Aldrin
+otqa:be54419124|3|O núcleo da Terra é feito principalmente de quê?|Ferro e níquel|Ouro|Água|Carvão
+otqa:a7a9b5dcbb|4|No alto do Everest, a água ferve com quantos graus?|Uns 70 °C|100 °C|150 °C|40 °C
+@tema fisica-e-quimica
+otqa:bd657d0853|3|Açúcar, pão e massa são ricos em quê?|Carboidratos|Proteínas|Gorduras|Vitaminas
+otqa:525461e931|4|O newton mede o quê?|Força|Temperatura|Tempo|Volume
+otqa:761011c20d|5|Átomos do mesmo elemento com massas diferentes se chamam o quê?|Isótopos|Íons|Moléculas|Ligas
+otqa:ec5b47587d|4|Qual é a temperatura mais baixa possível?|-273 °C|-100 °C|0 °C|-1.000 °C
+otqa:60a5539ab8|3|Pb é o símbolo de qual metal, usado em pilhas de carro?|Chumbo|Prata|Platina|Potássio
+otqa:d780f10dcd|3|O que é chamado de quarta dimensão?|O tempo|A luz|A gravidade|O som
+otqa:b4719f359b|2|O sal de cozinha é feito de quê?|Cloro e sódio|Carbono e oxigênio|Ferro e cálcio|Iodo e flúor
+otqa:38fabc0293|4|Onde o som anda mais rápido?|Na água|No ar|No vácuo|É igual em todos
+otqa:2561b563af|5|Qual é o mineral mais mole, usado em pó no corpo?|Talco|Quartzo|Diamante|Grafite
+otqa:51a4fe383d|3|O ampere mede o quê?|Corrente elétrica|Força|Calor|Peso
+otqa:c3e8a46299|5|Qual metal deixa o aço inoxidável?|Cromo|Cobre|Prata|Chumbo
+otqa:f5ad28a42e|5|O grau Kelvin começa a contar de onde?|Do zero absoluto|Do gelo derretendo|Da água fervendo|Do calor do corpo
+@tema invencoes
+otqa:63cf022a4f|2|Leonardo da Vinci desenhou uma máquina parecida com qual destas?|Helicóptero|Geladeira|Televisão|Trem
+otqa:3b62e59a74|3|O que faz um marca-passo?|Controla as batidas do coração|Conta os passos|Mede a febre|Ajuda a ouvir
+otqa:094eb4cb30|3|O italiano Bartolomeo Cristofori inventou qual instrumento?|Piano|Violino|Violão|Flauta
+otqa:0708e55392|3|Para que servia o código Morse, de pontos e traços?|Mandar mensagens pelo telégrafo|Escrever para cegos|Fazer contas|Gravar músicas
+otqa:04c79dd7b4|3|O que o caixa eletrônico substituiu?|O funcionário do banco|O cofre de casa|O correio|O cheque
+otqa:30164fca9c|4|A Gatling, movida a manivela, é uma das primeiras o quê?|Metralhadoras|Bicicletas|Máquinas de escrever|Batedeiras
+otqa:f80134fb50|3|Chrome, Firefox e Safari são o quê?|Navegadores de internet|Redes sociais|Antivírus|Jogos
+otqa:c6a6c1ce15|4|O que Richard Trevithick criou em 1804?|A locomotiva a vapor|O balão|O submarino|A bicicleta
+otqa:94428f11c9|5|O que o francês Garnerin fez pela primeira vez em 1797?|Saltou de paraquedas de um balão|Voou de avião|Atravessou o canal a nado|Subiu o Mont Blanc
+otqa:0d2601f587|5|Os moinhos de vento mais antigos surgiram em qual região?|Pérsia, hoje Irã|Holanda|China|Inglaterra
+otqa:2a587569a6|4|O spray de aerossol foi inventado para quê?|Espalhar líquido em gotas finas|Esfriar bebida|Apagar fogo|Encher pneu
+otqa:bfc4f0dc10|5|No motor antigo, o que o carburador mistura?|Ar e gasolina|Óleo e água|Água e ar|Gasolina e óleo
+otqa:83f78ad005|5|Jethro Tull, que deu nome a uma banda de rock, inventou uma máquina para quê?|Semear|Costurar|Imprimir|Tecer
+otqa:eb107b4d60|3|Alessandro Volta inventou o quê?|A pilha|A lâmpada|O telefone|O rádio
+otqa:045a3acdc6|4|O computador Deep Blue venceu Garry Kasparov em qual jogo?|Xadrez|Damas|Pôquer|Go
+otqa:a184b1511c|2|O que é spam?|Mensagem não pedida, em massa|Um vírus|Uma senha|Um tipo de foto
+otqa:db85b8e123|4|O que é um download?|Baixar um arquivo|Apagar um arquivo|Enviar um e-mail|Desligar o computador
+@tema animais
+otqa:91cbf40738|3|O tubarão não tem ossos. O esqueleto dele é de quê?|Cartilagem|Gelatina|Couro|Espinhas
+otqa:b2a7ae4e4e|2|Qual animal tem a gravidez mais longa, de quase dois anos?|Elefante|Baleia|Cavalo|Girafa
+otqa:ea5b313bf6|4|O panda-vermelho vive em qual continente?|Ásia|África|América|Oceania
+otqa:54d2118e10|3|Qual é a cor das listras da zebra?|Preto e branco|Marrom e bege|Cinza e preto|Branco e azul
+otqa:2b494220e8|4|Qual destes mamíferos põe ovo?|Ornitorrinco|Morcego|Canguru|Golfinho
+otqa:7e2c7cc403|5|Qual parente do chimpanzé é conhecido por ser pacífico?|Bonobo|Gorila|Babuíno|Orangotango
+otqa:0d867dbe4b|5|O hipopótamo solta um "suor" de qual cor?|Vermelho|Azul|Branco|Verde
+otqa:60272f493c|4|Qual animal é chamado de "vaca-marinha"?|Peixe-boi|Baleia|Foca|Golfinho
+otqa:63e8046b93|4|Qual é um dos peixes mais rápidos do mar?|Agulhão-vela|Baiacu|Linguado|Cavalo-marinho
+otqa:94578076d0|4|Qual destes invertebrados enxerga melhor?|Polvo|Minhoca|Ouriço-do-mar|Água-viva
+otqa:040e25db32|3|A água-viva é feita quase toda de quê?|Água|Sal|Gordura|Areia
+otqa:4bc27fadbe|5|Quantas pálpebras o camelo tem em cada olho?|3|1|2|4
+otqa:4ee6b1d50a|5|O peixe-remo, um dos mais compridos do mundo, inspirou lendas de qual monstro?|Serpente marinha|Dragão|Lobisomem|Sereia
+@tema numeros
+otqa:a45fe35d77|3|Qual destes números é primo?|7|9|15|21
+otqa:593687d406|5|A palavra "algoritmo" vem do nome de um matemático de qual povo?|Persa|Grego|Romano|Chinês
+otqa:902e4d3c90|3|A bola chutada para o alto faz qual curva?|Parábola|Círculo|Espiral|Reta
+@categoria artes
+@tema cinema
+otqa:3d74f5d4e0|5|O Gordo e o Magro também eram conhecidos por quais nomes?|Laurel e Hardy|Abbott e Costello|Bud e Terence|Tom e Jerry
+otqa:f4ce458aeb|4|Em "A Guerra dos Mundos", o que mata os marcianos?|Bactérias da Terra|O exército|O frio|A água
+otqa:90675130b5|3|Spock, de orelhas pontudas, é de qual série?|Jornada nas Estrelas|Perdidos no Espaço|Star Wars|Doctor Who
+otqa:9fb8448a8f|4|Em "O Silêncio dos Inocentes", qual assassino ajuda a policial do FBI?|Hannibal Lecter|Norman Bates|Freddy Krueger|Jason
+otqa:c563e1a8b0|3|King Kong vem de qual lugar?|Ilha da Caveira|Ilha de Páscoa|Ilha do Medo|Madagascar
+otqa:5e048cd7de|4|Norman Bates é o dono do motel de qual filme?|Psicose|O Iluminado|O Exorcista|Pânico
+otqa:efb8d9d660|5|O que chocou o público num filme curtinho de 1896?|Um beijo|Um tiro|Um palavrão|Uma luta
+otqa:f9d2f72ea2|3|A babá que voa de guarda-chuva é quem?|Mary Poppins|Nanny McPhee|Noviça Rebelde|Sininho
+otqa:8a58854ed4|3|Em qual filme de Spielberg os ETs conversam por música?|Contatos Imediatos do Terceiro Grau|Guerra dos Mundos|E.T.|Jurassic Park
+otqa:7b300ad121|3|Quem são os atores principais de "Casablanca"?|Humphrey Bogart e Ingrid Bergman|Clark Gable e Vivien Leigh|Cary Grant e Grace Kelly|James Dean e Natalie Wood
+otqa:0675f2d859|1|Relâmpago McQueen é de qual filme?|Carros|Aviões|Toy Story|Turbo
+otqa:ea9423aff7|1|O Gato de Botas aparece em qual série de filmes?|Shrek|Madagascar|A Era do Gelo|Kung Fu Panda
+otqa:7efe842380|4|Como se chama o gato malvado de "Cinderela", da Disney?|Lúcifer|Fígaro|Tom|Garfield
+otqa:74feb1ab9a|3|Quem faz Draco Malfoy nos filmes de "Harry Potter"?|Tom Felton|Rupert Grint|Robert Pattinson|Daniel Radcliffe
+otqa:af8f9f0a0a|3|Quem estrela "Click" e "Como se Fosse a Primeira Vez"?|Adam Sandler|Jim Carrey|Ben Stiller|Will Ferrell
+otqa:c8228fc0b1|1|Quem faz Harry Potter no cinema?|Daniel Radcliffe|Tom Holland|Elijah Wood|Rupert Grint
+otqa:a856c018bf|1|Qual gato vive tentando pegar o Piu-Piu?|Frajola|Tom|Garfield|Félix
+otqa:82cbd218a2|4|Qual ator deu vida ao Gollum em "O Senhor dos Anéis"?|Andy Serkis|Ian McKellen|Orlando Bloom|Elijah Wood
+otqa:481150f72d|5|Em qual filme Robert De Niro faz um boxeador?|Touro Indomável|Rocky|Menina de Ouro|O Lutador
+otqa:ff74bd3fdf|4|Matt Damon faz qual espião que perdeu a memória?|Jason Bourne|James Bond|Ethan Hunt|Jack Ryan
+otqa:6eda4fa8b8|4|Em qual filme Robin Williams é um professor que sobe na mesa?|Sociedade dos Poetas Mortos|Uma Babá Quase Perfeita|Gênio Indomável|Patch Adams
+otqa:7651258a1e|5|Uma policial grávida investiga um crime na neve em qual filme dos irmãos Coen?|Fargo|O Grande Lebowski|Onde os Fracos Não Têm Vez|Bravura Indômita
+otqa:ba321ff125|1|Tony Stark é qual super-herói?|Homem de Ferro|Capitão América|Hulk|Batman
+otqa:3ee8b145cb|3|Selina Kyle é qual personagem de Batman?|Mulher-Gato|Batgirl|Arlequina|Hera Venenosa
+otqa:24e4a045fa|2|Quem é o amigo peludo de Han Solo?|Chewbacca|Yoda|R2-D2|Jabba
+otqa:d996d0aaad|4|No filme "Tubarão", quem é Quint?|O caçador de tubarões|O prefeito|O tubarão|O salva-vidas
+otqa:498983e6fa|2|Como se chama o leão de "As Crônicas de Nárnia"?|Aslan|Simba|Mufasa|Alex
+otqa:f7fbfd379c|3|O leão que ruge no começo dos filmes é de qual estúdio?|MGM|Disney|Warner|Universal
+otqa:1a271edf86|3|Quem é Kiara, em "O Rei Leão 2"?|Filha do Simba|Mãe do Simba|Irmã da Nala|Uma hiena
+otqa:3785ed12c1|3|Quem faz a Cruella no filme "101 Dálmatas" de 1996?|Glenn Close|Meryl Streep|Emma Stone|Angelina Jolie
+otqa:9b411ee77c|3|O que o menino Charlie ganha no fim de "A Fantástica Fábrica de Chocolate"?|A fábrica|Uma viagem|Um carro|Chocolate para sempre
+otqa:c7d1190923|3|Quem estrelou "Bonequinha de Luxo"?|Audrey Hepburn|Marilyn Monroe|Grace Kelly|Sophia Loren
+otqa:fdcecc13c0|4|"A Lista de Schindler" é quase toda em preto e branco. De que cor é o casaco da menina?|Vermelho|Azul|Amarelo|Verde
+otqa:a037d290b5|2|Qual espécie de tubarão aparece no filme "Tubarão"?|Tubarão-branco|Tubarão-martelo|Tubarão-tigre|Tubarão-baleia
+otqa:a993b00d1c|4|No filme "E.T.", o que o extraterrestre faz reviver?|Uma flor murcha|Um cachorro|Um pássaro|Um peixe
+otqa:f666da34af|3|Leonardo DiCaprio vive um golpista de verdade em qual filme?|Prenda-me Se For Capaz|O Aviador|Titanic|Diamante de Sangue
+otqa:e33445f0a0|5|Qual filme com Brad Pitt fez a China proibir a entrada dele por anos?|Sete Anos no Tibete|Troia|Clube da Luta|Seven
+otqa:4897ed6027|3|Quem é o vilão de tentáculos mecânicos de "Homem-Aranha 2"?|Doutor Octopus|Duende Verde|Venom|Electro
+otqa:49288f849f|3|O Tocha Humana faz parte de qual grupo?|Quarteto Fantástico|X-Men|Vingadores|Liga da Justiça
+otqa:75f58cbc69|1|Qual família de super-heróis é da Pixar?|Os Incríveis|Os Simpsons|Os Croods|Os Jetsons
+otqa:affe1f4749|1|Hugh Jackman ficou famoso como qual herói?|Wolverine|Thor|Superman|Ciclope
+otqa:cb77add766|2|Jane é a namorada de qual herói da selva?|Tarzan|Mogli|Simba|George
+otqa:cb3de46c48|4|O que o robô WALL-E encontra que muda tudo?|Uma plantinha|Um cachorro|Um mapa|Uma bateria
+otqa:795ceb5692|2|Quem faz o robô de "O Exterminador do Futuro"?|Arnold Schwarzenegger|Sylvester Stallone|Bruce Willis|Jean-Claude Van Damme
+otqa:5d82f76fda|5|Em qual filme o computador HAL 9000 se volta contra os astronautas?|2001: Uma Odisseia no Espaço|Alien|Gravidade|Interestelar
+otqa:d09b9b7217|5|Qual casal estrelou "De Olhos Bem Fechados", de Kubrick?|Tom Cruise e Nicole Kidman|Brad Pitt e Angelina Jolie|Richard Gere e Julia Roberts|Ben Affleck e Jennifer Lopez
+otqa:ed6122dff4|3|O gladiador Spartacus liderou uma revolta de quem?|Escravos|Soldados|Camponeses|Piratas
+otqa:4fede09317|3|Quem quebra a porta com um machado em "O Iluminado"?|Jack Nicholson|Anthony Hopkins|Al Pacino|Robert De Niro
+otqa:6d3166f3b5|5|"Laranja Mecânica" foi dirigido por quem?|Stanley Kubrick|Alfred Hitchcock|Francis Ford Coppola|Ridley Scott
+otqa:00a309c8cf|3|Quem faz o professor Robert Langdon em "O Código Da Vinci"?|Tom Hanks|Harrison Ford|Nicolas Cage|George Clooney
+otqa:f1be819eb9|4|Marilyn Monroe canta que os melhores amigos de uma garota são o quê?|Os diamantes|Os gatos|Os sapatos|Os chocolates
+otqa:c47a9e6d8b|3|Quem foi o primeiro James Bond do cinema?|Sean Connery|Roger Moore|Pierce Brosnan|Daniel Craig
+otqa:05d1e698cc|4|Qual foi o primeiro longa de animação da Disney?|Branca de Neve|Pinóquio|Bambi|Dumbo
+otqa:d82032ebe1|2|Miley Cyrus ficou famosa fazendo qual personagem da Disney?|Hannah Montana|Lizzie McGuire|Violetta|Alex Russo
+otqa:094e6af09d|3|Em qual filme Michael Jordan joga com o Pernalonga?|Space Jam|Uma Cilada para Roger Rabbit|Looney Tunes de Volta à Ação|Cestas de Gelo
+otqa:0a8ad02cac|3|Rocky e Rambo foram feitos por qual ator?|Sylvester Stallone|Arnold Schwarzenegger|Chuck Norris|Bruce Willis
+otqa:685746ce94|4|Qual filme de Tarantino tem John Travolta e Uma Thurman dançando?|Pulp Fiction|Kill Bill|Cães de Aluguel|Django Livre
+otqa:59d6a3d052|5|Jane Fonda foi uma heroína espacial em qual filme de 1968?|Barbarella|Alien|Flash Gordon|Solaris
+otqa:418916cf90|5|Em "O Poderoso Chefão 2", Michael manda matar quem?|O irmão Fredo|O pai|A esposa|O filho
+otqa:993a085405|5|Quem dirigiu e estrelou "Cidadão Kane"?|Orson Welles|Charlie Chaplin|Alfred Hitchcock|John Ford
+otqa:7dbb7a5e33|4|O Charada é inimigo de qual herói?|Batman|Superman|Homem-Aranha|Flash
+otqa:faa568ecbe|5|"Diamante de Sangue", com Leonardo DiCaprio, se passa em qual continente?|África|Ásia|América|Europa
+otqa:930a1cedf5|4|"O Grande Dragão Branco" é o filme de luta mais famoso de quem?|Jean-Claude Van Damme|Bruce Lee|Jackie Chan|Chuck Norris
+otqa:06f21b7ea1|2|Keith Richards, que aparece em "Piratas do Caribe", toca em qual banda?|Rolling Stones|Beatles|Queen|U2
+otqa:4950098d64|4|Animal é o baterista maluco de qual programa?|Os Muppets|Vila Sésamo|Os Simpsons|TV Colosso
+otqa:6512ad3d84|5|"8 e Meio" e "A Doce Vida" são de qual diretor italiano?|Federico Fellini|Roberto Benigni|Sergio Leone|Vittorio De Sica
+@tema musica
+otqa:181b90eedb|3|Quem era o baterista dos Beatles?|Ringo Starr|George Harrison|Pete Townshend|Paul McCartney
+otqa:13290a1a94|4|Gordon Sumner, do The Police, é conhecido por qual nome?|Sting|Bono|Slash|Prince
+otqa:60cdb6e697|5|A ópera "Aida", de Verdi, se passa em qual país?|Egito|Itália|Índia|China
+otqa:f1ff748319|4|"Walk This Way" juntou o Aerosmith com qual grupo de rap?|Run-DMC|Public Enemy|N.W.A|Beastie Boys
+otqa:49709decfb|2|Qual é o disco do Pink Floyd com um prisma na capa?|The Dark Side of the Moon|The Wall|Animals|Wish You Were Here
+otqa:a884b63c27|3|"007 Contra o Foguete da Morte" tem cenas em qual cidade brasileira?|Rio de Janeiro|São Paulo|Brasília|Salvador
+otqa:13a714c229|1|Qual banda nasceu em Liverpool?|The Beatles|Rolling Stones|Queen|Pink Floyd
+otqa:2131371e03|5|"Unforgettable" virou dueto entre Nat King Cole e quem, depois da morte dele?|A filha, Natalie|A esposa|Frank Sinatra|Ella Fitzgerald
+otqa:a5878dc198|4|"Purple Haze" é um clássico de qual guitarrista?|Jimi Hendrix|Eric Clapton|Carlos Santana|B. B. King
+otqa:076725c85c|3|Qual cantor ficou ligado à cor roxa e à música "Purple Rain"?|Prince|Michael Jackson|David Bowie|Elton John
+otqa:d3324e9323|4|"Tears in Heaven" foi escrita por Eric Clapton depois da morte de quem?|Do filho|Da mãe|Da esposa|Do irmão
+otqa:ef8c4b5b2f|3|"Na na na na-na-na-na" é o final de qual música dos Beatles?|Hey Jude|Let It Be|Yesterday|Help!
+otqa:011a1cdd4b|4|Quem era chamado de Rei da Valsa?|Johann Strauss II|Chopin|Mozart|Tchaikovsky
+otqa:bb653b6b75|2|"Crazy in Love" e "Halo" são de qual cantora?|Beyoncé|Rihanna|Shakira|Alicia Keys
+otqa:d6fd3b9eb0|3|Qual banda gravou "Stairway to Heaven"?|Led Zeppelin|Deep Purple|Black Sabbath|Queen
+otqa:6804e027c8|3|Quem fez as músicas de "O Rei Leão"?|Elton John|Phil Collins|Michael Jackson|Sting
+otqa:0372bf16a6|5|Qual banda gravou "Bitter Sweet Symphony"?|The Verve|Oasis|Blur|Coldplay
+otqa:c5f26f687f|3|Freddie Mercury era o cantor de qual banda?|Queen|Genesis|Kiss|Aerosmith
+otqa:94256acd5f|5|Numa partitura, o que quer dizer "andante"?|Velocidade moderada|Muito rápido|Muito alto|Em silêncio
+otqa:25bf5df975|5|Don Giovanni, o conquistador, é personagem de uma ópera de quem?|Mozart|Verdi|Wagner|Puccini
+otqa:23b523f906|4|Qual cantor country era chamado de "Homem de Preto"?|Johnny Cash|Elvis Presley|Willie Nelson|Kenny Rogers
+otqa:5bccf02bc2|4|Quem era o "Padrinho do Soul"?|James Brown|Ray Charles|Stevie Wonder|Marvin Gaye
+otqa:6948e7983e|4|"Total Eclipse of the Heart" foi sucesso de quem?|Bonnie Tyler|Cyndi Lauper|Tina Turner|Whitney Houston
+otqa:967f19a8e1|3|"The Number of the Beast" é de qual banda de metal?|Iron Maiden|Metallica|Slayer|Megadeth
+otqa:a515c2e059|5|"Finlândia" é uma obra de qual compositor?|Jean Sibelius|Edvard Grieg|Franz Liszt|Antonín Dvorák
+@tema livros
+otqa:dacb88b21f|2|"A Raposa e as Uvas" é uma fábula de quem?|Esopo|Homero|Irmãos Grimm|Andersen
+otqa:812c7d924f|4|Quem escreveu "Crime e Castigo" depois de ficar preso na Sibéria?|Dostoiévski|Tolstói|Górki|Tchekhov
+otqa:8826f42e11|5|O autor de "Lolita", Vladimir Nabokov, nasceu em qual país?|Rússia|França|Estados Unidos|Polônia
+otqa:95de5a32fa|4|Qual foi o único romance publicado em vida por Margaret Mitchell?|E o Vento Levou|O Sol é para Todos|Orgulho e Preconceito|Rebecca
+otqa:faaf6c10b7|5|"Sidarta" e "O Lobo da Estepe" são de qual escritor?|Hermann Hesse|Thomas Mann|Franz Kafka|Goethe
+otqa:dfd897e86b|2|Qual gato desaparece e deixa só o sorriso?|Gato de Cheshire|Frajola|Gato de Botas|Garfield
+otqa:99be1b19f1|4|"O Sol é para Todos", de Harper Lee, fala principalmente de quê?|Racismo|Guerra|Espionagem|Viagem no tempo
+otqa:b6104b9083|3|Como são chamados os seguidores de Voldemort?|Comensais da Morte|Dementadores|Aurores|Trasgos
+otqa:07ddae532b|4|Em "O Senhor dos Anéis", quem são os cavaleiros negros?|Nazgûl|Orcs|Trolls|Elfos
+otqa:bc1d9fdc31|4|Bichento é o gato de quem, em "Harry Potter"?|Hermione|Rony|Luna|Gina
+otqa:ce0eabed51|5|Em "O Gato Preto", de Edgar Allan Poe, onde o assassino esconde o corpo?|Na parede|No jardim|No rio|No telhado
+otqa:6d0f93f015|4|No livro de Mary Shelley, Frankenstein é o nome de quem?|Do cientista|Do monstro|Do castelo|Do cachorro
+otqa:82857016a2|5|Qual das irmãs Brontë escreveu "O Morro dos Ventos Uivantes"?|Emily|Charlotte|Anne|Virginia
+otqa:3406a4e8e1|5|A palavra "robô" surgiu numa peça de teatro de qual país?|Tchecoslováquia|Japão|Estados Unidos|Alemanha
+otqa:ac78bafb01|3|"O Príncipe Sapo" foi recolhido por quem?|Irmãos Grimm|Andersen|Esopo|Perrault
+otqa:d34bd389f6|4|Quem escreveu "O Amor nos Tempos do Cólera"?|Gabriel García Márquez|Mario Vargas Llosa|Pablo Neruda|Isabel Allende
+otqa:a5e806ea99|5|"Adeus às Armas" é de qual escritor?|Ernest Hemingway|Erich Remarque|George Orwell|John Steinbeck
+otqa:9c40251b24|3|O musical "Amor, Sublime Amor" é inspirado em qual peça?|Romeu e Julieta|Hamlet|Otelo|Macbeth
+otqa:7ad79d5cc0|5|"As Vinhas da Ira" e "A Leste do Éden" são de quem?|John Steinbeck|William Faulkner|Ernest Hemingway|Jack London
+otqa:85f7163517|5|Como termina "Hamlet"?|Quase todos morrem|Hamlet se casa|Hamlet foge|Todos se perdoam
+otqa:e2301acc5d|3|Em "A Metamorfose", de Kafka, Gregor acorda transformado em quê?|Inseto|Lobo|Pássaro|Pedra
+otqa:7e4986d696|4|"Os Crimes da Rua Morgue", tido como a primeira história de detetive, é de quem?|Edgar Allan Poe|Arthur Conan Doyle|Agatha Christie|Victor Hugo
+otqa:02e32b4327|5|"Todas as famílias felizes se parecem" é o começo de qual livro?|Anna Kariênina|Guerra e Paz|Crime e Castigo|Dom Casmurro
+otqa:76c3beb98a|2|O Leão Covarde é personagem de qual história?|O Mágico de Oz|Nárnia|O Rei Leão|Peter Pan
+otqa:2f6e5aaa8d|4|Miss Marple é uma detetive criada por quem?|Agatha Christie|Conan Doyle|Edgar Allan Poe|Dan Brown
+otqa:930d9d0ad2|3|O Doutor Dolittle tem qual dom?|Falar com os animais|Ficar invisível|Voar|Viajar no tempo
+otqa:c15b782366|2|Quem é o amigo médico de Sherlock Holmes?|Doutor Watson|Doutor House|Moriarty|Hercule Poirot
+otqa:28c0cfba81|3|O bondoso Dr. Jekyll se transforma em quem?|Mr. Hyde|Lobisomem|Drácula|Frankenstein
+otqa:e8888321c1|3|Quem escreveu "A Guerra dos Mundos" e "A Máquina do Tempo"?|H. G. Wells|Júlio Verne|Isaac Asimov|Ray Bradbury
+otqa:a1c10f491f|5|Em "Decamerão", dez jovens contam histórias enquanto fogem de quê?|Da peste|Da guerra|De um rei|De um incêndio
+otqa:e0d71c50b5|4|Hannibal Lecter é famoso por qual hábito horrível?|Canibalismo|Roubar bancos|Pôr fogo em casas|Envenenar rios
+otqa:11a22163cd|5|Em "O Senhor dos Anéis", Barbárvore é que tipo de criatura?|Ent|Hobbit|Orc|Anão
+otqa:e9b5eaffb1|3|James Joyce, de "Ulisses", nasceu em qual cidade?|Dublin|Londres|Nova York|Edimburgo
+otqa:28bb4a2236|5|Em qual peça dois homens esperam alguém que nunca chega?|Esperando Godot|A Cantora Careca|Hamlet|Casa de Bonecas
+otqa:f75ca29a13|4|"A Megera Domada" é de quem?|Shakespeare|Molière|Cervantes|Oscar Wilde
+@tema arte
+otqa:e0c685d857|4|Qual pintor largou tudo para viver e pintar no Taiti?|Paul Gauguin|Vincent van Gogh|Claude Monet|Edgar Degas
+otqa:a95d0997dd|5|Henri Matisse era conhecido por usar o quê nos quadros?|Cores fortes|Só preto e branco|Pontinhos|Fotografias
+otqa:d546ef36d9|5|As colunas gregas podem ser dóricas, jônicas ou o quê?|Coríntias|Góticas|Barrocas|Romanas
+otqa:ffb9547d5c|3|"Guernica" é um quadro de qual pintor?|Pablo Picasso|Salvador Dalí|Joan Miró|Goya
+otqa:0d4512e1bd|4|O balé tem quantas posições básicas dos pés?|5|3|10|8
+@categoria esporte
+@tema esporte
+otqa:476f51008c|2|Qual país ganhou a primeira Copa do Mundo, em 1930?|Uruguai|Brasil|Argentina|Itália
+otqa:a2d84b9c97|3|Franz Beckenbauer e Oliver Kahn jogaram em qual clube?|Bayern de Munique|Borussia Dortmund|Real Madrid|Milan
+otqa:61f124242c|1|Qual seleção ganhou as Copas de 1958 e 1962?|Brasil|Argentina|Alemanha|Itália
+otqa:93211439f1|4|Na sinuca inglesa (snooker), quantas são as bolas vermelhas?|15|10|7|22
+otqa:7c3e788adf|4|Alex Ferguson foi técnico por 26 anos de qual time?|Manchester United|Liverpool|Chelsea|Arsenal
+otqa:f629ab76d2|2|Zidane jogou por qual seleção?|França|Argélia|Itália|Espanha
+otqa:1c01b48727|5|No basquete, qual jogador costuma ser o mais alto?|Pivô|Armador|Ala|Líbero
+otqa:22d94f9953|4|Mais ou menos quantas pessoas viram Brasil e Uruguai no Maracanã em 1950?|200 mil|20 mil|80 mil|1 milhão
+otqa:efdfa0396c|5|Na ginástica, qual aparelho faz o atleta pular a vários metros de altura?|Trampolim|Barra fixa|Argolas|Trave
+otqa:2925ddd2c3|3|O snowboard é praticado em cima de quê?|Neve|Areia|Água|Asfalto
+otqa:81c19fc600|5|Num alvo de dardos, qual é o maior valor de um só dardo?|60|50|100|20

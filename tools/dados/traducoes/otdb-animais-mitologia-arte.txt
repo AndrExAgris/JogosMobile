@@ -111,3 +111,9 @@ otdb:fd829a1504|4|Qual é a obra de ficção mais antiga que se conhece?|Epopeia
 @categoria variedades
 @tema curiosidades
 otdb:36884f53ab|1|Como se chama a arte japonesa de dobrar papel em figuras?|Origami|Sumi-ê|Ukiyo-e|Haicai|Arte japonesa de dobrar papel
+@categoria sociedade
+@tema mitologia
+otdb:23fd162fea|5|O Kappa, criatura dos rios no folclore do Japão, adora comer o quê?|Pepino|Arroz|Melancia|Peixe
+@categoria ciencia
+@tema animais
+otdb:d12aa9bb76|2|Quantas patas tem uma borboleta?|6|4|8|2

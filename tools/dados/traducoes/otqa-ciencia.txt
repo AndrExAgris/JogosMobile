@@ -1,0 +1,304 @@
+# OpenTriviaQA, categoria science-technology (CC BY-SA 4.0). Traduzido e adaptado.
+@categoria ciencia
+@tema espaco
+otqa:1619fa34a0|3|A maioria dos asteroides do Sistema Solar é feita de quê?|Rocha e metal|Gelo e gás|Fogo|Areia e água
+otqa:0a70e599af|2|O que deixa a cauda brilhante do cometa?|Gelo e poeira evaporando|Fogo|Uma explosão|A luz da Lua
+otqa:89d53a4c8b|3|Qual planeta é quase do tamanho da Terra?|Vênus|Marte|Mercúrio|Netuno
+otqa:3b5273c0f9|3|Quanto tempo Plutão leva para dar uma volta no Sol?|248 anos|1 ano|12 anos|2 mil anos
+otqa:9c5563f81b|3|Por que a Lua quase não tem atmosfera?|Tem pouca gravidade|É muito quente|Fica longe do Sol|Gira rápido demais
+otqa:c4e8c35f02|3|O que é sempre igual na Lua vista da Terra?|O lado que ela mostra|O tamanho|O horário em que nasce|A fase
+otqa:197207eac0|4|A cada ano, a Lua faz o quê?|Se afasta um pouco da Terra|Se aproxima da Terra|Encolhe pela metade|Muda de cor
+otqa:89501d5583|4|Por que as crateras da Lua duram bilhões de anos?|Não há vento nem chuva|São de metal|Estão congeladas|São muito rasas
+otqa:01d61cd60a|5|Selenologia é o estudo de quê?|Da Lua|Dos selos|Dos rios|Dos vulcões
+otqa:cc12b44b49|4|Onde nascem as estrelas?|Nas nebulosas|Nos buracos negros|Nos cometas|Nas luas
+otqa:e5c26be614|5|A descoberta de Éris fez Plutão deixar de ser o quê?|Planeta|Estrela|Lua|Asteroide
+otqa:91daec3ee2|1|O que aconteceu com Plutão em 2006?|Deixou de ser planeta|Explodiu|Foi descoberto|Ganhou anéis
+otqa:d509a02384|5|A sonda New Horizons levou quase dez anos para chegar aonde?|Plutão|Marte|Lua|Vênus
+otqa:f8b5bc7eb7|3|A "Estrela-d'Alva", que brilha ao amanhecer, é o quê?|O planeta Vênus|A estrela Sirius|A Lua|Um cometa
+otqa:fa3df957cb|4|Mais ou menos quantos anos tem a Terra?|4,5 bilhões|6 mil|100 milhões|14 bilhões
+otqa:fb2cf2c6e4|4|De quanto em quanto tempo o cometa Halley passa perto da Terra?|Uns 76 anos|10 anos|200 anos|1.000 anos
+otqa:44661c29f8|5|A coroa do Sol pode ser vista a olho nu em qual momento?|Num eclipse total|Ao meio-dia|No inverno|No pôr do sol
+otqa:b61eaadd2f|5|Betelgeuse e as Três Marias ficam em qual constelação?|Órion|Cruzeiro do Sul|Ursa Maior|Escorpião
+otqa:d869723d5a|4|Tirando o Sol, qual é a estrela mais perto da Terra?|Próxima Centauri|Sirius|Betelgeuse|Estrela Polar
+otqa:1b51fc814c|5|Quantas são as constelações oficiais?|88|12|50|365
+otqa:862e34f945|4|Num eclipse lunar, a Lua fica de qual cor?|Avermelhada|Azul|Verde|Branca
+otqa:49e8028541|5|Qual é a maior lua do Sistema Solar?|Ganimedes|Titã|A nossa Lua|Europa
+otqa:54ab8dacc7|5|Caronte é a maior lua de quem?|Plutão|Marte|Netuno|Saturno
+otqa:0d42c3c2fe|4|O Hubble, lançado em 1990, é o quê?|Um telescópio|Um foguete|Uma estação espacial|Um robô
+otqa:e1a32cdb41|1|Como se chamava a cadela que foi ao espaço em 1957?|Laika|Belka|Lassie|Strelka
+otqa:ec9d41cdf6|5|Quem ficou em órbita da Lua enquanto Armstrong e Aldrin desciam?|Michael Collins|John Glenn|Alan Shepard|Yuri Gagarin
+otqa:b6e97f0b84|5|Qual foi a última missão a levar pessoas à superfície da Lua, em 1972?|Apollo 17|Apollo 11|Apollo 13|Apollo 8
+otqa:8352dd29f9|4|Quanto da massa do Sistema Solar está no Sol?|Mais de 99%|50%|10%|75%
+otqa:a835117eaf|5|De onde vem a energia do Sol?|Da fusão nuclear|Da queima de gás|Da lava|Do atrito
+otqa:1e40a6a32f|5|Fobos e Deimos são as luas de qual planeta?|Marte|Júpiter|Vênus|Netuno
+otqa:cc49a23d4e|4|Quanto dura um ano em Marte?|Quase dois anos da Terra|Seis meses|Igual ao da Terra|Dez anos
+otqa:fd84f1f053|3|O monte Olimpo, maior vulcão do Sistema Solar, fica onde?|Marte|Grécia|Lua|Vênus
+otqa:34cf8680a0|4|O que às vezes cobre o planeta Marte inteiro?|Tempestade de areia|Chuva|Neve|Fumaça
+otqa:329b53d324|5|O que é um pulsar?|Uma estrela que gira muito rápido|Um planeta gasoso|Um buraco negro|Uma galáxia
+otqa:870c96fed3|2|O planeta Vênus tem o nome da deusa de quê?|Do amor|Da guerra|Da caça|Da sabedoria
+otqa:3be508bf9b|3|Depois do Sol e da Lua, o que mais brilha no céu?|Vênus|Marte|Sirius|Saturno
+otqa:03a7b32e54|5|Para onde a Estrela Polar aponta?|Norte|Sul|Leste|Oeste
+otqa:c4669111dd|5|Qual constelação parece uma panela com cabo?|Ursa Maior|Órion|Cruzeiro do Sul|Leão
+otqa:43a9986d7d|3|Quem descobriu quatro luas de Júpiter com um telescópio?|Galileu|Newton|Copérnico|Kepler
+otqa:37b4ed423d|5|Qual planeta gira mais rápido, com um dia de 10 horas?|Júpiter|Terra|Marte|Mercúrio
+otqa:d28158d380|5|Qual planeta tem o ano mais curto, de 88 dias?|Mercúrio|Vênus|Marte|Terra
+otqa:48d34c374f|5|A sonda Cassini passou 13 anos estudando qual planeta?|Saturno|Marte|Vênus|Mercúrio
+otqa:8a887bc4b4|5|Qual sonda visitou Júpiter, Saturno, Urano e Netuno?|Voyager 2|Sputnik|Cassini|Apollo 11
+otqa:6c463628ad|4|Em Marte, você pesaria quanto?|Menos que na Terra|Mais que na Terra|O mesmo|Nada
+otqa:c8ed6415dc|5|Em 1994, o que bateu em Júpiter?|Um cometa|Uma sonda|Uma lua|Outro planeta
+otqa:ff20393008|5|Quais planetas não têm nenhuma lua?|Mercúrio e Vênus|Marte e Terra|Saturno e Urano|Netuno e Marte
+otqa:c7cfbacce7|5|A órbita dos planetas tem qual forma?|Elipse|Quadrado|Espiral|Triângulo
+otqa:7cd8ce2ef2|5|O módulo que pousou na Lua em 1969 se chamava "Eagle". O que isso quer dizer?|Águia|Flecha|Coragem|Estrela
+@tema terra-e-clima
+otqa:aa79917c53|2|As nuvens são feitas de quê?|Gotinhas de água e gelo|Fumaça|Algodão|Gás hélio
+otqa:bd6a98c432|2|O que sai do vulcão em erupção?|Lava|Petróleo|Gelo|Areia
+otqa:e618adb160|1|O que o Japão sofre com frequência por ficar no encontro de placas?|Terremotos|Secas|Nevascas|Furacões de areia
+otqa:c327280c10|4|Por que visitantes passam mal ao chegar a La Paz?|Por causa da altitude|Pelo calor|Pela poluição|Pela comida
+otqa:16b32009af|3|O âmbar, que às vezes tem insetos dentro, vem de quê?|Resina de árvore|Lava|Concha|Osso
+otqa:8a4af9e849|4|O sismógrafo mede o quê?|Terremotos|Chuva|Vento|Calor
+otqa:5c5e8ef8b6|4|O quilate do ouro mede a pureza. E o do diamante?|O peso|A cor|O brilho|A idade
+otqa:3c34db2f58|3|O que faz o barulho do trovão?|O ar esquentado pelo raio|Nuvens batendo|O vento|A chuva
+otqa:39e85e886e|2|Para os gregos, quem jogava os raios?|Zeus|Poseidon|Hades|Ares
+otqa:e984c61923|4|O3 é a fórmula de qual gás, que protege a Terra?|Ozônio|Oxigênio|Gás carbônico|Hidrogênio
+otqa:abadc6f365|4|Furacão, tufão e ciclone são o quê?|O mesmo fenômeno em lugares diferentes|Tipos de terremoto|Tipos de onda|Nomes de ventos fracos
+otqa:7a9508027a|5|Como é o tempo no olho do furacão?|Calmo|Com neve|Com vento mais forte|Com muito raio
+otqa:4c38d66050|5|O que é um atol?|Uma ilha de coral em forma de anel|Um vulcão ativo|Uma onda gigante|Um tipo de deserto
+otqa:0587dd9218|4|O que acontece com os corais quando o mar esquenta demais?|Ficam brancos|Crescem mais|Ficam vermelhos|Viram pedra preciosa
+otqa:73d7454ce9|3|O que faz a água dos rios e mares evaporar?|O calor do Sol|O vento da Lua|Os peixes|O sal
+otqa:2689c897ae|5|Tirando os oceanos, onde está a maior parte da água do planeta?|Nas geleiras|Nos rios|Nas nuvens|Nos lagos
+otqa:f3aaadbf58|4|O que é granizo?|Chuva de gelo|Neblina|Orvalho|Vento frio
+otqa:2ae78728a1|4|O que a chuva ácida estraga?|Florestas e monumentos|Só o asfalto|Nada|Só o mar
+otqa:91e4243f94|3|O buraco na camada de ozônio deixa passar mais o quê?|Raios ultravioleta|Chuva|Meteoros|Gás carbônico
+otqa:914e764ffc|4|Qual é a categoria mais forte de furacão?|5|1|3|10
+otqa:b8df35f17b|5|A escala Fujita mede a força de quê?|Tornados|Terremotos|Vulcões|Marés
+otqa:f9ea17f08c|5|O que causa as marés?|A atração da Lua|O vento|Os terremotos|Os navios
+otqa:71aa81e34c|4|A usina de Três Gargantas, a maior do mundo, fica em qual país?|China|Brasil|Estados Unidos|Rússia
+otqa:5e50b6a861|5|Por que o céu fica vermelho no fim da tarde?|A luz atravessa mais ar|O Sol esfria|As nuvens queimam|O mar reflete
+otqa:e26d7f2ae4|3|Nos Estados Unidos, qual bicho "prevê" o fim do inverno em 2 de fevereiro?|Marmota|Esquilo|Coruja|Urso
+@tema corpo
+otqa:37ed515b87|4|Qual parte do intestino pode inflamar e ser retirada sem fazer falta?|Apêndice|Baço|Vesícula|Pâncreas
+otqa:21618f6464|1|Qual órgão leva o oxigênio do ar para o sangue?|Pulmão|Coração|Fígado|Estômago
+otqa:0aef0465ec|3|Qual glândula em forma de borboleta fica no pescoço?|Tireoide|Pâncreas|Hipófise|Suprarrenal
+otqa:42b9fcb53a|4|O que alimenta o bebê dentro da barriga?|Placenta|Fígado|Bexiga|Apêndice
+otqa:023e11c931|3|O eletroencefalograma examina qual órgão?|Cérebro|Coração|Pulmão|Fígado
+otqa:eac65c5893|3|O eletrocardiograma examina qual órgão?|Coração|Cérebro|Estômago|Rim
+otqa:0e517197ad|5|A pedra na vesícula se forma em qual líquido do corpo?|Bile|Sangue|Saliva|Suor
+otqa:5b7faf961e|1|Como se chama a sensação de já ter vivido aquele momento?|Déjà-vu|Karma|Insônia|Amnésia
+otqa:03203c495a|5|Quanta saliva uma pessoa produz por dia?|Mais ou menos 1 litro|1 colher|10 litros|50 ml
+otqa:c014bc19af|4|Se esticado, o intestino de um adulto tem quantos metros?|Uns 7 a 9|1|3|30
+otqa:cf7822af58|4|Com quantos meses, mais ou menos, o bebê começa a rir?|4|1|9|12
+otqa:467abe2f19|5|Quem tem prosopagnosia não consegue reconhecer o quê?|Rostos|Cores|Músicas|Cheiros
+otqa:6e4973ff4e|5|O que é rigor mortis?|O corpo endurecendo depois da morte|Uma lei romana|Uma febre|Um veneno
+otqa:971dd820f7|4|Qual é a cor do sangue rico em oxigênio?|Vermelho vivo|Azul|Vermelho escuro|Roxo
+otqa:c274324fa3|4|Qual parte do olho recebe a imagem e manda para o cérebro?|Retina|Pálpebra|Íris|Cílio
+otqa:9b731ea093|4|Qual parte do olho aumenta no escuro?|Pupila|Retina|Pálpebra|Córnea
+otqa:4bb88e3f53|3|O tendão de Aquiles fica onde?|Atrás do tornozelo|No cotovelo|No pescoço|No joelho
+otqa:219e768850|3|Gêmeos idênticos vêm de quantos óvulos?|1|2|3|4
+otqa:007855fde9|4|Qual órgão cresce centenas de vezes durante a gravidez?|Útero|Estômago|Coração|Fígado
+otqa:2ab316bc9c|4|Quanto o cabelo cresce por mês?|1 centímetro|1 milímetro|5 centímetros|10 centímetros
+otqa:9ab061860c|2|Quais células levam o oxigênio pelo corpo?|Glóbulos vermelhos|Glóbulos brancos|Neurônios|Plaquetas
+otqa:d9f4c5b2af|4|Qual é a maior artéria do corpo?|Aorta|Jugular|Carótida|Femoral
+otqa:a6d7a39e93|2|Cárie é um buraco em qual parte do corpo?|Dente|Osso|Unha|Orelha
+otqa:ba1f5901f8|3|O que é colocado na pasta de dente e na água para evitar cárie?|Flúor|Iodo|Cloro|Cálcio
+otqa:0303b16b8a|4|Os ácaros da cama comem o quê?|Pele morta|Lençol|Sangue|Pó de madeira
+otqa:0fbffba662|4|Onde o corpo fabrica o sangue?|Na medula dos ossos|No coração|No estômago|Nos pulmões
+otqa:eccd80278e|3|Quantos litros de sangue tem um adulto?|Uns 5|1|10|20
+otqa:7167d6bf2a|5|O "Rh" do tipo de sangue vem do nome de qual animal?|Um macaco|Um rato|Um rinoceronte|Uma rã
+otqa:002e8e390c|4|Quem tem sangue AB positivo pode receber de quem?|De qualquer pessoa|Só de AB|Só de O|Só da família
+otqa:a6d6f97db8|5|Karl Landsteiner ganhou o Nobel por descobrir o quê?|Os tipos de sangue|A penicilina|O DNA|A vacina
+otqa:c8639e1a8e|5|Em qual órgão a comida é mais absorvida?|Intestino delgado|Estômago|Boca|Fígado
+otqa:9f346edacf|3|Quanto do corpo de um adulto é água?|60%|10%|30%|95%
+otqa:0e6a02346c|5|O hipocampo, no cérebro, cuida principalmente de quê?|Memória|Visão|Equilíbrio|Respiração
+otqa:2e2bb9851f|3|O pomo de Adão fica onde?|Garganta|Peito|Nuca|Barriga
+otqa:f0a35cb43c|3|O óvulo é fecundado em qual parte do corpo?|Trompa|Bexiga|Rim|Intestino
+otqa:67a962923e|3|Cabelo e unha são feitos de qual proteína?|Queratina|Colágeno|Insulina|Caseína
+otqa:1a75fdcf65|1|Na Bíblia, Eva foi feita de qual osso de Adão?|Costela|Fêmur|Crânio|Dedo
+otqa:3face55211|4|Qual osso liga o ombro ao peito?|Clavícula|Fêmur|Ulna|Tíbia
+otqa:94da28e13d|4|Por que os dedos enrugam na água?|Para segurar melhor|Porque encolhem|Por frio|Por falta de sal
+otqa:3ee5963ae6|4|O corpo tem mais ou menos quantos músculos?|Mais de 600|50|200|5 mil
+otqa:32e284bd5c|3|O que liga o músculo ao osso?|Tendão|Cartilagem|Nervo|Veia
+otqa:9a7fa8d55d|4|Qual é o quinto gosto, além de doce, salgado, azedo e amargo?|Umami|Picante|Metálico|Tânico
+otqa:af723112c2|3|Por que a comida perde o gosto quando estamos gripados?|O nariz está entupido|A língua incha|A boca seca|O ouvido entope
+otqa:1c6a697060|3|Qual vitamina é o ácido ascórbico, da laranja?|Vitamina C|Vitamina A|Vitamina D|Vitamina K
+otqa:3672c5e773|4|Marinheiros antigos tinham escorbuto por falta de quê?|Vitamina C|Água|Carne|Sal
+otqa:5dff1edd73|5|Qual vitamina é importante no começo da gravidez?|Ácido fólico|Vitamina K|Vitamina C|Vitamina E
+otqa:2f73721735|4|Qual vitamina quase só existe em alimentos de origem animal?|B12|C|K|E
+@tema saude
+otqa:5778e292d7|2|Qual médico cuida da gravidez?|Obstetra|Pediatra|Cardiologista|Ortopedista
+otqa:45ba53dd4f|5|Perder a audição com a idade se resolve muitas vezes com o quê?|Aparelho auditivo|Óculos|Colírio|Marca-passo
+otqa:89b77cec68|4|A cólera costuma ser transmitida por quê?|Água contaminada|Mosquito|Abraço|Ar frio
+otqa:c1aba294bf|4|O AVC acontece em qual órgão?|Cérebro|Pulmão|Fígado|Rim
+otqa:ced7781fe3|4|O transtorno bipolar alterna depressão com o quê?|Euforia|Sono|Esquecimento|Surdez
+otqa:e94abe889d|2|Qual médico cuida dos ossos?|Ortopedista|Dermatologista|Oftalmologista|Urologista
+otqa:4ab83ca48c|4|O nefrologista cuida de qual órgão?|Rim|Coração|Cérebro|Pele
+otqa:dd2996f3ca|5|O reumatologista trata principalmente doenças de quê?|Articulações|Olhos|Dentes|Pele
+otqa:30d3c57838|4|Quem criou o "complexo de Édipo"?|Sigmund Freud|Carl Jung|Jean Piaget|Ivan Pavlov
+otqa:fce6629226|5|A tuberculose, que matou muitos poetas, ataca principalmente qual órgão?|Pulmão|Fígado|Coração|Rim
+otqa:0e2c2171b1|4|Qual destas doenças foi eliminada do mundo com a vacina?|Varíola|Gripe|Dengue|Diabetes
+otqa:dde276a27c|4|Frutas vermelhas e uva são famosas por ter o quê?|Antioxidantes|Cafeína|Gordura|Glúten
+otqa:37554c2c70|3|Qual destes alimentos tem mais ferro?|Fígado|Maçã|Arroz|Leite
+otqa:afbcf6c4b9|3|Qual doença é lembrada em 1º de dezembro, com um laço vermelho?|Aids|Dengue|Diabetes|Malária
+otqa:d7f14bf04b|4|O que é epistaxe?|Sangramento do nariz|Dor de cabeça|Pé inchado|Soluço
+otqa:93a676b2e6|5|Qual doença, comum na família real russa, impede o sangue de coagular?|Hemofilia|Anemia|Diabetes|Leucemia
+otqa:59f678178c|3|O que se combate em 31 de maio?|O fumo|O álcool|O barulho|O lixo
+otqa:f8445ab4eb|5|A blefaroplastia é a cirurgia plástica de qual parte?|Pálpebras|Nariz|Orelhas|Queixo
+otqa:9271e6c44f|4|Florence Nightingale, a "dama da lâmpada", foi pioneira em qual profissão?|Enfermagem|Aviação|Fotografia|Culinária
+otqa:f8e5d51c65|4|Qual grupo de médicos voluntários ganhou o Nobel da Paz em 1999?|Médicos Sem Fronteiras|Cruz Vermelha|Unicef|Greenpeace
+otqa:777b8aa5ed|5|O que é uma panaceia?|Um remédio para tudo|Um bolo|Uma planta venenosa|Uma cirurgia
+otqa:8ba6f78c0e|4|O que estuda a micologia?|Fungos|Músculos|Moscas|Músicas
+otqa:14987009b2|5|A plástica de nariz já era feita há mais de 2 mil anos em qual país?|Índia|Itália|México|Japão
+otqa:dc2b9808db|5|O bócio é o inchaço de qual glândula?|Tireoide|Fígado|Próstata|Pâncreas
+otqa:c307d66aa2|4|Quem é o pai da medicina, que dá nome ao juramento dos médicos?|Hipócrates|Pitágoras|Galeno|Platão
+otqa:3e675ee43d|3|A reflexologia usa pontos de qual parte do corpo?|Pés|Costas|Barriga|Dentes
+@tema animais-e-plantas
+otqa:86e7a207a0|5|O que estuda a mirmecologia?|Formigas|Minhocas|Mariposas|Múmias
+otqa:de2c056ece|4|A herpetologia estuda cobras, lagartos e quais outros?|Sapos|Peixes|Aves|Insetos
+otqa:8f4ad2373f|2|Qual processo as plantas usam para transformar luz em alimento?|Fotossíntese|Respiração|Digestão|Fermentação
+otqa:1d4bc33995|2|O que as abelhas fazem quando levam pólen de uma flor a outra?|Polinização|Fotossíntese|Germinação|Colheita
+otqa:601b7f287f|5|Qual destes animais faz o som mais alto?|Baleia|Leão|Papagaio|Elefante
+otqa:f86bc36303|5|A maioria dos dinossauros comia o quê?|Plantas|Carne|Peixes|Ovos
+otqa:f150dd54b4|5|Pterodáctilos voavam no tempo dos dinossauros. Eles eram dinossauros?|Não, eram répteis voadores|Sim|Não, eram aves|Não, eram morcegos
+otqa:174f38b0ff|4|O estegossauro é fácil de reconhecer por quê?|Placas nas costas|Três chifres|Pescoço enorme|Bico de pato
+otqa:61ef2a9aa4|2|O que é um bonsai?|Uma árvore em miniatura|Uma espada|Uma luta|Um prato de arroz
+otqa:ca2376367b|5|A dendrologia estuda o quê?|Árvores|Dentes|Dedos|Dunas
+otqa:a8c124df5d|2|A ovelha Dolly ficou famosa por ser o quê?|O primeiro mamífero clonado de um adulto|A primeira no espaço|A mais velha|A maior
+otqa:651387a561|5|Quanto tempo depois dos últimos dinossauros surgiram os humanos?|Mais de 60 milhões de anos|100 anos|1 milhão de anos|Viveram juntos
+otqa:9953d3067c|4|Qual animal do mar tem três corações?|Polvo|Baleia|Tubarão|Golfinho
+otqa:60f61c326a|2|O que o coala come?|Folhas de eucalipto|Bambu|Peixe|Formigas
+otqa:e1a40c4f8b|3|Qual destes animais não tem dentes?|Tartaruga|Lobo|Coelho|Golfinho
+otqa:15ad5b7136|5|Quanto tempo a galinha leva para formar um ovo?|Cerca de 1 dia|1 hora|1 semana|10 minutos
+otqa:21286a1728|3|Qual animal é mais parecido com o ser humano no DNA?|Chimpanzé|Gorila|Macaco-prego|Orangotango
+otqa:fdb2098e47|4|Qual parte da maçã contém uma substância que vira veneno em grande quantidade?|Sementes|Casca|Cabinho|Polpa
+otqa:73420b9e1e|4|A toxoplasmose costuma ser ligada a qual animal de casa?|Gato|Cachorro|Papagaio|Hamster
+otqa:d80b8909f2|5|O que estuda a oologia?|Ovos|Olhos|Ossos|Ondas
+otqa:29e76a329b|3|O fermento do pão é feito de quê?|Fungos|Bactérias|Farinha moída|Ovos
+otqa:95753a5758|4|O caviar são ovas de qual peixe?|Esturjão|Salmão|Atum|Bacalhau
+otqa:7d32487301|5|A raflésia, a maior flor do mundo, tem cheiro de quê?|Carne podre|Chocolate|Rosa|Limão
+otqa:2eb3364a0d|4|Qual destas árvores, da Austrália, cresce mais de 80 metros?|Eucalipto|Ipê|Coqueiro|Oliveira
+otqa:0342228894|5|Qual animal enxerga muito mais tipos de cor que o ser humano?|Camarão louva-a-deus|Cachorro|Gato|Touro
+otqa:bd02b85c4f|4|Os espinhos do cacto são, na verdade, o quê?|Folhas modificadas|Raízes|Flores|Pelos
+otqa:0f740844c8|3|Águia, cobra e cacto aparecem no brasão de qual país?|México|Peru|Austrália|Egito
+otqa:713cdf951e|5|A tulipa nasce de quê?|Um bulbo|Uma folha|Um galho|Uma casca
+otqa:c42d918cbb|5|Quem criou o jeito de dar nome científico aos seres vivos, como Homo sapiens?|Lineu|Darwin|Mendel|Pasteur
+otqa:39003d494f|4|Qual ambiente abriga mais da metade das espécies de plantas e animais?|Floresta tropical|Deserto|Tundra|Montanha
+otqa:f741fefcb9|1|Qual ave tem um bico enorme e colorido?|Tucano|Arara|Pavão|Flamingo
+@tema fisica-e-quimica
+otqa:ff012afd48|5|Na freada do ônibus, seu corpo vai para a frente por causa de quê?|Inércia|Gravidade|Magnetismo|Pressão
+otqa:fdf102579b|5|Na luz da tela, qual cor aparece ao juntar verde e vermelho?|Amarelo|Azul|Marrom|Roxo
+otqa:159866c9f4|4|A luz viaja a que velocidade?|300 mil km por segundo|300 km por hora|1.200 km por hora|3 mil km por segundo
+otqa:094a0d7405|2|Do que toda a matéria é feita?|Átomos|Areia|Luz|Água
+otqa:4f43fa48f5|3|Qual força faz um carrinho empurrado parar?|Atrito|Gravidade|Elétrica|Magnética
+otqa:b73dc4015f|4|O ohm mede o quê?|Resistência elétrica|Peso|Som|Luz
+otqa:81a2c93436|3|A tomada tem 110 ou 220 o quê?|Volts|Watts|Quilos|Hertz
+otqa:d3a19d9e52|5|Sem ar, o que cai mais rápido: uma pena ou um martelo?|Caem juntos|O martelo|A pena|Nenhum cai
+otqa:237a77511b|4|Qual líquido é chamado de solvente universal?|Água|Álcool|Óleo|Gasolina
+otqa:9b61c74cd4|2|He é o símbolo de qual gás, usado em balões?|Hélio|Hidrogênio|Oxigênio|Neônio
+otqa:0ab2f6c295|3|U é o símbolo de qual elemento radioativo?|Urânio|Urina|Ununóctio|Rutênio
+otqa:eb4a44425e|5|S é o símbolo de qual elemento amarelo, com cheiro forte?|Enxofre|Sódio|Selênio|Silício
+otqa:7fa5d79ed6|5|A escala Mohs mede o quê?|Dureza dos minerais|Terremotos|Pimenta|Barulho
+otqa:cbf18acc2c|3|Qual gás do escapamento dos carros pode matar numa garagem fechada?|Monóxido de carbono|Oxigênio|Nitrogênio|Hélio
+otqa:b5ee5d0c4c|4|C12H22O11 é a fórmula de quê?|Açúcar|Sal|Água|Vinagre
+otqa:c33f8a782b|5|O bicarbonato de sódio faz espuma com qual destes líquidos?|Vinagre|Água|Óleo|Leite
+otqa:fe31bdfa87|4|Quando um ácido encontra uma base, forma água e o quê?|Sal|Açúcar|Óleo|Ouro
+otqa:7513e0c057|5|Um pH baixo quer dizer que o líquido é o quê?|Ácido|Doce|Salgado|Quente
+otqa:d2e5538241|5|A "água pesada" é usada em quê?|Reatores nucleares|Piscinas|Refrigerantes|Baterias de celular
+otqa:6f306ffa62|4|Mach 1 é a velocidade de quê?|Do som|Da luz|De um raio|Da Terra
+otqa:0d355cde77|3|Qual partícula do átomo tem carga negativa?|Elétron|Próton|Nêutron|Fóton
+otqa:51032a4c5e|5|Acima de quantos decibéis o som começa a doer no ouvido?|Uns 120|10|40|60
+otqa:14410f41ce|5|Becquerel dividiu o Nobel de 1903 com o casal Curie por estudar o quê?|Radioatividade|Eletricidade|Vacinas|Gravidade
+otqa:008eef3566|4|Por que o canudo parece torto dentro do copo de água?|A luz muda de direção|O canudo entorta|O copo aumenta|A água gira
+otqa:76281e1b5b|2|Quem criou a fórmula E = mc²?|Albert Einstein|Isaac Newton|Stephen Hawking|Marie Curie
+otqa:4903e5c850|4|Hélio, neônio e argônio são que tipo de gás?|Nobres|Tóxicos|Inflamáveis|Pesados
+otqa:cd136832e0|5|Qual cor fica na parte de dentro do arco-íris?|Violeta|Vermelho|Amarelo|Verde
+otqa:6aa9fe048c|5|Um carro vermelho debaixo de uma luz azul parece de qual cor?|Preto|Vermelho|Verde|Branco
+otqa:d48ae99a99|5|Gelo, água, vapor e plasma são o quê?|Estados da matéria|Tipos de gás|Elementos|Metais
+otqa:fed6c6c9ea|5|Qual metal muito leve é usado nas baterias de celular?|Lítio|Ferro|Chumbo|Ouro
+@tema pessoas-da-ciencia
+otqa:304157b6c0|4|Quem escreveu "A Origem das Espécies"?|Charles Darwin|Isaac Newton|Louis Pasteur|Gregor Mendel
+otqa:1aec45b8c1|1|Quem criou a lei da gravidade?|Isaac Newton|Albert Einstein|Galileu Galilei|Arquimedes
+otqa:31b7a7806d|4|Albert Einstein nasceu em qual país?|Alemanha|Estados Unidos|Suíça|Áustria
+otqa:c7975981f3|5|Em 1952, Einstein recusou ser presidente de qual país?|Israel|Alemanha|Estados Unidos|Suíça
+otqa:c194f27860|5|Em 1939, Einstein avisou o presidente dos Estados Unidos sobre qual perigo?|A Alemanha fazer a bomba atômica|Um meteoro|Um terremoto|Uma epidemia
+otqa:c6eae8e59d|3|Quem foi o professor de Platão?|Sócrates|Aristóteles|Pitágoras|Homero
+otqa:0a1aba4c78|5|Euclides é o pai de qual parte da matemática?|Geometria|Álgebra|Estatística|Probabilidade
+otqa:7b980f6fdc|3|Quem quebrou o código nazista e é o pai da computação?|Alan Turing|Bill Gates|Steve Jobs|John von Neumann
+otqa:18ccf1a6fc|4|O que Tim Berners-Lee inventou?|A World Wide Web|O celular|O Facebook|O e-mail
+otqa:6ae666618d|5|Darwin estudou os bicos dos tentilhões em quais ilhas?|Galápagos|Canárias|Havaí|Malvinas
+otqa:084b41227a|5|O navio de Darwin, que passou pelo Brasil, se chamava como?|Beagle|Endeavour|Titanic|Santa Maria
+otqa:f391232d26|5|Fermat ficou famoso por um "último" o quê, resolvido só em 1994?|Teorema|Livro|Experimento|Planeta
+otqa:480cd16ebd|4|O Homo erectus foi dos primeiros a usar o quê?|Fogo|Roda|Escrita|Ferro
+otqa:d6354668bf|5|O homem de Cro-Magnon é da nossa espécie. Qual é ela?|Homo sapiens|Homo erectus|Neandertal|Australopiteco
+@tema matematica
+otqa:3551da0669|1|Qual número vem depois: 42, 48, 54...|60|58|62|66
+otqa:6284156536|4|O nome Google vem de "googol". O que é um googol?|1 seguido de 100 zeros|Um tipo de busca|Um animal|Um milhão
+otqa:00c94b39d9|5|Quanto é 6 x 5 x 4 x 3 x 2 x 1?|720|120|360|600
+otqa:7c8dd31607|5|Na estatística, a moda é qual valor?|O que mais aparece|O do meio|O maior|A média
+otqa:2702d04fb5|3|1, 4, 9, 16, 25 são que tipo de número?|Quadrados perfeitos|Primos|Pares|Negativos
+otqa:d86271e5c4|4|Qual é a chance de tirar três caras seguidas na moeda?|1 em 8|1 em 3|1 em 2|1 em 6
+otqa:01910b4491|4|Com dois dados, qual soma sai mais?|7|2|12|6
+otqa:ff29db7f72|5|Se você multiplicar todos os números de 0 a 100, quanto dá?|0|5.050|100|Um número enorme
+otqa:6e37955c74|5|Qual figura tem só um par de lados paralelos?|Trapézio|Quadrado|Losango|Retângulo
+otqa:16b81419d3|2|Quanto vale o M nos números romanos?|1.000|100|500|50
+otqa:b0d6da4678|4|Qual é o maior número que divide 24 e 36?|12|6|8|24
+otqa:17d15fcca4|5|Qual é o menor número que dá para dividir por 5, 6 e 10?|30|60|15|50
+otqa:f7bbd63784|4|Tirando uma carta do baralho, qual é a chance de ser de ouros?|1 em 4|1 em 2|1 em 13|1 em 52
+otqa:11c64261bc|4|Como se chama o triângulo com três lados diferentes?|Escaleno|Isósceles|Equilátero|Retângulo
+otqa:c7c402d902|4|Quanto dá a soma dos ângulos de um quadrado?|360 graus|180 graus|90 graus|100 graus
+otqa:2bbdd0ba76|3|Como se chama o ângulo menor que 90 graus?|Agudo|Obtuso|Reto|Raso
+otqa:e0f5c1bcbe|2|"O quadrado da hipotenusa é a soma dos quadrados dos catetos" é o teorema de quem?|Pitágoras|Tales|Euclides|Arquimedes
+otqa:9ac1d40448|5|Newton e Leibniz brigaram pela invenção de quê?|Do cálculo|Da gravidade|Do telescópio|Da calculadora
+otqa:a252450b79|4|O que é maior?|1 terabyte|1 gigabyte|1 megabyte|1 kilobyte
+@tema computador-e-internet
+otqa:2ff59a9a8a|2|O que quer dizer LOL na internet?|Rindo muito|Triste|Até logo|Bom dia
+otqa:66a96f8f9f|1|Qual sistema de computador tem o nome de "janelas", em inglês?|Windows|Linux|Android|Mac
+otqa:f9a89e7238|2|Um erro num programa de computador é chamado pelo nome de qual bicho, em inglês?|Bug (inseto)|Mouse (rato)|Fish (peixe)|Bird (pássaro)
+otqa:ff8aaae88e|4|Java, linguagem de programação, também é o nome de quê?|Uma ilha|Um rio|Um cachorro|Uma montanha
+otqa:7c290f1246|5|Red Hat e Ubuntu são versões de qual sistema?|Linux|Windows|Android|iOS
+otqa:087bcf323a|5|A internet nasceu de uma rede militar de qual país?|Estados Unidos|União Soviética|Japão|Alemanha
+otqa:278699e695|4|Em qual década foi enviado o primeiro e-mail?|1970|1950|1990|2000
+otqa:95d453f84f|3|O que são cookies nos sites?|Pequenos arquivos que guardam seus dados|Vírus|Anúncios|Senhas
+otqa:ca8413bca1|3|O que faz um servidor na internet?|Guarda e envia os sites|Limpa o computador|Imprime páginas|Cria senhas
+otqa:e8eae56cc6|3|Sites que terminam em ".es" são de qual país?|Espanha|Escócia|Estônia|Equador
+otqa:d7da49770c|4|Sites que terminam em ".nl" são de qual país?|Holanda|Nova Zelândia|Noruega|Nepal
+otqa:4d75c62b92|3|Como o aparelho lê um CD ou DVD?|Com laser|Com agulha|Com ímã|Com calor
+otqa:dc408dfd8f|3|Como se chama a placa principal do computador?|Placa-mãe|Placa de vídeo|Memória|Fonte
+otqa:3f32391e49|3|Qual peça é o "cérebro" do computador?|Processador|Teclado|Monitor|HD
+otqa:f07106ea28|3|Onde ficam guardados os arquivos com o computador desligado?|No HD ou SSD|Na memória RAM|No monitor|No processador
+otqa:654d6866e1|4|Intel e AMD fabricam principalmente o quê?|Processadores|Celulares|Impressoras|Teclados
+otqa:a2602d6e39|5|O que substituiu as válvulas nos computadores?|Transistores|Pilhas|Lâmpadas|Discos
+otqa:d1cb079942|4|O que ajuda o Wi-Fi a chegar no quarto dos fundos?|Um repetidor|Um pendrive|Um HD|Um fone
+otqa:10abe5d711|4|O iPod, da Apple, servia para quê?|Ouvir música|Fazer ligação|Medir passos|Tirar foto
+otqa:3ef160177a|5|O nome Bluetooth, "dente azul", vem de quem?|De um rei viking|De um dentista|De um pirata|De um tubarão
+otqa:e8591e506d|3|Qual celular com teclado tinha nome de fruta?|BlackBerry|Nokia|Motorola|Samsung
+otqa:b6a90ac693|5|A linguagem de programação Ada homenageia quem?|Ada Lovelace|Uma cadela|Uma deusa|Uma cidade
+@tema invencoes-e-construcoes
+otqa:7837c39b35|1|Qual prédio à beira-mar tem o telhado que parece velas de barco?|Ópera de Sydney|Torre Eiffel|Coliseu|Kremlin
+otqa:2edfb065eb|3|Catedrais com vitrais e torres pontudas são de qual estilo?|Gótico|Barroco|Moderno|Grego
+otqa:5ddcacfe77|3|Quem projetou a Sagrada Família, em Barcelona?|Antoni Gaudí|Pablo Picasso|Oscar Niemeyer|Le Corbusier
+otqa:38b7399d44|4|Qual objeto do banheiro foi inventado por John Harington, em 1596?|O vaso com descarga|O chuveiro|A escova de dentes|O espelho
+otqa:219dd53994|4|Galileu criou um dos primeiros aparelhos para medir o quê?|Temperatura|Vento|Terremoto|Batimentos
+otqa:3acd8ccdb8|3|Os Guerreiros de Terracota foram enterrados com quem?|O primeiro imperador da China|Um faraó|Gengis Khan|Buda
+otqa:8014cff25a|5|O sistema métrico foi criado em qual país, depois de uma revolução?|França|Inglaterra|Rússia|Estados Unidos
+otqa:ae5728e673|5|Por que os dirigíveis de hidrogênio foram abandonados?|O gás pega fogo|Eram lentos|Faziam barulho|O gás é caro
+otqa:0477a5c8f2|4|Otto Lilienthal fez mais de 2 mil voos com qual aparelho?|Planador|Balão|Avião a jato|Helicóptero
+otqa:f748349be6|4|Schiphol é o aeroporto de qual cidade?|Amsterdã|Berlim|Viena|Copenhague
+otqa:2df1668a11|4|Qual destes estilos de arquitetura é o mais antigo?|Grego|Gótico|Renascentista|Barroco
+otqa:eaaab4e367|1|A seda foi inventada em qual país?|China|Índia|Egito|Itália
+otqa:0d82032b56|4|Os ovos Fabergé, joias caríssimas, eram dados de Páscoa a quem?|À família dos czares|Ao papa|Aos reis da França|A Napoleão
+@categoria variedades
+@tema curiosidades
+otqa:7a9489a384|4|A horologia estuda o quê?|Relógios e o tempo|Horóscopo|Hortas|Ouro
+otqa:f7e0a531b0|4|Qual cantor tinha um irmão gêmeo que morreu ao nascer?|Elvis Presley|Michael Jackson|John Lennon|Frank Sinatra
+otqa:8d40a6e776|4|Um guarda florestal americano ficou famoso por sobreviver a sete o quê?|Raios|Naufrágios|Mordidas de cobra|Quedas de avião
+otqa:6e6d9839b4|3|O que estuda a filologia?|Línguas e textos|Filhos|Folhas|Filmes
+otqa:a973fcdf6b|3|O que dá para fazer com garrafas PET recicladas?|Tecido de roupa|Vidro|Papel|Pneu
+otqa:672a1bb70d|5|Reciclar uma tonelada de papel poupa mais ou menos quantas árvores?|Umas 20|1|500|5 mil
+otqa:2ae791e664|4|Tornado é o cavalo de qual herói?|Zorro|Zangado|Lone Ranger|Dom Quixote
+otqa:44ced923df|3|O que os alquimistas queriam fazer com o chumbo?|Transformar em ouro|Derreter para armas|Jogar no mar|Comer
+otqa:fd56432e53|2|Clara batida com açúcar vira o quê?|Suspiro|Pudim|Brigadeiro|Maionese
+otqa:ada23dd138|4|Quanto tempo de fervura deixa o ovo bem duro?|Uns 10 minutos|1 minuto|1 hora|3 minutos
+otqa:633dd2e64d|5|Qual filme de 1996 tem uma vaca voando no meio do furacão?|Twister|Impacto Profundo|O Dia Depois de Amanhã|Volcano
+otqa:be93e063a6|5|Quem tem sinestesia pode fazer o quê?|Ver cores ao ouvir música|Prever o futuro|Não sentir dor|Enxergar no escuro
+@categoria variedades
+@tema astrologia
+otqa:d0e588ed81|4|Qual signo é regido por Júpiter?|Sagitário|Áries|Virgem|Libra

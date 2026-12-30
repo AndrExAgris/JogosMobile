@@ -115,3 +115,6 @@ otdb:3d98ce1654|5|Em que país fica a histórica cidade de Timbuktu?|Mali|Azerba
 otdb:6a988d3230|2|Qual cidade europeia é conhecida como "Cidade Luz"?|Paris|Roma|Londres|Madri|A Cidade Luz
 otdb:7b778d6db6|3|Qual era o nome da Cidade de Ho Chi Minh, no Vietnã, antes de 1976?|Saigon|Hanói|Dar es Salaam|Angkor
 otdb:5f4f802fd0|2|Qual é a segunda maior cidade da Rússia?|São Petersburgo|Minsk|Nizhny Novgorod|Vladivostok
+@categoria mundo
+@tema paises
+otdb:c09b1e28e3|4|Quantos países são maiores que a Austrália?|5|2|9|12

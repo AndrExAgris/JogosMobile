@@ -33,3 +33,107 @@ otqa:2d812a4ece|3|Qual destes sapos é o mais venenoso?|Rã-dardo|Sapo-cururu|Pe
 otqa:2e92ca025c|4|Quantas espécies de rinoceronte ainda vivem na natureza?|5|2|3|7
 otqa:8882334c23|2|Qual é a principal causa do desaparecimento dos rinocerontes?|Caça ilegal|Doenças|Falta de água|Predadores
 otqa:d7add2588a|3|O que é um pangolim?|Um mamífero com escamas que come formigas|Uma cobra venenosa|Um peixe de rio|Uma ave aquática
+@categoria ciencia
+@tema animais
+otqa:8f1d83d265|4|A moa, ave gigante já extinta, vivia em qual país?|Nova Zelândia|Austrália|Madagascar|Chile
+otqa:11d95a6c18|3|Qual ave comum das cidades tem o nome científico Columba livia?|Pombo|Pardal|Andorinha|Bem-te-vi|Ave das praças
+otqa:bbbd07b1ae|2|Os dinossauros viveram em qual era geológica?|Mesozoica|Cenozoica|Paleozoica|Pré-cambriana
+otqa:b796d77baa|2|Qual dinossauro tinha uma garra grande em forma de foice no segundo dedo de cada pata?|Velociraptor|Estegossauro|Braquiossauro|Tricerátops
+otqa:0c1c1f01c3|2|Qual dinossauro tinha placas ósseas nas costas e espinhos na cauda?|Estegossauro|Tiranossauro|Velociraptor|Diplodoco
+otqa:925ecd1875|2|Há quantos anos, mais ou menos, os dinossauros foram extintos?|66 milhões|6 milhões|660 mil|1 bilhão
+otqa:6ea1252d55|3|Quantos dedos o tiranossauro tinha em cada braço?|2|3|4|5
+otqa:11d5df81c0|4|Quantas espécies de elefante existem hoje?|3|1|7|12
+otqa:3d769fa4e4|4|Quantos músculos tem, mais ou menos, a tromba de um elefante?|40 mil|40|400|2 milhões
+otqa:decf1e0b56|5|O "Ano do Elefante", por volta de 570, é lembrado por marcar o nascimento de quem?|Maomé|Buda|Jesus|Confúcio
+otqa:8233c86bee|5|Qual marsupial tem a bolsa virada para trás, para não encher de terra quando cava?|Vombate|Canguru|Coala|Gambá
+otqa:eb21910053|5|A fêmea de qual animal é chamada de "voadora azul" na Austrália, por causa da cor do pelo?|Canguru-vermelho|Coala|Ornitorrinco|Dingo
+otqa:15ca28a30d|3|A equidna, parente do ornitorrinco, come principalmente o quê?|Formigas e cupins|Peixes|Folhas|Frutas
+otqa:e7be5af576|4|O nome "estegossauro" quer dizer o quê?|Lagarto com telhado|Lagarto rei|Lagarto veloz|Lagarto terrível
+otqa:1435879dc5|4|Quantas espécies de urso existem hoje?|8|3|15|25
+otqa:ea8c18d3f2|2|Qual raça de cachorro tem pelo muito fofo e a língua azul-escura?|Chow-chow|Husky siberiano|Poodle|Golden retriever
+otqa:0295cfcf09|4|O collie, raça da Lassie, surgiu em qual país?|Escócia|Alemanha|França|Suíça
+otqa:509944b567|1|Qual raça de cachorro tem o corpo comprido e as pernas bem curtas?|Dachshund (salsicha)|Dálmata|Boxer|Galgo
+otqa:36eb77c056|3|O cachorro dálmata tem o nome de uma região de qual país?|Croácia|Itália|Grécia|Portugal
+otqa:43e3b999cb|3|Qual raça inglesa tem a cabeça em formato de ovo e o corpo musculoso?|Bull terrier|Buldogue|Beagle|Pug
+otqa:0d8fdb34b7|3|O que é um superpredador, ou predador de topo?|Um animal que não é caçado por nenhum outro|Um animal que só caça à noite|Um animal que caça em bando|Um animal que vive no alto das montanhas
+otqa:ff9fbdc598|3|Qual animal do mar é considerado um dos mais venenosos do mundo?|Vespa-do-mar|Estrela-do-mar|Cavalo-marinho|Peixe-palhaço
+otqa:fede000f94|4|As águas-vivas, os corais e as anêmonas pertencem a qual filo?|Cnidários|Moluscos|Equinodermos|Crustáceos
+otqa:18b40a3b2a|4|Qual é o invertebrado mais pesado do mundo?|Lula-colossal|Polvo-gigante|Caranguejo-gigante-japonês|Medusa-juba-de-leão
+otqa:44ca3c1702|1|Qual é o maior animal terrestre do mundo?|Elefante-africano|Rinoceronte-branco|Hipopótamo|Girafa
+otqa:c595ea57e9|2|Quem dirigiu e estrelou o filme "Dança com Lobos" (1990)?|Kevin Costner|Mel Gibson|Clint Eastwood|Harrison Ford
+otqa:61e5b9d73a|3|A estátua da loba que amamenta dois bebês é símbolo de qual cidade?|Roma|Atenas|Paris|Istambul
+otqa:dd07c3e932|4|A mamba-negra tem esse nome por causa da cor de qual parte do corpo?|O interior da boca|As escamas das costas|Os olhos|A ponta da cauda
+otqa:58125dc798|1|Qual mamífero marinho é enorme e tem presas e bigodes?|Morsa|Golfinho|Peixe-boi|Lontra
+otqa:43678ba82b|3|Qual é a menor raposa do mundo?|Feneco|Raposa-vermelha|Raposa-do-ártico|Raposa-voadora
+otqa:6a6a7d5f89|3|Qual é a marca mais fácil de reconhecer no feneco, a raposa do deserto?|As orelhas enormes|O pelo listrado|A cauda sem pelos|O focinho comprido
+otqa:d121073d6b|2|O menor pássaro do mundo é um beija-flor que tem mais ou menos o tamanho de quê?|Uma abelha grande|Um limão|Um pardal|Uma laranja
+otqa:66603fae7b|3|Os demônios-da-tasmânia comem principalmente o quê?|Carniça|Folhas|Frutas|Peixes
+otqa:ff055bb734|5|Qual doença quase acabou com os demônios-da-tasmânia?|Um câncer no rosto|A raiva|Uma gripe|A malária
+otqa:e043f731e8|1|Como se chama o demônio-da-tasmânia dos desenhos do Pernalonga?|Taz|Frajola|Patolino|Coiote
+otqa:ebbbc388c6|4|Qual ácido existe no veneno das formigas?|Ácido fórmico|Ácido cítrico|Ácido sulfúrico|Ácido lático
+otqa:4875b0d344|4|Qual molusco consegue saltar da água e planar no ar por alguns metros?|Lula|Ostra|Lesma|Polvo
+otqa:1a2fa9b80b|4|Como se chama a membrana que forma a asa do morcego?|Patágio|Retina|Pleura|Diafragma
+otqa:f60d7ce58a|4|O serval, animal africano de orelhas grandes, é parente de qual bicho?|Gato|Cachorro|Hiena|Antílope
+otqa:9b22dda285|2|Qual é o maior crocodilo da África?|Crocodilo-do-nilo|Jacaré-açu|Crocodilo-de-água-salgada|Gavial
+otqa:47903f43a1|5|O dique-dique, um dos menores da sua família, é que tipo de animal africano?|Antílope|Macaco|Roedor|Ave
+otqa:5a1dfbb9eb|2|Qual baleia tem um dente comprido e em espiral que parece um chifre?|Narval|Jubarte|Orca|Cachalote
+otqa:bdbc461e13|4|Um dos menores sapos do mundo é laranja, cabe na ponta do dedo e vive na Mata Atlântica. Qual?|Sapo-pingo-de-ouro|Sapo-cururu|Perereca-verde|Rã-touro
+otqa:4733b59368|2|Qual é o talento do pinguim Mano no filme "Happy Feet"?|Sapatear|Cantar|Voar|Surfar
+otqa:2e6431f7e2|4|O ornitorrinco não tem mamas. Como os filhotes mamam?|Lambem o leite que sai pela pele da mãe|Bebem o leite do pai|Não tomam leite|Mamam em outros animais
+otqa:5afc7f312b|1|Qual raça de gato, da Tailândia, tem corpo claro com rosto, patas e cauda escuros?|Siamês|Persa|Angorá|Sphynx
+otqa:859b8d82f5|3|De que cor são quase todas as penas do avestruz macho adulto?|Pretas|Marrons|Cinza|Brancas
+otqa:0ac97ea63c|2|Quanto tempo dura a gravidez da elefanta?|22 meses|9 meses|12 meses|36 meses
+otqa:ebe396dcb1|5|Uma rã australiana já extinta incubava os filhotes em qual lugar?|No estômago|Na orelha|Nas patas|No nariz
+otqa:418ef0735f|4|Assim como as pessoas, o porquinho-da-índia precisa tirar qual vitamina da comida?|Vitamina C|Vitamina D|Vitamina K|Vitamina B12
+otqa:d96b0e4ac3|4|Qual é o sentido mais importante para o guaxinim?|Tato|Visão|Olfato|Paladar
+otqa:69cbbd52e9|2|Em qual desenho da Disney a heroína tem um guaxinim como amigo?|Pocahontas|Mulan|A Pequena Sereia|Aladdin
+otqa:3552e844a0|4|O que diferencia o gavial, crocodilo da Índia, dos outros crocodilos?|O focinho muito fino|A falta de cauda|A pele vermelha|As seis patas
+otqa:0744cf9b15|5|Por que a cobra-de-vidro, que na verdade é um lagarto, tem esse nome?|A cauda se quebra com facilidade|O corpo é transparente|Ela come areia|Os olhos brilham no escuro
+otqa:9c26c4b33d|4|O que diferencia a tartaruga-de-couro das outras tartarugas marinhas?|Não tem casco duro|Não sabe nadar|Tem dentes|Tem orelhas
+otqa:42e4a18185|5|Quanto tempo uma preguiça pode levar para digerir uma refeição?|Um mês|Uma hora|Um dia|Um ano
+otqa:8a2496d342|3|Quantos filhotes a preguiça costuma ter por vez?|1|3|6|12
+otqa:674566a442|2|Qual é o maior canguru do mundo?|Canguru-vermelho|Canguru-cinza|Canguru-arborícola|Uálabi
+otqa:fe12eb502e|4|O morcego é símbolo de quê na tradição chinesa?|Felicidade e vida longa|Morte|Mentira|Chuva
+otqa:2371c959c8|4|As amonites, moluscos de concha em espiral, sumiram junto com quais animais?|Dinossauros|Mamutes|Dodôs|Preguiças-gigantes
+otqa:b9a8608f69|1|O panda-gigante é nativo de qual país?|China|Japão|Índia|Coreia do Sul
+otqa:3ecc483743|3|Quantos chifres tem o rinoceronte-indiano?|1|2|3|Nenhum
+otqa:cff75bffee|4|A cobra-cega (cecília) é um anfíbio que não tem o quê?|Patas|Pele|Boca|Coração
+otqa:bed03fa8f8|4|Onde a fêmea do sapo-pipa, da Amazônia, carrega os ovos?|Nas costas|Na boca|Na barriga|Entre as patas
+otqa:b2037f0cfb|5|Nas lendas de Madagascar, encontrar o lêmure aie-aie é sinal de quê?|Morte|Riqueza|Casamento|Chuva
+otqa:a7500ae07a|1|O coala é nativo de qual país?|Austrália|China|África do Sul|Índia
+otqa:e4919dac91|4|Qual destes mamíferos é um dos que menos dormem, às vezes só uns 30 minutos por dia?|Girafa|Leão|Gato|Morcego
+otqa:98f3a05545|4|Qual animal, com listras de zebra nas pernas, é o parente vivo mais próximo da girafa?|Ocapi|Zebra|Camelo|Gnu
+otqa:b63c8621b3|2|Qual é o principal predador das zebras?|Leão|Gorila|Elefante|Avestruz
+otqa:4c2ffe5bcd|2|Como se chama o cachorro que vive apanhando do gato Garfield?|Odie|Pluto|Snoopy|Scooby
+otqa:386be7db7a|2|Qual cadela da raça collie ficou famosa no cinema e na TV?|Lassie|Laika|Beethoven|Marley
+otqa:16dfcb21a8|1|Como se chamava a cadela que foi o primeiro ser vivo a orbitar a Terra?|Laika|Lassie|Belka|Dolly|Cadela que foi ao espaço
+otqa:a8eab96dfd|3|A ictiologia estuda quais animais?|Peixes|Insetos|Aves|Répteis
+otqa:5434c159bf|4|Por que a raia-manta é chamada de "peixe-diabo" em vários países?|Tem duas pontas na cabeça, como chifres|É vermelha|Solta fogo|Tem veneno mortal
+otqa:f4bb68d15a|3|O escaravelho, inseto sagrado do Egito Antigo, tem qual nome popular?|Rola-bosta|Joaninha|Vaga-lume|Cigarra
+otqa:35d234477c|2|Qual é o maior urso do mundo?|Urso-polar|Urso-panda|Urso-negro|Urso-de-óculos
+otqa:d9ea34725e|3|Um gato de três cores (branco, preto e laranja) quase sempre é o quê?|Fêmea|Macho|Surdo|Cego
+otqa:c32e3a33ed|3|De que cor é o sangue do polvo?|Azul|Vermelho|Verde|Transparente
+otqa:c555b0f2ed|4|Há quanto tempo, mais ou menos, o tigre-dentes-de-sabre foi extinto?|10 mil anos|500 anos|1 milhão de anos|65 milhões de anos
+otqa:75e5467fd6|5|Algumas aves e répteis engolem gastrólitos para ajudar na digestão. O que são eles?|Pedras|Folhas|Ossos|Conchas
+otqa:cef74d8f91|1|O que os coalas comem?|Folhas de eucalipto|Bambu|Peixes|Insetos
+otqa:c21a1b0ee2|3|O peixe-papagaio tem esse nome por causa de quê?|Da boca em forma de bico|Do som que faz|Das asas|Do hábito de repetir movimentos
+otqa:53c249b2c9|4|Qual peixe enorme e achatado é um dos ósseos mais pesados do mundo?|Peixe-lua|Bacalhau|Garoupa|Pirarucu
+otqa:8708e6e885|1|Qual peixe se enche de água e vira uma bola quando se sente em perigo?|Baiacu|Sardinha|Peixe-espada|Linguado
+otqa:59744ae57c|1|Do que o panda-gigante se alimenta quase o tempo todo?|Bambu|Eucalipto|Mel|Peixe
+otqa:2b96519c25|1|Qual animal é o símbolo da organização de proteção à natureza WWF?|Panda|Tigre|Baleia|Elefante
+otqa:b27e8024c7|5|Quantos estômagos tem uma estrela-do-mar?|2|1|4|8
+otqa:5b61ed6191|5|O que existe na ponta de cada braço da estrela-do-mar?|Um olho simples|Uma boca|Um coração|Um ferrão
+otqa:639d4270ac|5|O kakapo, papagaio da Nova Zelândia que não voa, lembra qual ave noturna?|Coruja|Gavião|Urubu|Andorinha
+otqa:2defed04d1|2|Qual felino é o mais parecido com a onça-pintada?|Leopardo|Leão|Tigre|Guepardo
+otqa:e8703e38aa|4|Qual é a maior espécie de hiena?|Hiena-malhada|Hiena-listrada|Hiena-marrom|Protelo
+otqa:963ae25210|3|Qual papagaio é famoso como o melhor imitador da fala humana?|Papagaio-cinzento|Arara-azul|Periquito|Calopsita
+otqa:67156dd129|5|Qual é o papagaio mais pesado do mundo?|Kakapo|Arara-azul-grande|Papagaio-verdadeiro|Cacatua
+otqa:4955fe53c9|1|Qual raça de gato tem pelo longo e a cara achatada?|Persa|Siamês|Bengal|Sphynx
+otqa:e41d11ae60|4|Qual destas raças de gato grande e peludo tem o nome de um país europeu?|Norueguês da floresta|Maine coon|Persa|Ragdoll
+otqa:b360c96a17|4|Nas lendas japonesas, qual animal vive na Lua fazendo bolinho de arroz?|Coelho|Raposa|Tartaruga|Macaco
+otqa:fc9cbcfc91|3|Onde a mãe escorpião carrega os filhotes?|Nas costas|Na boca|Nas pinças|Na cauda
+@categoria artes
+@tema livros
+otqa:811d47bb54|3|Qual livro de Arthur Conan Doyle leva exploradores a um lugar da América do Sul com dinossauros vivos?|O Mundo Perdido|Jurassic Park|Viagem ao Centro da Terra|A Ilha do Tesouro
+otqa:3fe731c2bd|4|Em "Jurassic Park", a ilha dos dinossauros fica perto de qual país?|Costa Rica|Havaí|Madagascar|Austrália
+otqa:6c5f7e8ba6|2|Em qual romance um capitão persegue uma baleia-branca?|Moby Dick|Vinte Mil Léguas Submarinas|O Velho e o Mar|Robinson Crusoé

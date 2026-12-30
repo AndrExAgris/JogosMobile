@@ -1,0 +1,201 @@
+# OpenTriviaQA, categoria movies (CC BY-SA 4.0). Traduzido e adaptado.
+@categoria artes
+@tema filmes
+otqa:d83c40b9a9|4|Qual é o apelido da mocinha de "Dirty Dancing"?|Baby|Sandy|Penny|Dolly
+otqa:a51596e430|5|Quem dirigiu "Forrest Gump" e "De Volta para o Futuro"?|Robert Zemeckis|Steven Spielberg|George Lucas|James Cameron
+otqa:9f56941148|4|Como se chama o cachorro do Doc Brown, em "De Volta para o Futuro"?|Einstein|Newton|Marty|Rex
+otqa:1e329a6579|3|Dorothy, de "O Mágico de Oz", mora com quem?|Com os tios|Com os pais|Com a avó|Num orfanato
+otqa:dbf7af17b3|5|Em "Uma Linda Mulher", o milionário leva Vivian de jatinho para ver o quê?|Uma ópera|Uma corrida|Um show de rock|O mar
+otqa:89e670a8a8|3|"Tubarão", de 1975, foi dirigido por quem?|Steven Spielberg|George Lucas|Alfred Hitchcock|Ridley Scott
+otqa:9ef78be8ab|4|Em "Esqueceram de Mim", quem tenta entrar na casa do Kevin?|Dois ladrões|Três fantasmas|Um vizinho|Um urso
+otqa:262552c141|5|Em "Esqueceram de Mim", o irmão mais velho do Kevin tem qual bicho?|Uma tarântula|Um hamster|Uma cobra|Um papagaio
+otqa:104860c391|3|Freddy Krueger ataca as pessoas onde?|Nos sonhos|No banheiro|No espelho|No elevador
+otqa:db064ed20f|4|Qual máscara o Jason usa em "Sexta-Feira 13"?|De goleiro de hóquei|De palhaço|De fantasma|De porco
+otqa:1880579073|5|Quem dirigiu "O Iluminado" e "2001: Uma Odisseia no Espaço"?|Stanley Kubrick|Steven Spielberg|Alfred Hitchcock|Ridley Scott
+otqa:8e7d3d8b0b|4|Quantos Oscars "Titanic" ganhou?|11|5|3|14
+otqa:e63d3a5b25|4|Mestre Yoda viveu quantos anos?|900|100|500|3 mil
+otqa:674f5c38fe|5|Padmé Amidala, de "Star Wars", era rainha de qual planeta?|Naboo|Tatooine|Hoth|Endor
+otqa:c2fdce12db|3|Pedro, Susana, Edmundo e Lúcia entram em qual mundo?|Nárnia|Oz|Hogwarts|Terra Média
+otqa:4b574246dd|5|Cameron Diaz faz a voz original de qual personagem de "Shrek"?|Fiona|Dragão|Fada Madrinha|Rapunzel
+otqa:6e72d38c94|3|Russell Crowe luta na arena de Roma em qual filme?|Gladiador|Troia|300|Ben-Hur
+otqa:bde599de9c|5|Qual ator fez o Legolas e também o Páris de "Troia"?|Orlando Bloom|Brad Pitt|Eric Bana|Johnny Depp
+otqa:3b40d56a73|3|Iago, papagaio de "Aladdin", é de quem?|Jafar|Jasmine|Aladdin|Do sultão
+otqa:28b832b8f7|5|Qual comediante fez a voz original do Gênio de "Aladdin"?|Robin Williams|Jim Carrey|Eddie Murphy|Steve Martin
+otqa:28df5c1594|4|Como o Gênio de "Aladdin" fica livre?|Com o último desejo|Quebrando a lâmpada|Vencendo Jafar|Com um beijo
+otqa:abfc00c4e7|5|Em qual filme Tom Hanks procura um soldado na Segunda Guerra?|O Resgate do Soldado Ryan|Forrest Gump|Náufrago|Apollo 13
+otqa:b808507f53|4|O documentário "A Marcha dos Pinguins" se passa onde?|Antártida|Groenlândia|Alasca|Islândia
+otqa:603702da4f|4|Antonio Banderas foi qual herói mascarado?|Zorro|Batman|Fantasma|Cavaleiro Solitário
+otqa:7592ba65b1|3|Em "A Noviça Rebelde", Maria vai cuidar de quantas crianças?|7|3|5|10
+otqa:ae3d7b7ef1|3|Em "Os Caça-Fantasmas", qual boneco gigante ataca a cidade?|O de marshmallow|O de neve|O de gengibre|O de palha
+otqa:496bc034f8|2|Daniel Craig fez qual personagem famoso?|James Bond|Batman|Indiana Jones|Homem de Ferro
+otqa:461ba29e9b|4|Luigi, que troca pneus em "Carros", é apaixonado por qual marca?|Ferrari|Fusca|Porsche|Lamborghini
+otqa:5708256a2e|5|Em "Carros", o velho Doc Hudson escondia que já tinha sido o quê?|Campeão de corrida|Carro de polícia|Táxi|Ambulância
+otqa:f27bde9c6f|5|Como se chama o caminhão que carrega o Relâmpago McQueen?|Mack|Mate|Sally|Chick
+otqa:e8ff406c15|5|HAL 9000, de "2001: Uma Odisseia no Espaço", é o quê?|Um computador|Um planeta|Um astronauta|Um foguete
+otqa:43780c64da|4|Lex Luthor é inimigo de quem?|Super-Homem|Batman|Homem-Aranha|Flash
+otqa:5d2e73edac|5|Jor-El é pai de qual herói?|Super-Homem|Thor|Aquaman|Batman
+otqa:665616be49|3|"O Poderoso Chefão" conta a história de qual família?|Corleone|Soprano|Capone|Montana
+otqa:5ea544b988|2|Alfred Hitchcock ficou famoso por que tipo de filme?|Suspense|Comédia|Faroeste|Musical
+otqa:7b71ee9e14|5|Quantos Oscars de melhor diretor Hitchcock ganhou?|Nenhum|1|3|5
+otqa:f1e1b305a5|4|Qual é a primeira regra do Clube da Luta?|Não falar do Clube da Luta|Lutar sem sapato|Só dois por luta|Não usar arma
+otqa:42357e45ce|2|Qual filme tem a cena do casal fazendo um vaso de barro?|Ghost|Titanic|Dirty Dancing|Uma Linda Mulher
+otqa:70003afc10|5|Em "Ghost", o que Sam responde quando Molly diz "eu te amo"?|Idem|Obrigado|Eu também|Para sempre
+otqa:ad082acf2e|4|Em "Casablanca", Rick é dono de quê?|Um bar|Um navio|Um jornal|Um hospital
+otqa:b72d478c18|3|"Por que tão sério?" é a frase de qual vilão?|Coringa|Pinguim|Duende Verde|Thanos
+otqa:57a44a3bdb|1|"Eu voltarei" é a frase de qual filme?|O Exterminador do Futuro|Rambo|Matrix|Rocky
+otqa:3a7cca79c4|4|Em "Toy Story", quem não sabe que é um brinquedo?|Buzz Lightyear|Woody|Rex|Porquinho
+otqa:79b5dbd759|4|Em "Independence Day", os alienígenas atacam perto de qual feriado?|4 de julho|Natal|Ano-Novo|Halloween
+otqa:e8ac83e697|5|De onde Doc tira energia para o DeLorean voltar a 1985?|De um raio|Da gasolina|Do sol|Do vento
+otqa:0dab001411|4|Qual é o sobrenome de Marty, de "De Volta para o Futuro"?|McFly|Brown|Tannen|Baines
+otqa:f6503c83d8|3|Em "O Senhor dos Anéis", quem cai lutando com um monstro de fogo?|Gandalf|Aragorn|Legolas|Frodo
+otqa:257bdc281f|5|O ator da voz de Darth Vader também fez qual rei da Disney?|Mufasa|Tritão|O sultão|Netuno
+otqa:1078985504|5|Conde Dookan, de "Star Wars", já tinha sido o quê?|Jedi|Robô|Rei|Piloto
+otqa:4e2bb2ebe7|3|Qual carro virou máquina do tempo no cinema?|DeLorean|Fusca|Ferrari|Mustang
+otqa:f0c8370152|4|Em "Eu, Robô", quem faz o policial que desconfia das máquinas?|Will Smith|Tom Cruise|Keanu Reeves|Matt Damon
+otqa:6721ab9ea8|3|Michael Myers mata em qual noite?|Halloween|Natal|Ano-Novo|Sexta-feira 13
+otqa:dd8260661c|5|No primeiro roteiro de "De Volta para o Futuro", a máquina do tempo era o quê?|Uma geladeira|Um ônibus|Um armário|Um avião
+otqa:2445f1f7f5|5|Paul Newman, astro que também corria de carro, fez a voz de quem?|Doc Hudson, de "Carros"|Woody, de "Toy Story"|Shrek|Manny, de "A Era do Gelo"
+otqa:3bd43098a2|3|Bruce Willis é o policial John McClane em qual filme?|Duro de Matar|Máquina Mortífera|Velocidade Máxima|Rambo
+otqa:a645588c81|5|O primeiro "Duro de Matar" acontece em qual noite?|Véspera de Natal|Halloween|Ano-Novo|4 de julho
+otqa:d225290dfd|5|Em "À Procura da Felicidade", Will Smith contracena com quem?|O próprio filho|O irmão|O pai|A esposa
+otqa:9faee70fad|5|O primeiro filme do King Kong é de qual década?|1930|1950|1970|1990
+otqa:7730438762|4|Quantos filhos Shrek e Fiona têm?|3|1|2|5
+otqa:62d9caa6cf|4|O assassino de "Pânico" usa máscara de quê?|Fantasma|Palhaço|Porco|Lobo
+otqa:70e6768491|4|Qual é a cor do diamante "Coração do Oceano", de "Titanic"?|Azul|Vermelho|Verde|Rosa
+otqa:6c4f593b5e|5|Como o tubarão morre no filme "Tubarão"?|Explode|Encalha|É pescado|Foge
+otqa:815aa6ab0f|5|No primeiro filme, Rocky treina socando o quê?|Peças de carne|Árvores|Pneus|Paredes
+otqa:b374d580a5|4|Madonna fez qual figura argentina no cinema?|Evita Perón|Mercedes Sosa|Frida Kahlo|Mafalda
+otqa:302e99aba1|5|Em qual estação do ano a mãe do Bambi morre?|Inverno|Verão|Primavera|Outono
+otqa:343cb8541d|5|Do que os animais fogem no fim de "Bambi"?|De um incêndio|De uma enchente|De um lobo|De um terremoto
+otqa:4004a480f9|5|"Lawrence da Arábia" se passa durante qual guerra?|Primeira Guerra Mundial|Segunda Guerra Mundial|Guerra do Golfo|Guerra da Coreia
+otqa:5fad81f567|2|Don Corleone nasceu em qual ilha?|Sicília|Sardenha|Capri|Malta
+otqa:464f0dbe17|4|Em "Star Wars", Han Solo é congelado em quê?|Carbonita|Gelo|Âmbar|Vidro
+otqa:ac8633dced|5|Quem foi o mestre de Obi-Wan Kenobi?|Qui-Gon Jinn|Yoda|Mace Windu|Luke
+otqa:88c003c379|4|Os soldados de armadura branca de "Star Wars" são famosos por quê?|Errar os tiros|Voar|Ficar invisíveis|Cantar
+otqa:cd5aab7cf2|5|O que Will Smith faz com a caneta de luz em "MIB: Homens de Preto"?|Apaga memórias|Mata alienígenas|Abre portas|Fica invisível
+otqa:1d22b68193|4|A Pantera Cor-de-Rosa do título do filme é o quê?|Um diamante|Um gato|Uma ladra|Um carro
+otqa:241fa02e46|4|Mr. Jingles, de "À Espera de um Milagre", é qual animal?|Rato|Gato|Cachorro|Papagaio
+otqa:04dacdcec5|5|Satine, de "Moulin Rouge", morre de qual doença?|Tuberculose|Gripe|Câncer|Malária
+otqa:8e2ffc769c|3|De onde o King Kong cai no fim do filme de 1933?|Empire State|Torre Eiffel|Estátua da Liberdade|Big Ben
+otqa:4729917242|3|Qual vilão de "Star Wars" tem o rosto vermelho e um sabre duplo?|Darth Maul|Darth Vader|Kylo Ren|Jabba
+otqa:a50c36347a|4|O que pega fogo no herói Motoqueiro Fantasma?|A cabeça|O pé|A capa|O coração
+otqa:3f4b790162|2|Quem fez Michael Corleone em "O Poderoso Chefão"?|Al Pacino|Robert De Niro|Joe Pesci|Marlon Brando
+otqa:3d0fe7fae0|5|Marlon Brando e qual outro ator ganharam o Oscar pelo papel de Vito Corleone?|Robert De Niro|Al Pacino|Andy Garcia|James Caan
+otqa:dbb5303f90|4|Meeko, amigo da Pocahontas, é qual animal?|Guaxinim|Esquilo|Raposa|Castor
+otqa:9d29835141|4|Quem criou e dirigiu "Matrix"?|As irmãs Wachowski|Os irmãos Coen|Os irmãos Russo|James Cameron
+otqa:dff9d9d521|3|"Toy Story", "Monstros S.A." e "Os Incríveis" são de qual estúdio?|Pixar|DreamWorks|Ghibli|Warner
+otqa:8277684ba2|3|Bumblebee, de "Transformers", vira o quê?|Um carro amarelo|Um caminhão|Um avião|Uma moto
+otqa:c94b2f6182|5|Quem dirigiu os primeiros "Transformers", cheios de explosão?|Michael Bay|Tim Burton|Woody Allen|Peter Jackson
+otqa:de51ac1755|5|Jaws, vilão de James Bond, tem o quê de aço?|Os dentes|A mão|A perna|O chapéu
+otqa:6c82ce699f|3|"Crocodilo Dundee" é um aventureiro de qual país?|Austrália|África do Sul|Estados Unidos|Nova Zelândia
+otqa:525fc3247b|2|"Vou fazer uma oferta que ele não poderá recusar" é de qual filme?|O Poderoso Chefão|Scarface|Os Intocáveis|Cassino
+otqa:77f8fc2b78|1|"Eu sou o rei do mundo!" é de qual filme?|Titanic|O Rei Leão|Gladiador|Avatar
+otqa:4901abbe04|3|Qual som é a marca do Darth Vader?|A respiração|O assobio|A risada|Os passos
+otqa:0ee025b5ed|3|Em "O Exterminador do Futuro", a máquina volta no tempo para matar quem?|Sarah Connor|Ellen Ripley|O presidente|Um cientista
+otqa:1a9d9609b8|4|Os crimes do filme "Seven" seguem o quê?|Os sete pecados capitais|Os dias da semana|As sete maravilhas|As notas musicais
+otqa:99e11199db|2|Qual é o apelido da estatueta do prêmio da Academia?|Oscar|Emmy|Tony|Grammy
+otqa:dc72a2a546|4|Em "Quero Ser Grande", o menino acorda adulto depois de fazer o quê?|Um pedido a uma máquina|Tomar um remédio|Bater a cabeça|Dormir na escola
+otqa:8154bae4b2|3|Geleia, dos "Caça-Fantasmas", é um fantasma de qual cor?|Verde|Azul|Branco|Roxo
+otqa:4c7256610c|2|A menina de "O Exorcista" é possuída por quem?|Um demônio|Uma bruxa|Um alienígena|Um boneco
+otqa:54a3641b87|5|Robin Williams ganhou o Oscar como o terapeuta de qual filme?|Gênio Indomável|Sociedade dos Poetas Mortos|Patch Adams|Jumanji
+otqa:90e71ae5ab|4|Tom Hanks faz a voz original de qual boneco?|Woody|Buzz Lightyear|Shrek|Pinóquio
+otqa:718d068a0d|3|Quem transforma Pinóquio em menino de verdade?|A Fada Azul|Gepeto|O Grilo Falante|A baleia
+otqa:249f615f6e|2|Qual ator foi campeão de fisiculturismo?|Arnold Schwarzenegger|Tom Hanks|Bruce Lee|Harrison Ford
+otqa:2e852fd74d|5|Jack Nicholson foi qual vilão do Batman?|Coringa|Pinguim|Charada|Duas-Caras
+otqa:76ff0f3a97|4|Harvey Dent vira qual vilão do Batman?|Duas-Caras|Coringa|Bane|Espantalho
+otqa:d1097aa6f8|5|Quem dirigiu "Os Bons Companheiros" e "Taxi Driver"?|Martin Scorsese|Francis Ford Coppola|Brian De Palma|Quentin Tarantino
+otqa:4f18dcdb82|5|Em "A Lista de Schindler", Schindler salva judeus dando o quê a eles?|Trabalho na fábrica|Passagem de navio|Armas|Dinheiro
+otqa:f3230c56c3|5|Milla Jovovich mata zumbis em qual série de filmes?|Resident Evil|Alien|Matrix|Tomb Raider
+otqa:5610f6d19d|4|Qual modelo brasileira namorou Leonardo DiCaprio?|Gisele Bündchen|Adriana Lima|Alessandra Ambrósio|Ana Hickmann
+otqa:79b9b352e9|4|Em "Todo Poderoso", Jim Carrey ganha os poderes de quem?|Deus|Zeus|Papai Noel|Um gênio
+otqa:a71eeede12|5|"Sete Anos no Tibet", com Brad Pitt, mostra a amizade com quem?|O Dalai Lama|Gandhi|Buda|Bruce Lee
+otqa:d33887e446|4|Penélope Cruz nasceu em qual país?|Espanha|México|Itália|Argentina
+otqa:e27968d07a|4|A nave Millennium Falcon é de quem?|Han Solo|Luke Skywalker|Darth Vader|Yoda
+otqa:7162fdb4b0|1|Em "Náufrago", Wilson é o quê?|Uma bola|Um cachorro|Um papagaio|Um coco
+otqa:94113abf74|5|Em "Náufrago", o que aconteceu com a namorada quando ele volta?|Casou com outro|Morreu|Mudou de país|Ficou esperando
+otqa:7c504db901|5|"Os Sem-Floresta" é um desenho sobre bichos que fazem o quê?|Pegam comida das casas|Viajam à Lua|Lutam kung fu|Fogem do zoológico
+otqa:160e028f70|4|Os Autobots, de "Transformers", lutam contra quem?|Decepticons|Klingons|Zergs|Stormtroopers
+otqa:0b81b0fe5a|3|Qual é o trabalho do robô WALL-E?|Compactar lixo|Construir casas|Cuidar de crianças|Plantar árvores
+otqa:cc8cbdf87d|4|Em "Matrix", como se chama a última cidade dos humanos?|Zion|Atlântida|Babel|Gotham
+otqa:ddaeb148a9|5|Em "Blade Runner", Harrison Ford caça o quê?|Replicantes|Vampiros|Dinossauros|Fantasmas
+otqa:83b00fa08b|4|Qual atriz de "E.T." ainda era criança e depois fez "Como se Fosse a Primeira Vez"?|Drew Barrymore|Cameron Diaz|Jodie Foster|Winona Ryder
+otqa:c21d16662e|4|Norman Bates, de "Psicose", se veste como quem para matar?|A mãe|A irmã|Uma freira|Uma noiva
+otqa:24a4b0b7f7|3|Quem fez a Cleópatra no filme de 1963?|Elizabeth Taylor|Marilyn Monroe|Audrey Hepburn|Sophia Loren
+otqa:d1bba2d11e|5|Felix Felicis, de "Harry Potter", é uma poção de quê?|Sorte|Amor|Sono|Força
+otqa:f86023457a|3|Aslan, de "As Crônicas de Nárnia", é qual animal?|Leão|Urso|Lobo|Águia
+otqa:5260458dab|4|Em "O Diário da Princesa", Mia descobre que é o quê?|Herdeira de um trono|Uma bruxa|Adotada|Uma sereia
+otqa:6e729ca97a|5|O filme "JFK", de Oliver Stone, investiga o quê?|A morte de Kennedy|A ida à Lua|O Titanic|A bomba atômica
+otqa:0005fda7d7|5|"Platoon", de Oliver Stone, fala de qual guerra?|Vietnã|Coreia|Golfo|Segunda Guerra
+otqa:48c2757c10|5|Quem dirigiu "Edward Mãos de Tesoura" e "Os Fantasmas se Divertem"?|Tim Burton|Steven Spielberg|Wes Craven|Chris Columbus
+otqa:8260779b68|3|Em "Entrevista com o Vampiro", Tom Cruise é qual vampiro?|Lestat|Louis|Drácula|Armand
+otqa:31f8e08581|2|O irmão de Tom Cruise em "Rain Man" tem qual condição?|Autismo|Cegueira|Surdez|Amnésia
+otqa:0c9e4e4806|4|Qual ator corre, pula de avião e faz as próprias cenas de "Missão: Impossível"?|Tom Cruise|Brad Pitt|Matt Damon|George Clooney
+otqa:1f40cb53b2|3|Biscoito, de "Shrek", é feito de quê?|Gengibre|Chocolate|Trigo|Mel
+otqa:2c722c62b9|3|Qual é a arma do Gato de Botas?|Espada|Arco|Chicote|Varinha
+otqa:26c317e1ef|4|Qual ator foi James Bond em "GoldenEye"?|Pierce Brosnan|Roger Moore|Sean Connery|Timothy Dalton
+otqa:47457d34c4|5|Mushu, de "Mulan", é o quê?|Um dragão|Um grilo|Um cavalo|Um panda
+otqa:5ea8071852|2|Quem trabalha na fábrica de Willy Wonka?|Os Oompa-Loompas|Os Minions|Os Smurfs|Os Hobbits
+otqa:6d59587cef|5|Qual filme ganhou o Oscar de melhor filme em 1998?|Titanic|Coração Valente|Gladiador|Forrest Gump
+otqa:c9571063a8|4|"Coração Valente" conta a luta de qual povo pela independência?|Escoceses|Irlandeses|Vikings|Franceses
+otqa:2164d9fa03|5|Em "O Exterminador do Futuro 2", o vilão T-1000 é feito de quê?|Metal líquido|Pedra|Fogo|Gelo
+otqa:45fdf764ca|4|Em "Quem Quer Ser um Milionário?", o rapaz participa de quê?|Um programa de perguntas|Uma corrida|Uma loteria|Um assalto
+otqa:293101dbe7|2|O Burro, de "Shrek", se casa com quem?|Uma dragoa|Uma égua|Uma ogra|Uma princesa
+otqa:cb310dec7c|3|Fiona, de "Shrek", vira o que toda noite?|Ogra|Sapo|Dragão|Loba
+otqa:8989a5a40c|4|O que quebra o feitiço da Fiona?|O primeiro beijo do amor verdadeiro|Uma poção|A luz da Lua|Uma maçã
+otqa:687c8301cd|5|O rei Harold, pai da Fiona, era na verdade o quê?|Um sapo|Um ogro|Um rato|Um urso
+otqa:58015d6795|5|"Os Infiltrados", com DiCaprio, tem um policial infiltrado onde?|Na máfia|Na escola|No exército|No circo
+otqa:54eb8db2b4|1|Como termina "Titanic"?|Jack morre e Rose sobrevive|Os dois morrem|Rose morre e Jack sobrevive|Os dois se casam
+otqa:a13b049f99|5|O que tem no Baú da Morte, em "Piratas do Caribe"?|Um coração|Ouro|Um mapa|Uma espada
+otqa:ab4764123b|5|O herói Hulk aparece quando Bruce Banner sente o quê?|Raiva|Fome|Sono|Frio
+otqa:f75fd71712|4|Zazu, de "O Rei Leão", é qual animal?|Um calau|Um macaco|Um javali|Uma hiena
+otqa:d997b4f922|4|Rowan Atkinson é o ator de qual personagem?|Mr. Bean|Carlitos|Chaves|Inspetor Clouseau
+otqa:5d385da0b1|4|Trinity e Morpheus são de qual filme?|Matrix|Star Wars|Alien|Tron
+otqa:3f6d4ec7fd|3|Glória, de "Madagascar", é qual animal?|Hipopótamo|Girafa|Zebra|Elefante
+otqa:7ecb0ac94a|4|Quem pilota o avião em "Madagascar 2"?|Os pinguins|Os lêmures|O leão|A zebra
+otqa:3ea61958d1|3|Como se chama a zebra de "Madagascar"?|Marty|Alex|Melman|Julien
+otqa:f4504f8a17|4|Melman, a girafa de "Madagascar", é apaixonado por quem?|Glória|Marty|Alex|Julien
+otqa:26458cffa3|5|Alex, o leão de "Madagascar", era a estrela de qual lugar?|Um zoológico|Um circo|Um teatro|Uma selva
+otqa:fd26cdd31a|3|Quem faz par com Olivia Newton-John em "Grease"?|John Travolta|Patrick Swayze|Tom Cruise|Elvis Presley
+otqa:8719b07299|3|Ace Ventura, de Jim Carrey, é detetive de quê?|Animais|Joias|Fantasmas|Carros
+otqa:3e7eba2303|4|Quem Brad Pitt faz em "Troia"?|Aquiles|Heitor|Páris|Ulisses
+otqa:4e733ff070|1|"Com grandes poderes vêm grandes responsabilidades" é de qual herói?|Homem-Aranha|Batman|Super-Homem|Thor
+otqa:a4bdf8f926|4|"Um Sonho de Liberdade" se passa quase todo em qual lugar?|Uma prisão|Um navio|Um hospital|Uma fazenda
+otqa:a82fcc60e9|4|Em "Armageddon", Bruce Willis vai ao espaço para destruir o quê?|Um asteroide|Uma nave|A Lua|Um satélite
+otqa:4f3981b504|4|Os agentes J e K vigiam o quê?|Alienígenas|Fantasmas|Vampiros|Espiões
+otqa:31e0e2571f|5|O vilão Goldfinger, de James Bond, é louco por quê?|Ouro|Diamante|Petróleo|Cavalos
+otqa:dbcd209497|3|Anakin e Luke Skywalker cresceram em qual planeta deserto?|Tatooine|Endor|Naboo|Hoth
+otqa:e0a7505495|5|Qual bicho é colocado na cama de James Bond em "007 contra o Satânico Dr. No"?|Uma aranha|Uma cobra|Um escorpião|Um rato
+otqa:5493920615|3|Quem criou James Bond?|Ian Fleming|Agatha Christie|Conan Doyle|John le Carré
+otqa:a11d0d4180|4|Qual vilão persegue Robin Hood?|O xerife de Nottingham|O capitão Gancho|O barba-azul|O conde Drácula
+otqa:888ffe52d6|5|Em "Eu Sou a Lenda", Will Smith vive com quem na cidade vazia?|Uma cadela|Um gato|Um robô|O irmão
+otqa:a88dcd49b4|3|Quem dirigiu "O Poderoso Chefão"?|Francis Ford Coppola|Martin Scorsese|Sergio Leone|Brian De Palma
+otqa:e7c5e156a4|3|"Over the Rainbow" é a música de qual filme?|O Mágico de Oz|Mary Poppins|A Noviça Rebelde|Cantando na Chuva
+otqa:84e7fade14|5|Em "Twister", os cientistas perseguem o quê?|Tornados|Baleias|Vulcões|Ladrões
+otqa:69507a2cbe|4|Qual é o nome da esposa do Rocky?|Adrian|Apollo|Mary|Rose
+otqa:d591ff3ae1|3|O que criou o Godzilla?|Bombas nucleares|Um cientista|Um meteoro|Um vírus
+otqa:efaca7b817|5|Qual fruta aparece antes das mortes em "O Poderoso Chefão"?|Laranja|Maçã|Uva|Limão
+otqa:b446bad31c|4|Quem recusou o Oscar de melhor ator por "O Poderoso Chefão"?|Marlon Brando|Al Pacino|James Caan|Robert Duvall
+otqa:2f57a0ed2b|3|"Eye of the Tiger" é a música de qual série de filmes?|Rocky|Rambo|Karatê Kid|Duro de Matar
+otqa:7fff6e5fa6|4|Ivan Drago, rival de Rocky no quarto filme, é de qual país?|União Soviética|Alemanha|Cuba|Suécia
+otqa:bba69fd95e|3|Uma noiva quer vingança em qual filme de Tarantino?|Kill Bill|Pulp Fiction|Cães de Aluguel|Bastardos Inglórios
+otqa:abd5024348|2|O vestido branco de qual atriz voa com o vento do metrô?|Marilyn Monroe|Audrey Hepburn|Brigitte Bardot|Grace Kelly
+otqa:97e1f1592c|5|Michelle Pfeiffer, Halle Berry e Anne Hathaway já foram qual personagem?|Mulher-Gato|Mulher-Maravilha|Viúva Negra|Arlequina
+otqa:47b0bfe99c|3|Tony Montana, de "Scarface", veio de qual país?|Cuba|Colômbia|México|Itália
+otqa:200d54e0a9|4|O filme "Amadeus" conta a vida de quem?|Mozart|Beethoven|Bach|Chopin
+otqa:0f2cd3d083|5|"Carruagens de Fogo" é um filme sobre qual esporte?|Corrida a pé|Fórmula 1|Boxe|Hipismo
+otqa:7f6a290cb0|5|"Entre Dois Amores", com Meryl Streep, se passa em qual país da África?|Quênia|Egito|Marrocos|África do Sul
+otqa:4b76a9cb72|2|Qual filme de boxe ganhou o Oscar de melhor filme em 1977?|Rocky|Touro Indomável|Ali|Menina de Ouro
+otqa:4c8940ed5d|3|Whoopi Goldberg ganhou o Oscar como a vidente de qual filme?|Ghost|Mudança de Hábito|A Cor Púrpura|O Sexto Sentido
+otqa:a39c6278e5|5|Shenzi, Banzai e Ed, de "O Rei Leão", são quais animais?|Hienas|Leões|Macacos|Abutres
+otqa:1d973fa2de|3|Quem é a namorada de Peter Parker nos filmes com Tobey Maguire?|Mary Jane|Lois Lane|Pepper Potts|Jane Foster
+otqa:252c7a0c85|4|Quem pega o Nemo?|Um mergulhador|Um tubarão|Um pelicano|Uma baleia
+otqa:50812393a8|4|Olho-Tonto Moody é professor em qual série de filmes?|Harry Potter|Star Wars|Crepúsculo|X-Men
+otqa:832461658d|3|Rambo é veterano de qual guerra?|Vietnã|Coreia|Golfo|Segunda Guerra
+otqa:82b39b8ddd|3|O esquilo Scrat, de "A Era do Gelo", vive atrás de quê?|Uma noz|Um peixe|Uma flor|Um osso
+otqa:4ae9e67455|2|Manny, de "A Era do Gelo", é qual animal?|Mamute|Preguiça|Tigre|Rinoceronte
+otqa:83b6e806a9|4|Em "A Era do Gelo 3", Sid acha ovos de qual animal?|Dinossauro|Avestruz|Tartaruga|Cobra
+otqa:1f2989c5f2|4|"O Príncipe do Egito" conta a história de quem?|Moisés|Jesus|Davi|Noé
+otqa:8cf2f25008|5|Mestre Shifu, de "Kung Fu Panda", é qual animal?|Panda-vermelho|Raposa|Rato|Macaco
+otqa:400433d4b4|5|Onde vivem os humanos no filme "WALL-E"?|Numa nave espacial|Debaixo da terra|Em Marte|No fundo do mar
+otqa:7ecee3edc7|5|O exército de clones de "Star Wars" foi copiado de quem?|Jango Fett|Darth Vader|Han Solo|Yoda
+otqa:514304a7ec|5|Qual filme de 1999 ficou famoso por desviar de balas em câmera lenta?|Matrix|Gladiador|Blade|O Quinto Elemento

@@ -1,0 +1,123 @@
+# OpenTriviaQA, categoria literature (CC BY-SA 4.0). Traduzido e adaptado.
+@categoria artes
+@tema livros
+otqa:a889d04c5d|3|A bruxa Baba Yaga, que mora numa casa com pés de galinha, é do folclore de qual país?|Rússia|Irlanda|Japão|México
+otqa:34c1087366|3|Por que Cruella de Vil quer os filhotes de dálmata?|Para fazer um casaco|Para vender|Para um circo|Para vigiar a casa
+otqa:f9703f7b9a|5|Em "Duna", o que todo mundo quer tirar do planeta deserto?|A especiaria|Ouro|Água|Petróleo
+otqa:1658b06b18|5|Em "E o Vento Levou", o que é Tara?|A fazenda da Scarlett|A irmã da Scarlett|Uma cidade|Um navio
+otqa:bf1edaba22|3|O capitão Ahab persegue qual animal?|A baleia Moby Dick|Um tubarão|Uma lula gigante|Um urso
+otqa:b574e88e25|5|Qual destes escritores americanos adorava touradas e pescaria?|Ernest Hemingway|Edgar Allan Poe|Stephen King|Scott Fitzgerald
+otqa:ce863d33cf|4|"Lolita" é um romance de qual autor?|Vladimir Nabokov|Franz Kafka|Marcel Proust|Milan Kundera
+otqa:14e13bfc4e|4|O poema "Paraíso Perdido", de John Milton, conta a história de quem?|Adão e Eva|Romeu e Julieta|Dante e Virgílio|Moisés
+otqa:fced86ec2d|5|Quem escreveu "O Grande Gatsby"?|F. Scott Fitzgerald|Ernest Hemingway|John Steinbeck|Truman Capote
+otqa:777485b2ac|5|"Apocalypse Now" foi inspirado em qual livro?|O Coração das Trevas|Lord Jim|Adeus às Armas|O Senhor das Moscas
+otqa:7491d6eb41|4|Quantas irmãs tem a família Bennet, em "Orgulho e Preconceito"?|5|3|7|2
+otqa:22292bea1d|4|"Um Conto de Duas Cidades", de Dickens, fala de Londres e de qual outra?|Paris|Roma|Nova York|Berlim
+otqa:f42b10883b|5|Natasha Rostova e Pierre Bezukhov são personagens de qual livro?|Guerra e Paz|Anna Kariênina|Doutor Jivago|Crime e Castigo
+otqa:e395068f9c|4|Raskólnikov mata uma velha com um machado em qual livro?|Crime e Castigo|O Idiota|O Processo|Guerra e Paz
+otqa:57f19ce2ed|5|O que a letra A no vestido queria dizer, em "A Letra Escarlate"?|Adultério|Amor|América|Assassina
+otqa:b6e3b24df7|5|"Ivanhoé", de Walter Scott, é uma história de quê?|Cavaleiros medievais|Piratas|Detetives|Índios
+otqa:021a6d685b|3|Elizabeth Bennet e o Sr. Darcy se apaixonam em qual livro?|Orgulho e Preconceito|Jane Eyre|Razão e Sensibilidade|Emma
+otqa:ba0cb9805e|5|No filme "Jurassic Park", qual dinossauro cospe veneno?|Dilofossauro|Velociraptor|Triceratops|Braquiossauro
+otqa:e75f19713f|4|Salman Rushdie foi condenado à morte pelo líder do Irã por causa de qual livro?|Os Versos Satânicos|O Código Da Vinci|As Mil e Uma Noites|O Alquimista
+otqa:1108c21307|4|Em "O Senhor das Moscas", quem fica preso numa ilha deserta?|Um grupo de meninos|Um casal|Um pirata|Soldados
+otqa:31fb6931c3|4|Em "1984", quem vigia todo mundo?|O Grande Irmão|O Grande Inquisidor|O Mestre|O Olho
+otqa:f2c84e3fee|4|Em "Louca Obsessão", de Stephen King, a fã prende quem?|Seu escritor favorito|Um cantor|O marido|Um ator
+otqa:364f10de17|5|"Nada de Novo no Front" fala de qual guerra?|Primeira Guerra Mundial|Guerra Civil Espanhola|Guerra do Vietnã|Guerras Napoleônicas
+otqa:d32fe9124a|4|Quem escreveu "Minha Luta"?|Adolf Hitler|Benito Mussolini|Karl Marx|Che Guevara
+otqa:b536cb16ba|5|Em "Matadouro 5", Kurt Vonnegut fala do bombardeio de qual cidade?|Dresden|Hiroshima|Londres|Varsóvia
+otqa:d1c1b2caf3|5|"Hoje, mamãe morreu." É o começo de qual livro de Albert Camus?|O Estrangeiro|A Peste|A Queda|A Náusea
+otqa:c383f36df3|5|Charlotte, Emily e Anne, que escreviam com nomes de homem, eram as irmãs quem?|Brontë|Austen|Grimm|Woolf
+otqa:d0f06e0b6d|5|"As notícias da minha morte foram muito exageradas." Quem disse?|Mark Twain|Oscar Wilde|Bernard Shaw|Machado de Assis
+otqa:9be98df76a|4|O marido de Agatha Christie, que a levou ao Egito e ao Iraque, era o quê?|Arqueólogo|Detetive|Médico|Diplomata
+otqa:088fe09e56|5|Heathcliff e Catherine são o casal de qual livro?|O Morro dos Ventos Uivantes|Jane Eyre|Rebecca|Drácula
+otqa:88cad975fc|5|"Sete Homens e um Destino" é a versão de faroeste de qual filme japonês?|Os Sete Samurais|Ran|Rashomon|Godzilla
+otqa:94e0d5a968|5|O livro "Os Sete Pilares da Sabedoria" é de qual aventureiro, que virou filme?|Lawrence da Arábia|Indiana Jones|Marco Polo|Buffalo Bill
+otqa:9b4a069c62|4|No filme "Babe", o porquinho quer fazer o trabalho de quem?|Cão pastor|Cavalo|Galo|Gato
+otqa:e303713303|4|Em "Contato", de Carl Sagan, uma cientista recebe sinais de onde?|Do espaço|Do futuro|Do fundo do mar|De um fantasma
+otqa:b96bdd52db|4|"On the Road", livro de Jack Kerouac, conta o quê?|Uma viagem pelos Estados Unidos|Uma guerra|Um crime|Uma viagem à Lua
+otqa:a5eacff702|4|Holden Caulfield é o adolescente rebelde de qual livro?|O Apanhador no Campo de Centeio|On the Road|Laranja Mecânica|O Senhor das Moscas
+otqa:6e5e1cccff|5|Ver os objetos maiores ou menores do que são é a síndrome de qual personagem?|Alice|Peter Pan|Cinderela|Pinóquio
+otqa:b8bc88fa4f|5|Em "As Viagens de Gulliver", como são os liliputianos?|Bem pequenos|Gigantes|Invisíveis|Cavalos que falam
+otqa:3f34761e3d|5|"Pollyana" virou sinônimo de pessoa muito o quê?|Otimista|Triste|Mentirosa|Preguiçosa
+otqa:49041383e3|5|Tartufo, da peça de Molière, é um tipo de quê?|Falso religioso|Avarento|Doente imaginário|Conquistador
+otqa:d228727eca|4|Em "O Velho e o Mar", o velho luta com qual peixe?|Marlim|Tubarão|Atum|Baleia
+otqa:3758fa0ef2|3|Gabriel García Márquez nasceu em qual país?|Colômbia|México|Argentina|Espanha
+otqa:7abbce4cb4|5|Samuel Clemens é o nome verdadeiro de qual escritor?|Mark Twain|Lewis Carroll|George Orwell|Jack London
+otqa:ec85773a1c|4|William Shakespeare nasceu em qual cidade?|Stratford-upon-Avon|Londres|Oxford|Manchester
+otqa:46bf5d31b1|5|No mar, matar um albatroz dava azar por causa de um poema. Albatroz é o quê?|Uma ave|Um peixe|Uma foca|Um vento
+otqa:5495cd6e93|5|Por que náufrago passa sede no meio do mar?|A água é salgada|A água é gelada|A água é suja|A água evapora
+otqa:9a0b0ff5b6|5|O Globe, que pegou fogo em 1613, era o teatro de quem?|Shakespeare|Molière|Mozart|Goethe
+otqa:c33e07bf8b|5|George Sand, namorada de Chopin, era o nome artístico de quem?|Uma escritora|Um pianista|Um pintor|Um general
+otqa:df4f3c8837|4|Em "Te Amarei para Sempre", o marido some e reaparece porque faz o quê?|Viaja no tempo|É espião|É vampiro|É fantasma
+otqa:47a57b531c|4|Quem escreveu "Os Três Mosqueteiros"?|Alexandre Dumas|Victor Hugo|Honoré de Balzac|Júlio Verne
+otqa:4fe0e60815|2|Qual livro de Cervantes é tido como o primeiro romance moderno?|Dom Quixote|Os Lusíadas|A Divina Comédia|Decamerão
+otqa:3e8d34d239|4|Quem escreveu "O Homem Invisível"?|H. G. Wells|Júlio Verne|Bram Stoker|Edgar Allan Poe
+otqa:7efed94743|5|Doutor Fausto vende o quê ao diabo?|A alma|O castelo|A filha|A sombra
+otqa:952c30e42e|4|Buck, cachorro levado para puxar trenó no Alasca, é de qual escritor?|Jack London|Mark Twain|Ernest Hemingway|Rudyard Kipling
+otqa:33134ec2db|3|Cosette e Jean Valjean são personagens de qual livro?|Os Miseráveis|O Corcunda de Notre-Dame|O Conde de Monte Cristo|Madame Bovary
+otqa:95811f873a|3|Quem come o mingau dos três ursos?|Cachinhos Dourados|Chapeuzinho Vermelho|João e Maria|Branca de Neve
+otqa:11c26abb41|3|Romeu é da família Montéquio. E Julieta?|Capuleto|Médici|Bórgia|Sforza
+otqa:467c7b4409|5|Em "O Processo", de Kafka, por que Josef K. é preso?|Ninguém explica|Por roubo|Por assassinato|Por dívidas
+otqa:0eb603e992|5|Em "Os Contos da Cantuária", quem conta as histórias?|Peregrinos|Soldados|Presos|Fantasmas
+otqa:a1bd27c546|4|Alice, do País das Maravilhas, entra na toca atrás de qual animal?|Um coelho|Uma raposa|Um gato|Um rato
+otqa:abc82af9e6|5|"Doutor Jivago" se passa durante qual revolução?|Russa|Francesa|Chinesa|Cubana
+otqa:4f95d3aea5|1|Onde Anne Frank escreveu seu diário?|Num esconderijo|Num navio|Num hospital|Numa escola
+otqa:e768226b55|5|Nadine Gordimer, Nobel que lutou contra o apartheid, era de qual país?|África do Sul|Nigéria|Estados Unidos|Quênia
+otqa:0955a86337|3|Hans Christian Andersen nasceu em qual país?|Dinamarca|Alemanha|Noruega|Holanda
+otqa:5206d2b0cd|3|O que a Pequena Vendedora de Fósforos acende para se aquecer?|Os próprios fósforos|Uma lareira|Uma vela|Um lampião
+otqa:dfd7647fee|5|Qual filha do rei Lear é expulsa por dizer a verdade?|Cordélia|Ofélia|Julieta|Miranda
+otqa:cbd4e0ff9f|4|Quem mata Desdêmona, por ciúme?|Otelo|Iago|Hamlet|Macbeth
+otqa:b855bc8e1a|4|Quem tenta lavar das mãos um sangue que não existe?|Lady Macbeth|Julieta|Ofélia|Cleópatra
+otqa:2fa81e155b|4|Como Julieta morre, em "Romeu e Julieta"?|Com um punhal|Com veneno|Afogada|De doença
+otqa:0b061edd46|3|Quantos versos tem um soneto?|14|10|12|20
+otqa:9de285e0f9|5|Em "Ratos e Homens", Lennie tem força demais e gosta de fazer carinho em quê?|Coisas macias|Cavalos|Cobras|Pedras
+otqa:7642d2b456|4|Quem envelhece no lugar de Dorian Gray?|O retrato dele|O irmão dele|O espelho|O criado
+otqa:f390206d1d|5|Qual escritor foi preso na Inglaterra em 1895 por ser homossexual?|Oscar Wilde|Bernard Shaw|Charles Dickens|Lord Byron
+otqa:fa3062cf48|5|Macbeth mata o rei para tomar o trono de qual país?|Escócia|Inglaterra|Dinamarca|Irlanda
+otqa:d364c4ef52|5|O que Shylock quer cobrar como pagamento em "O Mercador de Veneza"?|Um pedaço de carne|Uma filha|Um navio|Um castelo
+otqa:b409d1579a|4|Quem apunhalou Júlio César, que o tratava como filho?|Brutus|Marco Antônio|Otávio|Pompeu
+otqa:7d39a19b3a|5|Quantos filhos Harry Potter tem no fim da série?|3|1|2|5
+otqa:31c9b4ac41|5|Em "Harry Potter e o Cálice de Fogo", Draco Malfoy é transformado em quê?|Doninha|Sapo|Rato|Coruja
+otqa:15f2972946|4|Qual aluno de Hogwarts morre no fim do Torneio Tribruxo?|Cedrico|Krum|Neville|Fleur
+otqa:9c60e7f140|4|Como os alunos novos chegam ao castelo de Hogwarts pela primeira vez?|De barco|De vassoura|De carruagem|A pé
+otqa:1e1b67f992|4|O que Dumbledore dá a Harry de Natal, que era do pai dele?|Capa da invisibilidade|Uma vassoura|Uma coruja|Um anel
+otqa:87de1461fc|5|Os pais da Hermione trabalham como o quê?|Dentistas|Professores|Médicos|Bruxos
+otqa:e429593f5e|5|Como se chama a filha de Bella e Edward, em "Crepúsculo"?|Renesmee|Alice|Rosalie|Esme
+otqa:1744178c78|3|Bella, de "Crepúsculo", se apaixona por um vampiro chamado o quê?|Edward|Jacob|James|Carlisle
+otqa:eece50801b|5|O assassino de John Lennon levava qual livro quando foi preso?|O Apanhador no Campo de Centeio|1984|A Bíblia|Lolita
+otqa:1308fbb24e|5|Quem criou línguas inteiras para os elfos dos seus livros?|J. R. R. Tolkien|C. S. Lewis|J. K. Rowling|George R. R. Martin
+otqa:0358a5812c|5|"As Vinhas da Ira" conta a viagem de uma família pobre para onde?|Califórnia|Nova York|México|Alasca
+otqa:7207a96db4|4|Uma história maior que um conto e menor que um romance se chama como?|Novela|Crônica|Fábula|Poema
+otqa:2ce90d4008|5|O Prêmio Pulitzer é dado principalmente a quem?|Jornalistas e escritores|Cientistas|Atletas|Atores
+otqa:c55bef9d67|4|Júlio Verne e H. G. Wells são chamados de pais de qual tipo de história?|Ficção científica|Terror|Policial|Fantasia
+otqa:d184263a6b|4|Jay Gatsby dá festas enormes para reconquistar quem?|Daisy|Scarlett|Estella|Lolita
+otqa:a1834fe9bc|5|Pip, menino pobre que fica rico, é de qual livro de Dickens?|Grandes Esperanças|Oliver Twist|David Copperfield|Um Conto de Natal
+otqa:253f5e8733|3|Rhett Butler é o par de quem?|Scarlett O'Hara|Anna Kariênina|Emma Bovary|Jane Eyre
+otqa:c770d0fbdd|3|Em "Hamlet", quem matou o rei?|O próprio irmão|O filho|A rainha|Um soldado
+otqa:1e5083d5b4|4|Qual foi o primeiro livro publicado por Stephen King, sobre uma menina com poderes?|Carrie|It|O Iluminado|Cujo
+otqa:2eebcd58ad|4|Em "O Iluminado", a família vai cuidar de quê durante o inverno?|Um hotel|Um castelo|Uma escola|Um navio
+otqa:03d642ce8f|4|Cujo, de Stephen King, é que tipo de animal?|Cachorro|Gato|Corvo|Cavalo
+otqa:a448ec7677|5|Em "O Cemitério Maldito", o que acontece com quem é enterrado lá?|Volta à vida, mudado|Vira pedra|Desaparece|Vira árvore
+otqa:c4a684ec0e|5|Em "À Espera de um Milagre", o preso John Coffey tem qual dom?|Curar as pessoas|Ler o futuro|Ficar invisível|Voar
+otqa:d8ce3cd363|4|O monstro Cthulhu foi criado por quem?|H. P. Lovecraft|Stephen King|Edgar Allan Poe|Bram Stoker
+otqa:9fb02be637|4|Falkor, de "A História Sem Fim", é que tipo de criatura?|Dragão da sorte|Cavalo alado|Lobo|Tartaruga gigante
+otqa:c5e07f559f|5|Em "A História Sem Fim", Bastian precisa dar o que à Imperatriz?|Um nome novo|Uma flor|Uma coroa|Uma espada
+otqa:b2dfdf97d7|5|Lord Byron morreu lutando pela independência de qual país?|Grécia|Itália|Irlanda|Polônia
+otqa:4126edc694|4|"O Corvo" é um poema de quem?|Edgar Allan Poe|Lord Byron|Walt Whitman|Charles Baudelaire
+otqa:c3fad3c55f|4|"Eu, Robô" e "Fundação" são de qual escritor?|Isaac Asimov|Arthur C. Clarke|Ray Bradbury|Júlio Verne
+otqa:a43d85ef95|5|Nos livros de Terry Pratchett, o mundo é um disco em cima de quatro elefantes e de uma o quê?|Tartaruga|Baleia|Cobra|Pedra
+otqa:c5cec01c76|5|Quem escreveu "Admirável Mundo Novo"?|Aldous Huxley|George Orwell|H. G. Wells|Ray Bradbury
+otqa:19cdbc6666|5|Shakespeare e qual outro gênio morreram em abril de 1616?|Miguel de Cervantes|Luís de Camões|Dante|Molière
+otqa:ee8fda98c9|5|Em "Sonho de uma Noite de Verão", um personagem ganha a cabeça de qual animal?|Burro|Leão|Lobo|Cabra
+otqa:6a1ce4c5ee|4|A Marcha Nupcial, tocada em casamentos, foi composta por quem?|Mendelssohn|Mozart|Bach|Vivaldi
+otqa:596ce5c093|3|Hamlet era príncipe de qual país?|Dinamarca|Escócia|Inglaterra|Noruega
+otqa:273adce047|5|Quais personagens preveem o futuro de Macbeth?|Três bruxas|Três reis|Um fantasma|Um corvo
+otqa:b9ae05e218|5|Próspero, o mago exilado numa ilha, é de qual peça de Shakespeare?|A Tempestade|Rei Lear|Macbeth|Otelo
+otqa:1bcd4463f1|5|Iago é o vilão de qual peça?|Otelo|Hamlet|Macbeth|Rei Lear
+otqa:7ef2703ef6|4|Agatha Christie escreveu principalmente que tipo de livro?|Policial|Terror|Poesia|Ficção científica
+otqa:0e09e03544|5|Quem é o jardineiro e melhor amigo de Frodo?|Sam|Merry|Pippin|Bilbo
+otqa:1dd76bc1f6|5|Otelo é general de qual cidade?|Veneza|Roma|Atenas|Verona
+otqa:666d5779c5|3|Quem escreveu "As Crônicas de Nárnia"?|C. S. Lewis|J. R. R. Tolkien|J. K. Rowling|Philip Pullman
+otqa:da66e22ab3|5|Quanto tempo Florentino espera por Fermina em "O Amor nos Tempos do Cólera"?|Mais de 50 anos|5 anos|10 meses|100 anos
+otqa:04c1c4d69f|2|Qual é o livro mais vendido do mundo?|A Bíblia|Dom Quixote|Harry Potter|O Pequeno Príncipe

@@ -182,3 +182,6 @@ otdb:9713bb83dc|5|Num mergulho comum com cilindro, a que profundidade se faz a p
 @categoria variedades
 @tema fobias
 otdb:43d07331b2|3|Coulrofobia é o medo de quê?|Palhaços|Cemitérios|Agulhas|Túneis
+@categoria ciencia
+@tema corpo-humano
+otdb:c84c5781c3|2|A osteoporose enfraquece qual parte do corpo?|Ossos|Pele|Cérebro|Coração

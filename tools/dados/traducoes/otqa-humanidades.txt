@@ -124,3 +124,95 @@ otqa:8bfd529a13|4|Em qual país nasceu o tango?|Argentina|Espanha|Cuba|Itália
 @tema cinema
 otqa:b92cced16a|4|Quem ganhou o Oscar como Effie White em "Dreamgirls" (2006)?|Jennifer Hudson|Beyoncé|Jennifer Lopez|Whitney Houston
 otqa:c3fb25c83a|5|Qual Tom fez o Doctor Who mais famoso da série britânica, nos anos 1970?|Tom Baker|Tom Hanks|Tom Jones|Tom Hardy
+@categoria sociedade
+@tema linguas
+otqa:3b48ed6447|5|Qual língua, falada pelos judeus que saíram da Espanha, mistura espanhol antigo e hebraico?|Ladino|Iídiche|Catalão|Aramaico
+otqa:c6789cbfa7|4|Quantas línguas são faladas hoje no mundo, mais ou menos?|7 mil|200|700|50 mil
+otqa:a7ac075d3c|5|Em vários países, "quisling" quer dizer traidor, por causa de um político de qual país?|Noruega|França|Bélgica|Itália
+otqa:b2c29cacc1|3|O africâner, parecido com o holandês, é uma língua oficial de qual país?|África do Sul|Egito|Nigéria|Marrocos
+otqa:1fd20a5a31|5|Qual é a língua oficial de Andorra, entre a França e a Espanha?|Catalão|Espanhol|Francês|Português
+otqa:f4dd4c5843|3|Em qual ilha do Mediterrâneo o grego é língua oficial?|Chipre|Malta|Sicília|Córsega
+otqa:e04fa37ec8|1|Qual é a língua oficial do Egito?|Árabe|Francês|Inglês|Hebraico
+otqa:806fa0b977|2|O inglês faz parte de qual família de línguas?|Germânica|Latina|Eslava|Celta
+otqa:f9e3ff5fdf|2|Qual língua se fala na Áustria?|Alemão|Austríaco|Francês|Húngaro
+otqa:7642041829|5|"Tyskland", "Niemcy" e "Allemagne" são nomes de qual país nas línguas dos vizinhos?|Alemanha|Áustria|Holanda|Suíça
+otqa:f08a35e0b5|4|Qual destas línguas também vem do latim, como o italiano?|Romeno|Sérvio|Grego|Búlgaro
+otqa:29694f202f|3|O esperanto é a língua oficial de qual país?|De nenhum|Polônia|Suíça|Luxemburgo
+otqa:8a0d38b8b8|3|O flamengo, variante do holandês, é falado em qual país?|Bélgica|Suíça|Dinamarca|Áustria
+otqa:c4aeef5143|4|"Shalom aleichem", em hebraico, e "salam aleikum", em árabe, querem dizer o quê?|A paz esteja com você|Bom apetite|Boa viagem|Até logo
+otqa:241384840c|1|O que quer dizer "bonjour", em francês?|Bom dia|Boa noite|Obrigado|Por favor
+otqa:fa2c44afa1|1|O que quer dizer "abuela", em espanhol?|Avó|Abelha|Tia|Madrinha
+@tema costumes
+otqa:37e3393a1f|3|Como se chamam as posturas da ioga?|Asanas|Mantras|Chacras|Mudras
+otqa:12bc2ffbea|1|A ioga surgiu em qual país?|Índia|China|Japão|Tibete
+otqa:e6c234a667|4|A palavra "ioga" quer dizer o quê?|União|Força|Silêncio|Respiração
+otqa:17209307ea|1|Segundo as lendas, qual metal mata um lobisomem?|Prata|Ouro|Ferro|Cobre
+otqa:97fdc30e02|4|Na lenda irlandesa, o grito da banshee anuncia o quê?|Uma morte|Um casamento|Uma tempestade|Um tesouro
+otqa:8a0751b1d9|4|Como se chama a serpente que morde a própria cauda, símbolo da eternidade?|Ouroboros|Hidra|Quimera|Basilisco
+otqa:0472d481b3|5|Uma pessoa que pratica a tegestologia coleciona o quê?|Bolachas de chope|Selos|Moedas|Rolhas
+otqa:86db756c52|2|Como se chama o ato de pular do palco em cima da plateia num show?|Mosh|Playback|Freestyle|Karaokê
+otqa:a3c618af1a|1|Fingir que toca um violão ou uma guitarra que não existe é tocar o quê?|Air guitar|Playback|Karaokê|Beatbox
+otqa:3e2eb5b007|5|Qual país tem um unicórnio no brasão?|Escócia|Itália|França|Espanha
+otqa:c4b4faee2a|4|No teatro musical, o artista completo precisa saber fazer quais três coisas?|Cantar, dançar e atuar|Escrever, dirigir e atuar|Cantar, tocar e compor|Dançar, pintar e atuar
+@tema proverbios
+otqa:84cec147da|3|"Montar um burro enquanto procura um cavalo", provérbio chinês, quer dizer o quê?|Ficar com o que tem enquanto procura algo melhor|Andar sempre com pressa|Trabalhar sem descanso|Escolher errado de propósito
+@tema psicologia
+otqa:968530d6a8|3|Sigmund Freud, criador da psicanálise, se formou em quê?|Medicina|Direito|Filosofia|Teologia
+otqa:4179639ba1|4|Freud, que fumava charutos o tempo todo, teve qual doença?|Câncer na boca|Tuberculose|Malária|Varíola
+otqa:c8539f46ba|3|Qual filósofo alemão escreveu sobre a "vontade de poder" e disse que "Deus está morto"?|Nietzsche|Kant|Hegel|Marx
+otqa:09cd79b02f|4|Quem escreveu "Leviatã", em defesa de um governo forte?|Thomas Hobbes|John Locke|Rousseau|Voltaire
+@tema mitologia
+otqa:6b396ced39|2|Como se chama a morada dos deuses nórdicos?|Asgard|Olimpo|Avalon|Camelot
+otqa:50e8f84c39|3|Quais aves contavam ao deus Odin tudo o que acontecia no mundo?|Corvos|Águias|Corujas|Pombas
+otqa:5003ddf3ba|3|O que é a Bifrost na mitologia nórdica?|A ponte de arco-íris que leva a Asgard|O martelo de Thor|A espada de Odin|O lobo gigante
+otqa:7689197a98|4|Qual deus grego levava as almas dos mortos até o barqueiro Caronte?|Hermes|Apolo|Ares|Dionísio
+otqa:b1564f4b9c|3|Quem era a mãe de Zeus?|Reia|Hera|Atena|Afrodite
+otqa:5690b4a9d9|4|Quem era a mãe de Hefesto, o deus do fogo?|Hera|Afrodite|Atena|Deméter
+otqa:d687c6ab5c|4|Na mitologia grega, Ácteon foi transformado em cervo por ter visto qual deusa tomando banho?|Ártemis|Afrodite|Hera|Atena
+otqa:5ba4116d5f|4|A Melusina, das lendas europeias, era uma mulher com o corpo de quê?|Serpente|Cavalo|Leão|Pássaro
+otqa:890b94d9c2|5|A mantícora tem corpo de leão, cauda de escorpião e cabeça de quê?|Homem|Águia|Cabra|Touro
+otqa:d1c6a0fea0|3|O grifo tem cabeça e asas de águia e o corpo de qual animal?|Leão|Cavalo|Touro|Serpente
+otqa:18e3548699|5|Segundo a mitologia grega, qual instrumento Atena inventou e jogou fora por deformar seu rosto?|Flauta|Harpa|Tambor|Lira
+otqa:9e7394627d|1|Na mitologia grega, o que era Pégaso?|Um cavalo com asas|Um gigante de um olho só|Um touro de bronze|Uma cobra de nove cabeças
+@categoria mundo
+@tema religiao
+otqa:162e56c812|2|Na Bíblia, o que a pomba trouxe para Noé na arca?|Um ramo de oliveira|Um peixe|Uma espiga de trigo|Uma pena
+otqa:51ce633c45|4|O Templo de Ártemis, uma das Sete Maravilhas do Mundo Antigo, ficava em qual cidade?|Éfeso|Atenas|Alexandria|Babilônia
+otqa:902bb7cabc|4|Albion é um nome antigo de qual lugar?|Grã-Bretanha|Portugal|Irlanda|Dinamarca
+otqa:37df12e9d4|5|O suposto túmulo do rei Arthur teria sido achado em qual abadia inglesa?|Glastonbury|Westminster|Canterbury|York
+@categoria artes
+@tema pintura
+otqa:e4b5424b8f|5|Qual biógrafo dos artistas do Renascimento contou que a Mona Lisa era Lisa Gherardini?|Giorgio Vasari|Maquiavel|Petrarca|Galileu
+otqa:04b8086428|5|O homem que roubou a Mona Lisa em 1911 ficou preso por quanto tempo?|Cerca de 7 meses|10 anos|30 anos|Nunca foi achado
+otqa:e5061d3025|5|Qual arquiteto do Renascimento inspirou o estilo de casas com colunas como as dos templos?|Andrea Palladio|Donatello|Caravaggio|Botticelli
+otqa:d9c490cc96|3|Qual pintor francês é famoso pelos quadros de bailarinas?|Edgar Degas|Claude Monet|Paul Cézanne|Paul Gauguin
+otqa:dd7d38603a|3|O quadro "Impressão, Nascer do Sol", que deu nome ao impressionismo, é de quem?|Claude Monet|Vincent van Gogh|Édouard Manet|Salvador Dalí
+otqa:c2257ae1a9|4|Como se chamava a esposa e musa de Salvador Dalí?|Gala|Frida|Dora|Olga
+otqa:4339aa10ae|4|Quem criou o "Telefone-Lagosta" e o "Sofá Lábios de Mae West"?|Salvador Dalí|Andy Warhol|Pablo Picasso|Marcel Duchamp
+otqa:218b38bd79|4|Qual artista ficou famoso pelo sfumato, técnica de esfumaçar os contornos?|Leonardo da Vinci|Van Gogh|Pablo Picasso|Rubens
+otqa:451d59f65c|4|Em Florença, Leonardo da Vinci foi chamado para pintar uma parede. Quem pintaria a da frente?|Michelangelo|Rafael|Botticelli|Caravaggio
+otqa:1ada8d159d|4|Quem esculpiu "O Êxtase de Santa Teresa" e projetou a praça de São Pedro?|Bernini|Donatello|Rodin|Michelangelo
+otqa:d7152a4fe5|2|O pintor Rembrandt era de qual país?|Holanda|Itália|França|Espanha
+otqa:4bf1848747|5|No quadro "A Lição de Anatomia do Dr. Tulp", de Rembrandt, de quem é o corpo?|De um criminoso enforcado|De um rei|De um soldado|Do próprio pintor
+otqa:78efb69bf1|4|O espanhol Diego Velázquez, autor de "As Meninas", trabalhava para quem?|O rei da Espanha|O papa|O rei da França|Napoleão
+otqa:5885811fd0|3|Em qual século Michelangelo pintou o teto da Capela Sistina?|XVI|XIII|XVIII|XIX
+otqa:cdd928925e|5|Salvador Dalí nasceu em qual ano?|1904|1804|1854|1944
+@tema musica
+otqa:a46720eaa7|4|Quem compôs a música de "Amor, Sublime Amor" (West Side Story)?|Leonard Bernstein|George Gershwin|Andrew Lloyd Webber|John Williams
+otqa:14efbf0947|5|O musical "Miss Saigon" é inspirado em qual ópera?|Madame Butterfly|Carmen|Aida|La Traviata
+otqa:7cff57dae8|4|O ska, ritmo que deu origem ao reggae, nasceu em qual país?|Jamaica|Cuba|Inglaterra|Estados Unidos
+@tema danca
+otqa:4668933eb0|3|A bachata surgiu em qual país?|República Dominicana|Cuba|México|Espanha
+otqa:a0d4d3c352|3|Qual dança Al Pacino, cego no filme, faz numa cena famosa de "Perfume de Mulher"?|Tango|Valsa|Salsa|Samba
+otqa:80c76eff50|3|O mambo surgiu em qual país?|Cuba|Argentina|México|Brasil
+otqa:8f085f8fb0|3|O chá-chá-chá surgiu em qual país?|Cuba|Espanha|Porto Rico|Colômbia
+otqa:8c28496bbe|4|Qual destas danças de salão é a mais antiga?|Valsa vienense|Foxtrote|Tango|Salsa
+@tema cinema
+otqa:ad7dc2fc7e|3|Qual ator engordou quase 30 quilos para viver um boxeador em "Touro Indomável"?|Robert De Niro|Al Pacino|Sylvester Stallone|Marlon Brando
+otqa:24daa7b83f|4|Qual atriz foi a Wendy em "O Iluminado" e a Olívia Palito em "Popeye"?|Shelley Duvall|Sissy Spacek|Mia Farrow|Meryl Streep
+otqa:a57647c691|5|Em qual filme de 1994 Jack Nicholson vira lobisomem?|Lobo|O Iluminado|Drácula|Um Lobisomem Americano em Londres
+@categoria ciencia
+@tema tecnologia
+otqa:e29d56e225|5|A primeira foto aérea, de 1858, foi tirada de onde?|De um balão|De um avião|De uma torre|De um pombo
+otqa:4651e4f1a6|4|A primeira fotografia colorida foi feita em qual século?|XIX|XVII|XVIII|XX
+otqa:6b29d72f1b|4|A esclerose lateral amiotrófica (ELA), doença de Stephen Hawking, ataca principalmente o quê?|Os neurônios que comandam os músculos|Os ossos|O sangue|O fígado

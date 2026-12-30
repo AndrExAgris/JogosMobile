@@ -1,0 +1,97 @@
+# OpenTriviaQA, categoria for-kids (CC BY-SA 4.0). Traduzido e adaptado.
+@categoria artes
+@tema contos
+otqa:22f577f26a|2|Quem joga as tranças pela janela da torre?|Rapunzel|Cinderela|Branca de Neve|Bela
+otqa:fa189db129|2|A Bela Adormecida fura o dedo em quê?|No fuso da roca|Numa rosa|Numa agulha de crochê|Num espinho
+otqa:d4264b62bf|1|De que é feito o sapatinho da Cinderela?|Cristal|Ouro|Couro|Madeira
+otqa:09392f96a1|4|A filha do moleiro, no conto de Rumpelstiltskin, tinha que transformar palha em quê?|Ouro|Pão|Seda|Fogo
+otqa:629453fb27|3|Quem deixa João e Maria na floresta?|O pai|A bruxa|O lobo|O avô
+otqa:6c3848299a|4|Em qual conto a esposa abre um quarto proibido e acha as mulheres mortas do marido?|Barba Azul|A Bela e a Fera|Pele de Asno|O Gato de Botas
+otqa:4f3b6abf4d|3|Como se chama a princesa de "A Bela Adormecida", da Disney?|Aurora|Ariel|Bela|Jasmine
+otqa:51962fe498|3|Qual menina do tamanho de um polegar é raptada por um sapo?|Polegarzinha|Sininho|Alice|Rapunzel
+otqa:d064007ea1|4|O que a Pequena Sereia dá à bruxa em troca das pernas?|A voz|Os cabelos|Um colar|Os olhos
+otqa:3d773ca1a2|3|O que a princesa sente debaixo de vinte colchões?|Uma ervilha|Uma pedra|Uma agulha|Um sapo
+otqa:d7c58cc60d|2|O patinho feio era, na verdade, qual ave?|Cisne|Ganso|Garça|Pavão
+otqa:fddf916c40|5|O Soldadinho de Chumbo tinha o que de diferente?|Uma perna só|Era de ouro|Não tinha cabeça|Era gigante
+otqa:3de3bb2969|5|Quantas fadas madrinhas escondem Aurora na floresta, no filme da Disney?|3|7|12|1
+otqa:e0cd19e51e|5|Em "O Príncipe Feliz", de Oscar Wilde, qual ave ajuda a estátua?|Andorinha|Coruja|Pombo|Águia
+otqa:55209b211e|5|Em "O Gigante Egoísta", qual estação nunca acaba no jardim sem crianças?|Inverno|Verão|Outono|Primavera
+otqa:ee86ac3178|1|Peter Pan mora em qual lugar?|Terra do Nunca|País das Maravilhas|Nárnia|Oz
+otqa:d9391d5225|4|Em "Anne de Green Gables", Anne é uma menina órfã com o cabelo de qual cor?|Ruivo|Loiro|Preto|Castanho
+otqa:bd8262983b|4|Qual menina ruiva, muito forte, mora sozinha com um macaco e um cavalo?|Píppi Meialonga|Matilda|Heidi|Emília
+otqa:2b6838236d|5|Em "Anne de Green Gables", Matthew e Marilla são o quê um do outro?|Irmãos|Marido e mulher|Primos|Vizinhos
+@tema harry-potter
+otqa:b43d9adbcc|4|Quantos irmãos Rony Weasley tem?|6|3|1|10
+otqa:93fd8db2a0|2|Como se chama a irmã do Rony?|Gina|Luna|Hermione|Cho
+otqa:4645fd2fe4|4|Quem é o diretor de Hogwarts quando Harry entra na escola?|Dumbledore|Snape|Hagrid|McGonagall
+otqa:6c9a62b500|4|Onde Harry compra a varinha?|Olivaras|Gringotes|Dedosdemel|Três Vassouras
+otqa:128cdf740b|2|Que tipo de criatura é o Dobby?|Elfo doméstico|Duende|Trasgo|Hipogrifo
+otqa:dc64ca4b83|4|Em qual árvore o carro voador bate, em "Harry Potter"?|Salgueiro Lutador|Carvalho Falante|Pinheiro Negro|Visgo do Diabo
+otqa:6516c5ddd8|4|Hogwarts fica em qual país?|Escócia|Irlanda|Inglaterra|País de Gales
+otqa:a296de281e|1|Qual ave entrega as cartas em "Harry Potter"?|Coruja|Pombo|Corvo|Águia
+otqa:9171a821a4|3|No primeiro livro, Harry e Rony jogam uma partida gigante de quê?|Xadrez|Damas|Cartas|Dominó
+otqa:f95e882987|4|O hipogrifo é metade cavalo e metade o quê?|Águia|Leão|Dragão|Cobra
+otqa:ef8bc070ce|3|Quem fala a "língua de cobra", como Harry, é chamado de quê?|Ofidioglota|Animago|Trouxa|Metamorfomago
+otqa:ce020115f7|3|Quem é o padrinho de Harry Potter?|Sirius Black|Remo Lupin|Hagrid|Snape
+otqa:e2b9a18a7b|3|Como se chamam os pais de Harry Potter?|Lílian e Tiago|Molly e Arthur|Petúnia e Válter|Narcisa e Lúcio
+otqa:46defd3fbb|1|Quem são os melhores amigos de Harry Potter?|Rony e Hermione|Draco e Crabbe|Fred e Jorge|Luna e Neville
+otqa:591e99f96c|4|Qual é o verdadeiro nome de Voldemort?|Tom Riddle|Sirius Black|Lúcio Malfoy|Severo Snape
+otqa:8b8f756ecc|4|O que era o Norberto, bicho de estimação do Hagrid?|Um dragão|Uma aranha|Um cachorro|Um gigante
+otqa:1cff887370|3|Como se chama o primo chato de Harry Potter?|Duda|Draco|Neville|Percy
+otqa:58507238d3|3|Quem são os gêmeos da família Weasley?|Fred e Jorge|Gui e Carlinhos|Percy e Rony|Tiago e Sirius
+otqa:b8919b01f6|4|Sirius Black se transforma em qual animal?|Cachorro|Rato|Veado|Gato
+otqa:0be20bde5b|4|Qual feitiço espanta os dementadores?|Patrono|Expelliarmus|Lumos|Accio
+otqa:cf4a2f231c|4|O professor Lupin esconde qual segredo?|É lobisomem|É vampiro|É irmão de Snape|É um fantasma
+otqa:f852acc02f|5|Hagrid leva o bebê Harry para os tios em qual veículo?|Moto voadora|Vassoura|Trem|Tapete
+otqa:a301f8eee9|3|Qual matéria Snape ensina no começo da série?|Poções|Feitiços|Adivinhação|Herbologia
+otqa:f8af431ee9|4|Snape era apaixonado por quem?|Pela mãe de Harry|Pela professora McGonagall|Por Belatriz|Por Tonks
+otqa:c4f8d3daa8|5|Qual é o patrono de Snape?|Uma corça|Um cão|Uma fênix|Uma lontra
+otqa:e56d57e509|5|Voldemort era descendente de qual fundador de Hogwarts?|Slytherin|Gryffindor|Ravenclaw|Hufflepuff
+otqa:a5d152ea27|5|Qual dos gêmeos Weasley perde uma orelha?|Jorge|Fred|Os dois|Nenhum
+otqa:bc7b55b61c|5|Quem dá o Mapa do Maroto a Harry?|Fred e Jorge|Hagrid|Sirius|Hermione
+otqa:002bd63eed|5|Qual é o fantasma da Grifinória?|Nick Quase Sem Cabeça|Barão Sangrento|Pirraça|Murta Que Geme
+otqa:1210021710|5|Qual professor vaidoso perde a memória no segundo livro de "Harry Potter"?|Gilderoy Lockhart|Quirrell|Slughorn|Olho-Tonto Moody
+otqa:ca73fbe0f9|3|O que liberta o elfo Dobby?|Uma meia|Uma varinha|Um sapato|Uma chave
+otqa:fb49b46dbe|5|Qual animal representa a casa Corvinal nos livros?|Águia|Texugo|Leão|Cobra
+otqa:a66943824a|3|Quem faz o Rony nos filmes de "Harry Potter"?|Rupert Grint|Tom Felton|Daniel Radcliffe|Eddie Redmayne
+otqa:4e8ea0ac56|3|Robbie Coltrane fez qual personagem de "Harry Potter"?|Hagrid|Dumbledore|Snape|Voldemort
+otqa:db34047273|5|O que faz a poção Felix Felicis?|Dá sorte|Deixa invisível|Faz dormir|Cura feridas
+otqa:771fdc321e|5|O que faz a poção Veritaserum?|Obriga a dizer a verdade|Faz voar|Apaga a memória|Deixa jovem
+otqa:7e865310b6|3|Qual poção deixa a pessoa igual a outra?|Polissuco|Amortentia|Mata-cão|Esquelesce
+otqa:2d1cead884|4|Quantos campeões o Cálice de Fogo escolhe, contando Harry?|4|3|5|2
+otqa:f6f5dac520|3|Como se chamam os objetos onde Voldemort escondeu pedaços da alma?|Horcruxes|Relíquias|Pomos|Runas
+otqa:6f911f2dfd|4|Quem era o Príncipe Mestiço?|Snape|Draco|Voldemort|Sirius
+@tema livros-e-desenhos
+otqa:ad60b7edd6|4|Quantos irmãos entram pelo guarda-roupa em "As Crônicas de Nárnia"?|4|2|3|6
+otqa:250704c6e4|3|Quem é a vilã de "O Leão, a Feiticeira e o Guarda-Roupa"?|Feiticeira Branca|Malévola|Rainha de Copas|Bruxa do Oeste
+otqa:33e918f6d9|4|O senhor Tumnus, de Nárnia, é o quê?|Um fauno|Um anão|Um castor|Um leão
+otqa:975a17e358|5|Qual irmão trai os outros em Nárnia por causa de um doce?|Edmundo|Pedro|Lúcia|Susana
+otqa:1708005d51|4|Com qual parte de Ariel a bruxa Úrsula engana o príncipe?|A voz|O rosto|A cauda|O cabelo
+otqa:59ba87444e|4|Em "Desventuras em Série", o que o Conde Olaf quer dos órfãos?|A fortuna|A casa na árvore|Um segredo de família|Amizade
+otqa:e30b30bf9e|4|Em "As Pistas de Blue", a Blue é o quê?|Uma cachorrinha|Uma gata|Uma menina|Uma baleia
+otqa:a48fd3b668|3|Pablo, Tyrone, Uniqua, Tasha e Austin são de qual desenho?|Backyardigans|Peppa Pig|Pocoyo|Teletubbies
+otqa:f4e8624987|2|Diego, amigo dos animais, é primo de quem?|Dora, a Aventureira|Peppa|Masha|Mônica
+otqa:7a6a37bbd7|3|Em qual filme da Disney um imperador vira lhama?|A Nova Onda do Imperador|Aladdin|Mulan|Hércules
+otqa:fbd10f3849|5|Jimmy Neutron é famoso por ser o quê?|Um gênio|Um surfista|Um espião|Um rei
+@categoria ciencia
+@tema animais
+otqa:8f193801c2|1|Qual animal de focinho comprido come formigas?|Tamanduá|Tatu|Quati|Anta
+otqa:6599d05647|4|Qual inseto aguenta viver dias sem a cabeça?|Barata|Abelha|Borboleta|Mosca
+otqa:085c42c0e5|4|O cachorro chow-chow tem a língua de qual cor?|Azul-escura|Rosa|Preta e branca|Amarela
+otqa:772b30c007|1|Qual animal tem o pescoço mais comprido?|Girafa|Camelo|Avestruz|Lhama
+otqa:236cb1d190|2|Qual animal pode passar meses sem comer?|Cobra|Cachorro|Beija-flor|Rato
+otqa:b05f55d632|2|O golfinho respira como?|Pelos pulmões|Pelas guelras|Pela pele|Pelas nadadeiras
+otqa:bbcbc55eb2|1|Qual animal solta um cheiro horrível para se defender?|Gambá|Ouriço|Tatu|Raposa
+@tema numeros
+otqa:3b2fca356e|3|Qual é a raiz quadrada de 121?|11|12|10|21
+otqa:4be1e43ffa|3|Se 4x + 4 = 12, quanto vale x?|2|3|4|8
+otqa:8f75dff079|3|Quanto é 3 x 6 x 9 x 0 x 12?|0|1.944|162|12
+otqa:3092e9ab24|4|Um triângulo tem ângulos de 47 e 106 graus. Quanto mede o terceiro?|27 graus|37 graus|90 graus|53 graus
+otqa:f93f3b0cad|4|Qual número falta: 2, 4, 7, 11, ?, 22|16|15|14|18
+otqa:2c596c9972|4|Um triângulo reto tem lados de 3 e 4 cm. Quanto mede o lado maior?|5 cm|7 cm|6 cm|12 cm
+otqa:b5a4683477|2|Quanto é 16 - 4 + 3?|15|9|23|13
+otqa:25c43703f0|3|Qual destes números não combina com os outros?|20|3|9|15
+otqa:cbbbc0f49d|2|Você leva 25 minutos até a escola e a aula começa às 8h. A que horas precisa sair?|7h35|7h25|7h45|8h25
+otqa:9d9d1071b8|3|Dois amigos têm 59 gibis juntos. Um deles tem 23. Quantos tem o outro?|36|26|46|82
+@tema brinquedos
+otqa:a046fb1944|4|Antes das peças de plástico, a Lego fazia brinquedos de quê?|Madeira|Pano|Vidro|Papel

@@ -1,0 +1,37 @@
+# OpenTriviaQA, categoria brain-teasers (CC BY-SA 4.0). Traduzido e adaptado.
+@categoria variedades
+@tema charadas
+otqa:22476d37f9|2|O que não fala, não ouve, mas sempre mostra a verdade?|O espelho|O relógio|O livro|A sombra
+otqa:a57e4e5737|3|Numa corrida, você passa quem estava em segundo. Em que lugar você fica?|Segundo|Primeiro|Terceiro|Último
+otqa:d265a946f2|5|Com o mesmo comprimento de corda, qual figura cerca a maior área?|Círculo|Quadrado|Triângulo|Retângulo
+otqa:ef326a72ea|3|O que sobe e desce a escada sem sair do lugar?|O corrimão|O gato|O elevador|O degrau
+otqa:811708f2f0|3|Havia 12 velas acesas e o vento apagou 5. Quantas velas ficaram?|12, só 7 acesas|7|5|Nenhuma
+otqa:c1c2239184|2|Dois cavalos puxam juntos uma carroça por 3 km. Quantos km andou cada um?|3|1,5|6|2
+otqa:ef5b005126|5|Quantas vezes o algarismo 3 aparece de 1 a 50?|15|5|10|14
+otqa:ffbc1216ee|4|Numa cesta há três tipos de maçã. Quantas pegar, sem olhar, para ter certeza de duas iguais?|4|3|2|6
+otqa:731c0e4a6a|5|Um pote custa 1 real mais metade do preço dele. Quanto custa?|2 reais|1,50 real|3 reais|1 real
+otqa:91ec2c7a32|5|Um leão come a carne em 2 horas, um lobo em 3 e um cão em 6. E os três juntos?|1 hora|2 horas|3 horas|11 horas
+otqa:9f187941a3|4|Uma melancia pesa 10 kg mais metade do peso dela. Quanto pesa?|20 kg|15 kg|10 kg|25 kg
+otqa:d0a8ed134f|5|Qual é o próximo número: 4, 7, 12, 19, 28, 39...|52|50|48|49
+otqa:7d0d5775ee|2|Há três maçãs e você pega duas. Quantas você tem?|2|1|3|0
+otqa:40b31ca886|4|Qual animal mais mata pessoas no mundo?|Mosquito|Tubarão|Cobra|Leão
+otqa:e68d4dc63b|3|O que anda com quatro pernas de manhã, duas à tarde e três à noite?|O ser humano|O macaco|O cachorro|A mesa
+otqa:8ceebd4fac|3|Em qual mês as pessoas dormem menos?|Fevereiro|Dezembro|Junho|Janeiro
+otqa:ed1dcbf025|1|O que pesa mais: um quilo de tijolos ou um quilo de penas?|Pesam igual|Os tijolos|As penas|Depende do vento
+otqa:7ea27b6a5b|3|Um fazendeiro tinha 20 ovelhas. Morreram todas, menos 8. Quantas sobraram?|8|12|20|0
+otqa:ae8e17406b|2|Há 10 pássaros num galho. Um tiro acerta um deles. Quantos ficam no galho?|Nenhum, os outros voam|9|1|10
+otqa:f36c9f92f1|5|Um monstro tem 6 pernas, o triplo de orelhas e o dobro de olhos que de orelhas. Quantos olhos?|36|18|12|24
+otqa:f6e9414790|5|Há cinco anos, a soma das idades de dois irmãos era 8. Quanto será daqui a cinco anos?|28|18|13|23
+otqa:81375a3c0e|4|Dois pais e dois filhos dividem três maçãs, uma para cada. Como?|São avô, pai e filho|Um não comeu|Cortaram uma|Um era bebê
+otqa:d4ddc32655|5|Qual número vezes 10 dá o mesmo que o quadrado dele vezes 5?|2|5|10|4
+otqa:971424814f|4|Como se chama um príncipe ou rei da Índia?|Marajá|Sultão|Xeique|Faraó
+otqa:b390a4b285|4|Quem não é bem-vindo num país é declarado "persona non..."?|Grata|Sana|Rata|Stop
+otqa:78cd75bfbe|5|Um peixe custa 1 real mais meio peixe. Quanto custam 5 peixes?|10 reais|5 reais|7,50 reais|15 reais
+otqa:3f6ded96e1|3|Um pai tem sete filhos homens e cada um tem uma irmã. Quantos filhos ele tem?|8|14|7|9
+otqa:1c31d01a12|5|"Daqui a dois anos terei o dobro da idade de cinco anos atrás." Quantos anos eu tenho?|12|10|14|7
+otqa:bde12da944|5|Às 3h15, os ponteiros do relógio estão um em cima do outro?|Não, quase|Sim, certinho|Estão opostos|Formam ângulo reto
+otqa:0e9db5ac10|5|Qual hortaliça tem "coração" e folhas que se comem uma a uma?|Alcachofra|Repolho|Couve-flor|Beterraba
+otqa:10cccbfbd3|2|O que dança, cresce e morre sem estar vivo?|O fogo|O vento|A chuva|A pedra
+otqa:bc20c7d460|2|O que segue você o dia todo e some no escuro?|A sombra|O vento|O cachorro|O eco
+otqa:a7930f0939|2|Qual número vem depois: 31, 28, 31, 30...|31|28|30|29
+otqa:6d87634ec1|5|Três gatos comem 3 ratos em uma hora e meia. Quanto levam 10 gatos para comer 20 ratos?|3 horas|1 hora|10 horas|6 horas
