@@ -2,7 +2,7 @@
   import { onDestroy, onMount } from 'svelte';
   import { Icone } from '@ja/ui';
   import { sementeNova } from '@ja/contrato';
-  import { NOMES_REGRAS, candidatos, combinacaoImpossivel, casasProibidas, conflitos, dicaSudoku, type DicaSudoku, type Dificuldade, type Quebra, type Regra } from '@ja/nucleo-grade/sudoku';
+  import { NOMES_REGRAS, candidatos, combinacaoImpossivel, casasProibidas, conflitos, dicaSudoku, efeitoDoNumero, type DicaSudoku, type Dificuldade, type Quebra, type Regra } from '@ja/nucleo-grade/sudoku';
   import Casca from '../../lib/jogo/Casca.svelte';
   import Dialogo from '../../lib/jogo/Dialogo.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
@@ -56,10 +56,10 @@
     const diferentes = e.grade.map((v, i) => (v && !q.dadas[i] && v !== q.solucao[i] ? i : -1)).filter((i) => i >= 0);
     return e.semVidas ? new Set([...[...conflitos(q.regras, e.grade, q)].filter((i) => !q.dadas[i]), ...diferentes]) : new Set(diferentes);
   });
-  /** Com um número errado na grade, só a casa dele aceita mudança (apagar, desfazer ou trocar o número). Sem vidas, nada trava. */
+  /** Com um número errado na grade, só a casa dele aceita mudança (apagar ou desfazer). Sem vidas, nada trava. */
   function travadoPorErro(casa = -1): boolean {
     if (semVidas || !erradas.size || erradas.has(casa)) return false;
-    window.OpenDesign.toast({ texto: 'Apague ou desfaça o número errado (em vermelho) antes de continuar.' });
+    window.OpenDesign.toast({ tipo: 'aviso', texto: 'Apague ou desfaça o número errado (em vermelho) antes de continuar.' });
     vibrar(30);
     return true;
   }
@@ -104,16 +104,17 @@
   const comoJogar = $derived([
     'Preencha a grade com os dígitos de 1 a 9: cada linha, coluna e caixa 3 × 3 tem todos eles, sem repetir.',
     ...(q?.regras ?? []).map((r) => `${NOMES_REGRAS[r].nome}: ${NOMES_REGRAS[r].descricao}`),
-    'Toque numa casa e depois num dígito. Com Notas ligado, o dígito vira uma anotação pequena (toque de novo para tirar). O número embaixo de cada dígito diz quantos ainda faltam.',
+    'Toque numa casa e depois num dígito. Com Anotar escolhido, o dígito vira uma anotação pequena (toque de novo para tirar). O número embaixo de cada dígito diz quantos ainda faltam.',
+    'Número já escrito não é trocado sem querer: para pôr outro na mesma casa, primeiro tire o que está lá (toque de novo no mesmo dígito, Apagar ou Desfazer).',
     'As etiquetas acima da grade são as regras extras da partida: toque numa para ver a explicação com um exemplo.',
-    'Toque e segure um dígito do teclado para travá-lo: a partir daí, cada casa tocada recebe esse número (ou, com Notas ligado, ganha e perde essa nota). O dígito continua travado ao ligar ou desligar as notas. Toque de novo no dígito travado para soltar.',
-    'Sem dígito travado, arraste o dedo pela grade para escolher várias casas de uma vez (qualquer caminho). O dígito tocado vai para todas: se todas já tinham, sai de todas.',
+    'Toque e segure um dígito do teclado para travá-lo: a partir daí, cada casa tocada recebe esse número (ou, em Anotar, ganha e perde essa nota). O dígito travado mostra um cadeado e continua travado ao trocar entre Escrever e Anotar. Toque de novo no dígito travado para soltar.',
+    'Sem dígito travado, arraste o dedo pela grade para escolher várias casas de uma vez (qualquer caminho). O dígito tocado vai para as vazias: se todas já tinham esse dígito, sai de todas.',
     'Com um dígito travado, toque numa casa e arraste o dedo: todas as casas por onde passar recebem o número (ou a nota). Se a primeira casa já tinha, o arrasto apaga.',
     'Ao escolher uma casa, ficam em cinza todas as casas que não podem ter o mesmo número que ela, pelas regras da partida.',
     'O dígito escolhido fica destacado no tabuleiro, nos números e nas notas.',
     `Você tem ${VIDAS} vidas: cada número que não é o da solução fica em vermelho e custa uma vida (desfazer não devolve). Com um número errado na grade, apague ou desfaça antes de continuar. No terceiro erro, a partida acaba.`,
     'Travou? O botão Dica analisa o tabuleiro e mostra, no próprio tabuleiro, uma dedução que leva ao próximo número: o nome da técnica, como ela funciona e as casas e notas envolvidas, em passos quando precisa de mais de uma. Todo puzzle sai só com lógica, sem chute. No fim, você escolhe se aplica a jogada; a dica conta como usada de qualquer jeito.',
-    'Para escolher várias casas, arraste o dedo por elas ou toque e segure numa casa e depois em outras (mesmo longe). Com várias casas escolhidas, o número ou a nota vai para todas.',
+    'Para escolher várias casas, arraste o dedo por elas ou toque e segure numa casa e depois em outras (mesmo longe). Com várias casas escolhidas, o número ou a nota vai para todas as vazias.',
     'Regras: sem nada marcado, é o jogo normal. Cada regra marcada modifica a partida. "Sem vidas" é o modo tranquilo: os erros aparecem em vermelho, mas não custam vida nem travam o jogo.',
     'O botão de notas preenche as anotações de todas as casas vazias: só os candidatos possíveis (pelos números da grade e pelas regras extras, como a ordem do termômetro e as somas do killer) ou de 1 a 9.',
   ]);
@@ -150,6 +151,14 @@
     marcadas = marcadas.includes(r) ? marcadas.filter((x) => x !== r) : [...marcadas, r];
   }
 
+  /** Casa com outro número: nada é escrito por cima (30/12/2026). A casa balança e o aviso diz como trocar. */
+  function avisarOcupada(casa: number) {
+    if (arrasto && arrasto.feitas.size > 1) return; // no arrasto, as ocupadas do caminho são só puladas
+    tremer(document.querySelector(`.ja-sudoku [data-i="${casa}"]`));
+    vibrar(30);
+    window.OpenDesign.toast({ tipo: 'aviso', texto: `Esta casa já tem o ${e?.grade[casa]}. Apague antes de pôr outro número.` });
+  }
+
   /** Escreve (ou apaga) o número. `quer`: true só escreve, false só apaga, undefined alterna. `guardar`: entra no desfazer. */
   function escrever(d: number, casa = selecionada, quer?: boolean, guardar = true) {
     ativo = d;
@@ -157,6 +166,7 @@
     selecionada = casa;
     const tem = e.grade[casa] === d;
     if (quer === tem) return;
+    if (efeitoDoNumero(e.grade, q.dadas, [casa], d).barradas.length) { avisarOcupada(casa); return; }
     if (travadoPorErro(casa)) return;
     const grade = [...e.grade], notas = [...e.notas];
     let erros = e.erros;
@@ -220,10 +230,10 @@
       const todas = casas.every((c) => notas[c] & (1 << d));
       for (const c of casas) notas[c] = todas ? notas[c] & ~(1 << d) : notas[c] | (1 << d);
     } else {
-      const todas = casas.every((c) => grade[c] === d);
-      for (const c of casas) {
-        if (todas) { grade[c] = 0; continue; }
-        if (grade[c] === d) continue;
+      const efeito = efeitoDoNumero(grade, q.dadas, casas, d);
+      if (efeito.acao === 'nada') { if (efeito.barradas.length) avisarOcupada(efeito.barradas[0]); return; }
+      for (const c of efeito.casas) {
+        if (efeito.acao === 'apagar') { grade[c] = 0; continue; }
         grade[c] = d;
         notas[c] = 0;
         if (q.solucao[c] !== d && !e.semVidas) erros++;
@@ -576,7 +586,7 @@
       </div>
     {/if}
     <div class="ja-centro">
-      <div class="ja-sudoku" role="grid" tabindex="-1" aria-label="Grade do Sudoku" data-travado={travado ? '' : undefined} data-em-dica={emDica || undefined}
+      <div class="ja-sudoku" role="grid" tabindex="-1" aria-label="Grade do Sudoku" data-travado={travado ? '' : undefined} data-em-dica={emDica || undefined} data-notas={modoNotas || undefined}
         onpointerdown={iniciarArrasto} onpointermove={moverArrasto} onpointerup={fimArrasto} onpointercancel={fimArrasto}>
         {#each e.grade as v, i (i)}
           {const dada = $derived(q.dadas[i] > 0)}
@@ -692,11 +702,12 @@
       <div class="ja-sudoku-acoes">
         <button class="ja-sudoku-acao" type="button" disabled={!s.podeDesfazer || !!s.terminou} onclick={() => s.desfazer()}><Icone nome="arrow-back-up" /><span>Desfazer</span></button>
         <button class="ja-sudoku-acao" type="button" disabled={!editavel && !varias} onclick={apagar}><Icone nome="eraser" /><span>Apagar</span></button>
-        <button class="ja-sudoku-acao" type="button" aria-pressed={modoNotas} disabled={!!s.terminou} onclick={() => (modoNotas = !modoNotas)}>
-          <span class="ja-sudoku-acao-icone"><Icone nome="pencil" /><span class="ja-sudoku-selo">{modoNotas ? 'Lig' : 'Desl'}</span></span><span>Notas</span>
-        </button>
         <button class="ja-sudoku-acao" type="button" disabled={!!s.terminou} onclick={() => (folhaNotas = true)}><Icone nome="wand" /><span>Auto notas</span></button>
         <button class="ja-sudoku-acao" type="button" disabled={!!s.terminou} onclick={pedirDica}><Icone nome="bulb" /><span>Dica</span></button>
+      </div>
+      <div class="segmentado ja-segmentado-largo ja-sudoku-modo" role="group" aria-label="O que o teclado faz">
+        <button type="button" aria-pressed={!modoNotas} disabled={!!s.terminou} onclick={() => (modoNotas = false)}><span class="ja-sudoku-modo-numero" aria-hidden="true">5</span>Escrever</button>
+        <button type="button" aria-pressed={modoNotas} disabled={!!s.terminou} onclick={() => (modoNotas = true)}><Icone nome="pencil" />Anotar</button>
       </div>
       <div class="ja-sudoku-numeros" role="group" aria-label={modoNotas ? 'Notas' : 'Números'} data-notas={modoNotas || undefined}>
         {#each DIGITOS as d, k (d)}
@@ -704,7 +715,7 @@
             aria-pressed={ativo === d} data-travado={travado === d || undefined} data-completo={faltam[k] === 0 || undefined}
             onpointerdown={() => pressionarTecla(d)} onpointerup={soltarTecla} onpointerleave={soltarTecla} oncontextmenu={(ev) => ev.preventDefault()} onclick={() => tocarTecla(d)}>
             <span class="ja-sudoku-num-d" data-pos={d}>{d}</span>
-            <span class="ja-sudoku-num-falta">{faltam[k] || ''}</span>
+            <span class="ja-sudoku-num-falta">{#if travado === d}<Icone nome="lock" pequeno />{:else}{faltam[k] || ''}{/if}</span>
           </button>
         {/each}
       </div>

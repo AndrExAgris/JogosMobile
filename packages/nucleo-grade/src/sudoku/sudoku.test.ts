@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FAIXAS_SUDOKU, candidatos, conflitos, contarSolucoes, gerarSudoku, medirSudoku, nivelDaMedida, type Regra } from './index.ts';
+import { FAIXAS_SUDOKU, candidatos, conflitos, contarSolucoes, efeitoDoNumero, gerarSudoku, medirSudoku, nivelDaMedida, type Regra } from './index.ts';
 
 function valida(regras: Regra[], q: ReturnType<typeof gerarSudoku>) {
   expect(conflitos(regras, q.solucao, q).size).toBe(0);
@@ -175,5 +175,20 @@ describe('Sudoku: geração dentro do prazo', () => {
       const q = gerarParaDica({ regras: ['nao-consecutivo'], dificuldade: 'dificil', semente, prazo: 30000 });
       expect(q.dificuldade).toBe('dificil');
     }
+  });
+});
+
+describe('Sudoku: nunca escreve por cima de um número', () => {
+  const grade = [5, 0, 7, 0, 5], dadas = [0, 0, 0, 9, 0];
+  it('casa vazia recebe; o mesmo número sai; outro número barra', () => {
+    expect(efeitoDoNumero(grade, dadas, [1], 5)).toEqual({ acao: 'escrever', casas: [1], barradas: [] });
+    expect(efeitoDoNumero(grade, dadas, [0], 5)).toEqual({ acao: 'apagar', casas: [0], barradas: [] });
+    expect(efeitoDoNumero(grade, dadas, [2], 5)).toEqual({ acao: 'nada', casas: [], barradas: [2] });
+  });
+  it('várias casas: entra só nas vazias e apaga só quando todas têm o número', () => {
+    expect(efeitoDoNumero(grade, dadas, [0, 1, 2], 5)).toEqual({ acao: 'escrever', casas: [1], barradas: [2] });
+    expect(efeitoDoNumero(grade, dadas, [0, 4], 5).acao).toBe('apagar');
+    expect(efeitoDoNumero(grade, dadas, [0, 2], 5)).toEqual({ acao: 'nada', casas: [], barradas: [2] });
+    expect(efeitoDoNumero(grade, dadas, [3], 5).acao).toBe('nada'); // casa dada
   });
 });

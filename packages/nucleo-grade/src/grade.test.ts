@@ -3,7 +3,7 @@ import { LIVRE, analisar, contarSolucoesAkari, gerarAkari } from './akari/index.
 import { analisarTendas, contarSolucoesTendas, gerarTendas } from './tendas/index.ts';
 import { apagadas, gerarLuzes, resolverLuzes, tocarLuz } from './luzes/index.ts';
 import { contarSolucoesPontes, gerarPontes, resolvido as pontesResolvido } from './pontes/index.ts';
-import { analisarRainhas, contarSolucoesRainhas, gerarRainhas } from './rainhas/index.ts';
+import { analisarRainhas, bloqueadasPor, contarSolucoesRainhas, gerarRainhas, marcarRainhas, tocarRainhas } from './rainhas/index.ts';
 import { gerarLigue, resolvidoLigue } from './ligue/index.ts';
 
 describe('akari', () => {
@@ -95,6 +95,45 @@ describe('pontes', () => {
       expect(pontesResolvido(q, q.solucao)).toBe(true);
       expect(pontesResolvido(q, {})).toBe(false);
     }
+  });
+});
+
+describe('controles das Rainhas', () => {
+  // 5 × 5 com cada linha sendo uma região.
+  const q = { n: 5, regioes: Array.from({ length: 25 }, (_, i) => Math.floor(i / 5)) };
+  const zero = { coroas: [], marcas: [] };
+  const ord = (l?: number[]) => [...(l ?? [])].sort((a, b) => a - b);
+
+  it('tocar: coroa, X e vazia de novo; sem a ajuda nada mais muda', () => {
+    const a = tocarRainhas(q, zero, 12, false);
+    expect(a).toMatchObject({ coroas: [12], marcas: [] });
+    const b = tocarRainhas(q, a, 12, false);
+    expect(b).toMatchObject({ coroas: [], marcas: [12] });
+    expect(tocarRainhas(q, b, 12, false)).toMatchObject({ coroas: [], marcas: [] });
+  });
+  it('segurar e arrastar marcam e limpam, sem tocar nas coroas', () => {
+    const e = { coroas: [0], marcas: [1] };
+    expect(marcarRainhas(e, 0, 'marcar')).toBe(e);
+    expect(marcarRainhas(e, 1, 'marcar')).toBe(e);
+    expect(marcarRainhas(e, 2, 'marcar').marcas).toEqual([1, 2]);
+    expect(marcarRainhas(e, 1, 'limpar').marcas).toEqual([]);
+  });
+  it('a ajuda marca linha, coluna, região e vizinhas', () => {
+    const casas = bloqueadasPor(q, 12);
+    expect(ord(casas)).toEqual([2, 6, 7, 8, 10, 11, 13, 14, 16, 17, 18, 22]);
+    expect(ord(tocarRainhas(q, zero, 12, true).marcas)).toEqual(ord(casas));
+    const colunas = { n: 5, regioes: Array.from({ length: 25 }, (_, i) => (i === 24 ? 2 : i % 5)) };
+    expect(bloqueadasPor(colunas, 12)).toContain(24); // mesma região, longe
+  });
+  it('tirar a coroa leva só as marcas dela: ficam as feitas à mão e as de outra coroa', () => {
+    let e = tocarRainhas(q, { coroas: [], marcas: [2, 24] }, 12, true);
+    e = tocarRainhas(q, e, 0, true);
+    e = tocarRainhas(q, e, 12, true);
+    expect(e.coroas).toEqual([0]);
+    expect(ord(e.marcas)).toEqual(ord([...new Set([...bloqueadasPor(q, 0), 2, 24, 12])]));
+  });
+  it('partida guardada sem o campo da ajuda continua valendo', () => {
+    expect(tocarRainhas(q, { coroas: [12], marcas: [3] }, 12, true)).toMatchObject({ coroas: [], marcas: [3, 12] });
   });
 });
 

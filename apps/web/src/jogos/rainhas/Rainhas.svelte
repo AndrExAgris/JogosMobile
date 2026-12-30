@@ -2,7 +2,7 @@
   import { onDestroy, onMount } from 'svelte';
   import { Icone } from '@ja/ui';
   import { sementeNova } from '@ja/contrato';
-  import { analisarRainhas, type QuebraRainhas } from '@ja/nucleo-grade/rainhas';
+  import { analisarRainhas, marcarRainhas, tocarRainhas, type EstadoRainhas, type QuebraRainhas } from '@ja/nucleo-grade/rainhas';
   import Status from '../../lib/jogo/Status.svelte';
   import Casca from '../../lib/jogo/Casca.svelte';
   import CampoPersonalizado from '../../lib/jogo/CampoPersonalizado.svelte';
@@ -10,16 +10,17 @@
   import { DicaPedida, proximaDica } from '../../lib/jogo/dicaCasas.svelte.ts';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { gerarNoFundo } from '../../lib/jogo/gerar.ts';
+  import { lerPreferencias, salvarPreferencias } from '../../lib/jogo/partida.ts';
   import { gestosGrade } from '../../lib/jogo/gestos.ts';
 
-  interface Estado { coroas: number[]; marcas: number[] }
-  const s = new Sessao<QuebraRainhas & { solucao?: number[] }, Estado>('rainhas', { venceu: (q, e) => analisarRainhas(q, new Set(e.coroas)).resolvido });
+  const s = new Sessao<QuebraRainhas & { solucao?: number[] }, EstadoRainhas>('rainhas', { venceu: (q, e) => analisarRainhas(q, new Set(e.coroas)).resolvido });
   const TAMANHOS = [{ id: '6', titulo: 'Fácil', descricao: '6 × 6' }, { id: '7', titulo: 'Médio', descricao: '7 × 7' }, { id: '8', titulo: 'Difícil', descricao: '8 × 8' }];
   const pers = new Personalizado('rainhas', 6, 9, 7);
   const COMO = [
     'Ponha uma coroa em cada linha, em cada coluna e em cada região (as áreas separadas pelas bordas grossas).',
     'Duas coroas nunca se encostam, nem na diagonal.',
-    'Toque numa casa para marcar um X (lugar sem coroa); toque de novo para limpar. Toque e segure para pôr a coroa; segure de novo para tirar.',
+    'Toque numa casa para pôr a coroa; toque de novo para trocar por um X (lugar sem coroa); mais uma vez para limpar. Segure numa casa para pôr o X direto (ou tirar) e, sem soltar, arraste para marcar X nas casas por onde o dedo passar.',
+    'Em Opções, antes de começar, dá para ligar o X automático: ao pôr uma coroa, as casas que ela bloqueia (linha, coluna, região e vizinhas) ganham X sozinhas. Tirando a coroa, esses X saem.',
     'Travou? A dica marca uma casa e diz o que fazer nela.',
   ];
 
@@ -30,27 +31,31 @@
   function escolher(op: string) {
     const n = pers.tamanho(Number(op));
     const id = String(n);
+    void salvarPreferencias('rainhas', { xAuto });
     void s.comecar(id, `${n} × ${n}`, async () => {
       const q = await gerarNoFundo<QuebraRainhas & { solucao: number[] }>('rainhas', () => [n, sementeNova()]);
       return { quebra: { n: q.n, regioes: q.regioes, solucao: q.solucao }, estado: { coroas: [], marcas: [] } };
     });
   }
 
-  /** Tocar descarta a casa (X); numa casa com X, limpa. Tocar numa coroa troca por X. */
+  /** Ajuda opcional (30/12/2026), desligada por padrão: a coroa posta marca as casas que bloqueia. */
+  let xAuto = $state(false);
   function tocar(i: number) {
     if (!s.quebra || !s.estado || s.terminou) return;
-    const m = new Set(marcas);
-    if (!m.delete(i)) m.add(i);
-    s.mudar({ coroas: [...coroas].filter((x) => x !== i), marcas: [...m] });
+    s.mudar(tocarRainhas(s.quebra, s.estado, i, xAuto));
   }
 
-  /** Tocar e segurar põe a coroa (ou tira a que está lá). Não há arrasto: devolve null. */
-  function segurarCasa(i: number): null {
-    if (!s.quebra || !s.estado || s.terminou) return null;
-    const c = new Set(coroas);
-    if (!c.delete(i)) c.add(i);
-    s.mudar({ coroas: [...c], marcas: [...marcas].filter((x) => x !== i) });
-    return null;
+  /** Segurar marca a casa (ou tira a marca); arrastando depois, faz o mesmo nas casas por onde o dedo passa. */
+  function segurarCasa(i: number): 'marcar' | 'limpar' | null {
+    if (!s.estado || s.terminou || coroas.has(i)) return null;
+    const modo = marcas.has(i) ? 'limpar' : 'marcar';
+    marcarCasa(i, modo, true);
+    return modo;
+  }
+  function marcarCasa(i: number, modo: 'marcar' | 'limpar', guardar = false) {
+    if (!s.estado || s.terminou) return;
+    const novo = marcarRainhas(s.estado, i, modo);
+    if (novo !== s.estado) s.mudar(novo, guardar);
   }
 
   // Linhas simples entre regiões diferentes, desenhadas por cima da grade.
@@ -81,12 +86,21 @@
     if (d) dica.mostrar(d.casa, d.tipo === 'tirar' ? 'Esta coroa não fica aqui.' : d.tipo === 'desmarcar' ? 'Esta casa está com X, mas tem coroa.' : motivo(d.casa) ? `Coroa aqui: só sobra esta na ${motivo(d.casa)}.` : 'Aqui vai uma coroa.');
   }
 
-  onMount(() => s.carregar());
+  onMount(async () => {
+    xAuto = (await lerPreferencias('rainhas', { xAuto: false })).xAuto;
+    await s.carregar();
+  });
   onDestroy(() => s.destruir());
 </script>
 
-<Casca sessao={s} titulo="Rainhas" comoJogar={COMO} opcoes={TAMANHOS} aoEscolher={escolher} tituloEscolha="Nível" tituloExtras="Personalizado" resumoExtras={pers.resumo((n) => `${n} × ${n}`)}>
-  {#snippet depoisDaEscolha()}<CampoPersonalizado p={pers} />{/snippet}
+<Casca sessao={s} titulo="Rainhas" comoJogar={COMO} opcoes={TAMANHOS} aoEscolher={escolher} tituloEscolha="Nível" tituloExtras="Opções" resumoExtras={[pers.ativo && `${pers.valor} × ${pers.valor}`, xAuto && 'X automático'].filter(Boolean).join(', ') || 'Padrão'}>
+  {#snippet depoisDaEscolha()}
+    <CampoPersonalizado p={pers} />
+    <label class="ja-regra">
+      <span class="escolha"><input type="checkbox" bind:checked={xAuto} /></span>
+      <span class="linha-texto"><span class="linha-titulo">X automático</span><span class="linha-descricao">Ao pôr uma coroa, a linha, a coluna, a região e as casas vizinhas ganham X</span></span>
+    </label>
+  {/snippet}
   {#snippet rodape()}
     {#if s.quebra?.solucao}<button class="botao" type="button" disabled={!!s.terminou} onclick={pedirDica}><Icone nome="bulb" /><span>Dica</span></button>{/if}
   {/snippet}
@@ -94,7 +108,7 @@
     {const q = $derived(s.quebra)}
     <Status texto={dica.texto} />
     <div class="ja-centro">
-      <div class="ja-grade ja-rainhas ja-gestos" style="--ja-colunas:{q.n}" {@attach gestosGrade({ segurar: segurarCasa })}>
+      <div class="ja-grade ja-rainhas ja-gestos" style="--ja-colunas:{q.n}" {@attach gestosGrade({ segurar: segurarCasa, arrastar: marcarCasa })}>
         {#each q.regioes as r, i (i)}
           <button
             type="button"

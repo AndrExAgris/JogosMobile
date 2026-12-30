@@ -1582,3 +1582,16 @@ export function dicaSudoku(regras: Regra[], grade: number[], pistas: Pistas | Ga
     eliminadas: saida.flatMap((p) => p.eliminadas),
   };
 }
+
+/**
+ * O que um dígito faz nas casas escolhidas, sem nunca escrever por cima de outro número (30/12/2026):
+ * todas já têm o dígito, sai de todas; senão, entra só nas vazias. `barradas` são as que têm outro
+ * número: para trocar, primeiro é preciso apagar. As casas dadas ficam de fora.
+ */
+export function efeitoDoNumero(grade: number[], dadas: number[], casas: number[], d: number): { acao: 'escrever' | 'apagar' | 'nada'; casas: number[]; barradas: number[] } {
+  const minhas = casas.filter((c) => !dadas[c]);
+  const barradas = minhas.filter((c) => grade[c] && grade[c] !== d);
+  const vazias = minhas.filter((c) => !grade[c]);
+  if (minhas.length && minhas.every((c) => grade[c] === d)) return { acao: 'apagar', casas: minhas, barradas };
+  return { acao: vazias.length ? 'escrever' : 'nada', casas: vazias, barradas };
+}

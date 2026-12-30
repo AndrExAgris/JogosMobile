@@ -210,7 +210,7 @@ body { overscroll-behavior: none; overflow-wrap: break-word; }
 
 /* Sudoku: borda externa e divisórias das caixas fortes, linhas finas entre as casas */
 .ja-sudoku {
-  --lado: max(min(calc(100vw - 16px), 540px, calc(100dvh - 380px)), 260px);
+  --lado: max(min(calc(100vw - 16px), 540px, calc(100dvh - 424px)), 260px);
   border: 2px solid var(--texto);
   border-radius: 3px;
   box-sizing: content-box;
@@ -246,9 +246,12 @@ body { overscroll-behavior: none; overflow-wrap: break-word; }
 .ja-sudoku-casa[data-bb] { border-bottom: 2px solid var(--texto); }
 /* A grade é branca (cartão); a linha, coluna e caixa da seleção ficam num cinza neutro, nunca laranja. */
 .ja-sudoku-casa[data-relacionada] { background: color-mix(in oklab, var(--texto) 5%, var(--superficie-elevada)); }
-.ja-sudoku-casa[data-mesmo] { background: color-mix(in oklab, var(--secundaria) 26%, var(--fundo)); }
+.ja-sudoku-casa[data-mesmo] { background: color-mix(in oklab, var(--secundaria) 38%, var(--fundo)); }
 /* Seleção sutil (pedido do André, 02/12/2026): só a borda laranja e um cinza claro. Todos os números em negrito; os do jogador mudam só a cor. */
-.ja-sudoku-casa[data-selecionada] { background: color-mix(in oklab, var(--texto) 12%, var(--superficie-elevada)); box-shadow: inset 0 0 0 2px var(--ja-selecao); }
+.ja-sudoku-casa[data-selecionada] { background: color-mix(in oklab, var(--texto) 12%, var(--superficie-elevada)); box-shadow: inset 0 0 0 3px var(--ja-selecao); }
+/* A última casa tocada mantém o contorno mesmo com o número destacado; anotando, o contorno é tracejado (lápis). */
+.ja-sudoku-casa[data-selecionada][data-mesmo] { background: color-mix(in oklab, var(--secundaria) 38%, var(--fundo)); }
+.ja-sudoku[data-notas] .ja-sudoku-casa[data-selecionada] { box-shadow: none; outline: 2px dashed var(--ja-selecao); outline-offset: -3px; }
 .ja-sudoku-casa[data-dada] { color: var(--texto); }
 /* Linha, coluna ou caixa completa: um brilho que sai da casa escrita. */
 .ja-sudoku-casa[data-completa]::after { content: ""; position: absolute; inset: 0; background: var(--sucesso); opacity: 0; pointer-events: none; animation: ja-sudoku-onda 0.45s ease-out calc(var(--onda, 0) * 45ms); }
@@ -328,12 +331,8 @@ body { overscroll-behavior: none; overflow-wrap: break-word; }
 .ja-marca-x { color: var(--texto-2); display: grid; }
 
 /* Akari */
-/* Casa iluminada: a cor de destaque clareada, para parecer luz acesa em qualquer fundo; o que fica em cima é escuro. */
-.ja-grade-casa[data-acesa] { background: color-mix(in oklab, var(--primaria) 62%, var(--ja-branca)); background: oklch(from var(--primaria) 0.79 0.17 calc(h + 14)); color: var(--ja-preta); }
-.ja-grade-casa[data-acesa] .ja-icone-primaria { color: var(--ja-preta); }
-.ja-grade-casa[data-acesa]:has(.ja-erro-icone) { background: var(--erro); }
-.ja-grade-casa[data-acesa] .ja-erro-icone { color: var(--erro-sobre); }
-.ja-grade-casa[data-acesa] .ja-marca-ponto { background: var(--ja-preta); }
+/* Casa iluminada: a cor de destaque com transparência sobre o fundo (nunca sólida). */
+.ja-grade-casa[data-acesa] { background: color-mix(in srgb, var(--primaria) 40%, var(--fundo)); }
 .ja-parede { background: var(--texto); color: var(--fundo); cursor: default; }
 /* Parede numerada: vermelha quando já não tem como ficar certa (lâmpadas demais ou lugares de menos), verde quando
    tem exatamente as lâmpadas certas. O sublinhado do erro mantém o estado sem depender só da cor. */
@@ -1359,29 +1358,33 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
 .ja-regra-explicacao { display: flex; flex-direction: column; align-items: center; gap: var(--e-3); text-align: center; }
 .ja-regra-explicacao p { margin: 0; }
 .ja-sudoku-controles { display: flex; flex-direction: column; gap: var(--e-2); padding-inline: var(--grade-margem-compacta); width: 100%; max-width: 560px; margin-inline: auto; box-sizing: border-box; }
-.ja-sudoku-acoes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; }
+.ja-sudoku-acoes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; }
 .ja-sudoku-acao { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0 4px; border: 0; border-radius: var(--raio-controle); background: transparent; color: var(--texto-2); font: 500 12px/14px var(--font-interface); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .ja-sudoku-acao .icone { width: 26px; height: 26px; color: var(--texto); }
 .ja-sudoku-acao:hover:not(:disabled) { background: var(--superficie); }
 .ja-sudoku-acao:disabled { opacity: 0.4; cursor: default; }
 .ja-sudoku-acao[aria-pressed="true"] { color: var(--primaria-texto); }
 .ja-sudoku-acao[aria-pressed="true"] .icone { color: var(--primaria-texto); }
-.ja-sudoku-acao-icone { position: relative; display: grid; }
-.ja-sudoku-selo { position: absolute; top: -5px; right: -18px; padding: 1px 4px; border-radius: 4px; background: var(--superficie); color: var(--texto-2); font: 700 9px/12px var(--font-interface); text-transform: uppercase; }
-.ja-sudoku-acao[aria-pressed="true"] .ja-sudoku-selo { background: var(--primaria); color: var(--primaria-sobre); }
+/* O que o teclado faz (30/12/2026): Escrever ou Anotar, sempre à vista em cima dos dígitos. */
+.ja-sudoku-modo button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; }
+.ja-sudoku-modo .icone { width: 18px; height: 18px; }
+:root .ja-sudoku-modo button[aria-pressed="true"] { background: var(--primaria-fundo); color: var(--primaria-texto); }
+.ja-sudoku-modo-numero { font: 700 18px/1 var(--font-interface); }
 .ja-sudoku-numeros { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 3px; }
 .ja-sudoku-num { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; height: 62px; padding: 0; border: 0; border-radius: var(--raio-controle); background: transparent; color: var(--primaria-texto); cursor: pointer; -webkit-touch-callout: none; user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .ja-sudoku-num:hover { background: var(--superficie); }
 .ja-sudoku-num-d { font: 500 32px/1 var(--font-interface); }
 .ja-sudoku-num-falta { min-height: 12px; font: 500 11px/12px var(--font-interface); color: var(--texto-2); }
-.ja-sudoku-num[aria-pressed="true"] { background: var(--primaria-fundo); box-shadow: inset 0 0 0 2px var(--primaria-texto); }
+.ja-sudoku-num[aria-pressed="true"] { background: color-mix(in oklab, var(--secundaria) 38%, var(--fundo)); color: var(--texto); box-shadow: inset 0 0 0 2px var(--secundaria-texto); }
+.ja-sudoku-num-falta .icone { width: 13px; height: 13px; }
 .ja-sudoku-num[data-travado] { background: var(--primaria); color: var(--primaria-sobre); }
 .ja-sudoku-num[data-travado] .ja-sudoku-num-falta { color: var(--primaria-sobre); }
 .ja-sudoku-num[data-completo] { color: var(--texto-desabilitado); }
 /* Modo Notas: o dígito aparece pequeno, na posição que ocupa na casa. */
 .ja-sudoku-numeros[data-notas] .ja-sudoku-num { color: var(--texto-2); box-shadow: inset 0 0 0 var(--borda-fina) var(--borda); }
 .ja-sudoku-numeros[data-notas] .ja-sudoku-num-d { font-size: 20px; }
-.ja-sudoku-numeros[data-notas] .ja-sudoku-num[aria-pressed="true"] { color: var(--primaria-texto); box-shadow: inset 0 0 0 2px var(--primaria-texto); }
+.ja-sudoku-numeros[data-notas] .ja-sudoku-num[aria-pressed="true"] { color: var(--texto); box-shadow: inset 0 0 0 2px var(--secundaria-texto); }
+.ja-sudoku-numeros[data-notas] .ja-sudoku-num[data-travado] { color: var(--primaria-sobre); }
 @media (max-height: 700px) { .ja-sudoku-num { height: 52px; } .ja-sudoku-num-d { font-size: 28px; } }
 
 /* Perguntas com imagem (bandeira ou contorno) */

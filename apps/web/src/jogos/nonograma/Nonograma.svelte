@@ -158,7 +158,7 @@
 
 <svelte:window onpointerup={soltar} onpointercancel={soltar} />
 
-<Casca sessao={s} titulo="Nonograma" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Nível" tituloExtras="Opções" resumoExtras={pers.resumo((n) => `${n} × ${n}`)}>
+<Casca sessao={s} titulo="Nonograma" comoJogar={COMO} opcoes={OPCOES} aoEscolher={escolher} tituloEscolha="Nível" tituloExtras="Opções" resumoExtras={[pers.ativo && `${pers.valor} × ${pers.valor}`, xAuto && 'X automático'].filter(Boolean).join(', ') || 'Padrão'}>
   {#snippet depoisDaEscolha()}
     <CampoPersonalizado p={pers} />
     <label class="ja-regra">
