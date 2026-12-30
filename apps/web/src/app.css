@@ -717,6 +717,11 @@ body { overscroll-behavior: none; overflow-wrap: break-word; }
 .ja-xadrez .ja-tab-casa[data-xeque] { background: color-mix(in oklab, var(--erro) 55%, var(--ja-branca)); }
 .ja-xadrez .ja-alvo-ponto { background: color-mix(in oklab, var(--ja-preta) 35%, transparent); }
 
+/* Coordenadas dentro do tabuleiro: número na primeira coluna, letra na última fileira. */
+.ja-xadrez .ja-tab-casa[data-fileira]::before, .ja-xadrez .ja-tab-casa[data-coluna]::after { position: absolute; font: 700 10px/1 var(--font-interface); color: color-mix(in oklab, var(--ja-preta) 72%, transparent); pointer-events: none; }
+.ja-xadrez .ja-tab-casa[data-fileira]::before { content: attr(data-fileira); top: 2px; left: 2px; }
+.ja-xadrez .ja-tab-casa[data-coluna]::after { content: attr(data-coluna); bottom: 2px; right: 3px; }
+.ja-xadrez .ja-tab-casa[data-escura]::before, .ja-xadrez .ja-tab-casa[data-escura]::after { color: var(--ja-preta); }
 /* Cartas: face clara fixa, naipes vermelhos e pretos, como cartas de verdade. */
 :root { --ja-vermelha: #c4302b; }
 .ja-mesa { --cols: 7; --carta-l: min(calc((100vw - 2 * var(--grade-margem-compacta) - (var(--cols) - 1) * 4px) / var(--cols)), 76px); --carta-a: calc(var(--carta-l) * 1.4); padding-inline: var(--grade-margem-compacta); display: flex; flex-direction: column; gap: var(--e-3); max-width: calc(var(--cols) * 80px + 32px); margin-inline: auto; width: 100%; box-sizing: border-box; }

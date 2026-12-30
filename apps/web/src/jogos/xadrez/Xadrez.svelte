@@ -95,12 +95,12 @@
     {#if ia}<div class="ja-xadrez-tomadas">{@render tomadas(0)}{@render tomadas(1)}</div>{/if}
     <div class="ja-centro">
       <div class="ja-tab ja-tab-grade ja-xadrez" data-tomadas={ia ? '' : undefined} style="--ja-colunas:8" {@attach deslizar} {@attach arrasto.anexo}>
-        {#each ordem as i (i)}
+        {#each ordem as i, k (i)}
           {const p = $derived(s.estado.casas[i])}
           <button
             type="button"
             class="ja-tab-casa"
-            data-escura={escura(i) || undefined}
+            data-escura={escura(i) || undefined} data-coluna={k >= 56 ? String.fromCharCode(97 + (i % 8)) : undefined} data-fileira={k % 8 === 0 ? 8 - Math.floor(i / 8) : undefined}
             data-selecionada={selecionada === i || undefined}
             data-ultimo={(s.estado.ultimo?.includes(i) && selecionada !== i) || undefined}
             data-xeque={xeque === i || undefined}
