@@ -11,6 +11,7 @@
   import { sentir } from '../../lib/sensacao.ts';
   import { seguirSozinho } from '../../lib/jogo/seguir.svelte.ts';
   import { avisar } from '../../lib/aviso.svelte.ts';
+  import { lembrarPergunta, perguntasVistas } from '../../lib/perguntas-vistas.ts';
   import { perguntasDoQuiz } from '../../lib/banco.ts';
 
   const VIDAS = 3;
@@ -50,8 +51,9 @@
   function escolherCategoria(c: string) {
     if (!s.estado || !s.quebra) return;
     if (!banco) { avisar('O banco de perguntas ainda está carregando.'); return; }
-    const q = sortearPergunta(banco, c, s.estado.usadas, aleatorioDaRodada(s.quebra.semente, s.estado.usadas.length));
+    const q = sortearPergunta(banco, c, s.estado.usadas, aleatorioDaRodada(s.quebra.semente, s.estado.usadas.length), perguntasVistas());
     if (!q) { avisar('As perguntas dessa categoria acabaram. Escolha outra.'); return; }
+    lembrarPergunta(q);
     ultima = c;
     s.mudar({ ...s.estado, categoria: c, pergunta: q, usadas: [...s.estado.usadas, chave(q)] }, false);
   }

@@ -133,29 +133,54 @@ function tiposRecentes(todas: Pergunta[], usadas: string[], filtro: (q: Pergunta
   return r;
 }
 
+/** Marca curta de uma pergunta (FNV-1a), para lembrar de milhares delas em pouco espaço. */
+const MARCAS = new WeakMap<Pergunta, string>();
+export function marcaDaPergunta(q: Pergunta): string {
+  let m = MARCAS.get(q);
+  if (m === undefined) {
+    let h = 0x811c9dc5;
+    for (const c of chave(q)) h = Math.imul(h ^ c.codePointAt(0)!, 0x01000193);
+    MARCAS.set(q, m = (h >>> 0).toString(36));
+  }
+  return m;
+}
+
+/**
+ * Tira as que já saíram em partidas anteriores (`vistas`: marcas, da mais antiga à mais nova). Se todas já
+ * saíram, voltam as vistas há mais tempo (metade delas), e não as da última partida.
+ */
+export function semVistas(lista: Pergunta[], vistas: readonly string[]): Pergunta[] {
+  if (!vistas.length) return lista;
+  const ordem = new Map(vistas.map((m, i) => [m, i]));
+  const novas = lista.filter((q) => !ordem.has(marcaDaPergunta(q)));
+  if (novas.length || !lista.length) return novas;
+  const pos = (q: Pergunta) => ordem.get(marcaDaPergunta(q))!;
+  return [...lista].sort((x, y) => pos(x) - pos(y)).slice(0, Math.ceil(lista.length / 2));
+}
+
 /**
  * Sorteia uma pergunta da categoria que ainda não saiu; devolve com as opções embaralhadas.
  * Variedades, como no Quest, junta todas as categorias: as suas perguntas e as fáceis e médias
  * (nota até 3) das outras.
  */
-export function sortearPergunta(todas: Pergunta[], categoria: string, usadas: string[], a: Aleatorio): (Pergunta & { opcoes: string[] }) | null {
+export function sortearPergunta(todas: Pergunta[], categoria: string, usadas: string[], a: Aleatorio, vistasAntes: readonly string[] = []): (Pergunta & { opcoes: string[] }) | null {
   const vistas = new Set(usadas);
   const livre = (q: Pergunta) => !vistas.has(chave(q));
   const daCategoria = categoria === 'Variedades'
     ? (x: Pergunta) => x.c === categoria || (x.d ?? 3) <= 3
     : (x: Pergunta) => x.c === categoria;
   const recentes = tiposRecentes(todas, usadas, daCategoria);
-  const q = sortearVariado(todas.filter((x) => daCategoria(x) && livre(x)), a, recentes);
+  const q = sortearVariado(semVistas(todas.filter((x) => daCategoria(x) && livre(x)), vistasAntes), a, recentes);
   return q ? comOpcoes(q, a) : null;
 }
 
 /** Sorteia uma pergunta da dificuldade pedida (ou da mais próxima que ainda tiver perguntas livres). */
-export function sortearNivel(todas: Pergunta[], dificuldade: number, usadas: string[], a: Aleatorio): (Pergunta & { opcoes: string[] }) | null {
+export function sortearNivel(todas: Pergunta[], dificuldade: number, usadas: string[], a: Aleatorio, vistasAntes: readonly string[] = []): (Pergunta & { opcoes: string[] }) | null {
   const vistas = new Set(usadas);
   const recentes = tiposRecentes(todas, usadas, () => true);
   for (const desvio of [0, -1, 1, -2, 2, -3, 3, -4, 4]) {
     const d = dificuldade + desvio;
-    const q = sortearVariado(todas.filter((x) => (x.d ?? 3) === d && !vistas.has(chave(x))), a, recentes);
+    const q = sortearVariado(semVistas(todas.filter((x) => (x.d ?? 3) === d && !vistas.has(chave(x))), vistasAntes), a, recentes);
     if (q) return comOpcoes(q, a);
   }
   return null;

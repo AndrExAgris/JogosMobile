@@ -7,6 +7,7 @@
   import Casca from '../../lib/jogo/Casca.svelte';
   import { Sessao } from '../../lib/jogo/sessao.svelte.ts';
   import { sentir, vibrar } from '../../lib/sensacao.ts';
+  import { lembrarPergunta, perguntasVistas } from '../../lib/perguntas-vistas.ts';
   import { perguntasDoMilhao } from '../../lib/banco.ts';
 
   /** Prêmios em mil reais. */
@@ -52,7 +53,8 @@
   let temporizador: ReturnType<typeof setInterval> | undefined;
 
   function nova(e: Estado, semente: string): Estado {
-    const p = sortearNivel(banco, NIVEL[Math.min(e.nivel, NIVEL.length - 1)], e.usadas, aleatorioDaRodada(semente, e.usadas.length));
+    const p = sortearNivel(banco, NIVEL[Math.min(e.nivel, NIVEL.length - 1)], e.usadas, aleatorioDaRodada(semente, e.usadas.length), perguntasVistas());
+    if (p) lembrarPergunta(p);
     dado = null;
     return { ...e, pergunta: p, usadas: p ? [...e.usadas, chave(p)] : e.usadas, resposta: null, eliminadas: [], plateia: null, universitarios: null, assistente: false, segundaAtiva: false };
   }

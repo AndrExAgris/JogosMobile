@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import initSqlJs from 'sql.js';
-import { CATEGORIAS, aleatorioDaRodada as rodada, chave, daLinha, familia, quantasNaCategoria as quantas, sortearNivel as nivel, sortearPergunta as sortear, type LinhaBanco, type Pergunta } from './perguntas/index.ts';
+import { CATEGORIAS, aleatorioDaRodada as rodada, chave, daLinha, familia, marcaDaPergunta, semVistas, quantasNaCategoria as quantas, sortearNivel as nivel, sortearPergunta as sortear, type LinhaBanco, type Pergunta } from './perguntas/index.ts';
 import paises from '../../../data/paises/paises.json';
 import { FILMES, LISTAS, filmesDaLista, pistas, sortearFilme, sugerirFilmes } from './filme/index.ts';
 
@@ -98,6 +98,20 @@ describe('filmes', () => {
     const f = FILMES[sortearFilme('f')];
     expect(pistas(f)).toHaveLength(6);
     expect(sugerirFilmes(f.titulo.slice(0, 5))).toContain(FILMES.indexOf(f));
+  });
+});
+
+describe('sem repetir entre partidas', () => {
+  it('as marcas não se confundem no banco', () => {
+    expect(new Set(TODAS.map(marcaDaPergunta)).size).toBeGreaterThan(TODAS.length - 3);
+  });
+  it('pergunta vista em outra partida só volta quando as novas acabam, e a mais antiga primeiro', () => {
+    const cinco = TODAS.slice(0, 5), m = cinco.map(marcaDaPergunta);
+    expect(semVistas(cinco, m.slice(0, 3))).toEqual(cinco.slice(3));
+    expect(semVistas(cinco, m)).toEqual(cinco.slice(0, 3));
+    const vistas = TODAS.filter((q) => q.c === 'Esporte e Lazer').slice(0, -1).map(marcaDaPergunta);
+    const q = sortear(TODAS, 'Esporte e Lazer', [], aleatorioDaRodada('v', 0), vistas)!;
+    expect(vistas).not.toContain(marcaDaPergunta(TODAS.find((x) => chave(x) === chave(q))!));
   });
 });
 
