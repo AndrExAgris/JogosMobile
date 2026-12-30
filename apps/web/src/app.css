@@ -717,13 +717,13 @@ body { overscroll-behavior: none; overflow-wrap: break-word; }
 .ja-xadrez .ja-tab-casa[data-ultimo] { background: color-mix(in oklab, var(--secundaria) 40%, var(--ja-branca)); }
 .ja-xadrez .ja-tab-casa[data-selecionada] { background: color-mix(in oklab, var(--primaria) 45%, var(--ja-branca)); box-shadow: inset 0 0 0 2px var(--primaria); }
 .ja-xadrez .ja-tab-casa[data-xeque] { background: color-mix(in oklab, var(--erro) 55%, var(--ja-branca)); }
-.ja-xadrez .ja-alvo-ponto { background: color-mix(in oklab, var(--ja-preta) 35%, transparent); }
-
 /* Coordenadas dentro do tabuleiro: número na primeira coluna, letra na última fileira. */
 .ja-xadrez .ja-tab-casa[data-fileira]::before, .ja-xadrez .ja-tab-casa[data-coluna]::after { position: absolute; font: 700 10px/1 var(--font-interface); color: color-mix(in oklab, var(--ja-preta) 72%, transparent); pointer-events: none; }
 .ja-xadrez .ja-tab-casa[data-fileira]::before { content: attr(data-fileira); top: 2px; left: 2px; }
 .ja-xadrez .ja-tab-casa[data-coluna]::after { content: attr(data-coluna); bottom: 2px; right: 3px; }
 .ja-xadrez .ja-tab-casa[data-escura]::before, .ja-xadrez .ja-tab-casa[data-escura]::after { color: var(--ja-preta); }
+.ja-xadrez .ja-alvo-ponto { background: color-mix(in oklab, var(--ja-preta) 35%, transparent); }
+
 /* Cartas: face clara fixa, naipes vermelhos e pretos, como cartas de verdade. */
 :root { --ja-vermelha: #c4302b; }
 .ja-mesa { --cols: 7; --carta-l: min(calc((100vw - 2 * var(--grade-margem-compacta) - (var(--cols) - 1) * 4px) / var(--cols)), 76px); --carta-a: calc(var(--carta-l) * 1.4); padding-inline: var(--grade-margem-compacta); display: flex; flex-direction: column; gap: var(--e-3); max-width: calc(var(--cols) * 80px + 32px); margin-inline: auto; width: 100%; box-sizing: border-box; }
@@ -1138,13 +1138,13 @@ svg, svg * { -webkit-tap-highlight-color: transparent; }
   grid-template-rows: calc(var(--pc) * var(--tam)) auto;
   user-select: none; -webkit-user-select: none; touch-action: none;
 }
+@media (min-width: 840px) and (min-height: 560px) { .ja-nonograma { --tam: min(calc((100vw - 2 * var(--grade-margem-compacta)) / (var(--l) + var(--pl))), 46px, max(18px, calc((100dvh - 250px) / (var(--a) + var(--pc))))); } }
 .ja-nono-canto { grid-area: 1 / 1; }
 .ja-nono-colunas { grid-area: 1 / 2; display: grid; grid-template-columns: repeat(var(--l), var(--tam)); align-items: end; }
 .ja-nono-linhas { grid-area: 2 / 1; display: grid; grid-template-rows: repeat(var(--l), var(--tam)); justify-items: end; }
 .ja-nono-pista-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 1px; padding-bottom: 3px; font: 600 calc(var(--tam) * 0.42) / 1 var(--font-interface); color: var(--texto); }
 .ja-nono-pista-lin { display: flex; align-items: center; justify-content: flex-end; gap: calc(var(--tam) * 0.16); padding-right: calc(var(--tam) * 0.22); white-space: nowrap; font: 600 calc(var(--tam) * 0.42) / 1 var(--font-interface); color: var(--texto); }
 .ja-nono-pista-col[data-ok], .ja-nono-pista-lin[data-ok] { color: var(--texto-desabilitado); }
-@media (min-width: 840px) and (min-height: 560px) { .ja-nonograma { --tam: min(calc((100vw - 2 * var(--grade-margem-compacta)) / (var(--l) + var(--pl))), 46px, max(18px, calc((100dvh - 250px) / (var(--a) + var(--pc))))); } }
 .ja-nono-grade { grid-area: 2 / 2; display: grid; grid-template-columns: repeat(var(--l), var(--tam)); grid-auto-rows: var(--tam); border: 2px solid var(--texto-2); border-radius: 3px; overflow: hidden; }
 .ja-nono-casa { display: grid; place-items: center; padding: 0; border: 0; border-right: 1px solid var(--borda); border-bottom: 1px solid var(--borda); background: var(--fundo); color: var(--texto-2); cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; transition: background 0.08s; }
 .ja-nono-casa[data-bd] { border-right: 2px solid var(--texto-2); }
@@ -1769,6 +1769,8 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 .ja-cartao-opcao strong { font: 600 15px/19px var(--font-interface); }
 .ja-cartao-opcao small { font: 400 13px/18px var(--font-interface); color: var(--texto-2); }
 .ja-cartao-opcao[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--primaria), 0 1px 4px rgb(0 0 0 / 0.16); }
+.folha-inferior .grupo-acoes { margin-top: var(--e-4); }
+.folha-inferior .grupo-acoes > .botao:only-child { width: 100%; }
 .ja-escolha-extras { display: flex; flex-direction: column; gap: var(--e-3); }
 .ja-grupo-tela:has(> .ja-escolha) { flex: 1 0 auto; padding: 0; max-width: none; }
 .ja-escolha-pe .ja-grupo-linha { padding: var(--e-1) var(--e-1) var(--e-1) var(--e-3); }
@@ -1860,6 +1862,12 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 .ja-est-metricas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-2); }
 .ja-est-metricas .metrica { padding: var(--e-3) var(--e-4); }
 .ja-est-metricas .metrica-valor { font-size: 22px; line-height: 28px; }
+@media (min-width: 840px) { .ja-est-metricas { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); } }
+.ja-est-metricas .metrica-valor small { margin-left: 0.4em; }
+.ja-est-ultimas { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ja-est-ultimas li { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--raio-controle); background: var(--superficie-elevada); color: var(--texto); font: 700 13px/1 var(--font-interface); }
+.ja-est-ultimas li[data-r="v"] { background: var(--sucesso); color: var(--sucesso-sobre); }
+.ja-est-ultimas li[data-r="d"] { background: var(--erro); color: var(--erro-sobre); }
 .ja-est-metricas .ja-est-data { font-size: 15px; line-height: 28px; }
 .ja-est-secao { display: flex; flex-direction: column; gap: var(--e-2); }
 .ja-grafico-barras { margin: 0; }
@@ -1876,12 +1884,6 @@ button.ja-cartao-segredo:active { transform: scale(0.98); }
 .ja-numeros-rapidos small { font: 500 12px/16px var(--font-interface); color: var(--texto-2); }
 .ja-est-linha-mini { width: 36px; flex: none; }
 /* Segurar o cartão do jogo por 1,2 s abre as estatísticas: uma faixa enche por baixo enquanto o dedo está nele. */
-@media (min-width: 840px) { .ja-est-metricas { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); } }
-.ja-est-metricas .metrica-valor small { margin-left: 0.4em; }
-.ja-est-ultimas { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.ja-est-ultimas li { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--raio-controle); background: var(--superficie-elevada); color: var(--texto); font: 700 13px/1 var(--font-interface); }
-.ja-est-ultimas li[data-r="v"] { background: var(--sucesso); color: var(--sucesso-sobre); }
-.ja-est-ultimas li[data-r="d"] { background: var(--erro); color: var(--erro-sobre); }
 .cartao-atalho, .atalho, .ja-linha-jogo-abrir { position: relative; }
 .cartao-atalho[data-segurando]::after, .atalho[data-segurando]::after, .ja-linha-jogo-abrir[data-segurando]::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 0; border-radius: 0 2px 2px 0; background: var(--primaria-texto); animation: ja-enchendo 1.2s linear forwards; pointer-events: none; }
 @keyframes ja-enchendo { from { width: 0; } to { width: 100%; } }

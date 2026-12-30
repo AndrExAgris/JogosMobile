@@ -96,7 +96,7 @@
       <button data-od-navega class="linha-config" type="button" onclick={() => ir('/mais/aparencia')}>
         <Icone nome="palette" />
         <span class="linha-texto">
-          <span class="linha-titulo">Aparência</span>
+          <span class="linha-titulo">Cores e densidade</span>
           <span class="linha-descricao"><span data-od-valor="familia">Laranja</span>, densidade <span data-od-valor="densidade">Padrão</span></span>
         </span>
         <Icone nome="chevron-right" classe="linha-seta" />
@@ -128,14 +128,14 @@
         <span class="linha-texto"><span class="linha-titulo">Estatísticas e recordes</span><span class="linha-descricao">Partidas, recordes, tempo jogado e os horários e dias em que mais joga, por jogo</span></span>
         <Icone nome="chevron-right" classe="linha-seta" />
       </button>
-      <button class="linha-config" type="button" onclick={() => arquivo.click()}>
-        <Icone nome="upload" />
-        <span class="linha-texto"><span class="linha-titulo">Importar progresso</span><span class="linha-descricao">Troca o progresso deste aparelho pelo de um arquivo</span></span>
-      </button>
       <button class="linha-config" type="button" onclick={fazerExportacao} aria-busy={ocupado} disabled={ocupado}>
         <Icone nome="download" />
         <span class="linha-texto"><span class="linha-titulo">Exportar progresso</span><span class="linha-descricao">Salva partidas, recordes, favoritos e aparência num arquivo</span></span>
         {#if ocupado}<span class="ja-girando" aria-hidden="true"></span>{/if}
+      </button>
+      <button class="linha-config" type="button" onclick={() => arquivo.click()}>
+        <Icone nome="upload" />
+        <span class="linha-texto"><span class="linha-titulo">Importar progresso</span><span class="linha-descricao">Troca o progresso deste aparelho pelo de um arquivo</span></span>
       </button>
       <button class="linha-config linha-config-perigo" type="button" onclick={() => dialogoApagar.showModal()}>
         <Icone nome="trash" />
