@@ -849,6 +849,8 @@ body { overscroll-behavior: none; overflow-wrap: break-word; }
 .ja-termo-quadros[data-n="2"], .ja-termo-quadros[data-n="4"] { grid-template-columns: repeat(2, auto); }
 .ja-termo { --l: min(56px, calc((100vw - 2 * var(--grade-margem-compacta)) / 5.6)); display: grid; grid-template-columns: repeat(5, var(--l)); gap: 4px; }
 .ja-termo-quadros[data-n="2"] .ja-termo, .ja-termo-quadros[data-n="4"] .ja-termo { --l: min(32px, calc((100vw - 2 * var(--grade-margem-compacta) - var(--e-3)) / 11)); }
+/* Quarteto: dois andares de nove linhas e o teclado à vista; a altura da tela também limita a letra. */
+.ja-termo-quadros[data-n="4"] .ja-termo { --l: min(32px, calc((100vw - 2 * var(--grade-margem-compacta) - var(--e-3)) / 11), max(18px, calc((100dvh - 410px) / 18))); row-gap: 3px; justify-content: center; }
 /* Palpite enviado: as letras viram uma a uma, da esquerda para a direita. */
 .ja-termo-letra[data-marca] { animation: ja-termo-vira 0.28s ease-out backwards; }
 .ja-termo-letra[data-marca]:nth-child(5n+2) { animation-delay: 0.07s; }
@@ -877,6 +879,10 @@ button.ja-termo-letra { cursor: pointer; -webkit-tap-highlight-color: transparen
 .ja-tecla-larga { max-width: 66px; flex: 1.5; }
 .ja-tecla-letra[data-marca="certa"] { background: var(--sucesso); color: var(--sucesso-sobre); border-color: var(--sucesso); }
 .ja-tecla-letra[data-marca="lugar"] { background: var(--aviso); color: var(--aviso-sobre); border-color: var(--aviso); }
+/* Dueto e Quarteto: a tecla é dividida como os quadros, uma parte com a cor de cada palavra. */
+.ja-tecla-letra[data-partes] { color: #fff; font-size: 19px; font-weight: 800; text-shadow: 0 0 2px #000, 0 0 3px #000, 0 0 5px #000; border-color: transparent; }
+.ja-tecla-letra[data-partes="2"] { background: linear-gradient(90deg, var(--p1) 50%, var(--p2) 50%); }
+.ja-tecla-letra[data-partes="4"] { background: conic-gradient(var(--p2) 25%, var(--p4) 25% 50%, var(--p3) 50% 75%, var(--p1) 75%); }
 .ja-tecla-letra[data-marca="nao"] { background: transparent; color: var(--texto-desabilitado); box-shadow: none; border-color: var(--superficie-sutil); }
 .ja-roda-palavras { display: flex; flex-wrap: wrap; gap: var(--e-2) var(--e-3); justify-content: center; padding-inline: var(--grade-margem-compacta); }
 .ja-roda-palavra { display: flex; gap: 2px; }

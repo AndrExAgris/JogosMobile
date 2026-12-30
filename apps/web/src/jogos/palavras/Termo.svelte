@@ -21,7 +21,7 @@
     'Descubra a palavra de cinco letras. Cada palpite precisa ser uma palavra que existe.',
     'Depois de cada palpite, as letras mudam de cor: verde é letra certa no lugar certo; amarelo com um ponto é letra que existe em outro lugar; apagada não existe na palavra.',
     'Toque numa casa da linha atual para escrever nela, em qualquer ordem.',
-    'Acentos e cedilha não contam: são preenchidos sozinhos. No Dueto e no Quarteto, cada palpite vale para todas as palavras.',
+    'Acentos e cedilha não contam: são preenchidos sozinhos. No Dueto e no Quarteto, cada palpite vale para todas as palavras, e cada tecla é dividida com a cor da letra em cada uma, na posição dos quadros.',
   ];
   const sem = (p: string) => p.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
@@ -64,18 +64,18 @@
     if (!s.estado || s.terminou) return;
     s.mudar({ ...s.estado, atual: casas(s.estado).join(''), cursor: k }, false);
   }
-  /** Marca da tecla somando as palavras ainda não resolvidas. */
+  const doTeclado = $derived(respostas.map((r) => marcasDoTeclado(s.estado?.palpites ?? [], r)));
+  /** Marcas da letra em cada palavra; a já resolvida conta como "não tem" (a letra não serve mais para ela). */
+  const marcasDaLetra = (l: string): (Marca | undefined)[] => respostas.map((_, k) => (doTeclado[k][l] && resolvidas[k] >= 0 ? 'nao' : doTeclado[k][l]));
+  /** Tecla inteira de uma cor: no Termo sempre; com mais palavras, só quando a letra não serve para nenhuma. */
   function marcaTecla(l: string): Marca | undefined {
-    if (!s.estado) return;
-    const ordem = { nao: 0, lugar: 1, certa: 2 };
-    let melhor: Marca | undefined;
-    let todasNao = true, viu = false;
-    respostas.forEach((r, k) => {
-      if (resolvidas[k] >= 0) return;
-      const m = marcasDoTeclado(s.estado!.palpites, r)[l];
-      if (m) { viu = true; if (m !== 'nao') todasNao = false; if (!melhor || ordem[m] > ordem[melhor]) melhor = m; }
-    });
-    return viu ? (todasNao ? 'nao' : melhor) : undefined;
+    const m = marcasDaLetra(l);
+    return m.length === 1 || m.every((x) => x === 'nao') ? m[0] : undefined;
+  }
+  const CORES: Record<Marca, string> = { certa: 'var(--sucesso)', lugar: 'var(--aviso)', nao: 'var(--superficie-sutil)' };
+  function partesTecla(l: string): string[] | undefined {
+    const m = marcasDaLetra(l);
+    return m.length > 1 && m.some((x) => x && x !== 'nao') ? m.map((x) => CORES[x ?? 'nao']) : undefined;
   }
   onMount(() => s.carregar());
   onDestroy(() => s.destruir());
@@ -111,7 +111,7 @@
       {/each}
     </div>
     {#if !s.terminou}
-      <TecladoLetras aoTecla={tecla} marca={marcaTecla} />
+      <TecladoLetras aoTecla={tecla} marca={marcaTecla} partes={partesTecla} />
     {/if}
   {/if}
 </Casca>
